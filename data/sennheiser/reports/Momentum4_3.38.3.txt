@@ -1,0 +1,140 @@
+PairFree device report
+Paste this whole report into a new issue at
+https://github.com/Omega-Destroyer/PairFree/issues to help check
+this model. It holds no serial number, address or other personal data.
+
+Bluetooth name:  MOMENTUM 4
+Brand:           Sennheiser
+Model:           Momentum 4 Wireless (model number M4AEBT Black)
+Firmware:        3.38.3
+App:             PairFree 0.30.0
+OS:              Android 17 (API 37)
+Captured:        2026-12-24 02:02 UTC
+
+The last answer to each property PairFree read (name: payload as hex):
+  physical_state: 02
+  battery_charging: 00 00
+  battery_percent: 64
+  codec: ff
+  sample_rate: 00 00 00 00
+  low_latency: 00
+  audio_mode: 00 01
+  transparency_status: 00
+  anc_status: 01
+  anc_mode: 01 02 02 00 03 01
+  anc_level: 00
+  personalized_mode: 00
+  firmware_version: 00 03 00 26 00 03
+  model_id: 4d 34 41 45 42 54 20 42 6c 61 63 6b 00
+  transparency_pause: 01
+  on_head: 01
+  smart_pause: 00
+  auto_call: 00
+  comfort_call: 01
+  touch_lock: 00
+  prompt_mode: 01
+  sidetone: 02
+  bt_compat: 01
+  prompt_language: 00
+
+Connection log (last 100 lines, milliseconds since the attempt began; no message contents):
+  +4164 send (contents not recorded)
+  +4223 recv (contents not recorded)
+  +4285 send (contents not recorded)
+  +4333 recv (contents not recorded)
+  +4400 send (contents not recorded)
+  +4474 recv (contents not recorded)
+  +4535 send (contents not recorded)
+  +4584 recv (contents not recorded)
+  +4643 send (contents not recorded)
+  +4809 recv (contents not recorded)
+  +4864 send (contents not recorded)
+  +4919 recv (contents not recorded)
+  +4979 send (contents not recorded)
+  +5035 recv (contents not recorded)
+  +5099 send (contents not recorded)
+  +5170 recv (contents not recorded)
+  +5223 send (contents not recorded)
+  +5238 recv (contents not recorded)
+  +5291 send (contents not recorded)
+  +5346 recv (contents not recorded)
+  +5398 send (contents not recorded)
+  +5458 recv (contents not recorded)
+  +5516 send (contents not recorded)
+  +5563 recv (contents not recorded)
+  +5615 send (contents not recorded)
+  +5680 recv (contents not recorded)
+  +5734 send (contents not recorded)
+  +5789 recv (contents not recorded)
+  +5842 send (contents not recorded)
+  +5905 recv (contents not recorded)
+  +5959 send (contents not recorded)
+  +6143 recv (contents not recorded)
+  +6195 send (contents not recorded)
+  +6352 recv (contents not recorded)
+  +6404 send (contents not recorded)
+  +6495 recv (contents not recorded)
+  +6547 send (contents not recorded)
+  +6615 recv (contents not recorded)
+  +6683 send (contents not recorded)
+  +6922 recv (contents not recorded)
+  +6975 send (contents not recorded)
+  +7043 recv (contents not recorded)
+  +7107 send (contents not recorded)
+  +7212 recv (contents not recorded)
+  +7275 send (contents not recorded)
+  +7381 recv (contents not recorded)
+  +7450 send (contents not recorded)
+  +7793 recv (contents not recorded)
+  +7858 send (contents not recorded)
+  +7897 recv (contents not recorded)
+  +30214 send (contents not recorded)
+  +30387 recv (contents not recorded)
+  +30388 recv (contents not recorded)
+  +30440 send (contents not recorded)
+  +30528 recv (contents not recorded)
+  +33211 send (contents not recorded)
+  +33264 recv (contents not recorded)
+  +51914 send (contents not recorded)
+  +52570 recv (contents not recorded)
+  +52570 recv (contents not recorded)
+  +52955 recv (contents not recorded)
+  +52956 recv (contents not recorded)
+  +53273 recv (contents not recorded)
+  +53275 recv (contents not recorded)
+  +53698 send (contents not recorded)
+  +53818 recv (contents not recorded)
+  +53824 recv (contents not recorded)
+  +53829 recv (contents not recorded)
+  +54911 send (contents not recorded)
+  +54995 recv (contents not recorded)
+  +56696 send (contents not recorded)
+  +56747 recv (contents not recorded)
+  +59349 send (contents not recorded)
+  +59467 recv (contents not recorded)
+  +59474 recv (contents not recorded)
+  +59728 recv (contents not recorded)
+  +59729 recv (contents not recorded)
+  +59995 recv (contents not recorded)
+  +59995 recv (contents not recorded)
+  +60198 recv (contents not recorded)
+  +60198 recv (contents not recorded)
+  +60373 send (contents not recorded)
+  +60427 recv (contents not recorded)
+  +60641 recv (contents not recorded)
+  +60642 recv (contents not recorded)
+  +62351 send (contents not recorded)
+  +62418 recv (contents not recorded)
+  +64963 send (contents not recorded)
+  +65209 recv (contents not recorded)
+  +65216 recv (contents not recorded)
+  +65469 recv (contents not recorded)
+  +65470 recv (contents not recorded)
+  +65823 recv (contents not recorded)
+  +65823 recv (contents not recorded)
+  +66022 recv (contents not recorded)
+  +66022 recv (contents not recorded)
+  +66447 recv (contents not recorded)
+  +66448 recv (contents not recorded)
+  +67963 send (contents not recorded)
+  +68028 recv (contents not recorded)

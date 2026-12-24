@@ -143,12 +143,12 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [AirPods and Beats](docs/devices/apple.md) | 30 | AirPods Max 2, AirPods Pro 2 (USB-C), AirPods Pro 3 |
 | [Nothing and CMF](docs/devices/nothing.md) | 26 | CMF Buds 2a, CMF Buds Neo, CMF Buds Pro 2, Nothing Ear, Nothing Ear (3) (B201), Nothing Ear (open), Nothing Headphone (1), Nothing Headphone (a) |
 | [Google Pixel Buds](docs/devices/pixel.md) | 5 | Pixel Buds Pro |
-| [QCY](docs/devices/qcy.md) | 194 | QCY H3 Pro, QCY MeloBuds N65, QCY MeloBuds Pro, QCY T13 ANC2, QCY T18 |
+| [QCY](docs/devices/qcy.md) | 194 | QCY H3 Pro, QCY MeloBuds N30, QCY MeloBuds N65, QCY MeloBuds Pro, QCY T13 ANC2, QCY T18 |
 | [1MORE](docs/devices/1more.md) | 48 | — |
 | [EarFun](docs/devices/earfun.md) | 27 | — |
 | [Cambridge Audio](docs/devices/cambridge.md) | 8 | — |
-| [OnePlus, OPPO and realme](docs/devices/oneplus.md) | 119 | OPPO Enco Buds2 Pro, OnePlus Buds 4, OnePlus Nord Buds 3 Pro, realme Buds Air7, realme Buds T200 Lite, realme Buds T310 |
-| [Sennheiser](docs/devices/sennheiser.md) | 29 | Momentum 5 Wireless |
+| [OnePlus, OPPO and realme](docs/devices/oneplus.md) | 119 | OPPO Enco Buds2 Pro, OnePlus Buds 4, OnePlus Nord Buds 3 Pro, realme Buds Air7, realme Buds T200 Lite, realme Buds T300, realme Buds T310 |
+| [Sennheiser](docs/devices/sennheiser.md) | 29 | Momentum 4 Wireless, Momentum 5 Wireless |
 | [Jabra](docs/devices/jabra.md) | 34 | Jabra Elite 7 Active, Jabra Elite Active 75t |
 | [Skullcandy](docs/devices/skullcandy.md) | 56 | — |
 | [Huawei and Honor](docs/devices/huawei.md) | 54 | HUAWEI Eyewear 2 |
@@ -164,7 +164,7 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [Xiaomi](docs/devices/xiaomi.md) | 36 | — |
 | [TOZO](docs/devices/tozo.md) | 189 | — |
 | [Walker's](docs/devices/walkers.md) | 15 | — |
-| **Total: 30 brands** | **1506** | **64 tried** |
+| **Total: 30 brands** | **1506** | **67 tried** |
 <!-- devices-summary:end -->
 
 ## Help add your model

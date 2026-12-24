@@ -13,6 +13,10 @@ Want to be on this list? One report from your model helps: see [Help add your mo
 
 | Who | Earbuds | What they sent |
 |-----|---------|----------------|
+| [@secretmango](https://github.com/secretmango) | Sennheiser Momentum 4 Wireless | A device report, firmware 3.38.3: the first from this model ([#497](https://github.com/Omega-Destroyer/PairFree/issues/497)) |
+| [@palito1980](https://github.com/palito1980) | TOZO NC9 Pro | A device report, firmware 0.5.5: the first TOZO earbuds that connected and answered ([#500](https://github.com/Omega-Destroyer/PairFree/issues/500)) |
+| [@dc277](https://github.com/dc277) | TOZO A1 | A connection report ([#498](https://github.com/Omega-Destroyer/PairFree/issues/498)) |
+| [@okirawp](https://github.com/okirawp) | HONOR Earbuds A Pro | A device report with the services it lists ([#496](https://github.com/Omega-Destroyer/PairFree/issues/496)) |
 | [110motorazr on Reddit](https://www.reddit.com/user/110motorazr/) | SOUNDPEATS Aura Nebula | A device report (firmware S30_20261015_V0.4.3), the first Nebula read with PairFree: its noise control, touch controls and codec settings answer, and it has no dynamic EQ, spatial audio or light settings |
 | [@ShinyaReverse](https://github.com/ShinyaReverse) | SOUNDPEATS C30 | A device report ([#5](https://github.com/Omega-Destroyer/PairFree/issues/5)) and two recordings of the official app, with the equalizer curves ([#10](https://github.com/Omega-Destroyer/PairFree/issues/10)): the PeatsAudio recording showed how its hearing test places a result on the C30's bands |
 | [@ShinyaReverse](https://github.com/ShinyaReverse) | TRUEFREE Clip C10 | A device report ([#6](https://github.com/Omega-Destroyer/PairFree/issues/6)) and three recordings of the official app ([#9](https://github.com/Omega-Destroyer/PairFree/issues/9)): its equalizer, the slider frequencies, and the corrected presets in 0.8.0 |

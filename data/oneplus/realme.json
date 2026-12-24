@@ -6696,6 +6696,10 @@
   },
   {
    "id": "062412",
+   "reports": [
+    "data/oneplus/reports/realmeBudsT300_issue466.txt",
+    "data/oneplus/reports/realmeBudsT300_5.8.811.2814_issue467.txt"
+   ],
    "name": "realme Buds T300",
    "names": [
     "realme Buds T300"

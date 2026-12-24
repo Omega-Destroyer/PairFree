@@ -1,0 +1,36 @@
+PairFree device report
+Paste this whole report into a new issue at
+https://github.com/Omega-Destroyer/PairFree/issues to help check
+this model. It holds no serial number, address or other personal data.
+
+Brand:           OnePlus / OPPO (HeyMelody protocol)
+Model:           realme Buds T300
+Product id:      unknown
+Capability bits: 0 1 3 5 6 7 8 10 12 13 14 20 22 24 25 31 32 34 44
+App:             PairFree 0.30.0
+OS:              Android 17 (API 37, Google, build CP4A.261205.008.B2)
+Captured:        2026-12-21 02:03 UTC
+
+Connection log (last 14 lines, milliseconds since the attempt began; no message contents):
+  +111 send (contents not recorded)
+  +160 send (contents not recorded)
+  +210 send (contents not recorded)
+  +312 send (contents not recorded)
+  +512 send (contents not recorded)
+  +714 send (contents not recorded)
+  +916 send (contents not recorded)
+  +1118 send (contents not recorded)
+  +1321 send (contents not recorded)
+  +1527 send (contents not recorded)
+  +1729 send (contents not recorded)
+  +1932 send (contents not recorded)
+  +2137 send (contents not recorded)
+  +2341 send (contents not recorded)
+
+
+**Anything you tried with `--set`, and what happened:**
+I didn't have any issues. I think you can't change the setup to open the assistant, or to modify who that is. I think you couldn't with the original app either, but don't recall and won't open it. 
+
+Pretty good overall. Thank you so much
+
+PS: I had the Fdroid version before posting asking for compatibility.

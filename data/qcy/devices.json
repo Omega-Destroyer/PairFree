@@ -25235,6 +25235,9 @@
   },
   {
    "vendor_id": 32881,
+   "reports": [
+    "data/qcy/reports/MeloBudsN30_8071_2.0.3_windows.txt"
+   ],
    "name": "QCY MeloBuds N30",
    "names": [
     "QCY MeloBuds N30"

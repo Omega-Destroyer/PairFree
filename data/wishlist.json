@@ -468,6 +468,42 @@
       "brand": "walkers",
       "what": "Drawings of the Walker's muffs and earbuds: the screens show the generic drawings until they are traced from product pictures.",
       "reported": "integration of the brand (2026-12-24)"
+    },
+    {
+      "id": "soaiy-sr300",
+      "brand": "soaiy",
+      "what": "Support for the SOAIY SR300 (not a brand PairFree has).",
+      "reported": "issue #484"
+    },
+    {
+      "id": "audionic-trance-airbud-815",
+      "brand": "audionic",
+      "what": "Support for the Audionic Trance Airbud 815.",
+      "reported": "issue #471"
+    },
+    {
+      "id": "c6-unbranded",
+      "brand": "unbranded",
+      "what": "Support for unbranded C6 earbuds.",
+      "reported": "issue #480"
+    },
+    {
+      "id": "pixel-buds-2017",
+      "brand": "pixel",
+      "what": "The 2017 Pixel Buds: no app that manages them has been found.",
+      "reported": "issue #379"
+    },
+    {
+      "id": "genki-waveform",
+      "brand": "genki",
+      "what": "Support for the Genki Waveform.",
+      "reported": "issue #444"
+    },
+    {
+      "id": "stop-taking-over-on-reconnect",
+      "brand": "app",
+      "what": "An option to stop PairFree taking the headphones back when they reconnect.",
+      "reported": "issue #444"
     }
   ]
 }

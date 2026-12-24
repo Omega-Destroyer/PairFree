@@ -1,0 +1,17 @@
+Bluetooth name:  TOZO-A1 
+App:             PairFree 0.32.0
+Brand:           tozo
+Model:           not known before the channel opens
+Service:         the brand's default
+Failure:         not found
+Device:          classic, paired
+Its services:    0000110b-0000-1000-8000-00805f9b34fb, 0000110e-0000-1000-8000-00805f9b34fb, 0000111e-0000-1000-8000-00805f9b34fb
+Phone:           motorola motorola edge (2022), Android 15 (API 35), build V1STS35H.71-19-14
+
+What PairFree tried, in order (milliseconds since it began):
+  +0 TOZO unified protocol over LE on the classic address
+  +10016 gatt: closed
+  +10017 failed: IOException: no answer over LE
+  +20051 scan found nothing
+  +20051 stopped: the scan did not find its advert
+  +20052 gatt: closed

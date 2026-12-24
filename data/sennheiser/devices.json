@@ -699,6 +699,9 @@
    ]
   },
   {
+   "reports": [
+    "data/sennheiser/reports/Momentum4_3.38.3.txt"
+   ],
    "name": "Momentum 4 Wireless",
    "kind": "headband",
    "names": [

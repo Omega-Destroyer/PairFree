@@ -106,6 +106,7 @@ PairFree controls earbuds of other brands too:
 - [TOZO](https://omega-destroyer.github.io/PairFree/open-source-tozo-app/)
 - [EPOS](https://omega-destroyer.github.io/PairFree/open-source-epos-app/)
 - [HONOR](https://omega-destroyer.github.io/PairFree/open-source-honor-app/)
+- [boAt](https://omega-destroyer.github.io/PairFree/open-source-boat-app/)
 
 ---
 

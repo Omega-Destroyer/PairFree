@@ -1,0 +1,30 @@
+**Model (as on the box):** Anker SoundCore 2
+
+**Bluetooth name when pairing:** SoundCore 2
+
+**Firmware version shown in the official app, if known:**
+
+**Computer and operating system:** Android 12
+
+**How you connected** (`--mac` or `--port`):
+
+**Probe output** (paste all of it):
+
+```
+PairFree report of a paired device it does not list
+Paste this whole report into a new issue at
+https://github.com/Omega-Destroyer/PairFree/issues to help find out why, or to ask for the model.
+It holds no serial number or full address.
+
+Bluetooth name:  SoundCore 2
+Address:         E8:09:59:XX:XX:XX
+Android class:   audio/video (0x0404)
+Type:            classic
+Its services:    00000000-0000-1000-8000-00805f9b34fb, 00000000-0000-1000-8000-00805f9b34fb, 0000110b-0000-1000-8000-00805f9b34fb, 0000110e-0000-1000-8000-00805f9b34fb, 0000111e-0000-1000-8000-00805f9b34fb
+Why not listed:  taken for soundcore, but PairFree cannot control this one
+App:             PairFree 0.24.2
+Phone:           Xiaomi Redmi Note 9 Pro, Android 12 (API 31)
+```
+
+**Anything you tried with `--set`, and what happened:**
+

@@ -6859,7 +6859,7 @@
           "what": "Opens BluetoothLEDevice.FromBluetoothAddressAsync, an LE call."
         },
         {
-          "path": "desktop/linux/src/linuxX64Main/kotlin/LinuxGatt.kt",
+          "path": "desktop/linux/src/linuxMain/kotlin/LinuxGatt.kt",
           "what": "BlueZ D-Bus: services of the device object, whichever bearer resolved them."
         },
         {
@@ -10277,8 +10277,8 @@
       "models": [
         "Redmi Buds 3 Pro"
       ],
-      "what": "Issue #470 (2026-12-21): the Redmi Buds 3 Pro lists the Airoha SPP service (`00000000-0000-0000-0099-aabbccddeeff`) and LE, so it may belong to Xiaomi's Airoha route, which PairFree's Xiaomi session may not take. | 2026-12-22: PairFree already lists the Redmi Buds 3 Pro by name (data/xiaomi/research/models.json, status 'inferred': cross-checked with public names, not read from the app) with the FD2D serial route; the report's services show Airoha's 0099 serial service and LE service 32bf2fe6, with no FD2D or AF00, so that route has nothing to open on this pair.",
-      "needs": "Read what the Xiaomi Earbuds app does for the Redmi Buds 3 Pro (its product catalogue is server side: check the app's Airoha or other routes by name) before choosing a route; until then the model is listed without a working route.",
+      "what": "Issue #470 (2026-12-21): the Redmi Buds 3 Pro lists the Airoha SPP service (`00000000-0000-0000-0099-aabbccddeeff`) and LE, so it may belong to Xiaomi's Airoha route, which PairFree's Xiaomi session may not take. | 2026-12-22: PairFree already lists the Redmi Buds 3 Pro by name (data/xiaomi/research/models.json, status 'inferred': cross-checked with public names, not read from the app) with the FD2D serial route; the report's services show Airoha's 0099 serial service and LE service 32bf2fe6, with no FD2D or AF00, so that route has nothing to open on this pair. | 2026-12-24: the report is from 0.24.2, before PairFree had Xiaomi support (0.31.0), so PairFree has never tried to connect to this pair; calling it a separate Airoha route was not established. Read: the Xiaomi Earbuds app 1.39.0 holds Airoha code for its USB dongle only (usb/dongle/AirohaDongleDevice.java); Gadgetbridge (02d33e3, AGPL, facts only) opens the Redmi Buds 3 Pro on FD2D with the same FE DC BA frames PairFree uses. The reporter reads firmware 1.0.9.9 with a third-party app, My Buds M8.",
+      "needs": "A connection report from 0.32.0 or newer (asked 2026-12-24). If it fails: the My Buds M8 APK in the Reference APKs folder, to read which channel it opens.",
       "reported": "triage 2026-12-22",
       "brand": "xiaomi"
     },
@@ -10425,7 +10425,8 @@
           "pattern": "RequestDfuThread",
           "expect": "some"
         }
-      ]
+      ],
+      "rule": "firmware"
     },
     {
       "id": "tozo-neck-posture-verdict",
@@ -10454,7 +10455,8 @@
           "expect": "some"
         }
       ],
-      "reported": "research pull request #300, brand build 2026-12-23"
+      "reported": "research pull request #300, brand build 2026-12-23",
+      "rule": "server authentication"
     },
     {
       "id": "tozo-case-relay",
@@ -10621,9 +10623,9 @@
       ],
       "evidence": [
         {
-          "root": "android/core/src/main/kotlin",
-          "glob": "Xiaomi.*\\.kt$",
-          "pattern": "0000fd2d|FD2D",
+          "root": "data/xiaomi",
+          "glob": "^commands\\.json$",
+          "pattern": "0000fd2d",
           "expect": "some"
         }
       ]
@@ -10694,7 +10696,7 @@
           "what": "the standing decision on speakers (owner, 2026-10-30): held as future work"
         },
         {
-          "path": "issue #489's report",
+          "path": "data/soundcore/reports/soundcore_2_issue489.txt",
           "what": "the listed services are 110b, 110e, 111e and two null UUIDs: no Soundcore vendor service, so nothing to open a channel on even if speakers were built"
         }
       ],

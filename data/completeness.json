@@ -10635,8 +10635,8 @@
         "HONOR Earbuds A",
         "HONOR Earbuds A Pro (PAK-B10)"
       ],
-      "status": "open",
-      "what": "2026-12-23 (discussion #485: HONOR Earbuds A, PairFree 0.31.0, classic and LE, services 1101, 110b, 110e, 111e; issue #496: HONOR Earbuds A Pro, model code PAK-B10, HONOR ELN2-W29, Android 16): not listed, 'no brand recognised from its name or services'. The name has the word HONOR only, and the services that show (#485) are the standard ones plus 1101, no Huawei serial service and none of the 66666666 or 8a482a08 services the HONOR Earbuds X9 lists. #496's body says a report is attached but holds none, so the A Pro's services are not known. Honor earbuds sold under Huawei's stack speak its protocol (Earbuds 3 Pro, issue #443; X9, issue #462), but nothing shows that the A and A Pro do, and the app for them (HONOR AI Space) is not among the reference APKs, so no entry was added to `names` in data/identify.json: it would take them for Huawei earbuds without a source. 2026-12-24 (#496): the A Pro's report arrived: services 1101, 110b, 110e, 111e, fd9a, 66666666-... and 8a482a08-..., the HONOR Earbuds X9's set plus fd9a, so a read-only entry as for the X9 is possible.",
+      "status": "needs-report",
+      "what": "2026-12-23 (discussion #485: HONOR Earbuds A, PairFree 0.31.0, classic and LE, services 1101, 110b, 110e, 111e; issue #496: HONOR Earbuds A Pro, model code PAK-B10, HONOR ELN2-W29, Android 16): not listed, 'no brand recognised from its name or services'. The name has the word HONOR only, and the services that show (#485) are the standard ones plus 1101, no Huawei serial service and none of the 66666666 or 8a482a08 services the HONOR Earbuds X9 lists. #496's body says a report is attached but holds none, so the A Pro's services are not known. Honor earbuds sold under Huawei's stack speak its protocol (Earbuds 3 Pro, issue #443; X9, issue #462), but nothing shows that the A and A Pro do, and the app for them (HONOR AI Space) is not among the reference APKs, so no entry was added to `names` in data/identify.json: it would take them for Huawei earbuds without a source. 2026-12-24 (#496): the A Pro's report arrived: services 1101, 110b, 110e, 111e, fd9a, 66666666-... and 8a482a08-..., the HONOR Earbuds X9's set plus fd9a, so a read-only entry as for the X9 is possible. 2026-12-24: the A Pro is listed read only (as the X9). The A (#485) shows only standard services and 1101; its report is still needed.",
       "reported": "discussion #485 and issue #496, 2026-12-23",
       "needs": "The device report pasted as text for the A Pro (the Copy device report button on the connect screen's Missing your earbuds? card; the attachment did not come through), and the HONOR AI Space APK (all splits) in the Reference APKs folder, or a recording of HONOR AI Space with the earbuds made with PairFree's Record from the official app.",
       "read": [
@@ -10664,8 +10664,8 @@
       "models": [
         "JBL Wave Beam 2 (20FE, AB1562E)"
       ],
-      "status": "open",
-      "what": "2026-12-23 (issue #317, 0.24.2): after the relay fix the other earbud's charge shows 'sometimes', and always after the earbud is put in the case and taken out again. The saved report (data/jbl/reports/20FE_Wave_Beam_2_0.24.2.txt) has race.0d01.battery 00 00 64, so the relay answers when it is asked. What was read 2026-12-24 (JblSession lines 136, 408, 1194-1207, 1247-1252, 1429): the relay read is built only while partnerDst is known; the destination is asked again (RELAY_DST) only while partnerDst is null, and it is never cleared when the other earbud leaves, so after the earbud is put in the case and out again the old destination may be used (or the answer may carry a different one); whether that explains 'sometimes' is not checked, and nothing was found yet that asks again. To settle by reading JblSession's reconnect path and JBL 5.37.10's MmiStageTwsGetBatteryRelay (when it asks the destination and the battery again) and building the same.",
+      "status": "built",
+      "what": "2026-12-23 (issue #317, 0.24.2): after the relay fix the other earbud's charge shows 'sometimes', and always after the earbud is put in the case and taken out again. The saved report (data/jbl/reports/20FE_Wave_Beam_2_0.24.2.txt) has race.0d01.battery 00 00 64, so the relay answers when it is asked. What was read 2026-12-24 (JblSession lines 136, 408, 1194-1207, 1247-1252, 1429): the relay read is built only while partnerDst is known; the destination is asked again (RELAY_DST) only while partnerDst is null, and it is never cleared when the other earbud leaves, so after the earbud is put in the case and out again the old destination may be used (or the answer may carry a different one); whether that explains 'sometimes' is not checked, and nothing was found yet that asks again. To settle by reading JblSession's reconnect path and JBL 5.37.10's MmiStageTwsGetBatteryRelay (when it asks the destination and the battery again) and building the same. Fixed 2026-12-24: the AB1562's relay destination is asked again each battery round and the battery is read through a new one at once. Not tried on the earbuds.",
       "reported": "issue #317, 2026-12-23"
     },
     {
@@ -10958,31 +10958,31 @@
     },
     {
       "id": "soundpeats-adaptive-volume-row-unlabelled",
-      "status": "open",
+      "status": "built",
       "brand": "soundpeats",
       "models": [
         "SOUNDPEATS POP Clip2"
       ],
-      "what": "Bug, #501: data/soundpeats/rows.json has no words for sp_adaptive_volume, so the screen shows the raw key."
+      "what": "Bug, #501: data/soundpeats/rows.json has no words for sp_adaptive_volume, so the screen shows the raw key. Fixed 2026-12-24: the row has its label."
     },
     {
       "id": "soundpeats-effects-not-in-vendor-app",
-      "status": "open",
+      "status": "built",
       "brand": "soundpeats",
       "models": [
         "SOUNDPEATS POP Clip2",
         "TRUEFREE Clip C10"
       ],
-      "what": "#501: Movie mode duplicates Spatial audio on the POP Clip2; Adaptive volume is not in the app; Personalized volume on the Clip C10 switches itself back off. To check against SOUNDPEATS' app."
+      "what": "#501: Movie mode duplicates Spatial audio on the POP Clip2; Adaptive volume is not in the app; Personalized volume on the Clip C10 switches itself back off. To check against SOUNDPEATS' app. Built 2026-12-24: settings follow the model's feature list from SOUNDPEATS' server (the list its app uses); the Clip C10, which has none, hides Personalized volume on the report's word. To be confirmed by the reporter."
     },
     {
       "id": "soundpeats-noise-gesture-on-non-anc-models",
-      "status": "open",
+      "status": "built",
       "brand": "soundpeats",
       "models": [
         "models without noise cancelling"
       ],
-      "what": "Bug, #501: the Noise control touch action is offered on models without noise cancelling; after setting it the SOUNDPEATS app crashes (reporter). The app's code has not been read for this."
+      "what": "Bug, #501: the Noise control touch action is offered on models without noise cancelling; after setting it the SOUNDPEATS app crashes (reporter). The app's code has not been read for this. Fixed 2026-12-24: the action is offered only where the earbuds answer the noise mode read."
     },
     {
       "id": "tozo-a1-no-answer-over-le",

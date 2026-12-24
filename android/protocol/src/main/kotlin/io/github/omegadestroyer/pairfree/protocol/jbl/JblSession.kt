@@ -405,6 +405,8 @@ public class JblSession(initial: JblModel) {
         if (model.family == JblModel.Family.AIROHA) {
             // Noise control and more wait for the chip's name: asked again until it answers (issue #1, rows gone but Speak to chat).
             if (chip == null) add(RacePacket.nvRead(JblRace.NV_CHIP_NAME, RACE_NV_LENGTH))
+            // The AB1562's relay destination changes when the other earbud goes into its case and comes back (issue #317), so it is asked again each round.
+            if (chip == RaceChip.AB1562 && model.form != Form.HEADPHONES) add(RacePacket(JblRace.RELAY_DST))
             addAll(raceBatteries())
             addAll(startEqRead())
             return@buildList
@@ -1245,9 +1247,10 @@ public class JblSession(initial: JblModel) {
         if (p.type == JblRace.TYPE_COMMAND || p.type == JblRace.TYPE_COMMAND_NO_RESPONSE) return
         // Whichever read asked, the answer names the other earbud's destination; the relayed battery's answer is never a flow's.
         if (p.id == JblRace.RELAY_DST && p.status == 0) {
-            val first = partnerDst == null
+            val before = partnerDst
             partnerDst = partnerOf(p.payload)
-            if (first && chip == RaceChip.AB1562) batteryRelay()?.let { outbox += it }
+            // A destination that is new or has changed: the other earbud's battery is read through it at once.
+            if (chip == RaceChip.AB1562 && !before.contentEquals(partnerDst)) batteryRelay()?.let { outbox += it }
         }
         if (p.id == JblRace.RELAY && relayedBattery(p)) return
         // The case's pages as Harman's own `A4` reply, kept apart for the device report (the case's address blanked): which pages the case lists beyond the 17 of the 0081 struct (issue #1).

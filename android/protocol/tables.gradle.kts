@@ -132,6 +132,8 @@ abstract class GenerateTables : DefaultTask() {
         out.appendLine()
         out.appendLine("/** Every model in data/soundpeats/devices.json. Use [Models] to look one up. */")
         out.appendLine("internal val MODEL_TABLE: List<Model> = listOf(")
+        // The feature codes that make SOUNDPEATS' app show each command's setting.
+        val featureCodes = commands.mapNotNull { c -> (c["feature_codes"] as List<*>?)?.let { c.getValue("id") as String to it } }.toMap()
         fun num(v: Any?) = (v as Number).toDouble().toString()
         // Each model's EQ is built in a function of its own: in one initializer they pass the JVM's 64 KB method limit.
         val eqFunctions = StringBuilder()
@@ -172,7 +174,12 @@ abstract class GenerateTables : DefaultTask() {
                 }
                 ", noiseModes = noiseModes(\"$modes\")"
             }
-            out.appendLine("    Model(${str(d["firmware_code"])}, $names, ${str(d["family"])}, $excludes, $either, $eq, $confirmed, $keepsAnc, fastPair = ${d["fast_pair"]}$noise, touchInverted = ${d["touch_disable_inverted"] == true}),")
+            // A setting is hidden when the model's feature list is known and names none of its codes, or a report showed the app has no such control (`not_offered`).
+            val listed = featuresJson?.get("features") as List<*>?
+            val hiddenIds = (if (listed == null) emptyList() else featureCodes.filterValues { codes -> codes.none { it in listed } }.keys.toList()) +
+                (d["not_offered"] as List<*>? ?: emptyList<Any>()).map { it as String }
+            val hidden = if (hiddenIds.isEmpty()) "" else ", hidden = " + hiddenIds.distinct().joinToString(", ", "setOf(", ")") { "Command.${it.uppercase()}" }
+            out.appendLine("    Model(${str(d["firmware_code"])}, $names, ${str(d["family"])}, $excludes, $either, $eq, $confirmed, $keepsAnc, fastPair = ${d["fast_pair"]}$noise$hidden, touchInverted = ${d["touch_disable_inverted"] == true}),")
         }
         out.appendLine(")")
         out.appendLine()

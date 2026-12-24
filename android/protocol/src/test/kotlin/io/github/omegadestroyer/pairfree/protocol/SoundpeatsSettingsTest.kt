@@ -107,4 +107,16 @@ class SoundpeatsSettingsTest {
     fun theCodecInUseIsInTheKeptSet() {
         assertTrue(Command.PHONE_CODEC in SoundpeatsSettings.stateCommands)
     }
+
+    /** Issue #501: the POP Clip2 answers movie mode and adaptive volume, but SOUNDPEATS' list for it names neither; and it has no noise control. */
+    @Test
+    fun aModelShowsOnlyTheSettingsItsFeatureListNames() {
+        val clip2 = Models.find("S19", null)!!
+        val state = EarbudState(mapOf(Command.MOVIE_MODE to Value.Switch(false), Command.SPATIAL_AUDIO to Value.Switch(false), Command.ADAPTIVE_VOLUME to Value.Switch(false)))
+        val keys = SoundpeatsSettings.groups(state, clip2).flatMap { it.settings }.map { it.key }
+        assertEquals(listOf("sp_spatial_audio"), keys)
+        val anc = CustomKeys.ACTIONS.entries.single { it.value == "anc_cycle" }.key
+        assertTrue(anc !in SoundpeatsSettings.touchActions(state, null))
+        assertTrue(anc in SoundpeatsSettings.touchActions(state, anc))
+    }
 }

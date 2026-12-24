@@ -6,6 +6,7 @@
   ],
   "complete": true,
   "titles": {
+    "sp_adaptive_volume": "setting_adaptive_volume",
     "sp_anc_env_adaptive": "setting_anc_env_adaptive",
     "sp_dolby": "setting_dolby",
     "sp_dolby_mode": "setting_sp_dolby_mode",

@@ -140,6 +140,12 @@
     {"name": "Walker's AirPods Pro", "brand": "APPLE", "note": "a person named Walker: their AirPods stay Apple's"},
     {"name": "Walker's Galaxy Buds2", "brand": "SAMSUNG", "note": "a person named Walker"},
     {
+      "name": "HONOR Earbuds A Pro",
+      "brand": "HUAWEI",
+      "uuids": ["00001101-0000-1000-8000-00805f9b34fb", "66666666-6666-6666-6666-666666666666", "8a482a08-5507-42ac-b673-a88df48b3fc7"],
+      "note": "issue #496: the X9's services plus fd9a; read only"
+    },
+    {
       "name": "HONOR Earbuds X9",
       "brand": "HUAWEI",
       "uuids": ["00001101-0000-1000-8000-00805f9b34fb", "66666666-6666-6666-6666-666666666666", "8a482a08-5507-42ac-b673-a88df48b3fc7"],

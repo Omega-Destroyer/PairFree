@@ -52,6 +52,13 @@ class JblRaceTest {
         assertTrue(answered.batteryRequests().none { it.hex() == read })
     }
 
+    /** Issue #317: the other earbud goes into the case and comes back, and its relay destination is asked again. */
+    @Test
+    fun theAb1562AsksForTheRelayDestinationEachRound() {
+        val s = session("JBL REFLECT MINI NC", "AB1562E")
+        assertTrue(s.batteryRequests().any { it.hex() == RacePacket(JblRace.RELAY_DST).hex() })
+    }
+
     @Test
     fun theAirohaModelsAreKnown() {
         val buds3 = model("JBL Live Buds 3")

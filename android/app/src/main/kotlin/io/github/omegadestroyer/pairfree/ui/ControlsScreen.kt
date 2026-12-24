@@ -28,8 +28,8 @@ import io.github.omegadestroyer.pairfree.R
 import io.github.omegadestroyer.pairfree.brands.Brands
 import io.github.omegadestroyer.pairfree.brands.Controls
 import io.github.omegadestroyer.pairfree.bluetooth.Paired
+import io.github.omegadestroyer.pairfree.protocol.SoundpeatsSettings
 import io.github.omegadestroyer.pairfree.protocol.Command
-import io.github.omegadestroyer.pairfree.protocol.CustomKeys
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
 import io.github.omegadestroyer.pairfree.protocol.Model
 import io.github.omegadestroyer.pairfree.protocol.SettingGroup
@@ -124,7 +124,7 @@ internal fun ControlsScreen(
     editing?.let { (kind, number) ->
         PickerDialog(
             title = stringResource(R.string.pick_action, gestureName(kind), sideName(side)),
-            options = CustomKeys.ACTIONS.keys.sorted(),
+            options = SoundpeatsSettings.touchActions(state, keys[number]),
             selected = keys[number],
             label = { actionName(it) },
             onPick = { actions.set(Command.CUSTOM_KEYS, number, it) },

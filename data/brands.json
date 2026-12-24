@@ -156,7 +156,7 @@
   },
   "huawei": {
     "maker": "HUAWEI",
-    "name": "Huawei and Honor",
+    "name": "Huawei",
     "class": "Huawei",
     "page": "docs/devices/huawei.md",
     "slug": "huawei",

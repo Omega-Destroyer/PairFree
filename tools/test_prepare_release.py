@@ -38,6 +38,11 @@ class PrepareRelease(unittest.TestCase):
             finally:
                 pr.ROOT = old_root
 
+    def test_notes_list_only_the_newly_tried_models(self):
+        before = [("A", 5, "One, Two"), ("B", 3, "\u2014")]
+        now = [("A", 5, "One, Three, Two"), ("B", 3, "\u2014"), ("C", 1, "Four")]
+        self.assertEqual([("A", "Three"), ("C", "Four")], pr.newly_tried(before, now))
+
     def test_dry_run_changes_nothing(self):
         before = pr.GRADLE.read_bytes()
         pr.main(["moondrop", "--dry-run", "--drafts", str(Path(tempfile.gettempdir()) / "pf-drafts-test")])

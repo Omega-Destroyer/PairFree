@@ -49,11 +49,37 @@ def rewrite(path, pairs, dry):
         path.write_bytes(text.replace("\n", nl).encode("utf-8"))
 
 
-def tried_models():
+def tried_models(text=None):
     """The README's brand table: brand, number of models, models tried on real earbuds."""
-    text = (ROOT / "README.md").read_text(encoding="utf-8")
+    if text is None:
+        text = (ROOT / "README.md").read_text(encoding="utf-8")
     rows = re.findall(r"^\| \[([^\]]+)\]\([^)]+\) \| (\d+) \| ([^|]+) \|$", text, re.M)
     return [(b, int(n), t.strip()) for b, n, t in rows]
+
+
+def newly_tried(before, now):
+    """Per brand, the models tried now that were not in the last release's table. The full list is in the README, so the notes carry only these."""
+    had = {b: set(t.split(", ")) for b, _, t in before}
+    out = []
+    for brand, _, tried in now:
+        new = [m for m in tried.split(", ") if m not in had.get(brand, set()) and m not in ("\u2014", "-")]
+        if new:
+            out.append((brand, ", ".join(new)))
+    return out
+
+
+def readme_at_last_tag():
+    span = last_tag_range()
+    if span == "HEAD":
+        return ""
+    return subprocess.run(["git", "show", span.split("..")[0] + ":README.md"], cwd=ROOT, capture_output=True, encoding="utf-8").stdout
+
+
+def download_table(v):
+    base = f"https://github.com/Omega-Destroyer/PairFree/releases/download/v{v}/"
+    rows = [("Android", f"PairFree-{v}.apk"), ("Windows", "PairFree.exe"),
+            ("Linux, AppImage (nothing to install)", f"PairFree-{v}-linux-x86_64.AppImage"), ("Linux, tarball", f"PairFree-{v}-linux-x86_64.tar.gz")]
+    return ["| For | Download |", "|---|---|"] + [f"| {p} | [{f}]({base}{f}) |" for p, f in rows] + ["", "The other files are signatures and update data that the apps use themselves."]
 
 
 def last_tag_range():
@@ -69,11 +95,13 @@ def merges():
 def drafts(brand, version, issues, pr):
     v = ".".join(map(str, version))
     name = next((b for b, _, _ in tried_models() if b.lower().replace(" ", "") .startswith(brand.lower()[:4])), brand)
-    notes = [f"## PairFree {v}", "", f"{name} support: the app's controls for its products, built from the vendor's own app and the research that came with it. It has not been tried on any device yet, so the pages say so.", "",
+    notes = [f"## PairFree {v}", "", *download_table(v), "", f"{name} support: the app's controls for its products, built from the vendor's own app and the research that came with it. It has not been tried on any device yet, so the pages say so.", "",
              "### Changes since the last release", ""]
     notes += [f"- {m}" for m in merges()] or ["- (no merges since the last tag)"]
-    notes += ["", "### Tried on real earbuds", ""]
-    notes += [f"- {b}: {t}" for b, n, t in tried_models() if t not in ("—", "-")]
+    new = newly_tried(tried_models(readme_at_last_tag()), tried_models())
+    if new:
+        notes += ["", "### Newly tried on real earbuds", ""]
+        notes += [f"- {b}: {t}" for b, t in new]
     notes += ["", "### Files", "", f"`PairFree-{v}.apk`, the Windows and Linux builds (the Linux tarball and AppImage), SHA-256: (filled in when the release is built)", ""]
     replies = []
     if pr:

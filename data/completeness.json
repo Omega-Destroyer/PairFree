@@ -11159,7 +11159,7 @@
       "id": "epos-firmware-update",
       "brand": "epos",
       "status": "blocked",
-      "rule": "firmware update",
+      "rule": "firmware",
       "models": [
         "ADAPT 660",
         "ADAPT 660 AMC",
@@ -11171,7 +11171,7 @@
       "read": [
         {
           "path": "E:/Builds/research/epos-2026-12-24/jadx/out/sources/B1/q.java",
-          "what": "The update steps."
+          "what": "The app's firmware update steps (capabilities, connect, process data), which PairFree never sends."
         }
       ],
       "evidence": [

@@ -25,7 +25,7 @@ The screens, the device drawings and the widget follow the look you choose:
 
 <p><img src="https://omega-destroyer.github.io/PairFree/screenshots/look-studio-light.png" width="250" alt="The Studio Light look"> <img src="https://omega-destroyer.github.io/PairFree/screenshots/look-material-you.png" width="250" alt="The Material You look"> <img src="https://omega-destroyer.github.io/PairFree/screenshots/look-sketchbook.png" width="250" alt="The Sketchbook look"></p>
 
-It covers 1491 models from 29 brands. Pick yours:
+It covers 1529 models from 31 brands. Pick yours:
 
 - [Open-source SOUNDPEATS app (a PeatsAudio alternative)](https://omega-destroyer.github.io/PairFree/open-source-soundpeats-app/): 88 SOUNDPEATS models
 - [Open-source Soundcore app (for Anker Soundcore earbuds)](https://omega-destroyer.github.io/PairFree/open-source-soundcore-app/): 83 Soundcore models
@@ -47,7 +47,7 @@ It covers 1491 models from 29 brands. Pick yours:
 - [Open-source Dell Audio app alternative](https://omega-destroyer.github.io/PairFree/open-source-dell-app/): 9 Dell Audio models
 - [Open-source Fairbuds app alternative](https://omega-destroyer.github.io/PairFree/open-source-fairbuds-app/): 5 Fairphone models
 - [Open-source Moondrop app alternative](https://omega-destroyer.github.io/PairFree/open-source-moondrop-app/): 80 Moondrop models
-- [Open-source HUAWEI AI Life alternative for FreeBuds](https://omega-destroyer.github.io/PairFree/open-source-huawei-app/): 54 Huawei and Honor models
+- [Open-source HUAWEI AI Life alternative for FreeBuds](https://omega-destroyer.github.io/PairFree/open-source-huawei-app/): 55 Huawei and Honor models
 - [HeyMelody and realme Link alternative for earbuds](https://omega-destroyer.github.io/PairFree/open-source-oneplus-app/): 119 OnePlus, OPPO and realme models
 - [Open-source Alice AI alternative](https://omega-destroyer.github.io/PairFree/open-source-yandex-app/): 1 Yandex models
 - [Open-source Beyerdynamic app alternative](https://omega-destroyer.github.io/PairFree/open-source-beyerdynamic-app/): 22 Beyerdynamic models
@@ -56,6 +56,8 @@ It covers 1491 models from 29 brands. Pick yours:
 - [Open-source KZ Audio alternative](https://omega-destroyer.github.io/PairFree/open-source-kz-app/): 2 KZ models
 - [Open-source Xiaomi Earbuds alternative](https://omega-destroyer.github.io/PairFree/open-source-xiaomi-app/): 36 Xiaomi models
 - [Open-source TOZO Tech alternative](https://omega-destroyer.github.io/PairFree/open-source-tozo-app/): 189 TOZO models
+- [Open-source Walker's Link alternative](https://omega-destroyer.github.io/PairFree/open-source-walkers-app/): 15 Walker's models
+- [Open-source EPOS Connect alternative](https://omega-destroyer.github.io/PairFree/open-source-epos-app/): 22 EPOS models
 
 ## What it controls
 

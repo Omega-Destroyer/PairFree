@@ -29,7 +29,7 @@ PairFree for Linux is the same program, drawn with GTK 4 and a system-tray icon.
 
 ## SOUNDPEATS models
 
-PairFree knows 88 SOUNDPEATS models. Models that have been tried on real earbuds: Air4 Pro, Air5 Pro+, C30, Clip1, H3, POP Clip2, T3 Pro, TRUEFREE Clip C10.
+PairFree knows 88 SOUNDPEATS models. Models that have been tried on real earbuds: Air4 Pro, Air5 Pro+, Aura Nebula, C30, Clip1, H3, POP Clip2, T3 Pro, TRUEFREE Clip C10.
 
 SOUNDPEATS earbuds are the project's origin: the owner's H3 and Air5 Pro+ are tested in every feature, and users' reports cover the C30 and the TRUEFREE Clip C10.
 
@@ -38,7 +38,7 @@ If your model is not marked as tried, a device report from you adds it: see [how
 ## What works on each SOUNDPEATS model
 
 <div style="overflow-x:auto">
-88 models in SOUNDPEATS' model list, 8 with a device report and 78 with their equalizer (untested on the models without a report). Some models have more than one firmware code: PairFree tells them apart by the code the earbuds report.
+88 models in SOUNDPEATS' model list, 9 with a device report and 78 with their equalizer (untested on the models without a report). Some models have more than one firmware code: PairFree tells them apart by the code the earbuds report.
 
 ✅ works with PairFree on this model. — the model does not have it, or PairFree does not offer it there. A model without a device report can still be used: PairFree shows whatever the earbuds answer, but nobody has reported what that is yet.
 
@@ -62,7 +62,7 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <tr><td>Air6 Pro</td><td>S32</td><td>Qualcomm</td><td colspan="15"><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Needs a device report</a></td><td><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#record-from-the-official-app">Needs a recording</a></td></tr>
 <tr><td>AirClip</td><td>S11</td><td>Bluetrum</td><td colspan="15"><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Needs a device report</a></td><td>✅</td></tr>
 <tr><td>Arc</td><td>S9</td><td>Bluetrum</td><td colspan="15"><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Needs a device report</a></td><td>✅</td></tr>
-<tr><td>Aura Nebula</td><td>S30</td><td>Qualcomm</td><td colspan="15"><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Needs a device report</a></td><td>✅</td></tr>
+<tr><td>Aura Nebula</td><td><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/data/soundpeats/reports/S30_0.4.3.txt">S30</a></td><td>Qualcomm</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>—</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>—</td><td>✅</td></tr>
 <tr><td>Breezy</td><td>ZKLXBREEZY</td><td>Bluetrum</td><td colspan="15"><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Needs a device report</a></td><td>✅</td></tr>
 <tr><td>C30</td><td>S15</td><td>Bluetrum</td><td colspan="15"><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Needs a device report</a></td><td>✅</td></tr>
 <tr><td>C30</td><td><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/data/soundpeats/reports/S22_0.7.5.txt">S22</a></td><td>Bluetrum</td><td>✅</td><td>✅</td><td>—</td><td>✅</td><td>✅</td><td>✅</td><td>—</td><td>✅</td><td>✅</td><td>—</td><td>✅</td><td>—</td><td>✅</td><td>✅</td><td>—</td><td>✅</td></tr>
@@ -181,6 +181,8 @@ PairFree controls earbuds of other brands too:
 - [KZ](https://omega-destroyer.github.io/PairFree/open-source-kz-app/)
 - [Xiaomi](https://omega-destroyer.github.io/PairFree/open-source-xiaomi-app/)
 - [TOZO](https://omega-destroyer.github.io/PairFree/open-source-tozo-app/)
+- [Walker's](https://omega-destroyer.github.io/PairFree/open-source-walkers-app/)
+- [EPOS](https://omega-destroyer.github.io/PairFree/open-source-epos-app/)
 
 ---
 

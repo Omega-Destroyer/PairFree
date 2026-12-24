@@ -109,7 +109,9 @@ publishes a release). From a fresh clone of the tag, in the Linux build image (a
 2. `tools/check_glibc.py` on the extracted bundle (`--appimage-extract`, then `--max 2.35`), `ldd` on the extracted program, and a start under Xvfb
    and in a minimal Ubuntu 22.04 container.
 3. `python tools/release_signing.py sign PairFree-X.Y.Z-linux-x86_64.AppImage --private <release key>`, then `... verify` on the same file.
-4. Upload the AppImage, its `.sig`, `.zsync`, the SBOM (`.cdx.json`) and `THIRD-PARTY.md` to the release, and add their SHA-256 to the notes.
+4. Upload the AppImage, its `.sig` and `.zsync` to the release, and add the AppImage's SHA-256 to the notes. The SBOM (`.cdx.json`) and `THIRD-PARTY.md` are
+   not uploaded: the AppImage carries the bundled packages' licence files itself, and the release's file list stays short.
+5. The notes start with a download table: one link each for Android, Windows, the Linux AppImage and the Linux tarball.
 
 The ARM64 AppImage (`--arch aarch64`, target `linuxArm64`) is not part of the checklist: Kotlin/Native's Linux ARM64 link has not been shown to work
 here (issue #388), so build it only on an ARM64 machine, and say in the notes that it is untried. `PAIRFREE_UPDATE_REPOSITORY=owner/name` overrides the

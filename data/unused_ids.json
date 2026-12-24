@@ -1168,5 +1168,22 @@
     "TozoCommands.SET_DSP_ANC_FF_MIC_GAIN": "blocked: factory tuning of the noise cancelling microphones that no screen of the app calls (only the SDK's Parser and Controller list them) and that could change the cancelling the earbuds were tuned with; checked: TOZO Tech 5.5.2 (jadx), com.tozo.ble.repository.TOZOBleControlImpl and its callers in com.woertec.tozo (2026-12-21), a search of every class under com.woertec.tozo for the ANC mic gain commands finds none",
     "TozoCommands.SET_DEVICE_POWER_ONOFF": "blocked: only the speakers' function table has it (FunctionSupportHelp.isSupportShutdown is true for the marks 6F, 81, 96, B60D, C60D, D20D and DA0D, all speakers) and speakers are held back (owner, 2026-10-30); checked: TOZO Tech 5.5.2 (jadx), com.tozo.ble.repository.TOZOBleControlImpl and its callers in com.woertec.tozo (2026-12-21), SettingsViewModel and SetUp2Activity, whose power-off item is gated by isSupportShutdown",
     "TozoCommands.SET_DSP_EQ_RESET": "blocked: the app defines the reset in HomeViewModel.setEQReset and no screen calls it; the earbuds keep their own EQ curve and PairFree writes the whole curve (a flat preset is the reset); checked: TOZO Tech 5.5.2 (jadx), com.tozo.ble.repository.TOZOBleControlImpl and its callers in com.woertec.tozo (2026-12-21), a search of every caller of setEQReset under com.woertec"
+  },
+  "walkers": {
+    "WalkersCommands.AWDEV_01": "blocked: not a setting: the SDK reads firmware this way at connect only to set capability flags the app never reads; checked: DevObjHA.init_command (the flags) and AWHAService.getFirmwareVersion, whose 0D read PairFree uses",
+    "WalkersCommands.AWDSP_06": "blocked: the app has no control for it: the equalizer's standalone switch has no caller; checked: AWHAService.getEQCustom and setEQCustom and AWHAViewModel, which never call them",
+    "WalkersCommands.AWHA_1B": "blocked: the app has no control for it: the function key table only sets capability flags the app never reads, and no screen remaps keys; checked: DevObjHA.init_command and FeatureLayoutKt",
+    "WalkersCommands.BT_01": "blocked: not a setting: the earbuds' own Bluetooth LE address, which PairFree does not read; checked: ABViewModel.handleResponsePacket (the address is only shown)",
+    "WalkersCommands.GAIA_020A": "blocked: the app has no control for it: ambient mute is in the SDK with no caller; checked: MainGaiaManager.setAmbientMute and every caller of it",
+    "WalkersCommands.GAIA_0214": "blocked: the app has no control for it: no screen offers an equalizer on a GAIA model; checked: EqualizerGaiaManager (no caller) and FeatureLayoutKt",
+    "WalkersCommands.GAIA_021F": "blocked: not a setting: sent once at connect as feature discovery and nothing reads the answer; checked: MainGaiaManager.getSupportedFeatures and its acknowledgement handlers",
+    "WalkersCommands.GAIA_0294": "blocked: not a setting: the equalizer preset read is sent as feature discovery only and no screen shows it; checked: MainGaiaManager.getSupportedFeatures, receiveGetEQControlACK and FeatureLayoutKt",
+    "WalkersCommands.GAIA_02A4": "blocked: not a setting: sent once at connect as feature discovery and nothing reads the answer; checked: MainGaiaManager.getSupportedFeatures and its acknowledgement handlers",
+    "WalkersCommands.GAIA_02A5": "blocked: not a setting: sent once at connect as feature discovery and nothing reads the answer; checked: MainGaiaManager.getSupportedFeatures and its acknowledgement handlers",
+    "WalkersCommands.GAIA_0300": "blocked: not a setting: the GAIA API version, which no screen shows; checked: MainGaiaManager",
+    "WalkersCommands.GAIA_0301": "blocked: not a setting: the signal strength the app polls, which no screen shows; checked: MainGaiaManager and GaiaViewModel",
+    "WalkersCommands.GAIA_4001": "blocked: the app registers only the charger event, whose handler does nothing, so PairFree registers none; checked: GaiaViewModel.onFeaturesDiscovered and MainGaiaManager's event handler",
+    "WalkersCommands.GAIA_4002": "blocked: PairFree registers no event, so it has none to cancel; checked: MainGaiaManager.getNotifications",
+    "WalkersCommands.WALKIE_FA": "blocked: the app defines the volume-scale read for these muffs and never sends it, and has no volume control for them; checked: WTDataPacket.maxVolumePacket and WalkieTalkieViewModel"
   }
 }

@@ -554,6 +554,7 @@ object Brands {
             KzSpec,
             XiaomiSpec,
             TozoSpec,
+            WalkersSpec,
         )
     }
 

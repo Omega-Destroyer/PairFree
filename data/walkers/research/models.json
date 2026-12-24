@@ -1,0 +1,381 @@
+{
+  "models": [
+    {
+      "name": "Razor",
+      "kind": "headphones",
+      "bluetooth_names": [
+        "Digital Razor BT 2.0",
+        "Digital Razor BT 2.0(BLE)"
+      ],
+      "product_ids": [],
+      "product_id_source": "the app identifies a product by its Bluetooth names only; no product id is read or listed",
+      "chip": "unknown",
+      "features": [
+        "battery",
+        "ambient volume",
+        "listening mode",
+        "auto off"
+      ],
+      "app_id": "RazorMuff",
+      "name_guesses": [],
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): data/models/Devices.java static block and fromName/fromBLEName",
+        "Walker's Link 6.0.4 (com.gsm.walkers2): ui/devices/feature/FeatureLayoutKt (conditions checked in smali)"
+      ],
+      "status": "read"
+    },
+    {
+      "name": "Razor (version 2)",
+      "kind": "headphones",
+      "bluetooth_names": [
+        "Digital BT Muff v2",
+        "Digital BT Muff v2(BLE)"
+      ],
+      "product_ids": [],
+      "product_id_source": "the app identifies a product by its Bluetooth names only; no product id is read or listed",
+      "chip": "unknown",
+      "features": [
+        "battery",
+        "ambient volume",
+        "listening mode",
+        "auto off"
+      ],
+      "app_id": "RazorMuffV2",
+      "name_guesses": [],
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): data/models/Devices.java static block and fromName/fromBLEName",
+        "Walker's Link 6.0.4 (com.gsm.walkers2): ui/devices/feature/FeatureLayoutKt (conditions checked in smali)"
+      ],
+      "status": "read"
+    },
+    {
+      "name": "Firemax BT",
+      "kind": "headphones",
+      "bluetooth_names": [
+        "Firemax Digital BT 2.0",
+        "Firemax Digital BT 2.0(BLE)"
+      ],
+      "product_ids": [],
+      "product_id_source": "the app identifies a product by its Bluetooth names only; no product id is read or listed",
+      "chip": "unknown",
+      "features": [
+        "battery",
+        "ambient volume",
+        "listening mode",
+        "auto off"
+      ],
+      "app_id": "FiremaxMuff",
+      "name_guesses": [],
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): data/models/Devices.java static block and fromName/fromBLEName",
+        "Walker's Link 6.0.4 (com.gsm.walkers2): ui/devices/feature/FeatureLayoutKt (conditions checked in smali)"
+      ],
+      "status": "read"
+    },
+    {
+      "name": "Recon BT",
+      "kind": "headphones",
+      "bluetooth_names": [
+        "Recon Digital BT 2.0",
+        "Recon Digital BT 2.0(BLE)"
+      ],
+      "product_ids": [],
+      "product_id_source": "the app identifies a product by its Bluetooth names only; no product id is read or listed",
+      "chip": "unknown",
+      "features": [
+        "battery",
+        "ambient volume",
+        "listening mode",
+        "auto off"
+      ],
+      "app_id": "ReconBT",
+      "name_guesses": [
+        "Recon BT 2.0"
+      ],
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): data/models/Devices.java static block and fromName/fromBLEName",
+        "Walker's Link 6.0.4 (com.gsm.walkers2): ui/devices/feature/FeatureLayoutKt (conditions checked in smali)"
+      ],
+      "status": "read"
+    },
+    {
+      "name": "XCel",
+      "kind": "headphones",
+      "bluetooth_names": [
+        "Xcel Digital BT 2.0",
+        "Xcel Digital BT 2.0_BLE"
+      ],
+      "product_ids": [],
+      "product_id_source": "the app identifies a product by its Bluetooth names only; no product id is read or listed",
+      "chip": "unknown",
+      "features": [
+        "battery",
+        "ambient volume",
+        "listening mode",
+        "auto off"
+      ],
+      "app_id": "XcelMuff",
+      "name_guesses": [],
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): data/models/Devices.java static block and fromName/fromBLEName",
+        "Walker's Link 6.0.4 (com.gsm.walkers2): ui/devices/feature/FeatureLayoutKt (conditions checked in smali)"
+      ],
+      "status": "read"
+    },
+    {
+      "name": "Razor WT",
+      "kind": "headphones",
+      "bluetooth_names": [
+        "Razor WT BT 2.0",
+        "Razor WT BT 2.0(BLE)"
+      ],
+      "product_ids": [],
+      "product_id_source": "the app identifies a product by its Bluetooth names only; no product id is read or listed",
+      "chip": "unknown",
+      "features": [
+        "battery",
+        "active preset",
+        "main channel",
+        "sub channel",
+        "priority channel",
+        "vox"
+      ],
+      "app_id": "RazorWalkieTalkie",
+      "name_guesses": [],
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): data/models/Devices.java static block and fromName/fromBLEName",
+        "Walker's Link 6.0.4 (com.gsm.walkers2): ui/devices/feature/FeatureLayoutKt (conditions checked in smali)"
+      ],
+      "status": "read"
+    },
+    {
+      "name": "Recon WT",
+      "kind": "headphones",
+      "bluetooth_names": [
+        "Recon WT BT 2.0",
+        "Recon WT BT 2.0(BLE)"
+      ],
+      "product_ids": [],
+      "product_id_source": "the app identifies a product by its Bluetooth names only; no product id is read or listed",
+      "chip": "unknown",
+      "features": [
+        "battery",
+        "active preset",
+        "main channel",
+        "sub channel",
+        "priority channel",
+        "vox"
+      ],
+      "app_id": "ReconWalkieTalkie",
+      "name_guesses": [],
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): data/models/Devices.java static block and fromName/fromBLEName",
+        "Walker's Link 6.0.4 (com.gsm.walkers2): ui/devices/feature/FeatureLayoutKt (conditions checked in smali)"
+      ],
+      "status": "read"
+    },
+    {
+      "name": "Silencer BT (Isolator)",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "Silencer BT"
+      ],
+      "product_ids": [],
+      "product_id_source": "the app identifies a product by its Bluetooth names only; no product id is read or listed",
+      "chip": "CSR/Qualcomm (inferred: GAIA)",
+      "features": [
+        "battery",
+        "ambient volume",
+        "listening mode",
+        "auto off",
+        "ear balance"
+      ],
+      "app_id": "SilencerBt",
+      "name_guesses": [
+        "Isolator™",
+        "Isolator"
+      ],
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): data/models/Devices.java static block and fromName/fromBLEName",
+        "Walker's Link 6.0.4 (com.gsm.walkers2): ui/devices/feature/FeatureLayoutKt (conditions checked in smali)"
+      ],
+      "status": "read"
+    },
+    {
+      "name": "Silencer BT 2.0 (Restrictor)",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "Silencer BT 2.0"
+      ],
+      "product_ids": [],
+      "product_id_source": "the app identifies a product by its Bluetooth names only; no product id is read or listed",
+      "chip": "CSR/Qualcomm (inferred: GAIA)",
+      "features": [
+        "battery",
+        "ambient volume",
+        "listening mode",
+        "auto off",
+        "ear balance"
+      ],
+      "app_id": "SilencerBt2",
+      "name_guesses": [
+        "Restrictor™BT"
+      ],
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): data/models/Devices.java static block and fromName/fromBLEName",
+        "Walker's Link 6.0.4 (com.gsm.walkers2): ui/devices/feature/FeatureLayoutKt (conditions checked in smali)"
+      ],
+      "status": "read"
+    },
+    {
+      "name": "Razor XV 3.0",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "Razor XV 3.0"
+      ],
+      "product_ids": [],
+      "product_id_source": "the app identifies a product by its Bluetooth names only; no product id is read or listed",
+      "chip": "CSR/Qualcomm (inferred: GAIA)",
+      "features": [
+        "battery",
+        "ambient volume",
+        "listening mode",
+        "auto off"
+      ],
+      "app_id": "Razor",
+      "name_guesses": [],
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): data/models/Devices.java static block and fromName/fromBLEName",
+        "Walker's Link 6.0.4 (com.gsm.walkers2): ui/devices/feature/FeatureLayoutKt (conditions checked in smali)"
+      ],
+      "status": "read"
+    },
+    {
+      "name": "ATACS",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "Walker's ATACS"
+      ],
+      "product_ids": [],
+      "product_id_source": "the app identifies a product by its Bluetooth names only; no product id is read or listed",
+      "chip": "CSR/Qualcomm (inferred: GAIA)",
+      "features": [
+        "battery",
+        "ambient volume",
+        "listening mode",
+        "auto off"
+      ],
+      "app_id": "Atacs",
+      "name_guesses": [
+        "Walkers ATACS"
+      ],
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): data/models/Devices.java static block and fromName/fromBLEName",
+        "Walker's Link 6.0.4 (com.gsm.walkers2): ui/devices/feature/FeatureLayoutKt (conditions checked in smali)"
+      ],
+      "status": "read"
+    },
+    {
+      "name": "Raptor",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "Raptor"
+      ],
+      "product_ids": [],
+      "product_id_source": "the app identifies a product by its Bluetooth names only; no product id is read or listed",
+      "chip": "CSR/Qualcomm (inferred: GAIA)",
+      "features": [
+        "battery",
+        "ambient volume",
+        "auto off",
+        "listening mode (no card in the app; offered by the owner's decision)"
+      ],
+      "app_id": "Raptor",
+      "name_guesses": [],
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): data/models/Devices.java static block and fromName/fromBLEName",
+        "Walker's Link 6.0.4 (com.gsm.walkers2): ui/devices/feature/FeatureLayoutKt (conditions checked in smali)"
+      ],
+      "status": "read"
+    },
+    {
+      "name": "Restrictor BT",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "Restrictor BT",
+        "Restrictor BT_BLE"
+      ],
+      "product_ids": [],
+      "product_id_source": "the app identifies a product by its Bluetooth names only; no product id is read or listed",
+      "chip": "CSR/Qualcomm (inferred: GAIA)",
+      "features": [
+        "battery",
+        "ambient volume",
+        "listening mode",
+        "auto off"
+      ],
+      "app_id": "Restrictor",
+      "name_guesses": [],
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): data/models/Devices.java static block and fromName/fromBLEName",
+        "Walker's Link 6.0.4 (com.gsm.walkers2): ui/devices/feature/FeatureLayoutKt (conditions checked in smali)"
+      ],
+      "status": "read"
+    },
+    {
+      "name": "Disrupter",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "Disrupter"
+      ],
+      "product_ids": [],
+      "product_id_source": "the app identifies a product by its Bluetooth names only; no product id is read or listed",
+      "chip": "AudioWise",
+      "features": [
+        "battery",
+        "ambient volume",
+        "ear balance",
+        "listening mode",
+        "listening focus",
+        "mode (max protection or life style)",
+        "noise cancelling",
+        "equalizer",
+        "preamp"
+      ],
+      "app_id": "Disrupter",
+      "name_guesses": [],
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): data/models/Devices.java static block and fromName/fromBLEName",
+        "Walker's Link 6.0.4 (com.gsm.walkers2): ui/devices/feature/FeatureLayoutKt (conditions checked in smali)"
+      ],
+      "status": "read"
+    },
+    {
+      "name": "Suppressor",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "Suppressor",
+        "Supressor",
+        "LE-Suppressor",
+        "LE-Supressor"
+      ],
+      "product_ids": [],
+      "product_id_source": "the app identifies a product by its Bluetooth names only; no product id is read or listed",
+      "chip": "Bluetrum",
+      "features": [
+        "battery",
+        "ambient volume",
+        "ear balance",
+        "listening mode",
+        "auto off"
+      ],
+      "app_id": "Suppressor",
+      "name_guesses": [],
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): data/models/Devices.java static block and fromName/fromBLEName",
+        "Walker's Link 6.0.4 (com.gsm.walkers2): ui/devices/feature/FeatureLayoutKt (conditions checked in smali)"
+      ],
+      "status": "read"
+    }
+  ]
+}

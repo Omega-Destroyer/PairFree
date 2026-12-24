@@ -282,9 +282,9 @@ private fun HomeScreen(
         // Battery for left, case and right: drawing, then a percentage and a bar, or one bar per step
         // for devices that report steps. Headphones and speakers show the whole product
         // and a case where the device reports one.
-        val wholeProduct = AppleModels.b2p(device.name) != null
+        val wholeProduct = AppleModels.b2p(device.name) != null || model?.wholeBattery == true
         val batteries = when (form) {
-            // Apple's Beats report one level for the whole product (docs/apple/B2P.md): not a left bud.
+            // Apple's Beats report one level for the whole product (docs/apple/B2P.md), and some earbuds for the pair ([Model.wholeBattery]): not a left bud.
             Form.EARBUDS -> if (wholeProduct) listOfNotNull(
                 Battery(R.string.earbuds_battery, state.battery(Command.BATTERY_LEFT), art.bud, mirrored = false)
                     .takeIf { state.supports(Command.BATTERY_LEFT) },

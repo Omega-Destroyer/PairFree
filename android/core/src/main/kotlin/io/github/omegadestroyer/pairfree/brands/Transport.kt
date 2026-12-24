@@ -79,6 +79,11 @@ class GattSpec(
     /** Write without a response (Sony's HPC characteristic: the app always asks for that type). */
     val writeNoResponse: Boolean = false,
     /**
+     * Write with the type the characteristic itself asks for, as an app that sets none does (Walker's muffs and Suppressor): without a response where the
+     * characteristic offers that, else with one. Android picks its default the same way; Linux's BlueZ picks by itself.
+     */
+    val writeByProperty: Boolean = false,
+    /**
      * A characteristic read once before subscribing whose first two bytes (big-endian) are how many bytes one write may hold; a frame longer than that goes out in
      * chunks, one write at a time (Sony's `WRITABLE_VALUE_LENGTH`, 17 until read).
      */

@@ -274,8 +274,8 @@
     {
       "id": "small-brands-2026-12-03",
       "brand": "all",
-      "what": "Tecsox TWS4 (#149), Kieslect Earbuds Open (#166), itel BudsAce New (#168), IMIKI MT2 (#194), SF-TWS-E067 (#196), UGREEN EchoBuds Plus WS222 (#197), G-TAB CLIP4 (#162), Mildstore T90 Pro (#302), A9 pro ANC (#284), Suppressor walker earbuds (#297): not brands PairFree has; their reports hold no vendor service of a brand PairFree knows. IMIKI MT2 follow-up (#194, 2026-12-09, solixx144): classic only, class 0x0404, services SPP, A2DP, AVRCP and HFP; no BLE advert seen; Jieli's own demo app (RCSP over the SPP channel, frames FE DC BA) got no answer, only flow-control credits, so it is not JieLi RCSP over SPP at least in that state. The official app (IMIKI Buds 1.0.11, com.yc.imikibuds, a smartwatch app with Jieli and Realtek modules, 32-bit only) crashed on the reporter's phone; reading its APK (not in the reference folder) would show which stack the MT2 uses.",
-      "reported": "issues #149 #162 #166 #168 #194 #196 #197 #284 #297 #302; issue #194 follow-up"
+      "what": "Tecsox TWS4 (#149), Kieslect Earbuds Open (#166), itel BudsAce New (#168), IMIKI MT2 (#194), SF-TWS-E067 (#196), UGREEN EchoBuds Plus WS222 (#197), G-TAB CLIP4 (#162), Mildstore T90 Pro (#302), A9 pro ANC (#284): not brands PairFree has; their reports hold no vendor service of a brand PairFree knows. IMIKI MT2 follow-up (#194, 2026-12-09, solixx144): classic only, class 0x0404, services SPP, A2DP, AVRCP and HFP; no BLE advert seen; Jieli's own demo app (RCSP over the SPP channel, frames FE DC BA) got no answer, only flow-control credits, so it is not JieLi RCSP over SPP at least in that state. The official app (IMIKI Buds 1.0.11, com.yc.imikibuds, a smartwatch app with Jieli and Realtek modules, 32-bit only) crashed on the reporter's phone; reading its APK (not in the reference folder) would show which stack the MT2 uses.",
+      "reported": "issues #149 #162 #166 #168 #194 #196 #197 #284 #302; issue #194 follow-up"
     },
     {
       "id": "apple-try-anyway-unlisted-phones",
@@ -462,6 +462,12 @@
       "brand": "huawei",
       "what": "HONOR Earbuds A and A Pro (PAK-B10): not listed; see the registry item honor-earbuds-a-a-pro-not-listed.",
       "reported": "discussion #485 and issue #496, 2026-12-23"
+    },
+    {
+      "id": "walkers-device-art",
+      "brand": "walkers",
+      "what": "Drawings of the Walker's muffs and earbuds: the screens show the generic drawings until they are traced from product pictures.",
+      "reported": "integration of the brand (2026-12-24)"
     }
   ]
 }

@@ -10728,6 +10728,233 @@
           "path": "data/soundpeats/devices.json"
         }
       ]
+    },
+    {
+      "id": "walkers-brand-build",
+      "brand": "walkers",
+      "models": [
+        "All Walker's products"
+      ],
+      "status": "built",
+      "what": "Walker's is a PairFree brand since 2026-12-24, read from the Walker's Link app 6.0.4: the five earmuffs (battery, ambient volume with the muff's own scale, Listening Mode, Auto Off), the two walkie-talkie muffs (battery, main, sub and priority channel, VOX and the app's phone-side channel presets), the six GAIA earbuds (battery, ambient volume, Ear Balance on the two Silencer models, Listening Mode, the Raptor's too, and Auto Off), the Disrupter (battery, ambient volume and balance, Listening Focus and Mode, Max Protection or Life Style with noise cancelling, the ten-band equalizer and preamp) and the Suppressor (battery, firmware, volume and balance, Listening Mode, Auto Off 2 and 4 hours). Nothing tried on any device. Held back or waiting: see walkers-hardware-confirmation, walkers-bluetooth-names, walkers-muff-volume-scale, walkers-suppressor-auto-off, walkers-server-flags, walkers-firmware-update and walkers-shotsync-bullseye-radio.",
+      "reported": "owner (2026-12-24)",
+      "needs": "Nothing.",
+      "read": [
+        {
+          "path": "docs/walkers/PROTOCOL.md",
+          "what": "Every family's frames, conversation and examples, from the app's classes named there."
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "walkers-hardware-confirmation",
+      "brand": "walkers",
+      "status": "needs-report",
+      "models": [
+        "All Walker's products"
+      ],
+      "what": "PairFree has not been tried on any Walker's product. Every row, write and name follows the app's code; for the Suppressor alone a contributor's recording of the vendor app (pull request #345) agrees with it. Also unconfirmed: whether the GAIA earbuds need the Bluetooth LE bond the app forces, whether the walkie-talkie muffs answer as the app parses them, and the five reply header bytes of the Disrupter.",
+      "needs": "A device report from the Device tab of any Walker's product, with a note of which settings did what on the device, and the connect screen's connection report when it is not found.",
+      "read": [
+        {
+          "path": "E:/Builds/research/walkers/clean/ui/viewModels/MuffViewModel.java",
+          "what": "The muffs' conversation: read, volume scale, writes of one field, no polling."
+        },
+        {
+          "path": "E:/Builds/research/walkers/clean/ui/viewModels/GaiaViewModel.java",
+          "what": "The GAIA earbuds' volume, battery and settings calls."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/walkers/clean/ui/viewModels",
+          "glob": "ViewModel\\.java$",
+          "pattern": "onBLEResponse|onNotify",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "walkers-bluetooth-names",
+      "brand": "walkers",
+      "status": "needs-report",
+      "models": [
+        "Silencer BT",
+        "Silencer BT 2.0",
+        "Restrictor BT",
+        "XCel",
+        "Recon BT",
+        "ATACS",
+        "Firemax BT"
+      ],
+      "what": "The app's code matches some names its own tutorials spell differently (Isolator for the Silencer BT, Restrictor™BT for the Silencer BT 2.0, WALKERS ATACS, RECON BT 2.0), and its Restrictor connect check compares the classic name with the LE name. PairFree accepts both spellings as guesses.",
+      "needs": "The names the phone's Bluetooth settings show for the product (its audio name and any name ending in (BLE)), with a connection report.",
+      "read": [
+        {
+          "path": "E:/Builds/research/walkers/clean/data/models/Devices.java",
+          "what": "The classic and LE names per product, compared exactly."
+        },
+        {
+          "path": "E:/Builds/research/walkers/clean/manager/bluetooth/WalkersDeviceValidator.java",
+          "what": "How the app takes a scanned or paired device."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/walkers/clean/data/models",
+          "glob": "Devices\\.java$",
+          "pattern": "Silencer BT",
+          "expect": "some"
+        },
+        {
+          "root": "E:/Builds/research/walkers/clean/data/models",
+          "glob": "Devices\\.java$",
+          "pattern": "Restrictor BT_BLE",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "walkers-muff-volume-scale",
+      "brand": "walkers",
+      "status": "needs-report",
+      "models": [
+        "Razor",
+        "Razor (version 2)",
+        "Firemax BT",
+        "Recon BT",
+        "XCel"
+      ],
+      "what": "Which muffs answer the volume-scale read with AF and so have 15 steps, and whether a 10-step muff's raw range is 0 to 10 or 1 to 11. The app clamps the written byte to 0..10, so its two top slider places send the same; PairFree offers 0 to 9.",
+      "needs": "A muff's device report after moving its volume with its own buttons to the lowest and highest step.",
+      "read": [
+        {
+          "path": "E:/Builds/research/walkers/clean/helpers/muffs/MuffVolume.java",
+          "what": "The shown value is the wire value less one, clamped to 0..10 or 0..15."
+        },
+        {
+          "path": "E:/Builds/research/walkers/clean/helpers/muffs/MuffDataPacket.java",
+          "what": "The scale read is command FA and the notice command AF."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/walkers/clean/helpers/muffs",
+          "glob": "MuffVolume\\.java$",
+          "pattern": "getRangedValue",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "walkers-suppressor-auto-off",
+      "brand": "walkers",
+      "status": "needs-report",
+      "models": [
+        "Suppressor"
+      ],
+      "what": "The app writes the Suppressor's Auto Off as one byte of minutes, so 6 hours (360) and Off (65535) are sent as 0x68 and 0xFF and read back as Off. The reply is two bytes; in @Speedy-Cuber's recording (pull request #345) the earbuds held 0x0C68 after the app's one-byte 6 hours, so the one byte does not set it. PairFree offers 2 and 4 hours only (4 hours reads back as 240 in the recording) and shows the other values. No app sends two bytes, so PairFree does not either.",
+      "needs": "A recording of any version of the Walker's Link app that sets 6 hours, then Off, on a Suppressor and reads the value back as that.",
+      "read": [
+        {
+          "path": "E:/Builds/research/walkers/clean/helpers/abLibrary/ABSleepMode.java",
+          "what": "The values 120, 240, 360 and 65535; only the low byte is written and only the first read."
+        },
+        {
+          "path": "E:/Builds/research/walkers/clean/ui/viewModels/ABViewModel.java",
+          "what": "The set and get of command 02."
+        },
+        {
+          "path": "docs/walkers/PROTOCOL.md",
+          "what": "Section 7, the frames recorded with a real Suppressor: the two-byte reply and the value held after a 6 hours write."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/walkers/clean/helpers/abLibrary",
+          "glob": "ABSleepMode\\.java$",
+          "pattern": "360",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "walkers-server-flags",
+      "brand": "walkers",
+      "status": "blocked",
+      "rule": "server authentication",
+      "models": [
+        "Suppressor",
+        "Disrupter"
+      ],
+      "what": "The app's four remote feature flags (the Suppressor's among them) and its remote equalizer preset list come from Flagsmith and Firebase with the app's own keys. PairFree builds the Suppressor without the flag (owner, 2026-12-24) and uses the presets bundled in the app.",
+      "read": [
+        {
+          "path": "E:/Builds/research/walkers/clean/helpers/utilities/FeatureFlags.java",
+          "what": "The four flags and their bundled defaults, all off."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/walkers/clean/helpers/utilities",
+          "glob": "FeatureFlags\\.java$",
+          "pattern": "suppressor",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "walkers-firmware-update",
+      "brand": "walkers",
+      "status": "blocked",
+      "rule": "firmware",
+      "models": [
+        "Disrupter",
+        "Suppressor",
+        "GAIA earbuds"
+      ],
+      "what": "The app's firmware update for the Disrupter and Suppressor (developer mode) and the GAIA upgrade commands it sends at connect (0640, 0642, 0641) are never built.",
+      "read": [
+        {
+          "path": "E:/Builds/research/walkers/clean/manager/gaia/MainGaiaManager.java",
+          "what": "Its feature discovery includes the upgrade commands."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/walkers/clean/libraries/gaia",
+          "glob": "GAIA\\.java$",
+          "pattern": "UPGRADE|VM_UPGRADE|0x0640|1600",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "walkers-shotsync-bullseye-radio",
+      "brand": "walkers",
+      "status": "blocked",
+      "rule": "decision the owner has reserved",
+      "models": [
+        "Shotsync",
+        "Bullseye cameras",
+        "Walkie-talkie radio"
+      ],
+      "what": "Left out by the owner (2026-12-24): the Shotsync shot counter wristband, the Bullseye Wi-Fi target cameras and the walkie-talkie radio functions. Only the walkie-talkie muffs' headset controls are built.",
+      "read": [
+        {
+          "path": "E:/Builds/research/walkers/clean/ui/viewModels/ShotsyncViewModel.java",
+          "what": "The wristband's counter over Bluetooth LE; no audio."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/walkers/clean/ui/viewModels",
+          "glob": "ShotsyncViewModel\\.java$",
+          "pattern": "Shotsync",
+          "expect": "some"
+        }
+      ]
     }
   ]
 }

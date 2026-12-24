@@ -1,5 +1,5 @@
 {
-  "_about": "How PairFree tells which brand a paired device is, before it connects (docs/DESIGN.md, Finding the earbuds). In order: a service only that brand's devices list (each brand's own code holds its services); else a whole word (or a phrase of whole words, such as Redmi Buds) of the name in brand_words, for exactly one brand; else the name is exactly one of a brand's model names (Sony's names hold no brand word, so its model names are matched as Sony matches them). A name that matches not_ours, or that two brands claim, is left out rather than guessed. The model comes from the earbuds once connected wherever their protocol reports it; the name only gives the first guess. names is the test corpus: real Bluetooth names (from issues, device reports and the brands' own model lists) with the brand each must give, null for devices that are not ours, and the model where the name decides it. Every detection bug gets an entry here.",
+  "_about": "How PairFree tells which brand a paired device is, before it connects (docs/DESIGN.md, Finding the earbuds). In order: a service only that brand's devices list (each brand's own code holds its services); else a whole word (or a phrase of whole words, such as Redmi Buds) of the name in brand_words, for exactly one brand; else the name is exactly one of a brand's model names (Sony's names hold no brand word, so its model names are matched as Sony matches them). A name that matches not_ours, or that two brands claim, is left out rather than guessed. The words of the brands in weak_brands are also people's names (Walker), so they count only when no other brand's word and no model name claims the device. The model comes from the earbuds once connected wherever their protocol reports it; the name only gives the first guess. names is the test corpus: real Bluetooth names (from issues, device reports and the brands' own model lists) with the brand each must give, null for devices that are not ours, and the model where the name decides it. Every detection bug gets an entry here.",
   "brand_words": {
     "SOUNDPEATS": [
       "SOUNDPEATS",
@@ -84,8 +84,10 @@
     "MOTOROLA": ["moto"],
     "KZ": ["KZ"],
     "XIAOMI": ["Redmi Buds", "Xiaomi Buds", "POCO Buds", "POCO Pods", "Xiaomi OpenWear"],
-    "TOZO": ["TOZO"]
+    "TOZO": ["TOZO"],
+    "WALKERS": ["Walker's", "Walkers"]
   },
+  "weak_brands": ["WALKERS"],
   "not_ours": [
     "Pixel Watch",
     "OnePlus Watch",
@@ -121,6 +123,22 @@
     "Pixel Fold"
   ],
   "names": [
+    {"name": "Digital Razor BT 2.0", "brand": "WALKERS", "model": "Razor", "note": "Walker's Link 6.0.4: the classic name the app matches"},
+    {"name": "Digital Razor BT 2.0(BLE)", "brand": "WALKERS", "model": "Razor"},
+    {"name": "Xcel Digital BT 2.0_BLE", "brand": "WALKERS", "model": "XCel"},
+    {"name": "XCEL Digital BT 2.0", "brand": "WALKERS", "model": "XCel", "note": "the spelling of the app's pairing tutorial"},
+    {"name": "Razor WT BT 2.0", "brand": "WALKERS", "model": "Razor WT"},
+    {"name": "Recon BT 2.0", "brand": "WALKERS", "model": "Recon BT", "note": "a guess from the app's tutorial; the app's code matches Recon Digital BT 2.0"},
+    {"name": "Isolator™", "brand": "WALKERS", "model": "Silencer BT (Isolator)", "note": "a guess from the app's tutorial; the code matches Silencer BT"},
+    {"name": "Restrictor™BT", "brand": "WALKERS", "model": "Silencer BT 2.0 (Restrictor)", "note": "a guess: the app's tutorial says the Silencer BT 2.0 shows as this"},
+    {"name": "Restrictor BT", "brand": "WALKERS", "model": "Restrictor BT"},
+    {"name": "Walker's ATACS", "brand": "WALKERS", "model": "ATACS"},
+    {"name": "Raptor", "brand": "WALKERS", "model": "Raptor"},
+    {"name": "Disrupter", "brand": "WALKERS", "model": "Disrupter"},
+    {"name": "Suppressor", "brand": "WALKERS", "model": "Suppressor"},
+    {"name": "LE-Suppressor", "brand": "WALKERS", "model": "Suppressor"},
+    {"name": "Walker's AirPods Pro", "brand": "APPLE", "note": "a person named Walker: their AirPods stay Apple's"},
+    {"name": "Walker's Galaxy Buds2", "brand": "SAMSUNG", "note": "a person named Walker"},
     {
       "name": "HONOR Earbuds X9",
       "brand": "HUAWEI",

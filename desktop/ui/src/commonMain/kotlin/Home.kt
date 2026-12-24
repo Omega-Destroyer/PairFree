@@ -60,7 +60,9 @@ internal class HomeScreen(
 
     private fun battery(): Widget? {
         val items = when (form) {
-            Form.EARBUDS -> listOfNotNull(
+            Form.EARBUDS -> if (model?.wholeBattery == true) listOfNotNull(
+                Battery(s.text("earbuds_battery"), state.battery(Command.BATTERY_LEFT), art.bud, false).takeIf { state.supports(Command.BATTERY_LEFT) },
+            ) else listOfNotNull(
                 Battery(s.text("left"), state.battery(Command.BATTERY_LEFT), art.bud, false).takeIf { state.supports(Command.BATTERY_LEFT) },
                 Battery(s.text("case_label"), state.battery(Command.BATTERY_CASE), art.case, false).takeIf { state.supports(Command.BATTERY_CASE) },
                 Battery(s.text("right"), state.battery(Command.BATTERY_RIGHT), art.bud, true).takeIf { state.supports(Command.BATTERY_RIGHT) },

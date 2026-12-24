@@ -162,6 +162,7 @@ A language is one file ([docs/TRANSLATING.md](docs/TRANSLATING.md)). Translators
 | [@YoannDev90](https://github.com/YoannDev90) | Motorola (research) | A research package for the Moto Buds app 2.001.01.24 ([pull request #292](https://github.com/Omega-Destroyer/PairFree/pull/292), merged): the starting point of the Motorola brand, which PairFree then checked and corrected against the app (differences in docs/UPSTREAM.md) |
 | [@YoannDev90](https://github.com/YoannDev90) | KZ (research) | A research package for the KZ Audio app 1.0.8 ([pull request #293](https://github.com/Omega-Destroyer/PairFree/pull/293), merged): the starting point of the KZ brand, which PairFree then checked and corrected against the app (differences in docs/UPSTREAM.md) |
 | [@YoannDev90](https://github.com/YoannDev90) | A research package for Xiaomi, Redmi and POCO earbuds (the product list, routing, frame vectors and hardware-capture findings; [pull request #296](https://github.com/Omega-Destroyer/PairFree/pull/296)) |
+| [@Speedy-Cuber](https://github.com/Speedy-Cuber) | Walker's Suppressor | The device report that asked for Walker's ([#297](https://github.com/Omega-Destroyer/PairFree/issues/297)) and a research package for the Walker's Link app with frames recorded between it and the earbuds ([pull request #345](https://github.com/Omega-Destroyer/PairFree/pull/345)): how the app writes to them, the Auto Off reply and the earbuds' own notifications |
 
 ## And the projects PairFree learns from
 

@@ -16,7 +16,7 @@ PairFree recognises the earbuds by the word TOZO in the Bluetooth name. The bran
 
 ## 3. Transport
 
-BLE GATT. The service is `00004d45-0000-1000-8000-00805f9b34fb` on the recorded product; the app does not name it but finds the two characteristics by a lowercase UUID containing `b611` (write without response) and `b612` (notify) in any service, which is what the channel does when the named service is absent. MTU 512. A frame longer than 170 bytes goes out in pieces of 170 with 300 ms between them (the Airoha equalizer's frame). The OTA characteristics `b511` and `b512` are never used. PairFree tries the earbuds' classic address on LE first and, where the system allows scanning, the address a scan by name finds.
+BLE GATT. The service is `00004d45-0000-1000-8000-00805f9b34fb` on the recorded product; the app does not name it but finds the two characteristics by a lowercase UUID containing `b611` (write without response) and `b612` (notify) in any service, which is what the channel does when the named service is absent. MTU 512. A frame longer than 170 bytes goes out in pieces of 170 with 300 ms between them (the Airoha equalizer's frame). The OTA characteristics `b511` and `b512` are never used. PairFree tries the earbuds' classic address on LE first. Where that does not open and the system allows scanning, it connects as the app does, to the device that sent the advert carrying the classic address (`BleScanner`'s `bleMac`, passed to `connectTozo`; issue #498), and only then to one a scan by name finds.
 
 ## 4. Frame
 

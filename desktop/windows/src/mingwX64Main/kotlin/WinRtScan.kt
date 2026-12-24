@@ -2,6 +2,7 @@
 
 package io.github.omegadestroyer.pairfree.windows
 
+import io.github.omegadestroyer.pairfree.brands.TozoSighting
 import io.github.omegadestroyer.pairfree.brands.LeTarget
 import io.github.omegadestroyer.pairfree.brands.QcyFound
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblAdvert
@@ -184,8 +185,9 @@ internal object LeScan {
      * The product mark of paired TOZO earbuds from their advert (docs/tozo/PROTOCOL.md section 2): the advert that carries the paired address. Earbuds that are
      * connected may not advertise, so the scan can end with nothing, as on Android; the session then works from the earbuds' answers.
      */
-    suspend fun findTozoMark(address: String, log: (String) -> Unit): String? {
+    suspend fun findTozoAdvert(address: String, log: (String) -> Unit): TozoSighting? {
         var mark: String? = null
+        var sender: String? = null
         var heard = 0
         scan(SCAN_MS, log) { a ->
             for ((company, data) in a.manufacturer) {
@@ -193,13 +195,14 @@ internal object LeScan {
                 heard++
                 if (advert.address.equals(address, ignoreCase = true)) {
                     mark = advert.mark
+                    sender = a.address
                     return@scan true
                 }
             }
             false
         }
         log(if (mark == null) "scan heard $heard TOZO adverts, none of this pair" else "scan read the product mark of this pair's advert")
-        return mark
+        return mark?.let { TozoSighting(it, WinLeTarget(sender!!)) }
     }
 
     /**

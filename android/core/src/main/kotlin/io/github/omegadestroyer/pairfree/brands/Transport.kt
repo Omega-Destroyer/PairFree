@@ -123,6 +123,9 @@ class QcyFound(val target: LeTarget, val advert: QcyAdvert)
 /** The local date and time as the system shows them; [weekday] is 0 for Sunday. */
 class LocalTime(val year: Int, val month: Int, val day: Int, val weekday: Int, val hour: Int, val minute: Int, val second: Int, val twentyFourHour: Boolean = true)
 
+/** A TOZO advert: the product's mark, and the sender, which is where the TOZO Tech app connects (its `bleMac`; the classic address is inside the advert). */
+class TozoSighting(val mark: String, val target: LeTarget)
+
 /**
  * The Bluetooth of the system PairFree runs on, as the brands open their channels through it ([BrandSpec.open]): Android's
  * in the app, and the desktop systems' in their platform modules. A brand's file decides which channel its earbuds
@@ -214,10 +217,10 @@ interface Transport {
     suspend fun findNamedLe(names: List<String>, address: String, log: (String) -> Unit): LeTarget?
 
     /**
-     * Scans for the advert of TOZO earbuds paired at [address] and returns its product mark (docs/tozo/PROTOCOL.md section 2), or null when none was heard or the system
-     * cannot scan; only the earbuds' own advert is read and nothing is kept. The desktop systems have none yet.
+     * Scans for the advert of TOZO earbuds paired at [address], which carries that address, and returns the product mark in it with the device that sent it
+     * (docs/tozo/PROTOCOL.md section 2), or null when none was heard or the system cannot scan. Nothing is kept.
      */
-    suspend fun findTozoMark(address: String, log: (String) -> Unit): String? = null
+    suspend fun findTozoAdvert(address: String, log: (String) -> Unit): TozoSighting? = null
 
     /**
      * Scans for the advert of the smart charging case of TOZO earbuds whose id byte is [id] (a batch of 09 to 0C; docs/tozo/PROTOCOL.md section 11) and returns the one

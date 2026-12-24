@@ -369,6 +369,17 @@ BRANDS = [
         ],
         notes="Walker's support is read from the Walker's Link app (6.0.4): the Razor, Firemax BT, Recon BT and XCel muffs, the walkie-talkie muffs, the Silencer BT, Silencer BT 2.0, Razor XV 3.0, ATACS, Raptor, Restrictor BT, Disrupter and Suppressor earbuds. The Shotsync wristband, the Bullseye cameras and the walkie-talkie radio are not covered, and firmware update and restore defaults are never sent. It has not been tried with PairFree on any product yet.",
     ),
+    dict(
+        slug="epos", page="epos", name="EPOS", app="EPOS Connect",
+        title="Open-source EPOS Connect alternative",
+        lead="PairFree is a free, open-source Android, Windows and Linux app that controls EPOS headsets and earbuds without the EPOS Connect app: no account, no internet access.",
+        does=[
+            "Battery and charging, noise cancelling, TalkThrough and their levels, on the models that have them.",
+            "Sound presets, the Director preset's boost, spatial, reverb and loudness settings, sidetone, call enhancement, the audio limiter and media mode.",
+            "Call and wear settings, voice prompts and their language, busylight, smart pause, two devices at once and auto power off.",
+        ],
+        notes="EPOS support is read from the EPOS Connect app (2.5.0): the ADAPT, IMPACT and MB 660 headsets, the ADAPT E1 earbuds and the C20 and C50. Speakerphones are not covered, and factory reset, pairing list changes and firmware update are never sent. It has not been tried with PairFree on any product yet.",
+    ),
 ]
 
 QUESTIONS = [

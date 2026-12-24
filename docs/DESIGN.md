@@ -550,6 +550,8 @@ PairFree decides the **brand** of each paired audio device first, then lets that
 4. Else the name is exactly one brand's model name (Sony's, whose names hold no brand word, as Sony matches them).
 5. Else a brand word that is also a person's name (`weak_brands`: "Walker's"), so that "Walker's AirPods" stays Apple's.
 
+One exception to step 2: EPOS' headsets open the same serial service as Sennheiser's Nautilus headphones (EPOS was Sennheiser's headset line), so a name of EPOS' (a model of its app, or the word EPOS) decides over that service, and "C20" or "C50" alone, which name no maker, are EPOS' only with it.
+
 Two brands claiming a device leave it out rather than guess. The **model** comes from the earbuds once
 connected wherever their protocol reports one (product ids, model ids, firmware codes); the name only gives the
 first guess. `names` in `data/identify.json` is the test corpus, and every detection bug gets an entry there;

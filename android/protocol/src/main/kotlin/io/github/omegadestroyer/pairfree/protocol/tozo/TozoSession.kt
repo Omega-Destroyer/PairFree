@@ -3,8 +3,14 @@ package io.github.omegadestroyer.pairfree.protocol.tozo
 import io.github.omegadestroyer.pairfree.protocol.BandEq
 import io.github.omegadestroyer.pairfree.protocol.BandEqReport
 import io.github.omegadestroyer.pairfree.protocol.Command
+import io.github.omegadestroyer.pairfree.protocol.EqBand
+import io.github.omegadestroyer.pairfree.protocol.EqBandTune
+import io.github.omegadestroyer.pairfree.protocol.EqTuning
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
 import io.github.omegadestroyer.pairfree.protocol.Fed
+import io.github.omegadestroyer.pairfree.protocol.FitResult
+import io.github.omegadestroyer.pairfree.protocol.FitSoundKind
+import io.github.omegadestroyer.pairfree.protocol.FitTest
 import io.github.omegadestroyer.pairfree.protocol.Pacing
 import io.github.omegadestroyer.pairfree.protocol.SessionTalk
 import io.github.omegadestroyer.pairfree.protocol.Setting
@@ -21,9 +27,25 @@ import kotlin.math.roundToInt
  * answered. Every message is a frame (or a piece of one); [allowed] is a closed list that never holds power off, the voice button's setting, the charging case's
  * writes, firmware or the equalizer's reset.
  */
-public class TozoSession(public val model: TozoModel?) : SessionTalk<ByteArray>(), BandEq {
+public class TozoSession(public val model: TozoModel?) : SessionTalk<ByteArray>(), BandEq, FitTest {
     private var current: EarbudState = EarbudState()
-    override val state: EarbudState get() = current
+    private var fit: FitResult? = null
+    override val state: EarbudState get() = current.copy(fit = fit, fitTest = hasFit, fitSound = hasFit, fitSoundKind = FitSoundKind.TOZO)
+    override val fitTest: FitTest? get() = if (hasFit) this else null
+
+    /** The ear fit test is a feature of the product's table (`fit`); an unknown product does not show it (the app's table names the products). */
+    private val hasFit: Boolean get() = has("fit")
+
+    /**
+     * The ear fit test (`EarFitTestActivity`): `102D` with the sound's length in seconds, then `102E`, while the phone plays its sound ([TozoFitSound]); the earbuds
+     * answer on `2027` with one byte for both earbuds or one each, 1 being a good fit. The app also measures the room's noise with the phone's microphone and sets the
+     * media volume to half first; PairFree asks for neither.
+     */
+    override fun startFitTest(): List<ByteArray>? {
+        if (!hasFit) return null
+        fit = null
+        return listOf(write(TozoCommands.SET_EAR_CANAL_FIT_TEST_PRE_START, TozoFitSound.SECONDS), write(TozoCommands.SET_EAR_CANAL_FIT_TEST_START))
+    }
     override val pacing: Pacing = Pacing(replyMs = 500L, gapMs = 30L)
 
     private val stream = TozoFrame.Stream()
@@ -42,6 +64,11 @@ public class TozoSession(public val model: TozoModel?) : SessionTalk<ByteArray>(
     private var voiceWake: Boolean? = null
     private var headCall: Boolean? = null
     private var ldac: Boolean? = null
+
+    /** The earbuds' neck monitoring (`002C`): whether it runs and its mode (the value 1, 5 or 10 of [NECK_MODES]); and the last head angle pushed, in 5 degree steps. */
+    private var neckOn: Boolean? = null
+    private var neckMode: Int? = null
+    private var headAngles: Pair<Int, Int>? = null
     private var touch: IntArray? = null
     private var touchRight: IntArray? = null
     private var eq10: List<Int>? = null
@@ -76,6 +103,7 @@ public class TozoSession(public val model: TozoModel?) : SessionTalk<ByteArray>(
         if (unknown || has("balance")) add(read(TozoCommands.GET_LR_SOUND_BALANCE))
         if (unknown || has("ai")) add(read(TozoCommands.GET_VOICE_WAKE_UP_ONOFF))
         if (unknown || has("gyroscope")) add(read(TozoCommands.GET_HEAD_ACTION_CONTROL))
+        if (has("cervical")) add(read(TozoCommands.GET_CERVICAL_SPINE_MONITORING_SETTING))
     }
 
     override fun poll(): List<ByteArray> = listOf(read(TozoCommands.GET_DEVICE_BATTERY_LEVEL))
@@ -111,6 +139,12 @@ public class TozoSession(public val model: TozoModel?) : SessionTalk<ByteArray>(
     }
 
     override fun takeOutbox(): List<ByteArray> = outbox.toList().also { outbox.clear() }
+
+    /**
+     * Tells the earbuds that the app holds the charging case's link ([TozoCaseSession]) or has lost it, as the app does once the case has answered and when its link fails
+     * (`SET_EARBUDS_FOR_CB_CONNECT_STATUS`, `FunctionScreenViewModel.cbMacAddressObserver`). The earbuds are not told anything else about the case.
+     */
+    public fun caseLinked(on: Boolean): List<ByteArray> = pieces(write(TozoCommands.SET_EARBUDS_FOR_CB_CONNECT_STATUS, if (on) 1 else 0))
 
     override fun takeReadBacks(): List<ByteArray> = readBacks.toList().also { readBacks.clear() }
 
@@ -176,6 +210,11 @@ public class TozoSession(public val model: TozoModel?) : SessionTalk<ByteArray>(
                 if (p.size < 2) return false
                 customLevel = fromRaw(u8(p, 1))
             }
+            TozoCommands.DEVICE_EAR_CANAL_FIT_STATUS -> {
+                if (p.isEmpty() || p.size > 2) return false
+                fun good(b: Byte) = if (b.toInt() == 1) FitResult.Fit.GOOD else FitResult.Fit.NOT_FIT
+                fit = FitResult(good(p[0]), good(p[p.size - 1]))
+            }
             TozoCommands.GET_DSP_BOOT_UP_ANC_MODE, TozoCommands.NOTIFY_ANC_CHANGE -> {
                 if (p.isEmpty()) return false
                 boot = u8(p, 0)
@@ -203,6 +242,22 @@ public class TozoSession(public val model: TozoModel?) : SessionTalk<ByteArray>(
             }
             TozoCommands.GET_WEAR_DETECTION_STATUS, TozoCommands.DEVICE_WEAR_STATE_CHANGE -> if (p.isEmpty() || le(p) > 1) return false else put(Command.IN_EAR_DETECTION, Value.Switch(le(p) == 1))
             TozoCommands.GET_1_TO_2_ONOFF, TozoCommands.NOTIFY_1_TO_2_ONOFF -> if (p.isEmpty() || le(p) > 1) return false else put(Command.MULTIPOINT, Value.Switch(le(p) == 1))
+            TozoCommands.GET_CERVICAL_SPINE_MONITORING_SETTING, TozoCommands.DEVICE_CERVICAL_SPINE_MONITORING_SETTING_CHANGE -> {
+                if (p.size < 3 || u8(p, 0) > 1 || (u8(p, 1) or (u8(p, 2) shl 8)) !in NECK_MODES.keys) return false
+                neckOn = u8(p, 0) == 1
+                neckMode = u8(p, 1) or (u8(p, 2) shl 8)
+                if (neckOn == false) headAngles = null
+            }
+            // The head angle the earbuds push while monitoring is on: the horizontal angle is 180 minus the first little-endian pair, the vertical angle the second minus 180
+            // (`NeckPostureViewModel`). Shown in 5 degree steps so that a push every few
+            // hundredths of a second does not redraw the screen each time.
+            TozoCommands.DEVICE_CERVICAL_SPINE_ANGLE_CHANGE -> {
+                if (p.size != 5 || neckOn != true) return false
+                fun step(v: Int) = (v.coerceIn(-90, 90) / 5.0).roundToInt() * 5
+                val now = step(180 - (u8(p, 0) or (u8(p, 1) shl 8))) to step((u8(p, 2) or (u8(p, 3) shl 8)) - 180)
+                if (now == headAngles) return false
+                headAngles = now
+            }
             TozoCommands.GET_LDAC_ONOFF, TozoCommands.NOTIFY_LDAC_ONOFF -> if (p.isEmpty() || le(p) > 1) return false else ldac = le(p) == 1
             TozoCommands.GET_SOUND_EFFECT_MODE, TozoCommands.DEVICE_SOUND_EFFECT_CHANGE -> {
                 if (p.isEmpty() || u8(p, 0) !in EFFECT_KEYS) return false
@@ -309,6 +364,20 @@ public class TozoSession(public val model: TozoModel?) : SessionTalk<ByteArray>(
                 balance = change.value
                 edit(write(TozoCommands.SET_LR_SOUND_BALANCE, change.value), TozoCommands.GET_LR_SOUND_BALANCE)
             }
+            key == K_NECK_MODE && change is SettingChange.Choice && has("cervical") -> {
+                val mode = NECK_MODES.entries.firstOrNull { it.value == change.option }?.key ?: return null
+                neckMode = mode
+                edit(write(TozoCommands.SET_CERVICAL_SPINE_MONITORING_SETTING, if (neckOn == true) 1 else 0, mode and 0xFF, mode shr 8), TozoCommands.GET_CERVICAL_SPINE_MONITORING_SETTING)
+            }
+            // The monitoring switch is the first byte of the same write as the mode: the app writes 1 when its neck posture screen starts monitoring and 0 when the user picks a mode.
+            key == K_NECK_ON && change is SettingChange.Toggle && has("cervical") -> {
+                val b = if (change.on) 1 else 0
+                val mode = neckMode ?: 1
+                neckOn = change.on
+                if (!change.on) headAngles = null
+                readBacks += read(TozoCommands.GET_CERVICAL_SPINE_MONITORING_SETTING)
+                pieces(write(TozoCommands.SET_CERVICAL_SPINE_MONITORING_SETTING, b, mode and 0xFF, mode shr 8))
+            }
             key == K_LDAC && change is SettingChange.Toggle -> {
                 ldac = change.on
                 edit(write(TozoCommands.SET_LDAC_ONOFF, if (change.on) 1 else 0), TozoCommands.GET_LDAC_ONOFF)
@@ -398,6 +467,11 @@ public class TozoSession(public val model: TozoModel?) : SessionTalk<ByteArray>(
                 ldac?.let { add(Setting.Toggle(K_LDAC, it)) }
                 voiceWake?.let { add(Setting.Toggle(K_WAKE, it)) }
                 headCall?.let { add(Setting.Toggle(K_HEAD_CALL, it)) }
+                if (has("cervical")) {
+                    neckMode?.let { add(Setting.Choice(K_NECK_MODE, NECK_MODES[it], NECK_MODES.values.toList())) }
+                    neckOn?.let { add(Setting.Toggle(K_NECK_ON, it)) }
+                    headAngles?.let { (h, v) -> add(Setting.Information(K_NECK_ANGLE, "$v° ↕  $h° ↔")) }
+                }
             }
             if (device.isNotEmpty()) add(SettingGroup("tozo_device", SettingTab.DEVICE, device))
             val keys = touchRows()
@@ -429,8 +503,8 @@ public class TozoSession(public val model: TozoModel?) : SessionTalk<ByteArray>(
 
     // ---- equalizer
 
-    /** The ten-band curve of the earbuds that take the senior (parametric) one: every model the app lists as version 3, and the earbuds that answer its read alone. */
-    private val readsSenior: Boolean get() = has("eq3") || (unknown && senior != null && eq10 == null)
+    /** The ten-band curve of the earbuds that take the senior (parametric) one: every model the app lists as version 3, and, where the model is not known, the earbuds that answer its read: an AeroSound6 Pro answered both `000b` (flat filler) and `0018` (its curve), PR #479's report. */
+    private val readsSenior: Boolean get() = has("eq3") || (unknown && senior != null)
     private val seniorEq: Boolean get() = readsSenior && !airoha
     private val presetOnly: Boolean get() = has("eq1")
 
@@ -453,7 +527,29 @@ public class TozoSession(public val model: TozoModel?) : SessionTalk<ByteArray>(
         val gains = (if (readsSenior) senior?.map { it[1] } else eq10) ?: return null
         if (gains.size != 10) return null
         val preset = eqPresetNames.firstOrNull { tenths(it) == gains }
-        return BandEqReport(preset, null, gains.map { it / 10.0 })
+        val tune = if (seniorEq && senior?.size == 10) senior!!.map { EqBandTune(it[0], it[2].toDouble()) } else null
+        return BandEqReport(preset, null, gains.map { it / 10.0 }, tune)
+    }
+
+    /**
+     * The senior curve's points: the app's screen moves each one's frequency over [TozoEq.SENIOR_GRID] and offers no Q (a new point gets 0 and the others keep what the earbuds
+     * reported), so the user tunes the frequency only and the Q byte goes back as it came (`SeniorEQView`, `HomeViewModel.compileArray`).
+     */
+    override val eqTuning: EqTuning? get() =
+        if (seniorEq && !presetOnly && hasEq()) EqTuning(minHz = TozoEq.SENIOR_GRID.first(), maxHz = TozoEq.SENIOR_GRID.last(), minQ = 0.0, maxQ = 255.0, qStep = 1.0, qFixed = true) else null
+
+    /** The senior curve's defaults are the app's: its base frequencies and a Q of 0 on every band (`DeviceValueContainer.base_q_senior`). */
+    override val eqBaseBands: List<EqBand> get() = if (seniorEq) TozoEq.BASE_HZ.map { EqBand(it, 0.0, 0.0) } else emptyList()
+
+    override val eqWritesBands: Boolean get() = seniorEq
+
+    override fun eqTunedFrames(gains: List<Double>, tune: List<EqBandTune>, preampDb: Int): List<ByteArray>? {
+        if (!seniorEq || presetOnly || gains.size != 10 || tune.size != 10 || preampDb != 0 || gains.any { !it.isFinite() }) return null
+        val tenths = gains.map { (it.coerceIn(-5.0, 5.0) * 2).roundToInt() * 5 }
+        val freqs = tune.map { TozoEq.snapToGrid(it.hz) }
+        val qs = tune.map { it.q.roundToInt().coerceIn(0, 255) }
+        senior = List(10) { intArrayOf(freqs[it], tenths[it], qs[it]) }
+        return edit(TozoFrame.encode(TozoCommands.SET_DSP_SENIOR_EQ_GAIN, TozoEq.senior(freqs, tenths, qs)), TozoCommands.GET_DSP_SENIOR_EQ_GAIN)
     }
 
     override fun eqPresetFrames(name: String): List<ByteArray>? = if (name in eqPresetNames) curve(tenths(name), keepBands = false) else null
@@ -498,6 +594,12 @@ public class TozoSession(public val model: TozoModel?) : SessionTalk<ByteArray>(
         public const val K_LDAC: String = "tozo_ldac"
         public const val K_WAKE: String = "tozo_voice_wake_up"
         public const val K_HEAD_CALL: String = "tozo_head_call"
+        public const val K_NECK_MODE: String = "tozo_neck_mode"
+        public const val K_NECK_ON: String = "tozo_neck_monitor"
+        public const val K_NECK_ANGLE: String = "tozo_neck_angle"
+
+        /** The neck monitoring's modes by the value the app writes for them (`CervicalSettingActivity`: Accurate 1, Smart 5, Power-Saving 10). */
+        private val NECK_MODES = mapOf(1 to "accurate", 5 to "smart", 10 to "power_saving")
         public const val K_CALIBRATE: String = "tozo_calibrate_head"
         public const val K_TOUCH: String = "tozo_touch_"
 
@@ -536,6 +638,7 @@ public class TozoSession(public val model: TozoModel?) : SessionTalk<ByteArray>(
             TozoCommands.GET_DSP_BOOT_UP_ANC_MODE, TozoCommands.GET_DEVICE_BUTTON_CONFIG, TozoCommands.GET_DSP_EQ_10_BAND_GAIN, TozoCommands.GET_DSP_SENIOR_EQ_GAIN,
             TozoCommands.GET_DSP_GAMING_MODE_ONOFF, TozoCommands.GET_WEAR_DETECTION_STATUS, TozoCommands.GET_1_TO_2_ONOFF, TozoCommands.GET_LDAC_ONOFF,
             TozoCommands.GET_SOUND_EFFECT_MODE, TozoCommands.GET_LR_SOUND_BALANCE, TozoCommands.GET_VOICE_WAKE_UP_ONOFF, TozoCommands.GET_HEAD_ACTION_CONTROL,
+            TozoCommands.GET_CERVICAL_SPINE_MONITORING_SETTING,
         )
 
         /**
@@ -543,7 +646,7 @@ public class TozoSession(public val model: TozoModel?) : SessionTalk<ByteArray>(
          * OTA characteristics (`b511`, `b512`) and the equalizer's reset (`100C`).
          */
         private val WRITES: Set<Int> = setOf(
-            TozoCommands.SET_DEVICE_BUTTON_CONFIG, TozoCommands.SET_DEVICE_ANC_ONOFF, TozoCommands.SET_DSP_HT_ONOFF, TozoCommands.SET_DSP_REDUCE_WIND_NOISE_ONOFF,
+            TozoCommands.SET_CERVICAL_SPINE_MONITORING_SETTING, TozoCommands.SET_EARBUDS_FOR_CB_CONNECT_STATUS, TozoCommands.SET_EAR_CANAL_FIT_TEST_PRE_START, TozoCommands.SET_EAR_CANAL_FIT_TEST_START, TozoCommands.SET_DEVICE_BUTTON_CONFIG, TozoCommands.SET_DEVICE_ANC_ONOFF, TozoCommands.SET_DSP_HT_ONOFF, TozoCommands.SET_DSP_REDUCE_WIND_NOISE_ONOFF,
             TozoCommands.SET_DSP_LEISURE_MODE_ONOFF, TozoCommands.SET_DSP_CUSTOM_ANC_ONOFF, TozoCommands.SET_DSP_CUSTOM_ANC_LEVEL, TozoCommands.SET_DSP_ADAPTIVE_MODE_ONOFF,
             TozoCommands.SET_DSP_BOOT_UP_ANC_MODE, TozoCommands.SET_DSP_EQ_10_BAND_GAIN, TozoCommands.SET_DSP_EQ_10_BAND_GAIN_FOR_AIROHA, TozoCommands.SET_DSP_SENIOR_EQ_GAIN, TozoCommands.SET_DSP_SENIOR_EQ_GAIN_FOR_AIROHA,
             TozoCommands.SET_DSP_GAMING_MODE_ONOFF, TozoCommands.SET_WEAR_DETECTION_STATUS, TozoCommands.SET_1_TO_2_ONOFF, TozoCommands.SET_LDAC_ONOFF,

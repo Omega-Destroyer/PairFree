@@ -2908,7 +2908,7 @@
     },
     {
       "name": "JBL Wave Beam 2",
-      "reports": ["data/jbl/reports/20FE_Wave_Beam_2_0.23.1.txt"],
+      "reports": ["data/jbl/reports/20FE_Wave_Beam_2_0.23.1.txt", "data/jbl/reports/20FE_Wave_Beam_2_0.24.2.txt"],
       "pids": ["20FE"],
       "kind": "earbuds",
       "connect": "BT",

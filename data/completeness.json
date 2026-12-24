@@ -4451,13 +4451,21 @@
         "Fairphone Earbuds (first edition)"
       ],
       "status": "needs-report",
-      "what": "A pair named 'Fairphone Earbuds' that lists Airoha's service 0099-AABBCCDDEEFF and the standard serial and headset services is not recognised ('no brand recognised from its name or services', issues #221 and #95, 0.23.0). The Fairbuds app 5.3.0 PairFree was read from lists three device types by Bluetooth name (Fairbuds, Fairbuds 2, Fairbuds XL) and no 'Fairphone Earbuds' (FairbudsModel.fromName matches those three exactly); searching the app's sources for that name found nothing. Whether this is a Fairbuds 2 under another Bluetooth name or another product, and which app controls it, is not known. | 2026-12-09 (issue #221): the reporter now says the box says 'Fairbuds' (Bluetooth name 'Fairphone Earbuds', a Fairphone FP4 on Android 15). The original Fairbuds speak QXW over BLE in PairFree's tables (docs/fairbuds/AGENTS.md), but the pair's services list Airoha's 0099-AABBCCDDEEFF, as the Fairbuds 2 does; so which of the two this is, is still not known and no names entry has been written.",
+      "what": "A pair named 'Fairphone Earbuds' that lists Airoha's service 0099-AABBCCDDEEFF and the standard serial and headset services is not recognised ('no brand recognised from its name or services', issues #221 and #95, 0.23.0). The Fairbuds app 5.3.0 PairFree was read from lists three device types by Bluetooth name (Fairbuds, Fairbuds 2, Fairbuds XL) and no 'Fairphone Earbuds' (FairbudsModel.fromName matches those three exactly); searching the app's sources for that name found nothing. Whether this is a Fairbuds 2 under another Bluetooth name or another product, and which app controls it, is not known. | 2026-12-09 (issue #221): the reporter now says the box says 'Fairbuds' (Bluetooth name 'Fairphone Earbuds', a Fairphone FP4 on Android 15). The original Fairbuds speak QXW over BLE in PairFree's tables (docs/fairbuds/AGENTS.md), but the pair's services list Airoha's 0099-AABBCCDDEEFF, as the Fairbuds 2 does; so which of the two this is, is still not known and no names entry has been written. | 2026-12-22 (issue #477, a second report from the same kind of pair on PairFree 0.24.2, listing 0099-AABBCCDDEEFF, SPP and the headset services): read how the Fairbuds app itself picks a product (`ProductMatcher.deviceTypeOf`): by service first (original Fairbuds 0000ff12, Fairbuds 2 the Airoha LE service 5052494d-..., XL the GAIA service 00001100-d102-...), but only when the Bluetooth name is empty or contains one of the three display names (`nameAllowsAFairphoneProduct`); the name 'Fairphone Earbuds' contains none, and the pair lists none of those three services, so the Fairphone app would not take it either. Closed #221 on 2026-12-21 saying they are supported; that was not shown for this name.",
       "reported": "issues #95 and #221, 2026-12-05",
-      "needs": "Which Fairphone app the user controls them with, what it calls the earbuds (Fairbuds or Fairbuds 2) on its home screen, and the model or hardware revision in its About screen; with PairFree's device report once it is named.",
+      "needs": "Which app the user controls them with (the Fairbuds app's own list would not take this name), and their Fairphone model number; a device report from PairFree 0.31.0 (it would show whether an LE side exists) once that is known. No names entry is written until the product is known (a guess could send another product's commands).",
       "read": [
         {
           "path": "E:/Builds/research/fairbuds-2026-11-20/vendor/sources/com/fairphone/fairsound/core/model/DeviceType.java",
           "what": "the app knows FAIRBUDS (\"Fairbuds\"), FAIRBUDS_XL and FAIRBUDS_2 only"
+        },
+        {
+          "path": "E:/Builds/research/fairbuds-2026-11-20/vendor/sources/com/fairphone/fairsound/core/bluetooth_api/model/ProductMatcher.java",
+          "what": "deviceTypeOf and nameAllowsAFairphoneProduct: a service match is accepted only with an empty name or one containing Fairbuds, Fairbuds 2 or Fairbuds XL"
+        },
+        {
+          "path": "E:/Builds/research/fairbuds-2026-11-20/vendor/sources/com/fairphone/fairsound/core/bluetooth_api/model/ServiceUuids.java",
+          "what": "TWS 0000ff12, GAIA 00001100-d102-11e1-9b23-00025b00a5a5, Airoha LE 5052494d-2dab-0341-6972-6f6861424c45: none is in the pair's service list"
         }
       ],
       "evidence": [
@@ -9309,6 +9317,15 @@
       "reported": "issue #428, 2026-12-17"
     },
     {
+      "id": "earfun-air-pro-4-in-ear-detection",
+      "brand": "earfun",
+      "models": [
+        "EarFun Air Pro 4 (TW600)"
+      ],
+      "status": "built",
+      "what": "In-ear detection on the Air Pro 4: data/earfun/devices.json had in_ear false for TW600 (EarFun's app DeviceType lists only the Air Pro 4+ and 5 with the in-ear setting), while EarFun's app on TW600 writes 0349 (00 on, 01 off) and Gadgetbridge's Air Pro 4 has the same single switch (0x0349 set, 0x034A read, reply byte 00 = on). Built: in_ear true with in_ear_kind detection on the Air Pro 4; EarfunSession reads GET_CHECK_EAR on connecting and shows one In-ear detection switch in the Device tab (ef_in_ear_detection), writing SET_CHECK_EAR 00 on or 01 off; the Air Pro 4+ and 5 keep their two bit toggles (in_ear_kind bits). Sources: docs/earfun/VIRTUAL_TESTING.md (Air Pro 4 capture, emulator_vectors.json 0349), docs/UPSTREAM.md (Gadgetbridge), docs/earfun/PROTOCOL.md section 4."
+    },
+    {
       "id": "jbl-endurance-peak-3-no-answer-over-le",
       "brand": "jbl",
       "models": [
@@ -9796,6 +9813,16 @@
       "rule": "decision the owner has reserved"
     },
     {
+      "id": "soundcore-a3116-power-off",
+      "brand": "soundcore",
+      "models": [
+        "A3116"
+      ],
+      "status": "built",
+      "what": "Built 2026-12-21 (not tried on a speaker): the Motion+'s power off: `01 85` with no body, shown on the Device tab as the Power group's confirmed Power off action, only where `a3116_power_off` is a feature (OpenSCQ30 a3116::packets::outbound::power_off).",
+      "reported": "OpenSCQ30 lists a3116_power_off for the A3116; read 2026-12-21"
+    },
+    {
       "id": "honor-earbuds-x9-features",
       "brand": "huawei",
       "models": [
@@ -9963,12 +9990,11 @@
     },
     {
       "id": "tozo-airoha-sdk-session",
-      "status": "open",
+      "status": "built",
       "models": [
         "TOZO products whose protocol is the chip type 1 (Airoha SDK)"
       ],
-      "what": "The products the server sends to the Airoha SDK stack (serial service 00000000-0000-0000-0099-AABBCCDDEEFF, HeadsetAirohaControl) are not built: their frames, commands and equalizer are in the app's SDK classes, which can be read and ported (PairFree has an Airoha RACE session for JBL and Skullcandy). Without the server's name table they could not be told from the unified products by name, but the serial service on the classic address can be probed.",
-      "needs": "Reading the app's HeadsetAirohaControl and the SDK Parser classes and building a Talk over RACE; the product routing needs the serial service probe.",
+      "what": "The products the server sends to the Airoha SDK stack (serial service 00000000-0000-0000-0099-AABBCCDDEEFF, HeadsetAirohaControl) are not built: their frames, commands and equalizer are in the app's SDK classes, which can be read and ported (PairFree has an Airoha RACE session for JBL and Skullcandy). Without the server's name table they could not be told from the unified products by name, but the serial service on the classic address can be probed. | 2026-12-23 read (TOZO 5.5.2, jadx at E:\\Builds\\research\\tozo-5.5.2\\out): HeadsetAirohaControl drives Airoha's own SDK (com.airoha.sdk, unobfuscated in the APK: AB155x/AB1562/AB1568/AB158x device controls) over the 0099 serial service, the same SDK PairFree already speaks for Skullcandy's SDK-alone models and JBL. What it uses: getDeviceInfo (which earbud is the agent: channel name contains LEFT), getBatteryInfo (master/slave levels), getTwsConnectStatus, getAncSetting/setAncSetting (TOZO filter 0 off, 1 ANC1 (5 when the gain is not 0), 2 pass-through 1, 3 ANC3, 4 ANC2; ordinals UI_ANC_FILTER OFF/ANC1/PassThrough1/ANC3/ANC2; gain through AncConvertAdapter AIROHA), getAllEQSettings/setEQSetting (category 101 custom, ten IIR bands of band type 2 with frequency, gain, Q, sample rate 44100; reset is setEQSetting(1, null)), getGestureStatus(255)/setGestureStatus (gesture ids 1,3,5,7 left and 2,4,6,8 right, Airoha action ids to TOZO's touch bytes by DataUtil.getTouchActionByteValue: 1 to 5, 2 to 6, 3 and 5 to 8, 6 to 2, 7 to 3, 8 to 1, 10 to 10, 100 to 7, 160 to 4, 209 (the firmware default) to FF, anything else 0), and TOZO's own host-data listener 'WOER' for 8-byte frames 05 5B|5D 04 00 00 09 10 <b> (b 00 both in, 01 partner out, 10 agent out, 11 both out; 5D variants are pushes) after the status request 05 5C 04 00 00 09 10 00, and disconnect frames. Firmware version comes from FOTA's requestDFUInfo (not sent). Which products take this stack is server data (blocked: getDeviceListV4 answers 4003 authentication failure to an unsigned request); PairFree must tell them by the serial service on the paired device's service list. Plan: TozoAirohaTalk over RACE reusing RacePacket/RaceParser, the chip read, JblAirohaGesture with an Airoha table and the PEQ writer; the ANC frames per chip as in docs/skullcandy section 9.7. | 2026-12-23: the server list was read by running the app in an emulator (no account): 25 products are on this stack, all AB1562 chips (NC2, NC2 Pro, NC7, NC7 Pro, NC9, NC9 Plus, NC9 Pro, NC9 Pro Max, T6, T6S, T10, T10S, T20), recorded in data/tozo/server_products.json; the stack is no longer a probe. | BUILT 2026-12-23 (stage 1): TozoAirohaTalk (batteries and the noise mode with the custom level, over a TozoSession's rows) and the open path (the stack from the mark, else the unified channel and then the serial service); tests in TozoAirohaTest and TozoOpenTest. | BUILT 2026-12-23 (stage 2): the touch buttons through the key map flow (JblAirohaGesture with Airoha's own ab1562 tables, TOZO's action mapping; TozoAirohaTest). | BUILT 2026-12-23 (stage 3): the ten-band equalizer through the SDK's PEQ flow (JblAirohaEq, library PEQ, category 101; reset as setEQSetting(1, null); the T10 and T6U curves in data/tozo/commands.json; TozoAirohaTest with simulated earbuds). Still open: the in-case status frames, firmware version. | 2026-12-23: the two parts left are their own items, tozo-airoha-case-status (not-applicable) and tozo-airoha-firmware-version (blocked).",
       "read": [
         {
           "path": "E:/Builds/research/tozo-5.5.2/out/sources/com/woertec/headset/sdk/controls/HeadsetAirohaControl.java",
@@ -9988,12 +10014,11 @@
     },
     {
       "id": "tozo-juxin-session",
-      "status": "open",
+      "status": "built",
       "models": [
         "TOZO products whose protocol is the chip type 2 (JuXin, 21 marks)"
       ],
-      "what": "The products on JuXin's own BLE service (faa0, faa1 and faa2) are not built: JuXinBlemanager holds battery, firmware, connection status, touch, the ten-band equalizer, game mode and Airoha equalizer opcodes (12/19 game mode, 14/15 battery, 17 info, 38/39 buttons, 41/42 equalizer, 66 hardware version, 70 to 75 noise control; 67 to 69 is the firmware update and is never sent). Leads are in docs/tozo/PROTOCOL.md section 10.",
-      "needs": "Reading JuXinBlemanager's frame and every opcode's payload, then a Talk for the faa0 service.",
+      "what": "The products on JuXin's own BLE service (faa0, faa1 and faa2) are not built: JuXinBlemanager holds battery, firmware, connection status, touch, the ten-band equalizer, game mode and Airoha equalizer opcodes (12/19 game mode, 14/15 battery, 17 info, 38/39 buttons, 41/42 equalizer, 66 hardware version, 70 to 75 noise control; 67 to 69 is the firmware update and is never sent). Leads are in docs/tozo/PROTOCOL.md section 10. | 2026-12-23: three products are on this stack (T9, T9S, Gaming Pods; data/tozo/server_products.json). | BUILT 2026-12-23: TozoJuxinTalk over faa0 (batteries, firmware versions, game mode, touch buttons, ten-band equalizer), the open path, tests in TozoJuxinTest and TozoOpenTest; docs/tozo/PROTOCOL.md section 10.2. The library's noise-control opcodes 70 to 75 are not called by the app's JuXin control (HeadsetJuxinControl.getAnc and setAnc are empty).",
       "read": [
         {
           "path": "E:/Builds/research/tozo-5.5.2/out/sources/com/tozo/ble/manage/JuXinBlemanager.java",
@@ -10013,23 +10038,30 @@
     },
     {
       "id": "tozo-case-link",
-      "status": "open",
+      "status": "built",
       "models": [
         "TOZO smart charging cases (17 marks)"
       ],
-      "what": "The charging case is a second BLE device with its own link (the app's DeviceType.CHARGING_BOX); its battery, language, screen brightness and duration, clock format and wallpaper commands (30 ids in data/unused_ids.json) need a second link next to the earbuds' conversation, which PairFree does not carry yet.",
-      "needs": "A second GATT link in the connection (or a case brand entry) that reuses TozoSession for the case's commands.",
+      "what": "The smart charging case's own BLE link (DeviceType.CHARGING_CASE, service 000001ff-..., the earbuds' id byte with a batch of 09 to 0C in its advert), built 2026-12-23 beside the earbuds' channel: TozoCaseSession (battery, firmware, screen brightness and on-time, language, clock display, wallpaper by number, the clock set on connecting, the earbuds' address checked), the finders for Android, Windows and Linux, and the earbuds told once the case is theirs (1022). The case's rows appear on the Device tab. Not tried on a case. 3609's case is not in the app's server list, which holds each case's wallpapers, so it shows none (the app shows none either). The custom wallpaper upload is tozo-case-wallpaper-upload and the relay between case and earbuds tozo-case-relay.",
       "read": [
         {
+          "path": "E:/Builds/research/tozo-5.5.2/out/sources/com/woertec/tozo/fragment/ChargingCaseFragment.java",
+          "what": "The case screen: the reads it makes, the option lists (box_language, box_language_thirteen, box_screen_time, box_time_form, box_screen_brightness), the values it writes and the twelve own wallpapers."
+        },
+        {
+          "path": "E:/Builds/research/tozo-5.5.2/out/sources/com/tozo/ble/TozoBleDevice.java",
+          "what": "getDeviceType: a batch of 09 to 0C is a charging case."
+        },
+        {
           "path": "E:/Builds/research/tozo-5.5.2/out/sources/com/tozo/ble/repository/TOZOBleControlImpl.java",
-          "what": "findDeviceAndAddSendDataTask writes each command to the BleManager of its device type, the earbuds or the case."
+          "what": "findDeviceAndAddSendDataTask writes each case command to the manager of DeviceType.CHARGING_CASE; setCbTime, setCBPicture."
         }
       ],
       "evidence": [
         {
-          "root": "E:/Builds/research/tozo-5.5.2/out/sources/com/tozo/ble",
-          "glob": "TOZOBleControlImpl\\.java$",
-          "pattern": "CHARGING_BOX",
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/tozo",
+          "glob": "^TozoCase\\.kt$",
+          "pattern": "class TozoCaseSession",
           "expect": "some"
         }
       ],
@@ -10038,12 +10070,11 @@
     },
     {
       "id": "tozo-fit-test",
-      "status": "open",
+      "status": "built",
       "models": [
         "TOZO earbuds with the ear fit test"
       ],
-      "what": "The ear fit test plays the app's own audio (R.raw.fit_test) and sends 102D with the duration then 102E, and the earbuds answer on 2027 with a result of one or two bytes; PairFree has the ids but not the screen. The audio would need to be PairFree's own (the app's file stays out of the repo) and the result's meaning (the values 1 and 2 per ear) read from the app's screen.",
-      "needs": "Reading the fit-test activity's result mapping, writing PairFree's own tone and a confirmation-free screen like the other brands' fit tests.",
+      "what": "The ear fit test plays the app's own audio (R.raw.fit_test) and sends 102D with the duration then 102E, and the earbuds answer on 2027 with a result of one or two bytes; PairFree has the ids but not the screen. The audio would need to be PairFree's own (the app's file stays out of the repo) and the result's meaning (the values 1 and 2 per ear) read from the app's screen. | BUILT 2026-12-23: the shared fit test screen for the 12 products with the fit feature (TozoSession.startFitTest: 102D with 10, then 102E; the 2027 result, 1 per ear good). The phone plays TozoFitSound, noise shaped to the clip's measured spectrum (FitNoise, shared with QCY's). The app's microphone noise check and its half-volume step are not done. Untested on earbuds: a result report from one of the 12 products would show whether the made sound works.",
       "read": [
         {
           "path": "E:/Builds/research/tozo-5.5.2/out/sources/com/woertec/tozo/vm/FunctionViewModel.java",
@@ -10063,12 +10094,11 @@
     },
     {
       "id": "tozo-desktop-mark",
-      "status": "open",
+      "status": "built",
       "models": [
         "All TOZO products on Windows and Linux"
       ],
-      "what": "On Windows and Linux the product's mark is not read from the advert (Transport.findTozoMark returns nothing there), so rows appear only after the earbuds answer their reads and touch controls use the conservative layout. Android reads the advert.",
-      "needs": "Implementing findTozoMark with the Windows Runtime's advertisement watcher and BlueZ's device manufacturer data.",
+      "what": "On Windows and Linux the product's mark is not read from the advert (Transport.findTozoMark returns nothing there), so rows appear only after the earbuds answer their reads and touch controls use the conservative layout. Android reads the advert. | BUILT 2026-12-23: findTozoMark on Windows (WinRtScan, the Windows Runtime's advertisement watcher) and Linux (LinuxLeScan, BlueZ discovery), reading the record through TozoAdvert.fromManufacturer (TozoTest). The Windows module compiles; the Linux module could not be compiled here (the review image has no network for its Gradle plugins), its code is the same shape as findQcy, and the first Linux build will show it.",
       "read": [
         {
           "path": "android/core/src/main/kotlin/io/github/omegadestroyer/pairfree/brands/Transport.kt",
@@ -10088,12 +10118,11 @@
     },
     {
       "id": "tozo-senior-eq-tuning",
-      "status": "open",
+      "status": "built",
       "models": [
         "TOZO products with the senior equalizer (1018)"
       ],
-      "what": "The senior equalizer's bands carry a frequency and a Q (recorded Q bytes 0,0,0,0,1,1,1,1,1,2); PairFree keeps the reported frequency and Q and lets the user change the gains only. CLAUDE.md allows the user's frequency and Q where the write carries them (BandEq.eqTuning); the app's own limits for them need reading.",
-      "needs": "Reading the app's senior equalizer screen for its frequency range and Q bytes' meaning, then implementing eqTuning and eqTunedFrames for the senior write.",
+      "what": "The senior equalizer's bands carry a frequency and a Q (recorded Q bytes 0,0,0,0,1,1,1,1,1,2); PairFree keeps the reported frequency and Q and lets the user change the gains only. CLAUDE.md allows the user's frequency and Q where the write carries them (BandEq.eqTuning); the app's own limits for them need reading. | READ 2026-12-23 (TOZO 5.5.2, SeniorEQActivity, SeniorEQView, HomeViewModel.compileArray, QValueActivity): the senior screen lets the user drag each point's frequency over a fixed grid of 91 values (20 Hz to 12.8 kHz: steps of 3 Hz from 20, 5 from 55, 10, 20, 40, 80, 160, 320, 640 per decade of the grid), set its gain from -5 to +5 dB, and add or remove points (the write is 4 bytes per point, so the count follows). It has no Q control: a new point's Q byte is 0 and every other point keeps the byte the earbuds reported; the Q screen (QValueActivity, 0 to 4) belongs to the ten-band curve (setEQ), not to this one. The Q byte's unit is not read anywhere in the app (recorded values 0, 1, 2). | BUILT 2026-12-23: frequency tuning on the app's grid with the reported Q kept (TozoSession.eqTuning with EqTuning.qFixed, eqTunedFrames; the Q controls are hidden on Android and desktop when qFixed; TozoTest). Adding and removing points is not offered: the Sound tab has ten bands.",
       "read": [
         {
           "path": "docs/tozo/PROTOCOL.md",
@@ -10113,12 +10142,11 @@
     },
     {
       "id": "tozo-neck-care",
-      "status": "open",
+      "status": "built",
       "models": [
         "TOZO products with head tracking"
       ],
-      "what": "Cervical monitoring (002C and 102C: switch and threshold) and the neck posture screens are phone-side training using the head tracker; the commands are known but PairFree shows no neck-care screen.",
-      "needs": "Reading the neck posture screens' use of the head angle notifications and deciding which parts are device settings.",
+      "what": "Neck monitoring on the four OpenX2 Pro products: the mode (Accurate 1, Smart 5, Power-saving 10), the monitoring switch (002C read, 102C write) and the head angle pushed on 2025, built 2026-12-23 as three rows on the Device tab (TozoSession K_NECK_MODE, K_NECK_ON, K_NECK_ANGLE; owner chose device settings only). Not tried on earbuds. The posture verdict and reminders are the separate blocked item tozo-neck-posture-verdict.",
       "read": [
         {
           "path": "E:/Builds/research/tozo-5.5.2/out/sources/com/woertec/tozo/activity/spatialaudio/CervicalSettingActivity.java",
@@ -10127,14 +10155,579 @@
       ],
       "evidence": [
         {
-          "root": "E:/Builds/research/tozo-5.5.2/out/sources/com/woertec/tozo/activity/spatialaudio",
-          "glob": "^CervicalSettingActivity\\.java$",
-          "pattern": "Cervical",
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/tozo",
+          "glob": "^TozoSession\\.kt$",
+          "pattern": "K_NECK_MODE",
           "expect": "some"
         }
       ],
       "brand": "tozo",
       "reported": "research pull request #300, brand build 2026-12-21"
+    },
+    {
+      "id": "soundcore-liberty-4-nc-loud-tone-on-toggle",
+      "status": "open",
+      "models": [
+        "Soundcore Liberty 4 NC (A3947)"
+      ],
+      "what": "Issue #474 (2026-12-21, PairFree 0.31.0, Android 17, earbuds firmware 08.61): the reporter says toggling any of the noise curve buttons, above all the HearID toggle, plays an immediate extremely loud grating sound on both earbuds and left their ears ringing. Safety item: not reproduced, cause unknown (the post is abusive but the claim, hearing harm, must be taken as real until shown otherwise).",
+      "needs": "Guard built: PairFree writes no equalizer or HearID block to an A3947 whose firmware is newer than the recorded 04.88 (reporter had 08.61), until a recording of the Soundcore app on that firmware shows the layout. Still open: the cause (what the toggle sent) is unknown; needs the official app recorded on 08.61 or the reporter's device report.",
+      "reported": "triage 2026-12-22",
+      "brand": "soundcore"
+    },
+    {
+      "id": "soundcore-a3983-eq-with-drc",
+      "status": "built",
+      "models": [
+        "Soundcore Life Note 3i (A3983)"
+      ],
+      "what": "Issues #463 and #468 (2026-12-21, 0.30.0 and 0.31.0, firmware 30.17): PairFree's plain EQ write (`02 81`) is accepted but does not change the sound; the official app writes `02 83` (equalizer_with_drc, 42 bytes: preset, both 10-byte curves, both corrected curves). The reporter's recording of six writes is reproduced byte for byte by PairFree's `drc` writer and, tried on the device, presets and a custom curve change the sound.",
+      "needs": "Built: the A3983 writes `02 83` (drc writer); the recording of issue #468 is saved as data/soundcore/reports/A3983_30.17.txt and its device entry lists it.",
+      "reported": "triage 2026-12-22",
+      "brand": "soundcore"
+    },
+    {
+      "id": "soundcore-a40-touch-control-both-ears",
+      "status": "needs-report",
+      "models": [
+        "Soundcore Space A40"
+      ],
+      "what": "Issue #473 (2026-12-21, 0.31.0, Pixel 9a, GrapheneOS): turning a touch control off for one ear (press and hold on the right) turns the same control off on the left too; the two ears should be independent. | Read 2026-12-22: PairFree writes one side only for single, double and long presses of the A3936 (`off: each_side`). The owner's recording (A3936_06.43.txt, both earbuds in) shows the Soundcore app writing one side only for single and double; the long press was not recorded. In the app's A3936CustomUiVM.onUpdateCustomBtnSwitch, with both earbuds in (`isTws()`), the switch of every press type sets the left and the right field of its model together, so the earbuds or the app may treat the long press as shared. | Read further 2026-12-22: the app's write for the switch is `c.A1(isLeftDevice, press, untwsFlag, twsFlag)` -> `M0`, one packet for the selected side, the same for single, double and long (BaseCustomUiVM.setSingleSwitch); its state parser (A3936AnalysisService.C0) has the same order and nibbles as PairFree's layout. A test (theA40TurnsALongPressOffOnOneSideOnly) shows PairFree writes one 04 83 for the right long press and the left keeps its action. So PairFree does what the app does; what the earbuds do with it is firmware behaviour the code cannot show.",
+      "needs": "A recording of the Soundcore app turning the long press off on one side with both earbuds in (or the reporter saying whether the left bud really stopped answering a long press, not only whether the app shows it off); then set `off` for the long press to both_sides if it is shared.",
+      "reported": "triage 2026-12-22",
+      "brand": "soundcore",
+      "read": [
+        {
+          "path": "x:/Coding/PairFree/PairFree/android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/soundcore/SoundcoreButtons.kt",
+          "what": "set(): EACH_SIDE writes only the pressed side's 04 83"
+        },
+        {
+          "path": "E:/Builds/research/decompiled/soundcore-3.3.0/sources/com/oceanwing/soundcore/viewmodel/a3936/A3936CustomUiVM.java",
+          "what": "onUpdateCustomBtnSwitch: both sides' switch fields set together while both earbuds are in"
+        },
+        {
+          "path": "x:/Coding/PairFree/PairFree/data/soundcore/reports/A3936_06.43.txt",
+          "what": "single and double press: 04 83 for one side only; long press not recorded"
+        },
+        {
+          "path": "E:/Builds/research/decompiled/soundcore-3.3.0/sources/com/oceanwing/devicecmd/manager/l/j/a.java",
+          "what": "A3936AnalysisService.C0: per side and press a switch byte (untws nibble, tws nibble) and an action byte; same order as PairFree's A3936 layout"
+        },
+        {
+          "path": "E:/Builds/research/decompiled/soundcore-3.3.0/sources/com/oceanwing/devicecmd/manager/k/c.java",
+          "what": "A1(boolean left, int press, boolean untws, boolean tws): one packet for one side"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "x:/Coding/PairFree/PairFree/android/protocol/src/main/kotlin",
+          "glob": "SoundcoreButtons\\.kt$",
+          "pattern": "TurnOff\\.EACH_SIDE",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "realme-air8-pro-voice-prompt-language",
+      "status": "not-applicable",
+      "models": [
+        "realme Buds Air8 Pro (066C12, Chinese RMA2507)"
+      ],
+      "what": "Issue #475 (2026-12-21, 0.31.0, firmware 1.1.0.90): the earbuds answer a voice prompt language query (TX `AA 07 00 00 20 01 A7 00 00`, RX `AA 09 00 00 20 81 A7 00 09 00 02`) that the report importer did not recognise; the reporter asks for the language query, the English value and the write. | Read 2026-12-22: the frame is realme Link's TL protocol, inner packet `20 01 A7 00 00` = command 0x0120 (288, `getEarLanguageData`), sequence A7, empty payload; the reply `20 81 A7 00 09 00 02` carries payload `00 02`: status 0, language id 2. realme Link only reads it: the id is the earbuds' region (settings type 43), saved as the device language and used to choose region-specific items and the firmware package; the app has no write command and no English value, no screen sets it.",
+      "needs": "Nothing to build: the app offers no voice prompt language control to copy. Reply to the reporter with the decoding.",
+      "reported": "triage 2026-12-22",
+      "brand": "oneplus",
+      "read": [
+        {
+          "path": "E:/Builds/research/realme-2026-12-15/jadx/base/sources/com/realme/iot/headset/tl/protocol/commands/PollCommandManager.java",
+          "what": "m(): getEarLanguageData sends command 288; R(): reply payload [status, language]; posts it as settings type 43"
+        },
+        {
+          "path": "E:/Builds/research/realme-2026-12-15/jadx/base/sources/com/realme/iot/headset/manager/HeadsetManagerDelegate.java",
+          "what": "n5(): setting 43 is stored as the device language; nothing writes it"
+        },
+        {
+          "path": "E:/Builds/research/realme-2026-12-15/jadx/base/sources/com/realme/iot/headset/activity/device/HeadsetDevicePresenter.java",
+          "what": "U(): setting 43 only picks the current region of items that list support regions"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/realme-2026-12-15/jadx/base/sources/com/realme/iot/headset/tl/protocol",
+          "glob": "PollCommandManager\\.java$",
+          "pattern": "getEarLanguageData",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "redmi-buds-3-lite-no-permission",
+      "status": "built",
+      "models": [
+        "Redmi Buds 3 Lite"
+      ],
+      "what": "Issue #469 (2026-12-21, 0.31.0, Xiaomi M2007J20CG, Android 12): the earbuds are detected but the connection fails with \"no permission\" on the Xiaomi serial channel. | 2026-12-22: the report's first step threw SecurityException 'lacks permission android.permission.BLUETOOTH' 33 ms in, on Android 12 (MIUI). PairFree asks for BLUETOOTH_CONNECT only (minSdk 31). Now also declares the old BLUETOOTH permission (normal, no prompt). Not confirmed on the phone.",
+      "needs": "The reporter retests on the release that ships the permission; if it still fails, a new connection report.",
+      "reported": "triage 2026-12-22",
+      "brand": "xiaomi"
+    },
+    {
+      "id": "redmi-buds-3-pro-airoha-service",
+      "status": "open",
+      "models": [
+        "Redmi Buds 3 Pro"
+      ],
+      "what": "Issue #470 (2026-12-21): the Redmi Buds 3 Pro lists the Airoha SPP service (`00000000-0000-0000-0099-aabbccddeeff`) and LE, so it may belong to Xiaomi's Airoha route, which PairFree's Xiaomi session may not take. | 2026-12-22: PairFree already lists the Redmi Buds 3 Pro by name (data/xiaomi/research/models.json, status 'inferred': cross-checked with public names, not read from the app) with the FD2D serial route; the report's services show Airoha's 0099 serial service and LE service 32bf2fe6, with no FD2D or AF00, so that route has nothing to open on this pair.",
+      "needs": "Read what the Xiaomi Earbuds app does for the Redmi Buds 3 Pro (its product catalogue is server side: check the app's Airoha or other routes by name) before choosing a route; until then the model is listed without a working route.",
+      "reported": "triage 2026-12-22",
+      "brand": "xiaomi"
+    },
+    {
+      "id": "tozo-pr-479-and-follow-ups",
+      "status": "built",
+      "models": [
+        "TOZO products on Android 13"
+      ],
+      "what": "PR #479 (buddy4944, 2026-12-22): on a Xiaomi M2012K11AG (Android 13) with a real AeroSound6 Pro the TOZO GATT opening failed 0 of 4 (an unsolicited MTU callback swallowed the descriptor write); the PR sets discoverFirst and a 500 ms MTU delay as the official app does and hardens GattLink. Also named by the author for a later PR: `0018` against `000b` precedence, dynamic EQ bands, the 8 s post-connect mark scan. | DONE 2026-12-23: PR #479 merged locally (ce36c1ce, with a review fix in 554ba9f0). Its three follow-ups: (1) 0018 against 000b: a TOZO whose model is not known now shows the senior curve whenever 0018 answers (the AeroSound6 Pro answers both, 000b with flat filler); TozoTest. (2) The dynamic band frequencies: PairFree's base senior bands were already the app's 20 Hz to 12.8 kHz (DeviceValueContainer.base_freq), the reported bands are carried as the tune, and the user can now move them (tozo-senior-eq-tuning). (3) The 8 s mark scan: no earbud has a Bluetooth name in the table, and the advert is not sent while connected, so a pair whose name is exactly one product's listed name (one earbud product has it) is now named without the scan (TozoNames; TozoOpenTest); other names still use the scan.",
+      "reported": "triage 2026-12-22",
+      "brand": "tozo"
+    },
+    {
+      "id": "soundcore-openscq30-layouts-vs-app",
+      "brand": "soundcore",
+      "status": "open",
+      "models": [
+        "every Soundcore model whose layout, equalizer writer or touch layout came from OpenSCQ30"
+      ],
+      "what": "Owner 2026-12-22: OpenSCQ30 has caused several bugs (the Liberty 4 NC touch lock, the A3983 equalizer, the Motion+ battery), and the Soundcore app is the source. Done 2026-12-22: all 41 commands tagged `openscq30` were looked up by number in the Soundcore 5.0.35 app (data/soundcore/command_evidence.json; 40 found, `gaming_mode_update` not). Not done: a number in the app does not show that a model's body or state layout is the same; 15 models' equalizer writers are checked only by OpenSCQ30's tests (`eq.checked: openscq30_tests`), and the state layouts of the models read from OpenSCQ30 (`openscq30` blocks of data/soundcore/devices.json) and the button layouts were not compared with each model's own `XAnalysisService` and `XCmdService`. | 2026-12-22, equalizer writers of the eleven models checked by OpenSCQ30's tests, compared with the app (5.0.35: `CmmBtCmdService.j5` picks the builder by the model's CmdService flags a6, b6, c6, e6, g6 and by `q3` in its AnalysisService, which says whether the earbuds do DRC): (1) A3388 (e6, q3 false) and A3876 (e6, q3 true): `q6`, `02 83` with preset, curve, then the curve again or its DRC-corrected curve; PairFree's `a3388` (two equal curves) and `a3876` (curve and DRC) match. (2) A3947, A3955 and A3935-type models with a6 true use `t6` then `p6`: `03 87` of 93 bytes (preset, HearID index, curves, gender, age range, switch, HearID curves, time, type, custom curves, corrected curves, a final byte) or `03 86` of 91 without HearID data; the app sends the earbuds' own gender, age range and switch, and 0xFF for both with default curves when the earbuds hold no HearID data. PairFree's `a3947` and `a3955` writers send gender 0, age 0 and switch 0 whatever the earbuds hold: a difference that may be what a HearID write does to a Liberty 4 NC (issue #474); not yet compared byte for byte or changed. (3) A3936 (hardware) goes through `o6` (92 bytes), not `p6`. (4) A3954 and D1202 (b6): `n6`, the HearID 3 overlay; A3035 and A3040 (own `j5`): not yet compared. (5) A3944, A3949, A3959, A3983 have no model class in the app; they take the defaults (q3 false: `02 81` plain), yet the A3983's recording shows `02 83`, so where the app decides for these models is not found yet. | Built the same day: A3947 and A3955 now send the gender and age range the earbuds report (the app's `p6`), where they sent 0 and 0; the switch stays 0 as in the app. Whether this changes what a Liberty 4 NC does (issue #474) is unknown. | Also built: A3954 and D1202 send the earbuds' own gender and age (`l6`, body of 114 bytes checked), and the A3040 writes the plain `02 83` of 22 bytes unless the earbuds hold custom HearID values (the app's `A3040CmdService.j5`). A3035 (`o6`, 53 bytes) still sends FF FF for gender and age: its state layout was not checked for those fields. | Found where (5) was decided: A3944 and A3949 use A3948's services, A3959 uses A3958's; both have `e6` true and `q3` true, so the app sends `q6` (`02 83`: preset, curve, corrected curve), which PairFree's `drc` write equals. A3983 has no service class in its product model (recorded on hardware, `02 83`). | State layouts compared byte by byte with each model's `AnalysisService.e1` (5.0.35) on 2026-12-22 for A3947, A3388, A3876, A3948 (A3944, A3949), A3958 (A3959), A3955, A3954, D1202, A3035 and A3040: every offset PairFree reads matches. One real difference: the age range the app writes back in `p6`/`l6`/`o6` is the HearID status byte it read (FF or FE, or FD on D1202 and A3954, means no data and the app then sends FF FF), gender is 0; PairFree sent 0 0, a constant 1 (A3040) or FF FF (A3035). Built: those layouts name the byte `hear_id_status` and the writers send it (`genderAgeSwitch`). The app reads bytes PairFree leaves unused: on the D1202 after the spatial audio bytes (dual-device audio focus, hearing-loss overlay, the touch lock byte, music rush, audio wake-up, AI chat language, MFi, earphone in case); A3035 and A3040 touch tone. | Whole table, 2026-12-22 (E:\\Builds\\research\\provenance\\layouts_vs_app.py reads each `AnalysisService.e1`, indexed or ByteBuffer style, and compares the switches and battery bytes it reads with PairFree's layout): no offset differs for A3005, A3012, A3035, A3040, A3330, A3331, A3388, A3600, A3873, A3874, A3876, A3878, A3936, A3937, A3943, A3944, A3948, A3949, A3952, A3953, A3954, A3955, A3957, A3958, A3959, A3968, A3969, A3994, A6611, D1101, D1200, D1202, D1202C, D1301, D1402; A3947, A3871, A3872, A3875 and D1205 were read by hand and match (the script's A3871 and A3875 flags came from a second branch and a helper that reads strings). A3875 reads bytes PairFree leaves unused (touch tone at 76, spatial audio switch, effect and sound mode at 79 to 81, AI chat language, MFi, smart ANC at 90, connected device count at 91). | Built 2026-12-22: A3875 volume balance and spatial audio switch (layout bytes 74 and 79 to 81; the earlier note that its balance could not be read was the A3876's reader); the fit test on A3937, A3954, A3955, A3957, A3958, A3968, D1202, D1202C and D1205 (their 5.0.35 fit test providers all send `09 01` and read two codes first). The A3875's spatial mode choice (music 0, movie 2; names from the app's resources, read with jadx --no-src in E:\\Builds\\research\\soundcore-5035-res) is built too. Open: whether spatial audio and LDAC exclude each other on the A3875 (`LdacSpatialMutexSoundHandler`), the fit test's result screens (the A3954 family also returns fit data over 112 bytes). | 2026-12-22, state layouts of the older stacks (A3951, A3933, a3909, A3201, A3116, A3062, A3850, A6610, A3004) compared with the app's own parsers: built the two-device switch of the 3i family and the Q20i, A3910's ear detection, A6610's voice prompt, A3004's auto power off and cycle, and the A3939 and A3961 firmware variants of the touch block (devices.json `buttons.variants`). The A3031 is not in the 5.0.35 app at all, so only a device report can confirm it.",
+      "needs": "Older stacks read 2026-12-22 (A3951DeviceManager: A3951, A3931, A3935, A3027, A3030, A3028, A3029, A3033, A3045, A3926, A3930 and A3933DeviceManager: A3933, A3939, A3945, A3961, A3982 to A3993): every offset matches; the A3982, A3983, A3992 and A3993 byte 137 is the two-device switch, built. A3875 spatial audio and LDAC read 2026-12-22 (SpatialAudioItemBInder, LdacSpatialMutexSoundHandler): the app dims spatial while LDAC is on and, after a confirmation, sends LDAC off (q4) then the spatial write; PairFree greys the switch while LDAC is on. Also read 2026-12-22: the a3909 stack (A3909, A3913 y0; A3910 u0: offsets agree; the A3910 byte 49, automatic ear detection, built), A3201 and A3116 (agree), A3062, A3850 and A6610 (agree; the A6610 byte 80 is its voice prompt, the touch tone command, built), A3004 (two-device switch built; the rest is its own item), A3025, A3913 and A3927 (layouts of the sibling models the app reads them like, compared above), and the models whose layouts come from the app's own registry and not from OpenSCQ30 (A3004C, A300B, D1102, D1105, D1203, D1204, D1206, D1302, D1303, D1404, D1406, D1407). Remaining: A3031 (OpenSCQ30 only: the name does not occur anywhere in the 5.0.35 decompile, checked by searching every source file; its layout is the A3931's, so only a device report can confirm it); whether the unused bytes of the D1202 and A3875 have a screen and a command in the app.",
+      "reported": "owner 2026-12-22"
+    },
+    {
+      "id": "soundcore-a3933-firmware-button-variants",
+      "brand": "soundcore",
+      "status": "open",
+      "models": [
+        "A3961 (Sport X10, firmware below 179)"
+      ],
+      "what": "Found 2026-12-22 comparing the older stacks with the app (5.0.35, A3933DeviceManager). Built the same day: A3939 above firmware 700 (the double and long presses' enabled flags from bytes 137 to 140, `buttons.variants` in devices.json) and the A3961's single presses from firmware 179 (nibble pairs at bytes 138 to 141, write `04 81` and `04 83` with the trailing 1 of `k1`). Open: the A3961's single presses on older firmware, plain bytes 120 to 123 (switch, action, switch, action), whose switch is one for both earbuds written as `04 83` [0, 2, on] (`o1`); the action write for that firmware (A3961CustomUiSelectedVM, `q1`) has not been matched to the plain action byte. | Read 2026-12-22: the action write is the same on every firmware (BaseCustomUiSelectedVM.setCustomItem calls q1 with the action nibbles, both-in value first when both earbuds are in), so on firmware below 179 the app writes a nibble pair while the read side keeps plain bytes 120 to 123; how the older read maps to those nibbles (f1's old branch) is the part not yet settled.",
+      "needs": "Re-read A3933DeviceManager.f1's branch for firmware below 179 and the model's getLeftSingleClick to see which nibble the plain byte stands for, then add the variant.",
+      "reported": "owner 2026-12-22"
+    },
+    {
+      "id": "soundcore-a3004-more-settings",
+      "brand": "soundcore",
+      "status": "open",
+      "models": [
+        "A3004 (Q20i)",
+        "A3004C"
+      ],
+      "what": "Found 2026-12-22 comparing the state layout with the app (A3004AnalysisService.e1, 5.0.35). Built the same day for the A3004 and the A3004C (whose A3004cCmdService is the same): the two-device switch (byte 50), the auto power off switch and index from firmware 4.27 (52, 53; the list is A3952PowerOffModel's 30, 60, 90 and 120 minutes; write 01 86, never as the last index) and the sound mode cycle (bits at byte 56, write 06 82). Open: the single and double press actions of the touch block (a length byte N at 54, the single action at 55, the double action at 56): the user's report (data/soundcore/reports/A3004_05.08.txt, 05.08) holds 03 04 07 there, N is 3, so the double action and the cycle byte are the same byte. The app's touch screen (A3004CustomUIActivity, A3004CustomUiSingleFragment) writes through methods that are native in the restored code, so what it sends is not known.",
+      "needs": "Disassemble the native bodies of A3004CustomUiSingleFragment and A3004CustomUIActivity (the dex in E:\\Builds\\research\\soundcore-full-protocol-2026-11-13\\catalogue-security\\native-offline-restored and the app's native library, as for JBL) to find the write of the single and double press and the cycle, then add the touch block and its rows; compare A3004cCmdService before offering anything on the A3004C.",
+      "reported": "owner 2026-12-22"
+    },
+    {
+      "id": "provenance-labels-other-brands",
+      "brand": "all",
+      "status": "open",
+      "models": [
+        "every brand except Soundcore and Pixel"
+      ],
+      "what": "tools/provenance_audit.py can only check commands that carry a `source` in data/<brand>/commands.json; 25 of 27 brands have none, so a command that came from an open-source project (Gadgetbridge, LibrePods, pbpctrl and others) is not told apart from one read in the vendor's app. Sources are named in each brand's docs but not per command.",
+      "needs": "Give every command in each brand's commands.json a `source` (the vendor app's version, or the project), add data/<brand>/command_evidence.json for the open-source ones, and extend the research contract (.github/vendor-research/INSTRUCTIONS.md, tools/check_research.py) to require both for a new brand.",
+      "reported": "owner 2026-12-22"
+    },
+    {
+      "id": "soundcore-firmware-guard-general",
+      "brand": "soundcore",
+      "status": "open",
+      "models": [
+        "every Soundcore model with fixed-offset state layouts"
+      ],
+      "what": "Issue #474 (Liberty 4 NC, firmware 08.61): a guard now blocks the equalizer and HearID writes of the A3947 on firmware newer than 04.88 (SoundcoreEqualizer.VERIFIED_UP_TO), but other models with a recorded firmware get none, and a state reply whose length differs from the layout's is not treated as a changed layout. | 2026-12-23 owner decision: do not build the general guard; the A3947 guard stays as the only one, and a model gets one when a report shows a firmware that changes its layout (only the A3936 at 06.43 and the A3947 at 04.88 of the 20 equalizer/HearID models have a recorded firmware). Left open for the owner to waive, since the gate counts it.",
+      "needs": "Give each model with a recorded state reply a `verified_up_to` firmware and a length check in data/soundcore/devices.json (generated into the layout), block the layout-dependent writes (equalizer, HearID, buttons) when either fails, and ask for a device report; keep the rows readable.",
+      "reported": "owner 2026-12-22"
+    },
+    {
+      "id": "motorola-fusion-issue-482",
+      "brand": "motorola",
+      "models": [
+        "moto buds 2 fusion"
+      ],
+      "status": "open",
+      "what": "2026-12-22 (issue #482, PairFree 0.31.0, Android 16 and Ubuntu 26.04, firmware 2126): the Fusion is detected and its settings read. The reporter lists: (1) the equalizer preset the earbuds' own Moto Buds app calls Warm Bass is shown by PairFree as Brilliant treble (PairFree names preset 1 Brilliant treble, 2 Bass boost, 3 Vocal boost, 4 Balanced from data/motorola/commands.json EQ_PRESET_NAMES; the Fusion's own list may differ); (2) the Fusion has no bass enhancement and no Hi-Res mode, yet PairFree reads and shows both (the app's feature list for the model, data/motorola/research/models.json, holds hi_res (109) for it; how the app treats it with is_hi_res_codec_check_required is not read); (3) choosing Moto AI for the left long press makes the dual connection drop the other phone; (4) the Dual Device switch shows on although the earbuds have it off until it is turned off and on; (5) the model's feature list holds fit_test (117, write opcode 1024, notification 1025) which PairFree does not offer. | Read 2026-12-22 (Moto Buds 2.001.01.24 decompiled in E:\\Builds\\research\\moto-2.001.01.24): (1) the app's preset 1 label is chosen by EqualizerViewModel.q (MotoEqualizerPresetsBindingImpl: warm_bass when q is true, brilliant_treble otherwise); q is created false and no code in 2.001.01.24 sets it, so this version always says Brilliant treble: the reporter's app shows Warm bass, so it is a newer app than the one read. (2) assets/buds_features.json lists hi_res (109) and bass_enhancement (112) for the Fusion, so the app version read offers both; PairFree shows them only because the earbuds answered their reads. (3) The fit test is built (MotorolaSession FIT_STATUS_CHANGED; EarbudState.fitTest is set from the model's feature list) and the Fusion's list holds it, so it should show on the shared fit page: where the reporter looked is not known. (4) The reply to GET_DUAL_CONNECTION_STATE (1030) is read as one state byte, as BudsProxy does (PduParser.l(bArr, 0, 1)); if the Fusion answers with the two-byte support and state form of notification 1039, byte 0 is the support byte (always 1), which would show the switch on whatever the state is. (5) Moto AI on the left long press dropping the other phone: not traced.",
+      "needs": "From the reporter: the Moto Buds app version and a screenshot of its equalizer, whether it shows Hi-Res and Bass Enhancement for the Fusion, and a recording (Record from the official app) or connection report with the raw frames of opcodes 1030 and 1039 when the Dual Device switch shows on while the earbuds have it off. Then fix whatever those show; trace Moto AI's dual connection handling in BudsDetailedInfoViewModel.",
+      "reported": "issue #482"
+    },
+    {
+      "id": "tozo-airoha-case-status",
+      "brand": "tozo",
+      "models": [
+        "Airoha SDK stack products"
+      ],
+      "status": "not-applicable",
+      "what": "The in-case status frames (05 5C 04 00 00 09 10 00 asked, 05 5B or 5D 04 00 00 09 10 <b> answered or pushed: 00 both in the case, 01 partner out, 10 agent out, 11 both out) are not a setting or a reading the app shows: it uses them to decide whether to keep the link, and drops the connection when either earbud is not out and connected. PairFree shows each earbud's battery from the SDK's battery read and offers no connection policy.",
+      "reported": "TOZO Tech 5.5.2 audit, 2026-12-23",
+      "read": [
+        {
+          "path": "E:/Builds/research/tozo-5.5.2/out/sources/com/woertec/headset/sdk/connects/HeadsetAirohaConnection.java",
+          "what": "The 'WOER' host data listener: frames 5B and 5D of length 8 go through DataUtil.checkIsOutside to a pair of connected flags; a disconnect frame closes the link."
+        },
+        {
+          "path": "E:/Builds/research/tozo-5.5.2/out/sources/com/woertec/headset/sdk/controls/HeadsetAirohaControl.java",
+          "what": "getStatus sends 055C040000091000, falls back to getTwsConnectStatus after a timeout, and turns the flags into HeadsetConnStatusEntity (left and right status 3 or 0)."
+        },
+        {
+          "path": "E:/Builds/research/tozo-5.5.2/out/sources/com/tozo/ble/manage/AirohaBlemanager.java",
+          "what": "onStatusChanged: when either status is not 3 the connection is reported failed and disconnected; otherwise connected. No screen reads the entity's fields (HeadsetConnStatusEntity.getLeftStatus has no caller outside the SDK)."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/tozo-5.5.2/out/sources",
+          "glob": "^HeadsetAirohaControl\\.java$",
+          "pattern": "055C040000091000",
+          "expect": "some"
+        },
+        {
+          "root": "E:/Builds/research/tozo-5.5.2/out/sources",
+          "glob": "^AirohaBlemanager\\.java$",
+          "pattern": "getLeftStatus\\(\\) != 3",
+          "expect": "some"
+        },
+        {
+          "root": "E:/Builds/research/tozo-5.5.2/out/sources/com/woertec/tozo",
+          "glob": "\\.java$",
+          "pattern": "getLeftStatus\\(\\)",
+          "expect": "none"
+        }
+      ]
+    },
+    {
+      "id": "tozo-airoha-firmware-version",
+      "brand": "tozo",
+      "models": [
+        "Airoha SDK stack products"
+      ],
+      "status": "blocked",
+      "what": "blocked: the app reads an Airoha-stack product's firmware version only through the SDK's firmware-update control (getAirohaFotaControl().requestDFUInfo, in HeadsetAirohaControl.RequestDfuThread), which is firmware-update traffic and never sent (Hard rules); checked: HeadsetAirohaControl.getVersion (returns a cached defaultVersionEntity, else starts RequestDfuThread), HeadsetAirohaFotaControl and OtaAiroha (the same requestDFUInfo call): no other version read exists for these products.",
+      "reported": "TOZO Tech 5.5.2 audit, 2026-12-23",
+      "read": [
+        {
+          "path": "E:/Builds/research/tozo-5.5.2/out/sources/com/woertec/headset/sdk/controls/HeadsetAirohaControl.java",
+          "what": "getVersion returns defaultVersionEntity when it is set, otherwise starts RequestDfuThread, which asks the FOTA control for the DFU info."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/tozo-5.5.2/out/sources",
+          "glob": "^HeadsetAirohaControl\\.java$",
+          "pattern": "RequestDfuThread",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "tozo-neck-posture-verdict",
+      "status": "blocked",
+      "brand": "tozo",
+      "models": [
+        "TOZO OpenX2 Pro products"
+      ],
+      "what": "The neck posture verdict, reminders and training of the TOZO app. The app averages the angle pushes into batches and sends each batch to TOZO's server with the user's account; the answer decides when the reminder plays. Quiet hours and the reminder interval (Frequent 5, Moderate 10, Low 30 minutes) are phone-side preferences that only act on that verdict.",
+      "blocked": "Hard rule: no code in PairFree calls a vendor's servers or authenticates to them; the verdict exists only on the server.",
+      "read": [
+        {
+          "path": "E:/Builds/research/tozo-5.5.2/out/sources/com/woertec/tozo/feature/home/subfeature/neckposture/NeckPostureViewModel.java",
+          "what": "getHeadRotationAngleState averages the angle pushes and calls toServer; notifyUser plays the reminder from the server's answer."
+        },
+        {
+          "path": "E:/Builds/research/tozo-5.5.2/out/sources/com/woertec/minecomponent/http/TozoHttp.java",
+          "what": "checkIfTrain and the exam calls are server requests."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/tozo-5.5.2/out/sources/com/woertec/minecomponent/http",
+          "glob": "^TozoHttp\\.java$",
+          "pattern": "checkIfTrain",
+          "expect": "some"
+        }
+      ],
+      "reported": "research pull request #300, brand build 2026-12-23"
+    },
+    {
+      "id": "tozo-case-relay",
+      "status": "needs-report",
+      "brand": "tozo",
+      "models": [
+        "TOZO smart charging cases"
+      ],
+      "what": "The app copies messages between the case and the earbuds: the earbuds' 2018 notifications go to the case as 110A and the case's 2101 notifications go to the earbuds as 1021, with the frame body untouched. What they carry is unknown, and PairFree sends nothing that might be firmware traffic.",
+      "needs": "A recording of the TOZO Tech app (Record from the official app) with a TOZO case and its earbuds connected, with the app's own log or an HCI snoop showing what the 2018 and 2101 messages hold.",
+      "read": [
+        {
+          "path": "E:/Builds/research/tozo-5.5.2/out/sources/com/woertec/headset/sdk/controls/HeadsetTozoControl.java",
+          "what": "setDataForward copies the whole message to the other link by its two first bytes."
+        },
+        {
+          "path": "E:/Builds/research/tozo-5.5.2/out/sources/com/tozo/sdk/tools/Controller.java",
+          "what": "setDataToBox and setDataToEarbuds copy the body behind the new command; no decoder."
+        },
+        {
+          "path": "E:/Builds/research/tozo-5.5.2/out/sources/com/woertec/headset/sdk/connects/HeadsetTozoConnection.java",
+          "what": "notifyData lists the case notifications it decodes; 2101 is not decoded."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/tozo-5.5.2/out/sources/com/woertec/headset/sdk/controls",
+          "glob": "^HeadsetTozoControl\\.java$",
+          "pattern": "setDataToBox",
+          "expect": "some"
+        }
+      ],
+      "reported": "research pull request #300, brand build 2026-12-23"
+    },
+    {
+      "id": "tozo-case-wallpaper-upload",
+      "status": "built",
+      "brand": "tozo",
+      "models": [
+        "TOZO smart charging cases with the wallpaper feature (11 marks)"
+      ],
+      "what": "The custom wallpaper of the smart charging cases that have the wallpaper feature, built 2026-12-23: the user picks a PNG or baseline JPEG (Setting.Pick on the Device tab, Android, Windows and Linux), PairFree cuts its middle to 320 x 172, turns it a quarter, makes RGB565 (alpha under 90 is black), flips it and sends the 110080 bytes with 1108 in 664 messages of 166 bytes behind a two-byte number and a two-byte count, each after the case answered the one before; a message unanswered ends the transfer, as in the app; the case needs at least 20 % battery. Progressive JPEG and interlaced PNG are not read (the screens' own pickers cannot convert them). Not tried on a case.",
+      "read": [
+        {
+          "path": "E:/Builds/research/tozo-5.5.2/out/sources/com/tozo/ble/utils/Example.java",
+          "what": "rotateBitmap and createRGB565Bitmap."
+        },
+        {
+          "path": "E:/Builds/research/tozo-5.5.2/out/sources/com/tozo/ble/UtilsKt.java",
+          "what": "bitmapToRawByteArray flips the rows."
+        },
+        {
+          "path": "E:/Builds/research/tozo-5.5.2/fb/AddSend.java",
+          "what": "BleManagerImpl.addSendDataTask (jadx fallback listing): messages of 170 minus the two numbers, the number from 0 and the count each two bytes low byte first, one reply awaited per message, any failure ends the transfer."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/tozo",
+          "glob": "^TozoWallpaper\\.kt$",
+          "pattern": "object TozoWallpaper",
+          "expect": "some"
+        }
+      ],
+      "reported": "research pull request #300, brand build 2026-12-23"
+    },
+    {
+      "id": "eq-range-vendor-apps",
+      "status": "built",
+      "brand": "all",
+      "models": [
+        "every brand with a custom equalizer"
+      ],
+      "what": "The equalizer's gain range per brand against what the vendor's own app allows (audited 2026-12-23 after a report that SOUNDPEATS Engine 4 can use 12 dB). Matches: SOUNDPEATS (both apps -6..+6 on every model, Engine 4 included: EqCurveChart defaults, EqBars rangeTo(-6,6); the report's 12 dB is not in either app), Baseus, Beyerdynamic, Xiaomi, OnePlus, TOZO (5), Motorola (10 and 3 by band count), Teufel P2, Soundcore earbuds (6), Nothing, Pixel, Samsung, 1MORE, Huawei, EarFun, QCY, Skullcandy. Fixed by an asymmetric range (EqLayout.userMinDb/userMaxDb, BandEq.eqLowestDb/eqHighestDb): Dell -6..+4, Cambridge Audio -9..+3, Moondrop earbuds -12..+3 and its USB routes -18..+12. Open items are listed under their own ids. Owner decision 2026-12-24: SOUNDPEATS models whose own presets reach 12 dB (61 of 78) offer -12..+12 although both apps stop at 6; Soundcore's A3909 family keeps +-12 although the app offers 6.",
+      "read": [
+        {
+          "path": "E:/Builds/research/eq-range-audit/group-a.md",
+          "what": "SOUNDPEATS (PeatsAudio 1.9.45, SOUNDPEATS 2.5.3), Baseus, Beyerdynamic, Dell, Moondrop, Xiaomi, OnePlus."
+        },
+        {
+          "path": "E:/Builds/research/eq-range-audit/group-b.md",
+          "what": "Soundcore, EarFun, Nothing, Pixel, Samsung, 1MORE, Skullcandy, Huawei, KZ, Cambridge, Jabra, QCY, Audio-Technica, Realme, Teufel, Yandex."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol",
+          "glob": "^EqLayout\\.kt$",
+          "pattern": "userMinDb",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "eq-range-a3909-wider-than-app",
+      "status": "built",
+      "brand": "soundcore",
+      "models": [
+        "A3909 family (Liberty 2 Pro, Liberty Air 2, Liberty 2)"
+      ],
+      "what": "PairFree offers +-12 (data/soundcore/eq_presets.json custom_range [-120,120]); the app's A3909CustomEqActivity offers +-6 (the shared drag clamp; the wire byte is value + 12). Decision for the owner: keep the wider range the wire takes, or restrict to the app's 6.",
+      "needs": "Nothing: owner chose (2026-12-24) to keep the wider +-12 the wire takes.",
+      "read": [
+        {
+          "path": "E:/Builds/research/eq-range-audit/group-b.md",
+          "what": "A3909CustomEqActivity, A3909EQCustomNewLineChartView.setEqData(-7,7), CustomEqLineChartTouchHelper default."
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "eq-range-jabra-per-band",
+      "status": "built",
+      "brand": "jabra",
+      "models": [
+        "Jabra products with the equalizer"
+      ],
+      "what": "The app gives each band its own maximum gain (feature 7), scaled by slider percentages; PairFree uses the lowest band maximum for every band, which under-offers the larger bands.",
+      "needs": "Nothing: EqLayout.bandLimitsDb holds each band's own maximum (feature 7); the screen range is the largest and Equalizer.snapBand holds a band to its own (JabraBandLimitsTest).",
+      "read": [
+        {
+          "path": "E:/Builds/research/eq-range-audit/group-b.md",
+          "what": "Jabra feature 7 per-band maximums."
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "eq-range-moondrop-catalogue",
+      "status": "built",
+      "brand": "moondrop",
+      "models": [
+        "products whose catalogue entry has a gainRange"
+      ],
+      "what": "The app takes a product's gainRange from its catalogue before the route default (XIANGXIANG -12..+5, Pill Yamada Ryo -12..+3, BLUE ROSE -15..+12, 89 rows in the audit); PairFree uses the route default only. The Space Travel 2's route was inferred from its chip type.",
+      "needs": "Nothing: eq_min_db/eq_max_db in data/moondrop/commands.json for the three catalogue entries with a gainRange (XIANGXIANG -12..5, Pill Yamada Ryo -12..3, BLUE ROSE -15..12), used by the three EQ classes (MoondropCatalogueRangeTest).",
+      "read": [
+        {
+          "path": "E:/Builds/research/eq-range-audit/group-a.md",
+          "what": "Moondrop range function at libapp 0x82c3d0 and the catalogue table."
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "xiaomi-redmi-buds-6-lite-connect-fails",
+      "brand": "xiaomi",
+      "models": [
+        "Redmi Buds 6 Lite"
+      ],
+      "status": "needs-report",
+      "what": "2026-12-23 (issue #495, PairFree 0.31.0, Samsung SM-A256B, Android 16): the first Xiaomi earbuds PairFree met. Every serial route fails (0000fd2d, 00001101-0000-1000-8000-008584d01810, 00001101, two or three attempts each, 'read failed, socket might closed or timeout, read ret: -1') and the Jieli GATT service on the classic address gives no answer over LE ('no answer over LE' after 10 s). The earbuds list only 110b, 110e and 111e among their services. Read 2026-12-24: Xiaomi Earbuds 1.39.0's ua/i.java tries the same three UUIDs in the same order with createRfcommSocketToServiceRecord and connect(), exactly as XiaomiSpec.open does; before them it takes another path (registering an 'mma service') when its own check d0 says so, which is a Xiaomi-phone route PairFree does not have. So the code does what the app's serial path does and the reason it fails on this phone is not known: another holder of the channel (the Xiaomi Earbuds app, a Xiaomi phone or a laptop), the earbuds being in the case, or a channel the phone's SDP lookup does not find (the reference capture saw RFCOMM channel 29 on a Lite). Nothing has been guessed.",
+      "reported": "issue #495, 2026-12-23",
+      "needs": "A second connection report with the earbuds out of the case, not connected to any other device, the Xiaomi Earbuds app force-stopped (and, if the phone is not a Xiaomi one, whether the Xiaomi Earbuds app connects to them on this phone), and `adb logcat -s PairFree` of one attempt; and the earbuds' services as the phone's own Bluetooth settings or another SDP browser shows them (whether an entry on UUID 0000fd2d exists).",
+      "read": [
+        {
+          "path": "E:/Builds/research/xiaomi-1.39.0/src/sources/ua/i.java",
+          "what": "class e (ConnectionThread): the three UUIDs tried in order with createRfcommSocketToServiceRecord(uuid).connect(), no fixed channel, no insecure socket; the 'mma service' route before them for devices its check d0 selects"
+        },
+        {
+          "path": "docs/xiaomi/FINDINGS.md",
+          "what": "the reference project saw RFCOMM channel 6 on a Redmi Buds 6 Play and 29 on a 6 Lite"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/core/src/main/kotlin",
+          "glob": "Xiaomi.*\\.kt$",
+          "pattern": "0000fd2d|FD2D",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "honor-earbuds-a-a-pro-not-listed",
+      "brand": "huawei",
+      "models": [
+        "HONOR Earbuds A",
+        "HONOR Earbuds A Pro (PAK-B10)"
+      ],
+      "status": "needs-report",
+      "what": "2026-12-23 (discussion #485: HONOR Earbuds A, PairFree 0.31.0, classic and LE, services 1101, 110b, 110e, 111e; issue #496: HONOR Earbuds A Pro, model code PAK-B10, HONOR ELN2-W29, Android 16): not listed, 'no brand recognised from its name or services'. The name has the word HONOR only, and the services that show (#485) are the standard ones plus 1101, no Huawei serial service and none of the 66666666 or 8a482a08 services the HONOR Earbuds X9 lists. #496's body says a report is attached but holds none, so the A Pro's services are not known. Honor earbuds sold under Huawei's stack speak its protocol (Earbuds 3 Pro, issue #443; X9, issue #462), but nothing shows that the A and A Pro do, and the app for them (HONOR AI Space) is not among the reference APKs, so no entry was added to `names` in data/identify.json: it would take them for Huawei earbuds without a source.",
+      "reported": "discussion #485 and issue #496, 2026-12-23",
+      "needs": "The device report pasted as text for the A Pro (the Copy device report button on the connect screen's Missing your earbuds? card; the attachment did not come through), and the HONOR AI Space APK (all splits) in the Reference APKs folder, or a recording of HONOR AI Space with the earbuds made with PairFree's Record from the official app.",
+      "read": [
+        {
+          "path": "X:/Coding/PairFree/PairFree/data/identify.json",
+          "what": "names: only HONOR Earbuds X9 is placed by exact name, with its 66666666 and 8a482a08 services; HONOR Earbuds A and A Pro have no entry and do not list those services in #485"
+        },
+        {
+          "path": "X:/Coding/PairFree/PairFree/docs/huawei/PROTOCOL.md",
+          "what": "section 16: the only Honor sources are the Earbuds 3 Pro recording (#443) and Huawei Audio Connect's product list, which has no A or A Pro"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "data",
+          "glob": "identify\\.json$",
+          "pattern": "HONOR Earbuds X9",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "jbl-wave-beam-2-other-earbud-battery-intermittent",
+      "brand": "jbl",
+      "models": [
+        "JBL Wave Beam 2 (20FE, AB1562E)"
+      ],
+      "status": "open",
+      "what": "2026-12-23 (issue #317, 0.24.2): after the relay fix the other earbud's charge shows 'sometimes', and always after the earbud is put in the case and taken out again. The saved report (data/jbl/reports/20FE_Wave_Beam_2_0.24.2.txt) has race.0d01.battery 00 00 64, so the relay answers when it is asked. What was read 2026-12-24 (JblSession lines 136, 408, 1194-1207, 1247-1252, 1429): the relay read is built only while partnerDst is known; the destination is asked again (RELAY_DST) only while partnerDst is null, and it is never cleared when the other earbud leaves, so after the earbud is put in the case and out again the old destination may be used (or the answer may carry a different one); whether that explains 'sometimes' is not checked, and nothing was found yet that asks again. To settle by reading JblSession's reconnect path and JBL 5.37.10's MmiStageTwsGetBatteryRelay (when it asks the destination and the battery again) and building the same.",
+      "reported": "issue #317, 2026-12-23"
+    },
+    {
+      "id": "soundpeats-h3-eq-crash-concurrent-modification",
+      "brand": "soundpeats",
+      "models": [
+        "SOUNDPEATS H3"
+      ],
+      "status": "built",
+      "what": "2026-12-23 (issue #493, PairFree 0.31.0, Pixel 8 Pro, Android 17; 0.30.0 fine): the app crashed on the main thread with a ConcurrentModificationException as soon as the equalizer was changed. Cause read 2026-12-24: pull request #423 (in 0.31.0) changed Conversation.send so the list kept as `waiting[replaces]` was the very list the next line iterates to queue the messages (it had been a copy); the queue's consumer removes sent items from that list, so a send that overlaps with the consumer changes it during the loop. Fixed on main in 0d6b3417 (the waiting list is a copy again), after 0.31.0. Every brand's replacing writes (EQ writes of SOUNDPEATS, Soundcore, Galaxy Buds and others) went through it, so the crash was not H3 only.",
+      "reported": "issue #493, 2026-12-23"
+    },
+    {
+      "id": "soundcore-2-speaker-report-only",
+      "brand": "soundcore",
+      "models": [
+        "Soundcore 2 (speaker)"
+      ],
+      "status": "blocked",
+      "what": "2026-12-23 (issue #489, PairFree 0.24.2, Android 12): the Soundcore 2, a Bluetooth speaker, is taken for Soundcore but listed as one PairFree cannot control; its services are the standard audio ones only. Speakers are held as future work (owner, 2026-10-30), as for the Boom 2 and Soundcore 3 (registry soundcore-speakers-boom-2-soundcore-3).",
+      "reported": "issue #489, 2026-12-23",
+      "rule": "decision the owner has reserved",
+      "read": [
+        {
+          "path": "X:/Coding/PairFree/PairFree/docs/ADDING_A_VENDOR.md",
+          "what": "the standing decision on speakers (owner, 2026-10-30): held as future work"
+        },
+        {
+          "path": "issue #489's report",
+          "what": "the listed services are 110b, 110e, 111e and two null UUIDs: no Soundcore vendor service, so nothing to open a channel on even if speakers were built"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "X:/Coding/PairFree/PairFree/docs",
+          "glob": "ADDING_A_VENDOR\\.md$",
+          "pattern": "[Ss]peaker",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "soundpeats-aura-nebula-crash",
+      "status": "needs-report",
+      "brand": "soundpeats",
+      "models": [
+        "SOUNDPEATS Aura Nebula (S30)"
+      ],
+      "what": "A user reports (2026-12-24, relayed by the owner) that the app crashes on any interaction with the Aura Nebula. The S30 is listed as untested (data/soundpeats/devices.json, QUALCOMM, SPP, 0E01, onto_classic_bands, 10 bands) and no report of it is saved. The ConcurrentModificationException in Conversation.send (#493, fixed on main by 0d6b3417, unreleased) fires only on replacing writes (the EQ), so it may or may not be this one.",
+      "needs": "Ask for the app version and the crash's Logcat or Android's crash text (or Copy device report and Copy connection report), and which screen they were on when it crashed.",
+      "read": [
+        {
+          "path": "data/soundpeats/devices.json",
+          "what": "S30 entry: the model's table has no code that fails by itself; checked 0d6b3417's diff: the crash it fixes is on EQ writes only."
+        }
+      ],
+      "evidence": [
+        {
+          "search": "SOUNDPEATS Aura Nebula",
+          "path": "data/soundpeats/devices.json"
+        }
+      ]
     }
   ]
 }

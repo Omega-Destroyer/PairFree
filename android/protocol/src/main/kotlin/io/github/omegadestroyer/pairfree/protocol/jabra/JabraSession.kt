@@ -309,6 +309,7 @@ public class JabraSession(public val model: JabraModel) : SessionTalk<JabraPacke
 
     /** What every band takes either way: the smallest of the bands' maxima, so one range fits the whole graph. */
     override val eqMaxDb: Double get() = bands?.minOfOrNull { it.maxDb } ?: 0.0
+    override val eqBandMaxDb: List<Double> get() = bands?.map { it.maxDb } ?: emptyList()
 
     /** The app's six presets: each band's own maximum times the preset's percentage (the app converts them the same way). */
     override val eqPresets: List<Pair<String, List<Double>>>

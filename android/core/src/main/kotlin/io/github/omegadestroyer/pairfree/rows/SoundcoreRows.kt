@@ -131,6 +131,7 @@ object SoundcoreRows {
             "sc_sound_field" to "setting_sc_sound_field",
             "sc_sound_leak_compensation" to "setting_sc_sound_leak_compensation",
             "sc_spatial_audio" to "setting_sc_spatial_audio",
+            "sc_spatial_mode" to "setting_a3954_spatial_mode",
             "sc_steps" to "setting_sc_steps",
             "sc_super_hearing" to "setting_sc_super_hearing",
             "sc_super_volume" to "setting_sc_super_volume",
@@ -205,6 +206,7 @@ object SoundcoreRows {
             "sc_neck_history" to "setting_sc_neck_history",
             "sc_personal_anc" to "setting_sc_personal_anc",
             "sc_personal_anc_reset" to "setting_sc_personal_anc_reset",
+            "sc_power_off" to "setting_power_off",
         ),
         actionStartPrefixes = mapOf(
             "sc_alarm_edit_" to "{title}",
@@ -446,6 +448,7 @@ object SoundcoreRows {
             "sc_sleep_play" to "t_sc_sleep_slot",
             "sc_sleep_post_audio" to "t_sc_sleep_post_audio",
             "sc_smart_switch_sound" to "t_sc_sleep_slot",
+            "sc_spatial_mode" to "t_a3954_",
             "sc_transparency_kind" to "t_sc_transparency_kind",
             "sc_v20_light_mode" to "t_sc_v20_light_mode",
             "sc_voice_language" to "t_sc_voice_language",
@@ -466,6 +469,7 @@ object SoundcoreRows {
             "sc_alarm_delete" to ActionConfirm("setting_baseus_alarm_delete_body", false),
             "sc_hear_id_delete" to ActionConfirm("setting_sc_hear_id_delete_body", false),
             "sc_neck_clear" to ActionConfirm("setting_sc_neck_clear_body", false),
+            "sc_power_off" to ActionConfirm("setting_sc_power_off_body", false),
         ),
         textDialogs = mapOf(
             "sc_alarm_time" to TextDialog(hint = "setting_baseus_alarm_time_hint", confirm = "setting_baseus_alarm_save", initialValue = true),

@@ -19,6 +19,7 @@ internal class HomeScreen(
     private val live: Boolean,
     private val s: DesktopStrings,
     private val theme: Theme,
+    private val notice: (title: String, body: String) -> Unit,
 ) {
     private val model = modelOf(device, state)
     private val form = model?.form ?: Form.EARBUDS
@@ -146,6 +147,8 @@ internal class HomeScreen(
 
     private fun switchTile(command: Command, title: String): Widget {
         val on = state.switch(command) == true
-        return Button("$title  ·  ${s.text(if (on) "on" else "off")}", "switch_${command.name}", primary = on) { act { set(command, if (on) 0 else 1) } }
+        return Button("$title  ·  ${s.text(if (on) "on" else "off")}", "switch_${command.name}", primary = on) {
+            if (!on && command in state.blocked) notice(title, s.text("needs_ldac_off")) else act { set(command, if (on) 0 else 1) }
+        }
     }
 }

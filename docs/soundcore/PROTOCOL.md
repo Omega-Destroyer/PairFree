@@ -75,6 +75,7 @@ has not confirmed it.
 | `01 7F` | LDAC state |
 | `01 81` | Set auto play/pause, or set wearing detection, depending on the model |
 | `01 83` | Set touch tone |
+| `01 85` | Set max volume (the Life NC); power off with no body (the Motion+) |
 | `01 86` | Set auto power off |
 | `01 87` | Set gaming mode |
 | `01 8C` | Set wearing tone |
@@ -156,6 +157,10 @@ and Liberty 5 (A3957), which use `10 85`.
 
 Quirks from OpenSCQ30:
 - The Motion+ (A3116) sends no checksum, and its length field leaves the checksum out.
+- On the Motion+ (A3116) the `01 03` notice carries its volume (one byte, 0 to 16), not the battery level: in a log of
+  2026-12-21 (`data/soundcore/reports/A3116_37.38.txt`) its byte followed the volume (0, 1, 3, 4, 5, 4, 3) while the battery byte of the `01 01` state stayed 5
+  and the state's volume byte matched the last notice. PairFree updates the state's volume from it and leaves the
+  battery as the state reported it; every other model still reads `01 03` as a battery update.
 - The P30i (A3959) sends the game mode byte on all firmware but has game mode only from
   firmware 01.60 on, on both earbuds (`min_firmware`).
 - In a dual firmware field an earbud that is away sends bytes that are not a version, so the
@@ -1049,6 +1054,11 @@ app's, sent as the app sends them.
   - **Personalised noise cancelling** (the P40i and P41i): the flag the earbuds keep after the ear canal test; `03 90` with 1 or 0 (`A3955AncViewModel.i`, `Cmm2BtDeviceManager.J6`). The test itself is not in these two models' app screens (no `V2`).
 
 
+## The Motion+'s power off (A3116, 2026-12-21)
+
+- `01 85` with no body turns the Motion+ off (OpenSCQ30 `a3116::packets::outbound::power_off()`, listed as the A3116's `a3116_power_off` module). PairFree shows it on the Device tab as the Power group's `sc_power_off` action, confirmed first, and only for a model whose layout has the `a3116_power_off` feature. The same command number is the Life NC's max volume (`01 85` with one byte, `A3201DeviceManager.A0`), on another model. Not tried on a Motion+ yet.
+
+
 ## LDAC on the Liberty 4 NC, the Space 2 Pro pair and the A3951 family (2026-12-15)
 
 The Liberty 4 NC (A3947) showed no LDAC switch. Its entry skipped the three bytes after the touch tone, and its test said "the Liberty 4 NC has no LDAC". The app's code says otherwise, and an audit of every model whose app has an LDAC screen found three more gaps. Sources: Soundcore 3.3.0 and 5.0.35 (outside the repo), read on 2026-12-15.
@@ -1059,3 +1069,14 @@ The Liberty 4 NC (A3947) showed no LDAC switch. Its entry skipped the three byte
 - **The audit.** Analysis services that call `setLDAC` without a screen for it (A3955, A3958, A3968, A3994, A6611, D1105, D1301 to D1303, D1404, the speakers) only use the byte to grey out game mode or to tell the dual-device screen: `isLDAC` appears in no activity of theirs apart from that. `tools/test_soundcore_feature_audit.py` lists the models whose app has an LDAC screen (`APP_OFFERS_LDAC`) and fails when one reads no LDAC.
 
 - **Liberty 5 Pro and Pro Max: the tap and hold action and the touch sensitivity (issue #342, 2026-12-17).** The customizable list of `A3956DataSource.k` is, for every press but the single one: ask or answer (11), the voice assistant (5), translate (10), **ambient sound** (`btnAnc`, `custom_trans`, `DeviceInfoUtil.t` gives 4, label `a3951_ambient_sound_title`), and for the triple press the recording where the product supports it, then none (15), after volume down, up, next, previous and play or pause. A long press stored as 4 showed as "code x04" because PairFree's list for these models (copied from OpenSCQ30) held 8 ("noise cancelling") and no 4; it now holds both, 4 named like the Soundcore models'. The Liberty 5 Pro's owner confirmed that 4 cycles the ambient modes. The touch sensitivity is record 58 of the state (`A3956AnalysisService`: `setPressSensitivityValue`, 255 meaning the earbuds have none); `A3956DataSource.g` offers the screen only when it is not 255, with High (2), Medium (1) and Low (0) (`A3956MoreDataProvider.getPressSensDataList`), set with `04 85` and one byte (`CmmBtCmdService.H`).
+
+## Checked against the app's parsers (2026-12-22)
+
+The equalizer writes and the state layouts of the models OpenSCQ30's tests had checked were compared with the app's own code (5.0.35: `CmmBtCmdService.j5` and the models' `CmdService` and `AnalysisService`); `docs/UPSTREAM.md` lists the differences. What changed:
+
+- **The HearID age byte.** The write of the Liberty 4 NC, Liberty 4 and P40i family (`t6`/`p6`), the Space 2 Pro pair, the AeroFit Pro and D1202 (`n6`/`l6`), the Space One and the A3040 puts gender 0, the age range (the HearID status byte the earbuds report) and the switch 0 after the curve; with no HearID data (the status byte FF or FE, FD on the newer models) it sends FF FF. OpenSCQ30 sends zeros, or 0 and 1 on the A3040.
+- **The A3040** sends the plain `02 83` (preset, curve, corrected curve) unless the earbuds hold custom HearID values (`A3040CmdService.j5`).
+- **The AeroFit 2 Pro (A3875)** shows its volume balance (`10 8C`, the byte minus 100, -6 to 6) and its spatial audio switch (`10 81`: switch, effect mode, sound mode). Its two spatial modes are a choice row too: music is sound mode 0 and movie 2 (`A3875SoundEffectsDataProvider.getSpatialV2ModelList`, the app's strings `a3953_spatial_audio_mode_music` and `a3953_spatial_audio_mode_movie`); the write keeps the stored effect mode (`CmmBtCmdService.i5`).
+- **The fit test** (`09 01`, no body, the sound plays on the earbuds) is offered on the nine more models whose 5.0.35 screens have a fit test provider: A3937, A3954, A3955, A3957, A3958, A3968, D1202, D1202C and D1205.
+- **The older stacks** (`soundcore/spp`: `A3951DeviceManager`, `A3933DeviceManager`, `A3909DeviceManager`, `A3201DeviceManager`, `A3116BtDeviceManager`) read the same offsets as the layouts, model by model. Found and built: the A3982, A3983, A3992 and A3993 byte 137 is the two-device switch (its screen is `A3933DualDeviceCommandHandler`: `0B 01`, `0B 81` to `0B 85`); the Liberty Air 2 (A3910) byte 49 is automatic ear detection (`01 81`, shown only where the byte is 0 or 1); the Sleep A10's byte 80 is its voice prompt (`01 83`); the Q20i's byte 50 is a two-device switch. Found and open in the registry (`soundcore-a3933-firmware-button-variants`, `soundcore-a3004-more-settings`): the Life P3's enable bytes at 137 to 140 above firmware 700, the Sport X10's single presses, and the Q20i's auto power off and touch block.
+- Bytes the app reads and has no row here yet (open; `data/completeness.json`, `soundcore-openscq30-layouts-vs-app`): on the D1202 the dual-device audio focus, hearing-loss overlay, touch lock, music rush, audio wake-up, AI chat language, MFi and earphone-in-case; on the A3875 touch tone, forms, music auto, AI chat language, MFi, smart ANC and connected device count. checked: the D1202's and A3875's More screens (`D1202MoreDataProvider`, `A3875MoreDataProvider`) offer none of them.

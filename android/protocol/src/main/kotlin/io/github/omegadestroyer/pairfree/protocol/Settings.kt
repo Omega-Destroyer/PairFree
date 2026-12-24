@@ -14,8 +14,11 @@ public data class SettingGroup(val key: String, val tab: SettingTab, val setting
 public sealed interface Setting {
     public val key: String
 
-    /** A switch. Not [enabled] while another setting rules it out. */
-    public data class Toggle(override val key: String, val on: Boolean, val enabled: Boolean = true) : Setting
+    /**
+     * A switch. Not [enabled] while another setting rules it out. [blocked] keeps the row tappable but makes a tap show the row's
+     * blocked note instead of sending a change, for a conflict the user has to clear first.
+     */
+    public data class Toggle(override val key: String, val on: Boolean, val enabled: Boolean = true, val blocked: Boolean = false) : Setting
 
     /**
      * One of [options], each a key for the screens' words. [value] can be an option the screens

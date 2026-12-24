@@ -19,6 +19,7 @@ private val AUTO_SHUTDOWN_CODES = Command.AUTO_SHUTDOWN.labels.keys.sorted()
 internal class DeviceCallbacks(
     val set: (Command, IntArray) -> Unit,
     val confirm: (title: String, body: String, confirm: String, onConfirm: () -> Unit) -> Unit,
+    val notice: (title: String, body: String) -> Unit,
     val copyReport: () -> Unit,
     val factoryReset: () -> Unit,
     val openFit: () -> Unit,
@@ -61,15 +62,18 @@ internal class DeviceTab(
             connection.forEachIndexed { i, (command, title) ->
                 if (i > 0) out += Divider()
                 val blocked = state.blockedByLdac(command, model)
+                val explain = command in state.blocked
                 val on = state.switch(command) == true
                 val noteText = when {
-                    blocked -> s.text("needs_ldac_off")
+                    blocked || explain -> s.text("needs_ldac_off")
                     command == Command.LE_AUDIO -> s.text("le_audio_note")
                     command == Command.LDAC && on -> s.text("ldac_phone_note")
                     else -> null
                 }
                 val titleWidget = Column(listOfNotNull<Widget>(Label(s.text(title), color = if (blocked) theme.secondaryText else null), noteText?.let(::note)), 2f)
-                out += switchRow("conn_${command.name}", titleWidget, on, enabled = !blocked) { v -> call.set(command, intArrayOf(if (v) 1 else 0)) }
+                out += switchRow("conn_${command.name}", titleWidget, on, enabled = !blocked) { v ->
+                    if (v && explain) call.notice(s.text(title), s.text("needs_ldac_off")) else call.set(command, intArrayOf(if (v) 1 else 0))
+                }
             }
             if (model?.ldacOrMultipoint == true) out += note(s.text("ldac_or_multipoint"))
             parts += Panel(Column(out, 8f))

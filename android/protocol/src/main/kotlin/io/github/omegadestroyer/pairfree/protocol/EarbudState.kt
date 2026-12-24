@@ -17,12 +17,16 @@ public data class EarbudState(
     val fitTest: Boolean = false,
     /** The fit test needs a sound from the phone while the earbuds measure (QCY's): the screen plays it for as long as the test runs. */
     val fitSound: Boolean = false,
+    /** Which sound that is ([FitSoundKind]). */
+    val fitSoundKind: FitSoundKind = FitSoundKind.COMPACTNESS,
     /** Shared noise modes a known model supports, or null to use the platform's default choices. */
     val noiseModeValues: List<Int>? = null,
     /** JBL's PairingStatus: 1 when the earbuds take commands, 0 while they do not; null before they say or for other brands. */
     val pairing: Int? = null,
     /** Product name read from the accessory when its protocol reports a model identity. */
     val modelName: String? = null,
+    /** Commands the app should explain instead of changing now, because another setting must change first (EarFun's two devices while LDAC is on). */
+    val blocked: Set<Command> = emptySet(),
 ) {
     /** Applies one received frame. Frames that are not replies the app understands are ignored. */
     public fun update(frame: Frame): EarbudState {

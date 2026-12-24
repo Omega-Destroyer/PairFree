@@ -8,6 +8,7 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import org.junit.jupiter.api.Assertions.assertArrayEquals
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNotNull
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
@@ -86,6 +87,30 @@ class SoundcoreHearingTest {
     private fun blank(model: String): SoundcoreState {
         val layout = SoundcoreLayout.of(model)!!
         return SoundcoreState.parse(layout, ByteArray(512))!!
+    }
+
+    @Test
+    fun theLifeNote3iWritesTheEqualizerWithItsCorrection() {
+        // Issue #468: the earbuds ignore the plain `02 81`; the official app writes `02 83`: preset (2), both curves (20), both corrected curves (20).
+        val spec = SoundcoreEqSpec.of("A3983")!!
+        assertEquals("drc", spec.write)
+        val curve = IntArray(10)
+        val packets = SoundcoreEqualizer.write(spec, null, SoundcoreEqConfig(14, listOf(curve, curve)))
+        assertEquals(1, packets.size)
+        assertEquals(0x0283, packets[0].command)
+        assertEquals(42, packets[0].body.size)
+    }
+
+    @Test
+    fun aLiberty4NcOnFirmwareNewerThanTheRecordedOneIsNotWrittenTo() {
+        // Issue #474: firmware 08.61 played a loud tone after an EQ or HearID write laid out for 04.88; only 04.88 has been recorded.
+        assertFalse(SoundcoreEqualizer.layoutKnown("A3947", listOf("08.61", "08.61")))
+        assertFalse(SoundcoreEqualizer.layoutKnown("A3947", listOf("04.88", "08.61")))
+        assertTrue(SoundcoreEqualizer.layoutKnown("A3947", listOf("04.88", "04.88")))
+        assertTrue(SoundcoreEqualizer.layoutKnown("A3947", listOf("04.81")))
+        assertTrue(SoundcoreEqualizer.layoutKnown("A3040", listOf("08.61")))
+        assertTrue(SoundcoreEqualizer.layoutKnown("A3947", null))
+        assertTrue(SoundcoreEqualizer.layoutKnown("A3947", emptyList()))
     }
 
     @Test

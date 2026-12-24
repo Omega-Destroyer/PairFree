@@ -142,6 +142,12 @@ public class SoundcoreSession(public val model: String) : FitTest {
                 return true
             }
             SoundcoreCommand.BATTERY -> {
+                // The Motion+ sends its volume changes under 01 03, not its battery level: its battery is byte 1 of the
+                // state (01 01) and this notice follows the volume byte. Keep the state's volume; leave the battery alone.
+                if (model == A3116) {
+                    lastState = lastState?.with("volume", body)
+                    return false
+                }
                 // One level per earbud. OpenSCQ30 reads two more bytes it does not name; on the
                 // A40 the third is the case (docs/soundcore/PROTOCOL.md), so only the A40 reads it.
                 val l = layout ?: return false
@@ -310,7 +316,7 @@ public class SoundcoreSession(public val model: String) : FitTest {
     private fun soundModesBody(modes: ByteArray): ByteArray = when {
         model == "A3954" && modes.size == 4 -> modes + byteArrayOf(0xFF.toByte())
         // The Q20i's block: the app writes the wind byte as its suppression bit alone (`isWindNoiseSuppression ? 1 : 0`), the sensitivity as reported (issue #11).
-        model == "A3004" && modes.size == 6 -> modes.copyOf().also { it[4] = (it[4].toInt() and 1).toByte() }
+        (model == "A3004" || model == "A3004C") && modes.size == 6 -> modes.copyOf().also { it[4] = (it[4].toInt() and 1).toByte() }
         else -> modes
     }
 
@@ -356,7 +362,7 @@ public class SoundcoreSession(public val model: String) : FitTest {
         get() {
             val s = lastState ?: return emptyList()
             val find = findRows()
-            val switches = SWITCHES.mapNotNull { switchRow(s, it) } + listOfNotNull(pressRow(s), maxVolumeRow(s), balanceRow(s), doublePressRow(s), holdRow(s), languageRow(s), surroundRow(s), sensorRow(s)) + lightRows(s) + SoundcoreMore.deviceRows(s)
+            val switches = SWITCHES.mapNotNull { switchRow(s, it) } + listOfNotNull(pressRow(s), maxVolumeRow(s), balanceRow(s), doublePressRow(s), holdRow(s), languageRow(s), surroundRow(s), sensorRow(s), a3875SpatialRow(s)) + lightRows(s) + SoundcoreMore.deviceRows(s)
             val rows = listOfNotNull(sleepTimerRow(s)) + autoStop?.rows().orEmpty() + A30_FLAGS.filter { it.home.not() }.mapNotNull { flagRow(s, it) } + listOfNotNull(postSleepRow(s)) +
                 listOfNotNull(listeningRow(s, A30_LISTENING_MODE), listeningRow(s, A30_DEFAULT_LISTENING_MODE))
             val home = A30_FLAGS.filter { it.home }.mapNotNull { flagRow(s, it) } + listOfNotNull(listeningRow(s, A30_LISTENING_MODE))
@@ -381,6 +387,7 @@ public class SoundcoreSession(public val model: String) : FitTest {
                 if (lastState != null) neck?.rows()?.let { SettingGroup("sc_neck", SettingTab.DEVICE, it) } else null,
                 tests.rows().takeIf { it.isNotEmpty() }?.let { SettingGroup("sc_tests", SettingTab.DEVICE, it) },
                 if (find.isEmpty()) null else SettingGroup("find", SettingTab.DEVICE, find),
+                SoundcoreMore.powerGroup(s),
             )
         }
 
@@ -597,7 +604,7 @@ public class SoundcoreSession(public val model: String) : FitTest {
 
     /** The P30i family's power-off durations (10, 20, 30 or 60 minutes, as the recording of the official app shows). */
     private fun a3959FeatureRows(s: SoundcoreState): List<Setting>? {
-        if (A3959_MODES !in s.layout.features && AUTO_OFF_DURATIONS !in s.layout.features && AUTO_OFF_LONG !in s.layout.features) return null
+        if (A3959_MODES !in s.layout.features && AUTO_OFF_DURATIONS !in s.layout.features && AUTO_OFF_LONG !in s.layout.features && AUTO_OFF_STANDARD !in s.layout.features) return null
         return listOfNotNull(
             s.field("auto_power_off")?.takeIf { it.size >= 2 }?.let {
                 val options = autoOffOptions(s.layout)
@@ -645,9 +652,11 @@ public class SoundcoreSession(public val model: String) : FitTest {
      */
     private fun switchRow(s: SoundcoreState, w: Switch): Setting? =
         // The P30i family shows its power-off durations instead of the bare switch.
-        if (w.key == "sc_auto_power_off" && listOf(A3959_MODES, AUTO_OFF_DURATIONS, AUTO_OFF_LONG).any { it in s.layout.features }) null
+        if (w.key == "sc_auto_power_off" && listOf(A3959_MODES, AUTO_OFF_DURATIONS, AUTO_OFF_LONG, AUTO_OFF_STANDARD).any { it in s.layout.features }) null
         // A switch only the indexed models have (no command of its own) is not shown elsewhere.
         else if (w.index != null && INDEXED_SWITCHES !in s.layout.features) null
+        // The Liberty Air 2 sends 0 or 1 where its firmware has automatic ear detection and anything else (FE) where it has none (`A3909DeviceManager.r0`).
+        else if (model == "A3910" && w.field == "wearing_detection" && s.field(w.field)?.let { it[0].toInt() and 0xFF in 0..1 } != true) null
         else if (s.layout.has(w.field) && s.flag(w.field) != null) {
             val blocked = switchBlocked(s, w)
             Setting.Toggle(w.key, s.flag(w.field) == true && !(blocked && w.key == "sc_wind_noise_detection"), !blocked)
@@ -656,6 +665,8 @@ public class SoundcoreSession(public val model: String) : FitTest {
     /** True while another setting rules the switch out: Dolby Audio with LDAC on, wind noise detection in normal mode. */
     private fun switchBlocked(s: SoundcoreState, w: Switch): Boolean = when (w.key) {
         "sc_dolby_audio" -> s.flag("ldac") == true
+        // The AeroFit 2 Pro's app dims spatial audio while LDAC is on and turns LDAC off first, after a confirmation (`SpatialAudioItemBInder`, `enable_spatial_audio_will_disable_ldac`).
+        "sc_spatial_audio" -> model == "A3875" && s.flag("ldac") == true
         "sc_wind_noise_detection" -> s.ambientMode == AmbientMode.NORMAL
         else -> false
     }
@@ -812,6 +823,14 @@ public class SoundcoreSession(public val model: String) : FitTest {
         }
         lastState = s.with(LIMIT_FIELD, b)
         return listOf(SoundcorePacket(SoundcoreCommand.VOLUME_LIMIT, b.copyOf(2)))
+    }
+
+    /** The AeroFit 2 Pro's two spatial audio modes (`A3875SoundEffectsDataProvider.getSpatialV2ModelList`): music is sound mode 0, movie 2 (the app's strings `a3953_spatial_audio_mode_music` and `_movie`). */
+    private fun a3875SpatialRow(s: SoundcoreState): Setting? {
+        if (model != "A3875") return null
+        val spatial = s.field("spatial_audio") ?: return null
+        if (spatial.u8(0) == 0) return null
+        return Setting.Choice(A3875_SPATIAL, when (spatial.u8(2)) { 0 -> "music"; 2 -> "movie"; else -> null }, A3875_SPATIAL_MODES)
     }
 
     /** The AeroClip 2 pair's balance between the earbuds, -6 (left) to 6 (right), sent and reported as 100 plus it. */
@@ -1012,6 +1031,14 @@ public class SoundcoreSession(public val model: String) : FitTest {
             // The timer fields are left alone with FF, as the Soundcore app does (OpenSCQ30 `set_post_sleep_audio`).
             return listOf(SoundcorePacket(SoundcoreCommand.SET_SLEEP_TIMER, byteArrayOf(-1, -1, -1, v.toByte())))
         }
+        if (change is SettingChange.Choice && change.key == A3875_SPATIAL) {
+            if (a3875SpatialRow(s) == null) return null
+            val sound = A3875_SPATIAL_MODES.indexOf(change.option).takeIf { it >= 0 }?.let { it * 2 } ?: return null
+            // `Cmm2BtDeviceManager.L` / `CmmBtCmdService.i5`: the switch on, the stored effect mode and the chosen sound mode.
+            val bytes = byteArrayOf(1, s.field("spatial_audio")!![1], sound.toByte())
+            lastState = s.with("spatial_audio", bytes)
+            return listOf(SoundcorePacket(SoundcoreCommand.SPATIAL_AUDIO, bytes))
+        }
         if (change is SettingChange.Choice && change.key == PRESS_SENSITIVITY) {
             val v = pressLevels(s).indexOf(change.option).takeIf { it >= 0 && pressRow(s) != null } ?: return null
             lastState = s.with("press_sensitivity", byteArrayOf(v.toByte()))
@@ -1057,7 +1084,8 @@ public class SoundcoreSession(public val model: String) : FitTest {
                 val bytes = s.field("auto_power_off") ?: return null
                 val options = autoOffOptions(s.layout)
                 val selected = options.indexOf(change.option).takeIf { it >= 0 } ?: return null
-                if (selected == 0) bytes[0] = 0 else {
+                // The Q20i's screen sends "never" as the last index (`A3952PowerOffVM.getValidPowerOffIndex`: the option's id, at most 3).
+                if (selected == 0) { bytes[0] = 0; if (AUTO_OFF_STANDARD in s.layout.features) bytes[1] = 3 } else {
                     bytes[0] = 1
                     bytes[1] = (selected - 1).toByte()
                 }
@@ -1132,13 +1160,18 @@ public class SoundcoreSession(public val model: String) : FitTest {
     private fun steps(reading: BatteryLevel?): Value = Value.Steps(reading?.level, reading?.levels ?: BatteryLevel.PERCENT)
 
     public companion object {
+        public const val A3116: String = "A3116"
+
         public const val A3936: String = "A3936"
 
         /**
          * The models whose manager in Soundcore 2.9.9 sends the wear fit detection (`0901`): the A3951 family's `M0()` list that PairFree has; and the
-         * Liberty Buds 2 and Liberty 5 Pro pair, whose 5.0.35 fit test screens send the same command and play the sound on the earbuds.
+         * Liberty Buds 2 and Liberty 5 Pro pair, whose 5.0.35 fit test screens send the same command and play the sound on the earbuds. 5.0.35 has a fit
+         * test provider (`/module_fit_test_data/provider/<model>`: `sendFitTestCommand` is `Cmm2BtDeviceManager.k3`, which sends `09 01` with no body,
+         * and the sound plays on the earbuds) for nine more models PairFree has, whose `analyzeWearTest` reads the same two codes first.
          */
-        public val WEAR_FIT_MODELS: Set<String> = setOf("A3931", "A3935", "A3951", "A3959", "D1203", "D1204", "D1206")
+        public val WEAR_FIT_MODELS: Set<String> =
+            setOf("A3931", "A3935", "A3937", "A3951", "A3954", "A3955", "A3957", "A3958", "A3959", "A3968", "D1202", "D1202C", "D1203", "D1204", "D1205", "D1206")
 
         /** Models whose state PairFree can read: every model with a layout in data/soundcore/devices.json. */
         public val SUPPORTED_MODELS: Set<String> get() = SoundcoreLayout.ALL.map { it.model }.toSet()
@@ -1214,6 +1247,8 @@ public class SoundcoreSession(public val model: String) : FitTest {
         private const val LIMIT_FIELD = "limit_high_volume"
         private const val LIMIT = "sc_volume_limit"
         private const val LIMIT_DB = "sc_volume_limit_db"
+        private const val A3875_SPATIAL = "sc_spatial_mode"
+        private val A3875_SPATIAL_MODES = listOf("music", "movie")
         private const val BALANCE = "sc_volume_balance"
         private const val BALANCE_CENTRE = 100
         private const val BALANCE_STEPS = 6
@@ -1323,9 +1358,15 @@ public class SoundcoreSession(public val model: String) : FitTest {
         private const val AUTO_OFF_DURATIONS = "auto_power_off_durations"
         /** ... or the longer ones of the AeroClip 2 and Space 2 Pro: 30 minutes, 1, 3 and 5 hours, by their index. */
         private const val AUTO_OFF_LONG = "auto_power_off_long"
+        /** ... or the plain list of `A3952PowerOffModel` for a model it has no list for (the Q20i): 30, 60, 90 and 120 minutes. */
+        private const val AUTO_OFF_STANDARD = "auto_power_off_standard"
 
         private fun autoOffOptions(layout: SoundcoreLayout): List<String> =
-            listOf("off") + if (AUTO_OFF_LONG in layout.features) listOf("30", "60", "180", "300") else listOf("10", "20", "30", "60")
+            listOf("off") + when {
+                AUTO_OFF_LONG in layout.features -> listOf("30", "60", "180", "300")
+                AUTO_OFF_STANDARD in layout.features -> listOf("30", "60", "90", "120")
+                else -> listOf("10", "20", "30", "60")
+            }
         private val EARBUD_BATTERIES = listOf("dual_battery", "dual_battery_level", "single_battery", "single_battery_charging_first", "battery_level")
 
         // The noise modes by their names in data/soundpeats/commands.json, so no number is retyped.

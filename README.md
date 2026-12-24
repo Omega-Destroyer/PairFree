@@ -33,7 +33,7 @@ does what the Android app does for the same earbuds, in a window made for a mous
 | **Windows** 10 or 11, 64-bit | `PairFree.exe` from the [GitHub releases](https://github.com/Omega-Destroyer/PairFree/releases/latest). Put it anywhere and run it. |
 | **Linux**, 64-bit, with GTK 4 and BlueZ | `PairFree-<version>-linux-<x86_64 or aarch64>.AppImage` (no installation, its own GTK 4 and BlueZ) or `PairFree-<version>-linux-x86_64.tar.gz` (uses the system's libraries and has `install.sh`) from the [GitHub releases](https://github.com/Omega-Destroyer/PairFree/releases/latest). See [PairFree for Linux](docs/LINUX.md). |
 
-Latest release: v0.31.0. Your earbuds must be paired in the phone's or computer's Bluetooth settings first. A few brands need a newer Android:
+Latest release: v0.32.0. Your earbuds must be paired in the phone's or computer's Bluetooth settings first. A few brands need a newer Android:
 AirPods need Android 17, or one of the few phones on Android 16 that already open their settings channel
 ([AirPods and Beats](docs/devices/apple.md)); they are not on Windows or Linux.
 
@@ -103,7 +103,7 @@ installer from this repository and, with it, that release's tarball and its sign
 release key:
 
 ```
-curl -fsSL https://raw.githubusercontent.com/Omega-Destroyer/PairFree/v0.31.0/tools/install_linux.sh | sh
+curl -fsSL https://raw.githubusercontent.com/Omega-Destroyer/PairFree/v0.32.0/tools/install_linux.sh | sh
 ```
 
 The tarball needs GTK 4 and BlueZ, which every mainstream desktop has; the AppImage brings both with it. The earbuds must be paired in the system's Bluetooth settings.
@@ -135,7 +135,7 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | Brand | Models | Tried on real earbuds |
 |-------|--------|-----------------------|
 | [SOUNDPEATS](docs/devices/soundpeats.md) | 88 | Air4 Pro, Air5 Pro+, C30, Clip1, H3, POP Clip2, T3 Pro, TRUEFREE Clip C10 |
-| [Soundcore (Anker)](docs/devices/soundcore.md) | 83 | AeroClip, Liberty 4 NC, Life Tune, Tune, Life Tune XR, P30i, R50i NC, Q20I, Sleep A20, Space A40, soundcore H30i, soundcore P42i |
+| [Soundcore (Anker)](docs/devices/soundcore.md) | 83 | AeroClip, Liberty 4 NC, Life Note 3i, Note 3i, Life Tune, Tune, Life Tune XR, Motion+, P30i, R50i NC, Q20I, Sleep A20, Space A40, soundcore H30i, soundcore P42i |
 | [Samsung Galaxy Buds](docs/devices/samsung.md) | 16 | Buds3 Pro |
 | [Sony](docs/devices/sony.md) | 24 | WF-1000XM5, WF-1000XM6, WF-C500, WH-1000XM4 |
 | [Bose](docs/devices/bose.md) | 22 | QC Ultra 2 HP, QuietComfort Headphones |
@@ -163,7 +163,7 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [KZ](docs/devices/kz.md) | 2 | — |
 | [Xiaomi](docs/devices/xiaomi.md) | 36 | — |
 | [TOZO](docs/devices/tozo.md) | 189 | — |
-| **Total: 29 brands** | **1491** | **61 tried** |
+| **Total: 29 brands** | **1491** | **63 tried** |
 <!-- devices-summary:end -->
 
 ## Help add your model

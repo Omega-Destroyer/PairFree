@@ -146,6 +146,10 @@ def build(text):
         presets.append({"name": name, "bands": bands})
         eq_preset.append({"model": code, "preset": name, "payloads": [p.hex() for p in payloads]})
     eq["presets"] = presets
+    # Owner, 2026-12-24: 12 dB where the model's own preset bands (after the classic lead bands) reach 12 dB, else the apps' 6 dB.
+    lead = len(eq.get("fixed_bands", []))
+    if max([abs(b["gain_db"]) for q in presets for b in q["bands"][lead:]] or [0]) >= 12:
+        eq["user_range_db"] = 12
     return {"firmware": firmware, "eq": eq, "eq_layout": eq_layout, "eq_preset": eq_preset,
             "missing": [] if base is not None else ["SOUNDPEATS Classic (the base curve)"]}
 

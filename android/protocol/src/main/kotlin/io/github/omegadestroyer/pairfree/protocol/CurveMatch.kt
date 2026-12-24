@@ -35,7 +35,7 @@ public sealed interface CurveMatch {
             if (write.payloads.size != layout.bandCount) return null
             // A slider curve: each band's gain is the base gain plus whole dB.
             val gains = write.bands.drop(layout.fixedBands.size).mapIndexed { i, b -> kotlin.math.round(b.gainDb - layout.bands[i].gainDb).toInt() }
-            if (gains.any { it !in -layout.userRangeDb..layout.userRangeDb }) return null
+            if (gains.any { it !in layout.userMinDb..layout.userMaxDb }) return null
             return if (same(layout.payloads(gains), write.payloads)) Custom(model, gains) else null
         }
 

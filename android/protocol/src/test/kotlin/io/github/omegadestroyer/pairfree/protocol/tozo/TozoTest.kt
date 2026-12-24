@@ -1,6 +1,7 @@
 package io.github.omegadestroyer.pairfree.protocol.tozo
 
 import io.github.omegadestroyer.pairfree.protocol.Command
+import io.github.omegadestroyer.pairfree.protocol.FitResult
 import io.github.omegadestroyer.pairfree.protocol.Setting
 import io.github.omegadestroyer.pairfree.protocol.SettingChange
 import io.github.omegadestroyer.pairfree.protocol.hexBytes
@@ -63,6 +64,17 @@ class TozoTest {
         // A frame whose checksum does not add up is dropped.
         val bad = reply.copyOf().also { it[it.size - 1] = 0 }
         assertTrue(TozoFrame.Stream().feed(bad).isEmpty())
+    }
+
+    @Test
+    fun aScannerThatSplitsTheCompanyIdOffReadsTheSameAdvert() {
+        // Windows and BlueZ give the first two bytes as a company id (little endian) and the rest as its data.
+        val advert = TozoAdvert.fromManufacturer(0xBBAA, "CCDDEEFF0D57520E".hexBytes())!!
+        assertEquals("AA:BB:CC:DD:EE:FF", advert.address)
+        assertEquals("0D0E", advert.mark)
+        // Without a batch byte the field is nine bytes after the 0xFF, and the batch is not read.
+        assertEquals("0D", TozoAdvert.fromManufacturer(0xBBAA, "CCDDEEFF0D5752".hexBytes())!!.mark)
+        assertNull(TozoAdvert.fromManufacturer(0x004C, "1006".hexBytes()))
     }
 
     @Test
@@ -260,6 +272,72 @@ class TozoTest {
     }
 
     @Test
+    fun theFitTestSendsItsLengthThenStartsAndReadsOneByteForBothOrOneEach() {
+        val session = TozoSession(model("160E"))
+        assertTrue(session.state.fitTest)
+        assertTrue(session.state.fitSound)
+        assertEquals(io.github.omegadestroyer.pairfree.protocol.FitSoundKind.TOZO, session.state.fitSoundKind)
+        val frames = session.startFitTest()!!
+        assertEquals(listOf(TozoCommands.SET_EAR_CANAL_FIT_TEST_PRE_START, TozoCommands.SET_EAR_CANAL_FIT_TEST_START), frames.map { TozoFrame.cmdOf(it) })
+        assertEquals(10, TozoFrame.Stream().feed(frames[0]).single().payload.single().toInt())
+        assertTrue(frames.all { session.allowed(it) })
+        session.feed(TozoFrame.encode(TozoCommands.DEVICE_EAR_CANAL_FIT_STATUS, byteArrayOf(1, 2)))
+        assertEquals(FitResult(FitResult.Fit.GOOD, FitResult.Fit.NOT_FIT), session.state.fit)
+        session.feed(TozoFrame.encode(TozoCommands.DEVICE_EAR_CANAL_FIT_STATUS, byteArrayOf(1)))
+        assertEquals(FitResult(FitResult.Fit.GOOD, FitResult.Fit.GOOD), session.state.fit)
+        session.startFitTest()
+        assertNull(session.state.fit)
+        // a product without the feature, and one not known, show no test
+        assertFalse(TozoSession(model("0D0E")).state.fitTest)
+        assertNull(TozoSession(null).startFitTest())
+    }
+
+    @Test
+    fun theFitSoundIsTheSameEveryTimeAtTheClipsLevel() {
+        val a = TozoFitSound.make(16_000, 2)
+        assertTrue(a.contentEquals(TozoFitSound.make(16_000, 2)))
+        val rms = Math.sqrt(a.sumOf { it.toDouble() * it } / a.size)
+        assertEquals(TozoFitSound.RMS, rms, 0.005)
+        assertTrue(a.all { Math.abs(it) <= TozoFitSound.PEAK + 1e-6 })
+    }
+
+    @Test
+    fun anUnknownProductThatAnswersBothEqualizerReadsShowsTheSeniorCurve() {
+        val session = TozoSession(null)
+        session.feed(TozoFrame.encode(TozoCommands.GET_DSP_EQ_10_BAND_GAIN, "000000000000000000000a0a0a0a0a0a0a0a0a0a".hexBytes()))
+        session.feed(vector("recorded_aerosound6pro_senior_eq_reply"))
+        assertEquals(2.9, session.eqReport!!.gainsDb!![0], 1e-9)
+    }
+
+    @Test
+    fun theSeniorEqualizerTunesFrequencyOnTheAppsGridAndKeepsTheReportedQ() {
+        val session = TozoSession(model("0D0E"))
+        session.feed(vector("recorded_aerosound6pro_senior_eq_reply"))
+        val tuning = session.eqTuning!!
+        assertTrue(tuning.qFixed)
+        assertEquals(91, TozoEq.SENIOR_GRID.size)
+        assertEquals(20, TozoEq.SENIOR_GRID.first())
+        assertEquals(12800, TozoEq.SENIOR_GRID.last())
+        assertEquals(TozoEq.SENIOR_GRID.sorted(), TozoEq.SENIOR_GRID)
+        assertTrue(TozoEq.BASE_HZ.all { it in TozoEq.SENIOR_GRID })
+        val tune = session.eqReport!!.tune!!
+        assertEquals(listOf(20, 50, 100, 200, 400, 800, 1600, 3200, 6400, 12800), tune.map { it.hz })
+        assertEquals(listOf(0, 0, 0, 0, 1, 1, 1, 1, 1, 2), tune.map { it.q.toInt() })
+        val moved = tune.toMutableList().also { it[2] = it[2].copy(hz = 123) }
+        val body = TozoFrame.Stream().feed(session.eqTunedFrames(List(10) { 1.5 }, moved, 0)!!.single()).single()
+        assertEquals(TozoCommands.SET_DSP_SENIOR_EQ_GAIN, body.cmd)
+        // 123 Hz lies between the grid's 120 and 130 and goes to the nearer, 120; the gain and the other bands' Qs are as before.
+        assertEquals(120, (body.payload[1 + 2 * 4].toInt() and 0xFF) or ((body.payload[2 + 2 * 4].toInt() and 0xFF) shl 8))
+        assertEquals(15, body.payload[3].toInt())
+        assertEquals(2, body.payload[40].toInt() and 0xFF)
+        // A tune that leaves every band where it was is the bytes of a gain edit alone.
+        val same = TozoFrame.Stream().feed(TozoSession(model("0D0E")).also { it.feed(vector("recorded_aerosound6pro_senior_eq_reply")) }.eqTunedFrames(List(10) { 1.5 }, tune, 0)!!.single()).single()
+        val edited = TozoFrame.Stream().feed(TozoSession(model("0D0E")).also { it.feed(vector("recorded_aerosound6pro_senior_eq_reply")) }.eqCustomFramesDb(List(10) { 1.5 }, 0)!!.single()).single()
+        assertArrayEquals(edited.payload, same.payload)
+        assertNull(TozoSession(model("0D0E")).eqTuning)
+    }
+
+    @Test
     fun anAirohaChipGetsTheCoefficientsToo() {
         val gains = List(10) { 0 }
         val q = TozoEq.BASE_Q_TENTHS
@@ -312,6 +390,37 @@ class TozoTest {
         assertNull(session.change(SettingChange.Level(TozoSession.K_BALANCE, 12)))
         // Head tracking is only for the products the app's table gives it.
         assertNull(TozoSession(model("01")).change(SettingChange.Choice(TozoSession.K_EFFECT, "head_tracking")))
+    }
+
+    @Test
+    fun theEarbudsAreToldWhenTheAppHoldsTheCasesLink() {
+        val session = TozoSession(TozoModels.fromMark("180E"))
+        assertEquals("10220101", hex(session.caseLinked(true).single()).take(8))
+        assertEquals("10220100", hex(session.caseLinked(false).single()).take(8))
+        assertTrue(session.allowed(session.caseLinked(true).single()))
+    }
+
+    @Test
+    fun theNeckMonitoringIsReadWrittenAndShowsTheAngle() {
+        val session = TozoSession(TozoModels.ALL.first { it.features.contains("cervical") })
+        assertTrue(session.start().any { TozoFrame.cmdOf(it) == TozoCommands.GET_CERVICAL_SPINE_MONITORING_SETTING })
+        assertFalse(TozoSession(TozoModels.ALL.first { !it.features.contains("cervical") }).start().any { TozoFrame.cmdOf(it) == TozoCommands.GET_CERVICAL_SPINE_MONITORING_SETTING })
+        fun rows() = session.groups.flatMap { it.settings }.associateBy { it.key }
+        assertNull(rows()[TozoSession.K_NECK_MODE])
+        // A mode the app does not list is not taken.
+        assertFalse(session.feed(TozoFrame.encode(TozoCommands.GET_CERVICAL_SPINE_MONITORING_SETTING, byteArrayOf(0, 7, 0))).changed)
+        session.feed(TozoFrame.encode(TozoCommands.GET_CERVICAL_SPINE_MONITORING_SETTING, byteArrayOf(0, 5, 0)))
+        assertEquals("smart", (rows()[TozoSession.K_NECK_MODE] as Setting.Choice).value)
+        assertEquals(Setting.Toggle(TozoSession.K_NECK_ON, false), rows()[TozoSession.K_NECK_ON])
+        // Angles pushed while monitoring is off are ignored; once it is on they show, 180 minus the first and the second minus 180.
+        assertFalse(session.feed(TozoFrame.encode(TozoCommands.DEVICE_CERVICAL_SPINE_ANGLE_CHANGE, byteArrayOf(0, 0, 0, 0, 0))).changed)
+        val on = session.change(SettingChange.Toggle(TozoSession.K_NECK_ON, true))!!
+        assertEquals("102c" + "03" + "010500", hex(on.single()).substring(0, 12).lowercase())
+        assertTrue(session.feed(TozoFrame.encode(TozoCommands.DEVICE_CERVICAL_SPINE_ANGLE_CHANGE, byteArrayOf(168.toByte(), 0, 192.toByte(), 0, 90))).changed)
+        assertEquals(Setting.Information(TozoSession.K_NECK_ANGLE, "10° ↕  10° ↔"), rows()[TozoSession.K_NECK_ANGLE])
+        val mode = session.change(SettingChange.Choice(TozoSession.K_NECK_MODE, "power_saving"))!!.single()
+        assertEquals("102c" + "03" + "010a00", hex(mode).substring(0, 12).lowercase())
+        assertNull(TozoSession(model("01")).change(SettingChange.Choice(TozoSession.K_NECK_MODE, "smart")))
     }
 
     @Test

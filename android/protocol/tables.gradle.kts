@@ -384,14 +384,20 @@ abstract class GenerateSoundcoreTables : DefaultTask() {
         fun enumName(v: Any?) = (v as String).uppercase()
         fun side(button: String) = if (button.startsWith("left_")) "TouchSide.LEFT" else "TouchSide.RIGHT"
         fun press(name: String) = "TouchPress.${enumName(name)}"
+        fun enabledOverride(g: Map<String, Any?>, order: List<*>): String {
+            @Suppress("UNCHECKED_CAST")
+            val from = g["enabled_from"] as List<Map<String, Any?>>? ?: return "emptyList()"
+            return from.joinToString(", ", "listOf(", ")") { e ->
+                "EnabledOverride(${order.indexOf(e.getValue("button"))}, ${e["low_only"] == true})"
+            }
+        }
         out.appendLine()
         out.appendLine("/** Every model's touch controls (data/soundcore/devices.json buttons, data/soundcore/button_actions.json), read from OpenSCQ30. */")
         out.appendLine("internal val SOUNDCORE_BUTTONS: List<SoundcoreButtonSpec> = listOf(")
         for (d in devices) {
             @Suppress("UNCHECKED_CAST")
             val buttons = d["buttons"] as Map<String, Any?>? ?: continue
-            @Suppress("UNCHECKED_CAST")
-            val groups = (buttons.getValue("groups") as List<Map<String, Any?>>).joinToString(",\n        ", "listOf(\n        ", ",\n    )") { g ->
+            fun groupsOf(list: List<Map<String, Any?>>) = list.joinToString(",\n        ", "listOf(\n        ", ",\n    )") { g ->
                 val order = (g.getValue("order") as List<*>).joinToString(", ", "listOf(", ")") {
                     val b = it as String
                     "${side(b)} to ${press(b.substringAfter('_'))}"
@@ -413,13 +419,22 @@ abstract class GenerateSoundcoreTables : DefaultTask() {
                 val command = (g["command"] as String?)?.let { "0x$it" } ?: "SoundcoreCommand.BUTTON_ACTION"
                 "SoundcoreButtonGroup(${(g.getValue("fields") as List<*>).joinToString(", ", "listOf(", ")") { str(it) }}, $order, $presses, " +
                     "setAll = ${g["set_all"] == true}, ignoreEnabled = ${g["ignore_enabled"] == true}, actionCommand = $command, " +
-                    "duringCall = ${g["during"] == "call"}, wide = ${g["wide"] == true})"
+                    "duringCall = ${g["during"] == "call"}, wide = ${g["wide"] == true}, " +
+                    "enabledOverride = ${enabledOverride(g, order = g.getValue("order") as List<*>)}, " +
+                    "enabledSuffix = ${((g["enabled_suffix"] as List<*>?) ?: emptyList<Any?>()).joinToString(", ", "listOf(", ")") { (it as Number).toInt().toString() }})"
+            }
+            @Suppress("UNCHECKED_CAST")
+            val groups = groupsOf(buttons.getValue("groups") as List<Map<String, Any?>>)
+            @Suppress("UNCHECKED_CAST")
+            val variants = ((buttons["variants"] as List<Map<String, Any?>>?) ?: emptyList()).joinToString(", ", "listOf(", ")") { v ->
+                @Suppress("UNCHECKED_CAST")
+                "SoundcoreButtonVariant(${(v.getValue("min_firmware") as Number).toInt()}, ${groupsOf(v.getValue("groups") as List<Map<String, Any?>>)})"
             }
             @Suppress("UNCHECKED_CAST")
             val fixed = (buttons["fixed"] as Map<String, Any?>? ?: emptyMap()).entries.joinToString(", ", "mapOf(", ")") { (k, v) -> "${press(k)} to ${str(v)}" }
             out.appendLine(
                 "    SoundcoreButtonSpec(${str(d["model"])}, $groups, reset = ${buttons["reset"] == true}, fixed = $fixed, " +
-                    "checked = ${(buttons["checked"] as String?)?.let { str(it) } ?: "null"}),",
+                    "checked = ${(buttons["checked"] as String?)?.let { str(it) } ?: "null"}, variants = $variants),",
             )
         }
         out.appendLine(")")
@@ -1946,6 +1961,14 @@ abstract class GenerateEarfunTables : DefaultTask() {
             out.appendLine("        noise = $noise,")
             out.appendLine("        game = ${d["game"]}, multipoint = ${d["multipoint"]}, mic = ${d["mic"]}, promptVolume = ${d["prompt_volume"]}, find = ${d["find"]},")
             out.appendLine("        hearingProtection = ${d["hearing_protection"]}, spatial = ${d["spatial"]}, inEar = ${d["in_ear"]}, caseChargeBit = ${d["case_charge_bit"]},")
+            // in_ear_kind: bits (pausing and answering calls off, the Air Pro 4+ and 5) or detection (one switch, the Air Pro 4); absent means bits.
+            val inEarKind = when (val kind = d["in_ear_kind"]) {
+                null -> "EarfunModel.IN_EAR_BITS"
+                "detection" -> "EarfunModel.IN_EAR_DETECTION"
+                "bits" -> "EarfunModel.IN_EAR_BITS"
+                else -> error("unknown in_ear_kind $kind on ${d["name"]}")
+            }
+            out.appendLine("        inEarKind = $inEarKind,")
             out.appendLine("        autoOff = ${strings(d["auto_off"])}, autoOffTable = ${d["auto_off_table"]?.let(::str) ?: "null"},")
             out.appendLine("        touch = $touch,")
             out.appendLine("        eq = $eq,")
@@ -3203,7 +3226,7 @@ abstract class GenerateMoondropTables : DefaultTask() {
         out.appendLine("}")
         out.appendLine()
         out.appendLine("/** A Moondrop product PairFree knows. [curation] are the modes it offers, [dacGain] names its gain table, [ble] whether its control channel is Bluetooth LE. */")
-        out.appendLine("public class MoondropModel(public val name: String, public val names: List<String>, public val ble: Boolean, public val curation: List<String>, public val dacGain: String?, public val eqBackend: String, public val chip: String, public val usb: Boolean, public val eqBands: Int)")
+        out.appendLine("public class MoondropModel(public val name: String, public val names: List<String>, public val ble: Boolean, public val curation: List<String>, public val dacGain: String?, public val eqBackend: String, public val chip: String, public val usb: Boolean, public val eqBands: Int, public val eqMinDb: Int? = null, public val eqMaxDb: Int? = null)")
         out.appendLine()
         out.appendLine("public object MoondropModels {")
         out.appendLine("    /** The product whose Bluetooth name is [name] (the case and surrounding space do not count), or null. */")
@@ -3218,7 +3241,7 @@ abstract class GenerateMoondropTables : DefaultTask() {
             val names = (m["bluetooth_names"] as List<String>).joinToString(", ", "listOf(", ")") { str(it) }
             @Suppress("UNCHECKED_CAST")
             val modes = (m["curation"] as List<String>).joinToString(", ", "listOf(", ")") { str(it) }
-            out.appendLine("        MoondropModel(${str(m["name"])}, $names, ${m["transport"] == "ble"}, $modes, ${m["dac_gain"]?.let { str(it) } ?: "null"}, ${str(m["eq_backend"] ?: "gaia")}, ${str(m["chip"] ?: "")}, ${m["transport"] == "usb"}, ${(m["eq_bands"] as Number?)?.toInt() ?: 0}),")
+            out.appendLine("        MoondropModel(${str(m["name"])}, $names, ${m["transport"] == "ble"}, $modes, ${m["dac_gain"]?.let { str(it) } ?: "null"}, ${str(m["eq_backend"] ?: "gaia")}, ${str(m["chip"] ?: "")}, ${m["transport"] == "usb"}, ${(m["eq_bands"] as Number?)?.toInt() ?: 0}, ${(m["eq_min_db"] as Number?)?.toInt() ?: "null"}, ${(m["eq_max_db"] as Number?)?.toInt() ?: "null"}),")
         }
         out.appendLine("    )")
         out.appendLine("}")
@@ -3910,15 +3933,18 @@ abstract class GenerateTozoTables : DefaultTask() {
         out.appendLine("    public val names: List<String>,")
         out.appendLine("    public val kind: String,")
         out.appendLine("    public val chip: String,")
+        out.appendLine("    public val stack: String,")
         out.appendLine("    public val touch: Int,")
         out.appendLine("    public val features: Set<String>,")
+        out.appendLine("    /** The wallpapers a charging case holds, chosen by number from 1 (the app's list of the case, or its twelve pictures); 0 for the others. */")
+        out.appendLine("    public val wallpapers: Int = 0,")
         out.appendLine(")")
         out.appendLine()
         out.appendLine("public object TozoModels {")
         out.appendLine("    public val ALL: List<TozoModel> = listOf(")
         @Suppress("UNCHECKED_CAST")
         for (m in (data["models"] as List<Map<String, Any?>>)) {
-            out.appendLine("        TozoModel(${str(m["mark"])}, ${str(m["name"])}, ${stringList(m["names"])}, ${str(m["kind"])}, ${str(m["chip"])}, ${num(m["touch"])}, setOf(${(m["features"] as List<*>).joinToString(", ") { str(it) }})),")
+            out.appendLine("        TozoModel(${str(m["mark"])}, ${str(m["name"])}, ${stringList(m["names"])}, ${str(m["kind"])}, ${str(m["chip"])}, ${str(m["stack"])}, ${num(m["touch"])}, setOf(${(m["features"] as List<*>).joinToString(", ") { str(it) }}), ${num(m["wallpapers"] ?: 0)}),")
         }
         out.appendLine("    )")
         out.appendLine()

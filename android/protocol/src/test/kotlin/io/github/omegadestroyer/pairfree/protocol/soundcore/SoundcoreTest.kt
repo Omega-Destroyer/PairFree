@@ -2,6 +2,7 @@ package io.github.omegadestroyer.pairfree.protocol.soundcore
 
 import io.github.omegadestroyer.pairfree.protocol.BatteryLevel
 import io.github.omegadestroyer.pairfree.protocol.Command
+import io.github.omegadestroyer.pairfree.protocol.FitResult
 import io.github.omegadestroyer.pairfree.protocol.Form
 import io.github.omegadestroyer.pairfree.protocol.Setting
 import io.github.omegadestroyer.pairfree.protocol.SettingChange
@@ -453,6 +454,42 @@ class SoundcoreLayoutTest {
     }
 
     @Test
+    fun theFitTestIsOfferedWhereTheAppHasAFitTestProvider() {
+        // 5.0.35: `/module_fit_test_data/provider/<model>` for these, each sending `09 01` (Cmm2BtDeviceManager.k3) and reading two codes first.
+        for (model in listOf("A3937", "A3954", "A3955", "A3957", "A3958", "A3968", "D1202", "D1202C", "D1205")) {
+            val session = SoundcoreSession(model)
+            assertTrue(session.state.fitTest, model)
+            assertEquals(1, session.startFitTest()!!.size, model)
+            assertTrue(session.receive(SoundcorePacket(SoundcoreCommand.WEAR_FIT_DETECTION, byteArrayOf(0, 3))), model)
+            assertEquals(FitResult.Fit.GOOD, session.state.fit?.left, model)
+            assertEquals(FitResult.Fit.NOT_FIT, session.state.fit?.right, model)
+        }
+    }
+
+    @Test
+    fun theAeroFit2ProShowsTheVolumeBalanceAndSpatialAudioItsAppReads() {
+        // A3875AnalysisService.e1: the balance at 74 (100 plus -6..6, `z3`) and the spatial switch, effect and sound mode at 79 to 81 (index in the whole reply).
+        val body = ByteArray(86)
+        "01.23".encodeToByteArray().copyInto(body, 4)
+        "01.23".encodeToByteArray().copyInto(body, 9)
+        "A3875XXXXXXXXXXX".encodeToByteArray().copyInto(body, 14)
+        body[67 - 9] = 1 // the button block's length byte (the block is dropped before the fields after it)
+        body[74 - 8] = 103
+        body[79 - 8] = 1; body[80 - 8] = 2; body[81 - 8] = 0
+        val session = SoundcoreSession("A3875")
+        assertTrue(session.receive(SoundcorePacket(SoundcoreCommand.STATE, body)))
+        val rows = session.groups.flatMap { it.settings }.associateBy { it.key }
+        assertEquals(Setting.Level("sc_volume_balance", 3, -6, 6), rows["sc_volume_balance"])
+        assertEquals(Setting.Toggle("sc_spatial_audio", true), rows["sc_spatial_audio"])
+        // With it on, the mode row shows music (sound mode 0) or movie (2: `a3953_spatial_audio_mode_movie`) and writes the switch, the stored effect and the mode.
+        assertEquals(Setting.Choice("sc_spatial_mode", "music", listOf("music", "movie")), session.groups.flatMap { it.settings }.first { it.key == "sc_spatial_mode" })
+        val m = session.change(SettingChange.Choice("sc_spatial_mode", "movie"))!!.single()
+        assertEquals("1081:010202", "%04x:".format(m.command) + m.body.hex())
+        val p = session.change(SettingChange.Toggle("sc_spatial_audio", false))!!.single()
+        assertEquals("1081:000202", "%04x:".format(p.command) + p.body.hex())
+    }
+
+    @Test
     fun readsEveryReplyInOpenScq30sTests() {
         assertEquals(37, replies.size)
         assertEquals(21, replies.map { it.str("model") }.toSet().size)
@@ -884,6 +921,30 @@ class SoundcoreEqualizerTest {
     }
 
     @Test
+    fun theA3947SendsTheAgeByteItReadsOrFFWhenTheEarbudsHoldNoHearId() {
+        // CmmBtCmdService.p6 (via A3947CmdService t6): gender 0 and the age range read from the status byte, or FF FF with no HearID data.
+        val spec = SoundcoreEqSpec.of("A3947")!!
+        val target = SoundcoreEqualizer.forPreset(spec, spec.presetSet.presets.first())
+        val hearId = SoundcoreHearId(List(2) { null }, 0, 0, 0, List(2) { null })
+        fun after(status: Int): String {
+            val body = SoundcoreEqualizer.write(spec, target, hearId, 0, 0, status != 0xFF, null, status).single().body
+            return body.copyOfRange(2 + 2 + spec.channels * spec.bands, 2 + 2 + spec.channels * spec.bands + 3).hex()
+        }
+        assertEquals("ffff00", after(0xFF))
+        assertEquals("ffff00", after(0xFE))
+        assertEquals("003000", after(0x30))
+    }
+
+    @Test
+    fun theA3040WritesAPlainCurveWhenTheEarbudsHoldNoCustomHearId() {
+        // A3040CmdService.j5: without custom HearID values the app sends 02 83, the preset, the curve and the corrected curve (22 bytes).
+        val spec = SoundcoreEqSpec.of("A3040")!!
+        val packet = SoundcoreEqualizer.write(spec, null, SoundcoreEqualizer.forPreset(spec, spec.presetSet.presets.first())).single()
+        assertEquals(0x0283, packet.command)
+        assertEquals(22, packet.body.size)
+    }
+
+    @Test
     fun rebuildsOpenScq30sEqTests() {
         val cases = vectors.getValue("openscq30_eq").jsonArray.map { it.jsonObject }
         assertEquals(14, cases.size)
@@ -979,6 +1040,8 @@ class SoundcoreEqualizerTest {
         for (spec in SoundcoreEqSpec.ALL) {
             val expected = when {
                 spec.model == "A3936" -> "hardware"
+                // Issue #468: a recording of the Soundcore app writing the Life Note 3i (A3983), six 02 83 writes.
+                spec.model == "A3983" -> "hardware"
                 // Users' recordings of the Soundcore app, rebuilt in SoundcoreSleepA20Test.
                 spec.model == "A6611" || spec.model == "A3004" || spec.model == "A3012" -> "recording"
                 spec.model in tested -> "openscq30_tests"
@@ -986,7 +1049,7 @@ class SoundcoreEqualizerTest {
             }
             assertEquals(expected, spec.checked, spec.model)
         }
-        assertEquals(15, SoundcoreEqSpec.ALL.count { it.checked != null })
+        assertEquals(16, SoundcoreEqSpec.ALL.count { it.checked != null })
     }
 
     @Test
@@ -1146,7 +1209,9 @@ class SoundcoreModelsTest {
         assertEquals(SoundcoreModels.Match("A3910", spp), SoundcoreModels.identify("Soundcore Liberty Air 2", emptyList()))
         for ((model, like) in mapOf("A3927" to "A3926", "A3982" to "A3933", "A3993" to "A3933", "A3913" to "A3909", "A3025" to "A3029")) {
             assertTrue(!SoundcoreModels.model(model)!!.reportOnly, model)
-            assertEquals(SoundcoreLayout.of(like)!!.fields, SoundcoreLayout.of(model)!!.fields, model)
+            // The 3i family's byte 137 is the two-connection switch (`A3933DeviceManager.c1`); the A3933 skips it.
+            val own = SoundcoreLayout.of(model)!!.fields.map { if (it.name == "dual_connections_enabled") it.copy(name = "skip") else it }
+            assertEquals(SoundcoreLayout.of(like)!!.fields, own, model)
             assertEquals(SoundcoreButtonSpec.of(like)?.groups, SoundcoreButtonSpec.of(model)?.groups, model)
         }
         assertEquals(Form.HEADPHONES, SoundcoreModels.model("A3025")!!.form, "Life Q20")
@@ -1233,7 +1298,8 @@ class SoundcoreButtonsTest {
     @Test
     fun rebuildsOpenScq30sTests() {
         val cases = vectors.getValue("openscq30_buttons").jsonArray.map { it.jsonObject }
-        assertEquals(9, cases.size)
+        // OpenSCQ30's A3947 touch lock test is left out: the Soundcore app never offers that switch (command_evidence.json, semantics).
+        assertEquals(8, cases.size)
         for (c in cases) {
             val where = c.str("openscq30_test")
             var state = SoundcoreState.parse(SoundcoreLayout.of(c.str("model"))!!, c.str("state").hexBytes())!!
@@ -1341,6 +1407,19 @@ class SoundcoreButtonsTest {
         assertEquals(listOf("0481" to "010102", "0483" to "010101"), packets(on.packets))
         // Older firmware: no single taps.
         assertEquals(1, SoundcoreTouch.of(SoundcoreState.parse(layout, head + buttons + byteArrayOf(0))!!).groups.size)
+    }
+
+    @Test
+    fun theA40TurnsALongPressOffOnOneSideOnly() {
+        // Issue #473: the app's A3936 custom screen writes one side's switch (`A1(isLeft, press, untws, tws)`), also for the long press.
+        val touch = SoundcoreTouch.of(a40)
+        val group = touch.groups.single().first
+        assertEquals(true, read(touch, "left_long").actionId != null && read(touch, "right_long").actionId != null)
+        val off = touch.setButton(group, TouchSide.RIGHT, TouchPress.LONG, null)!!
+        assertEquals(1, off.packets.count { it.command == SoundcoreCommand.BUTTON_ENABLED }, "one switch write")
+        assertEquals(1, off.packets.size)
+        assertNull(read(SoundcoreTouch.of(off.state), "right_long").actionId)
+        assertEquals(read(touch, "left_long").actionId, read(SoundcoreTouch.of(off.state), "left_long").actionId, "the left long press keeps its action")
     }
 
     @Test

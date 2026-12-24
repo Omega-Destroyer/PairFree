@@ -14,6 +14,9 @@ public interface FitTest {
     public fun startFitTest(): List<ByteArray>?
 }
 
+/** The sounds a phone plays for earbuds that measure a fit against one: QCY's and Huawei's clip, and TOZO's. */
+public enum class FitSoundKind { COMPACTNESS, TOZO }
+
 /**
  * The result of an ear tip fit test (docs/soundpeats/PROTOCOL.md section 11): one byte per earbud in a
  * notification on the GAIA fit feature. The H3 sends `01 01` with both earbuds in the ears

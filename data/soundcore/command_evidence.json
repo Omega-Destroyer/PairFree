@@ -1,0 +1,420 @@
+{
+  "_about": "Where each command that came from an open-source project (`source` is not the vendor's app) is also found in the vendor's own app, or why it is not (owner, 2026-12-22, after bugs that came from open-source-only commands). `evidence` lists the app version and the file of the decompile (outside the repo) where the command's bytes are defined; the search is by command number, so it shows the app has the command, not that a given model's body layout is the same: a model's layout still needs its own read of that model's class. `unverified` lists commands no app source of ours holds: they stay in PairFree only with a recording from earbuds or a registry item, and `tools/provenance_audit.py` lists them. tools/test_provenance.py fails for an open-source command in neither list.",
+  "evidence": {
+    "state": [
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/devicecmd/manager/cmmbt2/Cmm2CmdData.java"
+      },
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/devicecmd/manager/cmmbt2/CmmBtCmdService.java"
+      },
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/devicecmd/manager/product/a3161/A3161MmiRequestCmd.java"
+      }
+    ],
+    "tws_status": [
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/devicecmd/manager/cmmbt2/Cmm2CmdData.java"
+      },
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/devicecmd/manager/product/a3161/A3161MmiRequestCmd.java"
+      },
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/soundcore/spp/a3116/A3116CmdConstants.java"
+      }
+    ],
+    "battery": [
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/devicecmd/manager/cmmbt2/Cmm2CmdData.java"
+      },
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/devicecmd/manager/product/a3161/A3161MmiRequestCmd.java"
+      },
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/soundcore/ble/a3163/A3163CmdConstants.java"
+      }
+    ],
+    "charging": [
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/devicecmd/manager/cmmbt2/Cmm2CmdData.java"
+      },
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/devicecmd/manager/product/a3161/A3161MmiRequestCmd.java"
+      },
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/soundcore/spp/a3116/A3116CmdConstants.java"
+      }
+    ],
+    "serial_and_firmware": [
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/devicecmd/manager/cmmbt2/Cmm2CmdData.java"
+      },
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/devicecmd/manager/product/a3161/A3161MmiRequestCmd.java"
+      },
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/soundcore/ble/a3163/A3163CmdConstants.java"
+      }
+    ],
+    "touch_tone": [
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/devicecmd/manager/cmmbt2/Cmm2CmdData.java"
+      },
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/devicecmd/manager/product/a3161/A3161MmiRequestCmd.java"
+      },
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/soundcore/ble/a3163/A3163CmdConstants.java"
+      }
+    ],
+    "auto_power_off": [
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/devicecmd/manager/cmmbt2/Cmm2CmdData.java"
+      },
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/devicecmd/manager/product/a3161/A3161MmiRequestCmdHeader.java"
+      },
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/soundcore/ble/a3163/A3163CmdConstants.java"
+      }
+    ],
+    "gaming_mode": [
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/devicecmd/manager/cmmbt2/Cmm2CmdData.java"
+      },
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/devicecmd/manager/product/a3161/A3161MmiRequestCmdHeader.java"
+      },
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/devicecmd/manager/product/d1205/D1205CmdService.java"
+      }
+    ],
+    "gaming_mode_alt": [
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/devicecmd/manager/cmmbt2/Cmm2CmdData.java"
+      }
+    ],
+    "ldac_state": [
+      {
+        "app": "3.3.0",
+        "file": "com/oceanwing/devicecmd/manager/k/g.java"
+      },
+      {
+        "app": "3.3.0",
+        "file": "com/oceanwing/soundcore/l/m/a.java"
+      }
+    ],
+    "ldac": [
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/devicecmd/manager/cmmbt2/Cmm2CmdData.java"
+      },
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/soundcore/spp/a3951/A3951CmdConstants.java"
+      }
+    ],
+    "surround_sound": [
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/devicecmd/manager/cmmbt2/Cmm2CmdData.java"
+      },
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/soundcore/spp/a3300/A3300CmdConstants.java"
+      }
+    ],
+    "equalizer": [
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/devicecmd/manager/cmmbt2/Cmm2CmdData.java"
+      },
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/devicecmd/manager/product/a3136/A3136CmdService.java"
+      },
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/devicecmd/manager/product/a3161/A3161MmiRequestCmdHeader.java"
+      }
+    ],
+    "equalizer_with_drc": [
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/devicecmd/manager/cmmbt2/Cmm2CmdData.java"
+      },
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/devicecmd/manager/product/a3161/A3161MmiRequestCmdHeader.java"
+      },
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/soundcore/ble/a3163/A3163CmdConstants.java"
+      }
+    ],
+    "equalizer_no_hear_id": [
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/devicecmd/manager/cmmbt2/Cmm2CmdData.java"
+      },
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/soundcore/spp/a3145/A3145CmdConstants.java"
+      },
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/soundcore/spp/a3165/A3165CmdConstants.java"
+      }
+    ],
+    "equalizer_hear_id": [
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/devicecmd/manager/cmmbt2/Cmm2CmdData.java"
+      },
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/soundcore/spp/a3165/A3165CmdConstants.java"
+      },
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/soundcore/spp/a3951/A3951CmdConstants.java"
+      }
+    ],
+    "button_action": [
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/devicecmd/manager/cmmbt2/Cmm2CmdData.java"
+      },
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/devicecmd/manager/product/a3161/A3161MmiRequestCmdHeader.java"
+      },
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/soundcore/spp/a3300/A3300CmdConstants.java"
+      }
+    ],
+    "reset_buttons": [
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/devicecmd/manager/cmmbt2/Cmm2CmdData.java"
+      },
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/devicecmd/manager/product/a3161/A3161MmiRequestCmdHeader.java"
+      },
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/soundcore/spp/a3300/A3300CmdConstants.java"
+      }
+    ],
+    "button_enabled": [
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/devicecmd/manager/cmmbt2/Cmm2CmdData.java"
+      },
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/devicecmd/manager/product/a3161/A3161MmiRequestCmd.java"
+      },
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/soundcore/spp/a3909/A3909CmdConstants.java"
+      }
+    ],
+    "all_buttons": [
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/devicecmd/manager/cmmbt2/Cmm2CmdData.java"
+      },
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/devicecmd/manager/product/a3161/A3161MmiRequestCmdHeader.java"
+      },
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/soundcore/spp/a3933/A3933CmdConstants.java"
+      }
+    ],
+    "touch_lock": [
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/devicecmd/manager/cmmbt2/CmmBtCmdService.java"
+      }
+    ],
+    "call_button_action": [
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/devicecmd/manager/cmmbt2/Cmm2CmdData.java"
+      }
+    ],
+    "buttons_disabled": [
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/devicecmd/manager/cmmbt2/CmmBtCmdService.java"
+      },
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/devicecmd/manager/product/d1205/D1205CmdService.java"
+      }
+    ],
+    "set_noise_canceling": [
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/devicecmd/manager/cmmbt2/Cmm2CmdData.java"
+      }
+    ],
+    "set_listening_mode": [
+      {
+        "app": "3.3.0",
+        "file": "com/oceanwing/devicecmd/manager/k/g.java"
+      }
+    ],
+    "set_default_listening_mode": [
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/devicecmd/manager/cmmbt2/CmmBtCmdService.java"
+      }
+    ],
+    "set_auto_power_off_prompt": [
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/devicecmd/manager/cmmbt2/CmmBtCmdService.java"
+      }
+    ],
+    "set_listening_mode_prompt": [
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/devicecmd/manager/cmmbt2/CmmBtCmdService.java"
+      }
+    ],
+    "set_noise_canceling_prompt": [
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/devicecmd/manager/cmmbt2/Cmm2CmdData.java"
+      }
+    ],
+    "set_incoming_calls_during_bluetooth": [
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/devicecmd/manager/cmmbt2/Cmm2CmdData.java"
+      }
+    ],
+    "auto_switch_once_asleep": [
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/devicecmd/manager/cmmbt2/CmmBtCmdService.java"
+      }
+    ],
+    "sleep_alarms": [
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/devicecmd/manager/cmmbt2/CmmBtCmdService.java"
+      }
+    ],
+    "set_sleep_alarm": [
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/devicecmd/manager/cmmbt2/CmmBtCmdService.java"
+      }
+    ],
+    "delete_sleep_alarm": [
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/devicecmd/manager/cmmbt2/CmmBtCmdService.java"
+      }
+    ],
+    "sound_modes": [
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/devicecmd/manager/cmmbt2/Cmm2CmdData.java"
+      },
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/soundcore/spp/a3909/A3909CmdConstants.java"
+      },
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/soundcore/spp/a3933/A3933CmdConstants.java"
+      }
+    ],
+    "set_sound_modes": [
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/devicecmd/manager/cmmbt2/Cmm2CmdData.java"
+      },
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/soundcore/spp/a3909/A3909CmdConstants.java"
+      },
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/soundcore/spp/a3933/A3933CmdConstants.java"
+      }
+    ],
+    "sound_mode_cycle": [
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/devicecmd/manager/cmmbt2/Cmm2CmdData.java"
+      },
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/soundcore/spp/a3933/A3933CmdConstants.java"
+      },
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/soundcore/spp/a3951/A3951CmdConstants.java"
+      }
+    ],
+    "dual_connections_devices": [
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/devicecmd/manager/cmmbt2/Cmm2CmdData.java"
+      }
+    ],
+    "dual_connections_enabled": [
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/devicecmd/manager/cmmbt2/Cmm2CmdData.java"
+      }
+    ],
+    "a3116_power_off": [
+      {
+        "app": "5.0.35",
+        "file": "com/oceanwing/soundcore/spp/a3116/A3116CmdConstants.java",
+        "note": "f58049v = 08 EE 00 00 00 01 85 09 00; A3116BtDeviceManager.x0() sends it with no body. No screen calls x0(), so the app defines the command but never offers it."
+      }
+    ]
+  },
+  "unverified": {
+    "gaming_mode_update": "unverified: only OpenSCQ30 holds this command; checked: every command the Soundcore 5.0.35 app builds was resolved from its byte constants and Cmm2CmdData.c(hi, lo) calls (provenance/soundcore_cmds.py outside the repo, 357 commands), and Soundcore 3.3.0 was searched for its byte pattern; the command is in neither."
+  },
+  "semantics": {
+    "touch_lock": "The app's `04 86` is `enableWearBtnRelate` (Cmm2BtDispatch, group 4): the earbuds' state byte is `customBtnWearEnable` (A3947AnalysisService), which no screen reads or writes, and the app's own touch lock is `10 94`. PairFree offered `04 86` as a 'touch lock' on the Liberty 4 NC because OpenSCQ30 does; it no longer does (2026-12-22)."
+  }
+}

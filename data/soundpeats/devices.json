@@ -21,7 +21,7 @@
       "eq": {
         "command": "0E01",
         "master_gain_db": 0,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "bands": [
           {
             "hz": 20,
@@ -503,7 +503,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -1.3,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 60,
@@ -1897,7 +1897,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -1,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 50,
@@ -3037,7 +3037,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -1,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "bands": [
           {
             "hz": 50,
@@ -3658,7 +3658,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -7,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "bands": [
           {
             "hz": 30,
@@ -4232,7 +4232,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -3,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "bands": [
           {
             "hz": 30,
@@ -4849,7 +4849,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -2,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 55,
@@ -5992,7 +5992,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -4,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "bands": [
           {
             "hz": 31,
@@ -6654,7 +6654,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -10,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 20,
@@ -8002,7 +8002,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -6,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 50,
@@ -9283,7 +9283,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -5.5,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 50,
@@ -10550,7 +10550,7 @@
       "eq": {
         "command": "000B",
         "master_gain_db": 0,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "bands": [
           {
             "hz": 20,
@@ -11060,7 +11060,7 @@
       "eq": {
         "command": "000B",
         "master_gain_db": 0,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "bands": [
           {
             "hz": 20,
@@ -11569,7 +11569,7 @@
       "eq": {
         "command": "0E01",
         "master_gain_db": -6,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "bands": [
           {
             "hz": 20,
@@ -12751,7 +12751,7 @@
       "eq": {
         "command": "0E01",
         "master_gain_db": -9,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "bands": [
           {
             "hz": 180,
@@ -13588,7 +13588,7 @@
       "eq": {
         "command": "0E01",
         "master_gain_db": -6,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "bands": [
           {
             "hz": 70,
@@ -15415,7 +15415,7 @@
       "eq": {
         "command": "0E01",
         "master_gain_db": 0,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "bands": [
           {
             "hz": 31,
@@ -16213,7 +16213,7 @@
       "eq": {
         "command": "0E01",
         "master_gain_db": -12,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "bands": [
           {
             "hz": 32,
@@ -17828,7 +17828,7 @@
       "eq": {
         "command": "0E01",
         "master_gain_db": -6,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "bands": [
           {
             "hz": 20,
@@ -18362,7 +18362,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": 0,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 180,
@@ -19567,7 +19567,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": 0,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 6200,
@@ -20966,7 +20966,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -2,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 200,
@@ -22232,7 +22232,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -1,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 80,
@@ -24800,7 +24800,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -1,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 80,
@@ -26197,7 +26197,7 @@
       "eq": {
         "command": "0E01",
         "master_gain_db": -13,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "bands": [
           {
             "hz": 20,
@@ -26676,7 +26676,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": 0,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 20,
@@ -28390,7 +28390,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": 0,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 20,
@@ -29662,7 +29662,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -4.5,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "bands": [
           {
             "hz": 20,
@@ -31239,7 +31239,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": 0,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 6200,
@@ -33211,7 +33211,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": 0,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 160,
@@ -34606,7 +34606,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -1,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 80,
@@ -36003,7 +36003,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -1,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 80,
@@ -37976,7 +37976,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -10,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 150,
@@ -39176,7 +39176,7 @@
       "eq": {
         "command": "000B",
         "master_gain_db": 0,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 20,
@@ -40328,7 +40328,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -5,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 40,
@@ -41659,7 +41659,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": 0,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 90,
@@ -42797,7 +42797,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": 0,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 35,
@@ -44313,7 +44313,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -5,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 35,
@@ -45340,7 +45340,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -3,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 50,
@@ -46477,7 +46477,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -2.3,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 50,
@@ -48181,7 +48181,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": 0,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 180,
@@ -49383,7 +49383,7 @@
       "eq": {
         "command": "0E01",
         "master_gain_db": -3,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "bands": [
           {
             "hz": 31,
@@ -50014,7 +50014,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -3,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 15,
@@ -51153,7 +51153,7 @@
       "eq": {
         "command": "0E01",
         "master_gain_db": -12,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "bands": [
           {
             "hz": 20,
@@ -51818,7 +51818,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -4,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 70,
@@ -53098,7 +53098,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -9,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 20,
@@ -55769,7 +55769,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -3,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 40,
@@ -57062,7 +57062,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -4.5,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "bands": [
           {
             "hz": 20,
@@ -57762,7 +57762,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -3.5,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 20,
@@ -58904,7 +58904,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -2,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 20,
@@ -60059,7 +60059,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -0.5,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 50,
@@ -61199,7 +61199,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -2,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 20,
@@ -62492,7 +62492,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -8,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 35,
@@ -63646,7 +63646,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -2,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 30,
@@ -64791,7 +64791,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -0.5,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 40,
@@ -65933,7 +65933,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -9,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 20,
@@ -67332,7 +67332,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -0.5,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 40,
@@ -68474,7 +68474,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": 0,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "bands": [
           {
             "hz": 65,
@@ -69214,7 +69214,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -1,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 40,
@@ -70357,7 +70357,7 @@
       "eq": {
         "command": "0E01",
         "master_gain_db": -6,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "bands": [
           {
             "hz": 31,
@@ -71134,7 +71134,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -3.5,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 20,

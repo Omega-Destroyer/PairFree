@@ -1,0 +1,1333 @@
+{
+ "_about": "Derived from the product list TOZO 5.5.2 requested from its own server (getDeviceListV4, app_code 2002) when run in an emulator on 2026-12-23, with no account. 'mark' is the server's device_model, which matches a product_ids entry of research/models.json for all 166. 'stack' follows the app: is_uniform_accord 2 is the unified BLE protocol, otherwise chip_type 1 is the Airoha SDK stack and 2 is JuXin's. Names, marks and chips only; the vendor's images, guides and wallpapers are not kept.",
+ "products": [
+  {
+   "name": "TOZO NC9",
+   "mark": "1A0E",
+   "stack": "unified",
+   "chip_type": 7,
+   "chip_model": "BES2710IUC3-4X",
+   "series": "N"
+  },
+  {
+   "name": "TOZO QuietFit",
+   "mark": "2E0E",
+   "stack": "unified",
+   "chip_type": 7,
+   "chip_model": "BES2710IUC3-4X",
+   "series": "N"
+  },
+  {
+   "name": "TOZO OpenRhyme 2",
+   "mark": "2D0E",
+   "stack": "unified",
+   "chip_type": 9,
+   "chip_model": "AB5736D",
+   "series": "T"
+  },
+  {
+   "name": "TOZO Open EarRing 2",
+   "mark": "1E0E",
+   "stack": "unified",
+   "chip_type": 9,
+   "chip_model": "AB5736D",
+   "series": "T"
+  },
+  {
+   "name": "TOZO OpenZeo",
+   "mark": "2B0E",
+   "stack": "unified",
+   "chip_type": 9,
+   "chip_model": "AB5756C",
+   "series": "C"
+  },
+  {
+   "name": "TOZO A5 NC",
+   "mark": "320E",
+   "stack": "unified",
+   "chip_type": 8,
+   "chip_model": "JL7096D8",
+   "series": "T"
+  },
+  {
+   "name": "TOZO A1",
+   "mark": "260E",
+   "stack": "unified",
+   "chip_type": 9,
+   "chip_model": "AB5736D",
+   "series": "T"
+  },
+  {
+   "name": "TOZO NC11",
+   "mark": "290E",
+   "stack": "unified",
+   "chip_type": 8,
+   "chip_model": "JL7016G6",
+   "series": "N"
+  },
+  {
+   "name": "TOZO T10S",
+   "mark": "300E",
+   "stack": "unified",
+   "chip_type": 9,
+   "chip_model": "AB5736D(8Mbit)",
+   "series": "T"
+  },
+  {
+   "name": "TOZO T6S",
+   "mark": "310E",
+   "stack": "unified",
+   "chip_type": 9,
+   "chip_model": "AB5736D(8Mbit)",
+   "series": "T"
+  },
+  {
+   "name": "TOZO NC9",
+   "mark": "270E",
+   "stack": "unified",
+   "chip_type": 7,
+   "chip_model": "BES2600IHC3-4X",
+   "series": "N"
+  },
+  {
+   "name": "TOZO A1",
+   "mark": "020E",
+   "stack": "unified",
+   "chip_type": 8,
+   "chip_model": "JL7006F8",
+   "series": "T"
+  },
+  {
+   "name": "TOZO Agile Vela",
+   "mark": "2A0E",
+   "stack": "unified",
+   "chip_type": 9,
+   "chip_model": "AB5736D",
+   "series": "E"
+  },
+  {
+   "name": "TOZO AeroSound6 Pro",
+   "mark": "250E",
+   "stack": "unified",
+   "chip_type": 5,
+   "chip_model": "WQ7034AX",
+   "series": "N"
+  },
+  {
+   "name": "TOZO E3",
+   "mark": "170E",
+   "stack": "unified",
+   "chip_type": 9,
+   "chip_model": "AB5736D",
+   "series": "E"
+  },
+  {
+   "name": "TOZO AeroSound",
+   "mark": "100E",
+   "stack": "unified",
+   "chip_type": 9,
+   "chip_model": "BT8972H",
+   "series": "N"
+  },
+  {
+   "name": "TOZO NC9",
+   "mark": "0F0E",
+   "stack": "unified",
+   "chip_type": 9,
+   "chip_model": "BT8972H",
+   "series": "N"
+  },
+  {
+   "name": "TOZO A1",
+   "mark": "240E",
+   "stack": "unified",
+   "chip_type": 9,
+   "chip_model": "AB5736D",
+   "series": "T"
+  },
+  {
+   "name": "TOZO AeroSound Pro",
+   "mark": "220E",
+   "stack": "unified",
+   "chip_type": 9,
+   "chip_model": "BT8972H",
+   "series": "N"
+  },
+  {
+   "name": "TOZO T6",
+   "mark": "1C0E",
+   "stack": "unified",
+   "chip_type": 9,
+   "chip_model": "AB5736D",
+   "series": "T"
+  },
+  {
+   "name": "TOZO NC20",
+   "mark": "200E",
+   "stack": "unified",
+   "chip_type": 5,
+   "chip_model": "WQ7034AX",
+   "series": "N"
+  },
+  {
+   "name": "TOZ0 NC9 Pro",
+   "mark": "160E",
+   "stack": "unified",
+   "chip_type": 9,
+   "chip_model": "BT8972H/AB5690G",
+   "series": "N"
+  },
+  {
+   "name": "TOZO T10",
+   "mark": "1D0E",
+   "stack": "unified",
+   "chip_type": 9,
+   "chip_model": "AB5736D",
+   "series": "T"
+  },
+  {
+   "name": "TOZO NC20 Pro",
+   "mark": "210E",
+   "stack": "unified",
+   "chip_type": 5,
+   "chip_model": "WQ7034AX",
+   "series": "N"
+  },
+  {
+   "name": "TOZO A1",
+   "mark": "190E",
+   "stack": "unified",
+   "chip_type": 9,
+   "chip_model": "AB5736D",
+   "series": "T"
+  },
+  {
+   "name": "TOZO T10S",
+   "mark": "090E",
+   "stack": "unified",
+   "chip_type": 2,
+   "chip_model": "ATS3019E",
+   "series": "T"
+  },
+  {
+   "name": "TOZO AeroSound6 Pro",
+   "mark": "150E",
+   "stack": "unified",
+   "chip_type": 5,
+   "chip_model": "WQ7034AX",
+   "series": "N"
+  },
+  {
+   "name": "TOZO QuietFit",
+   "mark": "DE0D",
+   "stack": "unified",
+   "chip_type": 7,
+   "chip_model": "BES2710IUC3-4X",
+   "series": "N"
+  },
+  {
+   "name": "TOZO NC20 Pro",
+   "mark": "140E",
+   "stack": "unified",
+   "chip_type": 5,
+   "chip_model": "WQ7034AX",
+   "series": "N"
+  },
+  {
+   "name": "TOZO Open X2 Pro",
+   "mark": "180E",
+   "stack": "unified",
+   "chip_type": 5,
+   "chip_model": "WQ7036AC",
+   "series": "Open"
+  },
+  {
+   "name": "TOZO NC20",
+   "mark": "130E",
+   "stack": "unified",
+   "chip_type": 5,
+   "chip_model": "WQ7034AX",
+   "series": "N"
+  },
+  {
+   "name": "TOZO AeroSound4",
+   "mark": "0E0E",
+   "stack": "unified",
+   "chip_type": 8,
+   "chip_model": "JL7016G6",
+   "series": "N"
+  },
+  {
+   "name": "TOZO AeroSound6 Pro",
+   "mark": "0D0E",
+   "stack": "unified",
+   "chip_type": 5,
+   "chip_model": "WQ7034AX",
+   "series": "N"
+  },
+  {
+   "name": "TOZO H20",
+   "mark": "030E",
+   "stack": "unified",
+   "chip_type": 8,
+   "chip_model": "JL7083F6",
+   "series": "H"
+  },
+  {
+   "name": "TOZO NC20 Pro",
+   "mark": "D50D",
+   "stack": "unified",
+   "chip_type": 5,
+   "chip_model": "WQ7034AX",
+   "series": "N"
+  },
+  {
+   "name": "TOZO Open X2 Pro",
+   "mark": "D60D",
+   "stack": "unified",
+   "chip_type": 5,
+   "chip_model": "WQ7036AC",
+   "series": "Open"
+  },
+  {
+   "name": "TOZO HT3",
+   "mark": "120E",
+   "stack": "unified",
+   "chip_type": 8,
+   "chip_model": "JL7083F6",
+   "series": "H"
+  },
+  {
+   "name": "TOZO A1",
+   "mark": "0B0E",
+   "stack": "unified",
+   "chip_type": 2,
+   "chip_model": "ATS3019E",
+   "series": "T"
+  },
+  {
+   "name": "TOZO T10",
+   "mark": "080E",
+   "stack": "unified",
+   "chip_type": 2,
+   "chip_model": "ATS3019E",
+   "series": "T"
+  },
+  {
+   "name": "TOZO T6",
+   "mark": "060E",
+   "stack": "unified",
+   "chip_type": 2,
+   "chip_model": "ATS3019E",
+   "series": "T"
+  },
+  {
+   "name": "TOZO NC20",
+   "mark": "D40D",
+   "stack": "unified",
+   "chip_type": 5,
+   "chip_model": "WQ7034AX",
+   "series": "N"
+  },
+  {
+   "name": "TOZO HT3",
+   "mark": "DD0D",
+   "stack": "unified",
+   "chip_type": 8,
+   "chip_model": "JL7083F6",
+   "series": "H"
+  },
+  {
+   "name": "TOZO Crystal Buds",
+   "mark": "0A0E",
+   "stack": "unified",
+   "chip_type": 1,
+   "chip_model": "1562U",
+   "series": "T"
+  },
+  {
+   "name": "TOZO A1",
+   "mark": "040E",
+   "stack": "unified",
+   "chip_type": 8,
+   "chip_model": "JL7006F8",
+   "series": "A"
+  },
+  {
+   "name": "TOZO AeroSound2",
+   "mark": "CC0D",
+   "stack": "unified",
+   "chip_type": 7,
+   "chip_model": "BES2600IHC3-4X",
+   "series": "N"
+  },
+  {
+   "name": "TOZO T10S",
+   "mark": "DC0D",
+   "stack": "unified",
+   "chip_type": 8,
+   "chip_model": "JL7006F8",
+   "series": "T"
+  },
+  {
+   "name": "TOZO OpenRhyme",
+   "mark": "000E",
+   "stack": "unified",
+   "chip_type": 8,
+   "chip_model": "JL7006F6",
+   "series": "C"
+  },
+  {
+   "name": "TOZO Open EarRing",
+   "mark": "DF0D",
+   "stack": "unified",
+   "chip_type": 8,
+   "chip_model": "JL7006F6",
+   "series": "C"
+  },
+  {
+   "name": "TOZO OpenWear",
+   "mark": "B80D",
+   "stack": "unified",
+   "chip_type": 10,
+   "chip_model": "RTL8753EFE",
+   "series": "Open"
+  },
+  {
+   "name": "TOZO A1",
+   "mark": "BE0D",
+   "stack": "unified",
+   "chip_type": 8,
+   "chip_model": "JL7006F8",
+   "series": "A"
+  },
+  {
+   "name": "TOZO PM1",
+   "mark": "D20D",
+   "stack": "unified",
+   "chip_type": 8,
+   "chip_model": "JLAC6965E8",
+   "series": "P"
+  },
+  {
+   "name": "TOZO OpenRhyme",
+   "mark": "D00D",
+   "stack": "unified",
+   "chip_type": 8,
+   "chip_model": "JL7006F6",
+   "series": "C"
+  },
+  {
+   "name": "TOZO T10S",
+   "mark": "C40D",
+   "stack": "unified",
+   "chip_type": 2,
+   "chip_model": "3019E",
+   "series": "T"
+  },
+  {
+   "name": "TOZO Crystal Pods",
+   "mark": "D10D",
+   "stack": "unified",
+   "chip_type": 8,
+   "chip_model": "JL7016G6",
+   "series": "N"
+  },
+  {
+   "name": "TOZO NC3",
+   "mark": "CB0D",
+   "stack": "unified",
+   "chip_type": 7,
+   "chip_model": "BES2600IHC3-4X",
+   "series": "N"
+  },
+  {
+   "name": "TOZO AeroSound",
+   "mark": "CE0D",
+   "stack": "unified",
+   "chip_type": 7,
+   "chip_model": "BES2600IHC3-6X",
+   "series": "N"
+  },
+  {
+   "name": "TOZO NC9",
+   "mark": "CD0D",
+   "stack": "unified",
+   "chip_type": 7,
+   "chip_model": "BES2600IHC3-6X",
+   "series": "N"
+  },
+  {
+   "name": "TOZO Open EarRing",
+   "mark": "CF0D",
+   "stack": "unified",
+   "chip_type": 8,
+   "chip_model": "JL7006F6",
+   "series": "C"
+  },
+  {
+   "name": "TOZO T6S",
+   "mark": "C30D",
+   "stack": "unified",
+   "chip_type": 2,
+   "chip_model": "3019E",
+   "series": "T"
+  },
+  {
+   "name": "TOZO Color Pods",
+   "mark": "B40D",
+   "stack": "unified",
+   "chip_type": 8,
+   "chip_model": "JL7006F6/JL7012",
+   "series": "X"
+  },
+  {
+   "name": "TOZO T20",
+   "mark": "BB0D",
+   "stack": "unified",
+   "chip_type": 2,
+   "chip_model": "3019E",
+   "series": "T"
+  },
+  {
+   "name": "TOZO OpenRhyme",
+   "mark": "C7",
+   "stack": "unified",
+   "chip_type": 8,
+   "chip_model": "JL7006F6",
+   "series": "C"
+  },
+  {
+   "name": "TOZO AeroSound3",
+   "mark": "CA0D",
+   "stack": "unified",
+   "chip_type": 8,
+   "chip_model": "JL7016G6",
+   "series": "N"
+  },
+  {
+   "name": "TOZO OpenRhyme",
+   "mark": "C70D",
+   "stack": "unified",
+   "chip_type": 8,
+   "chip_model": "JL7006F6",
+   "series": "C"
+  },
+  {
+   "name": "TOZO Crystal Pods",
+   "mark": "C90D",
+   "stack": "unified",
+   "chip_type": 8,
+   "chip_model": "JL7016G6",
+   "series": "N"
+  },
+  {
+   "name": "TOZO Open EarRing",
+   "mark": "B3",
+   "stack": "unified",
+   "chip_type": 8,
+   "chip_model": "JL7006F6",
+   "series": "C"
+  },
+  {
+   "name": "TOZO AeroSound2",
+   "mark": "C20D",
+   "stack": "unified",
+   "chip_type": 7,
+   "chip_model": "BES2600IHC3-4X",
+   "series": "N"
+  },
+  {
+   "name": "TOZO NC3",
+   "mark": "AC",
+   "stack": "unified",
+   "chip_type": 7,
+   "chip_model": "BES2600IHC3-4X",
+   "series": "N"
+  },
+  {
+   "name": "TOZO AeroSound",
+   "mark": "BF0D",
+   "stack": "unified",
+   "chip_type": 7,
+   "chip_model": "BES2600IHC3-6X",
+   "series": "N"
+  },
+  {
+   "name": "TOZO T10",
+   "mark": "BA0D",
+   "stack": "unified",
+   "chip_type": 2,
+   "chip_model": "3019E",
+   "series": "T"
+  },
+  {
+   "name": "TOZO SoundGo",
+   "mark": "C60D",
+   "stack": "unified",
+   "chip_type": 8,
+   "chip_model": "JL7016C6",
+   "series": "P"
+  },
+  {
+   "name": "TOZO OpenEgo",
+   "mark": "C50D",
+   "stack": "unified",
+   "chip_type": 8,
+   "chip_model": "JL7016G6",
+   "series": "Open"
+  },
+  {
+   "name": "TOZO E1",
+   "mark": "AD",
+   "stack": "unified",
+   "chip_type": 8,
+   "chip_model": "JL7006F8",
+   "series": "E"
+  },
+  {
+   "name": "TOZO T6",
+   "mark": "B90D",
+   "stack": "unified",
+   "chip_type": 2,
+   "chip_model": "3019E",
+   "series": "T"
+  },
+  {
+   "name": "TOZO NC9",
+   "mark": "B1",
+   "stack": "unified",
+   "chip_type": 7,
+   "chip_model": "BES2600IHC3-6X",
+   "series": "N"
+  },
+  {
+   "name": "TOZO PE1",
+   "mark": "B60D",
+   "stack": "unified",
+   "chip_type": 8,
+   "chip_model": "JL7016C8",
+   "series": "P"
+  },
+  {
+   "name": "TOZO H100",
+   "mark": "BD0D",
+   "stack": "unified",
+   "chip_type": 8,
+   "chip_model": "JL7006F6",
+   "series": "H"
+  },
+  {
+   "name": "TOZO Agile Nova",
+   "mark": "B0",
+   "stack": "unified",
+   "chip_type": 8,
+   "chip_model": "JL7006F8",
+   "series": "A"
+  },
+  {
+   "name": "TOZO E2",
+   "mark": "AF",
+   "stack": "unified",
+   "chip_type": 8,
+   "chip_model": "JL7006F8",
+   "series": "E"
+  },
+  {
+   "name": "TOZO Agile Solo",
+   "mark": "AE",
+   "stack": "unified",
+   "chip_type": 8,
+   "chip_model": "JL7006F8",
+   "series": "A"
+  },
+  {
+   "name": "TOZO HA1",
+   "mark": "B2",
+   "stack": "unified",
+   "chip_type": 8,
+   "chip_model": "JL7006F6",
+   "series": "H"
+  },
+  {
+   "name": "TOZO O2",
+   "mark": "95",
+   "stack": "unified",
+   "chip_type": 10,
+   "chip_model": "RTL 8763ESE",
+   "series": "Open"
+  },
+  {
+   "name": "TOZO Agile Dots 2",
+   "mark": "B70D",
+   "stack": "unified",
+   "chip_type": 2,
+   "chip_model": "3015E",
+   "series": "A"
+  },
+  {
+   "name": "TOZO-NC7 Pro",
+   "mark": "A9",
+   "stack": "airoha",
+   "chip_type": 1,
+   "chip_model": "1562A",
+   "series": "N"
+  },
+  {
+   "name": "TOZO A3",
+   "mark": "9D",
+   "stack": "unified",
+   "chip_type": 9,
+   "chip_model": "8926BB",
+   "series": "A"
+  },
+  {
+   "name": "TOZO T12S",
+   "mark": "AA",
+   "stack": "unified",
+   "chip_type": 1,
+   "chip_model": "1562U",
+   "series": "T"
+  },
+  {
+   "name": "TOZO T21",
+   "mark": "AB",
+   "stack": "unified",
+   "chip_type": 1,
+   "chip_model": "AB1562U",
+   "series": "T"
+  },
+  {
+   "name": "TOZO-NC7",
+   "mark": "A8",
+   "stack": "airoha",
+   "chip_type": 1,
+   "chip_model": "1562A",
+   "series": "N"
+  },
+  {
+   "name": "TOZO-NC9 Plus",
+   "mark": "8E",
+   "stack": "airoha",
+   "chip_type": 1,
+   "chip_model": "1562A",
+   "series": "N"
+  },
+  {
+   "name": "TOZO-NC9 Pro",
+   "mark": "90",
+   "stack": "airoha",
+   "chip_type": 1,
+   "chip_model": "1562A",
+   "series": "N"
+  },
+  {
+   "name": "TOZO-NC9",
+   "mark": "8D",
+   "stack": "airoha",
+   "chip_type": 1,
+   "chip_model": "1562A",
+   "series": "N"
+  },
+  {
+   "name": "TOZO E21",
+   "mark": "A1",
+   "stack": "unified",
+   "chip_type": 1,
+   "chip_model": "AB1562U",
+   "series": "E"
+  },
+  {
+   "name": "TOZO Z6",
+   "mark": "A2",
+   "stack": "unified",
+   "chip_type": 1,
+   "chip_model": "AB1562U",
+   "series": "Z"
+  },
+  {
+   "name": "TOZO E20",
+   "mark": "9F",
+   "stack": "unified",
+   "chip_type": 1,
+   "chip_model": "AB1562U",
+   "series": "E"
+  },
+  {
+   "name": "TOZO Tonal Pods",
+   "mark": "9E",
+   "stack": "unified",
+   "chip_type": 1,
+   "chip_model": "AB1562U",
+   "series": "T"
+  },
+  {
+   "name": "TOZO T10",
+   "mark": "A6",
+   "stack": "unified",
+   "chip_type": 1,
+   "chip_model": "AB1562U",
+   "series": "T"
+  },
+  {
+   "name": "TOZO T6",
+   "mark": "A5",
+   "stack": "unified",
+   "chip_type": 1,
+   "chip_model": "AB1562U",
+   "series": "T"
+  },
+  {
+   "name": "TOZO H10",
+   "mark": "A0",
+   "stack": "unified",
+   "chip_type": 8,
+   "chip_model": "JL7018F6",
+   "series": "H"
+  },
+  {
+   "name": "TOZO OpenEgo",
+   "mark": "9B",
+   "stack": "unified",
+   "chip_type": 8,
+   "chip_model": "JL7016G6",
+   "series": "Open"
+  },
+  {
+   "name": "TOZO-NC9",
+   "mark": "91",
+   "stack": "unified",
+   "chip_type": 5,
+   "chip_model": "7033AR",
+   "series": "N"
+  },
+  {
+   "name": "TOZO T6",
+   "mark": "86",
+   "stack": "unified",
+   "chip_type": 7,
+   "chip_model": "BES2600",
+   "series": "T"
+  },
+  {
+   "name": "TOZO T10",
+   "mark": "87",
+   "stack": "unified",
+   "chip_type": 7,
+   "chip_model": "BES2600",
+   "series": "T"
+  },
+  {
+   "name": "TOZO-A1",
+   "mark": "61",
+   "stack": "unified",
+   "chip_type": 2,
+   "chip_model": "3015E",
+   "series": "A"
+  },
+  {
+   "name": "TOZO HT2",
+   "mark": "99",
+   "stack": "unified",
+   "chip_type": 8,
+   "chip_model": "JL7018F6",
+   "series": "H"
+  },
+  {
+   "name": "TOZO Tonal Fits",
+   "mark": "9A",
+   "stack": "unified",
+   "chip_type": 1,
+   "chip_model": "AB1562U",
+   "series": "T"
+  },
+  {
+   "name": "TOZO-T10",
+   "mark": "85",
+   "stack": "unified",
+   "chip_type": 1,
+   "chip_model": "1562U",
+   "series": "T"
+  },
+  {
+   "name": "TOZO NC7",
+   "mark": "8C",
+   "stack": "airoha",
+   "chip_type": 1,
+   "chip_model": "1562A",
+   "series": "N"
+  },
+  {
+   "name": "TOZO-PA2",
+   "mark": "81",
+   "stack": "unified",
+   "chip_type": 2,
+   "chip_model": "2853T",
+   "series": "P"
+  },
+  {
+   "name": "TOZO T6",
+   "mark": "84",
+   "stack": "unified",
+   "chip_type": 1,
+   "chip_model": "1562U",
+   "series": "T"
+  },
+  {
+   "name": "TOZO-NC9 Pro",
+   "mark": "93",
+   "stack": "unified",
+   "chip_type": 5,
+   "chip_model": "7033AR",
+   "series": "N"
+  },
+  {
+   "name": "TOZO T20",
+   "mark": "94",
+   "stack": "unified",
+   "chip_type": 1,
+   "chip_model": "AB1562U",
+   "series": "T"
+  },
+  {
+   "name": "TOZO-NC7 Pro",
+   "mark": "8F",
+   "stack": "airoha",
+   "chip_type": 1,
+   "chip_model": "1562A",
+   "series": "N"
+  },
+  {
+   "name": "TOZO-T10S",
+   "mark": "98",
+   "stack": "unified",
+   "chip_type": 1,
+   "chip_model": "1562U",
+   "series": "T"
+  },
+  {
+   "name": "TOZO-T6S",
+   "mark": "97",
+   "stack": "unified",
+   "chip_type": 1,
+   "chip_model": "1562U",
+   "series": "T"
+  },
+  {
+   "name": "TOZO-T10",
+   "mark": "8A",
+   "stack": "unified",
+   "chip_type": 1,
+   "chip_model": "1562U",
+   "series": "T"
+  },
+  {
+   "name": "TOZO Anybuds Fits",
+   "mark": "83",
+   "stack": "unified",
+   "chip_type": 8,
+   "chip_model": "JL7006F8",
+   "series": "Anybuds"
+  },
+  {
+   "name": "TOZO OpenReal",
+   "mark": "92",
+   "stack": "unified",
+   "chip_type": 2,
+   "chip_model": "3025",
+   "series": "Open"
+  },
+  {
+   "name": "TOZO OpenReal",
+   "mark": "88",
+   "stack": "unified",
+   "chip_type": 2,
+   "chip_model": "3025",
+   "series": "Open"
+  },
+  {
+   "name": "TOZO-NC2",
+   "mark": "02",
+   "stack": "airoha",
+   "chip_type": 1,
+   "chip_model": "1562AE",
+   "series": "N"
+  },
+  {
+   "name": "TOZO OpenBuds",
+   "mark": "8B",
+   "stack": "unified",
+   "chip_type": 10,
+   "chip_model": "RTL 8753EFE",
+   "series": "Open"
+  },
+  {
+   "name": "TOZO-NC9 Plus",
+   "mark": "13",
+   "stack": "airoha",
+   "chip_type": 1,
+   "chip_model": "1562A",
+   "series": "N"
+  },
+  {
+   "name": "TOZO HT1",
+   "mark": "70",
+   "stack": "unified",
+   "chip_type": 1,
+   "chip_model": "1531",
+   "series": "H"
+  },
+  {
+   "name": "TOZO-T6",
+   "mark": "89",
+   "stack": "unified",
+   "chip_type": 1,
+   "chip_model": "1562U",
+   "series": "T"
+  },
+  {
+   "name": "TOZO Tonal Dots",
+   "mark": "76",
+   "stack": "unified",
+   "chip_type": 1,
+   "chip_model": "1562U",
+   "series": "T"
+  },
+  {
+   "name": "TOZO Anybuds Pro",
+   "mark": "82",
+   "stack": "unified",
+   "chip_type": 9,
+   "chip_model": "BT8922H",
+   "series": "Anybuds"
+  },
+  {
+   "name": "TOZO-T10",
+   "mark": "6D",
+   "stack": "unified",
+   "chip_type": 1,
+   "chip_model": "1562U",
+   "series": "T"
+  },
+  {
+   "name": "TOZO-T10",
+   "mark": "41",
+   "stack": "airoha",
+   "chip_type": 1,
+   "chip_model": "1562M",
+   "series": "T"
+  },
+  {
+   "name": "TOZO Crystal Buds",
+   "mark": "69",
+   "stack": "unified",
+   "chip_type": 1,
+   "chip_model": "1562U",
+   "series": "T"
+  },
+  {
+   "name": "TOZO-T6",
+   "mark": "31",
+   "stack": "airoha",
+   "chip_type": 1,
+   "chip_model": "1562M",
+   "series": "T"
+  },
+  {
+   "name": "TOZO-T6",
+   "mark": "77",
+   "stack": "unified",
+   "chip_type": 1,
+   "chip_model": "1562U",
+   "series": "T"
+  },
+  {
+   "name": "TOZO-T12",
+   "mark": "7D",
+   "stack": "unified",
+   "chip_type": 1,
+   "chip_model": "1562U",
+   "series": "T"
+  },
+  {
+   "name": "TOZO-NC9",
+   "mark": "12",
+   "stack": "airoha",
+   "chip_type": 1,
+   "chip_model": "1562A",
+   "series": "N"
+  },
+  {
+   "name": "TOZO-T10",
+   "mark": "49",
+   "stack": "airoha",
+   "chip_type": 1,
+   "chip_model": "1562M",
+   "series": "T"
+  },
+  {
+   "name": "TOZO-NC9",
+   "mark": "6B",
+   "stack": "unified",
+   "chip_type": 5,
+   "chip_model": "7033AR",
+   "series": "N"
+  },
+  {
+   "name": "TOZO Golden X1",
+   "mark": "45",
+   "stack": "unified",
+   "chip_type": 1,
+   "chip_model": "1565AM",
+   "series": "X"
+  },
+  {
+   "name": "TOZO-T12",
+   "mark": "74",
+   "stack": "unified",
+   "chip_type": 1,
+   "chip_model": "1562U",
+   "series": "T"
+  },
+  {
+   "name": "TOZO-T9",
+   "mark": "72",
+   "stack": "juxin",
+   "chip_type": 2,
+   "chip_model": "3019E",
+   "series": "T"
+  },
+  {
+   "name": "TOZO-PA1",
+   "mark": "6F",
+   "stack": "unified",
+   "chip_type": 4,
+   "chip_model": "BP1V808",
+   "series": "P"
+  },
+  {
+   "name": "TOZO-T10",
+   "mark": "67",
+   "stack": "airoha",
+   "chip_type": 1,
+   "chip_model": "1562U",
+   "series": "T"
+  },
+  {
+   "name": "TOZO-NC7",
+   "mark": "11",
+   "stack": "airoha",
+   "chip_type": 1,
+   "chip_model": "1562A",
+   "series": "N"
+  },
+  {
+   "name": "TOZO-NC2 Pro",
+   "mark": "73",
+   "stack": "airoha",
+   "chip_type": 1,
+   "chip_model": "1562AE",
+   "series": "N"
+  },
+  {
+   "name": "TOZO Crystal Buds",
+   "mark": "37",
+   "stack": "unified",
+   "chip_type": 1,
+   "chip_model": "1562M",
+   "series": "T"
+  },
+  {
+   "name": "TOZO Agile Dots",
+   "mark": "66",
+   "stack": "unified",
+   "chip_type": 2,
+   "chip_model": "3015E",
+   "series": "A"
+  },
+  {
+   "name": "TOZO-T20",
+   "mark": "46",
+   "stack": "airoha",
+   "chip_type": 1,
+   "chip_model": "1562M",
+   "series": "T"
+  },
+  {
+   "name": "TOZO Crystal Buds",
+   "mark": "38",
+   "stack": "unified",
+   "chip_type": 1,
+   "chip_model": "1562M",
+   "series": "T"
+  },
+  {
+   "name": "TOZO-NC2",
+   "mark": "07",
+   "stack": "airoha",
+   "chip_type": 1,
+   "chip_model": "1562AE",
+   "series": "N"
+  },
+  {
+   "name": "TOZO-T6",
+   "mark": "63",
+   "stack": "airoha",
+   "chip_type": 1,
+   "chip_model": "1562U",
+   "series": "T"
+  },
+  {
+   "name": "TOZO-NC2 Pro",
+   "mark": "03",
+   "stack": "airoha",
+   "chip_type": 1,
+   "chip_model": "1562AE",
+   "series": "N"
+  },
+  {
+   "name": "TOZO NC7 Pro",
+   "mark": "14",
+   "stack": "airoha",
+   "chip_type": 1,
+   "chip_model": "1562A",
+   "series": "N"
+  },
+  {
+   "name": "TOZO-NC9 Pro",
+   "mark": "15",
+   "stack": "airoha",
+   "chip_type": 1,
+   "chip_model": "1562A",
+   "series": "N"
+  },
+  {
+   "name": "TOZO-T6S",
+   "mark": "39",
+   "stack": "airoha",
+   "chip_type": 1,
+   "chip_model": "1562M",
+   "series": "T"
+  },
+  {
+   "name": "TOZO-T10S",
+   "mark": "40",
+   "stack": "airoha",
+   "chip_type": 1,
+   "chip_model": "1562M",
+   "series": "T"
+  },
+  {
+   "name": "TOZO-T9S",
+   "mark": "62",
+   "stack": "juxin",
+   "chip_type": 2,
+   "chip_model": "3019E",
+   "series": "T"
+  },
+  {
+   "name": "TOZO-NC9 Pro Max",
+   "mark": "16",
+   "stack": "airoha",
+   "chip_type": 1,
+   "chip_model": "1562A",
+   "series": "N"
+  },
+  {
+   "name": "TOZO Gaming Pods",
+   "mark": "55",
+   "stack": "juxin",
+   "chip_type": 2,
+   "chip_model": "3015E",
+   "series": "G"
+  },
+  {
+   "name": "TOZO Color Pods Box",
+   "mark": "B409",
+   "stack": "unified",
+   "chip_type": 8,
+   "chip_model": "",
+   "series": "X"
+  },
+  {
+   "name": "TOZO Open X2 Pro Box",
+   "mark": "D609",
+   "stack": "unified",
+   "chip_type": 9,
+   "chip_model": "AB5690G",
+   "series": "Open"
+  },
+  {
+   "name": "TOZO NC20 Pro Box",
+   "mark": "D509",
+   "stack": "unified",
+   "chip_type": 9,
+   "chip_model": "AB5690G",
+   "series": "N"
+  },
+  {
+   "name": "TOZO AeroSound6 Pro Box",
+   "mark": "0D09",
+   "stack": "unified",
+   "chip_type": 9,
+   "chip_model": "AB5690G",
+   "series": "N"
+  },
+  {
+   "name": "TOZO Open X2 Pro Box",
+   "mark": "1809",
+   "stack": "unified",
+   "chip_type": 9,
+   "chip_model": "AB5690G",
+   "series": "Open"
+  },
+  {
+   "name": "TOZO NC20 Pro Box",
+   "mark": "1409",
+   "stack": "unified",
+   "chip_type": 9,
+   "chip_model": "AB5690G",
+   "series": "N"
+  },
+  {
+   "name": "TOZO AeroSound6 Pro Box",
+   "mark": "1509",
+   "stack": "unified",
+   "chip_type": 9,
+   "chip_model": "AB5690G",
+   "series": "N"
+  },
+  {
+   "name": "TOZO NC20 Pro Box",
+   "mark": "2109",
+   "stack": "unified",
+   "chip_type": 9,
+   "chip_model": "AB5690G",
+   "series": "N"
+  },
+  {
+   "name": "TOZ0 NC9 Pro Box",
+   "mark": "1609",
+   "stack": "unified",
+   "chip_type": 9,
+   "chip_model": "BT8972H/AB5690G",
+   "series": "N"
+  },
+  {
+   "name": "TOZO AeroSound Pro Box",
+   "mark": "2209",
+   "stack": "unified",
+   "chip_type": 9,
+   "chip_model": "AB5690G",
+   "series": "N"
+  },
+  {
+   "name": "TOZO AeroSound6 Pro Box",
+   "mark": "2509",
+   "stack": "unified",
+   "chip_type": 9,
+   "chip_model": "AB5690G",
+   "series": "N"
+  }
+ ]
+}

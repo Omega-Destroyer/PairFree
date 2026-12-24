@@ -51,6 +51,7 @@ internal fun SettingGroups(groups: List<SettingGroup>, tab: SettingTab, onChange
     var typing by remember { mutableStateOf<Setting.Text?>(null) }
     var confirmingChoice by remember { mutableStateOf<SettingChange.Choice?>(null) }
     var confirmingToggle by remember { mutableStateOf<SettingChange.Toggle?>(null) }
+    var blockedToggle by remember { mutableStateOf<Setting.Toggle?>(null) }
     val context = LocalContext.current
     // The row that opened the file chooser; the file is read here and handed to the session through [PickedFiles] (no file is larger than a transfer to earbuds could take).
     var choosing by remember { mutableStateOf<String?>(null) }
@@ -78,8 +79,12 @@ internal fun SettingGroups(groups: List<SettingGroup>, tab: SettingTab, onChange
                         settingTitle(setting.key),
                         setting.on,
                         {
-                            val change = SettingChange.Toggle(setting.key, it)
-                            if (Rows.words.confirmsChoice(setting.key)) confirmingToggle = change else onChange(change)
+                            if (setting.blocked) {
+                                blockedToggle = setting
+                            } else {
+                                val change = SettingChange.Toggle(setting.key, it)
+                                if (Rows.words.confirmsChoice(setting.key)) confirmingToggle = change else onChange(change)
+                            }
                         },
                         note = settingNote(setting.key),
                         enabled = setting.enabled,
@@ -100,7 +105,7 @@ internal fun SettingGroups(groups: List<SettingGroup>, tab: SettingTab, onChange
                         settingTitle(setting.key),
                         {
                             choosing = setting.key
-                            chooser.launch(arrayOf("audio/mpeg", "application/octet-stream"))
+                            chooser.launch(if (setting.extension.startsWith("png")) arrayOf("image/png", "image/jpeg") else arrayOf("audio/mpeg", "application/octet-stream"))
                         },
                         Modifier.fillMaxWidth(),
                         enabled = setting.enabled,
@@ -196,6 +201,13 @@ internal fun SettingGroups(groups: List<SettingGroup>, tab: SettingTab, onChange
             onConfirm = { onChange(change) },
             onDismiss = { confirmingToggle = null },
             destructive = true,
+        )
+    }
+    blockedToggle?.let { setting ->
+        NoticeDialog(
+            title = settingTitle(setting.key),
+            body = Rows.words.blockedNote(setting.key)?.let { rowText(it) } ?: stringResource(R.string.needs_ldac_off),
+            onDismiss = { blockedToggle = null },
         )
     }
     picking?.let { key -> groups.firstOrNull { g -> g.tab == tab && g.settings.any { it.key == key } }?.settings?.firstOrNull { it.key == key } as? Setting.Choice }?.let { choice ->

@@ -348,7 +348,9 @@ public class EarfunSession(public val model: EarfunModel) {
         multipoint?.let { values[Command.MULTIPOINT] = Value.Switch(it) }
         findLeft?.let { values[Command.FIND_LEFT] = Value.Switch(it) }
         findRight?.let { values[Command.FIND_RIGHT] = Value.Switch(it) }
-        state = state.copy(values = values)
+        // Two devices cannot go on while LDAC is, on the models whose app says so: the screens explain that instead of sending it.
+        val blocked = if (model.ldacMultipointConflict && "ldac" in codecs()) setOf(Command.MULTIPOINT) else emptySet()
+        state = state.copy(values = values, blocked = blocked)
     }
 
     // --- Settings for the screens ---
@@ -375,8 +377,9 @@ public class EarfunSession(public val model: EarfunModel) {
                 group(
                     "other", SettingTab.DEVICE,
                     listOfNotNull(
-                        checkEar?.takeIf { m.inEar }?.let { Setting.Toggle("auto_pause", it and CHECK_EAR_PAUSE_OFF == 0) },
-                        checkEar?.takeIf { m.inEar }?.let { Setting.Toggle("auto_answer", it and CHECK_EAR_ANSWER_OFF == 0) },
+                        checkEar?.takeIf { m.inEar && m.inEarKind == EarfunModel.IN_EAR_BITS }?.let { Setting.Toggle("auto_pause", it and CHECK_EAR_PAUSE_OFF == 0) },
+                        checkEar?.takeIf { m.inEar && m.inEarKind == EarfunModel.IN_EAR_BITS }?.let { Setting.Toggle("auto_answer", it and CHECK_EAR_ANSWER_OFF == 0) },
+                        checkEar?.takeIf { m.inEar && m.inEarKind == EarfunModel.IN_EAR_DETECTION && qualcomm }?.let { Setting.Toggle(EAR_DETECTION_KEY, it and 1 == 0) },
                         mic?.takeIf { m.mic }?.let { Setting.Choice("microphone", MICS[it], MICS.values.toList()) },
                         promptVolume?.takeIf { m.promptVolume }?.let { Setting.Choice("ef_prompt_volume", it, m.promptVolumes.ifEmpty { PROMPT_VOLUMES }) },
                         language?.takeIf { m.voiceLanguages.isNotEmpty() }?.let { Setting.Choice("ef_voice_language", it, m.voiceLanguages) },
@@ -396,7 +399,13 @@ public class EarfunSession(public val model: EarfunModel) {
     private fun qualityRows(): List<Setting> {
         val q = quality ?: return emptyList()
         val bits = EarfunValues.QUALITY_BITS.getValue(if (qualcomm) QUALCOMM else EARFUN)
-        return model.quality.mapNotNull { codec -> bits[codec]?.let { Setting.Toggle("ef_$codec", q and it != 0) } }
+        val ldacNeedsMultipointOff = model.ldacMultipointConflict && multipoint == true
+        return model.quality.mapNotNull { codec ->
+            bits[codec]?.let { bit ->
+                val on = q and bit != 0
+                Setting.Toggle("ef_$codec", on, blocked = codec == "ldac" && !on && ldacNeedsMultipointOff)
+            }
+        }
     }
 
     /** The codecs on, by name. */
@@ -623,6 +632,13 @@ public class EarfunSession(public val model: EarfunModel) {
     }
 
     private fun toggleOf(key: String, on: Boolean): List<ByteArray>? = when (key) {
+        // The Air Pro 4's in-ear detection: one switch, the whole byte 0 on and 1 off (EarFun's app, TW600; Gadgetbridge's Air Pro 4).
+        EAR_DETECTION_KEY -> {
+            val v = if (on) 0 else 1
+            checkEar = v
+            readBacks += qcc(EarfunQcc.GET_CHECK_EAR)
+            listOf(qcc(EarfunQcc.SET_CHECK_EAR, v))
+        }
         "spatial_audio" -> {
             spatial = on
             readBacks += ef(EarfunCommand.GET_SPATIAL_AUDIO)
@@ -897,6 +913,9 @@ public class EarfunSession(public val model: EarfunModel) {
         private const val MANUAL = "manual"
         private val LEVELS = setOf("level1", "level2", "level3", "level4")
         public const val AMBIENT_MODE_KEY: String = "ef_ambient_mode"
+
+        /** The Air Pro 4's in-ear detection switch: the whole in-ear byte, 0 on and 1 off (in_ear_kind detection). */
+        public const val EAR_DETECTION_KEY: String = "ef_in_ear_detection"
         private const val LOCK_KEY = "ef_touch_lock"
         private const val LOCK_LEFT_KEY = "ef_touch_lock_left"
         private const val LOCK_RIGHT_KEY = "ef_touch_lock_right"

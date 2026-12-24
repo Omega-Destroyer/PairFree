@@ -48,7 +48,7 @@
    {"code": 71, "name": "SET_AUTO_OFF"},
    {"code": 72, "name": "GET_AUTO_OFF", "note": "per model: values.auto_off"},
    {"code": 73, "name": "SET_CHECK_EAR"},
-   {"code": 74, "name": "GET_CHECK_EAR", "note": "Air Pro 4+, 4+AI, 5: bit 0 set = pausing off, bit 1 set = answering calls off, bits 2 and 3 more, bit 7 sensitivity"},
+   {"code": 74, "name": "GET_CHECK_EAR", "note": "Air Pro 4: the whole byte, 0 in-ear detection on, 1 off (SET_CHECK_EAR writes the same); Air Pro 4+, 4+AI, 5: bit 0 set = pausing off, bit 1 set = answering calls off, bits 2 and 3 more, bit 7 sensitivity"},
    {"code": 75, "name": "SET_FAST_PAIR", "note": "Fast Pair or LE Audio (lab): not offered"},
    {"code": 76, "name": "GET_FAST_PAIR"},
    {"code": 77, "name": "GET_AUDIO_MODE", "note": "the codec playing: 1 SBC, 2 AAC, 3 aptX, 4 aptX HD, 5 aptX Adaptive, 6 aptX Lossless, 7 LDAC"},

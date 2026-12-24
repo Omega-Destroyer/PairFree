@@ -65,6 +65,7 @@ brand's protocol doc. When it is reported, add the link; when the project fixes 
 | EQ master gain: EarFun's app writes `FE 98` (-6 dB) on the Qualcomm models (`Qualcomm10Equailzer`, `Qualcomm6Equailzer`); Gadgetbridge writes `FF 98` (-1.7 dB). | EarFun Audio 20.1.61; `docs/earfun/PROTOCOL.md` section 6 | No |
 | EQ gain steps: EarFun's app maps its 21 slider positions on the 10-band models to -6, -5, -4, -3.5 .. 3.5, 4, 5, 6 dB (half-dB steps near 0), and on the 6-band models (Air S) sends the position itself in dB, up to 10 dB; Gadgetbridge sends 0.6 dB a step on both. | Same; `gainQcc` and `Qualcomm6Equailzer.getSendGain` | No |
 | The Air Pro 4+ and 5 (not in Gadgetbridge) end each EQ band with `0D` (`TW700Equailzer`). | Same | No |
+| In-ear detection on the Air Pro 4: Gadgetbridge's single switch writes `0349` 00 (on) or 01 (off) and reads `034A`, 00 meaning on; EarFun's app on TW600 does the same (`emulator_vectors.json` case `0349`: off 01, on 00). They agree. | EarFun's app on TW600 (`docs/earfun/VIRTUAL_TESTING.md`) | No |
 
 ## bosectl (Bose)
 
@@ -266,3 +267,16 @@ The research package of pull request #300 (buddy4944, built from TOZO Tech 5.5.3
 | No Airoha equalizer container: the package found no native library; the Airoha writes (`100D`, `1019`) carry the standard 21 bytes plus the PEQ coefficient container for 44100 and 48000 Hz (88200 and 96000 on the X1 mark). | `AirohaPeq` of the app, `TozoTest`. | No |
 | Product names are the app's constant names, not Bluetooth names (those are on the authenticated server); `110D` is `SET_CB_TIME_FORMAT` in the app, the package calls it `SET_CB_CLOCK_DISPLAY`. | `TozoCommands` class of the app. | No |
 | The package says the custom pattern and balance are accepted on the AeroSound6 Pro (`anc_v2`), where the app hides them; PairFree follows the app's table. | The package's probe against `FunctionSupportHelp`. | No |
+
+## OpenSCQ30: equalizer writes against the Soundcore app 5.0.35
+
+Checked 2026-12-22 against `CmmBtCmdService.j5` and the models' `CmdService` classes (the app picks the builder by the model's flags):
+
+| What | The app | OpenSCQ30 | PairFree |
+|---|---|---|---|
+| A3947, A3955, A3035, A3040 (`t6`/`p6`/`o6`) and A3954, D1202 (`n6`/`l6`): the two bytes after the curve | Gender 0 and the age range, which is the HearID status byte the earbuds report (0xFF for both when that byte is FF, FE or FD: no HearID data). | Zeros (A3040: 0 and 1; A3035: FF FF always). | As the app. |
+| A3040 (`A3040CmdService.j5`) | The HearID write only when the earbuds hold custom HearID values, else `02 83`: preset, curve, corrected curve (22 bytes). | The HearID write always. | As the app. |
+| A3388, A3876 (`q6`) | `02 83`: preset, curve, corrected curve. | Agrees. | Agrees. |
+| Touch lock on the Liberty 4 NC (`04 86`) | Not a touch lock: it is `enableWearBtnRelate`, with no screen. | A touch lock. | Not offered. |
+
+A3944, A3949 (A3948 services) and A3959 (A3958) agree: `02 83` with preset, curve and corrected curve. Not yet compared: A3035 (`o6`) and each model's state offsets (registry `soundcore-openscq30-layouts-vs-app`). Not reported to the project.

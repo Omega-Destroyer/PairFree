@@ -15,6 +15,7 @@
       "names": [
         "Soundcore Q20I"
       ],
+      "extra_features": ["dual_connections", "auto_power_off_standard", "ambient_sound_mode_cycle"],
       "kind": "headphones",
       "openscq30": {
         "module": "a3004",
@@ -36,7 +37,12 @@
         ["firmware", 5],
         ["serial", 16],
         ["equalizer", 12],
-        ["sound_modes", 6]
+        ["sound_modes", 6],
+        ["optional:dual_connections_enabled", 1],
+        ["optional:skip", 1],
+        ["optional:auto_power_off", 2],
+        ["optional:skip", 2],
+        ["optional:sound_mode_cycle", 1]
       ],
       "eq": {
         "write": "drc",
@@ -61,10 +67,12 @@
       "names": [
         "soundcore Q20i Plus"
       ],
+      "extra_features": ["dual_connections", "auto_power_off_standard", "ambient_sound_mode_cycle"],
       "openscq30": {
         "module": null,
         "source": "Soundcore app 5.0.35, its model registry (docs/soundcore/PROTOCOL.md, section 14)",
         "features": [
+          "sound_modes",
           "single_battery",
           "serial_number_and_firmware_version"
         ]
@@ -85,9 +93,14 @@
         ["firmware", 5],
         ["serial", 16],
         ["equalizer", 12],
-        ["sound_modes", 4]
+        ["sound_modes", 6],
+        ["optional:dual_connections_enabled", 1],
+        ["optional:skip", 1],
+        ["optional:auto_power_off", 2],
+        ["optional:skip", 2],
+        ["optional:sound_mode_cycle", 1]
       ],
-      "notes": "Read from the Soundcore app 5.0.35 (A3004CAnalysisService.e1), not from OpenSCQ30 and not tried on the headphones. Its reads are the Q20i's (A3004) byte for byte, so it shows the battery and the firmware. Its commands go through A3004cCmdService, a class of its own that has not been compared with the Q20i's, so no setting is offered.",
+      "notes": "Read from the Soundcore app 5.0.35 (A3004CAnalysisService.e1), not from OpenSCQ30 and not tried on the headphones. Its reads are the Q20i's (A3004) byte for byte (the six sound mode bytes, the two-device switch at byte 50, from firmware 4.27 the auto power off and the touch block), and A3004cCmdService does what A3004CmdService does (the same sound mode write, equalizer index and no HearID; compared 2026-12-22), so it offers the Q20i's settings. Its equalizer takes the A3005's preset set, which is not confirmed for this model.",
       "kind": "headphones",
       "battery": {
         "earbuds": {
@@ -582,7 +595,8 @@
         ["firmware", 5],
         ["serial", 16],
         ["equalizer", 12],
-        ["skip", 2],
+        ["skip", 1],
+        ["hear_id_status", 1],
         ["hear_id", 27],
         ["skip", 3],
         ["button_action", 1],
@@ -690,7 +704,8 @@
         ["limit_high_volume", 3],
         ["voice_prompt", 1],
         ["battery_alert", 1],
-        ["skip", 5],
+        ["skip", 4],
+        ["hear_id_status", 1],
         ["hear_id", 58]
       ],
       "eq": {
@@ -890,6 +905,9 @@
       },
       "service_uuid": "0cf12d31-fac3-4553-bd80-d6832e7b3116",
       "checksum": false,
+      "reports": [
+        "data/soundcore/reports/A3116_37.38.txt"
+      ],
       "battery": {
         "earbuds": {
           "max": 5,
@@ -1660,18 +1678,20 @@
         ["ldac", 1],
         ["dual_connections_enabled", 1],
         ["auto_power_off", 2],
-        ["skip", 2],
+        ["volume_balance", 1],
+        ["skip", 1],
         ["skip", 1],
         ["low_battery_prompt", 1],
         ["gaming_mode", 1],
-        ["skip", 7],
+        ["spatial_audio", 3],
+        ["skip", 4],
         ["audio_wakeup", 1],
         ["skip", 2],
         ["in_ear_tone", 1],
         ["optional:skip", 2],
         ["optional:anc_sensor", 1]
       ],
-      "notes": "Read from the Soundcore app 5.0.35 (A3875AnalysisService.e1 and A3875CmdService), not tried on the earbuds: the head, the equalizer block, the button block skipped, the noise mode (two bytes, written with 06 81), LDAC, two devices, auto power off, the tones, game mode, the voice wake and the noise sensor enhancement. Its balance is stored in a way the app does not read back (clamped to 0 to 9), so it is not offered. No battery scale is in the parser."
+      "notes": "Read from the Soundcore app 5.0.35 (A3875AnalysisService.e1 and A3875CmdService), not tried on the earbuds: the head, the equalizer block, the button block skipped, the noise mode (two bytes, written with 06 81), LDAC, two devices, auto power off, the tones, game mode, the voice wake and the noise sensor enhancement. Its balance (`z3`: the byte minus 100, clamped to -6 to 6; written as 100 plus the level with `10 8C`) and its spatial audio switch (`10 81`: switch, effect mode, sound mode) are offered since 2026-12-22; an earlier note said the balance was clamped to 0 to 9, which is the A3876's reader, not this model's. No battery scale is in the parser."
     },
     {
       "model": "A3876",
@@ -1902,7 +1922,7 @@
         ["hear_id", 21],
         ["buttons", 8],
         ["skip", 1],
-        ["optional:skip", 1],
+        ["optional:wearing_detection", 1],
         ["optional:single_buttons", 4]
       ],
       "notes": "Not in OpenSCQ30. The Soundcore app (2.9.9) reads it with the A3909's code up to the HearID, then with its own: a switch and an action for each touch (each turned off by its own switch, 04 83, and set with 04 81 as on the A3909), a switch the app calls transparency, and on newer firmware wear detection and single taps. The app offers every action but noise control, and opens the standard serial port. PairFree leaves the transparency switch and wear detection out. Not tried on the earbuds.",
@@ -2738,8 +2758,7 @@
         ["optional:case_battery", 1],
         ["optional:skip", 1],
         ["optional:color", 1],
-        ["optional:skip", 1],
-        ["optional:skip", 3]
+        ["optional:button_enables", 4]
       ],
       "eq": {
         "write": "plain",
@@ -2763,6 +2782,28 @@
               "long": {"id": 1, "enabled": "single", "action": "tws", "off": "never", "actions": "common"},
               "single": {"id": 2, "enabled": "single", "action": "single", "off": "both_sides", "actions": "common"}
             }
+          }
+        ],
+        "variants": [
+          {
+            "min_firmware": 701,
+            "groups": [
+              {
+                "fields": ["buttons", "button_enables"],
+                "order": ["left_double", "left_long", "right_double", "right_long", "left_single", "right_single"],
+                "enabled_from": [
+                  {"button": "left_double"},
+                  {"button": "left_long"},
+                  {"button": "right_double", "low_only": true},
+                  {"button": "right_long", "low_only": true}
+                ],
+                "presses": {
+                  "double": {"id": 0, "enabled": "tws", "action": "tws", "off": "never", "actions": "common"},
+                  "long": {"id": 1, "enabled": "tws", "action": "tws", "off": "never", "actions": "common"},
+                  "single": {"id": 2, "enabled": "tws", "action": "tws", "off": "both_sides", "actions": "common"}
+                }
+              }
+            ]
           }
         ],
         "reset": true
@@ -2989,7 +3030,6 @@
           "surround_sound",
           "auto_play_pause",
           "wearing_tone",
-          "touch_lock",
           "low_battery_prompt",
           "auto_power_off",
           "serial_number_and_dual_firmware_version",
@@ -3015,7 +3055,7 @@
         ["serial", 16],
         ["skip", 5],
         ["equalizer", 22],
-        ["skip", 1],
+        ["hear_id_status", 1],
         ["hear_id", 48],
         ["skip", 1],
         ["buttons", 16],
@@ -3619,7 +3659,7 @@
         ["case_battery", 1],
         ["case_serial", 6],
         ["equalizer", 22],
-        ["skip", 1],
+        ["hear_id_status", 1],
         ["custom_hear_id", 48],
         ["skip", 1],
         ["buttons", 8],
@@ -4151,7 +4191,7 @@
         ["optional:skip", 1],
         ["optional:color", 1],
         ["optional:wind_noise_detection", 1],
-        ["optional:skip", 3]
+        ["optional:single_buttons_new", 4]
       ],
       "notes": "Read from the Soundcore app 5.0.35 (A3933DeviceManager, which builds the Sport X10 beside the Life Note 3 family): the state is the Life Note 3i's (A3982), whose offsets match the app's for the noise modes, the touch tone, the wear detection, the game mode, the case battery and the colour. The Sport X10 differs in two places the app tests by name: it keeps its user data as plain text, and from firmware 179 it reads its single presses from four bytes after the button block instead of the pairs inside it, so its single presses are not offered. Not tried on the earbuds.",
       "battery": {
@@ -4182,6 +4222,29 @@
               "double": {"id": 0, "enabled": "single", "action": "tws", "off": "never", "actions": "common"},
               "long": {"id": 1, "enabled": "single", "action": "tws", "off": "never", "actions": "common"}
             }
+          }
+        ],
+        "variants": [
+          {
+            "min_firmware": 179,
+            "groups": [
+              {
+                "fields": ["buttons"],
+                "order": ["left_double", "left_long", "right_double", "right_long"],
+                "presses": {
+                  "double": {"id": 0, "enabled": "single", "action": "tws", "off": "never", "actions": "common"},
+                  "long": {"id": 1, "enabled": "single", "action": "tws", "off": "never", "actions": "common"}
+                }
+              },
+              {
+                "fields": ["single_buttons_new"],
+                "order": ["left_single", "right_single"],
+                "enabled_suffix": [1],
+                "presses": {
+                  "single": {"id": 2, "enabled": "tws", "action": "tws", "off": "both_sides", "actions": "common"}
+                }
+              }
+            ]
           }
         ],
         "reset": true
@@ -4345,7 +4408,7 @@
     },
     {
       "model": "A3982",
-      "extra_features": ["ambient_sound_mode_cycle"],
+      "extra_features": ["ambient_sound_mode_cycle", "dual_connections"],
       "names": [
         "Soundcore Life Dot 3i",
         "Soundcore Dot 3i"
@@ -4373,7 +4436,7 @@
         ["optional:case_battery", 1],
         ["optional:skip", 1],
         ["optional:color", 1],
-        ["optional:skip", 1],
+        ["optional:dual_connections_enabled", 1],
         ["optional:skip", 3]
       ],
       "notes": "Not in OpenSCQ30. The Soundcore app (2.9.9) reads it with the same code as the Life Note 3 (A3933) and shows it on the same screens, so it has the A3933's layout, equalizer and touch controls; fields only some firmware sends show once the earbuds send them. Not tried on the earbuds.",
@@ -4435,10 +4498,13 @@
     },
     {
       "model": "A3983",
-      "extra_features": ["ambient_sound_mode_cycle"],
+      "extra_features": ["ambient_sound_mode_cycle", "dual_connections"],
       "names": [
         "Soundcore Life Note 3i",
         "Soundcore Note 3i"
+      ],
+      "reports": [
+        "data/soundcore/reports/A3983_30.17.txt"
       ],
       "openscq30": {
         "module": null,
@@ -4463,7 +4529,7 @@
         ["optional:case_battery", 1],
         ["optional:skip", 1],
         ["optional:color", 1],
-        ["optional:skip", 1],
+        ["optional:dual_connections_enabled", 1],
         ["optional:skip", 3]
       ],
       "notes": "Not in OpenSCQ30. The Soundcore app (2.9.9) reads it with the same code as the Life Note 3 (A3933) and shows it on the same screens, so it has the A3933's layout, equalizer and touch controls; fields only some firmware sends show once the earbuds send them. Not tried on the earbuds.",
@@ -4478,7 +4544,8 @@
         }
       },
       "eq": {
-        "write": "plain",
+        "write": "drc",
+        "checked": "hardware",
         "channels": 2,
         "bands": 10,
         "range": [
@@ -4525,7 +4592,7 @@
     },
     {
       "model": "A3992",
-      "extra_features": ["ambient_sound_mode_cycle"],
+      "extra_features": ["ambient_sound_mode_cycle", "dual_connections"],
       "names": [
         "Soundcore Life A3i",
         "Soundcore A3i"
@@ -4553,7 +4620,7 @@
         ["optional:case_battery", 1],
         ["optional:skip", 1],
         ["optional:color", 1],
-        ["optional:skip", 1],
+        ["optional:dual_connections_enabled", 1],
         ["optional:skip", 3]
       ],
       "notes": "Not in OpenSCQ30. The Soundcore app (2.9.9) reads it with the same code as the Life Note 3 (A3933) and shows it on the same screens, so it has the A3933's layout, equalizer and touch controls; fields only some firmware sends show once the earbuds send them. Not tried on the earbuds.",
@@ -4615,7 +4682,7 @@
     },
     {
       "model": "A3993",
-      "extra_features": ["ambient_sound_mode_cycle"],
+      "extra_features": ["ambient_sound_mode_cycle", "dual_connections"],
       "names": [
         "Soundcore Life P3i",
         "Soundcore P3i"
@@ -4643,7 +4710,7 @@
         ["optional:case_battery", 1],
         ["optional:skip", 1],
         ["optional:color", 1],
-        ["optional:skip", 1],
+        ["optional:dual_connections_enabled", 1],
         ["optional:skip", 3]
       ],
       "notes": "Not in OpenSCQ30. The Soundcore app (2.9.9) reads it with the same code as the Life Note 3 (A3933) and shows it on the same screens, so it has the A3933's layout, equalizer and touch controls; fields only some firmware sends show once the earbuds send them. Not tried on the earbuds.",
@@ -4811,7 +4878,7 @@
         ["smart_play", 1],
         ["play_time", 1],
         ["adaptive_noise", 1],
-        ["skip", 1],
+        ["voice_tone", 1],
         ["skip", 1],
         ["skip", 1],
         ["has_sleep_music", 1],
@@ -5836,7 +5903,7 @@
         ["skip", 5],
         ["case_battery", 1],
         ["equalizer", 22],
-        ["skip", 1],
+        ["hear_id_status", 1],
         ["custom_hear_id", 48],
         ["skip", 1],
         ["buttons", 8],

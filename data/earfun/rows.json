@@ -5,6 +5,9 @@
     "ef_"
   ],
   "complete": true,
+  "strings": {
+    "setting_ef_ldac_needs_two_devices_off": "Turn Two devices off before turning on LDAC."
+  },
   "titles": {
     "ef_ambient_mode": "setting_transparency_mode",
     "ef_anc_level": "setting_anc_scene_level",
@@ -20,6 +23,7 @@
     "ef_extra_usb_charge": "setting_ef_extra_usb_charge",
     "ef_extra_voice_tip": "setting_ef_extra_voice_tip",
     "ef_hearing_protection": "setting_hearing_protection",
+    "ef_in_ear_detection": "in_ear_detection",
     "ef_prompt_volume": "setting_ef_prompt_volume",
     "ef_touch_lock": "setting_ef_touch_lock",
     "ef_touch_lock_left": "setting_ef_touch_lock",
@@ -83,6 +87,9 @@
     "ef_touch_lock_left": "setting_ef_touch_lock_note",
     "ef_touch_lock_right": "setting_ef_touch_lock_note",
     "ef_voice_language": "setting_ef_voice_language_note"
+  },
+  "blocked_notes": {
+    "ef_ldac": "setting_ef_ldac_needs_two_devices_off"
   },
   "group_notes": {
     "ef_cycle": "setting_group_ef_cycle_note",

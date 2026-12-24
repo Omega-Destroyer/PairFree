@@ -10724,8 +10724,10 @@
       ],
       "evidence": [
         {
-          "search": "SOUNDPEATS Aura Nebula",
-          "path": "data/soundpeats/devices.json"
+          "root": "data/soundpeats",
+          "glob": "devices\\.json$",
+          "pattern": "Aura Nebula",
+          "expect": "some"
         }
       ]
     },

@@ -10528,7 +10528,7 @@
       "models": [
         "every brand with a custom equalizer"
       ],
-      "what": "The equalizer's gain range per brand against what the vendor's own app allows (audited 2026-12-23 after a report that SOUNDPEATS Engine 4 can use 12 dB). Matches: SOUNDPEATS (both apps -6..+6 on every model, Engine 4 included: EqCurveChart defaults, EqBars rangeTo(-6,6); the report's 12 dB is not in either app), Baseus, Beyerdynamic, Xiaomi, OnePlus, TOZO (5), Motorola (10 and 3 by band count), Teufel P2, Soundcore earbuds (6), Nothing, Pixel, Samsung, 1MORE, Huawei, EarFun, QCY, Skullcandy. Fixed by an asymmetric range (EqLayout.userMinDb/userMaxDb, BandEq.eqLowestDb/eqHighestDb): Dell -6..+4, Cambridge Audio -9..+3, Moondrop earbuds -12..+3 and its USB routes -18..+12. Open items are listed under their own ids.",
+      "what": "The equalizer's gain range per brand against what the vendor's own app allows (audited 2026-12-23 after a report that SOUNDPEATS Engine 4 can use 12 dB). Matches: SOUNDPEATS (both apps -6..+6 on every model, Engine 4 included: EqCurveChart defaults, EqBars rangeTo(-6,6); the report's 12 dB is not in either app), Baseus, Beyerdynamic, Xiaomi, OnePlus, TOZO (5), Motorola (10 and 3 by band count), Teufel P2, Soundcore earbuds (6), Nothing, Pixel, Samsung, 1MORE, Huawei, EarFun, QCY, Skullcandy. Fixed by an asymmetric range (EqLayout.userMinDb/userMaxDb, BandEq.eqLowestDb/eqHighestDb): Dell -6..+4, Cambridge Audio -9..+3, Moondrop earbuds -12..+3 and its USB routes -18..+12. Open items are listed under their own ids. Owner decision 2026-12-24: SOUNDPEATS models whose own presets reach 12 dB (61 of 78) offer -12..+12 although both apps stop at 6; Soundcore's A3909 family keeps +-12 although the app offers 6.",
       "read": [
         {
           "path": "E:/Builds/research/eq-range-audit/group-a.md",
@@ -10550,13 +10550,13 @@
     },
     {
       "id": "eq-range-a3909-wider-than-app",
-      "status": "open",
+      "status": "built",
       "brand": "soundcore",
       "models": [
         "A3909 family (Liberty 2 Pro, Liberty Air 2, Liberty 2)"
       ],
       "what": "PairFree offers +-12 (data/soundcore/eq_presets.json custom_range [-120,120]); the app's A3909CustomEqActivity offers +-6 (the shared drag clamp; the wire byte is value + 12). Decision for the owner: keep the wider range the wire takes, or restrict to the app's 6.",
-      "needs": "Owner decision, then set custom_range and the A3909 tests (SoundcoreTest line 1077).",
+      "needs": "Nothing: owner chose (2026-12-24) to keep the wider +-12 the wire takes.",
       "read": [
         {
           "path": "E:/Builds/research/eq-range-audit/group-b.md",
@@ -10567,13 +10567,13 @@
     },
     {
       "id": "eq-range-jabra-per-band",
-      "status": "open",
+      "status": "built",
       "brand": "jabra",
       "models": [
         "Jabra products with the equalizer"
       ],
       "what": "The app gives each band its own maximum gain (feature 7), scaled by slider percentages; PairFree uses the lowest band maximum for every band, which under-offers the larger bands.",
-      "needs": "Per-band ranges in EqLayout and the Jabra session; no device report holds the max values yet.",
+      "needs": "Nothing: EqLayout.bandLimitsDb holds each band's own maximum (feature 7); the screen range is the largest and Equalizer.snapBand holds a band to its own (JabraBandLimitsTest).",
       "read": [
         {
           "path": "E:/Builds/research/eq-range-audit/group-b.md",
@@ -10584,13 +10584,13 @@
     },
     {
       "id": "eq-range-moondrop-catalogue",
-      "status": "open",
+      "status": "built",
       "brand": "moondrop",
       "models": [
         "products whose catalogue entry has a gainRange"
       ],
       "what": "The app takes a product's gainRange from its catalogue before the route default (XIANGXIANG -12..+5, Pill Yamada Ryo -12..+3, BLUE ROSE -15..+12, 89 rows in the audit); PairFree uses the route default only. The Space Travel 2's route was inferred from its chip type.",
-      "needs": "Read the catalogue range into the model data and use it per product.",
+      "needs": "Nothing: eq_min_db/eq_max_db in data/moondrop/commands.json for the three catalogue entries with a gainRange (XIANGXIANG -12..5, Pill Yamada Ryo -12..3, BLUE ROSE -15..12), used by the three EQ classes (MoondropCatalogueRangeTest).",
       "read": [
         {
           "path": "E:/Builds/research/eq-range-audit/group-a.md",
@@ -10598,6 +10598,136 @@
         }
       ],
       "evidence": []
+    },
+    {
+      "id": "xiaomi-redmi-buds-6-lite-connect-fails",
+      "brand": "xiaomi",
+      "models": [
+        "Redmi Buds 6 Lite"
+      ],
+      "status": "needs-report",
+      "what": "2026-12-23 (issue #495, PairFree 0.31.0, Samsung SM-A256B, Android 16): the first Xiaomi earbuds PairFree met. Every serial route fails (0000fd2d, 00001101-0000-1000-8000-008584d01810, 00001101, two or three attempts each, 'read failed, socket might closed or timeout, read ret: -1') and the Jieli GATT service on the classic address gives no answer over LE ('no answer over LE' after 10 s). The earbuds list only 110b, 110e and 111e among their services. Read 2026-12-24: Xiaomi Earbuds 1.39.0's ua/i.java tries the same three UUIDs in the same order with createRfcommSocketToServiceRecord and connect(), exactly as XiaomiSpec.open does; before them it takes another path (registering an 'mma service') when its own check d0 says so, which is a Xiaomi-phone route PairFree does not have. So the code does what the app's serial path does and the reason it fails on this phone is not known: another holder of the channel (the Xiaomi Earbuds app, a Xiaomi phone or a laptop), the earbuds being in the case, or a channel the phone's SDP lookup does not find (the reference capture saw RFCOMM channel 29 on a Lite). Nothing has been guessed.",
+      "reported": "issue #495, 2026-12-23",
+      "needs": "A second connection report with the earbuds out of the case, not connected to any other device, the Xiaomi Earbuds app force-stopped (and, if the phone is not a Xiaomi one, whether the Xiaomi Earbuds app connects to them on this phone), and `adb logcat -s PairFree` of one attempt; and the earbuds' services as the phone's own Bluetooth settings or another SDP browser shows them (whether an entry on UUID 0000fd2d exists).",
+      "read": [
+        {
+          "path": "E:/Builds/research/xiaomi-1.39.0/src/sources/ua/i.java",
+          "what": "class e (ConnectionThread): the three UUIDs tried in order with createRfcommSocketToServiceRecord(uuid).connect(), no fixed channel, no insecure socket; the 'mma service' route before them for devices its check d0 selects"
+        },
+        {
+          "path": "docs/xiaomi/FINDINGS.md",
+          "what": "the reference project saw RFCOMM channel 6 on a Redmi Buds 6 Play and 29 on a 6 Lite"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/core/src/main/kotlin",
+          "glob": "Xiaomi.*\\.kt$",
+          "pattern": "0000fd2d|FD2D",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "honor-earbuds-a-a-pro-not-listed",
+      "brand": "huawei",
+      "models": [
+        "HONOR Earbuds A",
+        "HONOR Earbuds A Pro (PAK-B10)"
+      ],
+      "status": "needs-report",
+      "what": "2026-12-23 (discussion #485: HONOR Earbuds A, PairFree 0.31.0, classic and LE, services 1101, 110b, 110e, 111e; issue #496: HONOR Earbuds A Pro, model code PAK-B10, HONOR ELN2-W29, Android 16): not listed, 'no brand recognised from its name or services'. The name has the word HONOR only, and the services that show (#485) are the standard ones plus 1101, no Huawei serial service and none of the 66666666 or 8a482a08 services the HONOR Earbuds X9 lists. #496's body says a report is attached but holds none, so the A Pro's services are not known. Honor earbuds sold under Huawei's stack speak its protocol (Earbuds 3 Pro, issue #443; X9, issue #462), but nothing shows that the A and A Pro do, and the app for them (HONOR AI Space) is not among the reference APKs, so no entry was added to `names` in data/identify.json: it would take them for Huawei earbuds without a source.",
+      "reported": "discussion #485 and issue #496, 2026-12-23",
+      "needs": "The device report pasted as text for the A Pro (the Copy device report button on the connect screen's Missing your earbuds? card; the attachment did not come through), and the HONOR AI Space APK (all splits) in the Reference APKs folder, or a recording of HONOR AI Space with the earbuds made with PairFree's Record from the official app.",
+      "read": [
+        {
+          "path": "X:/Coding/PairFree/PairFree/data/identify.json",
+          "what": "names: only HONOR Earbuds X9 is placed by exact name, with its 66666666 and 8a482a08 services; HONOR Earbuds A and A Pro have no entry and do not list those services in #485"
+        },
+        {
+          "path": "X:/Coding/PairFree/PairFree/docs/huawei/PROTOCOL.md",
+          "what": "section 16: the only Honor sources are the Earbuds 3 Pro recording (#443) and Huawei Audio Connect's product list, which has no A or A Pro"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "data",
+          "glob": "identify\\.json$",
+          "pattern": "HONOR Earbuds X9",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "jbl-wave-beam-2-other-earbud-battery-intermittent",
+      "brand": "jbl",
+      "models": [
+        "JBL Wave Beam 2 (20FE, AB1562E)"
+      ],
+      "status": "open",
+      "what": "2026-12-23 (issue #317, 0.24.2): after the relay fix the other earbud's charge shows 'sometimes', and always after the earbud is put in the case and taken out again. The saved report (data/jbl/reports/20FE_Wave_Beam_2_0.24.2.txt) has race.0d01.battery 00 00 64, so the relay answers when it is asked. What was read 2026-12-24 (JblSession lines 136, 408, 1194-1207, 1247-1252, 1429): the relay read is built only while partnerDst is known; the destination is asked again (RELAY_DST) only while partnerDst is null, and it is never cleared when the other earbud leaves, so after the earbud is put in the case and out again the old destination may be used (or the answer may carry a different one); whether that explains 'sometimes' is not checked, and nothing was found yet that asks again. To settle by reading JblSession's reconnect path and JBL 5.37.10's MmiStageTwsGetBatteryRelay (when it asks the destination and the battery again) and building the same.",
+      "reported": "issue #317, 2026-12-23"
+    },
+    {
+      "id": "soundpeats-h3-eq-crash-concurrent-modification",
+      "brand": "soundpeats",
+      "models": [
+        "SOUNDPEATS H3"
+      ],
+      "status": "built",
+      "what": "2026-12-23 (issue #493, PairFree 0.31.0, Pixel 8 Pro, Android 17; 0.30.0 fine): the app crashed on the main thread with a ConcurrentModificationException as soon as the equalizer was changed. Cause read 2026-12-24: pull request #423 (in 0.31.0) changed Conversation.send so the list kept as `waiting[replaces]` was the very list the next line iterates to queue the messages (it had been a copy); the queue's consumer removes sent items from that list, so a send that overlaps with the consumer changes it during the loop. Fixed on main in 0d6b3417 (the waiting list is a copy again), after 0.31.0. Every brand's replacing writes (EQ writes of SOUNDPEATS, Soundcore, Galaxy Buds and others) went through it, so the crash was not H3 only.",
+      "reported": "issue #493, 2026-12-23"
+    },
+    {
+      "id": "soundcore-2-speaker-report-only",
+      "brand": "soundcore",
+      "models": [
+        "Soundcore 2 (speaker)"
+      ],
+      "status": "blocked",
+      "what": "2026-12-23 (issue #489, PairFree 0.24.2, Android 12): the Soundcore 2, a Bluetooth speaker, is taken for Soundcore but listed as one PairFree cannot control; its services are the standard audio ones only. Speakers are held as future work (owner, 2026-10-30), as for the Boom 2 and Soundcore 3 (registry soundcore-speakers-boom-2-soundcore-3).",
+      "reported": "issue #489, 2026-12-23",
+      "rule": "decision the owner has reserved",
+      "read": [
+        {
+          "path": "X:/Coding/PairFree/PairFree/docs/ADDING_A_VENDOR.md",
+          "what": "the standing decision on speakers (owner, 2026-10-30): held as future work"
+        },
+        {
+          "path": "issue #489's report",
+          "what": "the listed services are 110b, 110e, 111e and two null UUIDs: no Soundcore vendor service, so nothing to open a channel on even if speakers were built"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "X:/Coding/PairFree/PairFree/docs",
+          "glob": "ADDING_A_VENDOR\\.md$",
+          "pattern": "[Ss]peaker",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "soundpeats-aura-nebula-crash",
+      "status": "needs-report",
+      "brand": "soundpeats",
+      "models": [
+        "SOUNDPEATS Aura Nebula (S30)"
+      ],
+      "what": "A user reports (2026-12-24, relayed by the owner) that the app crashes on any interaction with the Aura Nebula. The S30 is listed as untested (data/soundpeats/devices.json, QUALCOMM, SPP, 0E01, onto_classic_bands, 10 bands) and no report of it is saved. The ConcurrentModificationException in Conversation.send (#493, fixed on main by 0d6b3417, unreleased) fires only on replacing writes (the EQ), so it may or may not be this one.",
+      "needs": "Ask for the app version and the crash's Logcat or Android's crash text (or Copy device report and Copy connection report), and which screen they were on when it crashed.",
+      "read": [
+        {
+          "path": "data/soundpeats/devices.json",
+          "what": "S30 entry: the model's table has no code that fails by itself; checked 0d6b3417's diff: the crash it fixes is on EQ writes only."
+        }
+      ],
+      "evidence": [
+        {
+          "search": "SOUNDPEATS Aura Nebula",
+          "path": "data/soundpeats/devices.json"
+        }
+      ]
     }
   ]
 }

@@ -265,7 +265,7 @@ class MotorolaTest {
         talk.feed(frame(796, byteArrayOf(1)))
         talk.feed(frame(799, byteArrayOf(1)))
         talk.feed(frame(1026, byteArrayOf(1)))
-        talk.feed(frame(1030, byteArrayOf(1)))
+        talk.feed(frame(1030, byteArrayOf(1, 1)))
         talk.feed(frame(1034, byteArrayOf(1, 1)))
         talk.feed(frame(1038, byteArrayOf(1, 0)))
         val rows = settings(talk)
@@ -382,11 +382,11 @@ class MotorolaTest {
         assertTrue(low.all(talk::allowed))
 
         val dual = MotorolaSession(model("moto buds loop"))
-        dual.feed(frame(1030, byteArrayOf(1)))
+        dual.feed(frame(1030, byteArrayOf(1, 1)))
         val case = dual.change(SettingChange.Toggle("motorola_case_recording", true))!!
         assertEquals(listOf(1031 to listOf(1, 0), 793 to listOf(1)), case.map { MotorolaCodec.parse(it)!!.let { f -> f.opcode to f.payload.map { b -> b.toInt() and 0xFF } } })
         assertTrue(case.all(dual::allowed))
-        val dual2 = MotorolaSession(model("moto buds 2 ultra")).also { it.feed(frame(1030, byteArrayOf(1))) }
+        val dual2 = MotorolaSession(model("moto buds 2 ultra")).also { it.feed(frame(1030, byteArrayOf(1, 1))) }
         val le = dual2.change(SettingChange.Toggle("motorola_le_audio", true))!!
         assertEquals(listOf(1031 to listOf(1, 0), 1035 to listOf(1)), le.map { MotorolaCodec.parse(it)!!.let { f -> f.opcode to f.payload.map { b -> b.toInt() and 0xFF } } })
         assertTrue(le.all(dual2::allowed))
@@ -463,7 +463,7 @@ class MotorolaTest {
         val loop = MotorolaSession(model("moto buds loop")).also { it.feed(config) }
         val loopRows = settings(loop)
         val loopLong = loopRows["motorola_gesture_right_long_press"] as Setting.Choice
-        assertEquals(listOf("voice_assistant", "moto_ai", "off"), loopLong.options) // OWS: both sides AI/assistant
+        assertEquals(listOf("voice_assistant", "off"), loopLong.options) // OWS: assistant; Moto AI only where already set (issue #482)
         assertTrue("motorola_head_up_down" in loopRows)
         assertTrue("motorola_gesture_reset" in loopRows)
         // Both-long writes both units; head gestures use the primary earbud's unit.
@@ -620,5 +620,15 @@ class MotorolaTest {
         // No gestures without a model's variant, so no empty group.
         assertTrue(talk.groups.none { it.key == "motorola_gestures" })
         assertTrue(talk.allowed(talk.change(SettingChange.Choice("motorola_noise_mode", "off"))!!.single()))
+    }
+
+    /** Issue #482: the reply's first byte says whether the earbuds can, the second whether it is on; and the Fusion's own differences. */
+    @Test
+    fun theFusionsSwitchesFollowItsOwnReplies() {
+        val talk = MotorolaSession(model("moto buds 2 fusion"))
+        talk.feed(frame(1030, byteArrayOf(1, 0)))
+        assertFalse((settings(talk)["motorola_dual_connection"] as Setting.Toggle).on)
+        assertTrue(talk.fitTest != null)
+        assertEquals("Warm bass", talk.eqPresetNames.first())
     }
 }

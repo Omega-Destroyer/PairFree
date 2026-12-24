@@ -10687,17 +10687,13 @@
         "Soundcore 2 (speaker)"
       ],
       "status": "blocked",
-      "what": "2026-12-23 (issue #489, PairFree 0.24.2, Android 12): the Soundcore 2, a Bluetooth speaker, is taken for Soundcore but listed as one PairFree cannot control; its services are the standard audio ones only. Speakers are held as future work (owner, 2026-10-30), as for the Boom 2 and Soundcore 3 (registry soundcore-speakers-boom-2-soundcore-3).",
+      "what": "2026-12-23 (issue #489, PairFree 0.24.2, Android 12): the Soundcore 2, a Bluetooth speaker, is taken for Soundcore but listed as one PairFree cannot control; its services are the standard audio ones only. Speakers are held as future work (owner, 2026-10-30), as for the Boom 2 and Soundcore 3 (registry soundcore-speakers-boom-2-soundcore-3). Issue #489's report lists 110b, 110e, 111e and two null UUIDs: no Soundcore vendor service.",
       "reported": "issue #489, 2026-12-23",
       "rule": "decision the owner has reserved",
       "read": [
         {
           "path": "X:/Coding/PairFree/PairFree/docs/ADDING_A_VENDOR.md",
           "what": "the standing decision on speakers (owner, 2026-10-30): held as future work"
-        },
-        {
-          "path": "data/soundcore/reports/soundcore_2_issue489.txt",
-          "what": "the listed services are 110b, 110e, 111e and two null UUIDs: no Soundcore vendor service, so nothing to open a channel on even if speakers were built"
         }
       ],
       "evidence": [

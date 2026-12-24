@@ -3,17 +3,18 @@
     {
       "id": "battery",
       "screen": "Home",
-      "label": "Battery:",
+      "label": "Battery",
       "kind": "info",
       "read": [
-        "gaia:174",
-        "gaia:176"
+        "nautilus:0012:0003",
+        "nautilus:0012:0002",
+        "nautilus:0012:0005"
       ],
       "write": [],
-      "layout": "Battery voltage and charging status are separate reads; the app maps the voltage to a percentage.",
-      "models": "all",
+      "layout": "numbers, two bytes each",
+      "models": "as the app lists it",
       "defaults": "",
-      "evidence": "Commands.getBatteryVoltage; Commands.getChargingStatus",
+      "evidence": "HomeFragment; p104x2/f.java GetLevelAndState_RSP q()",
       "status": "read"
     },
     {
@@ -22,54 +23,181 @@
       "label": "Firmware",
       "kind": "info",
       "read": [
-        "gaia:106"
+        "nautilus:0001:0003"
       ],
       "write": [],
-      "layout": "Software-version read.",
-      "models": "all",
+      "layout": "numbers, two bytes each",
+      "models": "as the app lists it",
       "defaults": "",
-      "evidence": "Commands.getService_SoftwareVersion",
+      "evidence": "p104x2/f.java GetSwVersion_RSP joins the three numbers with dots",
       "status": "read"
     },
     {
-      "id": "anc",
+      "id": "noise",
       "screen": "ANC and TalkThrough",
-      "label": "ANC",
+      "label": "ANC and TalkThrough",
       "kind": "choice",
       "read": [
-        "gaia:24"
+        "nautilus:0017:0020"
       ],
       "write": [
-        "gaia:25"
+        "nautilus:0017:001f"
       ],
-      "layout": "One state byte; the level is a second byte for models with adjustable ANC. Adaptive is a separate status in the app.",
-      "models": "models with anc",
+      "layout": "numbers, two bytes each",
+      "models": "as the app lists it",
       "defaults": "",
-      "evidence": "Commands.getSoundNoiseCancellationStateCommand; HearThroughFragment; strings device_anc_adaptive",
-      "status": "inferred",
+      "evidence": "p112z2/O.java; HearThroughFragment; u.java (ADAPT E1: ANC, Ambient, Off)",
+      "status": "read",
       "values": {
         "0": "Off",
         "1": "ANC",
-        "2": "TalkThrough",
-        "3": "Adaptive"
+        "2": "TalkThrough"
       }
     },
     {
-      "id": "sound_preset",
+      "id": "anc_level",
+      "screen": "ANC and TalkThrough",
+      "label": "ANC Level",
+      "kind": "choice",
+      "read": [
+        "nautilus:0017:001a"
+      ],
+      "write": [
+        "nautilus:0017:0019"
+      ],
+      "layout": "numbers, two bytes each",
+      "models": "as the app lists it",
+      "defaults": "",
+      "evidence": "HearThroughFragment j0(); slider_discrete.xml 0 to 2",
+      "status": "read",
+      "values": {
+        "0": "Low",
+        "1": "Medium",
+        "2": "High"
+      }
+    },
+    {
+      "id": "talkthrough_level",
+      "screen": "ANC and TalkThrough",
+      "label": "TalkThrough Level",
+      "kind": "choice",
+      "read": [
+        "nautilus:0017:001d"
+      ],
+      "write": [
+        "nautilus:0017:001c"
+      ],
+      "layout": "numbers, two bytes each",
+      "models": "as the app lists it",
+      "defaults": "",
+      "evidence": "HearThroughFragment",
+      "status": "read",
+      "values": {
+        "0": "Low",
+        "1": "Medium",
+        "2": "High"
+      }
+    },
+    {
+      "id": "adaptive",
+      "screen": "ANC and TalkThrough",
+      "label": "Adaptive",
+      "kind": "toggle",
+      "read": [
+        "nautilus:0017:0022"
+      ],
+      "write": [
+        "nautilus:0017:0021"
+      ],
+      "layout": "numbers, two bytes each",
+      "models": "as the app lists it",
+      "defaults": "",
+      "evidence": "HearThroughFragment",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    {
+      "id": "talkthrough_calls",
+      "screen": "ANC and TalkThrough",
+      "label": "Disable TalkThrough in Calls",
+      "kind": "toggle",
+      "read": [
+        "nautilus:0017:0024"
+      ],
+      "write": [
+        "nautilus:0017:0023"
+      ],
+      "layout": "numbers, two bytes each",
+      "models": "as the app lists it",
+      "defaults": "",
+      "evidence": "p112z2/EnumC0480y",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    {
+      "id": "noise_cancellation",
+      "screen": "Noise Cancellation",
+      "label": "Noise Cancellation",
+      "kind": "choice",
+      "read": [
+        "nautilus:0017:0004"
+      ],
+      "write": [
+        "nautilus:0017:0003"
+      ],
+      "layout": "numbers, two bytes each",
+      "models": "as the app lists it",
+      "defaults": "",
+      "evidence": "NoiseCancellationFragment; S1/C.java",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "On",
+        "2": "Adaptive"
+      }
+    },
+    {
+      "id": "noise_level",
+      "screen": "Noise Cancellation",
+      "label": "Adaptive",
+      "kind": "level",
+      "read": [
+        "nautilus:0017:0006"
+      ],
+      "write": [
+        "nautilus:0017:0005"
+      ],
+      "layout": "numbers, two bytes each",
+      "models": "as the app lists it",
+      "defaults": "",
+      "evidence": "NoiseCancellationFragment setMax(7)",
+      "status": "read",
+      "min": 0,
+      "max": 7,
+      "unit": "steps, shown as percent"
+    },
+    {
+      "id": "preset",
       "screen": "Equalizer",
       "label": "Equalizer",
       "kind": "choice",
       "read": [
-        "gaia:134"
+        "nautilus:000a:0008"
       ],
       "write": [
-        "gaia:132"
+        "nautilus:000a:0007"
       ],
-      "layout": "One preset byte.",
-      "models": "models with eq",
+      "layout": "numbers, two bytes each",
+      "models": "as the app lists it",
       "defaults": "",
-      "evidence": "Commands.getSoundPreset / setSoundPreset; strings device_preset_title_*",
-      "status": "inferred",
+      "evidence": "p112z2/W.java; A2/e.java",
+      "status": "read",
       "values": {
         "0": "Neutral",
         "1": "Club",
@@ -79,20 +207,113 @@
       }
     },
     {
-      "id": "call_enhancement",
-      "screen": "Call Enhancement",
-      "label": "Call Enhancement",
-      "kind": "toggle",
+      "id": "preset_e1",
+      "screen": "Home (ADAPT E1)",
+      "label": "Sound",
+      "kind": "choice",
       "read": [
-        "gaia:146"
+        "nautilus:000a:0008"
       ],
       "write": [
-        "gaia:144"
+        "nautilus:000a:0007"
       ],
-      "layout": "One byte: 0 off, 1 on.",
-      "models": "models with call enhancement",
+      "layout": "numbers, two bytes each",
+      "models": "as the app lists it",
       "defaults": "",
-      "evidence": "Commands.getSound_CallEnhancement / setSound_CallEnhancement",
+      "evidence": "p052m2/u.java; p052m2/f.java",
+      "status": "read",
+      "values": {
+        "0": "EPOS Signature",
+        "1": "Voice Enhancement",
+        "2": "Bass Boost",
+        "3": "Treble Boost",
+        "4": "Bass & Treble Boost"
+      }
+    },
+    {
+      "id": "boost",
+      "screen": "Adjustments",
+      "label": "Boost",
+      "kind": "choice",
+      "read": [
+        "nautilus:000a:00ff:0008"
+      ],
+      "write": [
+        "nautilus:000a:00ff:0007"
+      ],
+      "layout": "numbers, two bytes each",
+      "models": "as the app lists it",
+      "defaults": "",
+      "evidence": "p104x2/f.java u()",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "Thump",
+        "2": "Rumble",
+        "3": "Voice"
+      }
+    },
+    {
+      "id": "spatial",
+      "screen": "Adjustments",
+      "label": "Spatial",
+      "kind": "choice",
+      "read": [
+        "nautilus:000a:00ff:0002"
+      ],
+      "write": [
+        "nautilus:000a:00ff:0001"
+      ],
+      "layout": "numbers, two bytes each",
+      "models": "as the app lists it",
+      "defaults": "",
+      "evidence": "p104x2/f.java u()",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "Near",
+        "2": "Medium",
+        "3": "Far"
+      }
+    },
+    {
+      "id": "reverb",
+      "screen": "Adjustments",
+      "label": "Reverb",
+      "kind": "choice",
+      "read": [
+        "nautilus:000a:00ff:0004"
+      ],
+      "write": [
+        "nautilus:000a:00ff:0003"
+      ],
+      "layout": "numbers, two bytes each",
+      "models": "as the app lists it",
+      "defaults": "",
+      "evidence": "p104x2/f.java u()",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "Low",
+        "2": "Medium",
+        "3": "High"
+      }
+    },
+    {
+      "id": "dlc",
+      "screen": "Adjustments",
+      "label": "Dynamic Loudness Compensation",
+      "kind": "toggle",
+      "read": [
+        "nautilus:000a:00ff:000a"
+      ],
+      "write": [
+        "nautilus:000a:00ff:0009"
+      ],
+      "layout": "numbers, two bytes each",
+      "models": "as the app lists it",
+      "defaults": "",
+      "evidence": "p104x2/f.java u()",
       "status": "read",
       "values": {
         "0": "Off",
@@ -105,35 +326,35 @@
       "label": "Sidetone",
       "kind": "level",
       "read": [
-        "gaia:138"
+        "nautilus:000a:000c"
       ],
       "write": [
-        "gaia:136"
+        "nautilus:000a:000b"
       ],
-      "layout": "One byte, 0\u2013100.",
-      "models": "models with sidetone",
+      "layout": "numbers, two bytes each",
+      "models": "as the app lists it",
       "defaults": "",
-      "evidence": "Commands.getGetSideToneGain / setSetting_Sidetone",
+      "evidence": "p104x2/f.java w(), GetSideToneGain_RSP",
       "status": "read",
       "min": 0,
       "max": 100,
-      "unit": "percent"
+      "unit": "percent; wire = percent * 256 / 100, 255 at 100"
     },
     {
-      "id": "multipoint",
-      "screen": "Bluetooth Multipoint",
-      "label": "Bluetooth Multipoint",
+      "id": "call_enhancement",
+      "screen": "Settings",
+      "label": "Call Enhancement",
       "kind": "toggle",
       "read": [
-        "gaia:355"
+        "nautilus:000a:0004"
       ],
       "write": [
-        "gaia:353"
+        "nautilus:000a:0003"
       ],
-      "layout": "One byte: 0 off, 1 on.",
-      "models": "models with multipoint",
+      "layout": "numbers, two bytes each",
+      "models": "as the app lists it",
       "defaults": "",
-      "evidence": "Commands.getDevice_MultipointMode / setDevice_MultipointMode",
+      "evidence": "S1/z.java; A2/g.java f28c",
       "status": "read",
       "values": {
         "0": "Off",
@@ -141,66 +362,399 @@
       }
     },
     {
-      "id": "audio_prompt_mode",
-      "screen": "Tone & Voice Prompts",
-      "label": "Tone & Voice Prompts",
+      "id": "speech_clarity",
+      "screen": "Settings",
+      "label": "Incoming speech clarity",
       "kind": "toggle",
       "read": [
-        "gaia:186"
+        "nautilus:0005:0025"
       ],
       "write": [
-        "gaia:184"
+        "nautilus:0005:0024"
       ],
-      "layout": "One byte: 0 tones, 1 voice prompts.",
-      "models": "all",
+      "layout": "numbers, two bytes each",
+      "models": "as the app lists it",
       "defaults": "",
-      "evidence": "Commands.getSetting_AudioPromptMode / setSetting_AudioPromptMode",
+      "evidence": "S1/C.java; a server switch of the app also gates it",
       "status": "read",
       "values": {
-        "0": "Tones",
-        "1": "Voice prompts"
+        "0": "Off",
+        "1": "On"
       }
     },
     {
-      "id": "voice_prompt_language",
+      "id": "normalizer",
+      "screen": "Settings",
+      "label": "Call Volume Normalizer",
+      "kind": "toggle",
+      "read": [
+        "nautilus:000a:0024"
+      ],
+      "write": [
+        "nautilus:000a:0023"
+      ],
+      "layout": "numbers, two bytes each",
+      "models": "as the app lists it",
+      "defaults": "",
+      "evidence": "S1/C.java; a server switch of the app also gates it",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    {
+      "id": "limiter",
+      "screen": "Audio Limiter",
+      "label": "Audio Limiter",
+      "kind": "choice",
+      "read": [
+        "nautilus:000a:0015"
+      ],
+      "write": [
+        "nautilus:000a:0014"
+      ],
+      "layout": "numbers, two bytes each",
+      "models": "as the app lists it",
+      "defaults": "",
+      "evidence": "p112z2/EnumC0458b",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "EU/US Limiter",
+        "2": "AU Limiter"
+      }
+    },
+    {
+      "id": "media_mode",
+      "screen": "Media Mode",
+      "label": "Media Mode",
+      "kind": "choice",
+      "read": [
+        "nautilus:0027:0006"
+      ],
+      "write": [
+        "nautilus:0027:0005"
+      ],
+      "layout": "numbers, two bytes each",
+      "models": "as the app lists it",
+      "defaults": "",
+      "evidence": "p112z2/J.java; p032h2/d.java",
+      "status": "read",
+      "values": {
+        "0": "Focused",
+        "1": "Dynamic"
+      }
+    },
+    {
+      "id": "prompts",
+      "screen": "Tone & Voice Prompts",
+      "label": "Tone & Voice Prompts",
+      "kind": "choice",
+      "read": [
+        "nautilus:0007:0005"
+      ],
+      "write": [
+        "nautilus:0007:0001"
+      ],
+      "layout": "numbers, two bytes each",
+      "models": "as the app lists it",
+      "defaults": "",
+      "evidence": "p112z2/EnumC0460d; ToneAndVoicePromptFragment",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "Voice prompts",
+        "2": "Tones",
+        "4": "Voice and tones",
+        "5": "Do not disturb"
+      }
+    },
+    {
+      "id": "language",
       "screen": "Voice Prompt Language",
       "label": "Voice Prompt Language",
       "kind": "choice",
       "read": [
-        "gaia:190"
+        "nautilus:0007:0003"
       ],
       "write": [
-        "gaia:188"
+        "nautilus:0007:0002"
       ],
-      "layout": "One language index. The app downloads the language list from EPOS Connect; the index is the device's slot.",
-      "models": "all",
+      "layout": "numbers, two bytes each",
+      "models": "as the app lists it",
       "defaults": "",
-      "evidence": "Commands.getVoicePrompt_Language / setVoicePrompt_Language",
-      "status": "inferred",
+      "evidence": "p112z2/a0.java; ToneAndVoicePromptFragment (E1, IMPACT 500 and 400: English, German and French)",
+      "status": "read",
       "values": {
-        "0": "Language slot 0",
-        "1": "Language slot 1"
+        "0": "English",
+        "1": "German",
+        "2": "French",
+        "3": "Spanish",
+        "4": "Chinese",
+        "5": "Japanese",
+        "7": "Korean"
       }
     },
     {
-      "id": "voice_assistant",
-      "screen": "Voice Assistant",
-      "label": "Voice Assistant",
+      "id": "no_prompts_in_calls",
+      "screen": "Tone & Voice Prompts",
+      "label": "No Prompts During Calls",
       "kind": "toggle",
       "read": [
-        "gaia:602"
+        "nautilus:0007:000a"
       ],
       "write": [
-        "gaia:600"
+        "nautilus:0007:0009"
       ],
-      "layout": "One byte: 0 off, 1 on.",
-      "models": "models with voice assistant",
+      "layout": "numbers, two bytes each",
+      "models": "as the app lists it",
       "defaults": "",
-      "evidence": "Commands.getVoice_Assistant_Mode / setVoice_Assistant_Mode",
+      "evidence": "S1/z.java; p104x2/f.java h()",
+      "status": "read",
+      "values": {
+        "0": "On",
+        "1": "Off"
+      }
+    },
+    {
+      "id": "range_warning",
+      "screen": "Tone & Voice Prompts",
+      "label": "Out of Range Warning",
+      "kind": "toggle",
+      "read": [
+        "nautilus:0005:0023"
+      ],
+      "write": [
+        "nautilus:0005:0022"
+      ],
+      "layout": "numbers, two bytes each",
+      "models": "as the app lists it",
+      "defaults": "",
+      "evidence": "ToneAndVoicePromptFragment; server switch",
       "status": "read",
       "values": {
         "0": "Off",
         "1": "On"
+      }
+    },
+    {
+      "id": "talk_muted",
+      "screen": "Settings",
+      "label": "Talk While Muted",
+      "kind": "toggle",
+      "read": [
+        "nautilus:0010:0030"
+      ],
+      "write": [
+        "nautilus:0010:002f"
+      ],
+      "layout": "numbers, two bytes each",
+      "models": "as the app lists it",
+      "defaults": "",
+      "evidence": "S1/z.java",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    {
+      "id": "busy_light",
+      "screen": "Busylight",
+      "label": "Busylight",
+      "kind": "choice",
+      "read": [
+        "nautilus:0014:0007"
+      ],
+      "write": [
+        "nautilus:0014:0006"
+      ],
+      "layout": "numbers, two bytes each",
+      "models": "as the app lists it",
+      "defaults": "",
+      "evidence": "p112z2/EnumC0468l; Z1/d.java",
+      "status": "read",
+      "values": {
+        "0": "Auto",
+        "1": "On",
+        "2": "Off"
+      }
+    },
+    {
+      "id": "call_boom",
+      "screen": "Call Settings",
+      "label": "Boom Arm",
+      "kind": "toggle",
+      "read": [
+        "nautilus:0008:001e"
+      ],
+      "write": [
+        "nautilus:0008:001d"
+      ],
+      "layout": "numbers, two bytes each",
+      "models": "as the app lists it",
+      "defaults": "",
+      "evidence": "CallSettingsFragment; answer (kind 0) and mute (kind 1)",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    {
+      "id": "call_wear",
+      "screen": "Call Settings",
+      "label": "Wear Detection",
+      "kind": "toggle",
+      "read": [
+        "nautilus:0008:00ef:000a"
+      ],
+      "write": [
+        "nautilus:0008:00ef:000a"
+      ],
+      "layout": "numbers, two bytes each",
+      "models": "as the app lists it",
+      "defaults": "",
+      "evidence": "CallSettingsFragment; answer (kind 1) and mute (kind 0); 2 asks the state",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    {
+      "id": "smart_pause",
+      "screen": "Smart Pause",
+      "label": "Smart Pause",
+      "kind": "toggle",
+      "read": [
+        "nautilus:0008:00ef:000a"
+      ],
+      "write": [
+        "nautilus:0008:00ef:000a"
+      ],
+      "layout": "numbers, two bytes each",
+      "models": "as the app lists it",
+      "defaults": "",
+      "evidence": "p104x2/f.java f(); kind 2",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    {
+      "id": "auto_off",
+      "screen": "Auto Power Off",
+      "label": "Auto Power Off",
+      "kind": "choice",
+      "read": [
+        "nautilus:0001:0020",
+        "nautilus:0001:0022"
+      ],
+      "write": [
+        "nautilus:0001:001f",
+        "nautilus:0001:0021"
+      ],
+      "layout": "numbers, two bytes each",
+      "models": "as the app lists it",
+      "defaults": "",
+      "evidence": "AutoPowerOffFragment; p112z2/EnumC0462f",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "30": "30 minutes",
+        "60": "1 hour",
+        "120": "2 hours",
+        "360": "6 hours"
+      }
+    },
+    {
+      "id": "multipoint",
+      "screen": "Settings",
+      "label": "Bluetooth Multipoint",
+      "kind": "toggle",
+      "read": [
+        "nautilus:0006:0031"
+      ],
+      "write": [
+        "nautilus:0006:0030"
+      ],
+      "layout": "numbers, two bytes each",
+      "models": "as the app lists it",
+      "defaults": "",
+      "evidence": "S1/z.java",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      }
+    },
+    {
+      "id": "assistant",
+      "screen": "Voice Assistant",
+      "label": "Voice Assistant",
+      "kind": "toggle",
+      "read": [
+        "nautilus:0006:0042"
+      ],
+      "write": [
+        "nautilus:0006:0041"
+      ],
+      "layout": "numbers, two bytes each",
+      "models": "as the app lists it",
+      "defaults": "",
+      "evidence": "S1/z.java",
+      "status": "read",
+      "values": {
+        "0": "Off",
+        "3": "Alexa"
+      }
+    },
+    {
+      "id": "boom_side",
+      "screen": "Boom Arm Side",
+      "label": "Boom Arm Side",
+      "kind": "choice",
+      "read": [
+        "nautilus:0010:002e"
+      ],
+      "write": [
+        "nautilus:0010:002d"
+      ],
+      "layout": "numbers, two bytes each",
+      "models": "as the app lists it",
+      "defaults": "",
+      "evidence": "p112z2/EnumC0466j",
+      "status": "read",
+      "values": {
+        "0": "Boom arm on right side",
+        "1": "Boom arm on left side"
+      }
+    },
+    {
+      "id": "device_state",
+      "screen": "Home (ADAPT E1)",
+      "label": "Headset state",
+      "kind": "info",
+      "read": [
+        "nautilus:0006:004e"
+      ],
+      "write": [],
+      "layout": "numbers, two bytes each",
+      "models": "as the app lists it",
+      "defaults": "",
+      "evidence": "p103x1/c.java",
+      "status": "read",
+      "values": {
+        "0": "Normal",
+        "1": "Charging only",
+        "2": "Recovery",
+        "3": "Busy",
+        "4": "Incompatible firmware",
+        "5": "Firmware update only",
+        "6": "Limited functionality"
       }
     }
   ]

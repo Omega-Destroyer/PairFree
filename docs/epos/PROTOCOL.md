@@ -1,145 +1,70 @@
 # EPOS — protocol
 
+Read from **EPOS Connect 2.5.0** (`com.eposaudio.eposconnect`, versionCode 216): its classes and its native library `libsrcp-lib.so` (32-bit ARM, from the `armeabi-v7a` split). The library was also run in an Android emulator behind stand-in classes of the app's names, with nothing connected: its command table and each command's parameter count were read (`getSupportedCommands`, `getCommand`), every command was sent to record the bytes it makes, and made-up replies were fed back to record what it decodes. Nothing here has been tried on a headset.
+
 ## 1. Transport
 
-EPOS Connect uses Bluetooth Classic SPP. `supported_devices.json` marks every product `"bluetoothMode": "SPP"`, and `SystemBluetooth` opens an RFCOMM socket with `createRfcommSocketToServiceRecord`.
+Bluetooth Classic serial (RFCOMM). The app's product list (`assets/devices/supported_devices.json`) marks every product `SPP`. A paired headset that lists the service `A2129FF3-081B-4C45-8AFE-469D9C4842EB`, `1ddce62a-ecb1-4455-8153-0743c87aec9f` (either byte order) or `63331358-23C1-11E5-B696-FEFF819CDC9F` is connected on **`1ddce62a-ecb1-4455-8153-0743c87aec9f`** (`p053m3/e.java`).
 
-The app tries this service list in order:
+The library is opened with `{"protocolType":1,"useDelimiter":false}`: protocol type 1 is EPOS' Nautilus channel. The GAIA, Elmar and upgrade channels in the library are not used by the app for these products.
 
-1. `A2129FF3-081B-4C45-8AFE-469D9C4842EB`
-2. `63331379-23C1-11E5-B696-FEFF819CDC9F`
-3. `1ddce62a-ecb1-4455-8153-0743c87aec9f`
-4. `63331339-23C1-11E5-B696-FEFF819CDC9F`
-5. `63331337-23C1-11E5-B696-FEFF819CDC9F`
-6. `633319E8-23C1-11E5-B696-FEFF819CDC9F`
-7. `633319E8-23C1-11E5-B696-FEFF819CDC9E`
-8. `9fec7ac8-4307-5381-5544-b1ec2ae6dc1d`
-9. `63331358-23C1-11E5-B696-FEFF819CDC9F`
-10. `2BEEA05B-1879-4BB4-8A2F-72641F82420B`
+## 2. Framing
 
-The first service that accepts the socket is used. The read thread passes every chunk to `CommunicationBridge.handledData`; the native `srcCore::SPPFramer` cuts frames.
+Each packet the library builds goes out as: the packet with every `2A` byte written `3F 2F` and every `3F` written `3F 3F`, then one `2A` (`p100w1/b.java`, `onSendBytes`). Unlike Sennheiser's Smart Control there is no `2A` before the packet. On reading, the app drops every `2A`, unescapes `3F 2F` and `3F 3F`, and hands the bytes to the library (`p100w1/d.java`), which cuts packets by their length. PairFree's parser does the same and also takes a packet that ends without a delimiter.
 
-## 2. Native channel
+## 3. Packet
 
-`libsrcp-lib.so` exposes `DeviceCommunication`:
+| Bytes | Meaning |
+|---|---|
+| `EB FE 01 00 01 00 00 00` | fixed prefix |
+| 2 | length of what follows the checksum, little-endian |
+| 2 | CRC-8 (polynomial `07`, initial `FF`) of what follows, little-endian |
+| 2 | module, little-endian |
+| 2 | submodule, only on the Director preset's commands (`00FF`) and the MMI switches (`00EF`) |
+| 2 | command, little-endian |
+| 2 each | the parameters, little-endian |
 
-- `openChannel(deviceId, "{\"protocolType\":1,\"useDelimiter\":false}", transport)`
-- `registerCommandListener(deviceId, listener)`
-- `sendCommand(json)` and `handleData(bytes, length)`
+A reply carries the same module, submodule and command as the request, then its own numbers. This is the layout `docs/sennheiser/PROTOCOL.md` section 4.10 describes for Smart Control's Nautilus headphones, and PairFree uses the same prefix and CRC code.
 
-The native classes that do the work are `srcCore::SPPFramer`, `srcCore::GaiaChannel`, `srcCore::GaiaDatagram`, `srcCore::GaiaEventsChannel`, `srcCore::NautilusChannel`, `srcCore::ElmarChannel` and `GaiaConverter`. `GaiaChannel` is the GAIA path used by the products in this package.
+Worked packets (before escaping), from the library:
 
-## 3. GAIA frame
+| Command | Bytes |
+|---|---|
+| get battery percent | `ebfe0100010000000400a50012000300` |
+| get software version | `ebfe0100010000000400f80001000300` |
+| set sound preset 4 | `ebfe010001000000060084000a0007000400` |
+| set ANC mode 3 (the app sends 0 to 2) | `ebfe0100010000000600640017001f000300` |
+| set the wear switch kind 2 to on | `ebfe0100010000000a00ac000800ef000a0002000100` |
+| set Director boost | `ebfe0100010000000a00c2000a00ff00070004000200` |
 
-The frame shape is the GAIA v1 shape used by Sennheiser and Beyerdynamic:
+## 4. Commands
 
-```
-FF | 01 | flags | length | vendor u16 | command u16 | payload
-```
+The full table, with module and command numbers, is generated from `data/epos/commands.json`; the research copy with meanings is `data/epos/research/commands.json`, and `settings.md` lists what each screen sends. By module: `0001` system (software version, auto power off, serial number), `0005` call audio (out of range warning, speech clarity), `0006` device (multipoint, voice assistant, pairing list, state), `0007` tones and prompts, `0008` buttons and MMI, `000A` sound (preset, sidetone, call enhancement, limiter, normalizer, Director settings), `0010` boom arm, `0012` battery, `0014` busylight, `0017` noise cancelling, `0019` and `0023` firmware update, `0027` media mode.
 
-- `flags` is `00`; the native framer also knows `useDelimiter=false`.
-- `length` counts the payload.
-- `vendor` is `000A` in the worked frames. The value comes from the GAIA channel; confirm it from a capture.
-- A response has bit 15 set in the command and its first payload byte is the status.
+Notes:
 
-## 4. Command ids
+- **Values** are two-byte numbers. The volume limiter's read answers two; the second is the mode. The sidetone is 0 to 255 (percent × 256 / 100, 255 at 100) and reads 32768 where it cannot be changed. The call and wear switches are asked by writing the value `2` and answer 0 or 1.
+- **Battery:** the ADAPT E1 and IMPACT 400 answer `GetLevelAndState` (17 numbers: a count, then four batteries of type, state, level and one more); the others answer a percentage and a charging state.
+- **The app's own checks** (packets glued together split on `EB` for the 1ddce62a service, reads of 12 bytes or fewer ignored) are not needed by PairFree's length-based parser.
 
-The Java `Commands` class returns these ids to the native bridge. They are the command's low 16 bits in the GAIA header.
+## 5. Which product has which setting
 
-| Id | Name | Direction |
-|---|---|---|
-| 24 | get noise-cancellation state | read |
-| 25 | set noise-cancellation state | write |
-| 106 | get software version | read |
-| 132 | set sound preset | write |
-| 134 | get sound preset | read |
-| 136 | set sidetone | write |
-| 138 | get sidetone gain | read |
-| 144 | set call enhancement | write |
-| 146 | get call enhancement | read |
-| 170 | proximity mode | read/write |
-| 174 | get battery voltage | read |
-| 176 | get charging status | read |
-| 180 | enable battery events | write |
-| 184 | set audio prompt mode | write |
-| 186 | get audio prompt mode | read |
-| 188 | set voice prompt language | write |
-| 190 | get voice prompt language | read |
-| 353 | set multipoint mode | write |
-| 355 | get multipoint mode | read |
-| 600 | set voice assistant mode | write |
-| 602 | get voice assistant mode | read |
-| 787 | old sidetone query | read |
-| 814 | paired-device index | read |
+The app decides by the product name (`A2/e.java` `b()` and `e()` choose the reads; `A2/g.java` the screens). `data/epos/commands.json` holds the result per product under `features`. In words: the ADAPT 660 family and MB 660 have sound presets, call enhancement, multipoint, the voice assistant and the noise switch state; the ADAPT 360, 460, 560 and C50 have a noise cancelling switch; the ADAPT 230, 260 and C20 only prompts, limiter and auto power off; the IMPACT 1000 group (1030, 1060, their T and ANC forms) the call, wear and boom arm settings; the IMPACT 1060 ANC, 1060T ANC and 1000 stereo add ANC and TalkThrough with levels; the IMPACT 500 and 400 a part of that; the ADAPT E1 its own presets, ANC levels and prompts.
 
-The app's setting enum (`p112z2.EnumC0469m`) names the same features: SmartPause, CallEnhancement, SideTone, VoicePromptLanguages, AudioLimiter, ToneAndVoicePrompts, VoiceAssistant, Multipoint, NoiseCancellationValue, AutoPowerOff, BatteryPercentage, ChargingState, SoundPreset, NoiseCancellationState, ModeEx, AdjustableAncLevel, AdaptiveANCStatus, DisableHearThroughInCallStatus, BoomArmSide, Normalizer, MediaMode, BusyLight and FactoryReset.
+Three settings (call volume normalizer, incoming speech clarity, out of range warning) and the call and wear switches sit behind a switch the app's server sends (`EnableOsbourneSR1Features`). PairFree asks them of the models the app's code lists and shows them when the headset answers.
 
-## 5. Worked frames
+## 6. Identification
 
-### 5.1 Get ANC state
+The product list gives each product's Bluetooth names (`data/epos/commands.json`). A name holding "EPOS" the list lacks is asked everything. Since EPOS' headsets open the same serial service as Sennheiser's Nautilus headphones, an EPOS name decides over that service. "C20" and "C50" alone say nothing of the maker and are taken for EPOS only with the service.
 
-```
-FF 01 00 04 00 0A 00 18
-```
+## 7. Never sent
 
-Command `0018` = 24, no payload.
+Factory reset (`0001:0013`), production reset (`0001:001A`), the pairing list's commands (clear, delete one, connect, disconnect), the firmware update commands (`0019`, `0023`), the debug and partition writes, the pairing mode, the serial number and the display name. `data/epos/commands.json` marks them `never_send`, the session's `allowed` list holds only the reads and writes the app uses, and a test checks both.
 
-### 5.2 Set ANC off
+## 8. Not used
 
-```
-FF 01 00 05 00 0A 00 19 00
-```
+See `data/unused_ids.json`: the two "maximum level" reads (the app offers three fixed steps), battery events (PairFree polls), the product GUID, the link policy write and the button settings (the app never shows that page).
 
-Command `0019` = 25, payload `00`.
+## 9. Open questions
 
-### 5.3 Get firmware
-
-```
-FF 01 00 04 00 0A 00 6A
-```
-
-Command `006A` = 106.
-
-### 5.4 Set sound preset Neutral
-
-```
-FF 01 00 05 00 0A 00 84 00
-```
-
-Command `0084` = 132, payload `00`.
-
-### 5.5 Get battery voltage
-
-```
-FF 01 00 04 00 0A 00 AE
-```
-
-Command `00AE` = 174.
-
-### 5.6 Get charging status
-
-```
-FF 01 00 04 00 0A 00 B0
-```
-
-Command `00B0` = 176.
-
-### 5.7 Set sidetone 50
-
-```
-FF 01 00 05 00 0A 00 88 32
-```
-
-Command `0088` = 136, payload `32` = 50.
-
-### 5.8 ANC state response
-
-```
-FF 01 00 06 00 0A 80 18 00 00
-```
-
-Command `8018` = response to 24; status `00`; state `00`.
-
-## 6. Checksums
-
-There is no checksum in the GAIA frame. The native `SPPFramer` uses the length byte and the `FF` start byte.
+Only a headset can say: whether it acknowledges writes (PairFree reads back after each), whether it answers reads it does not support, and whether any reply header differs from the request's. All are on the registry item `epos-device-check`.

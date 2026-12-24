@@ -3,7 +3,7 @@
 PairFree is a free, open-source app that controls wireless earbuds and headphones of many brands from one place, on **Android, Windows and Linux**. It
 is an alternative to the Soundcore, Bose Music, JBL Headphones, Sony | Sound Connect, Galaxy Wearable, Nothing X, PeatsAudio (SOUNDPEATS), QCY,
 1MORE, EarFun, Melomania (Cambridge Audio), Sennheiser Smart Control, Jabra Sound+, Skullcandy, HUAWEI AI Life, HONOR AI Space, HeyMelody (OnePlus and OPPO), Baseus,
-Dell Audio, Fairbuds, Walker's Link and EPOS Connect apps, and a way to change AirPods and Pixel Buds settings on Android: noise cancelling, the equalizer, touch controls and more,
+Dell Audio, Fairbuds, Walker's Link, EPOS Connect and boAt Hearables apps, and a way to change AirPods and Pixel Buds settings on Android: noise cancelling, the equalizer, touch controls and more,
 with no account and no internet.
 
 ## Why this project exists
@@ -166,7 +166,8 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [Walker's](docs/devices/walkers.md) | 15 | — |
 | [EPOS](docs/devices/epos.md) | 22 | — |
 | [HONOR](docs/devices/honor.md) | 91 | — |
-| **Total: 32 brands** | **1614** | **67 tried** |
+| [boAt](docs/devices/boat.md) | 61 | — |
+| **Total: 33 brands** | **1675** | **67 tried** |
 <!-- devices-summary:end -->
 
 ## Help add your model
@@ -238,6 +239,7 @@ Each brand also has a page on the [web site](https://omega-destroyer.github.io/P
 - [Open-source Walker's Link alternative](https://omega-destroyer.github.io/PairFree/open-source-walkers-app/)
 - [Open-source EPOS Connect alternative](https://omega-destroyer.github.io/PairFree/open-source-epos-app/)
 - [Open-source HONOR AI Space alternative](https://omega-destroyer.github.io/PairFree/open-source-honor-app/)
+- [Open-source boAt Hearables alternative](https://omega-destroyer.github.io/PairFree/open-source-boat-app/)
 <!-- site-links:end -->
 
 ## Is this allowed?
@@ -264,7 +266,7 @@ be read promptly and anything that is your protected material will be removed. A
 PairFree will use it and credit you.
 
 PairFree is an independent project. It is not affiliated with or endorsed by SOUNDPEATS, Anker, Samsung, Sony, Bose, Harman (JBL), Apple, Nothing (and its
-CMF brand), Google, QCY, 1MORE, EarFun, Cambridge Audio, Sennheiser, Jabra, Skullcandy, Huawei, Honor, OnePlus, OPPO, Baseus, Dell, Fairphone, Moondrop, Yandex, Beyerdynamic, Teufel, Motorola, KZ, Xiaomi, TOZO, Walker's or EPOS.
+CMF brand), Google, QCY, 1MORE, EarFun, Cambridge Audio, Sennheiser, Jabra, Skullcandy, Huawei, Honor, OnePlus, OPPO, Baseus, Dell, Fairphone, Moondrop, Yandex, Beyerdynamic, Teufel, Motorola, KZ, Xiaomi, TOZO, Walker's, EPOS or boAt.
 
 ## Credits
 

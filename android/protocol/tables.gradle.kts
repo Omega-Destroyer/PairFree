@@ -4082,3 +4082,85 @@ val generateWalkersTables = tasks.register<GenerateWalkersTables>("generateWalke
     packageName = "io.github.omegadestroyer.pairfree.protocol.walkers"
     outputDir = layout.buildDirectory.dir("generated/walkers")
 }
+
+/**
+ * Writes EPOS' wire constants, command keys, never-send list and product table from data/epos/commands.json (read from EPOS Connect 2.5.0).
+ * A command key is module shl 24 or submodule shl 16 or command, so a session builds the header from it.
+ */
+abstract class GenerateEposTables : DefaultTask() {
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val commandsJson: RegularFileProperty
+
+    @get:Input
+    abstract val packageName: Property<String>
+
+    @get:OutputDirectory
+    abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun generate() {
+        @Suppress("UNCHECKED_CAST")
+        val data = JsonSlurper().parse(commandsJson.get().asFile, "UTF-8") as Map<String, Any?>
+        fun str(v: Any?) = "\"" + (v as String).replace("\\", "\\\\").replace("\"", "\\\"").replace("$", "\\$") + "\""
+        fun list(v: Any?) = ((v as List<*>?) ?: emptyList<Any?>()).joinToString(", ", "listOf(", ")") { str(it) }
+        @Suppress("UNCHECKED_CAST")
+        val wire = data.getValue("wire") as Map<String, Any?>
+        @Suppress("UNCHECKED_CAST")
+        val commands = data.getValue("commands") as List<Map<String, Any?>>
+        @Suppress("UNCHECKED_CAST")
+        val models = data.getValue("models") as List<Map<String, Any?>>
+
+        fun constant(name: String) = name.replace(Regex("([a-z0-9])([A-Z])"), "$1_$2").replace(Regex("([A-Z]+)([A-Z][a-z])"), "$1_$2").uppercase()
+        fun hex(v: Any?) = (v as String).toInt(16)
+        fun key(c: Map<String, Any?>): Long = (hex(c["module"]).toLong() shl 24) or ((c["submodule"]?.let { hex(it) } ?: 0).toLong() shl 16) or hex(c["command"]).toLong()
+
+        val out = StringBuilder()
+        out.appendLine("// Generated from data/epos/commands.json by the generateEposTables task. Do not edit.")
+        out.appendLine("package ${packageName.get()}")
+        out.appendLine()
+        out.appendLine("/** The serial service and framing bytes (data/epos/commands.json). */")
+        out.appendLine("public object EposWire {")
+        for ((k, v) in wire) out.appendLine(if (v is String) "    public const val ${k.uppercase()}: String = ${str(v)}" else "    public const val ${k.uppercase()}: Int = ${(v as Number).toInt()}")
+        out.appendLine("}")
+        out.appendLine()
+        out.appendLine("/** Every command the app names that PairFree may look at, as a key: module shl 24, submodule shl 16, command. */")
+        out.appendLine("public object EposCommands {")
+        for (c in commands) if (c["module"] != null && c["never_send"] != true) out.appendLine("    public const val ${constant(c["name"] as String)}: Int = ${key(c)}")
+        out.appendLine("}")
+        out.appendLine()
+        out.appendLine("/** Commands PairFree never sends: factory reset, pairing list changes, firmware update and debug writes. */")
+        out.appendLine("public object EposNeverSend {")
+        out.appendLine("    public val KEYS: Set<Int> = setOf(")
+        for (c in commands) if (c["module"] != null && c["never_send"] == true) out.appendLine("        ${key(c)}, // ${c["name"]}")
+        out.appendLine("    )")
+        out.appendLine("}")
+        out.appendLine()
+        out.appendLine("/** One product of the app's list: the names it shows up under and the features the app's lists give it. */")
+        out.appendLine("public class EposModel(")
+        out.appendLine("    public val name: String,")
+        out.appendLine("    public val identifier: String,")
+        out.appendLine("    public val names: List<String>,")
+        out.appendLine("    public val kind: String,")
+        out.appendLine("    public val features: Set<String>,")
+        out.appendLine(")")
+        out.appendLine()
+        out.appendLine("public object EposModels {")
+        out.appendLine("    public val ALL: List<EposModel> = listOf(")
+        for (m in models) out.appendLine("        EposModel(${str(m["name"])}, ${str(m["identifier"])}, ${list(m["bluetooth_names"])}, ${str(m["kind"])}, setOf(${(m["features"] as List<*>).joinToString { str(it) }})),")
+        out.appendLine("    )")
+        out.appendLine()
+        out.appendLine("    /** The product whose Bluetooth name is [name] (case and surrounding space do not count), or null. */")
+        out.appendLine("    public fun fromName(name: String): EposModel? = ALL.firstOrNull { m -> m.names.any { it.equals(name.trim(), ignoreCase = true) } }")
+        out.appendLine("}")
+        val dir = outputDir.get().asFile.resolve(packageName.get().replace('.', '/'))
+        dir.mkdirs()
+        dir.resolve("EposTables.kt").writeText(out.toString())
+    }
+}
+
+val generateEposTables = tasks.register<GenerateEposTables>("generateEposTables") {
+    commandsJson = rootProject.layout.projectDirectory.file("../data/epos/commands.json")
+    packageName = "io.github.omegadestroyer.pairfree.protocol.epos"
+    outputDir = layout.buildDirectory.dir("generated/epos")
+}

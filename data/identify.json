@@ -85,10 +85,12 @@
     "KZ": ["KZ"],
     "XIAOMI": ["Redmi Buds", "Xiaomi Buds", "POCO Buds", "POCO Pods", "Xiaomi OpenWear"],
     "TOZO": ["TOZO"],
-    "WALKERS": ["Walker's", "Walkers"]
+    "WALKERS": ["Walker's", "Walkers"],
+    "EPOS": ["EPOS"]
   },
   "weak_brands": ["WALKERS"],
   "not_ours": [
+    "EPOS EXPAND",
     "Pixel Watch",
     "OnePlus Watch",
     "OnePlus Nord Watch",
@@ -1125,6 +1127,19 @@
     {
       "name": "SOUNDPEATS Watch 4",
       "brand": null
-    }
+    },
+    {"name": "EPOS IMPACT 1060 ANC", "uuids": ["00001108-0000-1000-8000-00805F9B34FB", "0000110B-0000-1000-8000-00805F9B34FB", "1DDCE62A-ECB1-4455-8153-0743C87AEC9F"], "brand": "EPOS", "model": "IMPACT 1060 ANC"},
+    {"name": "EPOS C20", "uuids": ["00001108-0000-1000-8000-00805F9B34FB", "0000110B-0000-1000-8000-00805F9B34FB", "1DDCE62A-ECB1-4455-8153-0743C87AEC9F"], "brand": "EPOS", "model": "C20"},
+    {"name": "EPOS ADAPT 660", "brand": "EPOS", "model": "ADAPT 660"},
+    {"name": "LE-EPOS ADAPT 260", "brand": "EPOS", "model": "ADAPT 260"},
+    {"name": "ADAPT 560", "brand": "EPOS", "model": "ADAPT 560"},
+    {"name": "MB 660", "brand": "EPOS", "model": "MB 660"},
+    {"name": "EPOS ADAPT E1", "brand": "EPOS", "model": "ADAPT E1"},
+    {"name": "EPOS IMPACT 560T", "brand": "EPOS", "model": "IMPACT 500"},
+    {"name": "C20", "uuids": ["1DDCE62A-ECB1-4455-8153-0743C87AEC9F"], "brand": "EPOS", "model": "C20"},
+    {"name": "C50", "uuids": ["1DDCE62A-ECB1-4455-8153-0743C87AEC9F"], "brand": "EPOS", "model": "C50"},
+    {"name": "C20", "brand": null},
+    {"name": "EPOS H3PRO", "brand": "EPOS"},
+    {"name": "EPOS EXPAND 30", "brand": null}
   ]
 }

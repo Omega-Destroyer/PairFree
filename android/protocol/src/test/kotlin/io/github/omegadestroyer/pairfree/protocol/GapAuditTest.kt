@@ -51,6 +51,7 @@ class GapAuditTest {
         Brand("xiaomi", "xiaomi", listOf("XiaomiCommands"), "xiaomi", listOf("Xiaomi")),
         Brand("tozo", "tozo", listOf("TozoCommands"), "tozo", listOf("Tozo")),
         Brand("walkers", "walkers", listOf("WalkersCommands"), "walkers", listOf("Walkers")),
+        Brand("epos", "epos", listOf("EposCommands"), "epos", listOf("Epos")),
         Brand("huawei", "huawei", listOf("HuaweiCommand"), "huawei", listOf("Huawei")),
         // Jabra's settings are data (settings.json), every one drawn by the generic rows; the table's constants are its wire values.
         Brand("jabra", "jabra", listOf("JabraWire"), "jabra", listOf("Jabra")),

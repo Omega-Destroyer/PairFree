@@ -555,6 +555,7 @@ object Brands {
             XiaomiSpec,
             TozoSpec,
             WalkersSpec,
+            EposSpec,
         )
     }
 

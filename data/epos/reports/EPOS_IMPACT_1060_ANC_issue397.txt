@@ -1,0 +1,8 @@
+Bluetooth name:  EPOS IMPACT 1060 ANC
+Address:         00:16:94:XX:XX:XX
+Android class:   audio/video (0x0404)
+Type:            classic and LE
+Its services:    00001108-0000-1000-8000-00805f9b34fb, 0000110b-0000-1000-8000-00805f9b34fb, 0000110e-0000-1000-8000-00805f9b34fb, 0000111e-0000-1000-8000-00805f9b34fb, 1ddce62a-ecb1-4455-8153-0743c87aec9f
+Why not listed:  taken for sennheiser, but PairFree cannot control this one
+App:             PairFree 0.24.1
+Phone:           Google Pixel 8 Pro, Android 17 (API 37)

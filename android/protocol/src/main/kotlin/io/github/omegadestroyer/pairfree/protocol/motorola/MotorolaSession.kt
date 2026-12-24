@@ -458,11 +458,9 @@ public class MotorolaSession(public val model: MotorolaModel?) : SessionTalk<Byt
                 val l = u8(p[0]) == 1; val r = u8(p[1]) == 1
                 if (findLeft != l || findRight != r) { findLeft = l; findRight = r; markChanged() }
             }
-            MotorolaCommands.GET_DUAL_CONNECTION_STATE -> if (p.isNotEmpty()) {
-                val support = 1; val state = u8(p[0])
-                if (dualSupport != support || dualState != state) { dualSupport = support; dualState = state; markChanged() }
-            }
-            MotorolaCommands.DUAL_CONNECTION_STATE_CHANGED_NOTIFICATION -> {
+            // The reply and the notification alike are support then state, as the app reads them (BudsProxy, 1030 and 1039). Reading the first byte of the reply
+            // as the state showed the switch on whenever the earbuds could do it (issue #482).
+            MotorolaCommands.GET_DUAL_CONNECTION_STATE, MotorolaCommands.DUAL_CONNECTION_STATE_CHANGED_NOTIFICATION -> {
                 if (p.size < 2) return
                 val support = u8(p[0]); val state = u8(p[1])
                 if (dualSupport != support || dualState != state) { dualSupport = support; dualState = state; markChanged() }
@@ -504,7 +502,7 @@ public class MotorolaSession(public val model: MotorolaModel?) : SessionTalk<Byt
         reportedFeatures = ids
         feature0Bit11 = bit11
         featuresReceived = true
-        val fit = ids.contains(MotorolaFeatures.FIT_TEST)
+        val fit = hasFeature(MotorolaFeatures.FIT_TEST)
         if (current.fitTest != fit) { current = current.copy(fitTest = fit); markChanged() }
         decideInit()
     }
@@ -592,9 +590,13 @@ public class MotorolaSession(public val model: MotorolaModel?) : SessionTalk<Byt
         markChanged()
     }
 
+    /** The presets' names on this model: the Fusion's first one is Warm bass in its app (issue #482). */
+    private val presetNames: Map<Int, String> =
+        if (model?.internalName == "uke_lite") MotorolaTables.EQ_PRESET_NAMES + (1 to "Warm bass") else MotorolaTables.EQ_PRESET_NAMES
+
     private fun updateEqReport() {
         val set = eqSelectedSet ?: return
-        when (val name = MotorolaTables.EQ_PRESET_NAMES[set]) {
+        when (val name = presetNames[set]) {
             null -> if (set == MotorolaWire.EQ_DEFAULT_SET) {
                 val gains = eqUserGains ?: return
                 eqReportValue = BandEqReport(
@@ -650,7 +652,7 @@ public class MotorolaSession(public val model: MotorolaModel?) : SessionTalk<Byt
                 val options = if (hasFeature(MotorolaFeatures.HEAD_TRACKING)) listOf("off", "on", "head_tracking") else listOf("off", "on")
                 sound += Setting.Choice("motorola_spatial_audio", spatialState, options)
             }
-            if (hasFeature(MotorolaFeatures.HI_RES) && hiResState != null && hiResSupport != 0) {
+            if (hasFeature(MotorolaFeatures.HI_RES) && hiResState != null && (hiResSupport == null || hiResSupport == 1)) {
                 sound += Setting.Toggle("motorola_hi_res", hiResState == 1)
             }
             if (hasFeature(MotorolaFeatures.GAME_MODE) && lowLatencyState != null) {
@@ -734,7 +736,9 @@ public class MotorolaSession(public val model: MotorolaModel?) : SessionTalk<Byt
                                 val key = "motorola_gesture_${side}_$suffix"
                                 val options = slotOptions(slot, side)
                                 val action = if (unit == 0) gestureLeft[slot] else gestureRight[slot]
-                                gestures += Setting.Choice(key, actionToken(action, slot, options), options)
+                                val current = actionToken(action, slot, options)
+                                // Moto AI needs a Motorola phone (the app offers it on no other): kept only where it is already set (issue #482: it broke a two-device connection).
+                                gestures += Setting.Choice(key, current, if (current == "moto_ai") options else options - "moto_ai")
                             }
                         }
                         4, 5 -> {
@@ -1139,14 +1143,14 @@ public class MotorolaSession(public val model: MotorolaModel?) : SessionTalk<Byt
     override val eqTuning: EqTuning? get() = EqTuning()
     override val eqWritesBands: Boolean get() = true
     override val eqBaseBands: List<EqBand> get() = bandsHz().map { EqBand(it, MotorolaWire.EQ_DEFAULT_Q, 0.0) }
-    override val eqPresetNames: List<String> get() = MotorolaTables.EQ_PRESET_IDS.keys.toList()
+    override val eqPresetNames: List<String> get() = presetNames.entries.sortedBy { it.key }.map { it.value }
     override val eqRestoresOnConnect: Boolean get() = false
     override val eqConfirmed: Boolean get() = true
     override val eqReportsCustom: Boolean get() = true
     override val eqReportsState: Boolean get() = true
 
     override fun eqPresetFrames(name: String): List<ByteArray>? {
-        val id = MotorolaTables.EQ_PRESET_IDS[name] ?: return null
+        val id = presetNames.entries.associate { it.value to it.key }[name] ?: return null
         eqSelectedSet = id
         eqReportValue = BandEqReport(name, null)
         markChanged()
@@ -1211,7 +1215,7 @@ public class MotorolaSession(public val model: MotorolaModel?) : SessionTalk<Byt
         eqSelectedSet = MotorolaWire.EQ_PRESET_BALANCED
         eqUserBands = hz.map { EqBandTune(it, MotorolaWire.EQ_DEFAULT_Q) }
         eqUserGains = List(n) { 0.0 }
-        eqReportValue = BandEqReport(MotorolaTables.EQ_PRESET_NAMES[MotorolaWire.EQ_PRESET_BALANCED], null)
+        eqReportValue = BandEqReport(presetNames[MotorolaWire.EQ_PRESET_BALANCED], null)
         markChanged()
         return frames
     }

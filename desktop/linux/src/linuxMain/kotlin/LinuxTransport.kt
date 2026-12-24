@@ -4,6 +4,7 @@ package io.github.omegadestroyer.pairfree.linux
 
 import io.github.omegadestroyer.pairfree.bluetooth.ControlLink
 import io.github.omegadestroyer.pairfree.bluetooth.Paired
+import io.github.omegadestroyer.pairfree.brands.TozoSighting
 import io.github.omegadestroyer.pairfree.brands.GattChannel
 import io.github.omegadestroyer.pairfree.brands.GattSpec
 import io.github.omegadestroyer.pairfree.brands.LeTarget
@@ -114,7 +115,7 @@ class LinuxTransport : Transport {
     override suspend fun findNamedLe(names: List<String>, address: String, log: (String) -> Unit): LeTarget? =
         LinuxLeScan.findNamedLe(names, address, log)
 
-    override suspend fun findTozoMark(address: String, log: (String) -> Unit): String? = LinuxLeScan.findTozoMark(address, log)
+    override suspend fun findTozoAdvert(address: String, log: (String) -> Unit): TozoSighting? = LinuxLeScan.findTozoAdvert(address, log)
 
     override suspend fun findTozoCase(id: String, log: (String) -> Unit): LeTarget? = LinuxLeScan.findTozoCase(id, log)
 

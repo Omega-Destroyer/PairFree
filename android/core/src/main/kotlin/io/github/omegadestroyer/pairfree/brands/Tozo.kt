@@ -113,7 +113,9 @@ object TozoSpec : BrandSpec(Brand.TOZO) {
     private suspend fun readMark(env: OpenEnv, device: Paired, tozo: TozoEitherDriver) {
         tozo.markTried = true
         currentCoroutineContext().ensureActive()
-        val mark = env.transport.findTozoMark(device.address, env.linkLog)
+        val seen = env.transport.findTozoAdvert(device.address, env.linkLog)
+        tozo.advertTarget = seen?.target
+        val mark = seen?.mark
         val model = mark?.let { TozoModels.fromMark(it) }
         tozo.markSeen = mark
         if (model != null) {
@@ -196,7 +198,7 @@ object TozoSpec : BrandSpec(Brand.TOZO) {
         discoverFirst = true,
     )
 
-    /** A GATT channel on the classic address, else on the address a named scan finds. */
+    /** A GATT channel on the classic address, else on the address that sent the earbuds' advert (the TOZO app's way), else on the one a named scan finds. */
     private suspend fun openGatt(env: OpenEnv, device: Paired, tozo: TozoEitherDriver?, spec: GattSpec, what: String): ControlLink {
         val transport = env.transport
         if (!transport.hasLe) throw IOException("Bluetooth LE is unavailable on this system")
@@ -214,10 +216,15 @@ object TozoSpec : BrandSpec(Brand.TOZO) {
         currentCoroutineContext().ensureActive()
         if (link == null) {
             if (!transport.mayScan) throw ScanNotAllowed()
-            val found = transport.findNamedLe(listOf(device.name), device.address, env.linkLog) ?: throw NotFound()
-            env.note("$what over LE on the address the scan found")
+            // The LE address is often not the classic one, and its advert need not carry the earbuds' name (issue #498): the advert that names the classic address comes first.
+            if (tozo != null && tozo.advertTarget == null && !tozo.markTried) readMark(env, device, tozo)
+            val advertised = tozo?.advertTarget
+            if (advertised == null) env.note("no TOZO advert carried this pair's address")
+            val found = advertised ?: transport.findNamedLe(listOf(device.name), device.address, env.linkLog) ?: throw NotFound()
+            val how = if (advertised != null) "the address that sent the earbuds' advert" else "the address the scan found"
+            env.note("$what over LE on $how")
             link = gatt(found).apply { connect() }
-            tozo?.route = "GATT over LE on the address a scan found"
+            tozo?.route = "GATT over LE on $how"
         }
         return link
     }
@@ -236,6 +243,8 @@ class TozoEitherDriver(host: DriverHost, var product: TozoModel?, val address: S
 
     /** The mark the advert carried, for the device report, and whether the scan for it has been tried on this connection. */
     var markSeen: String? = null
+    /** Where the earbuds' advert came from, once one carrying this pair's address was heard. */
+    var advertTarget: LeTarget? = null
     var markTried: Boolean = false
 
     /** True when the Airoha serial channel opened. */

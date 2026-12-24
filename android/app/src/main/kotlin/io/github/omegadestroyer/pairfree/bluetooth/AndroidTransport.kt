@@ -8,6 +8,7 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
 import androidx.core.content.ContextCompat
+import io.github.omegadestroyer.pairfree.brands.TozoSighting
 import io.github.omegadestroyer.pairfree.brands.GattChannel
 import io.github.omegadestroyer.pairfree.brands.GattSpec
 import io.github.omegadestroyer.pairfree.brands.LeTarget
@@ -214,8 +215,8 @@ class AndroidTransport(private val context: Context?, private val adapter: Bluet
     override suspend fun findNamedLe(names: List<String>, address: String, log: (String) -> Unit): LeTarget? =
         adapter?.let { SkullcandyFinder(it, log).find(names, address) }?.let(::target)
 
-    override suspend fun findTozoMark(address: String, log: (String) -> Unit): String? =
-        adapter?.let { TozoFinder(it, log).find(address) }
+    override suspend fun findTozoAdvert(address: String, log: (String) -> Unit): TozoSighting? =
+        adapter?.let { TozoFinder(it, log).find(address) }?.let { (mark, device) -> TozoSighting(mark, target(device)) }
 
     override suspend fun findTozoCase(id: String, log: (String) -> Unit): LeTarget? =
         adapter?.let { TozoFinder(it, log).findCase(id) }?.let(::target)

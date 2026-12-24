@@ -20,16 +20,16 @@ import kotlinx.coroutines.withTimeoutOrNull
  */
 class TozoFinder(private val adapter: BluetoothAdapter, private val log: ((String) -> Unit)? = null) {
     @RequiresPermission(allOf = [Manifest.permission.BLUETOOTH_SCAN, Manifest.permission.BLUETOOTH_CONNECT])
-    suspend fun find(address: String): String? {
+    suspend fun find(address: String): Pair<String, BluetoothDevice>? {
         val scanner = adapter.bluetoothLeScanner ?: return null
-        val result = CompletableDeferred<String?>()
+        val result = CompletableDeferred<Pair<String, BluetoothDevice>?>()
         var adverts = 0
         val callback = object : ScanCallback() {
             override fun onScanResult(callbackType: Int, scan: ScanResult) {
                 val record = scan.scanRecord?.bytes ?: return
                 val advert = TozoAdvert.parse(record) ?: return
                 synchronized(this) { adverts++ }
-                if (advert.address.equals(address, ignoreCase = true)) result.complete(advert.mark)
+                if (advert.address.equals(address, ignoreCase = true)) result.complete(advert.mark to scan.device)
             }
 
             override fun onScanFailed(errorCode: Int) {

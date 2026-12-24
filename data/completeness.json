@@ -10986,12 +10986,12 @@
     },
     {
       "id": "tozo-a1-no-answer-over-le",
-      "status": "open",
+      "status": "built",
       "brand": "tozo",
       "models": [
         "TOZO-A1"
       ],
-      "what": "Bug, #498 (0.32.0, motorola edge 2022): no answer over LE on the classic address and the scan did not see its advert. The app's list has seven A1 marks plus TOZO-A1 61, all unified."
+      "what": "Bug, #498 (0.32.0, motorola edge 2022): no answer over LE on the classic address and the scan did not see its advert. The app's list has seven A1 marks plus TOZO-A1 61, all unified. 2026-12-24: cause read in the app: it connects unified products to the sender of the advert that carries the classic address, not to the classic address; PairFree discarded the sender and scanned by name. Built on Android, Windows and Linux. Not tried on the earbuds."
     },
     {
       "id": "epos-brand-build",

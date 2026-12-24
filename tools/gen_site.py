@@ -254,9 +254,9 @@ BRANDS = [
         notes="Moondrop support is read from the Moondrop app 2.28.0c-261203ai and from the Mooncontroller project's hardware reports. It has not been tried with PairFree on any product yet; the equalizer and the app's other controls are researched and built one at a time.",
     ),
     dict(
-        slug="huawei", page="huawei", name="Huawei and Honor", app="HUAWEI Audio Connect (formerly AI Life)",
+        slug="huawei", page="huawei", name="Huawei", app="HUAWEI Audio Connect (formerly AI Life)",
         title="Open-source HUAWEI AI Life alternative for FreeBuds",
-        lead="PairFree is a free, open-source Android, Windows and Linux app that controls Huawei FreeBuds, FreeClip, FreeLace, Eyewear and Honor earbuds without HUAWEI AI Life: no account, no internet access.",
+        lead="PairFree is a free, open-source Android, Windows and Linux app that controls Huawei FreeBuds, FreeClip, FreeLace, FreeArc and Eyewear without HUAWEI AI Life: no account, no internet access.",
         does=[
             "Battery for each earbud and the case, and noise control with its levels where the model has it.",
             "The equalizer: the earbuds' own sounds, your own curves where the model keeps them, and the saved ones.",
@@ -380,6 +380,17 @@ BRANDS = [
         ],
         notes="EPOS support is read from the EPOS Connect app (2.5.0): the ADAPT, IMPACT and MB 660 headsets, the ADAPT E1 earbuds and the C20 and C50. Speakerphones are not covered, and factory reset, pairing list changes and firmware update are never sent. It has not been tried with PairFree on any product yet.",
     ),
+    dict(
+        slug="honor", page="honor", name="HONOR", app="HONOR AI Space",
+        title="Open-source HONOR AI Space alternative",
+        lead="PairFree is a free, open-source Android, Windows and Linux app that controls HONOR earbuds and headphones without HONOR AI Space: no account, no internet access.",
+        does=[
+            "Battery for each earbud and the case, noise cancelling with its strength and the awareness mode.",
+            "The earbuds' own sounds, tap, pinch, hold and swipe controls, and the switches such as game mode, spatial audio, wear detection and voice wake-up.",
+            "Two devices at once with the paired devices, find my earbuds, the ear tip fit test, and on the CuBuds, music and wallpapers for the case.",
+        ],
+        notes="HONOR support is read from the HONOR AI Space app (10.63.11.300) and the product files its own content network serves, for 91 earbuds and headphones; speakers are not covered. It has not been tried with PairFree on any product yet.",
+    ),
 ]
 
 QUESTIONS = [
@@ -387,7 +398,7 @@ QUESTIONS = [
         "Is there an open-source app for my earbuds?",
         "Yes, for the brands above. PairFree is one open-source app (GPL-3.0) that talks directly to the earbuds over Bluetooth, "
         "so one app can replace the Soundcore, Bose Music, JBL Headphones, Sony Sound Connect, Galaxy Wearable, Nothing X, PeatsAudio, "
-        "QCY, 1MORE, EarFun, Melomania, Sennheiser Smart Control, Jabra Sound+, Skullcandy, HUAWEI AI Life and HeyMelody, beyerdynamic and MIY apps, on Android, on Windows and on Linux.",
+        "QCY, 1MORE, EarFun, Melomania, Sennheiser Smart Control, Jabra Sound+, Skullcandy, HUAWEI AI Life, HONOR AI Space and HeyMelody, beyerdynamic and MIY apps, on Android, on Windows and on Linux.",
     ),
     (
         "Does it work without an account or internet?",

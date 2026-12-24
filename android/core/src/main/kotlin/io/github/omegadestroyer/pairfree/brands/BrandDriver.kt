@@ -556,6 +556,7 @@ object Brands {
             TozoSpec,
             WalkersSpec,
             EposSpec,
+            HonorSpec,
         )
     }
 

@@ -4171,3 +4171,71 @@ val generateEposTables = tasks.register<GenerateEposTables>("generateEposTables"
     packageName = "io.github.omegadestroyer.pairfree.protocol.epos"
     outputDir = layout.buildDirectory.dir("generated/epos")
 }
+
+/** HONOR's commands (data/honor/commands.json) and products (data/honor/devices.json, tools/import_honor_app.py). */
+abstract class GenerateHonorTables : DefaultTask() {
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val commandsJson: RegularFileProperty
+
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val devicesJson: RegularFileProperty
+
+    @get:OutputDirectory
+    abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun generate() {
+        @Suppress("UNCHECKED_CAST")
+        val sections = JsonSlurper().parse(commandsJson.get().asFile) as Map<String, Any?>
+        val text = StringBuilder("// Generated from data/honor/commands.json and devices.json by generateHonorTables; do not edit.\npackage io.github.omegadestroyer.pairfree.protocol.honor\n\n")
+        for ((section, raw) in sections.filterKeys { !it.startsWith("_") }) {
+            check(section.matches(Regex("[a-z]+")))
+            val name = "Honor" + section.replaceFirstChar { it.uppercase() }
+            text.appendLine("public object $name {")
+            @Suppress("UNCHECKED_CAST")
+            val entries = raw as Map<String, Any>
+            for ((key, value) in entries) {
+                check(key.matches(Regex("[A-Z_0-9]+")) && value is Number)
+                text.appendLine("    public const val $key: Int = $value")
+            }
+            if (section.startsWith("never")) text.appendLine("    public val ALL: Set<Int> = setOf(${entries.values.joinToString(", ")})")
+            text.appendLine("}")
+        }
+        val products = (JsonSlurper().parse(devicesJson.get().asFile) as Map<*, *>)["products"] as List<*>
+        fun quote(value: Any?): String = groovy.json.JsonOutput.toJson(value).replace("\\u0024", "$").replace("$", "\\$")
+        fun strings(value: Any?): String = (value as? List<*>).orEmpty().joinToString(", ", transform = ::quote)
+        fun words(value: Any?): String = (value as? Map<*, *>).orEmpty().entries.joinToString(", ") { (id, word) -> "${id.toString().toInt()} to ${quote(word)}" }
+        fun at(value: Any?): String = (value as String).split(".").let { "HonorProperty(${it[0]}, ${it[1]})" }
+        fun gesture(value: Map<*, *>): String = "HonorGesture(${quote(value["key"] ?: "")}, ${at(value["at"])}, mapOf(${words(value["options"])}))"
+        fun product(p: Map<*, *>): String {
+            val parts = mutableListOf(quote(p["id"]), quote(p["name"]), "listOf(${strings(p["aliases"])})",
+                "io.github.omegadestroyer.pairfree.protocol.Form.${p["form"]}", "setOf(${strings(p["features"])})")
+            (p["noise"] as? List<*>)?.let { parts.add("noiseModes = listOf(${it.joinToString(", ")})") }
+            p["levels"]?.let { parts.add("levels = mapOf(${words(it)})") }
+            (p["awareness"] as? Map<*, *>)?.let { parts.add("awareness = ${gesture(it)}") }
+            p["eq"]?.let { parts.add("eq = linkedMapOf(${words(it)})") }
+            (p["switches"] as? Map<*, *>)?.let { m -> parts.add("switches = linkedMapOf(${m.entries.joinToString(", ") { (k, v) -> "${quote(k)} to ${at(v)}" }})") }
+            (p["mutex"] as? Map<*, *>)?.let { m -> parts.add("mutex = mapOf(${m.entries.joinToString(", ") { (k, v) -> "${quote(k)} to listOf(${strings(v)})" }})") }
+            (p["gestures"] as? List<*>)?.let { list -> parts.add("gestures = listOf(${list.joinToString(", ") { gesture(it as Map<*, *>) }})") }
+            return "HonorProduct(${parts.joinToString(", ")})"
+        }
+        // A list this long in one initialiser is over the JVM's method size, so it is built in parts.
+        val chunks = products.chunked(10)
+        chunks.forEachIndexed { index, chunk ->
+            text.appendLine("private fun honorProducts$index(): List<HonorProduct> = listOf(")
+            for (raw in chunk) text.appendLine("    ${product(raw as Map<*, *>)},")
+            text.appendLine(")")
+        }
+        text.appendLine("internal val HONOR_PRODUCTS: List<HonorProduct> by lazy { ${chunks.indices.joinToString(" + ") { "honorProducts$it()" }} }")
+        val target = outputDir.get().asFile.resolve("io/github/omegadestroyer/pairfree/protocol/honor/HonorTables.kt")
+        target.parentFile.mkdirs()
+        target.writeText(text.toString())
+    }
+}
+val generateHonorTables = tasks.register<GenerateHonorTables>("generateHonorTables") {
+    commandsJson = rootProject.layout.projectDirectory.file("../data/honor/commands.json")
+    devicesJson = rootProject.layout.projectDirectory.file("../data/honor/devices.json")
+    outputDir = layout.buildDirectory.dir("generated/honor")
+}

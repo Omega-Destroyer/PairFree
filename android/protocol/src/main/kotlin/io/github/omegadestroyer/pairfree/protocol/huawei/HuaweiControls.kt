@@ -24,8 +24,6 @@ internal class HuaweiControl(
     val capabilityTag: Int? = null,
     val readTags: List<Int> = listOf(tag),
     val fallbackTag: Int? = null,
-    /** Tags the write carries besides [writeTags] with a value of their own (HONOR's hold writes tag 2 as FF, whatever tag 1 holds). */
-    val fixedTags: Map<Int, Int> = emptyMap(),
 ) {
     fun options(report: HuaweiPacket): Map<Int, String> =
         report.field(availabilityTag ?: return choices)?.let { data ->
@@ -100,13 +98,6 @@ internal fun HuaweiProduct.controls(): List<HuaweiControl> = buildList {
         add(HuaweiControl("hw_hold", SettingTab.CONTROLS, HuaweiCommand.HOLD_READ, HuaweiCommand.HOLD_SET, tag = 2, writeTags = listOf(1),
             choices = options, fallbackTag = 1))
     }
-    // HONOR AI Space on the Earbuds 3 Pro (issue #443): one hold setting for both earbuds, written as the value and FF, read back in tag 1;
-    // the noise modes it cycles through are written as the same value in tags 1 and 2.
-    if (has("hold_both")) {
-        add(HuaweiControl("hw_hold", SettingTab.CONTROLS, HuaweiCommand.HOLD_READ, HuaweiCommand.HOLD_SET, tag = 1, writeTags = listOf(1),
-            choices = mapOf(off, 10 to "hw_cycle_noise"), fixedTags = mapOf(2 to 255)))
-        gesture("hw_cycle", HuaweiCommand.HOLD_CYCLE_READ, HuaweiCommand.HOLD_CYCLE_SET, 1, cycle, both = true)
-    }
     if (has("power_tap")) gesture("hw_power_tap", HuaweiCommand.DOUBLE_TAP_READ, HuaweiCommand.DOUBLE_TAP_SET, 1, mapOf(off, 12 to "hw_switch_device"), 3)
     if (has("swipe")) gesture("hw_swipe", HuaweiCommand.SWIPE_READ, HuaweiCommand.SWIPE_SET, 1, mapOf(off, 0 to "hw_change_volume"), both = true)
     if (has("swipe_sides")) {
@@ -149,8 +140,6 @@ internal fun HuaweiProduct.controls(): List<HuaweiControl> = buildList {
     if (has("case_sound")) add(HuaweiControl("hw_case_sound", SettingTab.DEVICE, HuaweiCommand.CASE_SOUND, HuaweiCommand.CASE_SOUND,
         tag = 2, writeTags = listOf(1), readTags = listOf(2, 3)))
     if (has("noisy_volume")) add(HuaweiControl("hw_noisy_volume", SettingTab.SOUND, HuaweiCommand.NOISY_VOLUME_READ, HuaweiCommand.NOISY_VOLUME_SET))
-    // HONOR's earbuds read the two devices switch with 2b2e and write it with 2b2f: the other way round from Huawei's own (issue #443).
-    if (has("multipoint_swapped")) add(HuaweiControl("multipoint", SettingTab.DEVICE, HuaweiCommand.MULTIPOINT_SET, HuaweiCommand.MULTIPOINT_READ))
     if (has("multipoint")) add(HuaweiControl("multipoint", SettingTab.DEVICE, HuaweiCommand.MULTIPOINT_READ, HuaweiCommand.MULTIPOINT_SET))
 }
 

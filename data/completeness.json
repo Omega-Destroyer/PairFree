@@ -4874,15 +4874,14 @@
     },
     {
       "id": "honor-choice-earbuds",
-      "brand": "huawei",
+      "brand": "honor",
       "models": [
         "HONOR CHOICE Earbuds X7",
         "HONOR CHOICE Earbuds X7 Pro"
       ],
-      "status": "needs-report",
-      "what": "HONOR CHOICE earbuds are not recognised ('no brand recognised from its name or services'): the name has the word HONOR but not FreeBuds, FlyPods or another of the Huawei words in data/identify.json, and the X7 lists BES's serial service 66666666-6666-6666-6666-666666666666 and 8a482a08-5507-42ac-b673-a88df48b3fc7, no Huawei service. HUAWEI Audio Connect 2.0.7's product list (data/huawei/devices.json, 52 products, three HONOR ones: FlyPods 3, Magic Earbuds, Earbuds 2 Lite) has no Choice model, so they are probably another maker's product under Honor's Choice label with an app of its own. | 2026-12-09 (issue #286): the reporter uses 'HONOR AI Space', version 10.63.10.303, for the HONOR CHOICE Earbuds X7 Pro; its package name was given on 2026-12-16 (issue #385, an Earbuds X7i): com.hihonor.magichome on Google Play, still not read (the app is not in the reference APK folder). That app is not in the reference APK folder.",
+      "status": "built",
+      "what": "Built 2026-12-24: the Choice earbuds and headphones are HONOR products in HONOR AI Space, offered from their uiconfig. | Before: HONOR CHOICE earbuds are not recognised ('no brand recognised from its name or services'): the name has the word HONOR but not FreeBuds, FlyPods or another of the Huawei words in data/identify.json, and the X7 lists BES's serial service 66666666-6666-6666-6666-666666666666 and 8a482a08-5507-42ac-b673-a88df48b3fc7, no Huawei service. HUAWEI Audio Connect 2.0.7's product list (data/huawei/devices.json, 52 products, three HONOR ones: FlyPods 3, Magic Earbuds, Earbuds 2 Lite) has no Choice model, so they are probably another maker's product under Honor's Choice label with an app of its own. | 2026-12-09 (issue #286): the reporter uses 'HONOR AI Space', version 10.63.10.303, for the HONOR CHOICE Earbuds X7 Pro; its package name was given on 2026-12-16 (issue #385, an Earbuds X7i): com.hihonor.magichome on Google Play, still not read (the app is not in the reference APK folder). That app is not in the reference APK folder.",
       "reported": "issues #277 and #286, 2026-12-07",
-      "needs": "The owner fetches HONOR AI Space (version 10.63.10.303 or newer; Play Store or the APK mirrors) and reads its earbuds module and the Choice earbuds' protocol; the reporter has not named the package.",
       "read": [
         {
           "path": "x:/Coding/PairFree/PairFree/data/huawei/devices.json",
@@ -4891,14 +4890,6 @@
         {
           "path": "x:/Coding/PairFree/PairFree/data/identify.json",
           "what": "Huawei's brand words: FreeBuds, FreeClip, FreeLace, FreeArc, FlyPods"
-        }
-      ],
-      "evidence": [
-        {
-          "root": "android/core/src/main/kotlin",
-          "glob": "Huawei\\.kt$",
-          "pattern": "object HuaweiSpec",
-          "expect": "some"
         }
       ]
     },
@@ -9352,7 +9343,7 @@
     },
     {
       "id": "honor-earbuds-3-pro-not-listed",
-      "brand": "huawei",
+      "brand": "honor",
       "models": [
         "HONOR Earbuds 3 Pro (IRO-T10)"
       ],
@@ -9701,7 +9692,7 @@
     },
     {
       "id": "honor-earbuds-3-pro-rest",
-      "brand": "huawei",
+      "brand": "honor",
       "models": [
         "HONOR Earbuds 3 Pro (IRO-T10)"
       ],
@@ -9764,11 +9755,11 @@
     },
     {
       "id": "honor-earbuds-3-pro-awareness-preferred",
-      "brand": "huawei",
+      "brand": "honor",
       "models": [
         "HONOR Earbuds 3 Pro (IRO-T10)"
       ],
-      "status": "needs-report",
+      "status": "built",
       "reported": "issue #443, 2026-12-20",
       "read": [
         {
@@ -9776,16 +9767,7 @@
           "what": "The model's entry and the commands of the trace PairFree builds; the trace of issue #443 (read in full on 2026-12-20) gives AI Awareness Mode as a switch written 2b69 (answered, then pushed as 2b6a) and a time written 2b64 and read 2b63, but no read that returns the switch (2b66 and 2b61 were not answered), and the preferred device as a write 2b31 only (its read is not in it)."
         }
       ],
-      "evidence": [
-        {
-          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/huawei",
-          "glob": "^HonorPeers\\.kt$",
-          "pattern": "2b31",
-          "expect": "some"
-        }
-      ],
-      "what": "HONOR AI Space's AI Awareness Mode (the media turns down while you speak: switch 2b69, resume time 05, 0a or 1e seconds in 2b64, read 2b63) and the preferred device (2b31, with 01=01 for Auto) are not built: the trace has no read of the switch's state and none of the preferred device, so a row could not show what the earbuds hold.",
-      "needs": "A recording of HONOR AI Space (or the connection report of a debug build) taken when the AI Awareness screen and the paired devices screen are opened on an Earbuds 3 Pro that has the switch on and a preferred device set, so the reads show."
+      "what": "Built 2026-12-24 from the app: AI awareness is read with 2b68 and 2b63, the preferred device with 2b30. | Before: HONOR AI Space's AI Awareness Mode (the media turns down while you speak: switch 2b69, resume time 05, 0a or 1e seconds in 2b64, read 2b63) and the preferred device (2b31, with 01=01 for Auto) are not built: the trace has no read of the switch's state and none of the preferred device, so a row could not show what the earbuds hold."
     },
     {
       "id": "moondrop-wireless-mic-pdus",
@@ -9824,14 +9806,13 @@
     },
     {
       "id": "honor-earbuds-x9-features",
-      "brand": "huawei",
+      "brand": "honor",
       "models": [
         "HONOR Earbuds X9"
       ],
-      "status": "needs-report",
-      "what": "Everything beyond the read-only report of the HONOR Earbuds X9 (battery, noise control, gestures): the earbuds list Huawei's serial service plus 66666666-6666-6666-6666-666666666666 and 8a482a08-5507-42ac-b673-a88df48b3fc7, and their app is HONOR AI Space, which PairFree has no copy of. They are listed as report only since 2026-12-21 (issue #462).",
+      "status": "built",
+      "what": "Built 2026-12-24: HONOR AI Space serves the X9 (product JJBK) a uiconfig; its controls are offered. | Before: Everything beyond the read-only report of the HONOR Earbuds X9 (battery, noise control, gestures): the earbuds list Huawei's serial service plus 66666666-6666-6666-6666-666666666666 and 8a482a08-5507-42ac-b673-a88df48b3fc7, and their app is HONOR AI Space, which PairFree has no copy of. They are listed as report only since 2026-12-21 (issue #462).",
       "reported": "issue #462, 2026-12-20",
-      "needs": "The HONOR AI Space APK (all its splits) in the Reference APKs folder, or a recording of HONOR AI Space with the X9 made with PairFree's Record from the official app, or a device report from the X9 once the new build lists it.",
       "read": [
         {
           "path": "X:/Coding/PairFree/PairFree Reference APKs",
@@ -9840,14 +9821,6 @@
         {
           "path": "docs/huawei/PROTOCOL.md",
           "what": "Section 16: the only Honor source is a user's recording of HONOR AI Space with an Earbuds 3 Pro (issue #443); no X9 data"
-        }
-      ],
-      "evidence": [
-        {
-          "root": "docs/huawei",
-          "glob": "PROTOCOL\\.md$",
-          "pattern": "HONOR AI Space",
-          "expect": "some"
         }
       ]
     },
@@ -10632,15 +10605,14 @@
     },
     {
       "id": "honor-earbuds-a-a-pro-not-listed",
-      "brand": "huawei",
+      "brand": "honor",
       "models": [
         "HONOR Earbuds A",
         "HONOR Earbuds A Pro (PAK-B10)"
       ],
-      "status": "needs-report",
-      "what": "2026-12-23 (discussion #485: HONOR Earbuds A, PairFree 0.31.0, classic and LE, services 1101, 110b, 110e, 111e; issue #496: HONOR Earbuds A Pro, model code PAK-B10, HONOR ELN2-W29, Android 16): not listed, 'no brand recognised from its name or services'. The name has the word HONOR only, and the services that show (#485) are the standard ones plus 1101, no Huawei serial service and none of the 66666666 or 8a482a08 services the HONOR Earbuds X9 lists. #496's body says a report is attached but holds none, so the A Pro's services are not known. Honor earbuds sold under Huawei's stack speak its protocol (Earbuds 3 Pro, issue #443; X9, issue #462), but nothing shows that the A and A Pro do, and the app for them (HONOR AI Space) is not among the reference APKs, so no entry was added to `names` in data/identify.json: it would take them for Huawei earbuds without a source. 2026-12-24 (#496): the A Pro's report arrived: services 1101, 110b, 110e, 111e, fd9a, 66666666-... and 8a482a08-..., the HONOR Earbuds X9's set plus fd9a, so a read-only entry as for the X9 is possible. 2026-12-24: the A Pro is listed read only (as the X9). The A (#485) shows only standard services and 1101; its report is still needed.",
+      "status": "built",
+      "what": "Built 2026-12-24: the Earbuds A (FUFX) and A Pro (HJPZ) are in HONOR's lists with a uiconfig and are offered. | Before: 2026-12-23 (discussion #485: HONOR Earbuds A, PairFree 0.31.0, classic and LE, services 1101, 110b, 110e, 111e; issue #496: HONOR Earbuds A Pro, model code PAK-B10, HONOR ELN2-W29, Android 16): not listed, 'no brand recognised from its name or services'. The name has the word HONOR only, and the services that show (#485) are the standard ones plus 1101, no Huawei serial service and none of the 66666666 or 8a482a08 services the HONOR Earbuds X9 lists. #496's body says a report is attached but holds none, so the A Pro's services are not known. Honor earbuds sold under Huawei's stack speak its protocol (Earbuds 3 Pro, issue #443; X9, issue #462), but nothing shows that the A and A Pro do, and the app for them (HONOR AI Space) is not among the reference APKs, so no entry was added to `names` in data/identify.json: it would take them for Huawei earbuds without a source. 2026-12-24 (#496): the A Pro's report arrived: services 1101, 110b, 110e, 111e, fd9a, 66666666-... and 8a482a08-..., the HONOR Earbuds X9's set plus fd9a, so a read-only entry as for the X9 is possible. 2026-12-24: the A Pro is listed read only (as the X9). The A (#485) shows only standard services and 1101; its report is still needed.",
       "reported": "discussion #485 and issue #496, 2026-12-23",
-      "needs": "The device report pasted as text for the A Pro (the Copy device report button on the connect screen's Missing your earbuds? card; the attachment did not come through), and the HONOR AI Space APK (all splits) in the Reference APKs folder, or a recording of HONOR AI Space with the earbuds made with PairFree's Record from the official app.",
       "read": [
         {
           "path": "X:/Coding/PairFree/PairFree/data/identify.json",
@@ -10649,14 +10621,6 @@
         {
           "path": "X:/Coding/PairFree/PairFree/docs/huawei/PROTOCOL.md",
           "what": "section 16: the only Honor sources are the Earbuds 3 Pro recording (#443) and Huawei Audio Connect's product list, which has no A or A Pro"
-        }
-      ],
-      "evidence": [
-        {
-          "root": "data",
-          "glob": "identify\\.json$",
-          "pattern": "HONOR Earbuds X9",
-          "expect": "some"
         }
       ]
     },
@@ -11177,6 +11141,132 @@
           "root": "E:/Builds/research/epos-2026-12-24/jadx/out/sources/B1",
           "glob": "q\\.java$",
           "pattern": "GetUpgradeCapabilities|ProcessData",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "honor-brand-build",
+      "brand": "honor",
+      "models": [
+        "All HONOR products"
+      ],
+      "status": "built",
+      "what": "HONOR is its own brand, built 2026-12-24 from HONOR AI Space 10.63.11.300 and its content network's product files: 91 products (brands/Honor.kt, protocol/honor, data/honor; docs/honor/PROTOCOL.md). No product has been tried.",
+      "reported": "owner, 2026-12-24"
+    },
+    {
+      "id": "honor-cubuds-wallpaper-upload",
+      "brand": "honor",
+      "models": [
+        "HONOR CHOICE CuBuds"
+      ],
+      "status": "built",
+      "what": "Built 2026-12-24: a new wallpaper for the CuBuds case from a PNG, JPEG or GIF (file type 23 a JPEG of the case's screen, 24 JieLi's .bin written by HonorWallpaper, checked byte for byte against the app's libst_gif.so run in unicorn on our own picture), and removing one. Animated frames are sent whole; not tried on any device.",
+      "reported": "HONOR AI Space read, 2026-12-24"
+    },
+    {
+      "id": "honor-temperature",
+      "brand": "honor",
+      "models": [
+        "HONOR Earbuds 3 Pro"
+      ],
+      "status": "blocked",
+      "rule": "keys or credentials",
+      "what": "Body temperature measuring, its cycle switch and alerts (service C0) and the triple tap that measures it.",
+      "reported": "HONOR AI Space read, 2026-12-24",
+      "read": [
+        {
+          "path": "E:/Builds/research/honor-2026-12-24/jadx/audioassistantplugin/sources/com/hihonor/temperature/f/e0.java",
+          "what": "before anything is read the earbuds are bound to an identity (bindingIdentityByCertificate) made from the HONOR account id"
+        },
+        {
+          "path": "E:/Builds/research/honor-2026-12-24/jadx/audioassistantplugin/sources/com/hihonor/temperature/e/a.java",
+          "what": "that identity is the SHA-256 of the user id string the app holds for the signed-in account"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/honor-2026-12-24/jadx/audioassistantplugin/sources/com/hihonor/temperature",
+          "glob": "e0\\.java$",
+          "pattern": "bindingIdentityByCertificate",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "honor-hearing-and-noise-check",
+      "brand": "honor",
+      "models": [
+        "HONOR eco products with a hearing entry"
+      ],
+      "status": "not-applicable",
+      "what": "The hearing check and the noise meter entries of some products' screens: they run on the phone and send the earbuds nothing.",
+      "reported": "HONOR AI Space read, 2026-12-24",
+      "read": [
+        {
+          "path": "E:/Builds/research/honor-2026-12-24/hear/hear.js",
+          "what": "the React Native bundle assets/Hear.zip, decompiled with hermes-dec: it plays and records through MhAudioTurboModule"
+        },
+        {
+          "path": "E:/Builds/research/honor-2026-12-24/jadx/base/sources/com/hihonor/magichome/rn/audio/MhAudioTurboModule.java",
+          "what": "the module's methods are audio playing, recording and file work only, no Bluetooth write"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/honor-2026-12-24/hear",
+          "glob": "hear\\.js$",
+          "pattern": "mbbconnect|sendData\\(",
+          "expect": "none"
+        }
+      ]
+    },
+    {
+      "id": "honor-phone-space-sound",
+      "brand": "honor",
+      "models": [
+        "HONOR eco products with the space sound card"
+      ],
+      "status": "not-applicable",
+      "what": "The space sound card of some products' screens is the HONOR phone's own audio effect, not a setting of the earbuds.",
+      "reported": "HONOR AI Space read, 2026-12-24",
+      "read": [
+        {
+          "path": "E:/Builds/research/honor-2026-12-24/jadx/audioassistantpluginthird/sources/o5/e.java",
+          "what": "getSoundEffects asks the phone over the host's IPC (codes 6127 and 6129) and writes nothing to the earbuds"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/honor-2026-12-24/jadx/audioassistantpluginthird/sources/o5",
+          "glob": "e\\.java$",
+          "pattern": "mbbconnect|sendData\\(",
+          "expect": "none"
+        }
+      ]
+    },
+    {
+      "id": "honor-hardware-validation",
+      "brand": "honor",
+      "models": [
+        "All HONOR products"
+      ],
+      "status": "needs-report",
+      "what": "Nothing has been tried on a HONOR earbud or headphone; the Bluetooth names are from the app's lists and may differ.",
+      "reported": "HONOR AI Space read, 2026-12-24",
+      "needs": "A device report from any HONOR model (Device tab, Copy device report), and the connection report if it does not connect.",
+      "read": [
+        {
+          "path": "data/honor/devices.json",
+          "what": "the products generated from HONOR AI Space and its server files, none marked as tried"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "data/honor",
+          "glob": "devices\\.json$",
+          "pattern": "HONOR Earbuds",
           "expect": "some"
         }
       ]

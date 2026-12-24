@@ -389,19 +389,8 @@ Tag 3 is the switch, tag 4 the address of the phone that started it. The earbuds
 Nothing here has met a FreeBuds Neo; the layouts are read from the app.
 
 
-## 16. HONOR Earbuds 3 Pro (HONOR AI Space 10.63.10.303, the user's recording; issue #443)
+## 16. HONOR
 
-Source: a user's recording of HONOR AI Space talking to an Earbuds 3 Pro (model IRO-T10, hardware HL1IRONM_VA, firmware 6.0.0.178), not the app's code: PairFree has no HONOR AI Space APK. The frames are Huawei's, on RFCOMM channel 16. Where its commands share a number with another Huawei model's, they mean something else here, so the model carries its own flags.
-
-| Setting | Wire |
-|---|---|
-| Noise control | `2b04` writes `mode, level` (off `00 02`, noise cancelling `01 level`, awareness `02 02`); `2b2a` reads `level, mode`. The levels are 0 Cozy, 1 Moderate, 2 Ultra, 3 Intelligent (`honor_levels`). PairFree writes the level the earbuds last reported for noise cancelling |
-| Double tap | `011f` / `0120`: 01 play/pause, 02 next, 07 previous, 00 wake the AI voice, FF none; the app has no triple tap |
-| Press and hold | one setting for both earbuds: `2b16` written `01=0a 02=ff` (noise control) or `01=ff 02=ff` (none), read back in `2b17`. The modes it cycles: `2b18` with the same value in tags 1 and 2 (01 noise cancelling and off, 02 all three, 03 noise cancelling and awareness, 04 off and awareness), read with `2b19` |
-| Smart wear detection | `2b10` / `2b11` |
-| Ear tip fit test | `2b26` starts, `2b27` pushes the result |
-| Two devices | read `2b2e`, written `2b2f` (the other way round from `commands.json`'s names for other models); the app also writes `2b6c 01=00` when turning it off, which PairFree does not send (checked: the trace gives no other meaning for it) |
-| Find earbuds | `2b73` with tag 1 the side (1 left, 2 right, 3 both) and tag 2 ring (01) or stop (00); state read `2b76`, pushed in `2b77` (tag 1 left, tag 2 right) |
-| Paired devices | `2b33` answers one tag 1 holding a tag 2 per device (3 name, 4 kind, 5 a 32-byte id then the name, 6 connected); `2b34` with the id and 01 connects, 00 disconnects. Names and ids stay out of the device report |
-
-Not built: AI Awareness Mode (switch `2b69`, resume time `2b64`, read `2b63`) and the preferred device (`2b31`) have no read of their state in the trace, and `2b2c` (read when Intelligent is chosen) and the unasked `2b68` are not explained by it. blocked: a row needs the state the earbuds hold; checked: the whole of issue #443's trace and the model's table (`data/completeness.json`, honor-earbuds-3-pro-awareness-preferred).
+HONOR's earbuds and headphones are a brand of their own since 2026-12-24, read from HONOR AI Space: [docs/honor/PROTOCOL.md](../honor/PROTOCOL.md). Their
+frames are these (the framing code is shared); their commands and properties are their own. The user's recording of an Earbuds 3 Pro (issue #443), the only source
+before, agrees with what HONOR's code does, apart from the level byte the app sends with every mode (the one in use).

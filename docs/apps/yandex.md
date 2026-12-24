@@ -82,7 +82,7 @@ PairFree controls earbuds of other brands too:
 - [Dell Audio](https://omega-destroyer.github.io/PairFree/open-source-dell-app/)
 - [Fairphone](https://omega-destroyer.github.io/PairFree/open-source-fairbuds-app/)
 - [Moondrop](https://omega-destroyer.github.io/PairFree/open-source-moondrop-app/)
-- [Huawei and Honor](https://omega-destroyer.github.io/PairFree/open-source-huawei-app/)
+- [Huawei](https://omega-destroyer.github.io/PairFree/open-source-huawei-app/)
 - [OnePlus, OPPO and realme](https://omega-destroyer.github.io/PairFree/open-source-oneplus-app/)
 - [Beyerdynamic](https://omega-destroyer.github.io/PairFree/open-source-beyerdynamic-app/)
 - [Teufel](https://omega-destroyer.github.io/PairFree/open-source-teufel-app/)
@@ -92,6 +92,7 @@ PairFree controls earbuds of other brands too:
 - [TOZO](https://omega-destroyer.github.io/PairFree/open-source-tozo-app/)
 - [Walker's](https://omega-destroyer.github.io/PairFree/open-source-walkers-app/)
 - [EPOS](https://omega-destroyer.github.io/PairFree/open-source-epos-app/)
+- [HONOR](https://omega-destroyer.github.io/PairFree/open-source-honor-app/)
 
 ---
 

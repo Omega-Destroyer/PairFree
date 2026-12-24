@@ -860,7 +860,9 @@
       "curation": [],
       "chip": "jieli",
       "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label jieli); the Bluetooth name is the catalogue's model name and is not confirmed by a device.",
-      "eq_backend": "gaia"
+      "eq_backend": "gaia",
+      "eq_min_db": -12,
+      "eq_max_db": 5
     },
     {
       "name": "PANDAER Open Air Pill",
@@ -926,7 +928,9 @@
       "curation": [],
       "chip": "bluetrum",
       "evidence": "The app's public catalogue (ProductType=BT, retrieved 2026-12-03, chip label bluetrum); the Bluetooth name is the catalogue's model name and is not confirmed by a device.",
-      "eq_backend": "gaia"
+      "eq_backend": "gaia",
+      "eq_min_db": -12,
+      "eq_max_db": 3
     },
     {
       "name": "PUNISHING:GRAY RAVEN",
@@ -1015,7 +1019,9 @@
       "chip": "spv",
       "eq_backend": "none",
       "eq_bands": 8,
-      "evidence": "The app's public catalogue (ProductType=USB, retrieved 2026-12-03, chip label spv); the USB product string is taken to be the catalogue's model name (the app matches by product name, docs/moondrop/PROTOCOL.md section 16); not confirmed by a device."
+      "evidence": "The app's public catalogue (ProductType=USB, retrieved 2026-12-03, chip label spv); the USB product string is taken to be the catalogue's model name (the app matches by product name, docs/moondrop/PROTOCOL.md section 16); not confirmed by a device.",
+      "eq_min_db": -15,
+      "eq_max_db": 12
     },
     {
       "name": "CDSP",

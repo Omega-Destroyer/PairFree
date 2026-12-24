@@ -42,3 +42,21 @@ class EqRangeTest {
         assertEquals(12, layout.userMaxDb)
     }
 }
+
+/** A Moondrop product whose catalogue entry has a gain range uses it; the others keep their route's default. */
+class MoondropCatalogueRangeTest {
+    private fun model(name: String) = io.github.omegadestroyer.pairfree.protocol.moondrop.MoondropModels.ALL.first { it.name == name }
+
+    @org.junit.jupiter.api.Test
+    fun theCataloguesRangeReplacesTheRoutesDefault() {
+        val xiang = io.github.omegadestroyer.pairfree.protocol.moondrop.MoondropSession(model("MOONDROP XIANGXIANG")).bandEq
+        org.junit.jupiter.api.Assertions.assertEquals(12, xiang.eqRangeDb)
+        org.junit.jupiter.api.Assertions.assertEquals(5, xiang.eqHighestDb)
+        val rose = io.github.omegadestroyer.pairfree.protocol.moondrop.MoondropSpvSession(model("BLUE ROSE")).bandEq
+        org.junit.jupiter.api.Assertions.assertEquals(-15, rose.eqLowestDb)
+        org.junit.jupiter.api.Assertions.assertEquals(12, rose.eqHighestDb)
+        val other = io.github.omegadestroyer.pairfree.protocol.moondrop.MoondropSession(model("Space Travel 2")).bandEq
+        org.junit.jupiter.api.Assertions.assertEquals(-12, other.eqLowestDb)
+        org.junit.jupiter.api.Assertions.assertEquals(3, other.eqHighestDb)
+    }
+}

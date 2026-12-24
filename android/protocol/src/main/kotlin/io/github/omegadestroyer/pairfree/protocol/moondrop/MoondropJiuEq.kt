@@ -8,8 +8,9 @@ import kotlin.math.roundToInt
 public class MoondropJiuEq internal constructor(private val session: MoondropJiuSession) : BandEq {
     override val eqBandsHz: List<Int> get() = session.bandFrequencies
 
-    override val eqRangeDb: Int get() = RANGE_DB
-    override val eqHighestDb: Int get() = HIGHEST_DB
+    /** The product's catalogue range where the app's catalogue gives one (`eq_min_db`, `eq_max_db`), else the route's default. */
+    override val eqRangeDb: Int get() = session.model?.eqMinDb?.let { -it } ?: RANGE_DB
+    override val eqHighestDb: Int get() = session.model?.eqMaxDb ?: HIGHEST_DB
 
     override val eqPresetNames: List<String> get() = emptyList()
 

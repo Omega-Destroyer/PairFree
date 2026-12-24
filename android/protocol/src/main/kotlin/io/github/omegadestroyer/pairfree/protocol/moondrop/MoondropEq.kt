@@ -23,8 +23,9 @@ public class MoondropEq internal constructor(private val session: MoondropSessio
 
     override fun eqTunedFrames(gains: List<Double>, tune: List<EqBandTune>, preampDb: Int): List<ByteArray>? = session.eqWrite(gains, tune)
 
-    override val eqRangeDb: Int get() = RANGE_DB
-    override val eqHighestDb: Int get() = HIGHEST_DB
+    /** The product's catalogue range where the app's catalogue gives one (`eq_min_db`, `eq_max_db`), else the route's default. */
+    override val eqRangeDb: Int get() = session.model?.eqMinDb?.let { -it } ?: RANGE_DB
+    override val eqHighestDb: Int get() = session.model?.eqMaxDb ?: HIGHEST_DB
 
     override val eqPresetNames: List<String> get() = session.eqPresetIds.map(::presetName)
 

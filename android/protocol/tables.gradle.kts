@@ -3226,7 +3226,7 @@ abstract class GenerateMoondropTables : DefaultTask() {
         out.appendLine("}")
         out.appendLine()
         out.appendLine("/** A Moondrop product PairFree knows. [curation] are the modes it offers, [dacGain] names its gain table, [ble] whether its control channel is Bluetooth LE. */")
-        out.appendLine("public class MoondropModel(public val name: String, public val names: List<String>, public val ble: Boolean, public val curation: List<String>, public val dacGain: String?, public val eqBackend: String, public val chip: String, public val usb: Boolean, public val eqBands: Int)")
+        out.appendLine("public class MoondropModel(public val name: String, public val names: List<String>, public val ble: Boolean, public val curation: List<String>, public val dacGain: String?, public val eqBackend: String, public val chip: String, public val usb: Boolean, public val eqBands: Int, public val eqMinDb: Int? = null, public val eqMaxDb: Int? = null)")
         out.appendLine()
         out.appendLine("public object MoondropModels {")
         out.appendLine("    /** The product whose Bluetooth name is [name] (the case and surrounding space do not count), or null. */")
@@ -3241,7 +3241,7 @@ abstract class GenerateMoondropTables : DefaultTask() {
             val names = (m["bluetooth_names"] as List<String>).joinToString(", ", "listOf(", ")") { str(it) }
             @Suppress("UNCHECKED_CAST")
             val modes = (m["curation"] as List<String>).joinToString(", ", "listOf(", ")") { str(it) }
-            out.appendLine("        MoondropModel(${str(m["name"])}, $names, ${m["transport"] == "ble"}, $modes, ${m["dac_gain"]?.let { str(it) } ?: "null"}, ${str(m["eq_backend"] ?: "gaia")}, ${str(m["chip"] ?: "")}, ${m["transport"] == "usb"}, ${(m["eq_bands"] as Number?)?.toInt() ?: 0}),")
+            out.appendLine("        MoondropModel(${str(m["name"])}, $names, ${m["transport"] == "ble"}, $modes, ${m["dac_gain"]?.let { str(it) } ?: "null"}, ${str(m["eq_backend"] ?: "gaia")}, ${str(m["chip"] ?: "")}, ${m["transport"] == "usb"}, ${(m["eq_bands"] as Number?)?.toInt() ?: 0}, ${(m["eq_min_db"] as Number?)?.toInt() ?: "null"}, ${(m["eq_max_db"] as Number?)?.toInt() ?: "null"}),")
         }
         out.appendLine("    )")
         out.appendLine("}")

@@ -20,6 +20,9 @@ public interface JabraEqSource {
     /** The most gain every band takes, either way, in dB. */
     public val eqMaxDb: Double
 
+    /** Each band's own maximum gain, either way, in dB (feature 7); empty before the earbuds described their bands. */
+    public val eqBandMaxDb: List<Double> get() = emptyList()
+
     /** The Sound+ app's presets as gains in dB for each band. */
     public val eqPresets: List<Pair<String, List<Double>>>
 

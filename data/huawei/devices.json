@@ -2172,6 +2172,18 @@
       }
     },
     {
+      "name": "HONOR Earbuds A Pro",
+      "source": "user_report",
+      "features": [
+        "report_only"
+      ],
+      "id": "HONOR-A-PRO",
+      "form": "EARBUDS",
+      "aliases": [
+        "HONOR Earbuds A Pro"
+      ]
+    },
+    {
       "name": "HONOR Earbuds X9",
       "source": "user_report",
       "features": [

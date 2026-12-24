@@ -5,6 +5,7 @@ package io.github.omegadestroyer.pairfree.rows
 object SoundpeatsRows {
     val data = RowData(
         titles = mapOf(
+            "sp_adaptive_volume" to "setting_adaptive_volume",
             "sp_anc_env_adaptive" to "setting_anc_env_adaptive",
             "sp_dolby" to "setting_dolby",
             "sp_dolby_mode" to "setting_sp_dolby_mode",

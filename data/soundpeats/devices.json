@@ -30346,6 +30346,9 @@
       }
     },
     {
+      "not_offered": [
+        "personal_volume"
+      ],
       "firmware_code": "T2",
       "names": [
         "TRUEFREE Clip C10"

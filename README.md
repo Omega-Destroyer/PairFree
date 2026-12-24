@@ -151,7 +151,7 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [Sennheiser](docs/devices/sennheiser.md) | 29 | Momentum 4 Wireless, Momentum 5 Wireless |
 | [Jabra](docs/devices/jabra.md) | 34 | Jabra Elite 7 Active, Jabra Elite Active 75t |
 | [Skullcandy](docs/devices/skullcandy.md) | 56 | — |
-| [Huawei and Honor](docs/devices/huawei.md) | 54 | HUAWEI Eyewear 2 |
+| [Huawei and Honor](docs/devices/huawei.md) | 55 | HUAWEI Eyewear 2 |
 | [Baseus](docs/devices/baseus.md) | 140 | — |
 | [Dell Audio](docs/devices/dell.md) | 9 | EB525 |
 | [Fairphone](docs/devices/fairbuds.md) | 5 | — |
@@ -165,7 +165,7 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [TOZO](docs/devices/tozo.md) | 189 | — |
 | [Walker's](docs/devices/walkers.md) | 15 | — |
 | [EPOS](docs/devices/epos.md) | 22 | — |
-| **Total: 31 brands** | **1528** | **67 tried** |
+| **Total: 31 brands** | **1529** | **67 tried** |
 <!-- devices-summary:end -->
 
 ## Help add your model

@@ -5,7 +5,6 @@ import io.github.omegadestroyer.pairfree.brands.Brands
 import io.github.omegadestroyer.pairfree.brands.Controls
 import io.github.omegadestroyer.pairfree.brands.modelOf
 import io.github.omegadestroyer.pairfree.protocol.Command
-import io.github.omegadestroyer.pairfree.protocol.CustomKeys
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
 import io.github.omegadestroyer.pairfree.protocol.SettingTab
 import io.github.omegadestroyer.pairfree.protocol.soundcore.AmbientMode
@@ -17,14 +16,12 @@ import io.github.omegadestroyer.pairfree.protocol.soundcore.TouchPress
 import io.github.omegadestroyer.pairfree.protocol.soundcore.TouchSide
 import io.github.omegadestroyer.pairfree.shell.ArtDrawing
 import io.github.omegadestroyer.pairfree.shell.DesktopStrings
+import io.github.omegadestroyer.pairfree.protocol.SoundpeatsSettings
 import io.github.omegadestroyer.pairfree.shell.LabelWords
 import io.github.omegadestroyer.pairfree.shell.GestureKind
 import io.github.omegadestroyer.pairfree.shell.Side
 import io.github.omegadestroyer.pairfree.shell.deviceArt
 import io.github.omegadestroyer.pairfree.shell.gesture
-
-/** The gestures' actions, sorted once: the table they come from never changes. */
-private val ACTION_IDS = CustomKeys.ACTIONS.keys.sorted()
 
 /** What the Controls tab asks the app for. */
 internal class ControlsCallbacks(
@@ -92,11 +89,11 @@ internal class ControlsTab(
         if (hasKeys) {
             parts += sideChooser()
             val gestures = GestureKind.entries.mapNotNull { k -> gesture(k, side)?.takeIf { it in keys }?.let { k to it } }
-            val actionIds = ACTION_IDS
             val rowsOut = mutableListOf<Widget>(label(s.text("taps")))
             gestures.forEachIndexed { i, (k, number) ->
                 if (i > 0) rowsOut += Divider()
                 val current = keys.getValue(number)
+                val actionIds = SoundpeatsSettings.touchActions(state, current)
                 rowsOut += choiceRow(
                     rowState, "gesture_${side.name}_${k.name}", Label(words.gestureName(k)), words.actionName(current), actionIds.map(words::actionName),
                     actionIds.indexOf(current).takeIf { it >= 0 }, theme, call.changed,

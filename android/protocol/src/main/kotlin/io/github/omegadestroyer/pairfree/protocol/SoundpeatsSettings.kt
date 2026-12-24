@@ -31,8 +31,9 @@ public object SoundpeatsSettings {
 
     /** The rows for what the earbuds have answered, grouped by tab. */
     public fun groups(state: EarbudState, model: Model?): List<SettingGroup> = buildList {
+        val hidden = model?.hidden.orEmpty()
         val sound = buildList {
-            for (c in SOUND_SWITCHES) {
+            for (c in SOUND_SWITCHES - hidden) {
                 val on = state.switch(c) ?: continue
                 add(Setting.Toggle(key(c), on, enabled = on || !state.blockedByLdac(c, model)))
                 // Music or Movie mode, shown while the effect is on, as the app does (the mode is sent only then).
@@ -42,12 +43,12 @@ public object SoundpeatsSettings {
                     add(Setting.Choice(key(modeCommand), labels[state.number(modeCommand) ?: 1], labels.sortedValues()))
                 }
             }
-            state.number(Command.PANORAMIC_SOUND)?.let { v ->
+            state.number(Command.PANORAMIC_SOUND)?.takeIf { Command.PANORAMIC_SOUND !in hidden }?.let { v ->
                 val labels = Command.PANORAMIC_SOUND.labels
                 add(Setting.Choice(key(Command.PANORAMIC_SOUND), labels[v], labels.sortedValues()))
             }
-            state.number(Command.VOLUME_BALANCE)?.let { add(Setting.Level(key(Command.VOLUME_BALANCE), it.coerceIn(0, PERCENT_MAX), 0, PERCENT_MAX)) }
-            state.number(Command.HEARING_PROTECTION)?.let {
+            state.number(Command.VOLUME_BALANCE)?.takeIf { Command.VOLUME_BALANCE !in hidden }?.let { add(Setting.Level(key(Command.VOLUME_BALANCE), it.coerceIn(0, PERCENT_MAX), 0, PERCENT_MAX)) }
+            state.number(Command.HEARING_PROTECTION)?.takeIf { Command.HEARING_PROTECTION !in hidden }?.let {
                 add(Setting.Level(key(Command.HEARING_PROTECTION), it.coerceIn(LIMIT_MIN, PERCENT_MAX), LIMIT_MIN, PERCENT_MAX))
             }
         }
@@ -56,11 +57,20 @@ public object SoundpeatsSettings {
         state.switch(Command.ANC_ENV_ADAPTIVE)?.let {
             add(SettingGroup("noise_adaptive", SettingTab.HOME, listOf(Setting.Toggle(key(Command.ANC_ENV_ADAPTIVE), it))))
         }
-        val device = DEVICE_SWITCHES.mapNotNull { c -> state.switch(c)?.let { Setting.Toggle(key(c), it) } }
+        val device = (DEVICE_SWITCHES - hidden).mapNotNull { c -> state.switch(c)?.let { Setting.Toggle(key(c), it) } }
         if (device.isNotEmpty()) add(SettingGroup("other", SettingTab.DEVICE, device))
         // Every SOUNDPEATS model's table has the reboot (03 16); the screen asks the user to confirm first.
         if (state.firmware != null) add(SettingGroup(PowerActions.GROUP, SettingTab.DEVICE, listOf(Setting.Action(PowerActions.RESTART))))
     }
+
+    /**
+     * The actions a gesture can be set to: cycling the noise modes only where the earbuds have noise control (issue #501: on a model without it the choice
+     * made SOUNDPEATS' own app crash afterwards). An action already set stays in the list, so it can be read and changed.
+     */
+    public fun touchActions(state: EarbudState, current: Int?): List<Int> =
+        CustomKeys.ACTIONS.keys.sorted().filter { it == current || CustomKeys.ACTIONS[it] != ANC_CYCLE || state.supports(Command.ANC_MODE) }
+
+    private const val ANC_CYCLE = "anc_cycle"
 
     /** The values SOUNDPEATS 2.5.3 has constants for are LDAC (4), Opus (9) and "other" (0); the rest of 0 to 9 it does not name. */
     private fun codecName(value: Int): String = when (Command.PHONE_CODEC.labels[value]) {

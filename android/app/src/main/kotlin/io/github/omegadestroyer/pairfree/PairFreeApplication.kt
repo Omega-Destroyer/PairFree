@@ -128,6 +128,7 @@ class Hub(private val app: Application) {
 
     /** EQ profiles and the current EQ, kept on the phone; changes go out over [connection]. */
     init { io.github.omegadestroyer.pairfree.brands.WmKeys.store = PrefsTextStore(prefs) }
+    init { io.github.omegadestroyer.pairfree.brands.WalkersPresets.store = PrefsTextStore(prefs) }
     val equalizer = Equalizer(PrefsTextStore(prefs), scope, { frames -> connection.sendEq(frames) }, { app.getString(R.string.eq_imported_name) })
 
     /** Opens [equalizer] for the connected earbuds of any brand; the Sound tab and the home screen widget share it. */

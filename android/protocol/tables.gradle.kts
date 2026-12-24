@@ -1529,6 +1529,9 @@ abstract class GenerateIdentifyTables : DefaultTask() {
         for ((k, v) in words) out.appendLine("        ${str(k)} to listOf(${v.joinToString(", ") { str(it) }}),")
         out.appendLine("    )")
         out.appendLine("    val NOT_OURS: List<String> = listOf(${notOurs.joinToString(", ") { str(it) }})")
+        // Brands whose word is also a person's name: it counts only when no other brand and no model name claims the device.
+        val weak = (data["weak_brands"] as List<*>?)?.map { it as String } ?: emptyList()
+        out.appendLine("    val WEAK_BRANDS: Set<String> = setOf(${weak.joinToString(", ") { str(it) }})")
         out.appendLine("}")
         val dir = outputDir.get().asFile.resolve(packageName.get().replace('.', '/'))
         dir.mkdirs()
@@ -3964,4 +3967,118 @@ val generateTozoTables = tasks.register<GenerateTozoTables>("generateTozoTables"
     commandsJson = rootProject.layout.projectDirectory.file("../data/tozo/commands.json")
     packageName = "io.github.omegadestroyer.pairfree.protocol.tozo"
     outputDir = layout.buildDirectory.dir("generated/tozo")
+}
+
+/** Writes Walker's services, frame constants, command ids and products from data/walkers/commands.json. */
+abstract class GenerateWalkersTables : DefaultTask() {
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val commandsJson: RegularFileProperty
+
+    @get:Input
+    abstract val packageName: Property<String>
+
+    @get:OutputDirectory
+    abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun generate() {
+        @Suppress("UNCHECKED_CAST")
+        val data = JsonSlurper().parse(commandsJson.get().asFile, "UTF-8") as Map<String, Any?>
+        fun str(v: Any?) = "\"" + (v as String).replace("\\", "\\\\").replace("\"", "\\\"").replace("$", "\\$") + "\""
+        fun list(v: Any?) = ((v as List<*>?) ?: emptyList<Any?>()).joinToString(", ", "listOf(", ")") { str(it) }
+        @Suppress("UNCHECKED_CAST")
+        val wire = data.getValue("wire") as Map<String, Any?>
+        @Suppress("UNCHECKED_CAST")
+        val commands = data.getValue("commands") as List<Map<String, Any?>>
+        @Suppress("UNCHECKED_CAST")
+        val models = data.getValue("models") as List<Map<String, Any?>>
+
+        val out = StringBuilder()
+        out.appendLine("// Generated from data/walkers/commands.json by the generateWalkersTables task. Do not edit.")
+        out.appendLine("package ${packageName.get()}")
+        out.appendLine()
+        out.appendLine("/** The services and frame constants (data/walkers/commands.json). */")
+        out.appendLine("public object WalkersWire {")
+        for ((k, v) in wire) out.appendLine(if (v is String) "    public const val ${k.uppercase()}: String = ${str(v)}" else "    public const val ${k.uppercase()}: Int = ${(v as Number).toInt()}")
+        out.appendLine("}")
+        out.appendLine()
+        out.appendLine("/** Every command id of the app, per protocol family (`<FAMILY>_<ID>`). */")
+        out.appendLine("public object WalkersCommands {")
+        val seen = mutableSetOf<String>()
+        for (c in commands) {
+            val id = c["id"] as String
+            require(id.matches(Regex("[0-9A-F]{2,4}"))) { "id $id" }
+            val name = "${(c["family"] as String).uppercase()}_$id"
+            require(seen.add(name)) { "twice: $name" }
+            out.appendLine("    public const val $name: Int = 0x$id")
+        }
+        out.appendLine("}")
+        out.appendLine()
+        @Suppress("UNCHECKED_CAST")
+        val eq = data.getValue("eq") as Map<String, Any?>
+        @Suppress("UNCHECKED_CAST")
+        val presets = eq.getValue("presets") as List<Map<String, Any?>>
+        fun ints(v: Any?) = (v as List<*>).joinToString(", ", "listOf(", ")") { (it as Number).toInt().toString() }
+        out.appendLine("/** The Disrupter's equalizer as the app shows it: its ten bands, ranges and the presets of the app's bundled defaults. */")
+        out.appendLine("public object WalkersEqTable {")
+        out.appendLine("    public val BANDS_HZ: List<Int> = ${ints(eq["bands_hz"])}")
+        out.appendLine("    public const val RANGE_DB: Int = ${(eq["range_db"] as Number).toInt()}")
+        out.appendLine("    public const val PREAMP_MIN_DB: Int = ${(eq["preamp_min_db"] as Number).toInt()}")
+        out.appendLine("    public const val PREAMP_MAX_DB: Int = ${(eq["preamp_max_db"] as Number).toInt()}")
+        out.appendLine("    /** The presets by name: gains in dB per band. Each applies a preamp of 0. */")
+        out.appendLine("    public val PRESETS: Map<String, List<Int>> = mapOf(")
+        for (p in presets) out.appendLine("        ${str(p["name"])} to ${ints(p["gains"])},")
+        out.appendLine("    )")
+        out.appendLine("}")
+        out.appendLine()
+        out.appendLine("/** The protocol family a product speaks. */")
+        out.appendLine("public enum class WalkersFamily { MUFF, WALKIE, GAIA, AUDIOWISE, BLUETRUM }")
+        out.appendLine()
+        out.appendLine("/**")
+        out.appendLine(" * One product. [classicNames] and [leNames] are what the app matches; [guesses] are spellings its tutorials use. [volumeMax] is the top of the")
+        out.appendLine(" * ambient volume slider (null where the muff itself says), [balance] that the app has an Ear Balance for it, [percentBattery] that its battery is")
+        out.appendLine(" * already a percentage.")
+        out.appendLine(" */")
+        out.appendLine("public class WalkersModel(")
+        out.appendLine("    public val id: String,")
+        out.appendLine("    public val name: String,")
+        out.appendLine("    public val family: WalkersFamily,")
+        out.appendLine("    public val classicNames: List<String>,")
+        out.appendLine("    public val leNames: List<String>,")
+        out.appendLine("    public val guesses: List<String>,")
+        out.appendLine("    public val volumeMax: Int?,")
+        out.appendLine("    public val balance: Boolean,")
+        out.appendLine("    public val listeningHiddenInApp: Boolean,")
+        out.appendLine("    public val percentBattery: Boolean,")
+        out.appendLine(")")
+        out.appendLine()
+        out.appendLine("public object WalkersModels {")
+        out.appendLine("    public val ALL: List<WalkersModel> = listOf(")
+        for (m in models) {
+            val volume = (m["volume_max"] as Number?)?.toInt()?.toString() ?: "null"
+            out.appendLine(
+                "        WalkersModel(${str(m["id"])}, ${str(m["name"])}, WalkersFamily.${(m["family"] as String).uppercase()}, ${list(m["classic_names"])}, ${list(m["le_names"])}, ${list(m["guesses"])}, " +
+                    "$volume, ${m["balance"] == true}, ${m["listening_hidden_in_app"] == true}, ${m["battery"] == "percent"}),",
+            )
+        }
+        out.appendLine("    )")
+        out.appendLine()
+        out.appendLine("    /** The product of this Bluetooth name (classic, LE or a tutorial's spelling; case and surrounding space do not count), or null. */")
+        out.appendLine("    public fun fromName(name: String): WalkersModel? {")
+        out.appendLine("        val n = name.trim()")
+        out.appendLine("        return ALL.firstOrNull { m -> (m.classicNames + m.leNames).any { it.equals(n, ignoreCase = true) } }")
+        out.appendLine("            ?: ALL.firstOrNull { m -> m.guesses.any { it.equals(n, ignoreCase = true) } }")
+        out.appendLine("    }")
+        out.appendLine("}")
+        val dir = outputDir.get().asFile.resolve(packageName.get().replace('.', '/'))
+        dir.mkdirs()
+        dir.resolve("WalkersTables.kt").writeText(out.toString())
+    }
+}
+
+val generateWalkersTables = tasks.register<GenerateWalkersTables>("generateWalkersTables") {
+    commandsJson = rootProject.layout.projectDirectory.file("../data/walkers/commands.json")
+    packageName = "io.github.omegadestroyer.pairfree.protocol.walkers"
+    outputDir = layout.buildDirectory.dir("generated/walkers")
 }

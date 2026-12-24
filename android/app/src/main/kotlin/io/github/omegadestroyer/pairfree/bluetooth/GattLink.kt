@@ -55,6 +55,8 @@ class GattLink(
     private val batteryLevel: Boolean = false,
     /** Write without a response ([io.github.omegadestroyer.pairfree.brands.GattSpec.writeNoResponse]). */
     private val writeNoResponse: Boolean = false,
+    /** Write with the characteristic's own write type ([io.github.omegadestroyer.pairfree.brands.GattSpec.writeByProperty]). */
+    private val writeByProperty: Boolean = false,
     /** The characteristic that says how long one write may be ([io.github.omegadestroyer.pairfree.brands.GattSpec.lengthCharacteristic]). */
     private val lengthCharacteristic: UUID? = null,
     /** How long to wait before asking for the MTU: after link up, or after service discovery when [discoverFirst] is set. */
@@ -697,7 +699,9 @@ class GattLink(
 
     @Suppress("MissingPermission")
     private fun writeWithResponse(g: BluetoothGatt, w: BluetoothGattCharacteristic, frame: ByteArray): Boolean {
-        val type = if (writeNoResponse) BluetoothGattCharacteristic.WRITE_TYPE_NO_RESPONSE else BluetoothGattCharacteristic.WRITE_TYPE_DEFAULT
+        // By property: what Android itself picks for a characteristic, without a response where it offers that.
+        val noResponse = writeNoResponse || (writeByProperty && w.properties and BluetoothGattCharacteristic.PROPERTY_WRITE_NO_RESPONSE != 0)
+        val type = if (noResponse) BluetoothGattCharacteristic.WRITE_TYPE_NO_RESPONSE else BluetoothGattCharacteristic.WRITE_TYPE_DEFAULT
         return writeAs(g, w, frame, type)
     }
 

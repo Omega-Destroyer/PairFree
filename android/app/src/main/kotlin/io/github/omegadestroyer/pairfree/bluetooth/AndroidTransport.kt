@@ -141,6 +141,7 @@ class AndroidTransport(private val context: Context?, private val adapter: Bluet
         settle = spec.settle,
         batteryLevel = spec.batteryLevel,
         writeNoResponse = spec.writeNoResponse,
+        writeByProperty = spec.writeByProperty,
         lengthCharacteristic = spec.lengthCharacteristic?.let { UUID.fromString(it) },
         mtuDelayMs = spec.mtuDelayMs,
         discoverFirst = spec.discoverFirst,

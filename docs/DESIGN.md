@@ -226,6 +226,8 @@ whatever the connected model needs. The labels above are the official app's
 generic custom layout. The H3's is 50, 160, 350, 800, 1.6k, 2.8k, 4.6k, 8k, 12k and
 17k, from -6 to +6 dB in whole dB.
 
+Gain range (owner, 2026-12-23, after a report that SOUNDPEATS Engine 4 can use 12 dB): each brand offers the range its vendor's app offers, per model, not one number for all. The range may be asymmetric (`BandEq.eqLowestDb` and `eqHighestDb`, `EqLayout.userMinDb` and `userMaxDb`): Dell -6 to +4, Cambridge Audio -9 to +3, Moondrop earbuds -12 to +3. The audit is `eq-range-vendor-apps` in `data/completeness.json`; SOUNDPEATS' own apps allow only -6 to +6 on every model.
+
 Gain steps (owner, 2026-11-13): the gains are in dB and move in the step the earbuds' wire takes, which the brand's `BandEq` states
 (`eqGainStepDb`): half a dB for SOUNDPEATS (the layout's frames carry hundredths of a dB), Soundcore models whose values are tenths of a dB,
 Nothing and CMF (the filters' gains are floats), the Pixel Buds (Google's own sliders move in halves) and Melomania Connect (tenths of a dB on

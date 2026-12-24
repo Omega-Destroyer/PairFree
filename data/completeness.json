@@ -10520,6 +10520,84 @@
         }
       ],
       "reported": "research pull request #300, brand build 2026-12-23"
+    },
+    {
+      "id": "eq-range-vendor-apps",
+      "status": "built",
+      "brand": "all",
+      "models": [
+        "every brand with a custom equalizer"
+      ],
+      "what": "The equalizer's gain range per brand against what the vendor's own app allows (audited 2026-12-23 after a report that SOUNDPEATS Engine 4 can use 12 dB). Matches: SOUNDPEATS (both apps -6..+6 on every model, Engine 4 included: EqCurveChart defaults, EqBars rangeTo(-6,6); the report's 12 dB is not in either app), Baseus, Beyerdynamic, Xiaomi, OnePlus, TOZO (5), Motorola (10 and 3 by band count), Teufel P2, Soundcore earbuds (6), Nothing, Pixel, Samsung, 1MORE, Huawei, EarFun, QCY, Skullcandy. Fixed by an asymmetric range (EqLayout.userMinDb/userMaxDb, BandEq.eqLowestDb/eqHighestDb): Dell -6..+4, Cambridge Audio -9..+3, Moondrop earbuds -12..+3 and its USB routes -18..+12. Open items are listed under their own ids.",
+      "read": [
+        {
+          "path": "E:/Builds/research/eq-range-audit/group-a.md",
+          "what": "SOUNDPEATS (PeatsAudio 1.9.45, SOUNDPEATS 2.5.3), Baseus, Beyerdynamic, Dell, Moondrop, Xiaomi, OnePlus."
+        },
+        {
+          "path": "E:/Builds/research/eq-range-audit/group-b.md",
+          "what": "Soundcore, EarFun, Nothing, Pixel, Samsung, 1MORE, Skullcandy, Huawei, KZ, Cambridge, Jabra, QCY, Audio-Technica, Realme, Teufel, Yandex."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol",
+          "glob": "^EqLayout\\.kt$",
+          "pattern": "userMinDb",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "eq-range-a3909-wider-than-app",
+      "status": "open",
+      "brand": "soundcore",
+      "models": [
+        "A3909 family (Liberty 2 Pro, Liberty Air 2, Liberty 2)"
+      ],
+      "what": "PairFree offers +-12 (data/soundcore/eq_presets.json custom_range [-120,120]); the app's A3909CustomEqActivity offers +-6 (the shared drag clamp; the wire byte is value + 12). Decision for the owner: keep the wider range the wire takes, or restrict to the app's 6.",
+      "needs": "Owner decision, then set custom_range and the A3909 tests (SoundcoreTest line 1077).",
+      "read": [
+        {
+          "path": "E:/Builds/research/eq-range-audit/group-b.md",
+          "what": "A3909CustomEqActivity, A3909EQCustomNewLineChartView.setEqData(-7,7), CustomEqLineChartTouchHelper default."
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "eq-range-jabra-per-band",
+      "status": "open",
+      "brand": "jabra",
+      "models": [
+        "Jabra products with the equalizer"
+      ],
+      "what": "The app gives each band its own maximum gain (feature 7), scaled by slider percentages; PairFree uses the lowest band maximum for every band, which under-offers the larger bands.",
+      "needs": "Per-band ranges in EqLayout and the Jabra session; no device report holds the max values yet.",
+      "read": [
+        {
+          "path": "E:/Builds/research/eq-range-audit/group-b.md",
+          "what": "Jabra feature 7 per-band maximums."
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "eq-range-moondrop-catalogue",
+      "status": "open",
+      "brand": "moondrop",
+      "models": [
+        "products whose catalogue entry has a gainRange"
+      ],
+      "what": "The app takes a product's gainRange from its catalogue before the route default (XIANGXIANG -12..+5, Pill Yamada Ryo -12..+3, BLUE ROSE -15..+12, 89 rows in the audit); PairFree uses the route default only. The Space Travel 2's route was inferred from its chip type.",
+      "needs": "Read the catalogue range into the model data and use it per product.",
+      "read": [
+        {
+          "path": "E:/Builds/research/eq-range-audit/group-a.md",
+          "what": "Moondrop range function at libapp 0x82c3d0 and the catalogue table."
+        }
+      ],
+      "evidence": []
     }
   ]
 }

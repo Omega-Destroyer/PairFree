@@ -168,10 +168,11 @@ internal class SoundScreen(
             }
             parts += Panel(
                 EqGraph(
-                    curve, eq.curveBands.map(::bandShort), range, eq.layout.userRangeDb, eq.target.gainStepDb, selected, editable, "eqgraph", call.selectBand,
+                    curve, eq.curveBands.map(::bandShort), range, eq.layout.userMaxDb, eq.target.gainStepDb, selected, editable, "eqgraph", call.selectBand,
                     { b, g -> actions.setGain(b, g) },
                     positions = axis?.let { a -> eq.curveHz.map { a.at(it.toDouble()) } },
                     reach = reach,
+                    lowest = eq.layout.userMinDb,
                 ),
                 pad = 12f,
             )
@@ -182,17 +183,17 @@ internal class SoundScreen(
             parts += Row(cells, 6f)
             val gain = gains[selected]
             val step = eq.target.gainStepDb
-            val r = eq.layout.userRangeDb
-            val steps = (r / step).roundToInt()
+            val lowest = eq.layout.userMinDb
+            val highest = eq.layout.userMaxDb
             parts += Panel(
                 Column(
                     listOf(
                         Stack(listOf(Label(eq.bands[selected].let { if (eq.setting.tune != null && it.label == null) hzText(it.hz.toDouble()) else bandName(it) }, theme.heading), Label(db(gain), theme.bigNumber, theme.accent, Align.END))),
                         Row(
                             listOf(
-                                StepButton("−", "gain_minus", gain > -r) { actions.setGain(selected, gain - step) },
-                                Slider((gain / step).roundToInt(), -steps, steps, "gain_slider") { actions.setGain(selected, it * step) },
-                                StepButton("+", "gain_plus", gain < r) { actions.setGain(selected, gain + step) },
+                                StepButton("−", "gain_minus", gain > lowest) { actions.setGain(selected, gain - step) },
+                                Slider((gain / step).roundToInt(), (lowest / step).roundToInt(), (highest / step).roundToInt(), "gain_slider") { actions.setGain(selected, it * step) },
+                                StepButton("+", "gain_plus", gain < highest) { actions.setGain(selected, gain + step) },
                             ),
                             10f,
                             listOf(0.1f, 1f, 0.1f),

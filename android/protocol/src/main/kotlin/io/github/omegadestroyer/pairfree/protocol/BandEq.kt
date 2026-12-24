@@ -26,6 +26,12 @@ public interface BandEq {
     /** The user's gain range: from minus this to plus this, in whole dB. */
     public val eqRangeDb: Int
 
+    /** The lowest gain the vendor's app offers, where its range is not symmetric (Dell, Moondrop, Cambridge Audio); [eqRangeDb] is then the larger magnitude. */
+    public val eqLowestDb: Int get() = -eqRangeDb
+
+    /** The highest gain the vendor's app offers. */
+    public val eqHighestDb: Int get() = eqRangeDb
+
     /** The step of a band's gain in dB: 1 for whole dB, 0.5 where the earbuds' wire takes half steps ([eqCustomFramesDb] then carries them). */
     public val eqGainStepDb: Double get() = 1.0
 
@@ -125,6 +131,8 @@ public fun BandEq.toLayout(): EqLayout {
         command = 0,
         masterGainDb = eqMasterGainDb,
         userRangeDb = eqRangeDb,
+        userMinDb = eqLowestDb,
+        userMaxDb = eqHighestDb,
         bands = bands,
         presets = eqPresetNames.map { name ->
             val curve = eqPresetGains[name]?.takeIf { it.size == bands.size }

@@ -13,6 +13,7 @@ public class MoondropSpvEq internal constructor(private val session: MoondropSpv
     override val eqBandsHz: List<Int> get() = session.eqBandList.map { it.hz }
 
     override val eqRangeDb: Int get() = RANGE_DB
+    override val eqHighestDb: Int get() = HIGHEST_DB
 
     override val eqPresetNames: List<String> get() = emptyList()
 
@@ -31,6 +32,8 @@ public class MoondropSpvEq internal constructor(private val session: MoondropSpv
     public val available: Boolean get() = session.eqComplete
 
     private companion object {
-        const val RANGE_DB = 12
+        // The app's range on this route (Moondrop 2.28.0c, the range function at libapp 0x82c3d0): -18 to +12 dB, unless the product's catalogue entry says otherwise.
+        const val RANGE_DB = 18
+        const val HIGHEST_DB = 12
     }
 }

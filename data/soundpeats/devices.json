@@ -70351,6 +70351,9 @@
       "family_conflict": false,
       "transport": "spp",
       "eq_command": "0E01",
+      "reports": [
+        "data/soundpeats/reports/S30_0.4.3.txt"
+      ],
       "notes": "Untested.",
       "eq_merge": "onto_classic_bands",
       "custom_eq_bands": 10,

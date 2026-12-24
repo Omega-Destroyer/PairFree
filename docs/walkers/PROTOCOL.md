@@ -1,296 +1,147 @@
-# PROTOCOL — Walkers Link earbuds, muffs and walkie-talkie headsets
+# Walker's protocols
 
-Five protocol families were found in the app. All are phone-initiated; the app never broadcasts. Every
-family is described below with its transport, frame layout and worked examples. Checksum arithmetic for
-every example is shown so it can be re-checked by hand; the same frames are in vectors.json.
+Read from the Walker's Link app 6.0.4 (`com.gsm.walkers2`); see `FINDINGS.md` for the files read. Nothing here has been tried on a device. "Read" means the app's code shows it; "inferred" is reasoned from the code. Every number PairFree uses is in `data/walkers/commands.json`.
 
-| Family | Models | Transport | Frame summary |
+## 1. Products and names
+
+The app matches Bluetooth names exactly and case-sensitively. A muff appears twice to a phone: the audio device (its classic name) and a second Bluetooth LE name that carries the controls.
+
+| Product | Classic name | LE name | Family |
 |---|---|---|---|
-| AB | Suppressor | BLE GATT | FF + type + id + len + payload, no checksum |
-| GAIA | Silencer, Silencer 2, Razor XV, Atacs, Raptor, Restrictor | Classic RFCOMM and/or BLE GATT | Qualcomm GAIA framing, vendorId 10 |
-| AWHA | Disrupter | Classic SPP (RFCOMM) | com.awota SDK frames, ctrl = (set<<7) or group + opcode |
-| Muff | Recon BT, Firemax BT, Razor, Razor v2, XCel | BLE serial | 5A + function + six data bytes + additive checksum |
-| WT | Razor WT, Recon WT | BLE serial | 5A + function + seven data bytes + additive checksum |
+| Razor | `Digital Razor BT 2.0` | `Digital Razor BT 2.0(BLE)` | muff |
+| Razor (version 2) | `Digital BT Muff v2` | `Digital BT Muff v2(BLE)` | muff |
+| Firemax BT | `Firemax Digital BT 2.0` | `Firemax Digital BT 2.0(BLE)` | muff |
+| Recon BT | `Recon Digital BT 2.0` | `Recon Digital BT 2.0(BLE)` | muff |
+| XCel | `Xcel Digital BT 2.0` | `Xcel Digital BT 2.0_BLE` | muff |
+| Razor WT | `Razor WT BT 2.0` | `Razor WT BT 2.0(BLE)` | walkie-talkie muff |
+| Recon WT | `Recon WT BT 2.0` | `Recon WT BT 2.0(BLE)` | walkie-talkie muff |
+| Silencer BT (Isolator) | `Silencer BT` | same | GAIA |
+| Silencer BT 2.0 (Restrictor) | `Silencer BT 2.0` | same | GAIA |
+| Razor XV 3.0 | `Razor XV 3.0` | same | GAIA |
+| ATACS | `Walker's ATACS` | same | GAIA |
+| Raptor | `Raptor` | same | GAIA |
+| Restrictor BT | `Restrictor BT` | `Restrictor BT_BLE` | GAIA |
+| Disrupter | `Disrupter` | none | AudioWise |
+| Suppressor | `Suppressor` (`Supressor` on early samples) | `LE-Suppressor` (`LE-Supressor`) | Bluetrum |
 
-## AB (Suppressor) — new brand-specific BLE serial
+Spellings in the app's pairing tutorials that its code does not match are accepted by PairFree as guesses: `Isolator™` for the Silencer BT, `Restrictor™BT` for the Silencer BT 2.0, `Recon BT 2.0`, `Walkers ATACS`. "XCEL Digital BT 2.0" and "FIREMAX DIGITAL BT 2.0" differ only in case, which PairFree ignores. An app defect worth knowing: for the Restrictor its connect check compares the classic name against the LE name table, so as written it would not open GAIA; one of the two names is probably wrong on hardware.
 
-**Transport.** Bluetooth LE GATT. The protocol channel is the app's config service
-`436f756e-7472-796d-6174-68001e7c0000`: frames are written to characteristic `...0001` and replies arrive as
-notifications on characteristic `...0002` (in the 2026-12-09 wire capture these were handles 0x000C and
-0x0009; the app's characteristic manager selects exactly this pair for the Suppressor). The earbuds also
-expose characteristics `0000ff14-...` and `0000ff15-...`; the app uses their presence to validate a
-Suppressor connection, and the same two UUIDs appear in the app as private firmware-update notify/write
-constants — they belong to the FOTA path together with service `ff12-0000-1000-8000-00805f9b34fb`, which
-must never be exercised (see OPEN.md, "Never send").
+A name that holds the word "Walker's" (or "Walkers") and is not in the table is taken as Walker's only when no other brand's word and no model name claims it, so "Walker's AirPods" stays Apple's. PairFree tries such a product as GAIA on the classic address and then as a muff.
 
-**Frame.** Five bytes minimum, no checksum:
+## 2. Links and opening
 
-| Offset | Field | Notes |
+| Family | Link | Services | Notes |
+|---|---|---|---|
+| muff, walkie | Bluetooth LE to the LE name | service `0000ffc0`, write `ffc1`, notify `ffc2` | no bonding, no handshake; write type as the characteristic asks |
+| GAIA | Bluetooth LE to the classic address | service `00001100-d102-11e1-9b23-00025b00a5a5`, write `00001101-...` (with response), notify `00001102-...` | the app reads the data characteristic `00001103-...` to make Android bond; PairFree leaves bonding to the system |
+| AudioWise | classic RFCOMM, `00001101-0000-1000-8000-00805f9b34fb` | | no authentication |
+| Bluetrum | Bluetooth LE to `LE-Suppressor` | service `436f756e-7472-796d-6174-68001e7c0000`, write `...0001`, notify `...0002` | the app also checks for its firmware service `ff12`, which PairFree never uses |
+
+## 3. Muff frames
+
+`5A command battery 00 volume sleep listening checksum`: eight bytes, the checksum is the sum of the first seven, low byte.
+
+Commands: read `AA`, write `BB`, update `C7`, volume scale `FA`, volume scale notice `AF`, notify `00`.
+
+| Byte | Values |
+|---|---|
+| volume | the shown value plus 1 |
+| sleep | 1 = 2Hrs, 2 = 4Hrs, 3 = 6Hrs, 4 = Off |
+| listening | 1 = Universal, 2 = Clear Voice, 3 = HF Boost, 4 = Power Boost |
+
+A write changes one field and puts `1A` ("no change") in the other two; the battery byte carries the last value read.
+
+Conversation: the app subscribes, sends the read, and on the first reply that is not `AF` sends the scale read. A muff that answers with `AF` has 15 steps (the slider is 0 to 14) and the app reads again. A notification of a multiple of eight bytes is parsed from its last eight; frames with command `BB` are the muff's echo and ignored. No polling and no read-back after a write; PairFree reads back after a write.
+
+The 10-step scale: the app's slider is 0 to 10 but it clamps the written byte to 0..10, so its last two places send the same value. PairFree offers 0 to 9, which are all distinct and never send more than the app sends.
+
+Examples: read `5A AA 00 00 00 00 00 04`; set HF Boost with battery 0x55 `5A BB 55 00 1A 1A 03 A1`; set Auto Off 4Hrs `5A BB 55 00 1A 02 1A A0`.
+
+## 4. Walkie-talkie muff frames
+
+`5A command battery volume main sub priority vox checksum`: nine bytes, the checksum is the sum of the first eight. The battery is 0 to 4 (quarters). The volume (0 to 7) has no control in the app; it is written back as last read. Main channel 0 to 21 (shown 1 to 22), sub channel 0 to 99 (0 = Off), priority channel 0 to 22 (0 = Off), VOX 0 Disable, 1 Low, 2 High. A write sends every field with battery 0; the read is sent once after subscribing. An echo of a write is ignored by PairFree (it would show an empty battery; the app does not filter it). Channel presets are kept on the phone only and applying one is an ordinary write.
+
+Example: channel 3, sub 12, no priority, VOX Low, volume 5: `5A BB 00 05 02 0C 00 01 29`.
+
+## 5. GAIA earbuds
+
+`00 0A command(2, big endian) payload`, no checksum. A reply sets bit 15 of the command and starts with a status byte (0 is success). An event is command `4003`, acknowledged with `C003` and status 0.
+
+| Set | Get | The SDK's name | Walker's meaning |
+|---|---|---|---|
+| `0207` | `0287` | LED control | left ambient volume (0 to 14; Silencer BT 2.0 0 to 7) |
+| `0216` | `0296` | 3D enhancement | right ambient volume |
+| `0215` | `0295` | bass boost | Auto Off: 0 = 2Hrs, 1 = 4Hrs, 2 = 6Hrs, 3 = Off |
+| `0220` | `02A0` | user EQ control | Listening Mode: 0 = Universal to 3 = Power Boost |
+| | `0302` | battery level | the battery, two bytes: percent on the Silencer BT, millivolts on the others |
+
+Millivolts are shown as `round((mV - 3250) / 950 * 100)`, at least 0 (the app does not cap the top; PairFree does). The app writes both volumes together.
+
+On connect the app sends feature-discovery reads that include the firmware upgrade commands `0640`, `0642` and `0641`. PairFree sends only `0302`, `0287`, `0296`, `0295` and `02A0`, and the four writes above. It polls the battery every 30 seconds (the app every 5).
+
+The app offers no equalizer on any GAIA model, and none of its screens calls the SDK's equalizer, two-device or find-my classes.
+
+Examples: get battery `00 0A 03 02`, reply for 4000 mV `00 0A 83 02 00 0F A0` (79 %); set left volume 7 `00 0A 02 07 07`; get Listening Mode `00 0A 02 A0`, reply `00 0A 82 A0 00 01`.
+
+## 6. AudioWise (Disrupter)
+
+Request: `50 41 0B seq len op id n data`; `seq` counts 1 to 127 and then 0, `len` is 3 plus `n`, `op` is the group (0 device, 1 DSP, 2 hearing) with bit 7 set for writes.
+
+Reply: `50 49 type`, five bytes nobody reads, the body length (two bytes, low first), the body. Each request gets an acknowledgement (type `01`, body `0B`, sequence with bit 7, status) and then the answer (type `0B`, body `op id n data`). In the hearing group the body's fourth byte is a status (0 OK, 1 not supported, 2 disallowed, 3 no resource, 4 format, 5 parameter, FF fail) before the data. A notification sets bit 6 of `op` and has no status byte.
+
+| Group and id | Data | Meaning |
 |---|---|---|
-| 0 | Start | always 0xFF |
-| 1 | Type | 0x20 notify, 0x40 get (read), 0x80 set (write) |
-| 2 | Command id | see table below |
-| 3 | Length | payload length as a single byte (0 when no payload) |
-| 4.. | Payload | little-endian multi-byte values |
+| device 04 | bit 6 both earbuds, bit 0 right | connection status |
+| device 05 | left, right, case (percent); notified | battery |
+| device 0D | version and custom version | firmware |
+| hearing 05 | mode 0 to 7 | Listening Focus (Front 0 to 3, 360 4 to 7) and Listening Mode (Universal, Clear Voice, HF Boost, Power Boost) |
+| hearing 1D | left, right (0 to 15) | ambient volume |
+| hearing 15 | 1 on, 0 muted; notified | written before each volume write, 1 when either side is above 0 |
+| hearing 0B | `v 03 v 03`, `v` = 13 Max Protection, 12 Life Style | mode |
+| hearing 09 | write `mode DC or 1C, focus 00`; read with the mode number | Noise Cancelling, kept per mode number (on when bits 5 to 7 of the answer are not 0) |
+| DSP 09 | 0 or 1 | equalizer on |
+| DSP 07 | ten signed gains, then the same ten | bands 32 Hz to 16 kHz |
+| DSP 08 | preamp twice (signed) | preamp |
 
-**Command ids.** 1 BLE address, 2 sleep time, 3 battery, 4 firmware version, 5 restore defaults
-(never send), 6 volume, 7 volume sync, 8 listening mode (the app's enum calls it ambient mode),
-9 ambient enabled, 255 boot code (defined, never sent).
+PairFree reads, in the app's order, the status, battery, mode (then Noise Cancelling for it), volume, ambient mode, switch, firmware and the equalizer. Switching to either mode asks first with the app's words. Noise Cancelling shows only in Life Style. Picking a preset writes the preamp 0 and the bands; a curve written while the equalizer is off turns it on first, as touching a band does in the app. Ear Balance is not a device command: the app keeps two offsets on the phone and sends the sums; PairFree reads the two volumes from the earbuds.
 
-**Replies.** A get or set reply repeats the type and id; its payload starts with a result byte that the app
-strips before parsing: 0 success, 1 not supported, 2 not allowed, 3 no resource, 4 format error,
-5 parameter error, 0xFF fail. Set replies carry only the result byte (`FF 80 <id> 01 00` was observed for
-every successful set). Get replies carry the value(s) after the result: battery three bytes, firmware version
-three bytes, volume two bytes, listening mode / ambient enabled / volume sync one byte each, sleep time a
-two-byte little-endian wire value.
+Examples (sequence 01): get battery `50 41 0B 01 03 00 05 00`; set 360 Sound and Clear Voice `50 41 0B 01 04 82 05 01 05`; bands Rock `50 41 0B 01 17 81 07 14 05 04 03 02 FF FE 01 03 04 05 05 04 03 02 FF FE 01 03 04 05`.
 
-**Field layouts.**
-- Battery reply: three bytes after the result — left ear, right ear, case — each a percentage 0–255 as sent
-  (the capture showed 100 / 100 / case 66).
-- Volume set payload: two bytes, left then right; the app clamps to 0–14 and sets its max-volume state to
-  14 on connect. Default level 4.
-- Listening mode set payload: two bytes little-endian of a wire value 0–3 (Universal=0, Clear Voice=1,
-  HF Boost=2, Power Boost=3). The reply's first byte is mapped through the app's enum as value+1, so wire
-  0 shows as Universal.
-- Sleep time set payload: one byte — the app casts its minute values to a byte: Off = 0xFF (from 65535),
-  2Hrs = 0x78 (120), 4Hrs = 0xF0 (240), 6Hrs = 0x68 (104, truncated from 360). All four set bytes were
-  observed on the wire in the 2026-12-09 capture. The get reply carries a two-byte little-endian wire value
-  after the result (`... 00 F0 00` = 240 was observed), but the app's parser reads only the first byte masked
-  to unsigned, so the enum values 360 (6Hrs) and 65535 (Off) can never match: a 6Hrs setting always reads
-  back as Off after a re-read. This is an unconditional app bug, confirmed in source and on the wire.
-- Firmware version reply: after the result, bytes 0–2 are major, minor, patch (the captured earbuds reported
-  0.2.5).
-- Ambient enabled: get reply byte 0 == 1 means on; set payload {1} turns ambient on, {0} off. The app reads
-  this state on connect and re-enables it when off. (The Kotlin parameter is named "mute" but the wire
-  polarity follows the get-parser: 1 = on. The capture shows exactly this sequence: a get returning off,
-  then `FF 80 09 01 01` at connect.)
-- Volume sync: payload {0} or {1}. Senders exist in the view model; no screen control was found.
+## 7. Bluetrum (Suppressor)
 
-**Worked examples.**
-- Battery get: `FF 40 03 00` (type 0x40, id 3, length 0) — observed verbatim in the capture.
-- Set volume left 8, right 12: `FF 80 06 02 08 0C`.
-- Set listening mode Power Boost (wire 3 → little-endian 03 00): `FF 80 08 02 03 00` — observed verbatim.
-- Set sleep 6Hrs (truncated byte 104 = 0x68): `FF 80 02 01 68` — observed verbatim.
+`FF type command length data`: type `40` get, `80` set, `20` notify. In replies to a get or set the first data byte is a result (0 success). A reply with no data is ignored.
 
-**Recorded evidence.** A Bluetooth HCI snoop capture from the contributor's phone (system bug report of
-2026-12-09, session ~14:59–15:03 local; kept in work/ on this machine, never submitted) records a full
-Walkers Link session against real Suppressor earbuds. It confirms on the wire: every get command above with
-replies matching these layouts; volume sets swept across the range up to 14 (0x0E), including asymmetric
-left/right values, each answered `FF 80 06 01 00`; all four listening modes set in order; sleep sets for Off,
-2Hrs (twice), 4Hrs and the truncated 6Hrs byte; the ambient-enabled get/set sequence at connect; volume sync
-reported on. The captured BLE-address reply is deliberately not reproduced anywhere in this package — it
-contains a real device address. A second capture (2026-12-10, touch-gesture session) is described next.
-
-**Device-initiated frames and channel facts (2026-12-10 gesture capture).** Channel facts, both captures agree:
-before any application frame the app writes `01 00` to the notify characteristic's CCCD (handle 0x000A in this
-capture) as an ATT Write Request — the session's only write-with-response — then fires its get burst (battery,
-firmware, volume, sleep, BLE address, listening mode, volume sync, ambient enabled; all eight within ~17 ms
-here), and every application frame is an ATT Write Command (0x52, no response) to `...0001`. Immediately after
-service discovery the phone requests a 20–30 ms connection interval, latency 2, supervision timeout 5 s.
-
-Device-initiated frames of type 0x20 do exist:
-- `FF 20 08 01 <mode>` — listening-mode change push: single byte, no result byte (the app's NOTIFY branch does
-  not strip one). Observed five times on touch-panel holds, cycling forward Universal → Clear Voice → HF Boost
-  → Power Boost → Universal with wrap-around (@40.71, 44.39, 47.87, 132.35, 550.05 s of that capture). The app
-  sends nothing after any push — no poll, no ack on the wire.
-- `FF 20 03 03 <b1> <b2> <b3>` — battery/charging-state push, observed once (@255.33 s) as `00 64 64`. b2/b3
-  match the get reply's left/right percent layout; b1 is unconfirmed (result byte or charging flag — OPEN.md).
-  No case byte, unlike the get reply.
-
-Touch media gestures are NOT AB frames: single/double/triple taps appear as AVRCP passthrough commands on the
-classic audio link (PLAY 0x44, PAUSE 0x46, FORWARD 0x4B, each press+release; no BACKWARD and no HFP traffic in
-this capture). No ambient-volume push (`FF 20 06 ...`) was ever observed — see OPEN.md.
-
-Two more wire facts from this session: the sleep get reply was `FF 40 02 03 00 68 0C` (little-endian 3176, not
-any app enum value; its low byte equals the truncated 6Hrs set byte 0x68 sent in the 2026-12-09 session — the
-stored state after that set is not a valid enum value, and the app's first-byte parser reads it as Off); and
-with the left bud in the case the battery get reply was `FF 40 03 04 00 64 64 64` (left 100, right 100,
-case 100 — the in-case bud still reports its own percent).
-
-## GAIA (Silencer line) — known Qualcomm family, Walkers' numbers on top
-
-This is the Qualcomm/CSR GAIA protocol PairFree already implements for other vendors. What differs here:
-vendorId **10** (0x000A), the command numbers below, and the CSR BLE characteristic UUIDs. The app treats
-the 0x8000 bit of a response status as the acknowledgement marker.
-
-**Classic RFCOMM frame** (built by the app's GAIA BREDR packet builder; parse side symmetric):
-
-| Offset | Field | Notes |
+| Command | Meaning | Data |
 |---|---|---|
-| 0 | Start | 0xFF |
-| 1 | Type | 0x01 |
-| 2 | Flags | 0 = no checksum, 1 = XOR checksum appended |
-| 3 | Payload length | payload bytes only (max 254) |
-| 4–5 | Vendor id | big-endian; Walkers uses 00 0A |
-| 6–7 | Command id | big-endian |
-| 8.. | Payload | |
-| last | XOR checksum | only when flags = 1, over all preceding bytes |
+| 02 | Auto Off | set: one byte of minutes (78 = 2Hrs, F0 = 4Hrs, 68 = 6Hrs, FF = Off as the app writes them) |
+| 03 | battery | left, right, case percent |
+| 04 | firmware | major, minor, patch |
+| 06 | ambient volume | left, right (0 to 14) |
+| 07 | volume sync | 0 or 1 |
+| 08 | Listening Mode | two bytes, low first: 0 = Universal to 3 = Power Boost |
+| 09 | ambient enabled | 0 or 1 |
 
-Total length = payload + 8 (+1 with checksum). The parser derives payload length from the total:
-total−9 when the flag bit is set, else total−8.
+Command `01` answers the earbuds' Bluetooth address and `05` restores defaults: PairFree sends neither. The app turns 07 and 09 on when they read off at connect; PairFree does that only just before a volume change.
 
-**BLE GATT frame.** No header, no length, no checksum: vendor id (2 bytes big-endian), command id (2 bytes
-big-endian), then payload. The app's BLE characteristic map holds the CSR GAIA endpoints under base
-`d102-11e1-9b23-00025b00a5a5`: Command `00001101-…`, Response `00001102-…`, Data `00001103-…`; the GATT
-service watches and writes on the Data endpoint characteristic.
+Auto Off is wrong in the app: it writes only the low byte, so its 6 hours (360) becomes 0x68 (104 minutes) and Off (65535) 0xFF, and both read back as Off. The read answers two bytes, low first. PairFree offers 2 and 4 hours and shows the other values it reads; see `OPEN.md`.
 
-**Response convention.** Payload index 0 is result/status; data starts at index 1 (battery millivolts are a
-little-endian 16-bit pair at indices 1–2, RSSI at index 1, API version bytes at 1–3, TWS speaker at 1 and
-channel at 2, TWS volume at 2).
+### Recorded with real earbuds
 
-**Commands used by Walkers.** Left earbud volume: get 647 / set 519 (the app's constant names mention LED
-control — historical). Right earbud volume: get 662 / set 534. Sleep ("auto off"): get 661 / set 533 with
-payload {0} = 2Hrs, {1} = 4Hrs, {2} = 6Hrs, {3} = Off. Listening mode: get 672 / set 544 (constant names
-mention user EQ — historical), wire values Universal=0 … Power Boost=3; the reply's index-1 byte maps to
-the app enum as value+1. Battery: 770, reply millivolts little-endian at indices 1–2; percent =
-round((mV − 3250) / 950) × 100 clamped at 0 — except the original Silencer, for which the app uses the
-received value directly as a percentage. RSSI: 769 (re-polled every 5 s). API version: 768. TWS routing:
-get 676 / set 548 (payload speaker + channel; reply index 1 = speaker 0 master / 1 slave, index 2 = channel
-0 stereo / 1 left / 2 right / 3 mono). TWS volume: get 677 / set 549 (0–127). Ambient mute: 522 with the
-flag verbatim ({0} or {1}); no screen caller found. Charger events: register notification 16385 (event 9 =
-charger), cancel 16386, event push 16387 whose index-1 byte == 1 means charger connected; the app answers
-the event with status 0 or 5. Defined but not sent from any screen: AV remote control 543, trim TWS volume
-550, EQ presets get 660 / set 532 (an equalizer manager exists but is not wired to the GAIA earbud screens).
-VM upgrade connect/control/disconnect 1600/1602/1601 are firmware-update traffic — never send.
+@Speedy-Cuber published frames from two Bluetooth logs of the Walker's Link app with a Suppressor (pull request #345, 2026-12-09 and 12-10). They are the vendor app's traffic, not PairFree's, and agree with the code. What they add:
+- The app writes this service without a response (PairFree does the same).
+- The Auto Off reply is two bytes: 4 hours answers `FF 40 02 03 00 F0 00`. After the app's one-byte 6 hours the earbuds answered `FF 40 02 03 00 68 0C` (0x0C68): the high byte is left as it was or is garbage.
+- The earbuds push a change of the Listening Mode made by holding the touch panel as `FF 20 08 01 mode`, with no result byte.
+- A battery push `FF 20 03 03 00 64 64` has no case byte and an unexplained first byte, so it is not laid out like the reply. PairFree reads the battery again when one arrives.
+- Taps on the earbuds are ordinary media controls, not frames of this protocol.
 
-**Connect behaviour.** The app probes features in order: get 647, then {662, 661, 672, 660}, then
-{676, 677}, then a 543 probe, then an upgrade probe; feature indices are LED=0, EQ=1, TWS=2, REMOTE=3,
-UPGRADE=4. Max volume state is 7 for Silencer 2 and 14 for the other GAIA models. Volume sent on the wire
-carries a per-ear balance offset from the app's local database: displayed ambient volume plus left/right
-balance = wire bytes. A fitment check re-sends {0} to both volume commands, then restores stored state.
+The retail unit's names are `Suppressor` and `LE-Suppressor`; the app also holds the spellings `Supressor` and `LE-Supressor` for early samples (a switch that is off in this build), which PairFree accepts too.
 
-**Worked examples.**
-- Battery get over RFCOMM (no checksum): `FF 01 00 00 00 0A 03 02` — start, type, flags 0, payload length
-  0, vendor 00 0A, command 03 02 (770).
-- The same over BLE GATT: `00 0A 03 02`.
-- Set left volume to 10 over RFCOMM (command 519 = 0x0207): `FF 01 00 01 00 0A 02 07 0A`.
+Examples: get battery `FF 40 03 00`, reply `FF 40 03 04 00 5A 5A 64`; set volume 7 and 7 `FF 80 06 02 07 07`; set HF Boost `FF 80 08 02 02 00`; set Auto Off 2Hrs `FF 80 02 01 78`.
 
-## AWHA over classic SPP (Disrupter) — new; com.awota SDK
+## 8. Server data
 
-**Transport.** Classic Bluetooth serial (RFCOMM). The SDK connects to one of two service UUIDs:
-`00001101-0000-1000-8000-00805f9b34fb` ("AW" variant) or `000007E3-0000-1000-8000-00805f9b34fb`
-("HA" variant). A flag chosen at connect time picks the UUID and, with it, one of two frame formats. Which
-format the Disrupter firmware answers is not determinable from the app alone (OPEN.md).
+No per-model feature list comes from any server: products and features are compiled into the app. Only four feature flags (the Suppressor's among them) and the equalizer preset list are remote.
 
-**Request frame, full form** (the SDK's OTA-layer sender; constant for 'P' is 80 = 0x50):
-
-| Offset | Field | Notes |
-|---|---|---|
-| 0 | 0x50 ('P') | start |
-| 1 | 0x41 ('A') | |
-| 2 | Subtype | hardcoded 0x0B for these commands |
-| 3 | 0x00 | |
-| 4 | Length | total frame length − 5 |
-| 5 | ctrl | (setFlag << 7) or group; groups: Device=0, DSP=1, HA=2, ZEN=3 |
-| 6 | Opcode | selects the command within the group |
-| 7 | Payload length | |
-| 8.. | Payload | |
-
-**Request frame, short form** (the SDK's other sender): just ctrl, opcode, payload length, payload — no
-'P' header. The app's command-name strings are log labels only; the selector is always group + opcode.
-
-**Response framing.** The parser resynchronises on a first byte in {0x00, 0x40, 0x01, 0x81, 0x02, 0x82,
-0x42} and takes a whole frame as byte[2] + 3 bytes long. For the full form the response starts 'P' (0x50),
-'I' (0x49), subtype echo; absolute index 11 echoes the opcode, index 12 is an ack status (0 = OK) and, for
-HA-group commands only, index 13 carries a return code — the same result table as AB (0 success … 0xFF fail).
-The SDK hands callers a data array copied from absolute index 10 onward, so every `data[n]` offset in the
-catalogue below is relative to that copy: data[0] = absolute index 10, and for HA commands data[3] is the
-return-code slot. For the short form the app matches response[0] == ctrl and response[1] == opcode.
-Field semantics below were read from the service layer's parsers; a recording would confirm the exact
-response header on the wire (OPEN.md).
-
-**Command catalogue** (group.opcode → meaning, reply field the app reads):
-- Device (0) op 4: connection status — data[3], bit 6 and bit 0 (ear-side flag) read by the service.
-- Device (0) op 5: battery — data[3], [4], [5] = left, right, case percent.
-- Device (0) op 13: firmware version — data[3..5] left and data[6..8] right, each major.minor.patch.
-- HA (2) op 29: volume — get returns wire levels at data[4], [5] (left, right); set sends two bytes. The
-  app's displayed ambient volume plus per-ear balance = wire byte; when both computed values are ≤ 0 the
-  app mutes first (op 21) and then writes.
-- HA (2) op 5: sound mode — get returns data[4] = environment index; set sends {modeIndex}. The index is
-  focus group × 4 + listening mode: 0 Front+Universal, 1 Front+Clear Voice, 2 Front+HF Boost,
-  3 Front+Power Boost, 4 … 7 the same four under 360.
-- HA (2) op 21: ambient mute — get: data[4] == 0 means muted; set sends {1} unmuted / {0} muted. Driven
-  automatically by the volume logic above; no dedicated screen control found.
-- HA (2) op 9: HA table — get (request {modeIndex}) returns flags in data[4]; set sends
-  [modeIndex, noiseCancelling wire, listeningFocus wire, 0]. NoiseCancelling wire values are ON = 0xDC
-  (signed −36) and OFF = 0x1C (28) — odd, reported exactly as the app holds them (OPEN.md). ListeningFocus
-  wire: Front = 1, 360 = 0.
-- HA (2) op 11: ambient mode — get checks data[4] == 0; set sends [v, 3, v, 3] where v is 19 for
-  "Max Protection" or 18 for "Life Style".
-- DSP (1) op 9: equalizer switch — {b}; reply data[3] == 1 means on.
-- DSP (1) op 7: equalizer bands — set sends 20 bytes, the ten signed band gains repeated twice; get parses
-  response indices 3–12 (ten band gains). Bands are 32, 64, 125, 250, 500, 1k, 2k, 4k, 8k, 16k per the app's gain-holder
-  field names; on-screen band captions were not found in the string table (OPEN.md).
-- DSP (1) op 8: equalizer global gain — set sends {g, g}; get reads data[3].
-- DSP (1) op 6: custom-equalizer flag — {b}; reply data[3] == 1 means on.
-
-**Worked examples.**
-- Battery get (Device group, opcode 5, read → ctrl 0x00; total 8 bytes so length field = 3):
-  `50 41 0B 00 03 00 05 00`.
-- Set volume left 8 right 8 (HA group, set flag → ctrl = 0x80 or 2 = 0x82; opcode 29 = 0x1D; total 10 so
-  length field = 5): `50 41 0B 00 05 82 1D 02 08 08`.
-
-## Muff serial (Recon BT, Firemax BT, Razor, Razor v2, XCel) — new BLE serial
-
-**Transport.** Bluetooth LE; the app subscribes to notifications and then sends a read frame.
-
-**Frame.** Eight bytes:
-
-| Offset | Field | Notes |
-|---|---|---|
-| 0 | Start | always 0x5A |
-| 1 | Function | see below |
-| 2 | Battery level | percent (reply) |
-| 3 | Always 0x00 | |
-| 4 | Volume | wire value; displayed = wire − 1 |
-| 5 | Sleep mode | Off=4, 2Hrs=1, 4Hrs=2, 6Hrs=3 (note: differs from AB and GAIA) |
-| 6 | Listening mode | app enum values: Universal=1 … Power Boost=4 |
-| 7 | Checksum | sum of bytes 0–6, masked to one byte |
-
-**Function bytes.** Read = 0xAA, write = 0xBB, update = 0xC7 (firmware-update traffic — never send),
-read/max volume = 0xFA, notify-volume = 0xAF, plain notify = 0x00.
-
-**Parsing.** The app rejects frames shorter than 8 bytes or carrying the write function; when a notification
-carries a multiple of 8 bytes it reads the last 8, otherwise the first 8; it verifies start byte, a valid
-function and the checksum.
-
-**Single-feature writes.** A write carries one feature's value in its slot (volume at 4, sleep at 5,
-listening at 6) and blanks the other two slots to 26 (0x1A, "no change"). The battery slot carries the last
-known battery level. Volume wire range is 0–10 normally (displayed 0–9); if the device answers a volume
-read with a notify-volume frame first, the app raises its max state to 14 and the wire range extends to 15.
-
-**Worked examples.**
-- Read request: `5A AA 00 00 00 00 00` + checksum (90 + 170 = 260; 260 mod 256 = 4) →
-  `5A AA 00 00 00 00 00 04`.
-- Volume read request: `5A FA 00 00 00 00 00` + checksum (90 + 250 = 340; mod 256 = 84 = 0x54) →
-  `5A FA 00 00 00 00 00 54`.
-- Write listening mode Clear Voice (wire 2), battery slot 0, volume and sleep blanked to 26:
-  `5A BB 00 00 1A 1A 02` + checksum (90+187+0+0+26+26+2 = 331; mod 256 = 75 = 0x4B) →
-  `5A BB 00 00 1A 1A 02 4B`.
-
-## WT serial (Razor WT, Recon WT) — new BLE serial
-
-**Transport.** Bluetooth LE, same manager style as Muff.
-
-**Frame.** Nine bytes:
-
-| Offset | Field | Notes |
-|---|---|---|
-| 0 | Start | always 0x5A |
-| 1 | Function | read = 0xAA, write = 0xBB, max-volume query = 0xFA (same values as Muff) |
-| 2 | Battery level | percent (reply); writes carry 0 here |
-| 3 | Volume | wire 0–7; displayed = wire + 1 → UI 1–8 |
-| 4 | Main channel | wire 0–21; displayed = wire + 1 → UI 1–22 |
-| 5 | Sub channel | wire 0–99; displayed as-is (no offset) |
-| 6 | Priority channel | wire 0–22; displayed as-is (no offset) |
-| 7 | Vox mode | Disable=0, Low=1, High=2 |
-| 8 | Checksum | sum of bytes 0–7, masked to one byte |
-
-**Parsing.** The app requires exactly nine bytes, start byte 0x5A, a valid function and a matching
-checksum. When sub or priority channel is disabled the app's getter reports 0; what the earbuds put on the
-wire for "disabled" needs a recording (OPEN.md). Channel presets with names are an app-local feature stored
-on the phone — no wire traffic.
-
-**Worked example.**
-- Read request: `5A AA 00 00 00 00 00 00` + checksum (90 + 170 = 260; mod 256 = 4) →
-  `5A AA 00 00 00 00 00 00 04`.
+- Feature flags (Flagsmith): blocked: the request carries the app's environment key; checked: `FeatureFlags`, `FlagConfigurationManagerKt`, `Environment`, whose bundled defaults are all off.
+- Equalizer preset list (Firebase Remote Config): blocked: the request carries the app's Firebase key; checked: `RemoteConfigurationManager`, `SoundEqualizerConfigurationManager` and `res/xml/remote_config_defaults.xml`, whose Rock and Dance presets PairFree uses.
+- The account and firmware server: blocked: every request carries the app's key or a user sign-in, and firmware is out; checked: the endpoint list of `APIService`.

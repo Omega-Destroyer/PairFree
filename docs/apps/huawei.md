@@ -28,7 +28,7 @@ PairFree for Linux is the same program, drawn with GTK 4 and a system-tray icon.
 
 ## Huawei and Honor models
 
-PairFree knows 55 Huawei and Honor models. Models that have been tried on real earbuds: HUAWEI Eyewear 2.
+PairFree knows 54 Huawei and Honor models. Models that have been tried on real earbuds: HUAWEI Eyewear 2.
 
 Huawei support is read from Huawei's own apps (HUAWEI Audio Connect 2.0.7.390, and AI Life 11.0.2.305 for the oldest models), checked against LibreBuds, HuaweiPods and OpenFreebuds. A HUAWEI Eyewear 2 has been tried with PairFree on Linux (reads and device report); the other models have not been tried yet.
 
@@ -88,7 +88,6 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <tr><td>FreeBuds 4E (open fit)</td><td>Battery, Gestures</td><td>Public research</td><td>Awaiting PairFree hardware test</td></tr>
 <tr><td>W Buds 2</td><td>Battery, Noise control, Gestures</td><td>Public research</td><td>Awaiting PairFree hardware test</td></tr>
 <tr><td>W Buds</td><td>Battery, Noise control, Gestures</td><td>Public research</td><td>Awaiting PairFree hardware test</td></tr>
-<tr><td>HONOR Earbuds A Pro</td><td>Catalogue entry</td><td>Catalogue</td><td>Catalogue only</td></tr>
 <tr><td>HONOR Earbuds X9</td><td>Catalogue entry</td><td>Catalogue</td><td>Catalogue only</td></tr>
 <tr><td>HONOR Earbuds 2 Lite</td><td>Battery</td><td>Catalogue</td><td>Awaiting PairFree hardware test</td></tr>
 <tr><td>HUAWEI Eyewear (2022)</td><td>Battery, Gestures, Device settings</td><td>Catalogue</td><td>Awaiting PairFree hardware test</td></tr>
@@ -143,8 +142,6 @@ PairFree controls earbuds of other brands too:
 - [KZ](https://omega-destroyer.github.io/PairFree/open-source-kz-app/)
 - [Xiaomi](https://omega-destroyer.github.io/PairFree/open-source-xiaomi-app/)
 - [TOZO](https://omega-destroyer.github.io/PairFree/open-source-tozo-app/)
-- [Walker's](https://omega-destroyer.github.io/PairFree/open-source-walkers-app/)
-- [EPOS](https://omega-destroyer.github.io/PairFree/open-source-epos-app/)
 
 ---
 

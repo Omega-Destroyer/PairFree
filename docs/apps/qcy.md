@@ -29,7 +29,7 @@ PairFree for Linux is the same program, drawn with GTK 4 and a system-tray icon.
 
 ## QCY models
 
-PairFree knows 194 QCY models. Models that have been tried on real earbuds: QCY H3 Pro, QCY MeloBuds N30, QCY MeloBuds N65, QCY MeloBuds Pro, QCY T13 ANC2, QCY T18.
+PairFree knows 194 QCY models. Models that have been tried on real earbuds: QCY H3 Pro, QCY MeloBuds N65, QCY MeloBuds Pro, QCY T13 ANC2, QCY T18.
 
 QCY support is read from QCY's own app. It has not been tried with PairFree yet.
 
@@ -141,7 +141,7 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <tr><td>QCY MeloBuds HT18 Lite</td><td><code>5D4C</code></td><td>WUQI</td><td>Earbuds</td><td>ANC (5 scenes), transparency (7 levels)</td><td>game mode, wind detection, sleep mode, LDAC, two devices, balance, timed power off, touch controls, turn off after disconnecting, find my earbuds</td><td>Not tested</td></tr>
 <tr><td>QCY MeloBuds N20</td><td><code>8074</code></td><td>JieLi</td><td>Earbuds</td><td>ANC (5 scenes), transparency</td><td>sleep mode, game mode, two devices, balance, timed power off, turn off after disconnecting, find my earbuds</td><td>Not tested</td></tr>
 <tr><td>QCY MeloBuds N20 Pro</td><td><code>8079</code></td><td>JieLi</td><td>Earbuds</td><td>ANC (5 scenes), transparency</td><td>sleep mode, LDAC, two devices, balance, timed power off, game mode and sound effects, turn off after disconnecting, find my earbuds</td><td>Not tested</td></tr>
-<tr><td><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/data/qcy/reports/MeloBudsN30_8071_2.0.3_windows.txt">QCY MeloBuds N30</a></td><td><code>8071</code></td><td>JieLi</td><td>Earbuds</td><td>ANC (5 scenes), transparency</td><td>sleep mode, game mode, two devices, balance, timed power off, turn off after disconnecting, find my earbuds</td><td>Tested</td></tr>
+<tr><td>QCY MeloBuds N30</td><td><code>8071</code></td><td>JieLi</td><td>Earbuds</td><td>ANC (5 scenes), transparency</td><td>sleep mode, game mode, two devices, balance, timed power off, turn off after disconnecting, find my earbuds</td><td>Not tested</td></tr>
 <tr><td>QCY MeloBuds N50</td><td><code>477A</code></td><td>JieLi</td><td>Earbuds</td><td>ANC (5 scenes), transparency</td><td>sleep mode, game mode, two devices, balance, timed power off, turn off after disconnecting, find my earbuds</td><td>Not tested</td></tr>
 <tr><td>QCY MeloBuds N60</td><td><code>5D42</code></td><td>WUQI</td><td>Earbuds</td><td>ANC (5 scenes), transparency (7 levels)</td><td>game mode, wind detection, sleep mode, LDAC, two devices, balance, timed power off, touch controls, turn off after disconnecting, find my earbuds</td><td>Not tested</td></tr>
 <tr><td>QCY MeloBuds N60</td><td><code>5D47</code></td><td>WUQI</td><td>Earbuds</td><td>ANC (5 scenes), transparency (7 levels)</td><td>game mode, wind detection, sleep mode, LDAC, two devices, balance, timed power off, touch controls, turn off after disconnecting, find my earbuds</td><td>Not tested</td></tr>
@@ -287,8 +287,6 @@ PairFree controls earbuds of other brands too:
 - [KZ](https://omega-destroyer.github.io/PairFree/open-source-kz-app/)
 - [Xiaomi](https://omega-destroyer.github.io/PairFree/open-source-xiaomi-app/)
 - [TOZO](https://omega-destroyer.github.io/PairFree/open-source-tozo-app/)
-- [Walker's](https://omega-destroyer.github.io/PairFree/open-source-walkers-app/)
-- [EPOS](https://omega-destroyer.github.io/PairFree/open-source-epos-app/)
 
 ---
 

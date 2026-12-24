@@ -121,8 +121,6 @@ PairFree controls earbuds of other brands too:
 - [Motorola](https://omega-destroyer.github.io/PairFree/open-source-motorola-app/)
 - [KZ](https://omega-destroyer.github.io/PairFree/open-source-kz-app/)
 - [TOZO](https://omega-destroyer.github.io/PairFree/open-source-tozo-app/)
-- [Walker's](https://omega-destroyer.github.io/PairFree/open-source-walkers-app/)
-- [EPOS](https://omega-destroyer.github.io/PairFree/open-source-epos-app/)
 
 ---
 

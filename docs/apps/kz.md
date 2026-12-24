@@ -89,8 +89,6 @@ PairFree controls earbuds of other brands too:
 - [Motorola](https://omega-destroyer.github.io/PairFree/open-source-motorola-app/)
 - [Xiaomi](https://omega-destroyer.github.io/PairFree/open-source-xiaomi-app/)
 - [TOZO](https://omega-destroyer.github.io/PairFree/open-source-tozo-app/)
-- [Walker's](https://omega-destroyer.github.io/PairFree/open-source-walkers-app/)
-- [EPOS](https://omega-destroyer.github.io/PairFree/open-source-epos-app/)
 
 ---
 

@@ -27,7 +27,7 @@ PairFree for Linux is the same program, drawn with GTK 4 and a system-tray icon.
 
 ## OnePlus, OPPO and realme models
 
-PairFree knows 119 OnePlus, OPPO and realme models. Models that have been tried on real earbuds: OPPO Enco Buds2 Pro, OnePlus Buds 4, OnePlus Nord Buds 3 Pro, realme Buds Air7, realme Buds T200 Lite, realme Buds T300, realme Buds T310.
+PairFree knows 119 OnePlus, OPPO and realme models. Models that have been tried on real earbuds: OPPO Enco Buds2 Pro, OnePlus Buds 4, OnePlus Nord Buds 3 Pro, realme Buds Air7, realme Buds T200 Lite, realme Buds T310.
 
 OnePlus and OPPO support is read from HeyMelody (117.6.6) and realme and DIZO support from realme Link (5.8.811.2814), which are the same protocol; both were checked against the official apps, and the OnePlus side against PairFree run on virtual earbuds. None of the realme and DIZO models has been tried on real earbuds yet.
 
@@ -115,7 +115,7 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <tr><td>realme Buds T110</td><td><code>062812</code></td><td>battery; 3 equalizer presets; game mode; touch controls</td><td>Read from realme Link 5.8.811; not tested</td></tr>
 <tr><td>realme Buds T02</td><td><code>065052</code></td><td>battery; 4 equalizer presets; game mode; touch controls; custom equalizer; 1 more switches</td><td>Read from realme Link 5.8.811; not tested</td></tr>
 <tr><td>realme Buds T01</td><td><code>064412</code></td><td>battery; 3 equalizer presets; game mode; touch controls</td><td>Read from realme Link 5.8.811; not tested</td></tr>
-<tr><td>realme Buds T300</td><td><code>062412</code></td><td>battery; noise control: off, noise cancelling, transparency; 4 equalizer presets; game mode; touch controls; custom equalizer; 2 more switches</td><td><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/data/oneplus/reports/realmeBudsT300_issue466.txt">Tested</a> by a user report</td></tr>
+<tr><td>realme Buds T300</td><td><code>062412</code></td><td>battery; noise control: off, noise cancelling, transparency; 4 equalizer presets; game mode; touch controls; custom equalizer; 2 more switches</td><td>Read from realme Link 5.8.811; not tested</td></tr>
 <tr><td>realme Buds T300 Pro</td><td><code>066452</code></td><td>battery; noise control: off, noise cancelling, transparency; 4 equalizer presets; game mode; touch controls; dynamic bass; custom equalizer; ear tip fit test; 8 more switches</td><td>Read from realme Link 5.8.811; not tested</td></tr>
 <tr><td>realme Buds T310</td><td><code>063C12</code></td><td>battery; noise control: off, noise cancelling, transparency; 4 equalizer presets; game mode; touch controls; dynamic bass; custom equalizer; ear tip fit test; 5 more switches</td><td><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/data/oneplus/reports/realmeBudsT310_063C12_0.30.0.txt">Tested</a> by a user report</td></tr>
 <tr><td>realme Buds Wireless 3 Neo</td><td><code>050C12</code></td><td>battery; 4 equalizer presets; game mode; touch controls; dynamic bass; custom equalizer; 3 more switches</td><td>Read from realme Link 5.8.811; not tested</td></tr>
@@ -206,8 +206,6 @@ PairFree controls earbuds of other brands too:
 - [KZ](https://omega-destroyer.github.io/PairFree/open-source-kz-app/)
 - [Xiaomi](https://omega-destroyer.github.io/PairFree/open-source-xiaomi-app/)
 - [TOZO](https://omega-destroyer.github.io/PairFree/open-source-tozo-app/)
-- [Walker's](https://omega-destroyer.github.io/PairFree/open-source-walkers-app/)
-- [EPOS](https://omega-destroyer.github.io/PairFree/open-source-epos-app/)
 
 ---
 

@@ -426,6 +426,42 @@
       "brand": "baseus",
       "what": "Baseus Encok W3: not in the Baseus app's catalogue (the Encok W04, W05 Lite, W11 and others are), and it lists only the standard audio services (A2DP source/sink, AVRCP, hands-free), so PairFree has no channel to talk to it. It needs the Baseus app's entry for it or a recording from the Baseus app.",
       "reported": "issue #464, 2026-12-20"
+    },
+    {
+      "id": "sendem-g400-tws",
+      "brand": "all",
+      "what": "Sendem G400-TWS (Bluetooth name 'G400'; the reporter thinks the chip is a Jieli 'Jerry6973D4', not confirmed): lists only the standard audio services (110b, 110e, 111e), so there is no maker's app named and no channel to open. Wanted: touch controls, battery, equalizer.",
+      "reported": "issue #494, 2026-12-23"
+    },
+    {
+      "id": "rose-ceramics-mk2",
+      "brand": "all",
+      "what": "ROSE (Roseselsea) Ceramics MK2, app RoseLink (config names ceramics_mk2_5736 / ceramics_mk2_8912f): service 0cf12d31-fac3-4553-bd80-d6832e7b3931 over RFCOMM with its own framing (FF SEQ LEN BODY CS AA from the host, DD ... CS AA back), firmware 1.6.0; the reporter gives real frames from an HCI capture of RoseLink and links an open-source project (AkiraLyu/ceramics-mk2-ctl, licence not checked, not read). The RoseLink app itself is not among the reference APKs, so nothing is built; the vendor's app has to be read first.",
+      "reported": "issue #490, 2026-12-23"
+    },
+    {
+      "id": "harman-kardon-aura-studio-4",
+      "brand": "all",
+      "what": "Harman Kardon Aura Studio 4 (a speaker; services 110b and 110e only): not earbuds, and speakers are held back; the vendor's app is not among the reference APKs.",
+      "reported": "issue/discussion #487, 2026-12-23"
+    },
+    {
+      "id": "lenovo-gm2-pro",
+      "brand": "all",
+      "what": "Lenovo thinkplus GM2 Pro (Bluetooth name in Chinese, thinkplus-GM2 pro; lists 1101 and the standard audio services): no vendor service shows and the maker's app is not named.",
+      "reported": "issue #486, 2026-12-23; other Lenovo requests #449 #461"
+    },
+    {
+      "id": "boat-rockerz-551-anc-pro",
+      "brand": "all",
+      "what": "boAt Rockerz 551 ANC Pro (headphones; lists 1101, the standard audio services and fe010000-1234-5678-abcd-00805f9b34fb): same family as the other boAt requests (registry wishlist boat-earbuds); the boAt Hearables app is in the Reference APKs folder but boAt is not built.",
+      "reported": "issue #491, 2026-12-23"
+    },
+    {
+      "id": "honor-earbuds-a-a-pro",
+      "brand": "huawei",
+      "what": "HONOR Earbuds A and A Pro (PAK-B10): not listed; see the registry item honor-earbuds-a-a-pro-not-listed.",
+      "reported": "discussion #485 and issue #496, 2026-12-23"
     }
   ]
 }

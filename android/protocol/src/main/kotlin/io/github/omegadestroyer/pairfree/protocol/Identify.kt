@@ -3,6 +3,7 @@ package io.github.omegadestroyer.pairfree.protocol
 import io.github.omegadestroyer.pairfree.protocol.baseus.BaseusModels
 import io.github.omegadestroyer.pairfree.protocol.beyerdynamic.BeyerModels
 import io.github.omegadestroyer.pairfree.protocol.cambridge.CambridgeModels
+import io.github.omegadestroyer.pairfree.protocol.epos.EposModels
 import io.github.omegadestroyer.pairfree.protocol.fairbuds.FairbudsModel
 import io.github.omegadestroyer.pairfree.protocol.kz.KzModels
 import io.github.omegadestroyer.pairfree.protocol.motorola.MotorolaModels
@@ -45,7 +46,7 @@ import io.github.omegadestroyer.pairfree.protocol.yandex.YandexModels
 import io.github.omegadestroyer.pairfree.protocol.yandex.YandexWire
 
 /** The brands PairFree controls. */
-public enum class Maker { SOUNDPEATS, SOUNDCORE, SAMSUNG, SONY, BOSE, JBL, APPLE, NOTHING, PIXEL, QCY, ONEMORE, EARFUN, CAMBRIDGE, ONEPLUS, SENNHEISER, JABRA, SKULLCANDY, HUAWEI, BASEUS, DELL, FAIRBUDS, MOONDROP, YANDEX, BEYERDYNAMIC, TEUFEL, MOTOROLA, KZ, XIAOMI, TOZO, WALKERS }
+public enum class Maker { SOUNDPEATS, SOUNDCORE, SAMSUNG, SONY, BOSE, JBL, APPLE, NOTHING, PIXEL, QCY, ONEMORE, EARFUN, CAMBRIDGE, ONEPLUS, SENNHEISER, JABRA, SKULLCANDY, HUAWEI, BASEUS, DELL, FAIRBUDS, MOONDROP, YANDEX, BEYERDYNAMIC, TEUFEL, MOTOROLA, KZ, XIAOMI, TOZO, WALKERS, EPOS }
 
 /**
  * Which brand a paired device is, from what Android keeps for it: its Bluetooth name and the services it lists
@@ -68,6 +69,8 @@ public object Identify {
         val byService = Maker.entries.filter { hasOwnService(it, uuids) }
         // Two brands' services on one device (a user's "Nothing Ear" listed Nothing's and another brand's, issue #30) are told apart by the name, never guessed.
         val only = byService.singleOrNull()
+        // EPOS' headsets open the same serial service as Sennheiser's Nautilus headphones (EPOS was Sennheiser's headset line), so a name of EPOS' decides over it.
+        if (only == Maker.SENNHEISER && (EposModels.fromName(n) != null || byName(listOf(Maker.EPOS), n, words)?.value == Maker.EPOS)) return Maker.EPOS
         if (only != null && only != Maker.ONEPLUS) return only
         // OnePlus's service may sit on other makers' OPPO-based chips (a hypothesis for issue #30), so a name that is another brand's decides over it.
         if (only == Maker.ONEPLUS) return byName(Maker.entries.filter { it != Maker.ONEPLUS }, n, words)?.value ?: Maker.ONEPLUS
@@ -108,7 +111,7 @@ public object Identify {
             // Skullcandy's own serial services: the AT one its Airoha earbuds list and Bragi's RPC one (docs/skullcandy/PROTOCOL.md section 9).
             Maker.SKULLCANDY -> SkullcandyServices.AT.lowercase() in list || SkullcandyServices.RPC.lowercase() in list
             Maker.BEYERDYNAMIC -> BeyerModels.ownService(list) != null
-            Maker.SOUNDPEATS, Maker.JBL, Maker.QCY, Maker.ONEMORE, Maker.EARFUN, Maker.CAMBRIDGE, Maker.JABRA, Maker.HUAWEI, Maker.BASEUS, Maker.DELL, Maker.FAIRBUDS, Maker.MOONDROP, Maker.TEUFEL, Maker.MOTOROLA, Maker.KZ, Maker.XIAOMI, Maker.TOZO, Maker.WALKERS -> false
+            Maker.SOUNDPEATS, Maker.JBL, Maker.QCY, Maker.ONEMORE, Maker.EARFUN, Maker.CAMBRIDGE, Maker.JABRA, Maker.HUAWEI, Maker.BASEUS, Maker.DELL, Maker.FAIRBUDS, Maker.MOONDROP, Maker.TEUFEL, Maker.MOTOROLA, Maker.KZ, Maker.XIAOMI, Maker.TOZO, Maker.WALKERS, Maker.EPOS -> false
             // Yandex's state service (the same one a Drops earbud lists over GATT on the classic radio, docs/yandex/PROTOCOL.md section 2).
             Maker.YANDEX -> YandexWire.SERVICE.lowercase() in list
         }
@@ -144,6 +147,8 @@ public object Identify {
         Maker.XIAOMI -> XiaomiModels.fromName(name) != null
         Maker.TOZO -> TozoModels.fromName(name) != null
         Maker.WALKERS -> WalkersModels.fromName(name) != null
+        // "C20" and "C50" alone say nothing of the brand: they are EPOS' only with its serial service (above).
+        Maker.EPOS -> EposModels.fromName(name) != null && !name.trim().uppercase().removePrefix("LE-").let { it == "C20" || it == "C50" }
         Maker.SAMSUNG, Maker.BOSE -> false
     }
 

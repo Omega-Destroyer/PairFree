@@ -278,6 +278,7 @@ PairFree controls earbuds of other brands too:
 - [KZ](https://omega-destroyer.github.io/PairFree/open-source-kz-app/)
 - [Xiaomi](https://omega-destroyer.github.io/PairFree/open-source-xiaomi-app/)
 - [Walker's](https://omega-destroyer.github.io/PairFree/open-source-walkers-app/)
+- [EPOS](https://omega-destroyer.github.io/PairFree/open-source-epos-app/)
 
 ---
 

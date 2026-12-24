@@ -1,0 +1,8 @@
+Bluetooth name:  EPOS C20
+Address:         00:16:94:XX:XX:XX
+Android class:   audio/video (0x0404)
+Type:            classic
+Its services:    00000000-0000-1000-8000-00805f9b34fb, 00000000-0000-1000-8000-00805f9b34fb, 00001108-0000-1000-8000-00805f9b34fb, 0000110b-0000-1000-8000-00805f9b34fb, 0000110e-0000-1000-8000-00805f9b34fb, 0000111e-0000-1000-8000-00805f9b34fb, 1ddce62a-ecb1-4455-8153-0743c87aec9f, 63331358-23c1-11e5-b696-feff819cdc9f
+Why not listed:  taken for sennheiser, but PairFree cannot control this one
+App:             PairFree 0.23.0
+Phone:           Fairphone FP4, Android 15 (API 35)

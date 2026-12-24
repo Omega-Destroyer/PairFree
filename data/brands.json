@@ -270,5 +270,13 @@
     "page": "docs/devices/walkers.md",
     "slug": "walkers",
     "table": "gen_walkers_table"
+  },
+  "epos": {
+    "maker": "EPOS",
+    "name": "EPOS",
+    "class": "Epos",
+    "page": "docs/devices/epos.md",
+    "slug": "epos",
+    "table": "gen_epos_table"
   }
 }

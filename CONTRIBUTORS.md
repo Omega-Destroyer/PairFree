@@ -13,6 +13,8 @@ Want to be on this list? One report from your model helps: see [Help add your mo
 
 | Who | Earbuds | What they sent |
 |-----|---------|----------------|
+| [@dceee](https://github.com/dceee) | EPOS IMPACT 1060 ANC | The services the headset lists, with the report that it was not offered ([#397](https://github.com/Omega-Destroyer/PairFree/issues/397)) |
+| [@Auserwithitches](https://github.com/Auserwithitches) | EPOS C20 | The services the headset lists, with the report that it was not offered ([#245](https://github.com/Omega-Destroyer/PairFree/issues/245)) |
 | [@secretmango](https://github.com/secretmango) | Sennheiser Momentum 4 Wireless | A device report, firmware 3.38.3: the first from this model ([#497](https://github.com/Omega-Destroyer/PairFree/issues/497)) |
 | [@palito1980](https://github.com/palito1980) | TOZO NC9 Pro | A device report, firmware 0.5.5: the first TOZO earbuds that connected and answered ([#500](https://github.com/Omega-Destroyer/PairFree/issues/500)) |
 | [@dc277](https://github.com/dc277) | TOZO A1 | A connection report ([#498](https://github.com/Omega-Destroyer/PairFree/issues/498)) |
@@ -167,6 +169,7 @@ A language is one file ([docs/TRANSLATING.md](docs/TRANSLATING.md)). Translators
 | [@YoannDev90](https://github.com/YoannDev90) | KZ (research) | A research package for the KZ Audio app 1.0.8 ([pull request #293](https://github.com/Omega-Destroyer/PairFree/pull/293), merged): the starting point of the KZ brand, which PairFree then checked and corrected against the app (differences in docs/UPSTREAM.md) |
 | [@YoannDev90](https://github.com/YoannDev90) | A research package for Xiaomi, Redmi and POCO earbuds (the product list, routing, frame vectors and hardware-capture findings; [pull request #296](https://github.com/Omega-Destroyer/PairFree/pull/296)) |
 | [@Speedy-Cuber](https://github.com/Speedy-Cuber) | Walker's Suppressor | The device report that asked for Walker's ([#297](https://github.com/Omega-Destroyer/PairFree/issues/297)) and a research package for the Walker's Link app with frames recorded between it and the earbuds ([pull request #345](https://github.com/Omega-Destroyer/PairFree/pull/345)): how the app writes to them, the Auto Off reply and the earbuds' own notifications |
+| [@YoannDev90](https://github.com/YoannDev90) | EPOS (research) | A research package for EPOS Connect 2.5.0 ([pull request #295](https://github.com/Omega-Destroyer/PairFree/pull/295), merged): the product list and the app's command names, a start that PairFree then checked and corrected against the app and its native library (differences in docs/UPSTREAM.md) |
 
 ## And the projects PairFree learns from
 

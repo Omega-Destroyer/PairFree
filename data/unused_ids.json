@@ -1185,5 +1185,14 @@
     "WalkersCommands.GAIA_4001": "blocked: the app registers only the charger event, whose handler does nothing, so PairFree registers none; checked: GaiaViewModel.onFeaturesDiscovered and MainGaiaManager's event handler",
     "WalkersCommands.GAIA_4002": "blocked: PairFree registers no event, so it has none to cancel; checked: MainGaiaManager.getNotifications",
     "WalkersCommands.WALKIE_FA": "blocked: the app defines the volume-scale read for these muffs and never sends it, and has no volume control for them; checked: WTDataPacket.maxVolumePacket and WalkieTalkieViewModel"
+  },
+  "epos": {
+    "EposCommands.ANC_GET_MAX_ADJUSTABLE_ANC_LEVEL": "blocked: app-internal: the app reads the top of the noise cancelling level and its screen offers three fixed steps whatever it says; checked: p104x2/f.java stores it (f9134D), HearThroughFragment clips the level to 0..2 and layout slider_discrete has valueTo 2",
+    "EposCommands.GET_MAX_ADJUSTABLE_HEAR_THROUGH_LEVEL": "blocked: app-internal: the app reads the top of the TalkThrough level and its screen offers three fixed steps whatever it says; checked: p104x2/f.java stores it (f9142M), HearThroughFragment clips the level to 0..2 and layout slider_discrete has valueTo 2",
+    "EposCommands.CONTROL": "blocked: app-internal: turns battery events on or off; PairFree polls the battery instead; checked: p104x2/f.java case EnableBatteryEvents/DisableBatteryEvents sends Control [1]/[0]",
+    "EposCommands.PRODUCT_GUID": "blocked: app-internal: the product's GUID, used to tell the IMPACT 1000's mono and stereo variants apart for their pictures and menus; PairFree asks that model everything and shows what answers; checked: p104x2/f.java y() compares it with two fixed GUIDs",
+    "EposCommands.GET_MMI_ACTIONS": "blocked: the app never offers the button settings page: its menu builder never adds ButtonControls and the page closes itself; checked: S1/r.java (no ButtonControls entry), ButtonControlsFragment.onViewCreated pops back, p104x2/f.java r()",
+    "EposCommands.SET_MMI_ACTIONS": "blocked: the app never offers the button settings page: its menu builder never adds ButtonControls and the page closes itself; checked: S1/r.java (no ButtonControls entry), ButtonControlsFragment.onViewCreated pops back, p002a2/a.java",
+    "EposCommands.OVERRIDE_LINK_POLICY": "blocked: app-internal: a link policy write the app sends after reading its own position in the pairing list, with no setting; checked: p104x2/f.java GetRequesterRemoteDevicePos_RSP handler"
   }
 }

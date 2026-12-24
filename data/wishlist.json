@@ -62,12 +62,6 @@
       "reported": "issue #59"
     },
     {
-      "id": "epos-headsets",
-      "brand": "all",
-      "what": "EPOS headsets (EPOS C20).",
-      "reported": "issue #95; issue #245 (EPOS C20 lists Sennheiser Communications service 1ddce62a-ecb1-4455-8153-0743c87aec9f, so PairFree says taken for sennheiser); pull request #295 (research package for EPOS Connect 2.5.0); issue #397 (EPOS IMPACT 1060 ANC, Sennheiser Communications service, 2026-12-15)"
-    },
-    {
       "id": "aukey-earbuds",
       "brand": "all",
       "what": "AUKEY earbuds (EP-N5).",
@@ -504,6 +498,12 @@
       "brand": "app",
       "what": "An option to stop PairFree taking the headphones back when they reconnect.",
       "reported": "issue #444"
+    },
+    {
+      "id": "epos-device-art",
+      "brand": "epos",
+      "what": "Drawings of the EPOS headsets and earbuds: the screens show the generic drawings until they are traced from product pictures.",
+      "reported": "integration of the brand (2026-12-24)"
     }
   ]
 }

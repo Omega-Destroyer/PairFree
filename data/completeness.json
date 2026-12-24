@@ -10992,6 +10992,194 @@
         "TOZO-A1"
       ],
       "what": "Bug, #498 (0.32.0, motorola edge 2022): no answer over LE on the classic address and the scan did not see its advert. The app's list has seven A1 marks plus TOZO-A1 61, all unified."
+    },
+    {
+      "id": "epos-brand-build",
+      "brand": "epos",
+      "models": [
+        "All EPOS products"
+      ],
+      "status": "built",
+      "what": "EPOS is a PairFree brand since 2026-12-24, read from EPOS Connect 2.5.0 and its native library: the Nautilus protocol over the serial service for the app's 22 products (ADAPT, IMPACT, MB 660, C20, C50): battery and charging, ANC and TalkThrough with their levels and adaptive switch, the noise cancelling switch and amount, sound presets and the Director preset's settings, sidetone, call enhancement, speech clarity, call volume normalizer, audio limiter, media mode, voice prompts and language, prompts in calls, out of range warning, talk while muted, busylight, call and wear settings, smart pause, auto power off, multipoint, voice assistant, boom arm side. Nothing tried on any device. Waiting: see epos-device-check.",
+      "reported": "research pull request #295; issues #245 and #397",
+      "needs": "Nothing to build; a device report confirms it.",
+      "read": [
+        {
+          "path": "E:/Builds/research/epos-2026-12-24/jadx/out/sources/p104x2/f.java",
+          "what": "Every command the app sends and what it does with each reply."
+        },
+        {
+          "path": "E:/Builds/research/epos-2026-12-24/jadx/out/sources/A2/e.java",
+          "what": "Which reads each product gets."
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "epos-device-check",
+      "brand": "epos",
+      "status": "needs-report",
+      "models": [
+        "All EPOS products"
+      ],
+      "what": "PairFree has not been tried on any EPOS product. Every packet follows the app's own library run in an emulator, and every row follows the app's code; what a headset answers, whether it acknowledges writes, which settings each model really has, and the three settings the app hides behind a server switch are unconfirmed.",
+      "reported": "issues #245 and #397",
+      "needs": "A device report from the Device tab of any EPOS product, after changing one setting on each tab, with a note of which did something on the headset.",
+      "read": [
+        {
+          "path": "E:/Builds/research/epos-2026-12-24/jadx/out/sources/p100w1/b.java",
+          "what": "The framing the app writes: 2A and 3F escaped, one 2A after the packet."
+        },
+        {
+          "path": "E:/Builds/research/epos-2026-12-24/jadx/out/sources/p053m3/e.java",
+          "what": "The serial service the app opens."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/epos-2026-12-24/jadx/out/sources/p100w1",
+          "glob": "b\\.java$",
+          "pattern": "CommunicationBridge",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "epos-button-settings",
+      "brand": "epos",
+      "status": "not-applicable",
+      "models": [
+        "All EPOS products"
+      ],
+      "what": "Button settings (GetMMIActions, SetMMIActions): the app's menu builder never adds the page and the page closes itself.",
+      "reported": "gap audit",
+      "needs": "Nothing.",
+      "read": [
+        {
+          "path": "E:/Builds/research/epos-2026-12-24/jadx/out/sources/S1/r.java",
+          "what": "Builds the settings menu; no ButtonControls entry."
+        },
+        {
+          "path": "E:/Builds/research/epos-2026-12-24/jadx/out/sources/com/eposaudio/eposconnect/ui/headsetsettings/buttoncontrols/ButtonControlsFragment.java",
+          "what": "onViewCreated pops the page back."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/epos-2026-12-24/jadx/out/sources/S1",
+          "glob": "r\\.java$",
+          "pattern": "ButtonControls",
+          "expect": "none"
+        }
+      ]
+    },
+    {
+      "id": "epos-smart-pause-timer",
+      "brand": "epos",
+      "status": "not-applicable",
+      "models": [
+        "All EPOS products"
+      ],
+      "what": "The Smart Pause page's auto-resume timer (never to 5 hours) sends no command, and the page closes itself. The on and off switch in the settings list is built.",
+      "reported": "gap audit",
+      "needs": "Nothing.",
+      "read": [
+        {
+          "path": "E:/Builds/research/epos-2026-12-24/jadx/out/sources/p039j2/e.java",
+          "what": "The page view model holds the timer choices and sends nothing."
+        },
+        {
+          "path": "E:/Builds/research/epos-2026-12-24/jadx/out/sources/com/eposaudio/eposconnect/ui/headsetsettings/smartpause/SmartPauseFragment.java",
+          "what": "onViewCreated pops the page back."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/epos-2026-12-24/jadx/out/sources/p039j2",
+          "glob": "e\\.java$",
+          "pattern": "\\.l\\(\"",
+          "expect": "none"
+        }
+      ]
+    },
+    {
+      "id": "epos-voice-prompt-download",
+      "brand": "epos",
+      "status": "not-applicable",
+      "models": [
+        "All EPOS products"
+      ],
+      "what": "Installing another voice prompt language: the phone app cannot, and says to use EPOS Connect on a computer. PairFree chooses among the installed ones.",
+      "reported": "gap audit",
+      "needs": "Nothing.",
+      "read": [
+        {
+          "path": "E:/Builds/research/epos-2026-12-24/jadx/out/sources/p043k2/h.java",
+          "what": "Sends SetVpLanguage only; a failure shows the message that sends the user to the computer app."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/epos-2026-12-24/jadx/out/sources/p043k2",
+          "glob": "h\\.java$",
+          "pattern": "SetVpLanguage",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "epos-reset-and-pairing-list",
+      "brand": "epos",
+      "status": "blocked",
+      "rule": "factory reset",
+      "models": [
+        "All EPOS products"
+      ],
+      "what": "Restore to default, production reset and Clear Pairing List are never sent (hard rule; clearing the pairing list removes the phone's own pairing).",
+      "reported": "gap audit",
+      "needs": "Nothing.",
+      "read": [
+        {
+          "path": "E:/Builds/research/epos-2026-12-24/jadx/out/sources/S1/z.java",
+          "what": "The app's reset button sends FactoryReset."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/epos-2026-12-24/jadx/out/sources/S1",
+          "glob": "z\\.java$",
+          "pattern": "FactoryReset",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "epos-firmware-update",
+      "brand": "epos",
+      "status": "blocked",
+      "rule": "firmware update",
+      "models": [
+        "ADAPT 660",
+        "ADAPT 660 AMC",
+        "ADAPT 660 c"
+      ],
+      "what": "The app updates the ADAPT 660 family's firmware (its update channel, module 0019, and a bundled image). Never sent (hard rule).",
+      "reported": "gap audit",
+      "needs": "Nothing.",
+      "read": [
+        {
+          "path": "E:/Builds/research/epos-2026-12-24/jadx/out/sources/B1/q.java",
+          "what": "The update steps."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/epos-2026-12-24/jadx/out/sources/B1",
+          "glob": "q\\.java$",
+          "pattern": "GetUpgradeCapabilities|ProcessData",
+          "expect": "some"
+        }
+      ]
     }
   ]
 }

@@ -268,6 +268,19 @@ The research package of pull request #300 (buddy4944, built from TOZO Tech 5.5.3
 | Product names are the app's constant names, not Bluetooth names (those are on the authenticated server); `110D` is `SET_CB_TIME_FORMAT` in the app, the package calls it `SET_CB_CLOCK_DISPLAY`. | `TozoCommands` class of the app. | No |
 | The package says the custom pattern and balance are accepted on the AeroSound6 Pro (`anc_v2`), where the app hides them; PairFree follows the app's table. | The package's probe against `FunctionSupportHelp`. | No |
 
+## EPOS: contributor research (pull request #295) against the reading of EPOS Connect 2.5.0
+
+No open-source project for EPOS headsets was found, so the check is the contributor's package (pull request #295, @YoannDev90) against EPOS Connect 2.5.0 (`com.eposaudio.eposconnect`), its classes and its native library `libsrcp-lib.so`, which was run in an emulator so that every command's packet and reply layout could be read off it. The package's commits are in the history under their author; its files were then rewritten (`data/epos/research/`, `docs/epos/`). Differences, all settled from the app (2026-12-24):
+
+- **The protocol is Nautilus, not GAIA.** A packet is `EB FE 01 00 01 00 00 00`, the length, a CRC-8 and the module and command, the same layout Sennheiser's Momentum 3 uses; the package had GAIA v1 frames (`FF 01 ...`) with vendor `000A`, so every worked frame was wrong.
+- **The framing** has the bytes `2A` and `3F` escaped and one `2A` after the packet (the app does this in Java, `p100w1/b.java`); the package did not have it.
+- **The service** the app opens is `1ddce62a-ecb1-4455-8153-0743c87aec9f` whenever the headset lists that service, `A2129FF3-...` or `63331358-...`; the package had `A2129FF3-...` first of ten tried in turn.
+- **The command ids** in `Commands.java` are old ids of the library's table and are not what the app sends: id 353 there is "set multipoint mode", and in the table it is a device reset. The app names commands (`getSupportedCommands`), and the library maps each to a module and command number.
+- **Products:** 22 (`supported_devices.json`), not 6, with features that differ by product (the ADAPT E1's presets, the older ADAPT line's prompt switch, the IMPACT 1000 group's call settings).
+- **Settings** the package did not list: TalkThrough and ANC levels, adaptive ANC, call settings by boom arm and wear, smart pause, media mode, busylight, the Director preset's four settings and more.
+
+Not reported to the contributor beyond the reply on the pull request.
+
 ## OpenSCQ30: equalizer writes against the Soundcore app 5.0.35
 
 Checked 2026-12-22 against `CmmBtCmdService.j5` and the models' `CmdService` classes (the app picks the builder by the model's flags):

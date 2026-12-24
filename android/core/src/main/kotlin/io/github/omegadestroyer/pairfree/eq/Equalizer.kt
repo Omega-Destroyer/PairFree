@@ -372,7 +372,7 @@ class Equalizer(
         val s = _state.value ?: return
         if (band !in s.layout.bands.indices || s.preset != null) return
         val gains = s.setting.gains.toMutableList()
-        gains[band] = snap(db, s.target.gainStepDb, s.layout.userMinDb, s.layout.userMaxDb)
+        gains[band] = snapBand(s.layout, band, db, s.target.gainStepDb)
         apply(s.setting.copy(gains = gains))
     }
 
@@ -421,7 +421,7 @@ class Equalizer(
     override fun applyCurve(name: String, gains: List<Int>) {
         val s = _state.value ?: return
         if (gains.size != s.layout.bands.size) return
-        apply(s.setting.copy(profileId = null, gains = gains.map { it.coerceIn(s.layout.userMinDb, s.layout.userMaxDb).toDouble() }, tune = null))
+        apply(s.setting.copy(profileId = null, gains = gains.mapIndexed { i, g -> g.toDouble().coerceIn(s.layout.lowestFor(i), s.layout.highestFor(i)) }, tune = null))
         save(name)
     }
 
@@ -430,7 +430,7 @@ class Equalizer(
     override fun previewDb(gains: List<Double>, tune: List<EqBandTune>?) {
         val s = _state.value ?: return
         if (gains.size != s.layout.bands.size) return
-        apply(s.setting.copy(profileId = null, gains = gains.map { snap(it, s.target.gainStepDb, s.layout.userMinDb, s.layout.userMaxDb) }, tune = tune))
+        apply(s.setting.copy(profileId = null, gains = gains.mapIndexed { i, g -> snapBand(s.layout, i, g, s.target.gainStepDb) }, tune = tune))
     }
 
     override fun delete(profile: EqProfile) {
@@ -471,7 +471,7 @@ class Equalizer(
             if (json.optString("format") !in FORMATS || json.optInt("version") != 1) return false
             val hz = json.array("bands_hz").ints()
             if (hz != s.layout.bands.map { it.hz }) return false
-            val gains = json.array("gains_db").doubles().map { snap(it, s.target.gainStepDb, s.layout.userMinDb, s.layout.userMaxDb) }
+            val gains = json.array("gains_db").doubles().mapIndexed { i, g -> snapBand(s.layout, i, g, s.target.gainStepDb) }
             // One gain per band: a file with fewer or more would break the curve the screen draws.
             if (gains.size != hz.size) return false
             val name = json.optString("name").trim().take(MAX_NAME).ifEmpty { importedName().take(MAX_NAME) }
@@ -598,6 +598,10 @@ class Equalizer(
 
         /** [db] on the grid of [step] dB, within plus or minus [range]. */
         fun snap(db: Double, step: Double, range: Int): Double = snap(db, step, -range, range)
+
+        /** [db] on the step, held inside what band [band] takes (its own limit where the earbuds give one per band). */
+        fun snapBand(layout: EqLayout, band: Int, db: Double, step: Double): Double =
+            (floor(db / step + 0.5) * step).coerceIn(layout.lowestFor(band), layout.highestFor(band))
 
         fun snap(db: Double, step: Double, min: Int, max: Int): Double = (floor(db / step + 0.5) * step).coerceIn(min.toDouble(), max.toDouble())
 

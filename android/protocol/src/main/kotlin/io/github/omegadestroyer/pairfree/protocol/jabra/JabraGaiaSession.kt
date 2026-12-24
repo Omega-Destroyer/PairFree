@@ -328,6 +328,7 @@ public class JabraGaiaSession(public val model: JabraModel) : SessionTalk<Gaia3P
     override val eqBandsHz: List<Int> get() = bands?.map { it.hz }.orEmpty()
     override val eqGains: List<Double>? get() = gains
     override val eqMaxDb: Double get() = bands?.minOfOrNull { it.maxDb.toDouble() } ?: 0.0
+    override val eqBandMaxDb: List<Double> get() = bands?.map { it.maxDb.toDouble() } ?: emptyList()
     override val eqPresets: List<Pair<String, List<Double>>>
         get() {
             val b = bands ?: return emptyList()

@@ -853,6 +853,10 @@ method as the H3's EQ). Report: `data/soundpeats/reports/S2_1.2.txt`.
 
   The user's sliders add -6 to +6 dB in 1 dB steps to these, as on the H3 (checked at both
   ends and by single steps on two bands).
+  Owner, 2026-12-24: on the models whose own presets reach 12 dB (61 of the 78; `eq.user_range_db` 12 in
+  `data/soundpeats/devices.json`, set by the importers) PairFree offers -12 to +12, after a user's report that the
+  Engine 4 takes 12 dB. Both apps' sliders stop at 6 on every model (checked: `EqCurveChartKt`, `EqBarsKt` in
+  PeatsAudio 1.9.45 and SOUNDPEATS 2.5.3), so this goes beyond the apps; the wire's gain*60 field has no 6 dB bound.
 - Presets: the same twelve names as on the H3, in the same grid, but with this model's own
   curves; every one differs from the H3's. SOUNDPEATS Classic is the base curve; Pop and HIFI
   move some bands. All are in `data/soundpeats/devices.json` (`S2`, `eq.presets`) and are the `S2`

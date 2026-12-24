@@ -338,12 +338,14 @@ class SennheiserBandEq(private val session: io.github.omegadestroyer.pairfree.pr
 
 /**
  * Jabra's music equalizer (docs/jabra/PROTOCOL.md, Music EQ and presets): the bands the earbuds describe, each with a maximum of its own (the screen's range is
- * the smallest), written whole as the Sound+ app's native setter writes them. The six presets are the app's percentages of each band's maximum, applied as a curve.
+ * the largest and each band is held to its own maximum), written whole as the Sound+ app's native setter writes them. The six presets are the app's percentages of each band's maximum, applied as a curve.
  */
 class JabraBandEq(private val session: io.github.omegadestroyer.pairfree.protocol.jabra.JabraEqSource) : BandEq {
     private val presets: List<Pair<String, List<Double>>> = session.eqPresets.map { (name, gains) -> (PRESET_NAMES[name] ?: name) to gains }
     override val eqBandsHz: List<Int> = session.eqBandsHz
-    override val eqRangeDb: Int = kotlin.math.floor(session.eqMaxDb).toInt()
+    /** Each band's own maximum, as the app gives it (feature 7); the range is the largest, and a band is held to its own. */
+    override val eqBandLimitsDb: List<Double>? = session.eqBandMaxDb.takeIf { it.size == session.eqBandsHz.size && it.isNotEmpty() }
+    override val eqRangeDb: Int = eqBandLimitsDb?.let { kotlin.math.floor(it.max()).toInt() } ?: kotlin.math.floor(session.eqMaxDb).toInt()
     override val eqPresetNames: List<String> = presets.map { it.first }
     override val eqPresetGains: Map<String, List<Double>> = if (eqBandsHz.isEmpty()) emptyMap() else presets.toMap()
     override val eqReport: BandEqReport? = null

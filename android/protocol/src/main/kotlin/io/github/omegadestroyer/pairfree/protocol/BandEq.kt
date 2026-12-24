@@ -29,6 +29,9 @@ public interface BandEq {
     /** The lowest gain the vendor's app offers, where its range is not symmetric (Dell, Moondrop, Cambridge Audio); [eqRangeDb] is then the larger magnitude. */
     public val eqLowestDb: Int get() = -eqRangeDb
 
+    /** Each band's own largest gain, up and down, in dB, where the earbuds say one per band (Jabra); [eqRangeDb] is then the largest of them. */
+    public val eqBandLimitsDb: List<Double>? get() = null
+
     /** The highest gain the vendor's app offers. */
     public val eqHighestDb: Int get() = eqRangeDb
 
@@ -133,6 +136,7 @@ public fun BandEq.toLayout(): EqLayout {
         userRangeDb = eqRangeDb,
         userMinDb = eqLowestDb,
         userMaxDb = eqHighestDb,
+        bandLimitsDb = eqBandLimitsDb,
         bands = bands,
         presets = eqPresetNames.map { name ->
             val curve = eqPresetGains[name]?.takeIf { it.size == bands.size }

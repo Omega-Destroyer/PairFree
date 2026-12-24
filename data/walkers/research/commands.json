@@ -1,0 +1,772 @@
+{
+  "commands": [
+    {
+      "id": "muff:AA",
+      "name": "read",
+      "direction": "read",
+      "payload": "8-byte frame 5A AA 00 00 00 00 00 checksum",
+      "reply": "reply 5A cmd battery 00 volume sleep listening checksum (sum of the first 7 bytes, low 8 bits)",
+      "meaning": "Read battery, volume, auto off and listening mode",
+      "screen": "Muff screen",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): helpers/muffs (MuffDataPacket, BTFunction) and ui/viewModels/MuffViewModel"
+      ],
+      "status": "read",
+      "never_send": false
+    },
+    {
+      "id": "muff:BB",
+      "name": "write",
+      "direction": "write",
+      "payload": "8-byte frame 5A BB battery 00 volume sleep listening checksum; the two fields not written are 1A",
+      "reply": "the muff's echo is ignored",
+      "meaning": "Write one of volume, auto off, listening mode (the others 1A)",
+      "screen": "Muff screen",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): helpers/muffs (MuffDataPacket, BTFunction) and ui/viewModels/MuffViewModel"
+      ],
+      "status": "read",
+      "never_send": false
+    },
+    {
+      "id": "muff:C7",
+      "name": "update",
+      "direction": "notification",
+      "payload": "as the read reply",
+      "reply": "unasked state update",
+      "meaning": "UPDATE in the app's command enum; nothing sends it, and a frame with it is read as a state frame",
+      "screen": "Muff screen",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): helpers/muffs (MuffDataPacket, BTFunction) and ui/viewModels/MuffViewModel"
+      ],
+      "status": "read",
+      "never_send": false
+    },
+    {
+      "id": "muff:FA",
+      "name": "read_volume_scale",
+      "direction": "read",
+      "payload": "8-byte frame 5A FA 00 00 00 00 00 checksum",
+      "reply": "a muff with the larger volume scale answers with command AF",
+      "meaning": "Read the volume scale (also the app's MAX_VOLUME)",
+      "screen": "Muff screen",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): helpers/muffs (MuffDataPacket, BTFunction) and ui/viewModels/MuffViewModel"
+      ],
+      "status": "read",
+      "never_send": false
+    },
+    {
+      "id": "muff:AF",
+      "name": "notify_volume_scale",
+      "direction": "notification",
+      "payload": "as the read reply",
+      "reply": "the muff has the larger volume scale; the app reads again",
+      "meaning": "The muff has the larger volume scale",
+      "screen": "Muff screen",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): helpers/muffs (MuffDataPacket, BTFunction) and ui/viewModels/MuffViewModel"
+      ],
+      "status": "read",
+      "never_send": false
+    },
+    {
+      "id": "muff:00",
+      "name": "notify",
+      "direction": "notification",
+      "payload": "none",
+      "reply": "none",
+      "meaning": "Listed by the app's command enum; nothing sends or handles it",
+      "screen": "Muff screen",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): helpers/muffs (MuffDataPacket, BTFunction) and ui/viewModels/MuffViewModel"
+      ],
+      "status": "read",
+      "never_send": false,
+      "unused_reason": "listed by the app's command enum only"
+    },
+    {
+      "id": "walkie:AA",
+      "name": "read",
+      "direction": "read",
+      "payload": "9-byte frame 5A AA 00 00 00 00 00 00 checksum",
+      "reply": "5A cmd battery volume main sub priority vox checksum",
+      "meaning": "Read battery, volume, channels and VOX",
+      "screen": "Walkie-talkie muff screen",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): helpers/walkietalkie (WTDataPacket) and ui/viewModels/WalkieTalkieViewModel"
+      ],
+      "status": "read",
+      "never_send": false
+    },
+    {
+      "id": "walkie:BB",
+      "name": "write",
+      "direction": "write",
+      "payload": "9-byte frame 5A BB 00 volume main sub priority vox checksum, every field",
+      "reply": "none",
+      "meaning": "Write volume, channels and VOX together",
+      "screen": "Walkie-talkie muff screen",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): helpers/walkietalkie (WTDataPacket) and ui/viewModels/WalkieTalkieViewModel"
+      ],
+      "status": "read",
+      "never_send": false
+    },
+    {
+      "id": "walkie:FA",
+      "name": "max_volume",
+      "direction": "read",
+      "payload": "never sent",
+      "reply": "none",
+      "meaning": "A volume-scale read the app defines and never sends",
+      "screen": "Walkie-talkie muff screen",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): helpers/walkietalkie (WTDataPacket) and ui/viewModels/WalkieTalkieViewModel"
+      ],
+      "status": "read",
+      "never_send": false,
+      "unused_reason": "defined and never sent by the app"
+    },
+    {
+      "id": "gaia:0207",
+      "name": "set_left_volume",
+      "direction": "write",
+      "payload": "one byte 0 to 14 (0 to 7 on the Silencer BT 2.0)",
+      "reply": "status",
+      "meaning": "Left ambient volume",
+      "screen": "GAIA earbuds screen",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): manager/gaia/MainGaiaManager and ui/viewModels/GaiaViewModel"
+      ],
+      "status": "read",
+      "never_send": false
+    },
+    {
+      "id": "gaia:0216",
+      "name": "set_right_volume",
+      "direction": "write",
+      "payload": "one byte 0 to 14 (0 to 7 on the Silencer BT 2.0)",
+      "reply": "status",
+      "meaning": "Right ambient volume",
+      "screen": "GAIA earbuds screen",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): manager/gaia/MainGaiaManager and ui/viewModels/GaiaViewModel"
+      ],
+      "status": "read",
+      "never_send": false
+    },
+    {
+      "id": "gaia:0215",
+      "name": "set_auto_off",
+      "direction": "write",
+      "payload": "one byte: 0 = 2Hrs, 1 = 4Hrs, 2 = 6Hrs, 3 = Off",
+      "reply": "status",
+      "meaning": "Auto Off",
+      "screen": "GAIA earbuds screen",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): manager/gaia/MainGaiaManager and ui/viewModels/GaiaViewModel"
+      ],
+      "status": "read",
+      "never_send": false
+    },
+    {
+      "id": "gaia:0220",
+      "name": "set_listening_mode",
+      "direction": "write",
+      "payload": "one byte: 0 = Universal, 1 = Clear Voice, 2 = HF Boost, 3 = Power Boost",
+      "reply": "status",
+      "meaning": "Listening Mode",
+      "screen": "GAIA earbuds screen",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): manager/gaia/MainGaiaManager and ui/viewModels/GaiaViewModel"
+      ],
+      "status": "read",
+      "never_send": false
+    },
+    {
+      "id": "gaia:0287",
+      "name": "get_left_volume",
+      "direction": "read",
+      "payload": "empty",
+      "reply": "status, value",
+      "meaning": "Left ambient volume",
+      "screen": "GAIA earbuds screen",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): manager/gaia/MainGaiaManager and ui/viewModels/GaiaViewModel"
+      ],
+      "status": "read",
+      "never_send": false
+    },
+    {
+      "id": "gaia:0296",
+      "name": "get_right_volume",
+      "direction": "read",
+      "payload": "empty",
+      "reply": "status, value",
+      "meaning": "Right ambient volume",
+      "screen": "GAIA earbuds screen",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): manager/gaia/MainGaiaManager and ui/viewModels/GaiaViewModel"
+      ],
+      "status": "read",
+      "never_send": false
+    },
+    {
+      "id": "gaia:0295",
+      "name": "get_auto_off",
+      "direction": "read",
+      "payload": "empty",
+      "reply": "status, value",
+      "meaning": "Auto Off",
+      "screen": "GAIA earbuds screen",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): manager/gaia/MainGaiaManager and ui/viewModels/GaiaViewModel"
+      ],
+      "status": "read",
+      "never_send": false
+    },
+    {
+      "id": "gaia:02A0",
+      "name": "get_listening_mode",
+      "direction": "read",
+      "payload": "empty",
+      "reply": "status, value",
+      "meaning": "Listening Mode",
+      "screen": "GAIA earbuds screen",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): manager/gaia/MainGaiaManager and ui/viewModels/GaiaViewModel"
+      ],
+      "status": "read",
+      "never_send": false
+    },
+    {
+      "id": "gaia:0302",
+      "name": "get_battery",
+      "direction": "read",
+      "payload": "empty",
+      "reply": "status, high, low (percent on the Silencer BT, millivolts otherwise)",
+      "meaning": "Battery (percent on the Silencer BT, millivolts on the others)",
+      "screen": "GAIA earbuds screen",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): manager/gaia/MainGaiaManager and ui/viewModels/GaiaViewModel"
+      ],
+      "status": "read",
+      "never_send": false
+    },
+    {
+      "id": "gaia:4001",
+      "name": "register_notification",
+      "direction": "write",
+      "payload": "event 09",
+      "reply": "status",
+      "meaning": "Register an event (the app registers the charger event, whose handler does nothing)",
+      "screen": "GAIA earbuds screen",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): manager/gaia/MainGaiaManager and ui/viewModels/GaiaViewModel"
+      ],
+      "status": "read",
+      "never_send": false,
+      "unused_reason": "the app registers the charger event, whose handler does nothing; PairFree registers none"
+    },
+    {
+      "id": "gaia:4002",
+      "name": "cancel_notification",
+      "direction": "write",
+      "payload": "event 09",
+      "reply": "status",
+      "meaning": "Cancel an event",
+      "screen": "GAIA earbuds screen",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): manager/gaia/MainGaiaManager and ui/viewModels/GaiaViewModel"
+      ],
+      "status": "read",
+      "never_send": false,
+      "unused_reason": "PairFree registers no event, so it cancels none"
+    },
+    {
+      "id": "gaia:4003",
+      "name": "event",
+      "direction": "notification",
+      "payload": "event, data",
+      "reply": "unasked",
+      "meaning": "An event from the earbuds, acknowledged with C003",
+      "screen": "GAIA earbuds screen",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): manager/gaia/MainGaiaManager and ui/viewModels/GaiaViewModel"
+      ],
+      "status": "read",
+      "never_send": false
+    },
+    {
+      "id": "gaia:C003",
+      "name": "event_ack",
+      "direction": "write",
+      "payload": "status byte 0",
+      "reply": "none",
+      "meaning": "Acknowledge an event",
+      "screen": "GAIA earbuds screen",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): manager/gaia/MainGaiaManager and ui/viewModels/GaiaViewModel"
+      ],
+      "status": "read",
+      "never_send": false
+    },
+    {
+      "id": "gaia:0214",
+      "name": "set_eq_preset",
+      "direction": "write",
+      "payload": "empty",
+      "reply": "status",
+      "meaning": "EQ preset, in the SDK only: no screen calls it",
+      "screen": "GAIA earbuds screen",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): manager/gaia/MainGaiaManager and ui/viewModels/GaiaViewModel"
+      ],
+      "status": "read",
+      "never_send": false,
+      "unused_reason": "no screen: the SDK's equalizer manager has no caller"
+    },
+    {
+      "id": "gaia:0294",
+      "name": "get_eq_preset",
+      "direction": "read",
+      "payload": "empty",
+      "reply": "status",
+      "meaning": "EQ preset, sent at connect as feature discovery only",
+      "screen": "GAIA earbuds screen",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): manager/gaia/MainGaiaManager and ui/viewModels/GaiaViewModel"
+      ],
+      "status": "read",
+      "never_send": false,
+      "unused_reason": "sent only as feature discovery"
+    },
+    {
+      "id": "gaia:02A4",
+      "name": "get_discovery_a4",
+      "direction": "read",
+      "payload": "empty",
+      "reply": "status",
+      "meaning": "Sent at connect as feature discovery only",
+      "screen": "GAIA earbuds screen",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): manager/gaia/MainGaiaManager and ui/viewModels/GaiaViewModel"
+      ],
+      "status": "read",
+      "never_send": false,
+      "unused_reason": "sent only as feature discovery"
+    },
+    {
+      "id": "gaia:02A5",
+      "name": "get_discovery_a5",
+      "direction": "read",
+      "payload": "empty",
+      "reply": "status",
+      "meaning": "Sent at connect as feature discovery only",
+      "screen": "GAIA earbuds screen",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): manager/gaia/MainGaiaManager and ui/viewModels/GaiaViewModel"
+      ],
+      "status": "read",
+      "never_send": false,
+      "unused_reason": "sent only as feature discovery"
+    },
+    {
+      "id": "gaia:021F",
+      "name": "get_discovery_1f",
+      "direction": "read",
+      "payload": "empty",
+      "reply": "status",
+      "meaning": "Sent at connect as feature discovery only",
+      "screen": "GAIA earbuds screen",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): manager/gaia/MainGaiaManager and ui/viewModels/GaiaViewModel"
+      ],
+      "status": "read",
+      "never_send": false,
+      "unused_reason": "sent only as feature discovery"
+    },
+    {
+      "id": "gaia:020A",
+      "name": "set_ambient_mute",
+      "direction": "write",
+      "payload": "empty",
+      "reply": "status",
+      "meaning": "Ambient mute, in the SDK only: no caller",
+      "screen": "GAIA earbuds screen",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): manager/gaia/MainGaiaManager and ui/viewModels/GaiaViewModel"
+      ],
+      "status": "read",
+      "never_send": false,
+      "unused_reason": "no caller in the app"
+    },
+    {
+      "id": "gaia:0300",
+      "name": "get_api_version",
+      "direction": "read",
+      "payload": "empty",
+      "reply": "status",
+      "meaning": "API version; not a setting",
+      "screen": "GAIA earbuds screen",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): manager/gaia/MainGaiaManager and ui/viewModels/GaiaViewModel"
+      ],
+      "status": "read",
+      "never_send": false,
+      "unused_reason": "not a setting"
+    },
+    {
+      "id": "gaia:0301",
+      "name": "get_rssi",
+      "direction": "read",
+      "payload": "empty",
+      "reply": "status",
+      "meaning": "Signal strength, polled by the app; not a setting",
+      "screen": "GAIA earbuds screen",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): manager/gaia/MainGaiaManager and ui/viewModels/GaiaViewModel"
+      ],
+      "status": "read",
+      "never_send": false,
+      "unused_reason": "signal strength, not a setting"
+    },
+    {
+      "id": "awdev:01",
+      "name": "firmware_sdk",
+      "direction": "read",
+      "payload": "empty",
+      "reply": "firmware, left and right",
+      "meaning": "Firmware as the SDK reads it when it connects",
+      "screen": "Disrupter screen",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): manager/awha/AWHAService and com.awota DevObjOTA.send_HA_command"
+      ],
+      "status": "read",
+      "never_send": false,
+      "unused_reason": "used by the SDK at connect for capability flags the app never reads; firmware is read from 0D"
+    },
+    {
+      "id": "awdev:04",
+      "name": "connection_status",
+      "direction": "read",
+      "payload": "empty",
+      "reply": "one byte: bit 6 both earbuds, bit 0 right",
+      "meaning": "Both earbuds or one, and which side",
+      "screen": "Disrupter screen",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): manager/awha/AWHAService and com.awota DevObjOTA.send_HA_command"
+      ],
+      "status": "read",
+      "never_send": false
+    },
+    {
+      "id": "awdev:05",
+      "name": "battery",
+      "direction": "read",
+      "payload": "empty",
+      "reply": "left, right, case percent; also notified",
+      "meaning": "Left, right and case battery; also notified",
+      "screen": "Disrupter screen",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): manager/awha/AWHAService and com.awota DevObjOTA.send_HA_command"
+      ],
+      "status": "read",
+      "never_send": false
+    },
+    {
+      "id": "awdev:0D",
+      "name": "firmware",
+      "direction": "read",
+      "payload": "empty",
+      "reply": "version (3 bytes), custom version (3 bytes)",
+      "meaning": "Firmware and custom version",
+      "screen": "Disrupter screen",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): manager/awha/AWHAService and com.awota DevObjOTA.send_HA_command"
+      ],
+      "status": "read",
+      "never_send": false
+    },
+    {
+      "id": "awha:05",
+      "name": "mode_index",
+      "direction": "read",
+      "payload": "read: empty; write: one byte 0 to 7",
+      "reply": "status, mode number (Front Focus 0 to 3, 360 Sound 4 to 7, each Universal, Clear Voice, HF Boost, Power Boost)",
+      "meaning": "Listening Focus and Listening Mode together",
+      "screen": "Disrupter screen",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): manager/awha/AWHAService and ui/viewModels/AWHAViewModel (arrays checked in smali)"
+      ],
+      "status": "read",
+      "never_send": false
+    },
+    {
+      "id": "awha:09",
+      "name": "mode_table",
+      "direction": "read",
+      "payload": "read: mode number; write: mode number, DC on or 1C off, focus 1 front or 0 360, 00",
+      "reply": "status, one byte; on when bits 5 to 7 are not 0",
+      "meaning": "Noise cancelling, kept per mode index",
+      "screen": "Disrupter screen",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): manager/awha/AWHAService and ui/viewModels/AWHAViewModel (arrays checked in smali)"
+      ],
+      "status": "read",
+      "never_send": false
+    },
+    {
+      "id": "awha:0B",
+      "name": "ambient_mode",
+      "direction": "read",
+      "payload": "write: v 03 v 03, v = 13 Max Protection, 12 Life Style",
+      "reply": "status, v",
+      "meaning": "Max Protection or Life Style",
+      "screen": "Disrupter screen",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): manager/awha/AWHAService and ui/viewModels/AWHAViewModel (arrays checked in smali)"
+      ],
+      "status": "read",
+      "never_send": false
+    },
+    {
+      "id": "awha:15",
+      "name": "ambient_switch",
+      "direction": "read",
+      "payload": "write: 1 on, 0 muted",
+      "reply": "status, 1 or 0; also notified",
+      "meaning": "Ambient on or muted; also notified",
+      "screen": "Disrupter screen",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): manager/awha/AWHAService and ui/viewModels/AWHAViewModel (arrays checked in smali)"
+      ],
+      "status": "read",
+      "never_send": false
+    },
+    {
+      "id": "awha:1D",
+      "name": "volume",
+      "direction": "read",
+      "payload": "write: left, right (0 to 15)",
+      "reply": "status, left, right",
+      "meaning": "Ambient volume, left and right",
+      "screen": "Disrupter screen",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): manager/awha/AWHAService and ui/viewModels/AWHAViewModel (arrays checked in smali)"
+      ],
+      "status": "read",
+      "never_send": false
+    },
+    {
+      "id": "awha:1B",
+      "name": "function_keys",
+      "direction": "read",
+      "payload": "read only",
+      "reply": "function key table",
+      "meaning": "Key table, read by the SDK only on firmware 0.9.21 and later",
+      "screen": "Disrupter screen",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): manager/awha/AWHAService and ui/viewModels/AWHAViewModel (arrays checked in smali)"
+      ],
+      "status": "read",
+      "never_send": false,
+      "unused_reason": "only sets capability flags the app never reads"
+    },
+    {
+      "id": "awdsp:06",
+      "name": "eq_standalone_switch",
+      "direction": "read",
+      "payload": "0 or 1",
+      "reply": "unused",
+      "meaning": "Standalone switch, defined with no caller",
+      "screen": "Disrupter Equalizer screen",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): manager/awha/AWHAService and helpers/soundEqualizer/SoundEQGain"
+      ],
+      "status": "read",
+      "never_send": false,
+      "unused_reason": "no caller in the app"
+    },
+    {
+      "id": "awdsp:07",
+      "name": "eq_bands",
+      "direction": "read",
+      "payload": "write: ten signed band gains, then the same ten again",
+      "reply": "the bands (the read takes the first ten)",
+      "meaning": "The ten band gains, given twice",
+      "screen": "Disrupter Equalizer screen",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): manager/awha/AWHAService and helpers/soundEqualizer/SoundEQGain"
+      ],
+      "status": "read",
+      "never_send": false
+    },
+    {
+      "id": "awdsp:08",
+      "name": "eq_preamp",
+      "direction": "read",
+      "payload": "write: preamp, preamp (signed)",
+      "reply": "preamp",
+      "meaning": "Preamp, given twice",
+      "screen": "Disrupter Equalizer screen",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): manager/awha/AWHAService and helpers/soundEqualizer/SoundEQGain"
+      ],
+      "status": "read",
+      "never_send": false
+    },
+    {
+      "id": "awdsp:09",
+      "name": "eq_switch",
+      "direction": "read",
+      "payload": "write: 0 or 1",
+      "reply": "0 or 1",
+      "meaning": "Equalizer on or off",
+      "screen": "Disrupter Equalizer screen",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): manager/awha/AWHAService and helpers/soundEqualizer/SoundEQGain"
+      ],
+      "status": "read",
+      "never_send": false
+    },
+    {
+      "id": "bt:01",
+      "name": "ble_address",
+      "direction": "read",
+      "payload": "empty",
+      "reply": "6 bytes, shown reversed",
+      "meaning": "The earbuds' Bluetooth LE address",
+      "screen": "Suppressor screen",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): helpers/abLibrary/ABDataPacket and ui/viewModels/ABViewModel"
+      ],
+      "status": "read",
+      "never_send": false,
+      "unused_reason": "the earbuds' own address, not a setting; PairFree does not read it"
+    },
+    {
+      "id": "bt:02",
+      "name": "auto_off",
+      "direction": "read",
+      "payload": "write: one byte of minutes: 2Hrs 78, 4Hrs F0, 6Hrs 68, Off FF",
+      "reply": "result, minutes",
+      "meaning": "Auto Off, in minutes",
+      "screen": "Suppressor screen",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): helpers/abLibrary/ABDataPacket and ui/viewModels/ABViewModel"
+      ],
+      "status": "read",
+      "never_send": false
+    },
+    {
+      "id": "bt:03",
+      "name": "battery",
+      "direction": "read",
+      "payload": "empty",
+      "reply": "result, left, right, case percent",
+      "meaning": "Left, right and case battery",
+      "screen": "Suppressor screen",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): helpers/abLibrary/ABDataPacket and ui/viewModels/ABViewModel"
+      ],
+      "status": "read",
+      "never_send": false
+    },
+    {
+      "id": "bt:04",
+      "name": "firmware",
+      "direction": "read",
+      "payload": "empty",
+      "reply": "result, major, minor, patch",
+      "meaning": "Firmware version",
+      "screen": "Suppressor screen",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): helpers/abLibrary/ABDataPacket and ui/viewModels/ABViewModel"
+      ],
+      "status": "read",
+      "never_send": false
+    },
+    {
+      "id": "bt:06",
+      "name": "volume",
+      "direction": "read",
+      "payload": "write: left, right (0 to 14)",
+      "reply": "result, left, right",
+      "meaning": "Ambient volume, left and right",
+      "screen": "Suppressor screen",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): helpers/abLibrary/ABDataPacket and ui/viewModels/ABViewModel"
+      ],
+      "status": "read",
+      "never_send": false
+    },
+    {
+      "id": "bt:07",
+      "name": "volume_sync",
+      "direction": "read",
+      "payload": "write: 0 or 1",
+      "reply": "result, 0 or 1",
+      "meaning": "Volume sync switch",
+      "screen": "Suppressor screen",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): helpers/abLibrary/ABDataPacket and ui/viewModels/ABViewModel"
+      ],
+      "status": "read",
+      "never_send": false
+    },
+    {
+      "id": "bt:08",
+      "name": "listening_mode",
+      "direction": "read",
+      "payload": "write: two bytes, low byte first: 0 Universal, 1 Clear Voice, 2 HF Boost, 3 Power Boost",
+      "reply": "result, mode",
+      "meaning": "Listening Mode",
+      "screen": "Suppressor screen",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): helpers/abLibrary/ABDataPacket and ui/viewModels/ABViewModel"
+      ],
+      "status": "read",
+      "never_send": false
+    },
+    {
+      "id": "bt:09",
+      "name": "ambient_enabled",
+      "direction": "read",
+      "payload": "write: 0 or 1",
+      "reply": "result, 0 or 1",
+      "meaning": "Ambient sound on or off",
+      "screen": "Suppressor screen",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): helpers/abLibrary/ABDataPacket and ui/viewModels/ABViewModel"
+      ],
+      "status": "read",
+      "never_send": false
+    },
+    {
+      "id": "gaia:0640",
+      "name": "FIRMWARE_UPGRADE_CONNECT",
+      "direction": "write",
+      "payload": "not built",
+      "never_send": true,
+      "meaning": "firmware upgrade commands 0640 to 0643 (the app sends 0640, 0642 and 0641 when it connects) and DFU 0630 to 0634, 0121",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): manager/gaia/MainGaiaManager.getSupportedFeatures, libraries/gaia/GAIA"
+      ],
+      "status": "read"
+    },
+    {
+      "id": "bt:05",
+      "name": "RESTORE_DEFAULT",
+      "direction": "write",
+      "payload": "not built",
+      "never_send": true,
+      "meaning": "restore default",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): helpers/abLibrary/ABDataPacket.CommandIdentifier"
+      ],
+      "status": "read"
+    }
+  ]
+}

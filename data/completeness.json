@@ -11500,26 +11500,23 @@
       "id": "boat-server-button-mappings",
       "brand": "boat",
       "models": [
-        "All boAt products"
+        "Airdopes Plus Nova",
+        "Airdopes Harry Potter"
       ],
-      "status": "blocked",
-      "rule": "server authentication",
-      "what": "boAt Hearables 1.9.1 can take a product's button choices from its server (`mapped_feature_functionalities`) in place of its own lists; the list the signed-in app fetched holds none, and 1.9.1 opens on new terms that only the account's owner can accept. PairFree offers the app's own lists.",
+      "status": "built",
+      "what": "The server's button mappings, which boAt Hearables 1.9.1 uses in place of its own lists: the signed-in app's list holds them for these two products and no other.",
       "reported": "boAt integration, 2026-12-24",
       "read": [
         {
-          "path": "E:/Builds/research/boat-191/jadx/sources/defpackage/v70.java",
-          "what": "h(): the server's mapping is used for a product only when its feature has child mappings; else the built-in lists."
+          "path": "data/boat/buttons.json",
+          "what": "The two products' tables."
+        },
+        {
+          "path": "E:/Builds/research/boat-191/jadx/sources/com/boAt/hearables/Bluetrum/BluetrumKeyMapper.java",
+          "what": "getRemoteFunctionsForTap() and resolveRemoteFunction(): how the server's names become button choices; a name it does not know is dropped."
         }
       ],
-      "evidence": [
-        {
-          "root": "E:/Builds/research/boat-191/jadx/sources",
-          "glob": ".java",
-          "pattern": "has_child_mappings",
-          "expect": "some"
-        }
-      ]
+      "evidence": []
     },
     {
       "id": "boat-crown-case-auth",

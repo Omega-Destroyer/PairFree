@@ -119,6 +119,15 @@ class BoatTest {
     }
 
     @Test
+    fun twoProductsTakeTheServersButtonMapping() {
+        assertEquals(listOf("previous"), BoatButtons.options("bluetrum", "Airdopes Harry Potter", "left", "triple"))
+        assertEquals(listOf("next"), BoatButtons.options("bluetrum", "Airdopes Harry Potter", "right", "triple"))
+        assertEquals(listOf("game_mode", "disabled"), BoatButtons.options("bluetrum", "Airdopes Harry Potter", "left", "long"))
+        assertTrue("spatial" in BoatButtons.options("bluetrum", "Airdopes Plus Nova", "left", "long")!!)
+        assertTrue("spatial" !in BoatButtons.options("bluetrum", "Airdopes Plus Nova", "left", "single")!!)
+    }
+
+    @Test
     fun caseFramesAdvertAndRows() {
         // CRC-8/MAXIM's check value over "123456789"
         assertEquals(0xA1.toByte(), BoatCaseTalk.crc("123456789".encodeToByteArray(), 9))

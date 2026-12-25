@@ -166,8 +166,8 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [Walker's](docs/devices/walkers.md) | 15 | — |
 | [EPOS](docs/devices/epos.md) | 22 | — |
 | [HONOR](docs/devices/honor.md) | 91 | — |
-| [boAt](docs/devices/boat.md) | 61 | — |
-| **Total: 33 brands** | **1675** | **67 tried** |
+| [boAt](docs/devices/boat.md) | 79 | — |
+| **Total: 33 brands** | **1693** | **67 tried** |
 <!-- devices-summary:end -->
 
 ## Help add your model

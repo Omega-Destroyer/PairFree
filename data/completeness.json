@@ -11278,7 +11278,7 @@
         "All boAt products"
       ],
       "status": "built",
-      "what": "boAt: WuQi, BES, Airoha, JieLi and Bluetrum earbuds, headphones and neckbands from boAt Hearables 1.8.4 (docs/boat/PROTOCOL.md).",
+      "what": "boAt: WuQi, BES, Airoha, JieLi, Bluetrum and CEVA earbuds, headphones and neckbands from boAt Hearables 1.8.4, checked against 1.9.1 (docs/boat/PROTOCOL.md).",
       "reported": "owner request; issues #126 #144 #146 #204 #226 #336 #491",
       "read": [],
       "evidence": []
@@ -11309,7 +11309,7 @@
       "status": "needs-report",
       "what": "No boAt product has been tried with PairFree: which service each model opens, whether the answers are laid out as the app parses them and whether each setting changes the earbuds.",
       "reported": "boAt integration, 2026-12-24; issues #126 #144 #146 #204 #226 #336 #491",
-      "needs": "A device report (and the connection report if it does not connect) from owners of any boAt product, naming which settings changed the earbuds; most wanted: Nirvana Ion (#336), Airdopes 800, Nirvana Space, Flex 454 ANC, Rockerz 512 ANC and 551 ANC Pro.",
+      "needs": "A device report (and the connection report if it does not connect) from owners of any boAt product, naming which settings changed the earbuds; most wanted: Nirvana Ion (#336), Airdopes 800, Nirvana Space, Flex 454 ANC, Nirvana Eutopia, Rockerz 512 ANC and 551 ANC Pro.",
       "read": [
         {
           "path": "docs/boat/PROTOCOL.md",
@@ -11331,28 +11331,16 @@
       "models": [
         "All boAt products"
       ],
-      "status": "blocked",
-      "what": "boAt's product list and the features each model has, the noise profiles its screen shows among them, are on boAt's server behind a sign-in; PairFree names the models the app's code names and shows the rows the earbuds answer for.",
+      "status": "built",
+      "what": "boAt's own product list, read from the app after the owner signed in (172 products): every earbud, headphone and neckband in it with a control stack is in data/boat/commands.json, with the flags of the features it lists.",
       "reported": "boAt integration, 2026-12-24",
-      "rule": "server authentication",
       "read": [
         {
-          "path": "E:/Builds/research/boat-2026-12-24/jadx/sources/defpackage/rya.java",
-          "what": "The product request (hearables) is one of those that carry a signed-in user's bearer token."
-        },
-        {
-          "path": "E:/Builds/research/boat-2026-12-24/jadx/sources/defpackage/f96.java",
-          "what": "Adds the bearer token, or for requests without sign-in a key the app embeds, which PairFree does not use. Nothing was requested."
+          "path": "data/boat/commands.json",
+          "what": "79 products: the list's and the ones only the app's code names."
         }
       ],
-      "evidence": [
-        {
-          "root": "E:/Builds/research/boat-2026-12-24/jadx/sources",
-          "glob": ".java",
-          "pattern": "\"Bearer \" \\+",
-          "expect": "some"
-        }
-      ]
+      "evidence": []
     },
     {
       "id": "boat-jieli-authentication",
@@ -11412,26 +11400,22 @@
       "id": "boat-ceva-head-tracking",
       "brand": "boat",
       "models": [
-        "All boAt products"
+        "Nirvana Eutopia"
       ],
-      "status": "blocked",
-      "what": "The app's CEVA models (head tracking over Beken vendor commands) are told apart only by the stack named in the server's product list, so PairFree cannot know which earbuds may be sent them.",
+      "status": "built",
+      "what": "The Nirvana Eutopia (CEVA): battery from its voltage, firmware version and the manual head-tracking calibration. The app's 3D video that turns with the head is drawn on the phone and is not a setting of the headphones.",
       "reported": "boAt integration, 2026-12-24",
-      "rule": "server authentication",
       "read": [
         {
           "path": "E:/Builds/research/boat-2026-12-24/jadx/sources/com/boAt/hearables/lcd3d/a.java",
-          "what": "The commands are 01 E0 FC frames over the serial service; no model name in the app's code is tied to CEVA_SDK (type 6)."
+          "what": "The frames; the only control on the screen is the calibration."
+        },
+        {
+          "path": "E:/Builds/research/boat-2026-12-24/jadx/sources/defpackage/exa.java",
+          "what": "The battery voltage table and the replies' layout."
         }
       ],
-      "evidence": [
-        {
-          "root": "E:/Builds/research/boat-2026-12-24/jadx/sources",
-          "glob": ".java",
-          "pattern": "CEVA_SDK",
-          "expect": "some"
-        }
-      ]
+      "evidence": []
     },
     {
       "id": "boat-gaia-and-phone-only",
@@ -11494,19 +11478,48 @@
         "All boAt products"
       ],
       "status": "built",
-      "what": "Each product's button choices and the noise strengths the app trims by name (data/boat/buttons.json; docs/boat/PROTOCOL.md section 11).",
+      "what": "Each product's button choices (BES: 1.8.4's and 1.9.1's lists together), Bluetrum equalizer presets and the noise strengths the app trims by name (data/boat/buttons.json; docs/boat/PROTOCOL.md sections 7 and 11).",
       "reported": "boAt integration, 2026-12-24",
       "read": [
         {
           "path": "E:/Builds/research/boat-2026-12-24/jadx/sources/defpackage/m70.java",
-          "what": "f() filters the BES button functions per model and press; only the common list was ported."
+          "what": "f(): the BES button functions per product, model and press, evaluated from its instructions for every name."
         },
         {
-          "path": "E:/Builds/research/boat-2026-12-24/jadx/sources/defpackage/xad.java",
-          "what": "e4() lists the WuQi choices per press (ported) and the screen trims the Bluetrum ones by model name (not ported)."
+          "path": "E:/Builds/research/boat-191/jadx/sources/defpackage/v70.java",
+          "what": "l(): the same in 1.9.1, evaluated the same way."
+        },
+        {
+          "path": "E:/Builds/research/boat-191/jadx/sources/com/boAt/hearables/Bluetrum/BluetrumEqHelper.java",
+          "what": "presetModeList(): the presets per product."
         }
       ],
       "evidence": []
+    },
+    {
+      "id": "boat-server-button-mappings",
+      "brand": "boat",
+      "models": [
+        "All boAt products"
+      ],
+      "status": "blocked",
+      "rule": "server authentication",
+      "what": "boAt Hearables 1.9.1 can take a product's button choices from its server (`mapped_feature_functionalities`) in place of its own lists; the list the signed-in app fetched holds none, and 1.9.1 opens on new terms that only the account's owner can accept. PairFree offers the app's own lists.",
+      "reported": "boAt integration, 2026-12-24",
+      "read": [
+        {
+          "path": "E:/Builds/research/boat-191/jadx/sources/defpackage/v70.java",
+          "what": "h(): the server's mapping is used for a product only when its feature has child mappings; else the built-in lists."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/boat-191/jadx/sources",
+          "glob": ".java",
+          "pattern": "has_child_mappings",
+          "expect": "some"
+        }
+      ]
     },
     {
       "id": "boat-crown-case-auth",

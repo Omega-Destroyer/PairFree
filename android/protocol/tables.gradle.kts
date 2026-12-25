@@ -4246,3 +4246,10 @@ val generateBoatTables = tasks.register<GenerateBrandTables>("generateBoatTables
     packageName = "io.github.omegadestroyer.pairfree.protocol.boat"
     outputDir = layout.buildDirectory.dir("generated/boat")
 }
+
+val generateGoboultTables = tasks.register<GenerateBrandTables>("generateGoboultTables") {
+    commandsJson = rootProject.layout.projectDirectory.file("../data/goboult/commands.json")
+    brandClass = "Goboult"
+    packageName = "io.github.omegadestroyer.pairfree.protocol.goboult"
+    outputDir = layout.buildDirectory.dir("generated/goboult")
+}

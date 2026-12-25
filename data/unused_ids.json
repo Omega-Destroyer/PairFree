@@ -1231,5 +1231,11 @@
     "BoatCommands.CASE_04": "blocked: the case's battery already comes from the earbuds' own information and the app's case screen reads it from them; checked: BTCaseManager.parseDeviceInfo1 and its callbacks",
     "BoatCommands.CASE_05": "blocked: the case's version is read only for the update screen; checked: CCAgent and BTCaseManager.getCaseVersion callers",
     "BoatCommands.CASE_07": "blocked: factory reset, never sent (CLAUDE.md hard rules); checked: GenericCommandBuilder.buildCaseResetDefinition"
+  },
+  "goboult": {
+    "GoboultCommands.BLUETRUM_21": "blocked: player control and volume; no screen of Goboult Amp sends it (the phone's own media keys do this); checked: every caller of MusicControlRequest and LxBaseViewModel.sendMusicControlRequest in the app's classes",
+    "GoboultCommands.BLUETRUM_23": "blocked: a power-off timer no screen offers, whose value 0 powers the earbuds off at once and whose state is never reported; checked: AutoShutdownRequest, LxBaseViewModel.setAutoShutdownSetting (no caller) and the information entries of DeviceInfoRequest",
+    "GoboultCommands.BLUETRUM_24": "blocked: factory reset, never sent (CLAUDE.md hard rules); checked: LxEarbudsSettingFragment's confirm dialog calls FactoryResetRequest",
+    "GoboultCommands.BLUETRUM_2F": "blocked: clears the list of paired devices, not built as on every other Bluetrum brand; checked: LxEarbudsSettingFragment's confirm dialog calls ClearPairRecordRequest"
   }
 }

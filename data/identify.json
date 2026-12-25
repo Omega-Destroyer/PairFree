@@ -88,7 +88,8 @@
     "WALKERS": ["Walker's", "Walkers"],
     "EPOS": ["EPOS"],
     "HONOR": ["HONOR Earbuds", "HONOR CHOICE Earbuds", "HONOR CHOICE Headphones", "HONOR CHOICE FlyClip", "HONOR CHOICE CuBuds", "HONOR CHOICE Audio Glasses", "HONOR CHOICE MouseBuds", "HONOR CHOICE TiinLab", "HONOR Life FlyPods", "HONOR Life FlyClip", "HONOR Life FlyOpen", "HONOR FlyPods", "HONOR Magic Earbuds", "HONOR EarClip", "HONOR WIN Earbuds"],
-    "BOAT": ["boAt"]
+    "BOAT": ["boAt"],
+    "GOBOULT": ["GOBOULT", "BOULT"]
   },
   "weak_brands": ["WALKERS"],
   "not_ours": [
@@ -111,6 +112,8 @@
     "Galaxy Book",
     "OPPO Band",
     "OnePlus Band",
+    "GOBOULT Watch",
+    "Boult Watch",
     "realme Watch",
     "realme Band",
     "realme Book",
@@ -1196,6 +1199,11 @@
     {
       "name": "HONOR Magic6 Pro",
       "brand": null
+    },
+    {
+      "name": "GOBOULT Buds",
+      "brand": "GOBOULT",
+      "note": "reported in issues #326 (Z40 Pro V2.0) and #445 (a Z40, by the sender's later comment)"
     }
   ]
 }

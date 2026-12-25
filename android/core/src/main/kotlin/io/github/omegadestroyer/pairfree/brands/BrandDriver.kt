@@ -558,6 +558,7 @@ object Brands {
             EposSpec,
             HonorSpec,
             BoatSpec,
+            GoboultSpec,
         )
     }
 

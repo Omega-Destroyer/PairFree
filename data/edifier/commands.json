@@ -1,0 +1,2232 @@
+{
+  "_about": "Edifier's own EC/ED frames, from EC v8.5.8 (com.edifier.edifierconnect, Jiagu-packed but fully readable with jadx; no research pull request, the owner supplied the APK). A fixed classic-Bluetooth SPP service (edf00000-edfe-dfed-fedf-edfedfedfedf, SPPManager.kt's sppUUID, confirmed identical across every one of the app's 359 catalogue entries) carries every model; a separate per-model BLE GATT path also exists (ProductServiceUuid etc. in the app's decrypted assets/products_release.json) and is not yet used: open, not needs-report (data/completeness.json edifier-ble-gatt), since the UUIDs are already known from the app's own catalogue. Every frame starts 0xAA (app to earbuds) or 0xBB/0xCC (earbuds to app); byte 1 is the app code (0xEC or 0xED, CommandAppCode.java), byte 2 the command index (CommandIndex.java, EC 0-255, ED offset 256 on top), bytes 3-4 the big-endian payload length, then the payload (XOR 0xA5 when the model's EncryptionCode is Encryption10, CommandManager.encryptPayload/decryptPayload: not real encryption, only obfuscation), then a 1-byte checksum (CommandBean.kt, CommandManager.addCRC: the sum of every preceding byte). 21 of the app's 231 published earbud/headphone/neckband models (of the app's 359 catalogue entries, 231 are current published earbud, headphone or neckband models; the rest are speakers, held per the speakers exception, one charging-case accessory, or entries the app no longer publishes) use an older bleVersion 1 frame instead (1-byte length, command index, payload, 2-byte big-endian checksum with a base PairFree has not read, AudiophileProtocolBridge.V1_CRC_BASE): not built (data/completeness.json edifier-v1-frame). The model catalogue (assets/products_release.json, AES-256-CBC with the app's own bundled key, decrypted outside the repo per CLAUDE.md's rule for an app's bundled encrypted data; the key and the decrypted file are not in this repo) gives every model's name, kind, SPP and BLE UUIDs, protocol version and encryption method; it has no per-model feature list, so every row here only shows once the earbuds answer. The core set below (read from CommandManager.java's command builders, CommandParserHelper.java's and DeviceStateStore.java's reply parsers) covers battery (CommandParserHelper.parseTWSBattery for true wireless pairs over device_state_query 242: byte 0 is a peer code, 1/2/3 one earbud or both connected, 8/9 one earbud doubled, 4 a single non-TWS device, 5 a speaker; bytes 1-2 are the left and right percentages, 3 the case, 4 the charging flags; CommandParserHelper.parseBattery for a single-speaker headphone or neckband over battery_query 208: byte 0 is the percentage), the Bluetooth name (bluetooth_name_query/set, BleNameRectifyUtil.parseName: UTF-8 text) and address (bluetooth_address_query), and a set of simple toggles whose read answers in the same one-byte shape as their own write (voice_control, ldac, lhdc, wind_noise_reduction, hearing_protection, in_ear_detection_state, multipoint_connection_state, no_audio_source_auto_power_off, smart_light), the auto-power-off timer (auto_power_off, a big-endian minute count) and its cancel, and the three commands the hard rules gate (factory reset, power off, disconnect). Noise control, the equalizer and touch control exist (anc_query/anc_set 204/193; eq_query/eq_set 213/196 plus a separate custom_eq family 67-71; tap_query/tap_set 240/241 and an older tap_sensitivity_query/set 253/254) but PairFree has not read how their replies map onto the per-model mode names CommandParserHelper.getANCBean and the app's many per-model ANC/EQ/touch fragments (for example FragmentAncGx07) build from a capability code in the device_state_query reply's first byte (D8Bean.kt's B0Bean) and the model's own bundled layout: not built (data/completeness.json edifier-anc-modes, edifier-eq, edifier-touch-control). ",
+  "wire": {
+    "spp_uuid": "edf00000-edfe-dfed-fedf-edfedfedfedf",
+    "header_send": 170,
+    "header_receive_a": 187,
+    "header_receive_b": 204,
+    "app_code_ec": 236,
+    "app_code_ed": 237
+  },
+  "features": {},
+  "commands": [
+    {
+      "id": "battery_tws",
+      "what": "battery: a true wireless pair (DeviceStateStore.kt, CommandParserHelper.parseTWSBattery)",
+      "command": 242,
+      "feature": 0,
+      "source": "vendor_app"
+    },
+    {
+      "id": "battery_single",
+      "what": "battery: a single speaker, headphone or neckband (CommandParserHelper.parseBattery)",
+      "command": 208,
+      "feature": 0,
+      "source": "vendor_app"
+    },
+    {
+      "id": "bluetooth_name",
+      "what": "the earbuds' own Bluetooth name",
+      "command": 201,
+      "set": 202,
+      "feature": 0,
+      "source": "vendor_app"
+    },
+    {
+      "id": "bluetooth_address",
+      "what": "the earbuds' Bluetooth address",
+      "command": 200,
+      "feature": 0,
+      "source": "vendor_app"
+    },
+    {
+      "id": "voice_control",
+      "what": "the voice prompt switch",
+      "command": 3,
+      "set": 4,
+      "feature": 0,
+      "source": "vendor_app"
+    },
+    {
+      "id": "ldac",
+      "what": "LDAC advertised to the phone",
+      "command": 72,
+      "set": 73,
+      "feature": 0,
+      "source": "vendor_app"
+    },
+    {
+      "id": "lhdc",
+      "what": "LHDC advertised to the phone",
+      "command": 55,
+      "set": 56,
+      "feature": 0,
+      "source": "vendor_app"
+    },
+    {
+      "id": "wind_noise_reduction",
+      "what": "wind noise reduction",
+      "command": 92,
+      "set": 93,
+      "feature": 0,
+      "source": "vendor_app"
+    },
+    {
+      "id": "hearing_protection",
+      "what": "hearing (volume) protection",
+      "command": 115,
+      "set": 116,
+      "feature": 0,
+      "source": "vendor_app"
+    },
+    {
+      "id": "in_ear_detection",
+      "what": "play/pause on taking an earbud out",
+      "command": 251,
+      "set": 252,
+      "feature": 0,
+      "source": "vendor_app"
+    },
+    {
+      "id": "multipoint",
+      "what": "two-device (multipoint) connection",
+      "command": 124,
+      "set": 125,
+      "feature": 0,
+      "source": "vendor_app"
+    },
+    {
+      "id": "no_audio_auto_off",
+      "what": "power off automatically with no audio playing",
+      "command": 215,
+      "set": 214,
+      "feature": 0,
+      "source": "vendor_app"
+    },
+    {
+      "id": "auto_power_off",
+      "what": "the auto power-off timer, in minutes (big-endian)",
+      "command": 211,
+      "set": 209,
+      "feature": 0,
+      "source": "vendor_app"
+    },
+    {
+      "id": "auto_power_off_cancel",
+      "what": "turn the auto power-off timer off",
+      "command": 210,
+      "feature": 0,
+      "source": "vendor_app"
+    },
+    {
+      "id": "smart_light",
+      "what": "the status light",
+      "command": 132,
+      "set": 133,
+      "feature": 0,
+      "source": "vendor_app"
+    },
+    {
+      "id": "factory_reset",
+      "what": "factory reset (NEVER_SEND; confirm.kt)",
+      "command": 7,
+      "feature": 0,
+      "source": "vendor_app"
+    },
+    {
+      "id": "power_off",
+      "what": "power the earbuds off (confirm.kt)",
+      "command": 206,
+      "feature": 0,
+      "source": "vendor_app"
+    },
+    {
+      "id": "disconnect",
+      "what": "drop the Bluetooth connection (confirm.kt)",
+      "command": 205,
+      "feature": 0,
+      "source": "vendor_app"
+    }
+  ],
+  "models": [
+    {
+      "name": "K750W",
+      "bluetooth_names": [
+        "K750W"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "headphones"
+    },
+    {
+      "name": "Zero Buds",
+      "bluetooth_names": [
+        "Zero Buds"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "TO-U3 Plus",
+      "bluetooth_names": [
+        "TO-U3 Plus"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "Lolli 3",
+      "bluetooth_names": [
+        "Lolli 3"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "W220T",
+      "bluetooth_names": [
+        "W220T"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "MT6",
+      "bluetooth_names": [
+        "MT6"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "headphones"
+    },
+    {
+      "name": "TWS5 Pro",
+      "bluetooth_names": [
+        "TWS5 Pro"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "Lolli3 ANC",
+      "bluetooth_names": [
+        "Lolli3 ANC"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "LolliPods 2022",
+      "bluetooth_names": [
+        "LolliPods 2022"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "Lolli Pro 2",
+      "bluetooth_names": [
+        "Lolli Pro 2"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "Magic Air",
+      "bluetooth_names": [
+        "Magic Air"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "NeoBuds Pro",
+      "bluetooth_names": [
+        "NeoBuds Pro"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "Minions的心情",
+      "bluetooth_names": [
+        "Minions的心情"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "W820NB",
+      "bluetooth_names": [
+        "W820NB"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "headphones"
+    },
+    {
+      "name": "W200BT Plus",
+      "bluetooth_names": [
+        "W200BT Plus"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "neckband"
+    },
+    {
+      "name": "Lambo Pro",
+      "bluetooth_names": [
+        "Lambo Pro"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "Retro pro",
+      "bluetooth_names": [
+        "Retro pro"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "Lolli Pods Pro",
+      "bluetooth_names": [
+        "Lolli Pods Pro"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "W800BT Plus",
+      "bluetooth_names": [
+        "W800BT Plus"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "headphones"
+    },
+    {
+      "name": "FitPods",
+      "bluetooth_names": [
+        "FitPods"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "TWS NB",
+      "bluetooth_names": [
+        "TWS NB"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "TWS NB3",
+      "bluetooth_names": [
+        "TWS NB3"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "FitPods DSP",
+      "bluetooth_names": [
+        "FitPods DSP"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "FitPods 冇心版",
+      "bluetooth_names": [
+        "FitPods 冇心版"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "DreamPods 2",
+      "bluetooth_names": [
+        "DreamPods 2"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "STAX SPIRIT S3",
+      "bluetooth_names": [
+        "STAX SPIRIT S3"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "headphones"
+    },
+    {
+      "name": "D-Pods",
+      "bluetooth_names": [
+        "D-Pods"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "headphones"
+    },
+    {
+      "name": "TWS NB2 Pro",
+      "bluetooth_names": [
+        "TWS NB2 Pro"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "W280NB",
+      "bluetooth_names": [
+        "W280NB"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "neckband"
+    },
+    {
+      "name": "W800X",
+      "bluetooth_names": [
+        "W800X"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "headphones"
+    },
+    {
+      "name": "GX07",
+      "bluetooth_names": [
+        "GX07"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "NB2 Genie",
+      "bluetooth_names": [
+        "NB2 Genie"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "TWS NB2",
+      "bluetooth_names": [
+        "TWS NB2"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "DreamPods Pro",
+      "bluetooth_names": [
+        "DreamPods Pro"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "TWS300 NB",
+      "bluetooth_names": [
+        "TWS300 NB"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "FunBuds 小黄人",
+      "bluetooth_names": [
+        "FunBuds 小黄人"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "BH10",
+      "bluetooth_names": [
+        "BH10"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "neckband"
+    },
+    {
+      "name": "TWS330 NB",
+      "bluetooth_names": [
+        "TWS330 NB"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "W200BT SE",
+      "bluetooth_names": [
+        "W200BT SE"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "neckband"
+    },
+    {
+      "name": "Uni-Buds",
+      "bluetooth_names": [
+        "Uni-Buds"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "TWS NBQ",
+      "bluetooth_names": [
+        "TWS NBQ"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "FunBuds",
+      "bluetooth_names": [
+        "FunBuds"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "Z3",
+      "bluetooth_names": [
+        "Z3"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "W300BT Plus",
+      "bluetooth_names": [
+        "W300BT Plus"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "neckband"
+    },
+    {
+      "name": "DreamPods",
+      "bluetooth_names": [
+        "DreamPods"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "EdiCall TWS600",
+      "bluetooth_names": [
+        "EdiCall TWS600"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "W380NB",
+      "bluetooth_names": [
+        "W380NB"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "neckband"
+    },
+    {
+      "name": "Ejoy5",
+      "bluetooth_names": [
+        "Ejoy5"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "W200BT",
+      "bluetooth_names": [
+        "W200BT"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "neckband"
+    },
+    {
+      "name": "W281BT",
+      "bluetooth_names": [
+        "W281BT"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "neckband"
+    },
+    {
+      "name": "W281BT颈挂版",
+      "bluetooth_names": [
+        "W281BT颈挂版"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "neckband"
+    },
+    {
+      "name": "W280X 19版",
+      "bluetooth_names": [
+        "W280X 19版"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "neckband"
+    },
+    {
+      "name": "W300BT",
+      "bluetooth_names": [
+        "W300BT"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "neckband"
+    },
+    {
+      "name": "W280BT 19版",
+      "bluetooth_names": [
+        "W280BT 19版"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "neckband"
+    },
+    {
+      "name": "W200BT经典版",
+      "bluetooth_names": [
+        "W200BT经典版"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "neckband"
+    },
+    {
+      "name": "W200BT颈挂版",
+      "bluetooth_names": [
+        "W200BT颈挂版"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "neckband"
+    },
+    {
+      "name": "W800BT 19版",
+      "bluetooth_names": [
+        "W800BT 19版"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "headphones"
+    },
+    {
+      "name": "W800BT",
+      "bluetooth_names": [
+        "W800BT"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "headphones"
+    },
+    {
+      "name": "X3 Air",
+      "bluetooth_names": [
+        "X3 Air"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "NeoBuds S",
+      "bluetooth_names": [
+        "NeoBuds S"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "X200BT",
+      "bluetooth_names": [
+        "X200BT"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "neckband"
+    },
+    {
+      "name": "LolliClip",
+      "bluetooth_names": [
+        "LolliClip"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "冇心 TO-U2",
+      "bluetooth_names": [
+        "冇心 TO-U2"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "MiniBuds2",
+      "bluetooth_names": [
+        "MiniBuds2"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "H180 Plus (Type C)",
+      "bluetooth_names": [
+        "H180 Plus (Type C)"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "headphones"
+    },
+    {
+      "name": "W240TN",
+      "bluetooth_names": [
+        "W240TN"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "Free Pro",
+      "bluetooth_names": [
+        "Free Pro"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "headphones"
+    },
+    {
+      "name": "WH500",
+      "bluetooth_names": [
+        "WH500"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "headphones"
+    },
+    {
+      "name": "W200BT Free",
+      "bluetooth_names": [
+        "W200BT Free"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "neckband"
+    },
+    {
+      "name": "W820NB 双金标版",
+      "bluetooth_names": [
+        "W820NB 双金标版"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "headphones"
+    },
+    {
+      "name": "TO-U7 Pro",
+      "bluetooth_names": [
+        "TO-U7 Pro"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "Air+",
+      "bluetooth_names": [
+        "Air+"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "neckband"
+    },
+    {
+      "name": "WH950NB",
+      "bluetooth_names": [
+        "WH950NB"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "headphones"
+    },
+    {
+      "name": "W860NB Pro",
+      "bluetooth_names": [
+        "W860NB Pro"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "headphones"
+    },
+    {
+      "name": "我是Minions",
+      "bluetooth_names": [
+        "我是Minions"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "V3",
+      "bluetooth_names": [
+        "V3"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "neckband"
+    },
+    {
+      "name": "Z1 Plus",
+      "bluetooth_names": [
+        "Z1 Plus"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "W820NB经典版",
+      "bluetooth_names": [
+        "W820NB经典版"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "headphones"
+    },
+    {
+      "name": "W820NB Plus",
+      "bluetooth_names": [
+        "W820NB Plus"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "headphones"
+    },
+    {
+      "name": "Zero ACE",
+      "bluetooth_names": [
+        "Zero ACE"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "Retro Pro 2",
+      "bluetooth_names": [
+        "Retro Pro 2"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "TWS1 ANC",
+      "bluetooth_names": [
+        "TWS1 ANC"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "Z2 Plus",
+      "bluetooth_names": [
+        "Z2 Plus"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "X1",
+      "bluetooth_names": [
+        "X1"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "Zero Air",
+      "bluetooth_names": [
+        "Zero Air"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "NeoBuds Pro 2",
+      "bluetooth_names": [
+        "NeoBuds Pro 2"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "Zero Pro",
+      "bluetooth_names": [
+        "Zero Pro"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "ATOMBUDS at03",
+      "bluetooth_names": [
+        "ATOMBUDS at03"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "W320TN",
+      "bluetooth_names": [
+        "W320TN"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "TWS1 Pro 2",
+      "bluetooth_names": [
+        "TWS1 Pro 2"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "V2",
+      "bluetooth_names": [
+        "V2"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "neckband"
+    },
+    {
+      "name": "XS1",
+      "bluetooth_names": [
+        "XS1"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "W210BT",
+      "bluetooth_names": [
+        "W210BT"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "neckband"
+    },
+    {
+      "name": "Atombuds AS02",
+      "bluetooth_names": [
+        "Atombuds AS02"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "neckband"
+    },
+    {
+      "name": "BH 8",
+      "bluetooth_names": [
+        "BH 8"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "neckband"
+    },
+    {
+      "name": "X2s",
+      "bluetooth_names": [
+        "X2s"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "X3 Lite",
+      "bluetooth_names": [
+        "X3 Lite"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "TWS B8",
+      "bluetooth_names": [
+        "TWS B8"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "AtomBuds",
+      "bluetooth_names": [
+        "AtomBuds"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "TWS B10",
+      "bluetooth_names": [
+        "TWS B10"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "Zero X",
+      "bluetooth_names": [
+        "Zero X"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "Zero 喵系列",
+      "bluetooth_names": [
+        "Zero 喵系列"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "漫步者•花再 N2",
+      "bluetooth_names": [
+        "漫步者•花再 N2"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "STAX SPIRIT S5",
+      "bluetooth_names": [
+        "STAX SPIRIT S5"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "headphones"
+    },
+    {
+      "name": "W110T",
+      "bluetooth_names": [
+        "W110T"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "WH700NB",
+      "bluetooth_names": [
+        "WH700NB"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "headphones"
+    },
+    {
+      "name": "TWS1 Air",
+      "bluetooth_names": [
+        "TWS1 Air"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "X5 Lite",
+      "bluetooth_names": [
+        "X5 Lite"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "ATOMBUDS A1",
+      "bluetooth_names": [
+        "ATOMBUDS A1"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "Z1 Air",
+      "bluetooth_names": [
+        "Z1 Air"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "W160T",
+      "bluetooth_names": [
+        "W160T"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "W820NB空间音频版",
+      "bluetooth_names": [
+        "W820NB空间音频版"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "headphones"
+    },
+    {
+      "name": "X2 Plus",
+      "bluetooth_names": [
+        "X2 Plus"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "LS880NB Pro 龙吟版",
+      "bluetooth_names": [
+        "LS880NB Pro 龙吟版"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "headphones"
+    },
+    {
+      "name": "NeoBuds Pro 2",
+      "bluetooth_names": [
+        "NeoBuds Pro 2"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "Evo Pro",
+      "bluetooth_names": [
+        "Evo Pro"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "Comfo Run",
+      "bluetooth_names": [
+        "Comfo Run"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "neckband"
+    },
+    {
+      "name": "Comfo Fit",
+      "bluetooth_names": [
+        "Comfo Fit"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "XS3",
+      "bluetooth_names": [
+        "XS3"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "X5 Pro",
+      "bluetooth_names": [
+        "X5 Pro"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "X Fit",
+      "bluetooth_names": [
+        "X Fit"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "Comfo Solo",
+      "bluetooth_names": [
+        "Comfo Solo"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "LS820NB PRO",
+      "bluetooth_names": [
+        "LS820NB PRO"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "headphones"
+    },
+    {
+      "name": "Z3 Pro",
+      "bluetooth_names": [
+        "Z3 Pro"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "Magic ANC",
+      "bluetooth_names": [
+        "Magic ANC"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "Comfo Fit Ⅱ",
+      "bluetooth_names": [
+        "Comfo Fit Ⅱ"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "EDIFIER & SANY S2",
+      "bluetooth_names": [
+        "EDIFIER & SANY S2"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "Zero Open",
+      "bluetooth_names": [
+        "Zero Open"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "K710W",
+      "bluetooth_names": [
+        "K710W"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "headphones"
+    },
+    {
+      "name": "W820NB臻品版",
+      "bluetooth_names": [
+        "W820NB臻品版"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "headphones"
+    },
+    {
+      "name": "Evo Air",
+      "bluetooth_names": [
+        "Evo Air"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "Evo Open",
+      "bluetooth_names": [
+        "Evo Open"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "W830NB",
+      "bluetooth_names": [
+        "W830NB"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "headphones"
+    },
+    {
+      "name": "W800BT FREE降噪版",
+      "bluetooth_names": [
+        "W800BT FREE降噪版"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "headphones"
+    },
+    {
+      "name": "Halo Space",
+      "bluetooth_names": [
+        "Halo Space"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "headphones"
+    },
+    {
+      "name": "FitBuds Pro",
+      "bluetooth_names": [
+        "FitBuds Pro"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "Lolli Pro 3",
+      "bluetooth_names": [
+        "Lolli Pro 3"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "STAX SPIRIT S10",
+      "bluetooth_names": [
+        "STAX SPIRIT S10"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "NeoBuds Evo",
+      "bluetooth_names": [
+        "NeoBuds Evo"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "Lolli Pro 2S",
+      "bluetooth_names": [
+        "Lolli Pro 2S"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "Fit900NB",
+      "bluetooth_names": [
+        "Fit900NB"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "headphones"
+    },
+    {
+      "name": "MT6 Pro",
+      "bluetooth_names": [
+        "MT6 Pro"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "headphones"
+    },
+    {
+      "name": "Comfo Clip",
+      "bluetooth_names": [
+        "Comfo Clip"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "W800BT FREE",
+      "bluetooth_names": [
+        "W800BT FREE"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "headphones"
+    },
+    {
+      "name": "Atom Max",
+      "bluetooth_names": [
+        "Atom Max"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "headphones"
+    },
+    {
+      "name": "Lark Pro",
+      "bluetooth_names": [
+        "Lark Pro"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "headphones"
+    },
+    {
+      "name": "MT2 Free",
+      "bluetooth_names": [
+        "MT2 Free"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "neckband"
+    },
+    {
+      "name": "Air X",
+      "bluetooth_names": [
+        "Air X"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "FitFree",
+      "bluetooth_names": [
+        "FitFree"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "FIT CAT",
+      "bluetooth_names": [
+        "FIT CAT"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "headphones"
+    },
+    {
+      "name": "AtomBuds Plus",
+      "bluetooth_names": [
+        "AtomBuds Plus"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "Lark Air",
+      "bluetooth_names": [
+        "Lark Air"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "headphones"
+    },
+    {
+      "name": "Comfo CC",
+      "bluetooth_names": [
+        "Comfo CC"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "Shiny 流光",
+      "bluetooth_names": [
+        "Shiny 流光"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "NeoDots",
+      "bluetooth_names": [
+        "NeoDots"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "K750W Air",
+      "bluetooth_names": [
+        "K750W Air"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "headphones"
+    },
+    {
+      "name": "Evo Space",
+      "bluetooth_names": [
+        "Evo Space"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "headphones"
+    },
+    {
+      "name": "X3 Pro",
+      "bluetooth_names": [
+        "X3 Pro"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "W280NB Pro",
+      "bluetooth_names": [
+        "W280NB Pro"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "neckband"
+    },
+    {
+      "name": "Zero Clip",
+      "bluetooth_names": [
+        "Zero Clip"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "G2无线版",
+      "bluetooth_names": [
+        "G2无线版"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "headphones"
+    },
+    {
+      "name": "NeoBuds Pro 3",
+      "bluetooth_names": [
+        "NeoBuds Pro 3"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "Zero Zoo",
+      "bluetooth_names": [
+        "Zero Zoo"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "TWS B9",
+      "bluetooth_names": [
+        "TWS B9"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "花再 LINE FRIENDS 联名款",
+      "bluetooth_names": [
+        "花再 LINE FRIENDS 联名款"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "Lolli Pro 3i",
+      "bluetooth_names": [
+        "Lolli Pro 3i"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "Comfo Clip Q",
+      "bluetooth_names": [
+        "Comfo Clip Q"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "X1 Evo",
+      "bluetooth_names": [
+        "X1 Evo"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "NeoBuds Planar",
+      "bluetooth_names": [
+        "NeoBuds Planar"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "Lolli ANC",
+      "bluetooth_names": [
+        "Lolli ANC"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "Lolli Pro 5",
+      "bluetooth_names": [
+        "Lolli Pro 5"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "NewSound Buds",
+      "bluetooth_names": [
+        "NewSound Buds"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "NewSound Clip",
+      "bluetooth_names": [
+        "NewSound Clip"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "Atom Lace",
+      "bluetooth_names": [
+        "Atom Lace"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "neckband"
+    },
+    {
+      "name": "W820NB三金标版",
+      "bluetooth_names": [
+        "W820NB三金标版"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "headphones"
+    },
+    {
+      "name": "Atom Dot",
+      "bluetooth_names": [
+        "Atom Dot"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "X5 Evo",
+      "bluetooth_names": [
+        "X5 Evo"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "G5无线版",
+      "bluetooth_names": [
+        "G5无线版"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "headphones"
+    },
+    {
+      "name": "Echo Air",
+      "bluetooth_names": [
+        "Echo Air"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "Doo Ace",
+      "bluetooth_names": [
+        "Doo Ace"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "headphones"
+    },
+    {
+      "name": "拍拍耳机",
+      "bluetooth_names": [
+        "拍拍耳机"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "Z1 Air+",
+      "bluetooth_names": [
+        "Z1 Air+"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "LolliClip AI",
+      "bluetooth_names": [
+        "LolliClip AI"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "Lolli Air",
+      "bluetooth_names": [
+        "Lolli Air"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "NewSound Pro",
+      "bluetooth_names": [
+        "NewSound Pro"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "Zero Air Pro",
+      "bluetooth_names": [
+        "Zero Air Pro"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "Comfo SE",
+      "bluetooth_names": [
+        "Comfo SE"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "X2 Evo",
+      "bluetooth_names": [
+        "X2 Evo"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "Halo Buds",
+      "bluetooth_names": [
+        "Halo Buds"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "Lolli Pro SE",
+      "bluetooth_names": [
+        "Lolli Pro SE"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "H230P Type-C",
+      "bluetooth_names": [
+        "H230P Type-C"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "headphones"
+    },
+    {
+      "name": "X Clip",
+      "bluetooth_names": [
+        "X Clip"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "FitClip Ultra",
+      "bluetooth_names": [
+        "FitClip Ultra"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "Atom CC",
+      "bluetooth_names": [
+        "Atom CC"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "Auro Clip",
+      "bluetooth_names": [
+        "Auro Clip"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "Halo Clip",
+      "bluetooth_names": [
+        "Halo Clip"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "Atom ANC",
+      "bluetooth_names": [
+        "Atom ANC"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "Atom Evo",
+      "bluetooth_names": [
+        "Atom Evo"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "AIR 3",
+      "bluetooth_names": [
+        "AIR 3"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "neckband"
+    },
+    {
+      "name": "悦影耳夹",
+      "bluetooth_names": [
+        "悦影耳夹"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "G3无线版",
+      "bluetooth_names": [
+        "G3无线版"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "headphones"
+    },
+    {
+      "name": "W60",
+      "bluetooth_names": [
+        "W60"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "headphones"
+    },
+    {
+      "name": "A6",
+      "bluetooth_names": [
+        "A6"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "TWS B3",
+      "bluetooth_names": [
+        "TWS B3"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "G5 Max 无线版",
+      "bluetooth_names": [
+        "G5 Max 无线版"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "headphones"
+    },
+    {
+      "name": "G3 MAX无线版",
+      "bluetooth_names": [
+        "G3 MAX无线版"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "headphones"
+    },
+    {
+      "name": "HECATE CP2",
+      "bluetooth_names": [
+        "HECATE CP2"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "Lolli5 ANC",
+      "bluetooth_names": [
+        "Lolli5 ANC"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "花再 Auro Ace",
+      "bluetooth_names": [
+        "花再 Auro Ace"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "headphones"
+    },
+    {
+      "name": "LolliClip SE",
+      "bluetooth_names": [
+        "LolliClip SE"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "K750W NC",
+      "bluetooth_names": [
+        "K750W NC"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "headphones"
+    },
+    {
+      "name": "GX03 Ultra",
+      "bluetooth_names": [
+        "GX03 Ultra"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "FitBuds Turbo",
+      "bluetooth_names": [
+        "FitBuds Turbo"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "FitFree Turbo",
+      "bluetooth_names": [
+        "FitFree Turbo"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "Comfo Clip Q2",
+      "bluetooth_names": [
+        "Comfo Clip Q2"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "GX05 大师版",
+      "bluetooth_names": [
+        "GX05 大师版"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "Atom Max 2.0",
+      "bluetooth_names": [
+        "Atom Max 2.0"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "headphones"
+    },
+    {
+      "name": "W800NB",
+      "bluetooth_names": [
+        "W800NB"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "headphones"
+    },
+    {
+      "name": "Comfo Clip Ultra",
+      "bluetooth_names": [
+        "Comfo Clip Ultra"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "NeoBuds Pro 5",
+      "bluetooth_names": [
+        "NeoBuds Pro 5"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "Fit900NB Turbo",
+      "bluetooth_names": [
+        "Fit900NB Turbo"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "headphones"
+    },
+    {
+      "name": "G5 MAX底座版",
+      "bluetooth_names": [
+        "G5 MAX底座版"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "headphones"
+    },
+    {
+      "name": "G4 MAX底座版",
+      "bluetooth_names": [
+        "G4 MAX底座版"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "headphones"
+    },
+    {
+      "name": "Sona Clip",
+      "bluetooth_names": [
+        "Sona Clip"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "W900NB",
+      "bluetooth_names": [
+        "W900NB"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "headphones"
+    },
+    {
+      "name": "H1000 光年",
+      "bluetooth_names": [
+        "H1000 光年"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "headphones"
+    },
+    {
+      "name": "WE-BASS",
+      "bluetooth_names": [
+        "WE-BASS"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "GT3",
+      "bluetooth_names": [
+        "GT3"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "Lolli Spark",
+      "bluetooth_names": [
+        "Lolli Spark"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "G2 MAX无线版",
+      "bluetooth_names": [
+        "G2 MAX无线版"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "headphones"
+    },
+    {
+      "name": "A8",
+      "bluetooth_names": [
+        "A8"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    }
+  ]
+}

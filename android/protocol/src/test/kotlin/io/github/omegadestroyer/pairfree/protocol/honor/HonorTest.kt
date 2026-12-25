@@ -105,6 +105,13 @@ class HonorTest {
         assertTrue(buds.reportLines.none { "50686f6e65" in it }, "no device names in the report")
     }
 
+    /** Issue #513: the Earbuds 3 Pro answer neither. */
+    @Test fun theReadsWithNoAnswerComeLast() {
+        val opening = talk("HONOR Earbuds 3 Pro").start().map { it.op }
+        assertEquals(listOf(HonorCommand.VOICE_WAKE_READ, HonorCommand.EAR_HEALTH_READ), opening.takeLast(2))
+        assertEquals(opening.distinct(), opening)
+    }
+
     @Test fun propertiesAreReadAndWrittenByServiceAndIndex() {
         val buds = talk("HONOR Earbuds X10 Lite")
         val read = buds.start().first { it.op == HonorCommand.PROPERTY_READ }

@@ -18,6 +18,7 @@ import io.github.omegadestroyer.pairfree.protocol.boat.BoatBesTalk
 import io.github.omegadestroyer.pairfree.protocol.boat.BoatCaseAdvert
 import io.github.omegadestroyer.pairfree.protocol.boat.BoatCaseTalk
 import io.github.omegadestroyer.pairfree.protocol.boat.BoatBluetrumTalk
+import io.github.omegadestroyer.pairfree.protocol.boat.BoatCevaTalk
 import io.github.omegadestroyer.pairfree.protocol.boat.BoatJieliTalk
 import io.github.omegadestroyer.pairfree.protocol.boat.BoatModel
 import io.github.omegadestroyer.pairfree.protocol.boat.BoatModels
@@ -34,7 +35,7 @@ import kotlinx.coroutines.launch
 import kotlinx.io.IOException
 
 /**
- * boAt's earbuds, headphones and neckbands as boAt Hearables 1.8.4 drives them (docs/boat/PROTOCOL.md): five chip families, told apart by the service the earbuds advertise and else by
+ * boAt's earbuds, headphones and neckbands as boAt Hearables drives them (docs/boat/PROTOCOL.md): six chip families, told apart by the service the earbuds advertise and else by
  * the model's name. A name with the word "boAt" that the table lacks is tried as its services say, else as a Bluetrum product. Factory reset and firmware update are never built. Not
  * tried on any device.
  */
@@ -96,7 +97,7 @@ object BoatSpec : BrandSpec(Brand.BOAT) {
             BoatWire.WUQI_UUID -> "wuqi"
             BoatWire.AIROHA_UUID -> "airoha"
             BoatWire.BES_UUID -> "bes"
-            else -> if (product?.transport == "jieli") "jieli" else "bluetrum"
+            else -> product?.transport?.takeIf { it == "jieli" || it == "ceva" } ?: "bluetrum"
         }
         (driver as? BoatDriver)?.let { boat ->
             boat.family = family
@@ -231,6 +232,7 @@ private class BoatDriver(host: DriverHost, private val product: BoatModel?) : Ta
         "bes" -> BoatBesTalk(product)
         "airoha" -> BoatAirohaTalk(product)
         "jieli" -> BoatJieliTalk(product)
+        "ceva" -> BoatCevaTalk(product)
         "bluetrum", null -> BoatBluetrumTalk(product)
         else -> null
     }

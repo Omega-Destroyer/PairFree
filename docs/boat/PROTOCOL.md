@@ -1,24 +1,25 @@
 # boAt: protocol notes
 
-Source: boAt Hearables 1.8.4 (`com.boAt.hearables`, version code 208), every split of the XAPK, read with jadx on 2026-12-24. `boat-hearables.apk` and `uptodown-com.boAt.hearables.apk` in the same folder are not the app's code (an ad-framework package and the Uptodown store client) and add nothing. Nothing here has been tried on any device.
+Source: boAt Hearables 1.8.4 (`com.boAt.hearables`, version code 208), every split of the XAPK, read with jadx on 2026-12-24, then 1.9.1 (version code 216) for what changed (section 13). `boat-hearables.apk` and `uptodown-com.boAt.hearables.apk` in the same folder are not the app's code (an ad-framework package and the Uptodown store client) and add nothing. Nothing here has been tried on any device.
 
 ## 1. Which earbuds take which protocol
 
-The app asks boAt's server which "SDK type" a product is (`hearable_sdk_type`: AIROHA 1, JL 2, BLUETRUM 3, BES 4, GAIA 5, CEVA 6, WUQI 7, STONE_LUMOS 8, NON_SDK 9, PARTY_PAL 10) and which features it has. Both requests need a signed-in account, so PairFree did not make them. PairFree picks the family from the service the earbuds advertise and else from the model's name, where the app's code ties a name to a family (`data/boat/commands.json`, `models`).
+The app asks boAt's server which "SDK type" a product is (`hearable_sdk_type`: AIROHA 1, JL 2, BLUETRUM 3, BES 4, GAIA 5, CEVA 6, WUQI 7, STONE_LUMOS 8, NON_SDK 9, PARTY_PAL 10) and which features it has. The list was read from the app on 2026-12-24, after the owner signed in (section 12). PairFree picks the family from the service the earbuds advertise and else from the model's name (`data/boat/commands.json`, `models`). Names are matched with and without "boAt " in front.
 
-| Family | Classic serial service | Models named by the app's code |
+| Family | Classic serial service | Models |
 |---|---|---|
 | WuQi | `00007034-0000-1000-8000-00805f9b34fb` | Nirvana Ion, Ion ANC, Ion ANC Pro, Iris, Crystl; Rockerz 150 Pro, 255 ANC, Trinity |
-| BES | `66666666-6666-6666-6666-666666666666` | Nirvana Ivy, Ivy Pro, Zenith Pro, X TWS, Space 2; Airdopes 300, 800, Ultra Pro, Prime series; Rockerz 210 ANC, 650 Pro, Prime 415 |
-| Airoha | `00000000-0000-0000-0099-aabbccddeeff` | Airdopes Flex 454 ANC, Nirvana Space, Lucid, 525ANC |
+| BES | `66666666-6666-6666-6666-666666666666` | Nirvana Ivy, Ivy Pro, Zenith, Zenith Pro, Nebula, Ion ANC 2, X TWS, Space 2; Airdopes 300, 800, 800 HiDef, Supreme, Ultra Pro, Prime series; Rockerz 210 ANC, 255 Z Plus, 650 Pro, Prime 205, 255Z, 415 |
+| Airoha | `00000000-0000-0000-0099-aabbccddeeff` | Airdopes Flex 454 ANC, Nirvana Space, Lucid, 525ANC; Rockerz 255 Pro+, 330 Pro, 333, 333 Pro |
 | JieLi | SPP `00001101-...` | Rockerz 301 ANC, Zen ANC, 512 ANC, Plus 550 ANC, 551 ANC Pro |
-| Bluetrum | SPP, else `b6632277-0642-458b-a7a0-23fb1dc92c93` | Airdopes Plus series, 341ANC, 393ANC, 423 ANC, 441, Clip, Prime 513/700/702 ANC; Rockerz 351 ANC, Plus 450 ANC; Nirvana Crown, Eutopia |
+| Bluetrum | SPP, else `b6632277-0642-458b-a7a0-23fb1dc92c93` | Airdopes Plus series, 172, 341ANC, 393ANC, 423 ANC, 441, Clip, ProClip, Harry Potter, Prime 513/700/702 ANC; Rockerz 255 Max, 351 ANC, Plus 450 ANC; Nirvana Crown, Ion V2, Eutopia 2 ANC |
+| CEVA | SPP `00001101-...` | Nirvana Eutopia |
 
-A name with the word "boAt" that the table lacks is tried the same way, as Bluetrum when no family's service is advertised. GAIA models have no settings screen in the app and NON_SDK ones no control channel (their equalizer runs on the phone). CEVA models are told apart only by the server's list: blocked: server authentication; checked: `lcd3d/a.java` and `lt1.java` hold the Beken `01 E0 FC` head-tracking frames and no model name is tied to type 6.
+A name with the word "boAt" that the table lacks is tried the same way, as Bluetrum when no family's service is advertised. GAIA models have no settings screen in the app and NON_SDK ones no control channel (their equalizer runs on the phone).
 
 ## 2. Never sent
 
-Factory reset: WuQi `05 01`, BES command `02`, Bluetrum `24`, JieLi custom commands `0A 01` and `1E 02 02 00` (the app's reset screen), Airoha's reset. Clearing the Bluetrum pairing list (`2F`). Every firmware update, and WuQi's Beken `01 E0 FC` commands. No Airoha NV write but the equalizer's and the button map's, written as the vendor's SDK writes them. `allowed` is a closed list in every family.
+Factory reset: WuQi `05 01`, BES command `02`, Bluetrum `24`, JieLi custom commands `0A 01` and `1E 02 02 00` (the app's reset screen), Airoha's reset. Clearing the Bluetrum pairing list (`2F`). Every firmware update, and Beken's update commands under `01 E0 FC` (of that opening only the Nirvana Eutopia's four `DF` frames, section 14, are built). No Airoha NV write but the equalizer's and the button map's, written as the vendor's SDK writes them. `allowed` is a closed list in every family.
 
 ## 3. WuQi (`doe`, `mt1`, `woe`, `toe`)
 
@@ -37,7 +38,7 @@ The channel is BES's TOTA: the same handshake, key agreement and AES-128-CBC lay
 | Command | Read | Write | Answer data |
 |---|---|---|---|
 | `01` button | | `side(1,2) press(1 single, 2 double, 3 triple, 4 long, 5 up, 6 down) function` | |
-| `04` battery | `1` left, `2` right, `3` case | | `which percent` |
+| `04` battery | `1` left, `2` right, `3` case | | `which percent` (the app takes 10 off on Rockerz 255 Z Plus, Prime 255Z and Prime 205) |
 | `07` in-ear | `00` | `00 on` | `00 a v1 b v2`; on when `v1` and `v2` are 1 |
 | `10` button map | (none) | | pairs `slot function`; slots 1 to 12 are single, double, triple, long, up, down, left then right |
 | `11` model string | (none) | | `length(2) text`, the product's own model name (the Ivy Pro's and Zenith Pro's Gemini firmwares are told by it) |
@@ -54,7 +55,7 @@ The channel is BES's TOTA: the same handshake, key agreement and AES-128-CBC lay
 
 The app reads BES firmware versions only over its update protocol (`10 63`), so PairFree shows none.
 
-Button functions: 0 nothing (15 on Ivy Pro and Zenith Pro), 1 previous, 2 next, 3 noise, 4 call back, 5 volume up, 6 volume down, 7 play, 8 stop, 9 assistant, 10 play/pause, 11 Beast Mode, 12 Dolby or spatial, 16 Crest AI.
+Button functions: 0 nothing (15 on Ivy Pro, Zenith Pro, Ion ANC 2 and Prime Raga), 1 previous, 2 next, 3 noise, 4 call back, 5 volume up, 6 volume down, 7 play, 8 stop, 9 assistant, 10 play/pause, 11 Beast Mode, 12 Dolby or spatial, 16 Crest AI.
 
 ## 5. Bluetrum (`com.bluetrum.devicemanager`)
 
@@ -74,13 +75,17 @@ The app authenticates with JieLi's native library before talking: blocked: a key
 | BES | 60, 120, 250, 750, 2000, 5000, 15000 | ±5 | per model (`fi0`), Default being "equalizer off" |
 | Airoha | the same seven | ±5, Q 2 for a custom curve | the curves of `EqRepository`, gain and Q per band |
 | JieLi | 31, 63, 125, 250, 500, 1000, 2000, 4000, 8000, 16000 | ±8 | `EqCacheUtil` |
-| Bluetrum | 31, 63, 160, 250, 400, 1000, 2000, 4000, 8000, 16000 | ±6 | Default, Private Mode, Bass Boost |
+| Bluetrum | 31, 63, 160, 250, 400, 1000, 2000, 4000, 8000, 16000 | ±6 | per model, below |
+
+Bluetrum's presets are Default, Balanced, Pop, Rock, Jazz and Club (0 to 5); Rockerz Plus 450 ANC and Prime 513 ANC have the first five; Harry Potter's list on the server has no Rock, so Jazz is 3 and Club 4; Airdopes Clip and ProClip have Default, Private Mode and Bass Boost, and hold a custom curve in steps of -2 to 2, a third of the screen's (`BluetrumEqHelper`, `ADProClipEQGainConverter`).
 
 WuQi's write is `03 81 <preset> 03 <gains + 120>`: eight gains on headphones, ten for the left and ten for the right on earbuds (bands nine and ten stay 0).
 
 ## 8. Airoha (the app's default)
 
 RACE as Airoha's SDK drives it: battery, case battery, noise mode (`0E06`: off `00 0B 01`, noise cancelling filter 3, ambient filter 5), the equalizer as a PEQ curve in category 101, tap buttons through the gesture key map (ids 1 to 4: single left, single right, double left, double right; actions 0 nothing, 1 and 2 volume, 6 next, 7 previous, 8 play/pause, 10 noise, 160 assistant, 209 default). The app's library `libnative-peq` is not in its own package, so its equalizer write could not be compared; PairFree computes the coefficients as for JBL's Airoha models.
+
+The app's switches (class `lia`) are RACE `0320` `index value` to set and `0321` `index` to read, answered `index value`: 0 in-ear detection, 1 two devices, 6 the voice prompt for in-ear detection, 3 speak-through (never read by the app, so its row shows no choice until one is made). Flex 454 ANC, Lucid and Space list them.
 
 The app's own frames: Mimi read `0101 01`, write `0100 01 on` (relayed to the other earbud); Dolby (Nirvana 525ANC) read `0111 01` and `0111 02` (type), write `0110 01 on` and `0110 02 type` (1 natural, 2 movie).
 
@@ -111,6 +116,22 @@ The app first trades a challenge with the case over Bluetrum frames (`CCCommMana
 
 ## 11. Per-product choices
 
-The button choices are the app's own lists, per product: BES `m70.f()` and Bluetrum `BluetrumKeyMapper.loadAllDefaultFunctions()` evaluated from the app's instructions for every name, WuQi `xad.e4()`/`g4()`, Airoha `bad.L3()` (`data/boat/buttons.json`, `tools/gen_boat_buttons.py`). On the Plus 22x, Plus 42x, Spark, Aura, Neo, Wave, 423 ANC and Rockerz 351 ANC the app writes the "recall" number for spatial audio.
+The button choices are the app's own lists, per product: BES `m70.f()` (1.8.4) and `v70.l()` (1.9.1), offered together since each choice is in one version of the app; Bluetrum `BluetrumKeyMapper.loadAllDefaultFunctions()`; both evaluated from the app's instructions for every name; WuQi `xad.e4()`/`g4()`, Airoha `bad.L3()` (`data/boat/buttons.json`, `tools/gen_boat_buttons.py`). On the Plus 22x, Plus 42x, Spark, Aura, Neo, Wave, 423 ANC and Rockerz 351 ANC the app writes the "recall" number for spatial audio.
 
-Noise modes by name: low, mid and high on the Ivy Pro and Zenith Pro (BES) and the Prime 700 and 702 ANC (Bluetrum). Which other products show the Adaptive, Commute, Noisy and Indoor profiles is part of the server's feature list (`ANC Modes`): blocked: server authentication; checked: `device/a.java` builds the screen from the server's features. PairFree shows the profiles where the earbuds report one, on the Eutopia 2 ANC and on the JieLi 551 ANC Pro.
+Noise modes by name: low, mid and high on the Ivy Pro and Zenith Pro (BES) and the Prime 700 and 702 ANC (Bluetrum). PairFree shows the Adaptive, Commute, Noisy and Indoor profiles where the earbuds report one, on the Eutopia 2 ANC and on the JieLi 551 ANC Pro. The server's list does not say which other products have them (its "ANC Modes" entries say at most "normal").
+
+"Ring My Buds" is a sound the phone plays on one side or both (`AudioTrackPlayer`); PairFree does the same, on the products the server's list gives it, and sends nothing to the earbuds.
+
+## 12. boAt's product list
+
+The app keeps the server's list in its database (table `ProductsInfo`: name, category, SDK type, feature names). It was read on 2026-12-24 in an emulator after the owner signed in: 172 products, 89 of them NON_SDK and 29 speakers. Only that table was read; no request was made by anything but the app. The raw rows are vendor data and stay out of the repository; `data/boat/commands.json` holds the names, families and feature flags. Products the code names but the list lacks (Airdopes 441, Plus 422 ANC, Plus Aura) are kept. The list calls the Rockerz 150 Pro NON_SDK while the app's code has a WuQi branch for it; PairFree keeps the branch.
+
+## 13. What 1.9.1 changes
+
+- New names: Airdopes 148 (a picture choice against the older 141; neither has controls), Nirvana Ion ANC 2 (already on the server's list) and new Stone speakers (held).
+- Narrower BES button lists, and server-driven ones for "new keymap" products. Those come with the server's feature list, which 1.9.1 fetches only after new terms are accepted: blocked: server authentication; checked: `v70.h()` and `v70.l()`, and the list 1.8.4 fetched holds no mappings.
+- A new Bluetooth LE service `fff0` (`ffa1`, `ffa2`) in the BLE library's class `vl0`, which no class of the app's own refers to.
+
+## 14. CEVA: the Nirvana Eutopia (`lt1`, `exa`, `a96`, `lcd3d`)
+
+Frames over the serial service: `01 E0 FC <length> DF <which> <data>` both ways. The app sends `DF 0B` (battery: two bytes of millivolts, big end first, turned into a percentage by a table from 3500 mV to 4200 mV), `DF 01`, `DF 06` (firmware: the first byte after `06` and on, each shown by its hex digits with dots between) and, from its head-tracking screen, `DF 08 20` (calibrate by hand). That screen draws a 3D video on the phone from a stream of head angles, which PairFree never asks for. The same `01 E0 FC` opening carries Beken's update commands, so `allowed` holds only these four frames.

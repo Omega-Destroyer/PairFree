@@ -29,6 +29,7 @@ object BoatRows {
             "boat_game_mode" to "setting_boat_game",
             "boat_head_tracking" to "setting_boat_head",
             "boat_in_ear" to "setting_boat_in_ear",
+            "boat_in_ear_prompt" to "setting_boat_in_ear_prompt",
             "boat_key_left_double" to "setting_boat_key_left_double",
             "boat_key_left_down" to "setting_boat_key_left_down",
             "boat_key_left_long" to "setting_boat_key_left_long",
@@ -47,6 +48,7 @@ object BoatRows {
             "boat_recenter" to "setting_boat_recenter",
             "boat_spatial" to "setting_boat_spatial",
             "boat_spatial_mode" to "setting_boat_spatial_mode",
+            "boat_speakthru" to "setting_boat_speakthru",
         ),
         notes = mapOf(
             "boat_mimi" to "setting_boat_note_mimi",
@@ -130,6 +132,7 @@ object BoatRows {
             "boat_case_light" to "t_boat_on_off",
             "boat_dolby_profile" to "t_boat_dolby",
             "boat_spatial_mode" to "t_boat_spatial_mode",
+            "boat_speakthru" to "t_boat_on_off",
         ),
         optionPrefixes = mapOf(
             "boat_case_colour_" to "t_boat_colour",

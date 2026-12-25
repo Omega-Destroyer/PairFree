@@ -186,7 +186,8 @@ public class BoatBesTalk(model: BoatModel?, random: Random = Random.Default) : B
         return when (command) {
             BATTERY -> {
                 if (d.size < 2) return false
-                val percent = u8(d, 1)
+                // the app takes 10 off what these three neckbands report
+                val percent = if (model?.name in LOW_BATTERY_BY_TEN) maxOf(0, u8(d, 1) - 10) else u8(d, 1)
                 when (first) {
                     1 -> battery(Command.BATTERY_LEFT, percent)
                     2 -> battery(Command.BATTERY_RIGHT, percent)
@@ -281,8 +282,8 @@ public class BoatBesTalk(model: BoatModel?, random: Random = Random.Default) : B
         return changed
     }
 
-    /** Nirvana Ivy Pro and Zenith Pro write 15 for a button that does nothing, the others 0. */
-    private val disabled = if (ivy || zenith) 15 else 0
+    /** Four products write 15 for a button that does nothing, the others 0 (the app's `v70`). */
+    private val disabled = if (model?.name in DISABLED_IS_15) 15 else 0
 
     private val functions: Map<String, Int>
         get() = mapOf(
@@ -352,6 +353,9 @@ public class BoatBesTalk(model: BoatModel?, random: Random = Random.Default) : B
 
     private companion object {
         const val HANDSHAKE = -1
+
+        val LOW_BATTERY_BY_TEN = setOf("Rockerz 255 Z Plus", "Rockerz Prime 255Z", "Rockerz Prime 205")
+        val DISABLED_IS_15 = setOf("Nirvana Ivy Pro", "Nirvana Zenith Pro", "Nirvana Ion ANC 2", "Airdopes Prime Raga")
 
         const val BUTTON_SET = 0x01
         const val BATTERY = 0x04

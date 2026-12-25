@@ -27,7 +27,7 @@ PairFree for Linux is the same program, drawn with GTK 4 and a system-tray icon.
 
 ## boAt models
 
-PairFree knows 61 boAt models. No model of this brand has been tried on real earbuds with PairFree yet; support comes from the brand's own app and reports.
+PairFree knows 79 boAt models. No model of this brand has been tried on real earbuds with PairFree yet; support comes from the brand's own app and reports.
 
 boAt support is read from the boAt Hearables app. It has not been tried with PairFree on any product yet.
 
@@ -38,23 +38,18 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <div style="overflow-x:auto">
 <table>
 <tr><th>Model</th><th>Control link</th><th>Status</th></tr>
-<tr><td>Rockerz Trinity Gen 2</td><td>wuqi</td><td>Awaiting hardware test</td></tr>
-<tr><td>Rockerz Trinity Grande</td><td>wuqi</td><td>Awaiting hardware test</td></tr>
-<tr><td>Rockerz 150 Pro</td><td>wuqi</td><td>Awaiting hardware test</td></tr>
-<tr><td>Rockerz 255 ANC</td><td>wuqi</td><td>Awaiting hardware test</td></tr>
+<tr><td>Nirvana Crystl</td><td>wuqi</td><td>Awaiting hardware test</td></tr>
 <tr><td>Nirvana Ion</td><td>wuqi</td><td>Awaiting hardware test</td></tr>
 <tr><td>Nirvana Ion ANC</td><td>wuqi</td><td>Awaiting hardware test</td></tr>
 <tr><td>Nirvana Ion ANC Pro</td><td>wuqi</td><td>Awaiting hardware test</td></tr>
 <tr><td>Nirvana Iris</td><td>wuqi</td><td>Awaiting hardware test</td></tr>
-<tr><td>Nirvana Crystl</td><td>wuqi</td><td>Awaiting hardware test</td></tr>
-<tr><td>Nirvana Ivy</td><td>bes</td><td>Awaiting hardware test</td></tr>
-<tr><td>Nirvana Ivy Pro</td><td>bes</td><td>Awaiting hardware test</td></tr>
-<tr><td>Nirvana Zenith Pro</td><td>bes</td><td>Awaiting hardware test</td></tr>
-<tr><td>Nirvana X TWS</td><td>bes</td><td>Awaiting hardware test</td></tr>
-<tr><td>Nirvana Space 2</td><td>bes</td><td>Awaiting hardware test</td></tr>
-<tr><td>Airdopes Ultra Pro</td><td>bes</td><td>Awaiting hardware test</td></tr>
-<tr><td>Airdopes 800</td><td>bes</td><td>Awaiting hardware test</td></tr>
+<tr><td>Rockerz 150 Pro</td><td>wuqi</td><td>Awaiting hardware test</td></tr>
+<tr><td>Rockerz 255 ANC</td><td>wuqi</td><td>Awaiting hardware test</td></tr>
+<tr><td>Rockerz Trinity Gen 2</td><td>wuqi</td><td>Awaiting hardware test</td></tr>
+<tr><td>Rockerz Trinity Grande</td><td>wuqi</td><td>Awaiting hardware test</td></tr>
 <tr><td>Airdopes 300</td><td>bes</td><td>Awaiting hardware test</td></tr>
+<tr><td>Airdopes 800</td><td>bes</td><td>Awaiting hardware test</td></tr>
+<tr><td>Airdopes 800 HiDef</td><td>bes</td><td>Awaiting hardware test</td></tr>
 <tr><td>Airdopes Prime 300</td><td>bes</td><td>Awaiting hardware test</td></tr>
 <tr><td>Airdopes Prime 412</td><td>bes</td><td>Awaiting hardware test</td></tr>
 <tr><td>Airdopes Prime 413</td><td>bes</td><td>Awaiting hardware test</td></tr>
@@ -64,26 +59,42 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <tr><td>Airdopes Prime 800D</td><td>bes</td><td>Awaiting hardware test</td></tr>
 <tr><td>Airdopes Prime Raga</td><td>bes</td><td>Awaiting hardware test</td></tr>
 <tr><td>Airdopes Prime Supreme</td><td>bes</td><td>Awaiting hardware test</td></tr>
-<tr><td>Rockerz Prime 415</td><td>bes</td><td>Awaiting hardware test</td></tr>
+<tr><td>Airdopes Supreme</td><td>bes</td><td>Awaiting hardware test</td></tr>
+<tr><td>Airdopes Ultra Pro</td><td>bes</td><td>Awaiting hardware test</td></tr>
+<tr><td>NIRVANA NEBULA</td><td>bes</td><td>Awaiting hardware test</td></tr>
+<tr><td>NIRVANA ZENITH</td><td>bes</td><td>Awaiting hardware test</td></tr>
+<tr><td>Nirvana Ion ANC 2</td><td>bes</td><td>Awaiting hardware test</td></tr>
+<tr><td>Nirvana Ivy</td><td>bes</td><td>Awaiting hardware test</td></tr>
+<tr><td>Nirvana Ivy Pro</td><td>bes</td><td>Awaiting hardware test</td></tr>
+<tr><td>Nirvana Space 2</td><td>bes</td><td>Awaiting hardware test</td></tr>
+<tr><td>Nirvana X TWS</td><td>bes</td><td>Awaiting hardware test</td></tr>
+<tr><td>Nirvana Zenith Pro</td><td>bes</td><td>Awaiting hardware test</td></tr>
 <tr><td>Rockerz 210 ANC</td><td>bes</td><td>Awaiting hardware test</td></tr>
+<tr><td>Rockerz 255 Z Plus</td><td>bes</td><td>Awaiting hardware test</td></tr>
 <tr><td>Rockerz 650 Pro</td><td>bes</td><td>Awaiting hardware test</td></tr>
-<tr><td>Rockerz 512 ANC</td><td>jieli</td><td>Awaiting hardware test</td></tr>
-<tr><td>Rockerz Plus 550 ANC</td><td>jieli</td><td>Awaiting hardware test</td></tr>
-<tr><td>Rockerz 551 ANC Pro</td><td>jieli</td><td>Awaiting hardware test</td></tr>
+<tr><td>Rockerz Prime 205</td><td>bes</td><td>Awaiting hardware test</td></tr>
+<tr><td>Rockerz Prime 255Z</td><td>bes</td><td>Awaiting hardware test</td></tr>
+<tr><td>Rockerz Prime 415</td><td>bes</td><td>Awaiting hardware test</td></tr>
 <tr><td>Rockerz 301 ANC</td><td>jieli</td><td>Awaiting hardware test</td></tr>
+<tr><td>Rockerz 512 ANC</td><td>jieli</td><td>Awaiting hardware test</td></tr>
+<tr><td>Rockerz 551 ANC Pro</td><td>jieli</td><td>Awaiting hardware test</td></tr>
+<tr><td>Rockerz Plus 550 ANC</td><td>jieli</td><td>Awaiting hardware test</td></tr>
 <tr><td>Rockerz Zen ANC</td><td>jieli</td><td>Awaiting hardware test</td></tr>
 <tr><td>Airdopes Flex 454 ANC</td><td>airoha</td><td>Awaiting hardware test</td></tr>
-<tr><td>Nirvana Space</td><td>airoha</td><td>Awaiting hardware test</td></tr>
-<tr><td>Nirvana Lucid</td><td>airoha</td><td>Awaiting hardware test</td></tr>
 <tr><td>Nirvana 525ANC</td><td>airoha</td><td>Awaiting hardware test</td></tr>
-<tr><td>Nirvana Crown</td><td>bluetrum</td><td>Awaiting hardware test</td></tr>
-<tr><td>Nirvana Eutopia</td><td>bluetrum</td><td>Awaiting hardware test</td></tr>
-<tr><td>Nirvana Eutopia 2 ANC</td><td>bluetrum</td><td>Awaiting hardware test</td></tr>
+<tr><td>Nirvana Lucid</td><td>airoha</td><td>Awaiting hardware test</td></tr>
+<tr><td>Nirvana Space</td><td>airoha</td><td>Awaiting hardware test</td></tr>
+<tr><td>Rockerz 255 Pro+</td><td>airoha</td><td>Awaiting hardware test</td></tr>
+<tr><td>Rockerz 330 Pro</td><td>airoha</td><td>Awaiting hardware test</td></tr>
+<tr><td>Rockerz 333</td><td>airoha</td><td>Awaiting hardware test</td></tr>
+<tr><td>Rockerz 333 Pro</td><td>airoha</td><td>Awaiting hardware test</td></tr>
+<tr><td>Airdopes 172</td><td>bluetrum</td><td>Awaiting hardware test</td></tr>
 <tr><td>Airdopes 341ANC</td><td>bluetrum</td><td>Awaiting hardware test</td></tr>
 <tr><td>Airdopes 393ANC</td><td>bluetrum</td><td>Awaiting hardware test</td></tr>
 <tr><td>Airdopes 423 ANC</td><td>bluetrum</td><td>Awaiting hardware test</td></tr>
 <tr><td>Airdopes 441</td><td>bluetrum</td><td>Awaiting hardware test</td></tr>
 <tr><td>Airdopes Clip</td><td>bluetrum</td><td>Awaiting hardware test</td></tr>
+<tr><td>Airdopes Harry Potter</td><td>bluetrum</td><td>Awaiting hardware test</td></tr>
 <tr><td>Airdopes Plus 221</td><td>bluetrum</td><td>Awaiting hardware test</td></tr>
 <tr><td>Airdopes Plus 222</td><td>bluetrum</td><td>Awaiting hardware test</td></tr>
 <tr><td>Airdopes Plus 223</td><td>bluetrum</td><td>Awaiting hardware test</td></tr>
@@ -92,13 +103,20 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <tr><td>Airdopes Plus 422 ANC</td><td>bluetrum</td><td>Awaiting hardware test</td></tr>
 <tr><td>Airdopes Plus Aura</td><td>bluetrum</td><td>Awaiting hardware test</td></tr>
 <tr><td>Airdopes Plus Neo</td><td>bluetrum</td><td>Awaiting hardware test</td></tr>
-<tr><td>Airdopes Plus Wave</td><td>bluetrum</td><td>Awaiting hardware test</td></tr>
+<tr><td>Airdopes Plus Nova</td><td>bluetrum</td><td>Awaiting hardware test</td></tr>
 <tr><td>Airdopes Plus Spark ANC</td><td>bluetrum</td><td>Awaiting hardware test</td></tr>
+<tr><td>Airdopes Plus Wave</td><td>bluetrum</td><td>Awaiting hardware test</td></tr>
 <tr><td>Airdopes Prime 513 ANC</td><td>bluetrum</td><td>Awaiting hardware test</td></tr>
 <tr><td>Airdopes Prime 700 ANC</td><td>bluetrum</td><td>Awaiting hardware test</td></tr>
 <tr><td>Airdopes Prime 702 ANC</td><td>bluetrum</td><td>Awaiting hardware test</td></tr>
+<tr><td>Airdopes ProClip</td><td>bluetrum</td><td>Awaiting hardware test</td></tr>
+<tr><td>Nirvana Crown</td><td>bluetrum</td><td>Awaiting hardware test</td></tr>
+<tr><td>Nirvana Eutopia 2 ANC</td><td>bluetrum</td><td>Awaiting hardware test</td></tr>
+<tr><td>Nirvana Ion V2</td><td>bluetrum</td><td>Awaiting hardware test</td></tr>
+<tr><td>Rockerz 255 Max</td><td>bluetrum</td><td>Awaiting hardware test</td></tr>
 <tr><td>Rockerz 351 ANC</td><td>bluetrum</td><td>Awaiting hardware test</td></tr>
 <tr><td>Rockerz Plus 450 ANC</td><td>bluetrum</td><td>Awaiting hardware test</td></tr>
+<tr><td>Nirvana Eutopia</td><td>ceva</td><td>Awaiting hardware test</td></tr>
 </table>
 </div>
 

@@ -54,12 +54,33 @@ public object BoatEq {
         Preset("Country", listOf(-2, 0, 0, 2, 2, 0, 0, 0, 4, 4)),
     )
 
-    /** The order is the preset's number on the wire. */
-    public val BLUETRUM: List<Preset> = listOf(
-        Preset("Default", List(10) { 0 }),
+    private val bluetrumDefault = Preset("Default", List(10) { 0 })
+    private val bluetrum = listOf(
+        bluetrumDefault,
+        Preset("Balanced", listOf(3, 1, 0, -2, -4, -4, -2, 0, 1, 2)),
+        Preset("Pop", listOf(-2, 0, 2, 4, -2, -2, 0, 0, 4, 4)),
+        Preset("Rock", listOf(0, 0, 0, 4, 4, 4, 0, 2, 3, 4)),
+        Preset("Jazz", listOf(0, 6, 6, 4, 0, 0, 0, 0, 2, 2)),
+        Preset("Club", listOf(-2, 0, 0, 2, 2, 0, 0, 0, 4, 4)),
+    )
+
+    /** Airdopes Clip and ProClip, which take a user's curve in their own narrower steps ([BLUETRUM_CLIPS]). */
+    private val bluetrumClip = listOf(
+        bluetrumDefault,
         Preset("Private Mode", listOf(3, 1, 0, -2, -4, -4, -2, 0, 1, 2)),
         Preset("Bass Boost", listOf(-2, 0, 0, 2, 2, 0, 0, 0, 4, 4)),
     )
+
+    public val BLUETRUM_CLIPS: Set<String> = setOf("Airdopes Clip", "Airdopes ProClip")
+
+    /** The Bluetrum presets of [model], as the app's `presetModeList` picks them by name; the order is the preset's number on the wire. */
+    public fun bluetrumPresets(model: String?): List<Preset> = when (model) {
+        in BLUETRUM_CLIPS -> bluetrumClip
+        "Rockerz Plus 450 ANC", "Airdopes Prime 513 ANC" -> bluetrum.take(5)
+        // the app's server lists no Rock for this one, and its screen numbers what is left in order
+        "Airdopes Harry Potter" -> bluetrum.filter { it.name != "Rock" }
+        else -> bluetrum
+    }
 
     private fun c(name: String, gains: List<Double>, q: List<Double>) = Curve(name, gains, q)
 

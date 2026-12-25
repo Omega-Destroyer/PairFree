@@ -96,7 +96,9 @@
     "setting_boat_o_blue": "Blue",
     "setting_boat_o_purple": "Purple",
     "setting_boat_o_pink": "Pink",
-    "setting_boat_o_white": "White"
+    "setting_boat_o_white": "White",
+    "setting_boat_in_ear_prompt": "Voice prompt for in-ear detection",
+    "setting_boat_speakthru": "Speak-through"
   },
   "titles": {
     "boat_anc_profile": "setting_boat_anc_profile",
@@ -140,7 +142,9 @@
     "boat_case_call_single": "setting_boat_case_call_single",
     "boat_case_tap_double": "setting_boat_case_tap_double",
     "boat_case_call_double": "setting_boat_case_call_double",
-    "boat_case_tap_long": "setting_boat_case_tap_long"
+    "boat_case_tap_long": "setting_boat_case_tap_long",
+    "boat_in_ear_prompt": "setting_boat_in_ear_prompt",
+    "boat_speakthru": "setting_boat_speakthru"
   },
   "title_prefixes": {},
   "notes": {
@@ -225,7 +229,8 @@
     "boat_case_light": "t_boat_on_off",
     "boat_case_call_single": "t_boat_on_off",
     "boat_case_call_double": "t_boat_on_off",
-    "boat_case_haptic_level": "t_boat_strength"
+    "boat_case_haptic_level": "t_boat_strength",
+    "boat_speakthru": "t_boat_on_off"
   },
   "option_prefixes": {
     "boat_key_": "t_boat_key",

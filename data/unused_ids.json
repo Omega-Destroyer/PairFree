@@ -1227,6 +1227,9 @@
     "BoatCommands.JIELI_C0": "blocked: writing the advanced settings (name, buttons): boAt's JieLi screens never write them; checked: o80 (every CustomCmd and SDK call), l47, and the button screens xad, bad and ntb",
     "BoatCommands.WUQIGET_12": "blocked: a constant of the app's command table that nothing sends; checked: mt1 and every use of its fields",
     "BoatCommands.WUQIMIMI_03": "blocked: a Mimi hearing preset is made by Mimi's server behind an account; checked: doe.H, zd4.K/L and MimiActivity",
-    "BoatCommands.WUQIRESET_01": "blocked: factory reset, never sent (CLAUDE.md hard rules); checked: doe.O, called by the app's reset screen (w14)"
+    "BoatCommands.WUQIRESET_01": "blocked: factory reset, never sent (CLAUDE.md hard rules); checked: doe.O, called by the app's reset screen (w14)",
+    "BoatCommands.CASE_04": "blocked: the case's battery already comes from the earbuds' own information and the app's case screen reads it from them; checked: BTCaseManager.parseDeviceInfo1 and its callbacks",
+    "BoatCommands.CASE_05": "blocked: the case's version is read only for the update screen; checked: CCAgent and BTCaseManager.getCaseVersion callers",
+    "BoatCommands.CASE_07": "blocked: factory reset, never sent (CLAUDE.md hard rules); checked: GenericCommandBuilder.buildCaseResetDefinition"
   }
 }

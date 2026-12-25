@@ -119,6 +119,8 @@ class LinuxTransport : Transport {
 
     override suspend fun findTozoCase(id: String, log: (String) -> Unit): LeTarget? = LinuxLeScan.findTozoCase(id, log)
 
+    override suspend fun findBoatCase(address: String, log: (String) -> Unit): LeTarget? = LinuxLeScan.findBoatCase(address, log)
+
     companion object {
         /** What the connection and the reports say about this computer. */
         val platform = PlatformInfo(

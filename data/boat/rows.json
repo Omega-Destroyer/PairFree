@@ -68,7 +68,35 @@
     "setting_boat_o_off": "Off",
     "setting_boat_o_spatial_360": "360 degrees",
     "setting_boat_o_nature": "Natural",
-    "setting_boat_o_movie": "Movie"
+    "setting_boat_o_movie": "Movie",
+    "setting_boat_case_lock": "Lock the case screen",
+    "setting_boat_case_haptics": "Case haptics",
+    "setting_boat_case_haptic_level": "Case haptic strength",
+    "setting_boat_case_light": "Case light",
+    "setting_boat_case_colour_volume": "Volume light colour",
+    "setting_boat_case_colour_tap": "Tap light colour",
+    "setting_boat_case_colour_call": "Incoming call light colour",
+    "setting_boat_case_colour_long": "Long press light colour",
+    "setting_boat_case_colour_lock": "Lock light colour",
+    "setting_boat_case_colour_charging": "Charging light colour",
+    "setting_boat_case_tap_single": "Case: tap once",
+    "setting_boat_case_call_single": "Case: tap once mutes during calls",
+    "setting_boat_case_tap_double": "Case: tap twice",
+    "setting_boat_case_call_double": "Case: tap twice declines a call",
+    "setting_boat_case_tap_long": "Case: press and hold",
+    "setting_boat_group_case": "Charging case",
+    "setting_boat_group_case_lights": "Case lights",
+    "setting_boat_group_case_taps": "Case buttons",
+    "setting_boat_o_on": "On",
+    "setting_boat_o_red": "Red",
+    "setting_boat_o_orange": "Orange",
+    "setting_boat_o_yellow": "Yellow",
+    "setting_boat_o_green": "Green",
+    "setting_boat_o_cyan": "Cyan",
+    "setting_boat_o_blue": "Blue",
+    "setting_boat_o_purple": "Purple",
+    "setting_boat_o_pink": "Pink",
+    "setting_boat_o_white": "White"
   },
   "titles": {
     "boat_anc_profile": "setting_boat_anc_profile",
@@ -97,7 +125,22 @@
     "boat_key_right_long": "setting_boat_key_right_long",
     "boat_key_right_quad": "setting_boat_key_right_quad",
     "boat_key_right_up": "setting_boat_key_right_up",
-    "boat_key_right_down": "setting_boat_key_right_down"
+    "boat_key_right_down": "setting_boat_key_right_down",
+    "boat_case_lock": "setting_boat_case_lock",
+    "boat_case_haptics": "setting_boat_case_haptics",
+    "boat_case_haptic_level": "setting_boat_case_haptic_level",
+    "boat_case_light": "setting_boat_case_light",
+    "boat_case_colour_volume": "setting_boat_case_colour_volume",
+    "boat_case_colour_tap": "setting_boat_case_colour_tap",
+    "boat_case_colour_call": "setting_boat_case_colour_call",
+    "boat_case_colour_long": "setting_boat_case_colour_long",
+    "boat_case_colour_lock": "setting_boat_case_colour_lock",
+    "boat_case_colour_charging": "setting_boat_case_colour_charging",
+    "boat_case_tap_single": "setting_boat_case_tap_single",
+    "boat_case_call_single": "setting_boat_case_call_single",
+    "boat_case_tap_double": "setting_boat_case_tap_double",
+    "boat_case_call_double": "setting_boat_case_call_double",
+    "boat_case_tap_long": "setting_boat_case_tap_long"
   },
   "title_prefixes": {},
   "notes": {
@@ -107,7 +150,10 @@
     "boat_noise": "setting_boat_group_noise",
     "boat_sound": "setting_boat_group_sound",
     "boat_buttons": "setting_boat_group_buttons",
-    "boat_general": "setting_boat_group_general"
+    "boat_general": "setting_boat_group_general",
+    "boat_case": "setting_boat_group_case",
+    "boat_case_lights": "setting_boat_group_case_lights",
+    "boat_case_taps": "setting_boat_group_case_taps"
   },
   "group_notes": {},
   "options": {
@@ -153,16 +199,38 @@
     "t_boat_dolby": {
       "nature": "setting_boat_o_nature",
       "movie": "setting_boat_o_movie"
+    },
+    "t_boat_on_off": {
+      "on": "setting_boat_o_on",
+      "off": "setting_boat_o_off"
+    },
+    "t_boat_colour": {
+      "red": "setting_boat_o_red",
+      "orange": "setting_boat_o_orange",
+      "yellow": "setting_boat_o_yellow",
+      "green": "setting_boat_o_green",
+      "cyan": "setting_boat_o_cyan",
+      "blue": "setting_boat_o_blue",
+      "purple": "setting_boat_o_purple",
+      "pink": "setting_boat_o_pink",
+      "white": "setting_boat_o_white"
     }
   },
   "option_keys": {
     "boat_anc_profile": "t_boat_profile",
     "boat_anc_strength": "t_boat_strength",
     "boat_spatial_mode": "t_boat_spatial_mode",
-    "boat_dolby_profile": "t_boat_dolby"
+    "boat_dolby_profile": "t_boat_dolby",
+    "boat_case_haptics": "t_boat_on_off",
+    "boat_case_light": "t_boat_on_off",
+    "boat_case_call_single": "t_boat_on_off",
+    "boat_case_call_double": "t_boat_on_off",
+    "boat_case_haptic_level": "t_boat_strength"
   },
   "option_prefixes": {
-    "boat_key_": "t_boat_key"
+    "boat_key_": "t_boat_key",
+    "boat_case_colour_": "t_boat_colour",
+    "boat_case_tap_": "t_boat_key"
   },
   "action_start": {},
   "action_stop": {},

@@ -11289,28 +11289,16 @@
       "models": [
         "Nirvana Crown"
       ],
-      "status": "open",
-      "what": "Nirvana Crown's charging case with a screen: its own Bluetooth LE service (fae0) with case taps, lights, haptics, wallpaper and settings (the app's bluetrumCase classes). Only the earbuds' Bluetrum settings are built.",
+      "status": "built",
+      "what": "Nirvana Crown's charging case: found by its advert, a second LE link (fae0) with the screen lock, haptics, light colours and tap buttons (docs/boat/PROTOCOL.md section 10).",
       "reported": "boAt integration, 2026-12-24",
-      "needs": "Reading and building; no user input.",
       "read": [
         {
-          "path": "E:/Builds/research/boat-2026-12-24/jadx/sources/com/boAt/hearables/bluetrumCase/domain/bluetooth/BleManager.java",
-          "what": "Service fae0 with fae1, fae2 and fae3; the case is its own Bluetooth LE device beside the earbuds' classic channel."
-        },
-        {
           "path": "E:/Builds/research/boat-2026-12-24/jadx/sources/com/boAt/hearables/bluetrumCase/model/request/tocase/CCProtocol.java",
-          "what": "Frames are 51 57 58, command, type, function, length, payload, XOR: colours, haptics, lock and tap settings. Not ported: they need a second channel and a challenge exchange first."
+          "what": "The command, function and value numbers the case's frames are built from."
         }
       ],
-      "evidence": [
-        {
-          "root": "E:/Builds/research/boat-2026-12-24/jadx/sources",
-          "glob": ".java",
-          "pattern": "0000fae0-0000-1000-8000-00805f9b34fb",
-          "expect": "some"
-        }
-      ]
+      "evidence": []
     },
     {
       "id": "boat-hardware-confirmation",
@@ -11344,7 +11332,7 @@
         "All boAt products"
       ],
       "status": "blocked",
-      "what": "boAt's product list and the features each model has are on boAt's server, behind a sign-in; PairFree names the models the app's code names and shows the rows the earbuds answer for.",
+      "what": "boAt's product list and the features each model has, the noise profiles its screen shows among them, are on boAt's server behind a sign-in; PairFree names the models the app's code names and shows the rows the earbuds answer for.",
       "reported": "boAt integration, 2026-12-24",
       "rule": "server authentication",
       "read": [
@@ -11505,10 +11493,9 @@
       "models": [
         "All boAt products"
       ],
-      "status": "open",
-      "what": "boAt's app trims each model's button choices (and the noise modes a few BES models write) by name; PairFree offers the family's list, so a model may be shown a choice the app does not offer for it.",
+      "status": "built",
+      "what": "Each product's button choices and the noise strengths the app trims by name (data/boat/buttons.json; docs/boat/PROTOCOL.md section 11).",
       "reported": "boAt integration, 2026-12-24",
-      "needs": "Reading and building; no user input.",
       "read": [
         {
           "path": "E:/Builds/research/boat-2026-12-24/jadx/sources/defpackage/m70.java",
@@ -11519,11 +11506,29 @@
           "what": "e4() lists the WuQi choices per press (ported) and the screen trims the Bluetrum ones by model name (not ported)."
         }
       ],
+      "evidence": []
+    },
+    {
+      "id": "boat-crown-case-auth",
+      "brand": "boat",
+      "models": [
+        "Nirvana Crown"
+      ],
+      "status": "blocked",
+      "rule": "keys or credentials",
+      "what": "The case challenges the app and takes an answer made with a constant the app holds; PairFree does not answer it, so a case that insists ignores PairFree.",
+      "reported": "boAt integration, 2026-12-24",
+      "read": [
+        {
+          "path": "E:/Builds/research/boat-2026-12-24/jadx/sources/com/boAt/hearables/bluetrumCase/domain/ccsdk/CCCommManager.java",
+          "what": "startAuthenticate checks the case's answer, then handleDevAuthChallenge answers the case's own challenge before the app goes on."
+        }
+      ],
       "evidence": [
         {
-          "root": "E:/Builds/research/boat-2026-12-24/jadx/sources/defpackage",
+          "root": "E:/Builds/research/boat-2026-12-24/jadx/sources/com/boAt/hearables/bluetrumCase",
           "glob": ".java",
-          "pattern": "BluetrumTaps",
+          "pattern": "generateDevAuthResponseData",
           "expect": "some"
         }
       ]

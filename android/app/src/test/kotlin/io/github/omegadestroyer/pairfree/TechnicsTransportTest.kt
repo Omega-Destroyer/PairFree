@@ -34,7 +34,7 @@ class TechnicsTransportTest {
             override val transport = stub<Transport> { name, args ->
                 when (name) {
                     "isLeOnly", "notPermitted" -> false
-                    "isLeAudioConnected", "getHasLe", "getMayScan" -> true
+                    "leAudioConnected", "getHasLe", "getMayScan" -> true
                     "at" -> direct
                     "findNamedLe" -> {
                         assertTrue("LE-EAH-AZ100" in (args.first() as List<*>))

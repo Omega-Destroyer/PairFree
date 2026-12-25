@@ -88,7 +88,8 @@
     "WALKERS": ["Walker's", "Walkers"],
     "EPOS": ["EPOS"],
     "HONOR": ["HONOR Earbuds", "HONOR CHOICE Earbuds", "HONOR CHOICE Headphones", "HONOR CHOICE FlyClip", "HONOR CHOICE CuBuds", "HONOR CHOICE Audio Glasses", "HONOR CHOICE MouseBuds", "HONOR CHOICE TiinLab", "HONOR Life FlyPods", "HONOR Life FlyClip", "HONOR Life FlyOpen", "HONOR FlyPods", "HONOR Magic Earbuds", "HONOR EarClip", "HONOR WIN Earbuds"],
-    "BOAT": ["boAt"]
+    "BOAT": ["boAt"],
+    "TECHNICS": ["Technics"]
   },
   "weak_brands": ["WALKERS"],
   "not_ours": [
@@ -101,6 +102,13 @@
     "SOUNDPEATS Watch",
     "Nothing Phone",
     "CMF Watch",
+    "Technics SC",
+    "Technics SU",
+    "Technics SL",
+    "Technics SA",
+    "Technics SB",
+    "Technics CD",
+    "Technics Ottava",
     "Knight Buds",
     "Galaxy Fit",
     "Galaxy Fit2",
@@ -127,6 +135,13 @@
     "Pixel Fold"
   ],
   "names": [
+    {"name": "EAH-AZ70W", "brand": "TECHNICS", "model": "EAH-AZ70W"},
+    {"name": "LE-EAH-AZ70W", "brand": "TECHNICS", "model": "EAH-AZ70W"},
+    {"name": "EAH-A800", "brand": "TECHNICS", "model": "EAH-A800"},
+    {"name": "Technics EAH-AZ100", "brand": "TECHNICS", "model": "EAH-AZ100"},
+    {"name": "Technics EAH-A1000", "brand": "TECHNICS", "model": "EAH-A1000"},
+    {"name": "Technics SC-C70MK2", "brand": null},
+    {"name": "Technics CD Player", "brand": null},
     {"name": "Digital Razor BT 2.0", "brand": "WALKERS", "model": "Razor", "note": "Walker's Link 6.0.4: the classic name the app matches"},
     {"name": "Digital Razor BT 2.0(BLE)", "brand": "WALKERS", "model": "Razor"},
     {"name": "Xcel Digital BT 2.0_BLE", "brand": "WALKERS", "model": "XCel"},

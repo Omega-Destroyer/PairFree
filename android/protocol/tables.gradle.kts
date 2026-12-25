@@ -4246,3 +4246,71 @@ val generateBoatTables = tasks.register<GenerateBrandTables>("generateBoatTables
     packageName = "io.github.omegadestroyer.pairfree.protocol.boat"
     outputDir = layout.buildDirectory.dir("generated/boat")
 }
+
+/** Writes Technics' model IDs (data/technics/devices.json, shared with the device page) and command numbers (data/technics/commands.json). */
+abstract class GenerateTechnicsModels : DefaultTask() {
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val devices: RegularFileProperty
+
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val commandsJson: RegularFileProperty
+
+    @get:OutputDirectory
+    abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun generate() {
+        val data = JsonSlurper().parse(devices.get().asFile) as Map<*, *>
+        val dir = outputDir.get().asFile.apply { mkdirs() }
+        val usedIds = mutableSetOf<Int>()
+        dir.resolve("TechnicsCatalog.kt").writeText(buildString {
+            appendLine("// Generated from data/technics/devices.json. Do not edit.")
+            appendLine("package io.github.omegadestroyer.pairfree.protocol.technics")
+            appendLine()
+            appendLine("import io.github.omegadestroyer.pairfree.protocol.Form")
+            appendLine()
+            appendLine("internal val TECHNICS_CATALOG: List<TechnicsProduct> = listOf(")
+            for (product in data["products"] as List<*>) {
+                val row = product as Map<*, *>
+                val name = row["name"] as String
+                val generation = row["generation"] as Int
+                val form = row["form"] as String
+                val ids = (row["ids"] as List<*>).map { it as Int }
+                val anc = row["anc"] as Boolean
+                val legacy = row["legacy"] as Boolean
+                val aliases = (row["aliases"] as List<*>).map { it as String }
+                require(aliases.all { it.startsWith(name) && it.matches(Regex("EAH-[A-Z0-9]+")) })
+                require(name.matches(Regex("EAH-[A-Z0-9]+")) && generation in 1..5)
+                require(form in setOf("HEADPHONES", "EARBUDS"))
+                require(ids.isNotEmpty() && ids.all { it in 1..65535 && usedIds.add(it) })
+                val names = aliases.joinToString(", ") { "\"$it\"" }
+                appendLine("    TechnicsProduct(\"$name\", $generation, Form.$form, setOf(${ids.joinToString(", ")}), $anc, $legacy, listOf($names)),")
+            }
+            appendLine(")")
+        })
+        val commands = (JsonSlurper().parse(commandsJson.get().asFile) as Map<*, *>)["commands"] as List<*>
+        val seen = mutableSetOf<Int>()
+        dir.resolve("TechnicsCommand.kt").writeText(buildString {
+            appendLine("// Generated from data/technics/commands.json. Do not edit.")
+            appendLine("package io.github.omegadestroyer.pairfree.protocol.technics")
+            appendLine()
+            appendLine("public object TechnicsCommand {")
+            for (entry in commands) {
+                val row = entry as Map<*, *>
+                val name = row["id"] as String
+                val number = row["command"] as Int
+                require(name.matches(Regex("[A-Z][A-Z0-9_]*")) && number in 0..65535 && seen.add(number))
+                appendLine("    public const val $name: Int = $number")
+            }
+            appendLine("}")
+        })
+    }
+}
+
+tasks.register<GenerateTechnicsModels>("generateTechnicsModels") {
+    devices = rootProject.layout.projectDirectory.file("../data/technics/devices.json")
+    commandsJson = rootProject.layout.projectDirectory.file("../data/technics/commands.json")
+    outputDir = layout.buildDirectory.dir("generated/technics")
+}

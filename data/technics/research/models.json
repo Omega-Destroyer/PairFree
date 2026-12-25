@@ -1,0 +1,444 @@
+{
+  "models": [
+    {
+      "name": "EAH-AZ70W",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "EAH-AZ70W"
+      ],
+      "product_ids": [
+        16,
+        19,
+        20
+      ],
+      "regional_product_labels": {
+        "16": "EAH-AZ70W",
+        "19": "EAH-AZ70WE",
+        "20": "EAH-AZ70WPP"
+      },
+      "other_product_ids": [],
+      "chip": "Airoha, Panasonic protocol generation 1",
+      "features": [
+        "ambient_sound",
+        "auto_power_off",
+        "battery",
+        "custom_eq",
+        "eq_preset",
+        "find_headphones",
+        "firmware_version",
+        "noise_cancelling",
+        "touch_assignments_if_advertised",
+        "voice_language"
+      ],
+      "evidence": [
+        "Constants.DeviceModel, getUnitVersion, model helpers",
+        "DeviceMmiConstants MODEL_NAME fields and DeviceManager.createDeviceMmi",
+        "SettingsPreferenceFragmentZui.refreshZui"
+      ],
+      "status": "read",
+      "generation": 1,
+      "eq_bands": 5,
+      "eq_custom_slots": 1
+    },
+    {
+      "name": "EAH-A800",
+      "kind": "headphones",
+      "bluetooth_names": [
+        "EAH-A800"
+      ],
+      "product_ids": [
+        65,
+        66
+      ],
+      "regional_product_labels": {
+        "65": "EAH-A800E",
+        "66": "EAH-A800G"
+      },
+      "other_product_ids": [],
+      "chip": "Airoha, Panasonic protocol generation 2",
+      "features": [
+        "ambient_sound",
+        "ambient_style",
+        "anc_optimization_if_advertised",
+        "audio_delay_if_advertised",
+        "auto_power_off",
+        "battery",
+        "custom_eq",
+        "eq_preset",
+        "firmware_version",
+        "multipoint",
+        "nc_button_assignments_if_advertised",
+        "noise_cancelling",
+        "voice_language",
+        "wear_detection"
+      ],
+      "evidence": [
+        "Constants.DeviceModel, getUnitVersion, model helpers",
+        "DeviceMmiConstants MODEL_NAME fields and DeviceManager.createDeviceMmi",
+        "SettingsPreferenceFragmentZui.refreshZui"
+      ],
+      "status": "read",
+      "generation": 2,
+      "eq_bands": 5,
+      "eq_custom_slots": 1
+    },
+    {
+      "name": "EAH-AZ60",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "EAH-AZ60"
+      ],
+      "product_ids": [
+        80,
+        81,
+        82,
+        83
+      ],
+      "regional_product_labels": {
+        "80": "EAH-AZ60",
+        "81": "EAH-AZ60E",
+        "82": "EAH-AZ60G",
+        "83": "EAH-AZ60P"
+      },
+      "other_product_ids": [],
+      "chip": "Airoha, Panasonic protocol generation 2",
+      "features": [
+        "ambient_sound",
+        "ambient_style",
+        "anc_optimization_if_advertised",
+        "audio_delay_if_advertised",
+        "auto_power_off",
+        "battery",
+        "custom_eq",
+        "eq_preset",
+        "find_headphones",
+        "firmware_version",
+        "multipoint",
+        "noise_cancelling",
+        "touch_assignments_if_advertised",
+        "voice_language"
+      ],
+      "evidence": [
+        "Constants.DeviceModel, getUnitVersion, model helpers",
+        "DeviceMmiConstants MODEL_NAME fields and DeviceManager.createDeviceMmi",
+        "SettingsPreferenceFragmentZui.refreshZui"
+      ],
+      "status": "read",
+      "generation": 2,
+      "eq_bands": 5,
+      "eq_custom_slots": 1
+    },
+    {
+      "name": "EAH-AZ40",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "EAH-AZ40"
+      ],
+      "product_ids": [
+        96,
+        97,
+        98,
+        99
+      ],
+      "regional_product_labels": {
+        "96": "EAH-AZ40",
+        "97": "EAH-AZ40E",
+        "98": "EAH-AZ40G",
+        "99": "EAH-AZ40P"
+      },
+      "other_product_ids": [],
+      "chip": "Airoha, Panasonic protocol generation 2",
+      "features": [
+        "ambient_sound",
+        "ambient_style",
+        "audio_delay_if_advertised",
+        "auto_power_off",
+        "battery",
+        "custom_eq",
+        "eq_preset",
+        "find_headphones",
+        "firmware_version",
+        "multipoint",
+        "touch_assignments_if_advertised",
+        "voice_language"
+      ],
+      "evidence": [
+        "Constants.DeviceModel, getUnitVersion, model helpers",
+        "DeviceMmiConstants MODEL_NAME fields and DeviceManager.createDeviceMmi",
+        "SettingsPreferenceFragmentZui.refreshZui"
+      ],
+      "status": "read",
+      "generation": 2,
+      "eq_bands": 5,
+      "eq_custom_slots": 1
+    },
+    {
+      "name": "EAH-AZ80",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "Technics EAH-AZ80"
+      ],
+      "product_ids": [
+        112,
+        113,
+        114,
+        115
+      ],
+      "regional_product_labels": {
+        "112": "EAH-AZ80",
+        "113": "EAH-AZ80E",
+        "114": "EAH-AZ80G"
+      },
+      "other_product_ids": [
+        115
+      ],
+      "chip": "Airoha, Panasonic protocol generation 3",
+      "features": [
+        "ambient_sound",
+        "ambient_style",
+        "anc_optimization_if_advertised",
+        "audio_delay_if_advertised",
+        "auto_power_off",
+        "battery",
+        "custom_eq",
+        "eartip_fit",
+        "eq_preset",
+        "find_headphones",
+        "firmware_version",
+        "le_audio_if_advertised",
+        "multipoint",
+        "noise_cancelling",
+        "three_device_multipoint",
+        "touch_assignments_if_advertised",
+        "voice_guidance_customization",
+        "voice_language",
+        "wear_detection"
+      ],
+      "evidence": [
+        "Constants.DeviceModel, getUnitVersion, model helpers",
+        "DeviceMmiConstants MODEL_NAME fields and DeviceManager.createDeviceMmi",
+        "SettingsPreferenceFragmentZui.refreshZui"
+      ],
+      "status": "read",
+      "generation": 3,
+      "eq_bands": 5,
+      "eq_custom_slots": 1,
+      "note": "Wire ID of the P variant is decoded by DeviceMmiAiroha3. Constants.DeviceModel gives the same family a single Bluetooth name without a separately named P row."
+    },
+    {
+      "name": "EAH-AZ60M2",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "Technics EAH-AZ60M2"
+      ],
+      "product_ids": [
+        128,
+        129,
+        130,
+        131
+      ],
+      "regional_product_labels": {
+        "128": "EAH-AZ60M2",
+        "129": "EAH-AZ60M2E",
+        "130": "EAH-AZ60M2G"
+      },
+      "other_product_ids": [
+        131
+      ],
+      "chip": "Airoha, Panasonic protocol generation 3",
+      "features": [
+        "ambient_sound",
+        "ambient_style",
+        "anc_optimization_if_advertised",
+        "audio_delay_if_advertised",
+        "auto_power_off",
+        "battery",
+        "custom_eq",
+        "eartip_fit",
+        "eq_preset",
+        "find_headphones",
+        "firmware_version",
+        "le_audio_if_advertised",
+        "multipoint",
+        "noise_cancelling",
+        "three_device_multipoint",
+        "touch_assignments_if_advertised",
+        "voice_guidance_customization",
+        "voice_language",
+        "wear_detection"
+      ],
+      "evidence": [
+        "Constants.DeviceModel, getUnitVersion, model helpers",
+        "DeviceMmiConstants MODEL_NAME fields and DeviceManager.createDeviceMmi",
+        "SettingsPreferenceFragmentZui.refreshZui"
+      ],
+      "status": "read",
+      "generation": 3,
+      "eq_bands": 5,
+      "eq_custom_slots": 1,
+      "note": "Wire ID of the P variant is decoded by DeviceMmiAiroha3. Constants.DeviceModel gives the same family a single Bluetooth name without a separately named P row."
+    },
+    {
+      "name": "EAH-AZ40M2",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "Technics EAH-AZ40M2"
+      ],
+      "product_ids": [
+        144,
+        145,
+        146,
+        147
+      ],
+      "regional_product_labels": {
+        "144": "EAH-AZ40M2",
+        "145": "EAH-AZ40M2E",
+        "146": "EAH-AZ40M2G"
+      },
+      "other_product_ids": [
+        147
+      ],
+      "chip": "Airoha, Panasonic protocol generation 3",
+      "features": [
+        "ambient_sound",
+        "ambient_style",
+        "audio_delay_if_advertised",
+        "auto_power_off",
+        "battery",
+        "custom_eq",
+        "eq_preset",
+        "find_headphones",
+        "firmware_version",
+        "le_audio_if_advertised",
+        "multipoint",
+        "noise_cancelling",
+        "three_device_multipoint",
+        "touch_assignments_if_advertised",
+        "voice_guidance_customization",
+        "voice_language"
+      ],
+      "evidence": [
+        "Constants.DeviceModel, getUnitVersion, model helpers",
+        "DeviceMmiConstants MODEL_NAME fields and DeviceManager.createDeviceMmi",
+        "SettingsPreferenceFragmentZui.refreshZui"
+      ],
+      "status": "read",
+      "generation": 3,
+      "eq_bands": 5,
+      "eq_custom_slots": 1,
+      "note": "Wire ID of the P variant is decoded by DeviceMmiAiroha3. Constants.DeviceModel gives the same family a single Bluetooth name without a separately named P row."
+    },
+    {
+      "name": "EAH-AZ100",
+      "kind": "earbuds",
+      "bluetooth_names": [
+        "Technics EAH-AZ100"
+      ],
+      "product_ids": [
+        160,
+        161,
+        162,
+        163
+      ],
+      "regional_product_labels": {
+        "160": "EAH-AZ100",
+        "161": "EAH-AZ100E",
+        "162": "EAH-AZ100G",
+        "163": "EAH-AZ100P"
+      },
+      "other_product_ids": [],
+      "chip": "Airoha, Panasonic protocol generation 4",
+      "features": [
+        "adaptive_anc",
+        "ambient_sound",
+        "ambient_style",
+        "anc_optimization_if_advertised",
+        "audio_delay_if_advertised",
+        "auracast_when_le_enabled",
+        "auto_power_off",
+        "battery",
+        "custom_eq",
+        "dolby_head_tracking",
+        "eartip_fit",
+        "eq_preset",
+        "find_headphones",
+        "firmware_version",
+        "le_audio_if_advertised",
+        "multipoint",
+        "noise_cancelling",
+        "one_touch_conversation",
+        "spatial_audio",
+        "three_device_multipoint",
+        "touch_assignments_if_advertised",
+        "voice_focus_ai",
+        "voice_guidance_customization",
+        "voice_language",
+        "wear_detection"
+      ],
+      "evidence": [
+        "Constants.DeviceModel, getUnitVersion, model helpers",
+        "DeviceMmiConstants MODEL_NAME fields and DeviceManager.createDeviceMmi",
+        "SettingsPreferenceFragmentZui.refreshZui"
+      ],
+      "status": "read",
+      "generation": 4,
+      "eq_bands": 8,
+      "eq_custom_slots": 3
+    },
+    {
+      "name": "EAH-A1000",
+      "kind": "headphones",
+      "bluetooth_names": [
+        "Technics EAH-A1000"
+      ],
+      "product_ids": [
+        192,
+        193,
+        194
+      ],
+      "regional_product_labels": {
+        "192": "EAH-A1000",
+        "193": "EAH-A1000E",
+        "194": "EAH-A1000G"
+      },
+      "other_product_ids": [],
+      "chip": "Airoha, Panasonic protocol generation 5",
+      "features": [
+        "adaptive_anc",
+        "ambient_sound",
+        "ambient_style",
+        "analog_audio_input",
+        "anc_optimization_if_advertised",
+        "audio_delay_if_advertised",
+        "auracast_when_le_enabled",
+        "auto_power_off",
+        "battery",
+        "battery_low_announcement",
+        "custom_eq",
+        "dolby_head_tracking",
+        "eq_preset",
+        "firmware_version",
+        "le_audio_if_advertised",
+        "multipoint",
+        "noise_cancelling",
+        "registered_devices",
+        "spatial_audio",
+        "three_device_multipoint",
+        "usb_audio_input",
+        "voice_guidance_customization",
+        "voice_language",
+        "volume_balance",
+        "wear_detection"
+      ],
+      "evidence": [
+        "Constants.DeviceModel, getUnitVersion, model helpers",
+        "DeviceMmiConstants MODEL_NAME fields and DeviceManager.createDeviceMmi",
+        "SettingsPreferenceFragmentZui.refreshZui"
+      ],
+      "status": "read",
+      "generation": 5,
+      "eq_bands": 8,
+      "eq_custom_slots": 3
+    }
+  ]
+}

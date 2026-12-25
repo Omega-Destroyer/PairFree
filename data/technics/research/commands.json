@@ -1,0 +1,2895 @@
+{
+  "vendor": "technics",
+  "notation": "Hexadecimal IDs, little-endian on the wire; u8 is one unsigned byte.",
+  "commands": [
+    {
+      "id": "0x0000",
+      "name": "GET_MODEL_ID",
+      "direction": "read",
+      "payload": "empty",
+      "values": {},
+      "reply": "5B status:u8, model_id:u16le, revision:u8, capability bytes if present",
+      "models": "all",
+      "screen": "Device initialization",
+      "evidence": "StageGetModelId and DeviceMmiAiroha* OnGetModelId; Constants.getDeviceModel",
+      "status": "read",
+      "unused_reason": "Session identification before any setting.",
+      "capability_layout": {
+        "capability_1": {
+          "2": "LED",
+          "3": "outside mode selection",
+          "4": "key enable",
+          "5": "key customization",
+          "6": "outside controls while on a call",
+          "7": "audio delay"
+        },
+        "capability_2": {
+          "0": "LDAC alongside multipoint",
+          "1": "headset call-button edit",
+          "2": "ANC adjustment capability",
+          "3": "ear tip fit",
+          "4": "charging errors",
+          "5": "additional connected voice prompts",
+          "6": "multipoint behavior",
+          "7": "LE Audio"
+        },
+        "capability_3": {
+          "0": "safe maximum volume",
+          "1": "change mesh, inspected in gen 3"
+        }
+      }
+    },
+    {
+      "id": "0x0001",
+      "name": "SET_MODEL_ID",
+      "direction": "write",
+      "payload": "Declaration only in this inventory.",
+      "values": {},
+      "reply": "Excluded from settings traffic.",
+      "models": "all",
+      "screen": "SDK / administration",
+      "evidence": "RaceIdPana.SET_MODEL_ID",
+      "status": "read",
+      "never_send": true,
+      "unused_reason": "Factory product ID provisioning."
+    },
+    {
+      "id": "0x0002",
+      "name": "GET_COLOR",
+      "direction": "read",
+      "payload": "empty",
+      "values": {
+        "1": "blue",
+        "2": "navy",
+        "4": "orange",
+        "7": "green",
+        "8": "gray",
+        "11": "black",
+        "14": "gold",
+        "16": "pink",
+        "18": "red",
+        "19": "silver",
+        "20": "brown",
+        "22": "violet",
+        "23": "white",
+        "25": "yellow",
+        "26": "other"
+      },
+      "reply": "5B status:u8, colour:u8",
+      "models": "all",
+      "screen": "Home Screen",
+      "evidence": "RaceIdPana; StageGetColor.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Body color"
+      ]
+    },
+    {
+      "id": "0x0003",
+      "name": "SET_COLOR",
+      "direction": "write",
+      "payload": "colour:u8",
+      "values": {
+        "1": "blue",
+        "2": "navy",
+        "4": "orange",
+        "7": "green",
+        "8": "gray",
+        "11": "black",
+        "14": "gold",
+        "16": "pink",
+        "18": "red",
+        "19": "silver",
+        "20": "brown",
+        "22": "violet",
+        "23": "white",
+        "25": "yellow",
+        "26": "other"
+      },
+      "reply": "5B status:u8",
+      "models": "all",
+      "screen": "Home Screen",
+      "evidence": "RaceIdPana; StageSetColor.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "unused_reason": "SDK colour provisioning. The visible colour picker updates the app selection; a device colour write needs a separate caller."
+    },
+    {
+      "id": "0x0004",
+      "name": "GET_LANG",
+      "direction": "read",
+      "payload": "empty",
+      "values": {
+        "0": "Japanese",
+        "1": "English",
+        "2": "German",
+        "3": "French",
+        "4": "French (Canada)",
+        "5": "Spanish",
+        "6": "Italian",
+        "7": "Polish",
+        "8": "Russian",
+        "9": "Ukrainian",
+        "10": "Mandarin",
+        "11": "Cantonese"
+      },
+      "reply": "5B status:u8, language:u8",
+      "models": "all",
+      "screen": "Voice guidance language",
+      "evidence": "RaceIdPana; StageGetLang.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Voice guidance language"
+      ]
+    },
+    {
+      "id": "0x0005",
+      "name": "SET_LANG",
+      "direction": "write",
+      "payload": "language:u8",
+      "values": {
+        "0": "Japanese",
+        "1": "English",
+        "2": "German",
+        "3": "French",
+        "4": "French (Canada)",
+        "5": "Spanish",
+        "6": "Italian",
+        "7": "Polish",
+        "8": "Russian",
+        "9": "Ukrainian",
+        "10": "Mandarin",
+        "11": "Cantonese"
+      },
+      "reply": "5B status:u8",
+      "models": "all",
+      "screen": "Voice guidance language",
+      "evidence": "RaceIdPana; StageSetLang.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Voice guidance language"
+      ]
+    },
+    {
+      "id": "0x0006",
+      "name": "GET_AUTO_PWROFF",
+      "direction": "read",
+      "payload": "empty",
+      "values": {
+        "0": "Always on",
+        "5": "5 minutes",
+        "10": "10 minutes",
+        "30": "30 minutes",
+        "60": "60 minutes"
+      },
+      "reply": "5B status:u8, enabled:u8, minutes:u8",
+      "models": "all",
+      "screen": "Auto power off",
+      "evidence": "RaceIdPana; StageGetAutoPowerOff.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Auto power off"
+      ]
+    },
+    {
+      "id": "0x0007",
+      "name": "SET_AUTO_IDLE_TIMER",
+      "direction": "write",
+      "payload": "enabled:u8, minutes:u8",
+      "values": {
+        "0": "Always on",
+        "5": "5 minutes",
+        "10": "10 minutes",
+        "30": "30 minutes",
+        "60": "60 minutes"
+      },
+      "reply": "5B status:u8",
+      "models": "all",
+      "screen": "Auto power off",
+      "evidence": "RaceIdPana; StageSetAutoPowerOff.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "note": "A timed idle preference. It never requests immediate shutdown.",
+      "controls": [
+        "Auto power off"
+      ]
+    },
+    {
+      "id": "0x0008",
+      "name": "GET_ASSISTANT",
+      "direction": "read",
+      "payload": "empty",
+      "values": {
+        "0": "Phone voice assistant",
+        "1": "Google Assistant",
+        "2": "Amazon Alexa",
+        "255": "Off"
+      },
+      "reply": "5B status:u8, assistant:u8",
+      "models": "all",
+      "screen": "Select voice assistant",
+      "evidence": "RaceIdPana; StageGetAssistant.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Select voice assistant"
+      ]
+    },
+    {
+      "id": "0x0009",
+      "name": "SET_ASSISTANT",
+      "direction": "write",
+      "payload": "assistant:u8",
+      "values": {
+        "0": "Phone voice assistant",
+        "1": "Google Assistant",
+        "2": "Amazon Alexa",
+        "255": "Off"
+      },
+      "reply": "5B status:u8",
+      "models": "all",
+      "screen": "Select voice assistant",
+      "evidence": "RaceIdPana; StageSetAssistant.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Select voice assistant"
+      ]
+    },
+    {
+      "id": "0x000A",
+      "name": "GET_OUTSIDE_CTRL",
+      "direction": "read",
+      "payload": "empty",
+      "values": {
+        "0": "Off",
+        "1": "Noise Cancelling",
+        "2": "Ambient Sound"
+      },
+      "reply": "5B status:u8, mode:u8, anc_level:u8, ambient_level:u8",
+      "models": "all",
+      "screen": "Ambient Sound Control",
+      "evidence": "RaceIdPana; StageGetOutsideCtrl.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Ambient Sound",
+        "Ambient Sound Control",
+        "Noise Cancelling"
+      ]
+    },
+    {
+      "id": "0x000B",
+      "name": "SET_OUTSIDE_CTRL",
+      "direction": "write",
+      "payload": "mode:u8, anc_level:u8, ambient_level:u8",
+      "values": {
+        "0": "Off",
+        "1": "Noise Cancelling",
+        "2": "Ambient Sound"
+      },
+      "reply": "5B status:u8",
+      "models": "all",
+      "screen": "Ambient Sound Control",
+      "evidence": "RaceIdPana; StageSetOutsideCtrl.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Ambient Sound",
+        "Ambient Sound Control",
+        "Noise Cancelling",
+        "Optimizing noise cancellation"
+      ]
+    },
+    {
+      "id": "0x000C",
+      "name": "GET_SOUND_MODE",
+      "direction": "read",
+      "payload": "Declaration only in this inventory.",
+      "values": {},
+      "reply": "See status and data in the named stage; for declarations, reply is undocumented.",
+      "models": "all",
+      "screen": "SDK / administration",
+      "evidence": "RaceIdPana.GET_SOUND_MODE",
+      "status": "read",
+      "unused_reason": "The sound screen reads bank module 0 instead."
+    },
+    {
+      "id": "0x000D",
+      "name": "SET_SOUND_MODE",
+      "direction": "write",
+      "payload": "Declaration only in this inventory.",
+      "values": {},
+      "reply": "See status and data in the named stage; for declarations, reply is undocumented.",
+      "models": "all",
+      "screen": "SDK / administration",
+      "evidence": "RaceIdPana.SET_SOUND_MODE",
+      "status": "read",
+      "unused_reason": "The sound screen selects the Airoha PEQ bank instead."
+    },
+    {
+      "id": "0x0010",
+      "name": "GET_A2DP_OPTION",
+      "direction": "read",
+      "payload": "empty",
+      "values": {
+        "0": "Prioritize connectivity",
+        "1": "Prioritize sound quality",
+        "17": "LDAC"
+      },
+      "reply": "5B status:u8, codec_permission_mask:u8",
+      "models": "all",
+      "screen": "Bluetooth connection mode",
+      "evidence": "RaceIdPana; StageGetA2DPCodecOption.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Connection mode",
+        "LDAC",
+        "Listening to high-resolution sound sources"
+      ]
+    },
+    {
+      "id": "0x0011",
+      "name": "SET_A2DP_OPTION",
+      "direction": "write",
+      "payload": "codec_permission_mask:u8",
+      "values": {
+        "0": "Prioritize connectivity",
+        "1": "Prioritize sound quality",
+        "17": "LDAC"
+      },
+      "reply": "5B status:u8",
+      "models": "all",
+      "screen": "Bluetooth connection mode",
+      "evidence": "RaceIdPana; StageSetA2DPCodecOption.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Connection mode",
+        "LDAC"
+      ]
+    },
+    {
+      "id": "0x0012",
+      "name": "GET_CODEC_INFO",
+      "direction": "read",
+      "payload": "empty",
+      "values": {
+        "0": "unknown",
+        "1": "SBC",
+        "2": "AAC",
+        "3": "aptX",
+        "4": "aptX LL",
+        "5": "aptX HD",
+        "6": "LDAC",
+        "32": "USB Audio",
+        "33": "analog audio"
+      },
+      "reply": "5B status:u8, codec:u8, sample_rate_code:u8, channel_mode:u8, bit_rate:u24le, skipped:u8, vbr_flag:u8",
+      "models": "all",
+      "screen": "Device information",
+      "evidence": "RaceIdPana; StageGetCodecInfo.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Audio/Sound Quality"
+      ]
+    },
+    {
+      "id": "0x0013",
+      "name": "GET_LED_FLASH",
+      "direction": "read",
+      "payload": "empty",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      },
+      "reply": "5B status:u8, led_enabled:u8",
+      "models": [
+        "EAH-AZ70W",
+        "EAH-AZ60",
+        "EAH-AZ40",
+        "EAH-AZ80",
+        "EAH-AZ60M2",
+        "EAH-AZ40M2",
+        "EAH-AZ100"
+      ],
+      "screen": "LED",
+      "evidence": "RaceIdPana; StageGetLedFlash.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Bluetooth LED blinking"
+      ]
+    },
+    {
+      "id": "0x0014",
+      "name": "SET_LED_FLASH",
+      "direction": "write",
+      "payload": "led_enabled:u8",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      },
+      "reply": "5B status:u8",
+      "models": [
+        "EAH-AZ70W",
+        "EAH-AZ60",
+        "EAH-AZ40",
+        "EAH-AZ80",
+        "EAH-AZ60M2",
+        "EAH-AZ40M2",
+        "EAH-AZ100"
+      ],
+      "screen": "LED",
+      "evidence": "RaceIdPana; StageSetLedFlash.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Bluetooth LED blinking"
+      ]
+    },
+    {
+      "id": "0x0015",
+      "name": "GET_OUTSIDE_TOGGLE",
+      "direction": "read",
+      "payload": "empty",
+      "values": {
+        "1": "Off",
+        "2": "Noise Cancelling",
+        "4": "Ambient Sound"
+      },
+      "reply": "5B status:u8, enabled_modes:u8",
+      "models": [
+        "EAH-AZ70W",
+        "EAH-AZ60",
+        "EAH-AZ40",
+        "EAH-AZ80",
+        "EAH-AZ60M2",
+        "EAH-AZ40M2",
+        "EAH-AZ100"
+      ],
+      "screen": "Touch Sensor Noise Cancelling Settings",
+      "evidence": "RaceIdPana; StageGetOutsideToggle.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Touch Sensor Noise Cancelling Settings"
+      ]
+    },
+    {
+      "id": "0x0016",
+      "name": "SET_OUTSIDE_TOGGLE",
+      "direction": "write",
+      "payload": "enabled_modes:u8",
+      "values": {
+        "1": "Off",
+        "2": "Noise Cancelling",
+        "4": "Ambient Sound"
+      },
+      "reply": "5B status:u8",
+      "models": [
+        "EAH-AZ70W",
+        "EAH-AZ60",
+        "EAH-AZ40",
+        "EAH-AZ80",
+        "EAH-AZ60M2",
+        "EAH-AZ40M2",
+        "EAH-AZ100"
+      ],
+      "screen": "Touch Sensor Noise Cancelling Settings",
+      "evidence": "RaceIdPana; StageSetOutsideToggle.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Touch Sensor Noise Cancelling Settings"
+      ]
+    },
+    {
+      "id": "0x0017",
+      "name": "GET_KEY_ENABLE",
+      "direction": "read",
+      "payload": "empty",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      },
+      "reply": "5B status:u8, key_enabled:u8",
+      "models": [
+        "EAH-AZ70W",
+        "EAH-AZ60",
+        "EAH-AZ40",
+        "EAH-AZ80",
+        "EAH-AZ60M2",
+        "EAH-AZ40M2",
+        "EAH-AZ100",
+        "EAH-A800"
+      ],
+      "screen": "Customize touch sensor / Customize buttons",
+      "evidence": "RaceIdPana; StageGetKeyEnable.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Touch sensor operations"
+      ]
+    },
+    {
+      "id": "0x0018",
+      "name": "SET_KEY_ENABLE",
+      "direction": "write",
+      "payload": "key_enabled:u8",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      },
+      "reply": "5B status:u8",
+      "models": [
+        "EAH-AZ70W",
+        "EAH-AZ60",
+        "EAH-AZ40",
+        "EAH-AZ80",
+        "EAH-AZ60M2",
+        "EAH-AZ40M2",
+        "EAH-AZ100",
+        "EAH-A800"
+      ],
+      "screen": "Customize touch sensor / Customize buttons",
+      "evidence": "RaceIdPana; StageSetKeyEnable.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Touch sensor operations"
+      ]
+    },
+    {
+      "id": "0x0019",
+      "name": "GET_KEYMAP",
+      "direction": "read",
+      "payload": "side:u8, sensor:u8",
+      "values": {
+        "0": "left / headset index",
+        "1": "right"
+      },
+      "reply": "5D status:u8, side:u8, sensor:u8, assignments:u8[12] in listening, incoming, active order; each context single, double, triple, hold",
+      "models": [
+        "EAH-AZ70W",
+        "EAH-AZ60",
+        "EAH-AZ40",
+        "EAH-AZ80",
+        "EAH-AZ60M2",
+        "EAH-AZ40M2",
+        "EAH-AZ100",
+        "EAH-A800"
+      ],
+      "screen": "Key customization",
+      "evidence": "RaceIdPana; StageGetKeymap.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Customize touch sensor",
+        "One-touch Conversation Mode",
+        "Suppress sounds around the other party during a call"
+      ]
+    },
+    {
+      "id": "0x001A",
+      "name": "SET_KEYMAP",
+      "direction": "write",
+      "payload": "side:u8, sensor:u8, assignments:u8[12] in listening, incoming, active order; each context single, double, triple, hold",
+      "values": {
+        "0": "left / headset index",
+        "1": "right"
+      },
+      "reply": "status:u8, side:u8; UI reads back the per-side 25 table",
+      "models": [
+        "EAH-AZ70W",
+        "EAH-AZ60",
+        "EAH-AZ40",
+        "EAH-AZ80",
+        "EAH-AZ60M2",
+        "EAH-AZ40M2",
+        "EAH-AZ100",
+        "EAH-A800"
+      ],
+      "screen": "Key customization",
+      "evidence": "RaceIdPana; StageSetKeymap.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Customize touch sensor"
+      ]
+    },
+    {
+      "id": "0x001B",
+      "name": "INIT_KEYMAP",
+      "direction": "write",
+      "payload": "side:u8, sensor:u8",
+      "values": {},
+      "reply": "status; read back with 25",
+      "models": [
+        "EAH-AZ70W",
+        "EAH-AZ60",
+        "EAH-AZ40",
+        "EAH-AZ80",
+        "EAH-AZ60M2",
+        "EAH-AZ40M2",
+        "EAH-AZ100",
+        "EAH-A800"
+      ],
+      "screen": "Key customization",
+      "evidence": "RaceIdPana; StageInitKeymap.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "never_send": true
+    },
+    {
+      "id": "0x0020",
+      "name": "FINDME_ALARM",
+      "direction": "write",
+      "payload": "See the declaring SDK stage.",
+      "values": {},
+      "reply": "See status and data in the named stage; for declarations, reply is undocumented.",
+      "models": "all",
+      "screen": "SDK / administration",
+      "evidence": "RaceIdPana; StageFindMeAlarm.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "unused_reason": "Legacy SDK alarm declaration. Current UI uses the parameterized Airoha 2C01 path."
+    },
+    {
+      "id": "0x0021",
+      "name": "GET_AMBIENT_MODE",
+      "direction": "read",
+      "payload": "empty",
+      "values": {
+        "0": "Transparent",
+        "1": "Attention"
+      },
+      "reply": "5B status:u8, ambient_mode:u8",
+      "models": [
+        "EAH-A800",
+        "EAH-AZ60",
+        "EAH-AZ40",
+        "EAH-AZ80",
+        "EAH-AZ60M2",
+        "EAH-AZ40M2",
+        "EAH-AZ100",
+        "EAH-A1000"
+      ],
+      "screen": "Ambient mode settings",
+      "evidence": "RaceIdPana; StageGetAmbientMode.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Ambient mode",
+        "One-touch Conversation Mode"
+      ]
+    },
+    {
+      "id": "0x0022",
+      "name": "SET_AMBIENT_MODE",
+      "direction": "write",
+      "payload": "ambient_mode:u8, same_mode:u8; UI mirrors mode for both fields",
+      "values": {
+        "0": "Transparent",
+        "1": "Attention"
+      },
+      "reply": "5B status:u8",
+      "models": [
+        "EAH-A800",
+        "EAH-AZ60",
+        "EAH-AZ40",
+        "EAH-AZ80",
+        "EAH-AZ60M2",
+        "EAH-AZ40M2",
+        "EAH-AZ100",
+        "EAH-A1000"
+      ],
+      "screen": "Ambient mode settings",
+      "evidence": "RaceIdPana; StageSetAmbientMode.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Ambient mode"
+      ]
+    },
+    {
+      "id": "0x0023",
+      "name": "GET_WEARING_DETECTION",
+      "direction": "read",
+      "payload": "empty",
+      "values": {},
+      "reply": "5B status:u8, enabled:u8, pause_when_removed:u8, touch_when_removed_policy:u8",
+      "models": [
+        "EAH-A800"
+      ],
+      "screen": "Wear detection",
+      "evidence": "RaceIdPana; StageGetWearingDetection.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Music playback",
+        "Touch sensor operations",
+        "Wear detection"
+      ]
+    },
+    {
+      "id": "0x0024",
+      "name": "SET_WEARING_DETECTION",
+      "direction": "write",
+      "payload": "enabled:u8, pause_when_removed:u8, touch_when_removed_policy:u8",
+      "values": {},
+      "reply": "5B status:u8",
+      "models": [
+        "EAH-A800"
+      ],
+      "screen": "Wear detection",
+      "evidence": "RaceIdPana; StageSetWearingDetection.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Music playback",
+        "Touch sensor operations",
+        "Wear detection"
+      ]
+    },
+    {
+      "id": "0x0025",
+      "name": "GET_LANG_REV",
+      "direction": "read",
+      "payload": "side:u8",
+      "values": {},
+      "reply": "5B status:u8, side:u8; 5D adds availability:u8, length:u8, version ASCII",
+      "models": "all",
+      "screen": "SDK / administration",
+      "evidence": "RaceIdPana; StageGetLangRev.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "unused_reason": "Language package revision metadata."
+    },
+    {
+      "id": "0x0026",
+      "name": "GET_VTRIGGER_LANG",
+      "direction": "read",
+      "payload": "empty",
+      "values": {},
+      "reply": "5B status:u8, voice_trigger_language:u8",
+      "models": "all",
+      "screen": "SDK / administration",
+      "evidence": "RaceIdPana; StageGetVTriggerLang.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "unused_reason": "Assistant trigger language metadata."
+    },
+    {
+      "id": "0x0027",
+      "name": "SET_VTRIGGER_LANG",
+      "direction": "write",
+      "payload": "trigger_language:u8, reset:u8",
+      "values": {},
+      "reply": "See status and data in the named stage; for declarations, reply is undocumented.",
+      "models": "all",
+      "screen": "SDK / administration",
+      "evidence": "RaceIdPana; StageSetVTriggerLang.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "unused_reason": "Assistant trigger language provisioning."
+    },
+    {
+      "id": "0x0028",
+      "name": "GET_VTRIGGER_LANGREV",
+      "direction": "read",
+      "payload": "side:u8",
+      "values": {},
+      "reply": "5B status:u8, side:u8; 5D adds availability:u8, length:u8, version ASCII",
+      "models": "all",
+      "screen": "SDK / administration",
+      "evidence": "RaceIdPana; StageGetVTriggerLangRev.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "unused_reason": "Assistant trigger language package revision."
+    },
+    {
+      "id": "0x0029",
+      "name": "ERASE_LOG",
+      "direction": "write",
+      "payload": "Declaration only in this inventory.",
+      "values": {},
+      "reply": "Excluded from settings traffic.",
+      "models": "all",
+      "screen": "SDK / administration",
+      "evidence": "RaceIdPana.ERASE_LOG",
+      "status": "read",
+      "never_send": true,
+      "unused_reason": "Erases diagnostic history."
+    },
+    {
+      "id": "0x002A",
+      "name": "GET_LOGOUTPUT_PATH",
+      "direction": "read",
+      "payload": "Declaration only in this inventory.",
+      "values": {},
+      "reply": "See status and data in the named stage; for declarations, reply is undocumented.",
+      "models": "all",
+      "screen": "SDK / administration",
+      "evidence": "RaceIdPana.GET_LOGOUTPUT_PATH",
+      "status": "read",
+      "unused_reason": "Diagnostic log routing."
+    },
+    {
+      "id": "0x002B",
+      "name": "SET_LOGOUTPUT_PATH",
+      "direction": "write",
+      "payload": "Declaration only in this inventory.",
+      "values": {},
+      "reply": "See status and data in the named stage; for declarations, reply is undocumented.",
+      "models": "all",
+      "screen": "SDK / administration",
+      "evidence": "RaceIdPana.SET_LOGOUTPUT_PATH",
+      "status": "read",
+      "unused_reason": "Diagnostic log routing."
+    },
+    {
+      "id": "0x002C",
+      "name": "GET_SENSORINFO",
+      "direction": "read",
+      "payload": "Declaration only in this inventory.",
+      "values": {},
+      "reply": "See status and data in the named stage; for declarations, reply is undocumented.",
+      "models": "all",
+      "screen": "SDK / administration",
+      "evidence": "RaceIdPana.GET_SENSORINFO",
+      "status": "read",
+      "unused_reason": "Diagnostic sensor data."
+    },
+    {
+      "id": "0x002D",
+      "name": "SET_JUSTMYVOICE",
+      "direction": "write",
+      "payload": "enabled:u8",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      },
+      "reply": "5B status:u8",
+      "models": [
+        "EAH-A800",
+        "EAH-AZ60",
+        "EAH-AZ40",
+        "EAH-AZ80",
+        "EAH-AZ60M2",
+        "EAH-AZ100"
+      ],
+      "screen": "JustMyVoice",
+      "evidence": "RaceIdPana; StageSetJustMyVoice.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "JustMyVoice"
+      ]
+    },
+    {
+      "id": "0x002E",
+      "name": "GET_JUSTMYVOICE",
+      "direction": "read",
+      "payload": "empty",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      },
+      "reply": "5B status:u8, enabled:u8",
+      "models": [
+        "EAH-A800",
+        "EAH-AZ60",
+        "EAH-AZ40",
+        "EAH-AZ80",
+        "EAH-AZ60M2",
+        "EAH-AZ100"
+      ],
+      "screen": "JustMyVoice",
+      "evidence": "RaceIdPana; StageGetJustMyVoice.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "JustMyVoice"
+      ]
+    },
+    {
+      "id": "0x002F",
+      "name": "START_JUSTMYVOICE",
+      "direction": "write",
+      "payload": "empty",
+      "values": {},
+      "reply": "5B status:u8",
+      "models": [
+        "EAH-A800",
+        "EAH-AZ60",
+        "EAH-AZ40",
+        "EAH-AZ80",
+        "EAH-AZ60M2",
+        "EAH-AZ100"
+      ],
+      "screen": "JustMyVoice test",
+      "evidence": "RaceIdPana; StageStartJustMyVoice.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "JustMyVoice test"
+      ]
+    },
+    {
+      "id": "0x0030",
+      "name": "FIX_OUTSIDECTRL",
+      "direction": "write",
+      "payload": "empty",
+      "values": {},
+      "reply": "5B status:u8",
+      "models": "all",
+      "screen": "Ambient Sound Control",
+      "evidence": "RaceIdPana; StageFixOutsideCtrl.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Ambient Sound",
+        "Ambient Sound Control",
+        "Noise Cancelling",
+        "Optimizing noise cancellation"
+      ]
+    },
+    {
+      "id": "0x0032",
+      "name": "GET_MULTI_POINT",
+      "direction": "read",
+      "payload": "empty",
+      "values": {
+        "0": "Only 1 device (turn off multi-point)",
+        "1": "2 devices",
+        "2": "3 devices"
+      },
+      "reply": "5B status:u8, mode:u8",
+      "models": [
+        "EAH-A800",
+        "EAH-AZ60",
+        "EAH-AZ40",
+        "EAH-AZ80",
+        "EAH-AZ60M2",
+        "EAH-AZ40M2",
+        "EAH-AZ100",
+        "EAH-A1000"
+      ],
+      "screen": "Multi-point",
+      "evidence": "RaceIdPana; StageGetMultiPoint.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Connect three devices simultaneously",
+        "Number of multi-point connections"
+      ]
+    },
+    {
+      "id": "0x0033",
+      "name": "SET_MULTI_POINT",
+      "direction": "write",
+      "payload": "mode:u8",
+      "values": {
+        "0": "Only 1 device (turn off multi-point)",
+        "1": "2 devices",
+        "2": "3 devices"
+      },
+      "reply": "5B status:u8",
+      "models": [
+        "EAH-A800",
+        "EAH-AZ60",
+        "EAH-AZ40",
+        "EAH-AZ80",
+        "EAH-AZ60M2",
+        "EAH-AZ40M2",
+        "EAH-AZ100",
+        "EAH-A1000"
+      ],
+      "screen": "Multi-point",
+      "evidence": "RaceIdPana; StageSetMultiPoint.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Number of multi-point connections"
+      ]
+    },
+    {
+      "id": "0x0034",
+      "name": "GET_NOISE_REDUCTION",
+      "direction": "read",
+      "payload": "empty",
+      "values": {
+        "0": "Normal",
+        "1": "Strong"
+      },
+      "reply": "5B status:u8, strength:u8",
+      "models": [
+        "EAH-A800",
+        "EAH-AZ60",
+        "EAH-AZ40",
+        "EAH-AZ80",
+        "EAH-AZ60M2",
+        "EAH-AZ40M2",
+        "EAH-AZ100"
+      ],
+      "screen": "Calls",
+      "evidence": "RaceIdPana; StageGetNoiseReduction.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Noise reduction strength for the other party",
+        "Suppress sounds around the other party"
+      ]
+    },
+    {
+      "id": "0x0035",
+      "name": "SET_NOISE_REDUCTION",
+      "direction": "write",
+      "payload": "strength:u8",
+      "values": {
+        "0": "Normal",
+        "1": "Strong"
+      },
+      "reply": "5B status:u8",
+      "models": [
+        "EAH-A800",
+        "EAH-AZ60",
+        "EAH-AZ40",
+        "EAH-AZ80",
+        "EAH-AZ60M2",
+        "EAH-AZ40M2",
+        "EAH-AZ100"
+      ],
+      "screen": "Calls",
+      "evidence": "RaceIdPana; StageSetNoiseReduction.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Noise reduction strength for the other party",
+        "Suppress sounds around the other party"
+      ]
+    },
+    {
+      "id": "0x0036",
+      "name": "GET_BT_INFO",
+      "direction": "read",
+      "payload": "Declaration only in this inventory.",
+      "values": {},
+      "reply": "See status and data in the named stage; for declarations, reply is undocumented.",
+      "models": "all",
+      "screen": "SDK / administration",
+      "evidence": "RaceIdPana.GET_BT_INFO",
+      "status": "read",
+      "unused_reason": "Bluetooth internal information."
+    },
+    {
+      "id": "0x0037",
+      "name": "GET_QUALITYINFO",
+      "direction": "read",
+      "payload": "side:u8",
+      "values": {},
+      "reply": "See status and data in the named stage; for declarations, reply is undocumented.",
+      "models": "all",
+      "screen": "SDK / administration",
+      "evidence": "RaceIdPana; StageGetQualityInfo.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "unused_reason": "Quality and diagnostic transport information."
+    },
+    {
+      "id": "0x0038",
+      "name": "GET_NOISE_CANCELING_ADJUST",
+      "direction": "read",
+      "payload": "empty",
+      "values": {},
+      "reply": "5B status:u8, offset_code:u8",
+      "models": [
+        "EAH-A800",
+        "EAH-AZ60",
+        "EAH-AZ80",
+        "EAH-AZ60M2",
+        "EAH-AZ100",
+        "EAH-A1000"
+      ],
+      "screen": "Optimizing noise cancellation",
+      "evidence": "RaceIdPana; StageGetNoiseCancelingAdjust.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Optimizing noise cancellation"
+      ]
+    },
+    {
+      "id": "0x0039",
+      "name": "SET_NOISE_CANCELING_ADJUST",
+      "direction": "write",
+      "payload": "offset_code:u8, set_mode:u8",
+      "values": {
+        "0": "Temporary preview",
+        "1": "Execute",
+        "2": "Save parameter"
+      },
+      "reply": "5B status:u8",
+      "models": [
+        "EAH-A800",
+        "EAH-AZ60",
+        "EAH-AZ80",
+        "EAH-AZ60M2",
+        "EAH-AZ100",
+        "EAH-A1000"
+      ],
+      "screen": "Optimizing noise cancellation",
+      "evidence": "RaceIdPana; StageSetNoiseCancelingAdjust.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Optimizing noise cancellation"
+      ]
+    },
+    {
+      "id": "0x003A",
+      "name": "GET_MUSICVIDEO_BUFFER",
+      "direction": "read",
+      "payload": "empty",
+      "values": {
+        "0": "Automatic",
+        "1": "Suppress sound interruptions",
+        "2": "Reduce sound delay"
+      },
+      "reply": "5B status:u8, mode:u8",
+      "models": [
+        "EAH-A800",
+        "EAH-AZ60",
+        "EAH-AZ40",
+        "EAH-AZ80",
+        "EAH-AZ60M2",
+        "EAH-AZ40M2",
+        "EAH-AZ100",
+        "EAH-A1000"
+      ],
+      "screen": "Suppression of sound interruptions and delays",
+      "evidence": "RaceIdPana; StageGetMusicVideoBuffer.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Suppression of sound interruptions and delays"
+      ]
+    },
+    {
+      "id": "0x003B",
+      "name": "SET_MUSICVIDEO_BUFFER",
+      "direction": "write",
+      "payload": "mode:u8",
+      "values": {
+        "0": "Automatic",
+        "1": "Suppress sound interruptions",
+        "2": "Reduce sound delay"
+      },
+      "reply": "5B status:u8",
+      "models": [
+        "EAH-A800",
+        "EAH-AZ60",
+        "EAH-AZ40",
+        "EAH-AZ80",
+        "EAH-AZ60M2",
+        "EAH-AZ40M2",
+        "EAH-AZ100",
+        "EAH-A1000"
+      ],
+      "screen": "Suppression of sound interruptions and delays",
+      "evidence": "RaceIdPana; StageSetMusicVideoBuffer.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Suppression of sound interruptions and delays"
+      ]
+    },
+    {
+      "id": "0x0040",
+      "name": "GET_CRADLE_BATTERY",
+      "direction": "read",
+      "payload": "empty",
+      "values": {},
+      "reply": "5B status:u8, percentage:u8",
+      "models": [
+        "EAH-AZ70W",
+        "EAH-AZ60",
+        "EAH-AZ40",
+        "EAH-AZ80",
+        "EAH-AZ60M2",
+        "EAH-AZ40M2",
+        "EAH-AZ100"
+      ],
+      "screen": "Battery status",
+      "evidence": "RaceIdPana; StageGetCradleBattery.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Charging case battery level"
+      ]
+    },
+    {
+      "id": "0x0041",
+      "name": "REQUEST_INITIALIZE",
+      "direction": "write",
+      "payload": "See the declaring SDK stage.",
+      "values": {},
+      "reply": "Excluded from settings traffic.",
+      "models": "all",
+      "screen": "SDK / administration",
+      "evidence": "RaceIdPana; StageRequestInitialize.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "never_send": true,
+      "unused_reason": "Factory initialization."
+    },
+    {
+      "id": "0x0042",
+      "name": "REQ_POWEROFF",
+      "direction": "write",
+      "payload": "See the declaring SDK stage.",
+      "values": {},
+      "reply": "Excluded from settings traffic.",
+      "models": "all",
+      "screen": "SDK / administration",
+      "evidence": "RaceIdPana; StageRequestToTurnOffTheHeadphone.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "never_send": true,
+      "unused_reason": "Immediate power-off."
+    },
+    {
+      "id": "0x0043",
+      "name": "GET_VP_SETTINGS",
+      "direction": "read",
+      "payload": "empty",
+      "values": {},
+      "reply": "5B status:u8, volume:u8, outside_prompt:u8, record_count:u8, records[count] each device_reference:6 bytes, name:32 bytes, announcement:u8",
+      "models": [
+        "EAH-AZ80",
+        "EAH-AZ60M2",
+        "EAH-AZ40M2",
+        "EAH-AZ100",
+        "EAH-A1000"
+      ],
+      "screen": "Customize voice guidance",
+      "evidence": "RaceIdPana; StageGetVPSettings.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Announcement when changing modes",
+        "Announcement when connecting a device",
+        "Volume level"
+      ]
+    },
+    {
+      "id": "0x0044",
+      "name": "SET_VP_VOLUME",
+      "direction": "write",
+      "payload": "volume:u8",
+      "values": {},
+      "reply": "5B status:u8",
+      "models": [
+        "EAH-AZ80",
+        "EAH-AZ60M2",
+        "EAH-AZ40M2",
+        "EAH-AZ100",
+        "EAH-A1000"
+      ],
+      "screen": "Customize voice guidance",
+      "evidence": "RaceIdPana; StageSetVPVolume.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Volume level"
+      ]
+    },
+    {
+      "id": "0x0045",
+      "name": "SET_VP_OUTSIDE_CTRL",
+      "direction": "write",
+      "payload": "outside_prompt:u8",
+      "values": {
+        "0": "Notification sound",
+        "1": "Mode name",
+        "255": "unavailable"
+      },
+      "reply": "5B status:u8",
+      "models": [
+        "EAH-AZ80",
+        "EAH-AZ60M2",
+        "EAH-AZ40M2",
+        "EAH-AZ100",
+        "EAH-A1000"
+      ],
+      "screen": "Customize voice guidance",
+      "evidence": "RaceIdPana; StageSetVPOutsideCtrl.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Announcement when changing modes"
+      ]
+    },
+    {
+      "id": "0x0046",
+      "name": "SET_VP_CONNECTED",
+      "direction": "write",
+      "payload": "device_reference:6 bytes from 67, announcement:u8",
+      "values": {
+        "1": "Notification sound*",
+        "0": "Connected",
+        "2": "Smartphone",
+        "5": "Smartphone 2",
+        "3": "Computer",
+        "6": "Tablet",
+        "4": "Player",
+        "7": "Device",
+        "240": "None"
+      },
+      "reply": "5B status:u8",
+      "models": [
+        "EAH-AZ80",
+        "EAH-AZ60M2",
+        "EAH-AZ40M2",
+        "EAH-AZ100",
+        "EAH-A1000"
+      ],
+      "screen": "Customize voice guidance",
+      "evidence": "RaceIdPana; StageSetVPConnected.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Announcement when connecting a device"
+      ]
+    },
+    {
+      "id": "0x0047",
+      "name": "REQUEST_VP_PLAY",
+      "direction": "write",
+      "payload": "empty",
+      "values": {},
+      "reply": "5B status:u8",
+      "models": [
+        "EAH-AZ80",
+        "EAH-AZ60M2",
+        "EAH-AZ40M2",
+        "EAH-AZ100",
+        "EAH-A1000"
+      ],
+      "screen": "Customize voice guidance",
+      "evidence": "RaceIdPana; StageRequestVPPlay.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Listen"
+      ]
+    },
+    {
+      "id": "0x0048",
+      "name": "FIX_VP_SETTINGS",
+      "direction": "write",
+      "payload": "empty",
+      "values": {},
+      "reply": "5B status:u8",
+      "models": [
+        "EAH-AZ80",
+        "EAH-AZ60M2",
+        "EAH-AZ40M2",
+        "EAH-AZ100",
+        "EAH-A1000"
+      ],
+      "screen": "Customize voice guidance",
+      "evidence": "RaceIdPana; StageFixVPSettings.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Announcement when battery level is low",
+        "Announcement when changing modes",
+        "Announcement when connecting a device",
+        "Volume level"
+      ]
+    },
+    {
+      "id": "0x0049",
+      "name": "GET_CONNECTED_DEVICES",
+      "direction": "read",
+      "payload": "empty",
+      "values": {},
+      "reply": "5B status:u8, count:u8, names[count] each 32-byte UTF-8 with NUL padding; no device reference in this reply",
+      "models": [
+        "EAH-AZ80",
+        "EAH-AZ60M2",
+        "EAH-AZ40M2",
+        "EAH-AZ100",
+        "EAH-A1000"
+      ],
+      "screen": "Connected device",
+      "evidence": "RaceIdPana; StageGetConnectedDevices.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Connected device"
+      ]
+    },
+    {
+      "id": "0x004A",
+      "name": "GET_DEMO_MODE",
+      "direction": "read",
+      "payload": "side:u8",
+      "values": {},
+      "reply": "status:u8, side:u8, demo_mode:u8",
+      "models": [
+        "EAH-A1000"
+      ],
+      "screen": "Exhibition mode",
+      "evidence": "RaceIdPana; StageGetDemoMode.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "unused_reason": "Dealer display mode; separate from ordinary listening controls."
+    },
+    {
+      "id": "0x004B",
+      "name": "SET_DEMO_MODE",
+      "direction": "write",
+      "payload": "side:u8, mode:u8",
+      "values": {},
+      "reply": "status:u8, side:u8",
+      "models": [
+        "EAH-A1000"
+      ],
+      "screen": "Exhibition mode",
+      "evidence": "RaceIdPana; StageSetDemoMode.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "unused_reason": "Dealer display mode; separate from ordinary listening controls."
+    },
+    {
+      "id": "0x004C",
+      "name": "GET_USAGE_TIME",
+      "direction": "read",
+      "payload": "side:u8",
+      "values": {},
+      "reply": "See status and data in the named stage; for declarations, reply is undocumented.",
+      "models": "all",
+      "screen": "SDK / administration",
+      "evidence": "RaceIdPana; StageGetUsageTime.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "unused_reason": "Accumulated usage counter."
+    },
+    {
+      "id": "0x004D",
+      "name": "GET_WEARING_DETECTION3",
+      "direction": "read",
+      "payload": "empty",
+      "values": {},
+      "reply": "5B status:u8, enabled:u8, pause_when_removed:u8, touch_when_removed_policy:u8, resume_when_worn:u8",
+      "models": [
+        "EAH-AZ80",
+        "EAH-AZ60M2",
+        "EAH-AZ100",
+        "EAH-A1000"
+      ],
+      "screen": "Wear detection",
+      "evidence": "RaceIdPana; StageGetWearingDetection3.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Music playback",
+        "Resume playback if worn again within one minute",
+        "Touch sensor operations"
+      ]
+    },
+    {
+      "id": "0x004E",
+      "name": "SET_WEARING_DETECTION3",
+      "direction": "write",
+      "payload": "enabled:u8, pause_when_removed:u8, touch_when_removed_policy:u8, resume_when_worn:u8",
+      "values": {},
+      "reply": "5B status:u8",
+      "models": [
+        "EAH-AZ80",
+        "EAH-AZ60M2",
+        "EAH-AZ100",
+        "EAH-A1000"
+      ],
+      "screen": "Wear detection",
+      "evidence": "RaceIdPana; StageSetWearingDetection3.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Music playback",
+        "Resume playback if worn again within one minute",
+        "Touch sensor operations"
+      ]
+    },
+    {
+      "id": "0x004F",
+      "name": "START_WEARING_TEST",
+      "direction": "write",
+      "payload": "parameter[8]:u32le, calibration_crc:u16le",
+      "values": {},
+      "reply": "5B status:u8",
+      "models": [
+        "EAH-AZ80",
+        "EAH-AZ60M2",
+        "EAH-AZ100"
+      ],
+      "screen": "Ear tip fit",
+      "evidence": "RaceIdPana; StageStartWearingTest.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Select the best eartips for Active Noise Cancelling"
+      ]
+    },
+    {
+      "id": "0x0050",
+      "name": "STOP_WEARING_TEST",
+      "direction": "write",
+      "payload": "empty",
+      "values": {},
+      "reply": "5B status:u8",
+      "models": [
+        "EAH-AZ80",
+        "EAH-AZ60M2",
+        "EAH-AZ100"
+      ],
+      "screen": "Ear tip fit",
+      "evidence": "RaceIdPana; StageStopWearingTest.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Select the best eartips for Active Noise Cancelling"
+      ]
+    },
+    {
+      "id": "0x0051",
+      "name": "MEASURE_WEARING_TEST",
+      "direction": "write",
+      "payload": "empty",
+      "values": {},
+      "reply": "5B status then 5D status, right_score:u8, left_score:u8",
+      "models": [
+        "EAH-AZ80",
+        "EAH-AZ60M2",
+        "EAH-AZ100"
+      ],
+      "screen": "Ear tip fit",
+      "evidence": "RaceIdPana; StageMeasureWearingTest.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Select the best eartips for Active Noise Cancelling"
+      ]
+    },
+    {
+      "id": "0x0052",
+      "name": "DURING_WEARING_TEST",
+      "direction": "write",
+      "payload": "empty",
+      "values": {},
+      "reply": "5B status:u8",
+      "models": [
+        "EAH-AZ80",
+        "EAH-AZ60M2",
+        "EAH-AZ100"
+      ],
+      "screen": "Ear tip fit",
+      "evidence": "RaceIdPana; StageDuringWearingTest.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Select the best eartips for Active Noise Cancelling"
+      ]
+    },
+    {
+      "id": "0x0053",
+      "name": "GET_CHARGE_ERROR",
+      "direction": "read",
+      "payload": "side:u8",
+      "values": {},
+      "reply": "5B status:u8, side:u8; 5D adds error record data",
+      "models": [
+        "EAH-AZ80",
+        "EAH-AZ60M2",
+        "EAH-AZ40M2",
+        "EAH-AZ100",
+        "EAH-A1000"
+      ],
+      "screen": "Maintenance",
+      "evidence": "RaceIdPana; StageGetChargeError.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Charging failed."
+      ]
+    },
+    {
+      "id": "0x0054",
+      "name": "CLEAR_CHARGE_ERROR",
+      "direction": "write",
+      "payload": "side:u8",
+      "values": {},
+      "reply": "status:u8, side:u8",
+      "models": [
+        "EAH-AZ80",
+        "EAH-AZ60M2",
+        "EAH-AZ40M2",
+        "EAH-AZ100",
+        "EAH-A1000"
+      ],
+      "screen": "Maintenance",
+      "evidence": "RaceIdPana; StageClearChargeError.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "unused_reason": "Explicit charging-error acknowledgement; never clear automatically."
+    },
+    {
+      "id": "0x0055",
+      "name": "GET_SWITCH_WHILE_PLAYING",
+      "direction": "read",
+      "payload": "empty",
+      "values": {
+        "0": "Playback device does not switch",
+        "1": "Playback device switches"
+      },
+      "reply": "5B status:u8, switch_on_playback:u8",
+      "models": [
+        "EAH-AZ80",
+        "EAH-AZ60M2",
+        "EAH-AZ40M2",
+        "EAH-AZ100",
+        "EAH-A1000"
+      ],
+      "screen": "Multi-point operation",
+      "evidence": "RaceIdPana; StageGetSwitchWhilePlaying.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "During music playback"
+      ]
+    },
+    {
+      "id": "0x0056",
+      "name": "SET_SWITCH_WHILE_PLAYING",
+      "direction": "write",
+      "payload": "switch_on_playback:u8",
+      "values": {
+        "0": "Playback device does not switch",
+        "1": "Playback device switches"
+      },
+      "reply": "5B status:u8",
+      "models": [
+        "EAH-AZ80",
+        "EAH-AZ60M2",
+        "EAH-AZ40M2",
+        "EAH-AZ100",
+        "EAH-A1000"
+      ],
+      "screen": "Multi-point operation",
+      "evidence": "RaceIdPana; StageSetSwitchWhilePlaying.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "During music playback"
+      ]
+    },
+    {
+      "id": "0x0057",
+      "name": "GET_RINGTONE_WHILE_TALKING",
+      "direction": "read",
+      "payload": "empty",
+      "values": {
+        "0": "It does not ring",
+        "1": "It rings"
+      },
+      "reply": "5B status:u8, ring_during_call:u8",
+      "models": [
+        "EAH-AZ80",
+        "EAH-AZ60M2",
+        "EAH-AZ40M2",
+        "EAH-AZ100"
+      ],
+      "screen": "Multi-point operation",
+      "evidence": "RaceIdPana; StageGetRingtoneWhileTalking.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "During a call"
+      ]
+    },
+    {
+      "id": "0x0058",
+      "name": "SET_RINGTONE_WHILE_TALKING",
+      "direction": "write",
+      "payload": "ring_during_call:u8",
+      "values": {
+        "0": "It does not ring",
+        "1": "It rings"
+      },
+      "reply": "5B status:u8",
+      "models": [
+        "EAH-AZ80",
+        "EAH-AZ60M2",
+        "EAH-AZ40M2",
+        "EAH-AZ100"
+      ],
+      "screen": "Multi-point operation",
+      "evidence": "RaceIdPana; StageSetRingtoneWhileTalking.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "During a call"
+      ]
+    },
+    {
+      "id": "0x0059",
+      "name": "GET_LE_AUDIO",
+      "direction": "read",
+      "payload": "empty",
+      "values": {
+        "0": "Dedicated Classic Audio",
+        "1": "Prioritize LE Audio"
+      },
+      "reply": "5B status:u8, le_audio_mode:u8",
+      "models": [
+        "EAH-AZ80",
+        "EAH-AZ60M2",
+        "EAH-AZ40M2",
+        "EAH-AZ100",
+        "EAH-A1000"
+      ],
+      "screen": "LE Audio Connection Settings",
+      "evidence": "RaceIdPana; StageGetLeAudioSetting.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "LE Audio Connection Settings"
+      ]
+    },
+    {
+      "id": "0x005A",
+      "name": "SET_LE_AUDIO",
+      "direction": "write",
+      "payload": "le_audio_mode:u8",
+      "values": {
+        "0": "Dedicated Classic Audio",
+        "1": "Prioritize LE Audio"
+      },
+      "reply": "5B status:u8",
+      "models": [
+        "EAH-AZ80",
+        "EAH-AZ60M2",
+        "EAH-AZ40M2",
+        "EAH-AZ100",
+        "EAH-A1000"
+      ],
+      "screen": "LE Audio Connection Settings",
+      "evidence": "RaceIdPana; StageSetLeAudioSetting.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "LE Audio Connection Settings"
+      ]
+    },
+    {
+      "id": "0x005B",
+      "name": "GET_STATUS",
+      "direction": "read",
+      "payload": "empty",
+      "values": {},
+      "reply": "5B status:u8, state:u8",
+      "models": [
+        "EAH-AZ80",
+        "EAH-AZ60M2",
+        "EAH-AZ40M2",
+        "EAH-AZ100",
+        "EAH-A1000"
+      ],
+      "screen": "Device initialization",
+      "evidence": "RaceIdPana; StageGetStatus.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "unused_reason": "Current runtime status, polled during initialization and device events."
+    },
+    {
+      "id": "0x005C",
+      "name": "GET_SAFE_MAX_VOL",
+      "direction": "read",
+      "payload": "empty",
+      "values": {},
+      "reply": "5B status:u8, limit_percent:u8",
+      "models": [
+        "EAH-AZ80",
+        "EAH-AZ60M2",
+        "EAH-AZ40M2",
+        "EAH-AZ100",
+        "EAH-A1000"
+      ],
+      "screen": "Customize touch sensor",
+      "evidence": "RaceIdPana; StageGetSafeMaxVol.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Max volume with touch and hold"
+      ]
+    },
+    {
+      "id": "0x005D",
+      "name": "SET_SAFE_MAX_VOL",
+      "direction": "write",
+      "payload": "limit_percent:u8",
+      "values": {},
+      "reply": "5B status:u8",
+      "models": [
+        "EAH-AZ80",
+        "EAH-AZ60M2",
+        "EAH-AZ40M2",
+        "EAH-AZ100",
+        "EAH-A1000"
+      ],
+      "screen": "Customize touch sensor",
+      "evidence": "RaceIdPana; StageSetSafeMaxVol.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Max volume with touch and hold"
+      ]
+    },
+    {
+      "id": "0x005E",
+      "name": "GET_BOARD_FOR_MESH",
+      "direction": "read",
+      "payload": "side:u8",
+      "values": {},
+      "reply": "5B status:u8, side:u8; 5D adds board:u8",
+      "models": "all",
+      "screen": "SDK / administration",
+      "evidence": "RaceIdPana; StageGetBoardForMesh.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "unused_reason": "Board information for manufacturing."
+    },
+    {
+      "id": "0x005F",
+      "name": "GET_MESH_TYPE",
+      "direction": "read",
+      "payload": "side:u8",
+      "values": {},
+      "reply": "5B status:u8, side:u8; 5D adds mesh_type:u8",
+      "models": "all",
+      "screen": "SDK / administration",
+      "evidence": "RaceIdPana; StageGetMeshType.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "unused_reason": "Assembly mesh information."
+    },
+    {
+      "id": "0x0061",
+      "name": "GET_CRADLE_VERSION",
+      "direction": "read",
+      "payload": "bulk item in 240 only",
+      "values": {},
+      "reply": "item status:u8, case firmware version ASCII",
+      "models": [
+        "EAH-AZ100"
+      ],
+      "screen": "Device information",
+      "evidence": "StageGetAllData.parseCradleVersion; DeviceMmiAiroha4.OnGetCradleVersion",
+      "status": "read",
+      "controls": [
+        "Headphone information"
+      ]
+    },
+    {
+      "id": "0x0062",
+      "name": "SET_USAGE_GUIDE",
+      "direction": "write",
+      "payload": "guide:u8",
+      "values": {
+        "0": "One-touch Conversation Mode",
+        "1": "Listening to high-resolution sound sources",
+        "2": "Connect three devices simultaneously",
+        "3": "Suppress sounds around the other party during a call"
+      },
+      "reply": "5B status:u8, guide:u8",
+      "models": [
+        "EAH-AZ100",
+        "EAH-A1000"
+      ],
+      "screen": "Usage Guide",
+      "evidence": "RaceIdPana; StageSetUsageGuide.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Connect three devices simultaneously",
+        "Listening to high-resolution sound sources",
+        "One-touch Conversation Mode",
+        "Suppress sounds around the other party during a call"
+      ]
+    },
+    {
+      "id": "0x0063",
+      "name": "GET_SPATIAL_AUDIO",
+      "direction": "read",
+      "payload": "empty",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      },
+      "reply": "5B status:u8, spatial_enabled:u8, head_tracking_enabled:u8",
+      "models": [
+        "EAH-AZ100",
+        "EAH-A1000"
+      ],
+      "screen": "Spatial Audio",
+      "evidence": "RaceIdPana; StageGetSpatialAudio.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Dolby Head Tracking™",
+        "Spatial Audio"
+      ]
+    },
+    {
+      "id": "0x0064",
+      "name": "SET_SPATIAL_AUDIO",
+      "direction": "write",
+      "payload": "spatial_enabled:u8, head_tracking_enabled:u8",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      },
+      "reply": "5B status:u8",
+      "models": [
+        "EAH-AZ100",
+        "EAH-A1000"
+      ],
+      "screen": "Spatial Audio",
+      "evidence": "RaceIdPana; StageSetSpatialAudio.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Dolby Head Tracking™",
+        "Spatial Audio"
+      ]
+    },
+    {
+      "id": "0x0065",
+      "name": "SET_DOLBY_DEVICE",
+      "direction": "write",
+      "payload": "dolby_device:u8",
+      "values": {},
+      "reply": "5B status:u8",
+      "models": [
+        "EAH-AZ100",
+        "EAH-A1000"
+      ],
+      "screen": "Spatial Audio",
+      "evidence": "RaceIdPana; StageSetDolbyDevice.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "unused_reason": "Dolby workflow bookkeeping, independent of the 99/100 visible mode."
+    },
+    {
+      "id": "0x0066",
+      "name": "GET_DOLBY_PLAY_COUNT",
+      "direction": "read",
+      "payload": "side:u8",
+      "values": {},
+      "reply": "status:u8, side:u8, Dolby play-count data",
+      "models": [
+        "EAH-AZ100",
+        "EAH-A1000"
+      ],
+      "screen": "Spatial Audio",
+      "evidence": "RaceIdPana; StageGetDolbyPlayCount.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "unused_reason": "Dolby playback counter."
+    },
+    {
+      "id": "0x0067",
+      "name": "GET_ADAPTIVE_ANC",
+      "direction": "read",
+      "payload": "empty",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      },
+      "reply": "5B status:u8, adaptive_enabled:u8",
+      "models": [
+        "EAH-AZ100",
+        "EAH-A1000"
+      ],
+      "screen": "Noise Cancelling",
+      "evidence": "RaceIdPana; StageGetAdaptiveAnc.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Adaptive"
+      ]
+    },
+    {
+      "id": "0x0068",
+      "name": "SET_ADAPTIVE_ANC",
+      "direction": "write",
+      "payload": "adaptive_enabled:u8",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      },
+      "reply": "5B status:u8",
+      "models": [
+        "EAH-AZ100",
+        "EAH-A1000"
+      ],
+      "screen": "Noise Cancelling",
+      "evidence": "RaceIdPana; StageSetAdaptiveAnc.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Adaptive"
+      ]
+    },
+    {
+      "id": "0x0069",
+      "name": "GET_VP_SETTINGS2",
+      "direction": "read",
+      "payload": "bulk item in 240 only",
+      "values": {},
+      "reply": "item status:u8, low_battery_announcement:u8",
+      "models": [
+        "EAH-A1000"
+      ],
+      "screen": "Customize voice guidance",
+      "evidence": "StageGetAllData.parseVpSettings2; DeviceMmiAiroha5.OnGetVPSettings2",
+      "status": "read",
+      "controls": [
+        "Announcement when battery level is low"
+      ]
+    },
+    {
+      "id": "0x006A",
+      "name": "SET_VP_BATTERY_LOW",
+      "direction": "write",
+      "payload": "low_battery_announcement:u8",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      },
+      "reply": "5B status:u8",
+      "models": [
+        "EAH-A1000"
+      ],
+      "screen": "Customize voice guidance",
+      "evidence": "RaceIdPana; StageSetVPBatteryLow.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Announcement when battery level is low"
+      ]
+    },
+    {
+      "id": "0x006B",
+      "name": "SET_PAIRING_STATUS",
+      "direction": "write",
+      "payload": "pairing_start:u8",
+      "values": {
+        "0": "Start pairing",
+        "1": "Stop pairing"
+      },
+      "reply": "5B status:u8, pairing_state:u8",
+      "models": [
+        "EAH-A1000"
+      ],
+      "screen": "Manage connected devices (Multipoint)",
+      "evidence": "RaceIdPana; StageSetPairingStatus.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Pairing with a device other than this smartphone"
+      ]
+    },
+    {
+      "id": "0x006C",
+      "name": "GET_REGISTERED_DEVICE",
+      "direction": "read",
+      "payload": "empty",
+      "values": {},
+      "reply": "5D status:u8, count:u8, records[count] each device_reference[6], name_utf8[32], connected_state:u8, unused_by_app:u8",
+      "models": [
+        "EAH-A1000"
+      ],
+      "screen": "Manage connected devices (Multipoint)",
+      "evidence": "RaceIdPana; StageGetRegisteredDevice.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Manage connected devices (Multipoint)"
+      ]
+    },
+    {
+      "id": "0x006D",
+      "name": "REQ_DEVICE_STATUS",
+      "direction": "write",
+      "payload": "new_status:u8, device_reference:6 bytes from 108",
+      "values": {},
+      "reply": "5B status:u8",
+      "models": [
+        "EAH-A1000"
+      ],
+      "screen": "Manage connected devices (Multipoint)",
+      "evidence": "RaceIdPana; StageReqDeviceStatus.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Manage connected devices (Multipoint)"
+      ]
+    },
+    {
+      "id": "0x006E",
+      "name": "GET_VOLUME_BALANCE",
+      "direction": "read",
+      "payload": "empty",
+      "values": {},
+      "reply": "5B status:u8, balance:i8",
+      "models": [
+        "EAH-A1000"
+      ],
+      "screen": "Left and right volume balance",
+      "evidence": "RaceIdPana.GET_VOLUME_BALANCE",
+      "status": "read",
+      "controls": [
+        "Left and right volume balance"
+      ]
+    },
+    {
+      "id": "0x006F",
+      "name": "SET_VOLUME_BALANCE",
+      "direction": "write",
+      "payload": "balance:i8",
+      "values": {},
+      "reply": "5B status:u8",
+      "models": [
+        "EAH-A1000"
+      ],
+      "screen": "Left and right volume balance",
+      "evidence": "RaceIdPana; StageSetVolumeBalance.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Left and right volume balance"
+      ]
+    },
+    {
+      "id": "0x0070",
+      "name": "FIX_VOLUME_BALANCE",
+      "direction": "write",
+      "payload": "empty",
+      "values": {},
+      "reply": "5B status:u8",
+      "models": [
+        "EAH-A1000"
+      ],
+      "screen": "Left and right volume balance",
+      "evidence": "RaceIdPana; StageFixVolumeBalance.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "controls": [
+        "Left and right volume balance"
+      ]
+    },
+    {
+      "id": "0x0071",
+      "name": "GET_MUSIC_LOG_INFO",
+      "direction": "read",
+      "payload": "role:u8",
+      "values": {},
+      "reply": "5B status:u8, role:u8; 5D adds A1000 telemetry body decoded in DeviceMmiAiroha5 callbacks.",
+      "models": [
+        "EAH-A1000"
+      ],
+      "screen": "SDK / administration",
+      "evidence": "RaceIdPana; StageGetMusicLogInfo.genRacePackets and parsePayloadAndCheckCompeted; AirohaMmiMgr indication dispatch and DeviceMmiAiroha5 telemetry callbacks",
+      "status": "read",
+      "unused_reason": "Playback history."
+    },
+    {
+      "id": "0x0072",
+      "name": "GET_CALL_LOG_INFO",
+      "direction": "read",
+      "payload": "role:u8",
+      "values": {},
+      "reply": "5B status:u8, role:u8; 5D adds A1000 telemetry body decoded in DeviceMmiAiroha5 callbacks.",
+      "models": [
+        "EAH-A1000"
+      ],
+      "screen": "SDK / administration",
+      "evidence": "RaceIdPana; StageGetCallLogInfo.genRacePackets and parsePayloadAndCheckCompeted; AirohaMmiMgr indication dispatch and DeviceMmiAiroha5 telemetry callbacks",
+      "status": "read",
+      "unused_reason": "Call history."
+    },
+    {
+      "id": "0x0073",
+      "name": "GET_LOG_INFO",
+      "direction": "read",
+      "payload": "role:u8",
+      "values": {},
+      "reply": "5B status:u8, role:u8; 5D adds A1000 telemetry body decoded in DeviceMmiAiroha5 callbacks.",
+      "models": [
+        "EAH-A1000"
+      ],
+      "screen": "SDK / administration",
+      "evidence": "RaceIdPana; StageGetLogInfo.genRacePackets and parsePayloadAndCheckCompeted; AirohaMmiMgr indication dispatch and DeviceMmiAiroha5 telemetry callbacks",
+      "status": "read",
+      "unused_reason": "Diagnostic log information."
+    },
+    {
+      "id": "0x0074",
+      "name": "GET_LEAKAGE_PREVENTION",
+      "direction": "read",
+      "payload": "empty",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      },
+      "reply": "5B status:u8, leakage_prevention:u8",
+      "models": [
+        "EAH-A1000"
+      ],
+      "screen": "SDK / bulk status",
+      "evidence": "RaceIdPana; StageGetLeakagePrevention.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "unused_reason": "Constants.hasLeakagePrevention returns false; gen 5 bulk parsing exists."
+    },
+    {
+      "id": "0x0075",
+      "name": "SET_LEAKAGE_PREVENTION",
+      "direction": "write",
+      "payload": "leakage_prevention:u8",
+      "values": {
+        "0": "Off",
+        "1": "On"
+      },
+      "reply": "5B status:u8",
+      "models": [
+        "EAH-A1000"
+      ],
+      "screen": "SDK / hidden Polite mode",
+      "evidence": "RaceIdPana; StageSetLeakagePrevention.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "unused_reason": "Constants.hasLeakagePrevention returns false."
+    },
+    {
+      "id": "0x0076",
+      "name": "GET_NC_BUTTON_COUNT",
+      "direction": "read",
+      "payload": "empty",
+      "values": {},
+      "reply": "5B status:u8, push_count:u16le, hold_count:u16le",
+      "models": [
+        "EAH-A1000"
+      ],
+      "screen": "SDK / diagnostics",
+      "evidence": "RaceIdPana; StageGetNcButtonCount.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "unused_reason": "Diagnostics / gen 5 bulk item."
+    },
+    {
+      "id": "0x00F0",
+      "name": "GET_ALL_DATA",
+      "direction": "read",
+      "payload": "count:u8, item_id:u16le[count]",
+      "values": {},
+      "reply": "5B status:u8, count:u8, repeated item_id:u16le, length:u8, item_bytes[length]",
+      "models": [
+        "EAH-AZ80",
+        "EAH-AZ60M2",
+        "EAH-AZ40M2",
+        "EAH-AZ100",
+        "EAH-A1000"
+      ],
+      "screen": "Device initialization",
+      "evidence": "RaceIdPana; StageGetAllData.genRacePackets and parsePayloadAndCheckCompeted",
+      "status": "read",
+      "unused_reason": "Bulk acquisition. ID 97 and 105 are subitems; consult item parsers.",
+      "controls": [
+        "Announcement when battery level is low",
+        "Charging case battery level",
+        "Headphone information"
+      ]
+    },
+    {
+      "id": "0x0404",
+      "name": "STORAGE_PARTITION_ERASE",
+      "direction": "write",
+      "payload": "Administrative operation excluded from user settings",
+      "values": {},
+      "reply": "Administrative response excluded from user settings",
+      "models": "SDK-dependent",
+      "screen": "Firmware / maintenance",
+      "evidence": "SDK RaceId.RACE_STORAGE_PARTITION_ERASE",
+      "status": "read",
+      "never_send": true
+    },
+    {
+      "id": "0x0413",
+      "name": "SPIFLASH_DUAL_DEVICES_PARTITION_ERASE",
+      "direction": "write",
+      "payload": "Administrative operation excluded from user settings",
+      "values": {},
+      "reply": "Administrative response excluded from user settings",
+      "models": "SDK-dependent",
+      "screen": "Firmware / maintenance",
+      "evidence": "SDK RaceId.RACE_SPIFLASH_DUAL_DEVICES_PARTITION_ERASE",
+      "status": "read",
+      "never_send": true
+    },
+    {
+      "id": "0x0432",
+      "name": "STORAGE_DUAL_DEVICES_PARTITION_ERASE",
+      "direction": "write",
+      "payload": "Administrative operation excluded from user settings",
+      "values": {},
+      "reply": "Administrative response excluded from user settings",
+      "models": "SDK-dependent",
+      "screen": "Firmware / maintenance",
+      "evidence": "SDK RaceId.RACE_STORAGE_DUAL_DEVICES_PARTITION_ERASE",
+      "status": "read",
+      "never_send": true
+    },
+    {
+      "id": "0x0704",
+      "name": "FLASH_SECTOR_ERASE",
+      "direction": "write",
+      "payload": "Administrative operation excluded from user settings",
+      "values": {},
+      "reply": "Administrative response excluded from user settings",
+      "models": "SDK-dependent",
+      "screen": "Firmware / maintenance",
+      "evidence": "SDK RaceId.RACE_FLASH_SECTOR_ERASE",
+      "status": "read",
+      "never_send": true
+    },
+    {
+      "id": "0x070F",
+      "name": "FLASH_DUAL_DEVICES_PARTITION_ERASE",
+      "direction": "write",
+      "payload": "Administrative operation excluded from user settings",
+      "values": {},
+      "reply": "Administrative response excluded from user settings",
+      "models": "SDK-dependent",
+      "screen": "Firmware / maintenance",
+      "evidence": "SDK RaceId.RACE_FLASH_DUAL_DEVICES_PARTITION_ERASE",
+      "status": "read",
+      "never_send": true
+    },
+    {
+      "id": "0x0900",
+      "name": "PEQ_SET_BANK",
+      "direction": "write",
+      "payload": "module:u16le = 0, bank:u8",
+      "values": {},
+      "reply": "module:u16le, status:u8, bank:u8",
+      "models": "all",
+      "screen": "Sound mode",
+      "evidence": "AirohaPeqMgr and PEQ set stage",
+      "status": "read",
+      "controls": [
+        "CUSTOM",
+        "Sound Enhancement"
+      ]
+    },
+    {
+      "id": "0x0901",
+      "name": "PEQ_GET_BANK",
+      "direction": "read",
+      "payload": "module:u16le = 0",
+      "values": {},
+      "reply": "module:u16le, status:u8, bank:u8",
+      "models": "all",
+      "screen": "Sound mode",
+      "evidence": "AirohaPeqMgr and PEQ get stage",
+      "status": "read",
+      "controls": [
+        "CUSTOM",
+        "Sound Enhancement"
+      ]
+    },
+    {
+      "id": "0x09FD",
+      "name": "PEQ_APPLY_NV",
+      "direction": "write",
+      "payload": "zero:u8, coefficient_key:u16le",
+      "values": {},
+      "reply": "zero status required",
+      "models": "all",
+      "screen": "Custom EQ",
+      "evidence": "AirohaPeqMgr and PEQ apply stage",
+      "status": "read",
+      "controls": [
+        "CUSTOM"
+      ]
+    },
+    {
+      "id": "0x0A00",
+      "name": "NV_READ",
+      "direction": "read",
+      "payload": "key:u16le, limit:u16le",
+      "values": {},
+      "reply": "body_size:u16le followed by body",
+      "models": "all",
+      "screen": "Custom EQ",
+      "evidence": "AirohaPeqMgr and NV read stage",
+      "status": "read",
+      "controls": [
+        "CUSTOM"
+      ]
+    },
+    {
+      "id": "0x0A01",
+      "name": "NV_WRITE",
+      "direction": "write",
+      "payload": "key:u16le, record bytes",
+      "values": {},
+      "reply": "zero status required",
+      "models": "all",
+      "screen": "Custom EQ",
+      "evidence": "AirohaPeqMgr and NV write stage",
+      "status": "read",
+      "controls": [
+        "CUSTOM"
+      ]
+    },
+    {
+      "id": "0x0A03",
+      "name": "NV_RESERVE",
+      "direction": "write",
+      "payload": "size:u16le; see save sequence",
+      "values": {},
+      "reply": "nonzero status accepted by save stage",
+      "models": "all",
+      "screen": "Custom EQ",
+      "evidence": "AirohaPeqMgr and NV reserve stage",
+      "status": "read",
+      "controls": [
+        "CUSTOM"
+      ]
+    },
+    {
+      "id": "0x0CD4",
+      "name": "GET_AGENT_SIDE",
+      "direction": "read",
+      "payload": "empty",
+      "values": {},
+      "reply": "5B status:u8, agent_side:u8 (0 L, 1 R)",
+      "models": [
+        "EAH-AZ70W",
+        "EAH-AZ60",
+        "EAH-AZ40",
+        "EAH-AZ80",
+        "EAH-AZ60M2",
+        "EAH-AZ40M2",
+        "EAH-AZ100"
+      ],
+      "screen": "Battery status",
+      "evidence": "AirohaMmiMgr getDeviceRole / side callback",
+      "status": "read",
+      "unused_reason": "Battery role routing before parsing 0x0CD6.",
+      "controls": [
+        "Battery status"
+      ]
+    },
+    {
+      "id": "0x0CD6",
+      "name": "GET_BATTERY",
+      "direction": "read",
+      "payload": "role:u8, 0 agent or 1 partner",
+      "values": {},
+      "reply": "5D status:u8, role:u8, percentage:u8",
+      "models": "all",
+      "screen": "Battery status",
+      "evidence": "Airoha battery stage and DeviceMmiAiroha battery callback",
+      "status": "read",
+      "controls": [
+        "Battery status"
+      ]
+    },
+    {
+      "id": "0x0D00",
+      "name": "RELAY_PEER",
+      "direction": "read",
+      "payload": "empty",
+      "values": {},
+      "reply": "5B repeated {destination_type:u8, destination_id:u8} pairs with no status prefix; type 5 is the partner",
+      "models": [
+        "EAH-AZ70W",
+        "EAH-AZ60",
+        "EAH-AZ40",
+        "EAH-AZ80",
+        "EAH-AZ60M2",
+        "EAH-AZ40M2",
+        "EAH-AZ100"
+      ],
+      "screen": "Custom EQ",
+      "evidence": "MmiStageGetAvaDst.genRacePackets and parsePayloadAndCheckCompeted; AirohaMmiMgr.checkPartnerExistence",
+      "status": "read",
+      "controls": [
+        "CUSTOM"
+      ]
+    },
+    {
+      "id": "0x0D01",
+      "name": "RELAY_COMMAND",
+      "direction": "write",
+      "payload": "destination_type:u8, destination_id:u8, complete inner RACE frame",
+      "values": {},
+      "reply": "5D matching destination selector pair, followed by the complete inner RACE reply",
+      "models": [
+        "EAH-AZ70W",
+        "EAH-AZ60",
+        "EAH-AZ40",
+        "EAH-AZ80",
+        "EAH-AZ60M2",
+        "EAH-AZ40M2",
+        "EAH-AZ100"
+      ],
+      "screen": "Custom EQ",
+      "evidence": "Airoha relay stage and PEQ save manager",
+      "status": "read",
+      "controls": [
+        "CUSTOM"
+      ]
+    },
+    {
+      "id": "0x0E03",
+      "name": "PEQ_PREVIEW",
+      "direction": "write",
+      "payload": "phase:u8, rate_count:u16le, reserved:u16le; rate_id:u16le, coefficient_count:u16le, coefficients:i16le[count] per block",
+      "values": {},
+      "reply": "status",
+      "models": "all",
+      "screen": "Custom EQ",
+      "evidence": "AirohaPeqMgr realtime encoder and legacy AB153x PEQ manager",
+      "status": "read",
+      "controls": [
+        "CUSTOM"
+      ]
+    },
+    {
+      "id": "0x1101",
+      "name": "KEYCODE_REBOOT",
+      "direction": "write",
+      "payload": "Administrative operation excluded from user settings",
+      "values": {},
+      "reply": "Administrative response excluded from user settings",
+      "models": "SDK-dependent",
+      "screen": "Firmware / maintenance",
+      "evidence": "SDK RaceId.RACE_KEYCODE_REBOOT",
+      "status": "read",
+      "never_send": true
+    },
+    {
+      "id": "0x1C01",
+      "name": "FOTA_INTEGRITY_CHECK",
+      "direction": "write",
+      "payload": "Administrative operation excluded from user settings",
+      "values": {},
+      "reply": "Administrative response excluded from user settings",
+      "models": "SDK-dependent",
+      "screen": "Firmware / maintenance",
+      "evidence": "SDK RaceId.RACE_FOTA_INTEGRITY_CHECK",
+      "status": "read",
+      "never_send": true
+    },
+    {
+      "id": "0x1C02",
+      "name": "FOTA_COMMIT",
+      "direction": "write",
+      "payload": "Administrative operation excluded from user settings",
+      "values": {},
+      "reply": "Administrative response excluded from user settings",
+      "models": "SDK-dependent",
+      "screen": "Firmware / maintenance",
+      "evidence": "SDK RaceId.RACE_FOTA_COMMIT",
+      "status": "read",
+      "never_send": true
+    },
+    {
+      "id": "0x1C03",
+      "name": "FOTA_STOP",
+      "direction": "write",
+      "payload": "Administrative operation excluded from user settings",
+      "values": {},
+      "reply": "Administrative response excluded from user settings",
+      "models": "SDK-dependent",
+      "screen": "Firmware / maintenance",
+      "evidence": "SDK RaceId.RACE_FOTA_STOP",
+      "status": "read",
+      "never_send": true
+    },
+    {
+      "id": "0x1C05",
+      "name": "SOFTWARE_RESET",
+      "direction": "write",
+      "payload": "Administrative operation excluded from user settings",
+      "values": {},
+      "reply": "Administrative response excluded from user settings",
+      "models": "SDK-dependent",
+      "screen": "Firmware / maintenance",
+      "evidence": "SDK RaceId.RACE_SOFTWARE_RESET",
+      "status": "read",
+      "never_send": true
+    },
+    {
+      "id": "0x1C06",
+      "name": "FOTA_WRITE_STATE",
+      "direction": "write",
+      "payload": "Administrative operation excluded from user settings",
+      "values": {},
+      "reply": "Administrative response excluded from user settings",
+      "models": "SDK-dependent",
+      "screen": "Firmware / maintenance",
+      "evidence": "SDK RaceId.RACE_FOTA_WRITE_STATE",
+      "status": "read",
+      "never_send": true
+    },
+    {
+      "id": "0x1C07",
+      "name": "GET_FIRMWARE_VERSION",
+      "direction": "read",
+      "payload": "role:u8, 0 agent",
+      "values": {},
+      "reply": "5D status:u8, role:u8, count:u8, ASCII[count]",
+      "models": "all",
+      "screen": "Device information",
+      "evidence": "RaceCmdGetFwVersion and DeviceMmiAiroha firmware callback",
+      "status": "read",
+      "controls": [
+        "Headphone information"
+      ]
+    },
+    {
+      "id": "0x1C08",
+      "name": "FOTA_START",
+      "direction": "write",
+      "payload": "Administrative operation excluded from user settings",
+      "values": {},
+      "reply": "Administrative response excluded from user settings",
+      "models": "SDK-dependent",
+      "screen": "Firmware / maintenance",
+      "evidence": "SDK RaceId.RACE_FOTA_START",
+      "status": "read",
+      "never_send": true
+    },
+    {
+      "id": "0x1C0A",
+      "name": "FOTA_START_TRANSCATION",
+      "direction": "write",
+      "payload": "Administrative operation excluded from user settings",
+      "values": {},
+      "reply": "Administrative response excluded from user settings",
+      "models": "SDK-dependent",
+      "screen": "Firmware / maintenance",
+      "evidence": "SDK RaceId.RACE_FOTA_START_TRANSCATION",
+      "status": "read",
+      "never_send": true
+    },
+    {
+      "id": "0x1C10",
+      "name": "FOTA_DUAL_DEVICES_START_TRANSACTION",
+      "direction": "write",
+      "payload": "Administrative operation excluded from user settings",
+      "values": {},
+      "reply": "Administrative response excluded from user settings",
+      "models": "SDK-dependent",
+      "screen": "Firmware / maintenance",
+      "evidence": "SDK RaceId.RACE_FOTA_DUAL_DEVICES_START_TRANSACTION",
+      "status": "read",
+      "never_send": true
+    },
+    {
+      "id": "0x1C11",
+      "name": "FOTA_DUAL_DEVICES_COMMIT",
+      "direction": "write",
+      "payload": "Administrative operation excluded from user settings",
+      "values": {},
+      "reply": "Administrative response excluded from user settings",
+      "models": "SDK-dependent",
+      "screen": "Firmware / maintenance",
+      "evidence": "SDK RaceId.RACE_FOTA_DUAL_DEVICES_COMMIT",
+      "status": "read",
+      "never_send": true
+    },
+    {
+      "id": "0x1C12",
+      "name": "FOTA_DUAL_DEVICES_QUERY_STATE",
+      "direction": "write",
+      "payload": "Administrative operation excluded from user settings",
+      "values": {},
+      "reply": "Administrative response excluded from user settings",
+      "models": "SDK-dependent",
+      "screen": "Firmware / maintenance",
+      "evidence": "SDK RaceId.RACE_FOTA_DUAL_DEVICES_QUERY_STATE",
+      "status": "read",
+      "never_send": true
+    },
+    {
+      "id": "0x1C13",
+      "name": "FOTA_DUAL_DEVICES_WRITE_STATE",
+      "direction": "write",
+      "payload": "Administrative operation excluded from user settings",
+      "values": {},
+      "reply": "Administrative response excluded from user settings",
+      "models": "SDK-dependent",
+      "screen": "Firmware / maintenance",
+      "evidence": "SDK RaceId.RACE_FOTA_DUAL_DEVICES_WRITE_STATE",
+      "status": "read",
+      "never_send": true
+    },
+    {
+      "id": "0x1C14",
+      "name": "FOTA_DUAL_DEVICES_QUERY_PARTITION_INFO",
+      "direction": "write",
+      "payload": "Administrative operation excluded from user settings",
+      "values": {},
+      "reply": "Administrative response excluded from user settings",
+      "models": "SDK-dependent",
+      "screen": "Firmware / maintenance",
+      "evidence": "SDK RaceId.RACE_FOTA_DUAL_DEVICES_QUERY_PARTITION_INFO",
+      "status": "read",
+      "never_send": true
+    },
+    {
+      "id": "0x1C15",
+      "name": "FOTA_DUAL_DEVICES_CANCEL",
+      "direction": "write",
+      "payload": "Administrative operation excluded from user settings",
+      "values": {},
+      "reply": "Administrative response excluded from user settings",
+      "models": "SDK-dependent",
+      "screen": "Firmware / maintenance",
+      "evidence": "SDK RaceId.RACE_FOTA_DUAL_DEVICES_CANCEL",
+      "status": "read",
+      "never_send": true
+    },
+    {
+      "id": "0x1C19",
+      "name": "FOTA_ACTIVE_FOTA_PREPARATION",
+      "direction": "write",
+      "payload": "Administrative operation excluded from user settings",
+      "values": {},
+      "reply": "Administrative response excluded from user settings",
+      "models": "SDK-dependent",
+      "screen": "Firmware / maintenance",
+      "evidence": "SDK RaceId.RACE_FOTA_ACTIVE_FOTA_PREPARATION",
+      "status": "read",
+      "never_send": true
+    },
+    {
+      "id": "0x1E07",
+      "name": "TOOL_ASSERT",
+      "direction": "write",
+      "payload": "Administrative operation excluded from user settings",
+      "values": {},
+      "reply": "Administrative response excluded from user settings",
+      "models": "SDK-dependent",
+      "screen": "Firmware / maintenance",
+      "evidence": "SDK RaceId.RACE_TOOL_ASSERT",
+      "status": "read",
+      "never_send": true
+    },
+    {
+      "id": "0x2200",
+      "name": "LEAUDIO_SCAN_BROADCAST_SOURCE",
+      "direction": "write",
+      "payload": "mode:u8",
+      "values": {
+        "0": "Stop searching",
+        "3": "Search"
+      },
+      "reply": "5B status; 5D status, address_type:u8, source_reference[6], advertising_sid:u8, two bytes skipped by UI, AD records",
+      "models": [
+        "EAH-AZ100",
+        "EAH-A1000"
+      ],
+      "screen": "Auracast",
+      "evidence": "MmiStageLeaudioScanSource; AirohaMmiMgr indication dispatch; AuracastFragmentZui event handlers",
+      "status": "read",
+      "controls": [
+        "Search"
+      ]
+    },
+    {
+      "id": "0x2201",
+      "name": "LEAUDIO_SELECT_BROADCAST_SOURCE",
+      "direction": "write",
+      "payload": "source_reference[6], address_type:u8, advertising_sid:u8",
+      "values": {},
+      "reply": "5B status; 5D status, subgroup_count:u8, variable subgroup records",
+      "models": [
+        "EAH-AZ100",
+        "EAH-A1000"
+      ],
+      "screen": "Auracast",
+      "evidence": "MmiStageLeaudioSelectSource; AirohaMmiMgr indication dispatch; AuracastFragmentZui event handlers",
+      "status": "read",
+      "controls": [
+        "Nearby broadcasts"
+      ]
+    },
+    {
+      "id": "0x2202",
+      "name": "LEAUDIO_PLAY_BIS",
+      "direction": "write",
+      "payload": "subgroup:u8",
+      "values": {},
+      "reply": "5B status; 5D status:u8, subgroup:u8",
+      "models": [
+        "EAH-AZ100",
+        "EAH-A1000"
+      ],
+      "screen": "Auracast",
+      "evidence": "MmiStageLeaudioPlayBis; AirohaMmiMgr indication dispatch; AuracastFragmentZui event handlers",
+      "status": "read",
+      "controls": [
+        "Nearby broadcasts"
+      ]
+    },
+    {
+      "id": "0x2203",
+      "name": "LEAUDIO_STOP_BIS",
+      "direction": "write",
+      "payload": "empty",
+      "values": {},
+      "reply": "5B status; 5D status:u8",
+      "models": [
+        "EAH-AZ100",
+        "EAH-A1000"
+      ],
+      "screen": "Auracast",
+      "evidence": "MmiStageLeaudioStopBis; AirohaMmiMgr indication dispatch; AuracastFragmentZui event handlers",
+      "status": "read",
+      "controls": [
+        "Nearby broadcasts"
+      ]
+    },
+    {
+      "id": "0x2204",
+      "name": "LEAUDIO_CLEAR_BIS_SESSION",
+      "direction": "write",
+      "payload": "empty",
+      "values": {},
+      "reply": "5B or 5D status:u8; clears the BIS receive session",
+      "models": [
+        "EAH-AZ100",
+        "EAH-A1000"
+      ],
+      "screen": "Auracast",
+      "evidence": "MmiStageLeaudioBisReset; AirohaMmiMgr indication dispatch; AuracastFragmentZui event handlers",
+      "status": "read",
+      "never_send": false,
+      "note": "Only terminates the current broadcast receive workflow.",
+      "controls": [
+        "Nearby broadcasts"
+      ]
+    },
+    {
+      "id": "0x2208",
+      "name": "LEAUDIO_GET_BIS_STATE",
+      "direction": "read",
+      "payload": "empty",
+      "values": {},
+      "reply": "5B status:u8, state:u8 (0 idle, 1 scanning, 2 selecting, 3 receiving)",
+      "models": [
+        "EAH-AZ100",
+        "EAH-A1000"
+      ],
+      "screen": "Auracast",
+      "evidence": "MmiStageLeaudioGetBisState; AirohaMmiMgr indication dispatch; AuracastFragmentZui event handlers",
+      "status": "read",
+      "controls": [
+        "Nearby broadcasts",
+        "Search"
+      ]
+    },
+    {
+      "id": "0x2209",
+      "name": "LEAUDIO_SET_BROADCAST_CODE",
+      "direction": "write",
+      "payload": "16 bytes. Nonempty user input by AuracastPasswordFragmentZui. Stage copies encoded bytes up to 16 with zero padding, counting Java string code units for the copy length.",
+      "values": {},
+      "reply": "5D encryption flag:u8 (1 encrypted); 5B result status",
+      "models": [
+        "EAH-AZ100",
+        "EAH-A1000"
+      ],
+      "screen": "Auracast",
+      "evidence": "MmiStageLeaudioSetCode; AirohaMmiMgr indication dispatch; AuracastFragmentZui event handlers",
+      "status": "read",
+      "controls": [
+        "Nearby broadcasts"
+      ],
+      "note": "The stage length calculation and UTF-8 byte length can disagree for non-ASCII input. No real user input is included here."
+    },
+    {
+      "id": "0x220A",
+      "name": "LEAUDIO_METADATA",
+      "direction": "notification",
+      "payload": "firmware indication",
+      "values": {},
+      "reply": "SDK metadata ID. No handling found in the Panasonic Auracast screen.",
+      "models": [
+        "EAH-AZ100",
+        "EAH-A1000"
+      ],
+      "screen": "SDK",
+      "evidence": "RaceId RACE_LEAUDIO_METADATA; AuracastFragmentZui receive callbacks",
+      "status": "read",
+      "unused_reason": "No Panasonic consumer found for this metadata ID."
+    },
+    {
+      "id": "0x2C01",
+      "name": "FIND_ME",
+      "direction": "write",
+      "payload": "blink:u8, ring:u8, side:u8 (0 left, 1 right, 2 both)",
+      "values": {},
+      "reply": "status",
+      "models": [
+        "EAH-AZ70W",
+        "EAH-AZ60",
+        "EAH-AZ40",
+        "EAH-AZ80",
+        "EAH-AZ60M2",
+        "EAH-AZ40M2",
+        "EAH-AZ100"
+      ],
+      "screen": "Find headphones",
+      "evidence": "FindMe workflow and Airoha find-by-RACE stage",
+      "status": "read",
+      "controls": [
+        "Find headphones"
+      ]
+    }
+  ]
+}

@@ -1,584 +1,676 @@
 {
-  "source": "Audio Connect 5.0.1, RaceIdPana in com.airoha.libbase.RaceCommand.constant. IDs are decimal. Identifiers are transcribed from the SDK table. A declaration alone does not confirm firmware support.",
+  "_about": "The command numbers of Technics Audio Connect 5.0.1: Panasonic customer RACE IDs as com.airoha.libbase.RaceCommand.constant.RaceIdPana declares them (decimal), and the Airoha IDs the app also sends for Auracast and finding. The build makes TechnicsCommand from this file (generateTechnicsModels). GapAuditTest checks that each is used by Technics' code or explained in data/unused_ids.json.",
   "commands": [
     {
-      "id": 0,
-      "name": "GET_MODEL_ID",
-      "pairfree": "implemented"
+      "id": "GET_MODEL_ID",
+      "command": 0,
+      "source": "vendor_app",
+      "what": "Model ID, revision and capability bytes"
     },
     {
-      "id": 1,
-      "name": "SET_MODEL_ID",
-      "pairfree": "catalogued",
-      "reason": "Factory model provisioning."
+      "id": "SET_MODEL_ID",
+      "command": 1,
+      "source": "vendor_app"
     },
     {
-      "id": 2,
-      "name": "GET_COLOR",
-      "pairfree": "catalogued",
-      "reason": "Physical product color metadata."
+      "id": "GET_COLOR",
+      "command": 2,
+      "source": "vendor_app",
+      "what": "Body colour (read on the AZ100 and A1000)"
     },
     {
-      "id": 3,
-      "name": "SET_COLOR",
-      "pairfree": "catalogued",
-      "reason": "Factory product color provisioning."
+      "id": "SET_COLOR",
+      "command": 3,
+      "source": "vendor_app"
     },
     {
-      "id": 4,
-      "name": "GET_LANG",
-      "pairfree": "implemented"
+      "id": "GET_LANG",
+      "command": 4,
+      "source": "vendor_app",
+      "what": "Voice guidance language"
     },
     {
-      "id": 5,
-      "name": "SET_LANG",
-      "pairfree": "implemented"
+      "id": "SET_LANG",
+      "command": 5,
+      "source": "vendor_app",
+      "what": "Set the language (first generation only; later ones download a voice package)"
     },
     {
-      "id": 6,
-      "name": "GET_AUTO_PWROFF",
-      "pairfree": "implemented"
+      "id": "GET_AUTO_PWROFF",
+      "command": 6,
+      "source": "vendor_app",
+      "what": "Auto power off"
     },
     {
-      "id": 7,
-      "name": "SET_AUTO_PWROFF",
-      "pairfree": "implemented"
+      "id": "SET_AUTO_PWROFF",
+      "command": 7,
+      "source": "vendor_app",
+      "what": "Set auto power off"
     },
     {
-      "id": 8,
-      "name": "GET_ASSISTANT",
-      "pairfree": "implemented"
+      "id": "GET_ASSISTANT",
+      "command": 8,
+      "source": "vendor_app",
+      "what": "Voice assistant"
     },
     {
-      "id": 9,
-      "name": "SET_ASSISTANT",
-      "pairfree": "implemented"
+      "id": "SET_ASSISTANT",
+      "command": 9,
+      "source": "vendor_app",
+      "what": "Set the voice assistant"
     },
     {
-      "id": 10,
-      "name": "GET_OUTSIDE_CTRL",
-      "pairfree": "implemented"
+      "id": "GET_OUTSIDE_CTRL",
+      "command": 10,
+      "source": "vendor_app",
+      "what": "Noise control mode and levels"
     },
     {
-      "id": 11,
-      "name": "SET_OUTSIDE_CTRL",
-      "pairfree": "implemented"
+      "id": "SET_OUTSIDE_CTRL",
+      "command": 11,
+      "source": "vendor_app",
+      "what": "Set noise control mode and levels"
     },
     {
-      "id": 12,
-      "name": "GET_SOUND_MODE",
-      "pairfree": "catalogued",
-      "reason": "The sound screen reads bank module 0 instead."
+      "id": "GET_SOUND_MODE",
+      "command": 12,
+      "source": "vendor_app"
     },
     {
-      "id": 13,
-      "name": "SET_SOUND_MODE",
-      "pairfree": "catalogued",
-      "reason": "The sound screen selects the Airoha PEQ bank instead."
+      "id": "SET_SOUND_MODE",
+      "command": 13,
+      "source": "vendor_app"
     },
     {
-      "id": 16,
-      "name": "GET_A2DP_OPTION",
-      "pairfree": "implemented"
+      "id": "GET_A2DP_OPTION",
+      "command": 16,
+      "source": "vendor_app",
+      "what": "Connection mode and LDAC"
     },
     {
-      "id": 17,
-      "name": "SET_A2DP_OPTION",
-      "pairfree": "implemented"
+      "id": "SET_A2DP_OPTION",
+      "command": 17,
+      "source": "vendor_app",
+      "what": "Set connection mode and LDAC"
     },
     {
-      "id": 18,
-      "name": "GET_CODEC_INFO",
-      "pairfree": "implemented"
+      "id": "GET_CODEC_INFO",
+      "command": 18,
+      "source": "vendor_app",
+      "what": "Codec in use"
     },
     {
-      "id": 19,
-      "name": "GET_LED_FLASH",
-      "pairfree": "implemented"
+      "id": "GET_LED_FLASH",
+      "command": 19,
+      "source": "vendor_app",
+      "what": "Bluetooth LED blinking"
     },
     {
-      "id": 20,
-      "name": "SET_LED_FLASH",
-      "pairfree": "implemented"
+      "id": "SET_LED_FLASH",
+      "command": 20,
+      "source": "vendor_app",
+      "what": "Set LED blinking"
     },
     {
-      "id": 21,
-      "name": "GET_OUTSIDE_TOGGLE",
-      "pairfree": "implemented"
+      "id": "GET_OUTSIDE_TOGGLE",
+      "command": 21,
+      "source": "vendor_app",
+      "what": "Modes in the touch cycle"
     },
     {
-      "id": 22,
-      "name": "SET_OUTSIDE_TOGGLE",
-      "pairfree": "implemented"
+      "id": "SET_OUTSIDE_TOGGLE",
+      "command": 22,
+      "source": "vendor_app",
+      "what": "Set the modes in the touch cycle"
     },
     {
-      "id": 23,
-      "name": "GET_KEY_ENABLE",
-      "pairfree": "implemented"
+      "id": "GET_KEY_ENABLE",
+      "command": 23,
+      "source": "vendor_app",
+      "what": "Touch sensor on or off"
     },
     {
-      "id": 24,
-      "name": "SET_KEY_ENABLE",
-      "pairfree": "implemented"
+      "id": "SET_KEY_ENABLE",
+      "command": 24,
+      "source": "vendor_app",
+      "what": "Set the touch sensor"
     },
     {
-      "id": 25,
-      "name": "GET_KEYMAP",
-      "pairfree": "implemented"
+      "id": "GET_KEYMAP",
+      "command": 25,
+      "source": "vendor_app",
+      "what": "Touch or button assignments of one side"
     },
     {
-      "id": 26,
-      "name": "SET_KEYMAP",
-      "pairfree": "implemented"
+      "id": "SET_KEYMAP",
+      "command": 26,
+      "source": "vendor_app",
+      "what": "Set the assignments of one side"
     },
     {
-      "id": 27,
-      "name": "INIT_KEYMAP",
-      "pairfree": "deferred",
-      "reason": "Resets the stored gesture table. Individual per-context assignments use command 26."
+      "id": "INIT_KEYMAP",
+      "command": 27,
+      "source": "vendor_app",
+      "what": "Restore one side of the assignments to the factory ones"
     },
     {
-      "id": 32,
-      "name": "FINDME_ALARM",
-      "pairfree": "catalogued",
-      "reason": "Legacy SDK alarm declaration. Current UI uses the parameterized Airoha 2C01 path."
+      "id": "FINDME_ALARM",
+      "command": 32,
+      "source": "vendor_app"
     },
     {
-      "id": 33,
-      "name": "GET_AMBIENT_MODE",
-      "pairfree": "implemented"
+      "id": "GET_AMBIENT_MODE",
+      "command": 33,
+      "source": "vendor_app",
+      "what": "Ambient sound style"
     },
     {
-      "id": 34,
-      "name": "SET_AMBIENT_MODE",
-      "pairfree": "implemented"
+      "id": "SET_AMBIENT_MODE",
+      "command": 34,
+      "source": "vendor_app",
+      "what": "Set the ambient sound style"
     },
     {
-      "id": 35,
-      "name": "GET_WEARING_DETECTION",
-      "pairfree": "implemented"
+      "id": "GET_WEARING_DETECTION",
+      "command": 35,
+      "source": "vendor_app",
+      "what": "Wearing detection (A800)"
     },
     {
-      "id": 36,
-      "name": "SET_WEARING_DETECTION",
-      "pairfree": "implemented"
+      "id": "SET_WEARING_DETECTION",
+      "command": 36,
+      "source": "vendor_app",
+      "what": "Set wearing detection (A800)"
     },
     {
-      "id": 37,
-      "name": "GET_LANG_REV",
-      "pairfree": "catalogued",
-      "reason": "Language package revision metadata."
+      "id": "GET_LANG_REV",
+      "command": 37,
+      "source": "vendor_app"
     },
     {
-      "id": 38,
-      "name": "GET_VTRIGGER_LANG",
-      "pairfree": "catalogued",
-      "reason": "Assistant trigger language metadata."
+      "id": "GET_VTRIGGER_LANG",
+      "command": 38,
+      "source": "vendor_app",
+      "what": "Alexa wake word on or off"
     },
     {
-      "id": 39,
-      "name": "SET_VTRIGGER_LANG",
-      "pairfree": "catalogued",
-      "reason": "Assistant trigger language provisioning."
+      "id": "SET_VTRIGGER_LANG",
+      "command": 39,
+      "source": "vendor_app",
+      "what": "Set the Alexa wake word"
     },
     {
-      "id": 40,
-      "name": "GET_VTRIGGER_LANGREV",
-      "pairfree": "catalogued",
-      "reason": "Assistant trigger language package revision."
+      "id": "GET_VTRIGGER_LANGREV",
+      "command": 40,
+      "source": "vendor_app"
     },
     {
-      "id": 41,
-      "name": "ERASE_LOG",
-      "pairfree": "catalogued",
-      "reason": "Diagnostic log erasure."
+      "id": "ERASE_LOG",
+      "command": 41,
+      "source": "vendor_app"
     },
     {
-      "id": 42,
-      "name": "GET_LOGOUTPUT_PATH",
-      "pairfree": "catalogued",
-      "reason": "Diagnostic log routing."
+      "id": "GET_LOGOUTPUT_PATH",
+      "command": 42,
+      "source": "vendor_app"
     },
     {
-      "id": 43,
-      "name": "SET_LOGOUTPUT_PATH",
-      "pairfree": "catalogued",
-      "reason": "Diagnostic log routing."
+      "id": "SET_LOGOUTPUT_PATH",
+      "command": 43,
+      "source": "vendor_app"
     },
     {
-      "id": 44,
-      "name": "GET_SENSORINFO",
-      "pairfree": "catalogued",
-      "reason": "Diagnostic sensor data."
+      "id": "GET_SENSORINFO",
+      "command": 44,
+      "source": "vendor_app"
     },
     {
-      "id": 45,
-      "name": "SET_JUSTMYVOICE",
-      "pairfree": "implemented"
+      "id": "SET_JUSTMYVOICE",
+      "command": 45,
+      "source": "vendor_app",
+      "what": "Set JustMyVoice"
     },
     {
-      "id": 46,
-      "name": "GET_JUSTMYVOICE",
-      "pairfree": "implemented"
+      "id": "GET_JUSTMYVOICE",
+      "command": 46,
+      "source": "vendor_app",
+      "what": "JustMyVoice"
     },
     {
-      "id": 47,
-      "name": "START_JUSTMYVOICE",
-      "pairfree": "deferred",
-      "reason": "JustMyVoice measurement workflow."
+      "id": "START_JUSTMYVOICE",
+      "command": 47,
+      "source": "vendor_app"
     },
     {
-      "id": 48,
-      "name": "FIX_OUTSIDECTRL",
-      "pairfree": "implemented"
+      "id": "FIX_OUTSIDECTRL",
+      "command": 48,
+      "source": "vendor_app",
+      "what": "Keep the noise control change"
     },
     {
-      "id": 50,
-      "name": "GET_MULTI_POINT",
-      "pairfree": "implemented"
+      "id": "GET_MULTI_POINT",
+      "command": 50,
+      "source": "vendor_app",
+      "what": "Multipoint count"
     },
     {
-      "id": 51,
-      "name": "SET_MULTI_POINT",
-      "pairfree": "implemented"
+      "id": "SET_MULTI_POINT",
+      "command": 51,
+      "source": "vendor_app",
+      "what": "Set the multipoint count"
     },
     {
-      "id": 52,
-      "name": "GET_NOISE_REDUCTION",
-      "pairfree": "implemented"
+      "id": "GET_NOISE_REDUCTION",
+      "command": 52,
+      "source": "vendor_app",
+      "what": "Call noise suppression"
     },
     {
-      "id": 53,
-      "name": "SET_NOISE_REDUCTION",
-      "pairfree": "implemented"
+      "id": "SET_NOISE_REDUCTION",
+      "command": 53,
+      "source": "vendor_app",
+      "what": "Set call noise suppression"
     },
     {
-      "id": 54,
-      "name": "GET_BT_INFO",
-      "pairfree": "catalogued",
-      "reason": "Bluetooth internal information."
+      "id": "GET_BT_INFO",
+      "command": 54,
+      "source": "vendor_app"
     },
     {
-      "id": 55,
-      "name": "GET_QUALITYINFO",
-      "pairfree": "catalogued",
-      "reason": "Quality and diagnostic transport information."
+      "id": "GET_QUALITYINFO",
+      "command": 55,
+      "source": "vendor_app"
     },
     {
-      "id": 56,
-      "name": "GET_NOISE_CANCELING_ADJUST",
-      "pairfree": "implemented"
+      "id": "GET_NOISE_CANCELING_ADJUST",
+      "command": 56,
+      "source": "vendor_app",
+      "what": "Noise cancelling optimization offset"
     },
     {
-      "id": 57,
-      "name": "SET_NOISE_CANCELING_ADJUST",
-      "pairfree": "implemented"
+      "id": "SET_NOISE_CANCELING_ADJUST",
+      "command": 57,
+      "source": "vendor_app",
+      "what": "Set the optimization offset"
     },
     {
-      "id": 58,
-      "name": "GET_MUSICVIDEO_BUFFER",
-      "pairfree": "implemented"
+      "id": "GET_MUSICVIDEO_BUFFER",
+      "command": 58,
+      "source": "vendor_app",
+      "what": "Audio delay"
     },
     {
-      "id": 59,
-      "name": "SET_MUSICVIDEO_BUFFER",
-      "pairfree": "implemented"
+      "id": "SET_MUSICVIDEO_BUFFER",
+      "command": 59,
+      "source": "vendor_app",
+      "what": "Set the audio delay"
     },
     {
-      "id": 64,
-      "name": "GET_CRADLE_BATTERY",
-      "pairfree": "implemented"
+      "id": "GET_CRADLE_BATTERY",
+      "command": 64,
+      "source": "vendor_app",
+      "what": "Charging case battery"
     },
     {
-      "id": 65,
-      "name": "REQUEST_INITIALIZE",
-      "pairfree": "deferred",
-      "reason": "Factory reset."
+      "id": "REQUEST_INITIALIZE",
+      "command": 65,
+      "source": "vendor_app"
     },
     {
-      "id": 66,
-      "name": "REQ_POWEROFF",
-      "pairfree": "deferred",
-      "reason": "Immediate power-off."
+      "id": "REQ_POWEROFF",
+      "command": 66,
+      "source": "vendor_app"
     },
     {
-      "id": 67,
-      "name": "GET_VP_SETTINGS",
-      "pairfree": "implemented"
+      "id": "GET_VP_SETTINGS",
+      "command": 67,
+      "source": "vendor_app",
+      "what": "Voice guidance volume, announcements and connected devices"
     },
     {
-      "id": 68,
-      "name": "SET_VP_VOLUME",
-      "pairfree": "implemented"
+      "id": "SET_VP_VOLUME",
+      "command": 68,
+      "source": "vendor_app",
+      "what": "Set the guidance volume"
     },
     {
-      "id": 69,
-      "name": "SET_VP_OUTSIDE_CTRL",
-      "pairfree": "implemented"
+      "id": "SET_VP_OUTSIDE_CTRL",
+      "command": 69,
+      "source": "vendor_app",
+      "what": "Set the mode announcement"
     },
     {
-      "id": 70,
-      "name": "SET_VP_CONNECTED",
-      "pairfree": "implemented"
+      "id": "SET_VP_CONNECTED",
+      "command": 70,
+      "source": "vendor_app",
+      "what": "Set a connected device announcement"
     },
     {
-      "id": 71,
-      "name": "REQUEST_VP_PLAY",
-      "pairfree": "implemented"
+      "id": "REQUEST_VP_PLAY",
+      "command": 71,
+      "source": "vendor_app",
+      "what": "Preview the guidance"
     },
     {
-      "id": 72,
-      "name": "FIX_VP_SETTINGS",
-      "pairfree": "implemented"
+      "id": "FIX_VP_SETTINGS",
+      "command": 72,
+      "source": "vendor_app",
+      "what": "Keep the guidance changes"
     },
     {
-      "id": 73,
-      "name": "GET_CONNECTED_DEVICES",
-      "pairfree": "implemented"
+      "id": "GET_CONNECTED_DEVICES",
+      "command": 73,
+      "source": "vendor_app",
+      "what": "Names of the connected devices"
     },
     {
-      "id": 74,
-      "name": "GET_DEMO_MODE",
-      "pairfree": "catalogued",
-      "reason": "Retail demo state."
+      "id": "GET_DEMO_MODE",
+      "command": 74,
+      "source": "vendor_app"
     },
     {
-      "id": 75,
-      "name": "SET_DEMO_MODE",
-      "pairfree": "catalogued",
-      "reason": "Retail demo configuration."
+      "id": "SET_DEMO_MODE",
+      "command": 75,
+      "source": "vendor_app"
     },
     {
-      "id": 76,
-      "name": "GET_USAGE_TIME",
-      "pairfree": "catalogued",
-      "reason": "Accumulated usage counter."
+      "id": "GET_USAGE_TIME",
+      "command": 76,
+      "source": "vendor_app"
     },
     {
-      "id": 77,
-      "name": "GET_WEARING_DETECTION3",
-      "pairfree": "implemented"
+      "id": "GET_WEARING_DETECTION3",
+      "command": 77,
+      "source": "vendor_app",
+      "what": "Wearing detection (AZ80 and later)"
     },
     {
-      "id": 78,
-      "name": "SET_WEARING_DETECTION3",
-      "pairfree": "implemented"
+      "id": "SET_WEARING_DETECTION3",
+      "command": 78,
+      "source": "vendor_app",
+      "what": "Set wearing detection (AZ80 and later)"
     },
     {
-      "id": 79,
-      "name": "START_WEARING_TEST",
-      "pairfree": "implemented"
+      "id": "START_WEARING_TEST",
+      "command": 79,
+      "source": "vendor_app",
+      "what": "Start the ear tip fit test"
     },
     {
-      "id": 80,
-      "name": "STOP_WEARING_TEST",
-      "pairfree": "implemented"
+      "id": "STOP_WEARING_TEST",
+      "command": 80,
+      "source": "vendor_app",
+      "what": "Stop the fit test"
     },
     {
-      "id": 81,
-      "name": "MEASURE_WEARING_TEST",
-      "pairfree": "implemented"
+      "id": "MEASURE_WEARING_TEST",
+      "command": 81,
+      "source": "vendor_app",
+      "what": "Measure the fit"
     },
     {
-      "id": 82,
-      "name": "DURING_WEARING_TEST",
-      "pairfree": "deferred",
-      "reason": "Keep ear tip measurement active."
+      "id": "DURING_WEARING_TEST",
+      "command": 82,
+      "source": "vendor_app"
     },
     {
-      "id": 83,
-      "name": "GET_CHARGE_ERROR",
-      "pairfree": "catalogued",
-      "reason": "Charging error state."
+      "id": "GET_CHARGE_ERROR",
+      "command": 83,
+      "source": "vendor_app",
+      "what": "Charging failures of one side"
     },
     {
-      "id": 84,
-      "name": "CLEAR_CHARGE_ERROR",
-      "pairfree": "catalogued",
-      "reason": "Clear charging error history."
+      "id": "CLEAR_CHARGE_ERROR",
+      "command": 84,
+      "source": "vendor_app",
+      "what": "Clear the charging failure history of one side"
     },
     {
-      "id": 85,
-      "name": "GET_SWITCH_WHILE_PLAYING",
-      "pairfree": "implemented"
+      "id": "GET_SWITCH_WHILE_PLAYING",
+      "command": 85,
+      "source": "vendor_app",
+      "what": "Switch devices while playing"
     },
     {
-      "id": 86,
-      "name": "SET_SWITCH_WHILE_PLAYING",
-      "pairfree": "implemented"
+      "id": "SET_SWITCH_WHILE_PLAYING",
+      "command": 86,
+      "source": "vendor_app",
+      "what": "Set switching while playing"
     },
     {
-      "id": 87,
-      "name": "GET_RINGTONE_WHILE_TALKING",
-      "pairfree": "implemented"
+      "id": "GET_RINGTONE_WHILE_TALKING",
+      "command": 87,
+      "source": "vendor_app",
+      "what": "Ringtone while talking"
     },
     {
-      "id": 88,
-      "name": "SET_RINGTONE_WHILE_TALKING",
-      "pairfree": "implemented"
+      "id": "SET_RINGTONE_WHILE_TALKING",
+      "command": 88,
+      "source": "vendor_app",
+      "what": "Set the ringtone while talking"
     },
     {
-      "id": 89,
-      "name": "GET_LE_AUDIO",
-      "pairfree": "implemented"
+      "id": "GET_LE_AUDIO",
+      "command": 89,
+      "source": "vendor_app",
+      "what": "LE Audio setting"
     },
     {
-      "id": 90,
-      "name": "SET_LE_AUDIO",
-      "pairfree": "implemented"
+      "id": "SET_LE_AUDIO",
+      "command": 90,
+      "source": "vendor_app",
+      "what": "Set LE Audio"
     },
     {
-      "id": 91,
-      "name": "GET_STATUS",
-      "pairfree": "catalogued",
-      "reason": "Device role, charging and wearing status aggregated by the vendor."
+      "id": "GET_STATUS",
+      "command": 91,
+      "source": "vendor_app"
     },
     {
-      "id": 92,
-      "name": "GET_SAFE_MAX_VOL",
-      "pairfree": "implemented"
+      "id": "GET_SAFE_MAX_VOL",
+      "command": 92,
+      "source": "vendor_app",
+      "what": "Maximum volume for touch and hold"
     },
     {
-      "id": 93,
-      "name": "SET_SAFE_MAX_VOL",
-      "pairfree": "implemented"
+      "id": "SET_SAFE_MAX_VOL",
+      "command": 93,
+      "source": "vendor_app",
+      "what": "Set the maximum volume"
     },
     {
-      "id": 94,
-      "name": "GET_BOARD_FOR_MESH",
-      "pairfree": "catalogued",
-      "reason": "Board information for manufacturing."
+      "id": "GET_BOARD_FOR_MESH",
+      "command": 94,
+      "source": "vendor_app"
     },
     {
-      "id": 95,
-      "name": "GET_MESH_TYPE",
-      "pairfree": "catalogued",
-      "reason": "Assembly mesh information."
+      "id": "GET_MESH_TYPE",
+      "command": 95,
+      "source": "vendor_app"
     },
     {
-      "id": 97,
-      "name": "GET_CRADLE_VERSION",
-      "pairfree": "implemented"
+      "id": "GET_CRADLE_VERSION",
+      "command": 97,
+      "source": "vendor_app",
+      "what": "Charging case firmware (an item of the bulk read)"
     },
     {
-      "id": 98,
-      "name": "SET_USAGE_GUIDE",
-      "pairfree": "catalogued",
-      "reason": "Vendor setup guide sharing state."
+      "id": "SET_USAGE_GUIDE",
+      "command": 98,
+      "source": "vendor_app",
+      "what": "A recommended setting (sets several things at once)"
     },
     {
-      "id": 99,
-      "name": "GET_SPATIAL_AUDIO",
-      "pairfree": "implemented"
+      "id": "GET_SPATIAL_AUDIO",
+      "command": 99,
+      "source": "vendor_app",
+      "what": "Spatial audio and head tracking"
     },
     {
-      "id": 100,
-      "name": "SET_SPATIAL_AUDIO",
-      "pairfree": "implemented"
+      "id": "SET_SPATIAL_AUDIO",
+      "command": 100,
+      "source": "vendor_app",
+      "what": "Set spatial audio and head tracking"
     },
     {
-      "id": 101,
-      "name": "SET_DOLBY_DEVICE",
-      "pairfree": "deferred",
-      "reason": "Spatial audio host registration. Separate from spatial enable and tracking."
+      "id": "SET_DOLBY_DEVICE",
+      "command": 101,
+      "source": "vendor_app"
     },
     {
-      "id": 102,
-      "name": "GET_DOLBY_PLAY_COUNT",
-      "pairfree": "catalogued",
-      "reason": "Spatial audio playback counter."
+      "id": "GET_DOLBY_PLAY_COUNT",
+      "command": 102,
+      "source": "vendor_app"
     },
     {
-      "id": 103,
-      "name": "GET_ADAPTIVE_ANC",
-      "pairfree": "implemented"
+      "id": "GET_ADAPTIVE_ANC",
+      "command": 103,
+      "source": "vendor_app",
+      "what": "Adaptive noise cancelling"
     },
     {
-      "id": 104,
-      "name": "SET_ADAPTIVE_ANC",
-      "pairfree": "implemented"
+      "id": "SET_ADAPTIVE_ANC",
+      "command": 104,
+      "source": "vendor_app",
+      "what": "Set adaptive noise cancelling"
     },
     {
-      "id": 105,
-      "name": "GET_VP_SETTINGS2",
-      "pairfree": "implemented"
+      "id": "GET_VP_SETTINGS2",
+      "command": 105,
+      "source": "vendor_app",
+      "what": "Low battery announcement (an item of the bulk read)"
     },
     {
-      "id": 106,
-      "name": "SET_VP_BATTERY_LOW",
-      "pairfree": "implemented"
+      "id": "SET_VP_BATTERY_LOW",
+      "command": 106,
+      "source": "vendor_app",
+      "what": "Set the low battery announcement"
     },
     {
-      "id": 107,
-      "name": "SET_PAIRING_STATUS",
-      "pairfree": "deferred",
-      "reason": "Pairing status mutation."
+      "id": "SET_PAIRING_STATUS",
+      "command": 107,
+      "source": "vendor_app",
+      "what": "Start or stop pairing with another device"
     },
     {
-      "id": 108,
-      "name": "GET_REGISTERED_DEVICE",
-      "pairfree": "implemented"
+      "id": "GET_REGISTERED_DEVICE",
+      "command": 108,
+      "source": "vendor_app",
+      "what": "Registered devices"
     },
     {
-      "id": 109,
-      "name": "REQ_DEVICE_STATUS",
-      "pairfree": "implemented"
+      "id": "REQ_DEVICE_STATUS",
+      "command": 109,
+      "source": "vendor_app",
+      "what": "Connect or disconnect a registered device"
     },
     {
-      "id": 110,
-      "name": "GET_VOLUME_BALANCE",
-      "pairfree": "implemented"
+      "id": "GET_VOLUME_BALANCE",
+      "command": 110,
+      "source": "vendor_app",
+      "what": "Left and right volume balance"
     },
     {
-      "id": 111,
-      "name": "SET_VOLUME_BALANCE",
-      "pairfree": "implemented"
+      "id": "SET_VOLUME_BALANCE",
+      "command": 111,
+      "source": "vendor_app",
+      "what": "Set the balance"
     },
     {
-      "id": 112,
-      "name": "FIX_VOLUME_BALANCE",
-      "pairfree": "implemented"
+      "id": "FIX_VOLUME_BALANCE",
+      "command": 112,
+      "source": "vendor_app",
+      "what": "Keep the balance"
     },
     {
-      "id": 113,
-      "name": "GET_MUSIC_LOG_INFO",
-      "pairfree": "catalogued",
-      "reason": "Playback history."
+      "id": "GET_MUSIC_LOG_INFO",
+      "command": 113,
+      "source": "vendor_app"
     },
     {
-      "id": 114,
-      "name": "GET_CALL_LOG_INFO",
-      "pairfree": "catalogued",
-      "reason": "Call history."
+      "id": "GET_CALL_LOG_INFO",
+      "command": 114,
+      "source": "vendor_app"
     },
     {
-      "id": 115,
-      "name": "GET_LOG_INFO",
-      "pairfree": "catalogued",
-      "reason": "Diagnostic log information."
+      "id": "GET_LOG_INFO",
+      "command": 115,
+      "source": "vendor_app"
     },
     {
-      "id": 116,
-      "name": "GET_LEAKAGE_PREVENTION",
-      "pairfree": "catalogued",
-      "reason": "Declared in the SDK. The APK model helper returns false for leakage prevention."
+      "id": "GET_LEAKAGE_PREVENTION",
+      "command": 116,
+      "source": "vendor_app"
     },
     {
-      "id": 117,
-      "name": "SET_LEAKAGE_PREVENTION",
-      "pairfree": "catalogued",
-      "reason": "Declared in the SDK. The APK model helper returns false for leakage prevention."
+      "id": "SET_LEAKAGE_PREVENTION",
+      "command": 117,
+      "source": "vendor_app"
     },
     {
-      "id": 118,
-      "name": "GET_NC_BUTTON_COUNT",
-      "pairfree": "catalogued",
-      "reason": "NC button diagnostic counter."
+      "id": "GET_NC_BUTTON_COUNT",
+      "command": 118,
+      "source": "vendor_app"
     },
     {
-      "id": 240,
-      "name": "GET_ALL_DATA",
-      "pairfree": "implemented"
+      "id": "GET_ALL_DATA",
+      "command": 240,
+      "source": "vendor_app",
+      "what": "Bulk read"
+    },
+    {
+      "id": "LEAUDIO_SCAN_BROADCAST_SOURCE",
+      "command": 8704,
+      "source": "vendor_app",
+      "what": "Start or stop looking for Auracast broadcasts"
+    },
+    {
+      "id": "LEAUDIO_SELECT_BROADCAST_SOURCE",
+      "command": 8705,
+      "source": "vendor_app",
+      "what": "Choose a broadcast"
+    },
+    {
+      "id": "LEAUDIO_PLAY_BIS",
+      "command": 8706,
+      "source": "vendor_app",
+      "what": "Play a sub-group of the broadcast"
+    },
+    {
+      "id": "LEAUDIO_STOP_BIS",
+      "command": 8707,
+      "source": "vendor_app",
+      "what": "Stop receiving"
+    },
+    {
+      "id": "LEAUDIO_CLEAR_BIS_SESSION",
+      "command": 8708,
+      "source": "vendor_app",
+      "what": "End the broadcast session (not a reset of the headphones)"
+    },
+    {
+      "id": "LEAUDIO_GET_BIS_STATE",
+      "command": 8712,
+      "source": "vendor_app",
+      "what": "What the headphones receive"
+    },
+    {
+      "id": "LEAUDIO_SET_BROADCAST_CODE",
+      "command": 8713,
+      "source": "vendor_app",
+      "what": "The broadcast code the user typed"
+    },
+    {
+      "id": "LEAUDIO_METADATA",
+      "command": 8714,
+      "source": "vendor_app",
+      "what": "Broadcast metadata"
+    },
+    {
+      "id": "FIND_ME",
+      "command": 11265,
+      "source": "vendor_app",
+      "what": "Sound and blink to find the earbuds"
     }
   ]
 }

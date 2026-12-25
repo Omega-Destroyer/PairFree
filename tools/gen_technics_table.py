@@ -21,13 +21,10 @@ def summary():
 def table():
     rows = []
     for row in products():
-        controls = ["Ambient sound", "EQ presets", "battery and firmware"]
+        controls = ["ambient sound", "EQ presets and custom curves", "battery and firmware", "settings as reported"]
         if row["anc"]:
             controls.insert(0, "noise cancellation")
-        controls.append("custom EQ with device save")
         status = "Hardware tested" if row["hardware_test"] else "Awaiting hardware test"
-        if row.get("virtual_test") and not row["hardware_test"]:
-            status = "Virtual Android test"
         cells = (row["name"], "Earbuds" if row["form"] == "EARBUDS" else "Headphones",
                  ", ".join(controls), status)
         rows.append("<tr>" + "".join(f"<td>{escape(cell)}</td>" for cell in cells) + "</tr>")

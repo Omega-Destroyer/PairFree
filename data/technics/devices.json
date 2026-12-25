@@ -1,5 +1,5 @@
 {
-  "_about": "Retail families and regional model IDs from Audio Connect 5.0.1 Constants and DeviceMmiConstants. One Airoha RACE protocol with five generations.",
+  "_about": "The nine products of Technics Audio Connect 5.0.1 (Constants, DeviceMmiConstants) with the regional model IDs command 0 returns. One Airoha RACE protocol in five generations; what each model offers is in TechnicsProduct. None tried with PairFree.",
   "products": [
     {
       "name": "EAH-AZ70W",
@@ -89,8 +89,7 @@
         "EAH-AZ80E",
         "EAH-AZ80G",
         "EAH-AZ80P"
-      ],
-      "virtual_test": true
+      ]
     },
     {
       "name": "EAH-AZ60M2",
@@ -147,8 +146,7 @@
         "EAH-AZ100E",
         "EAH-AZ100G",
         "EAH-AZ100P"
-      ],
-      "virtual_test": true
+      ]
     },
     {
       "name": "EAH-A1000",
@@ -165,8 +163,7 @@
       "aliases": [
         "EAH-A1000E",
         "EAH-A1000G"
-      ],
-      "virtual_test": true
+      ]
     }
   ]
 }

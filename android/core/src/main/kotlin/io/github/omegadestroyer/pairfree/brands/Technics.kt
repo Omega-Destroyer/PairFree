@@ -19,28 +19,36 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.io.IOException
 
+/**
+ * Technics (Technics Audio Connect 5.0.1, docs/technics/PROTOCOL.md): Airoha RACE with Panasonic's own commands. Recognised by the catalogue names, and for a
+ * later product by the headphone code "EAH-" or the brand word; command 0 then says which product it is. Not tried on any device.
+ */
 object TechnicsSpec : BrandSpec(Brand.TECHNICS) {
     override val officialApp = "Technics Audio Connect"
+
+    /** The words and confirmations of the brand's rows: data/technics/rows.json, made into Kotlin by tools/gen_brand_rows.py (docs/ROWS_CLEANUP.md). */
+    override val rows get() = io.github.omegadestroyer.pairfree.rows.TechnicsRows.data
     override val offersRecording = false
     override val mayHaveNoise = true
 
     private fun product(device: Paired): TechnicsProduct? = TechnicsModels.fromName(device.model ?: device.name)
 
     override fun paired(address: String, name: String, uuids: List<String>): Paired? {
-        val model = TechnicsModels.fromName(name) ?: return null
+        val model = TechnicsModels.fromName(name)
+        if (model == null && !TechnicsModels.looksLikeHeadphone(name) && !name.contains("Technics", ignoreCase = true)) return null
         val service = listOf(TechnicsModels.SPP, Wire.SPP_UUID).firstOrNull { id -> uuids.any { it.equals(id, true) } }
-        return Paired(address, name, brand, service = service ?: TechnicsModels.SPP, model = model.name)
+        return Paired(address, name, brand, service = service ?: TechnicsModels.SPP, model = model?.name)
     }
 
     override fun model(device: Paired, state: EarbudState): Model? = product(device)?.model
-    override fun mayHaveEq(device: Paired): Boolean = true
+    override fun mayHaveEq(device: Paired): Boolean = product(device) != null
     override fun noiseOffline(device: Paired): List<NoiseChoice>? = null
     override fun driver(device: Paired, host: DriverHost): BrandDriver = TechnicsDriver(host, product(device))
 
     override suspend fun open(env: OpenEnv, device: Paired, driver: BrandDriver): ControlLink {
         val transport = env.transport
         var serialFailure: IOException? = null
-        if (!transport.isLeOnly(device.address) && !transport.isLeAudioConnected(device.address)) {
+        if (!transport.isLeOnly(device.address) && transport.leAudioConnected(device.address) != true) {
             val serials = listOfNotNull(device.service, TechnicsModels.SPP, Wire.SPP_UUID).distinct()
             for (service in serials) {
                 try {
@@ -71,8 +79,7 @@ object TechnicsSpec : BrandSpec(Brand.TECHNICS) {
 private class TechnicsDriver(host: DriverHost, private val product: TechnicsProduct?) : TalkDriver<RacePacket, TechnicsTalk>(host) {
     private var findTimer: Job? = null
     override val followsEqReports = true
-    override fun talk(opened: ControlLink): TechnicsTalk? =
-        product?.let { TechnicsTalk(it, stopFindingOnConnect = talk?.findMayBeRinging == true) }
+    override fun talk(opened: ControlLink): TechnicsTalk = TechnicsTalk(product, stopFindingOnConnect = talk?.findMayBeRinging == true)
 
     override fun startFitTest(keepAnc: Boolean) {
         val active = talk ?: return
@@ -118,6 +125,7 @@ private class TechnicsDriver(host: DriverHost, private val product: TechnicsProd
             appendLine("Model:           ${active.product?.name ?: product?.name ?: "unknown"}")
             appendLine("Model ID:        ${active.modelId?.toString(16) ?: "unknown"}")
             appendLine("Unit generation: ${active.product?.generation ?: "-"}")
+            appendLine("Unlisted model:  ${if (active.product?.name == "Technics") "yes" else "no"}")
             appendLine("Capability bytes: ${active.capabilityBytes.joinToString(" ") { it.toString(16).padStart(2, '0') }}")
             appendLine("Firmware:        ${active.state.firmware?.text ?: "unknown"}")
             appendLine("Settings read:   ${active.groups.flatMap { it.settings }.joinToString { it.key }}")

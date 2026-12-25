@@ -6,8 +6,8 @@ import io.github.omegadestroyer.pairfree.protocol.SettingGroup
 import io.github.omegadestroyer.pairfree.protocol.SettingTab
 import io.github.omegadestroyer.pairfree.protocol.jbl.RacePacket
 
-/** Names and addresses are held only for the current control connection. */
-internal class TechnicsPeers {
+/** Names and addresses are held only for the current control connection. [none] offers "no announcement", which only the A1000's screen has. */
+internal class TechnicsPeers(private val none: Boolean) {
     private data class Peer(val address: List<Byte>, val name: String, val value: Int)
     private val ids = mutableMapOf<List<Byte>, Int>()
     private var prompts = emptyList<Peer>()
@@ -17,15 +17,15 @@ internal class TechnicsPeers {
     private fun id(peer: Peer): Int = ids.getOrPut(peer.address) { ids.size }
 
     fun read(command: Int, data: ByteArray): Boolean {
-        val header = if (command == TechId.PROMPTS) 3 else 1
+        val header = if (command == TechnicsCommand.GET_VP_SETTINGS) 3 else 1
         val width = when (command) {
-            TechId.PROMPTS -> 39
-            TechId.REGISTERED -> 40
+            TechnicsCommand.GET_VP_SETTINGS -> 39
+            TechnicsCommand.GET_REGISTERED_DEVICE -> 40
             else -> 32
         }
         val count = data.u8(header - 1)
         if (count < 0 || data.size != header + count * width) return false
-        if (command == TechId.CONNECTED) {
+        if (command == TechnicsCommand.GET_CONNECTED_DEVICES) {
             connected = List(count) { name(data, header + it * width) }.filter(String::isNotEmpty)
             return true
         }
@@ -33,7 +33,7 @@ internal class TechnicsPeers {
             val offset = header + it * width
             Peer(data.copyOfRange(offset, offset + 6).toList(), name(data, offset + 6), data.u8(offset + 38))
         }.filter { it.name.isNotEmpty() && it.address.any { byte -> byte != 0.toByte() } }.distinctBy { it.address }
-        if (command == TechId.PROMPTS) prompts = records.filter { it.value in LABELS }
+        if (command == TechnicsCommand.GET_VP_SETTINGS) prompts = records.filter { it.value in LABELS }
         else registered = records.filter { it.value in 0..1 }
         return true
     }
@@ -53,7 +53,7 @@ internal class TechnicsPeers {
         }
         for (peer in prompts) {
             val id = id(peer)
-            val options = LABELS.filterKeys { additional || it !in 5..7 }.values.toList()
+            val options = LABELS.filterKeys { offered(it, additional) }.values.toList()
             add(SettingGroup("tech_announcement_group", SettingTab.DEVICE, listOf(
                 Setting.Information("tech_registered_$id", peer.name),
                 Setting.Choice("tech_peer_prompt_$id", LABELS[peer.value], options),
@@ -67,16 +67,19 @@ internal class TechnicsPeers {
             change is SettingChange.Choice && change.key == "tech_peer_prompt_$id" -> {
                 val peer = prompts.firstOrNull { this.id(it) == id } ?: return null
                 val value = LABELS.entries.firstOrNull { it.value == change.option }?.key ?: return null
-                if (!additional && value in 5..7) return null
-                TechEdit(RacePacket(70, peer.address.toByteArray() + techBytes(value)), RacePacket.of(TechId.PROMPTS), commit = 72)
+                if (!offered(value, additional)) return null
+                TechEdit(RacePacket(TechnicsCommand.SET_VP_CONNECTED, peer.address.toByteArray() + techBytes(value)), RacePacket.of(TechnicsCommand.GET_VP_SETTINGS), commit = TechnicsCommand.FIX_VP_SETTINGS)
             }
             change is SettingChange.Press && change.key == "tech_peer_link_$id" -> {
                 val peer = registered.firstOrNull { this.id(it) == id } ?: return null
-                TechEdit(RacePacket(109, techBytes(1 - peer.value) + peer.address.toByteArray()), RacePacket.of(TechId.REGISTERED))
+                TechEdit(RacePacket(TechnicsCommand.REQ_DEVICE_STATUS, techBytes(1 - peer.value) + peer.address.toByteArray()), RacePacket.of(TechnicsCommand.GET_REGISTERED_DEVICE))
             }
             else -> null
         }
     }
+
+    /** The extra device kinds need the capability, "none" the A1000. */
+    private fun offered(value: Int, additional: Boolean): Boolean = (additional || value !in 5..7) && (none || value != 240)
 
     private companion object {
         val LABELS = mapOf(

@@ -294,5 +294,13 @@
     "page": "docs/devices/boat.md",
     "slug": "boat",
     "table": "gen_boat_table"
+  },
+  "technics": {
+    "maker": "TECHNICS",
+    "name": "Technics",
+    "class": "Technics",
+    "page": "docs/devices/technics.md",
+    "slug": "technics",
+    "table": "gen_technics_table"
   }
 }

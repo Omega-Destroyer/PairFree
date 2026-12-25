@@ -167,10 +167,10 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [EPOS](docs/devices/epos.md) | 22 | — |
 | [HONOR](docs/devices/honor.md) | 91 | — |
 | [boAt](docs/devices/boat.md) | 79 | — |
-| [GOBOULT](docs/devices/goboult.md) | 2 | — |
+| [GOBOULT](docs/devices/goboult.md) | 30 | — |
 | [Technics](docs/devices/technics.md) | 9 | — |
 | [HOCO](docs/devices/hoco.md) | 39 | — |
-| **Total: 36 brands** | **1743** | **67 tried** |
+| **Total: 36 brands** | **1771** | **67 tried** |
 <!-- devices-summary:end -->
 
 ## Help add your model

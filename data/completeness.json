@@ -11572,7 +11572,7 @@
       "status": "needs-report",
       "what": "No GOBOULT product has been tried with PairFree: which family each answers, whether the replies are laid out as the app parses them and whether each setting changes the earbuds.",
       "reported": "issues #326 #445",
-      "needs": "A device report (or the connection report if it does not connect) from a GOBOULT owner, naming the model and which settings changed the earbuds; most wanted: Z40 Pro V2.0 and Z40.",
+      "needs": "A device report (or the connection report if it does not connect) from a GOBOULT owner, naming the model and which settings changed the earbuds. The maker's server names the real catalogue now (data/goboult/server_products.json, 28 products): most wanted are the two already reported, Z40 Pro V2.0 and Z40, and any of the server's named products (Astra/UFO, Mustang Dyno, M80, Mustang Dash/Derby, Klarity 3, Mustang Torq, Z40 Pro V2 ANC, Tenet, Y1, S49, S42, Raven, Earl, ANChor, FluidX, FluidX Pro, Q, Q Mustang, Mustang Thunder, Soniq, Mustang Sprint).",
       "read": [
         {
           "path": "docs/goboult/PROTOCOL.md",
@@ -11594,26 +11594,21 @@
       "models": [
         "All GOBOULT products"
       ],
-      "status": "blocked",
-      "what": "The app's product list and each product's feature table (which controls, which button choices, which product has a screen case) are on its maker's server, which answers only with the app's own key in every request and a sign-in. PairFree offers what the earbuds answer and matches the brand word.",
+      "status": "built",
+      "what": "The app's product list and each product's feature table (which controls, which button choices, which product has a screen case) come from its maker's server. Read 2026-12-24 once the app's own fixed appkey header was sent (no sign-in needed, unlike the first, unsigned try): the full 28-product catalogue and every product's own settings file, in data/goboult/server_products.json. The server still never ties a connected pair to one of the 28 itself, so PairFree keeps matching the brand word and showing only what the earbuds answer (docs/goboult/PROTOCOL.md section 7); this table is documentary, cross-checked against it, not a runtime lookup.",
       "reported": "GOBOULT integration, 2026-12-24",
-      "rule": "server authentication",
       "read": [
         {
-          "path": "E:/Builds/research/goboult-2026-12-24/jadx/sources/com/dinghefeng/baselibrary/utils/interceptor/TokenInterceptor.java",
-          "what": "Every request carries the app's own appKey header; a session token for all but sign-in calls."
-        },
-        {
-          "path": "E:/Builds/research/goboult-2026-12-24/jadx/sources/com/dinghefeng/earbuds/ui/welcome/WelcomeViewModel.java",
-          "what": "Without a session token the app goes to its sign-in screen: there is no guest use."
-        },
-        {
-          "path": "E:/Builds/research/goboult-2026-12-24/jadx/sources/com/dinghefeng/earbuds/ui/login/LoginFromBoultActivity.java",
-          "what": "Sign-in is by phone or e-mail code or Google; there is no skip."
-        },
-        {
           "path": "server_dump/goboult",
-          "what": "Unsigned requests (no key, no account) to getDeviceByType, getScreenDevice and getDeviceSetting answered status 500."
+          "what": "api/device/getDeviceByType (deviceType 1, 28 results; 0 and 2-5 empty) and api/device/getDeviceSetting for each of the 28 pid/vid pairs answered 200 with only the appkey header, no session token."
+        },
+        {
+          "path": "data/goboult/server_products.json",
+          "what": "The 28 products' own feature tables, derived from the above."
+        },
+        {
+          "path": "E:/Builds/research/goboult-2026-12-24/jadx/sources/com/dinghefeng/baselibrary/utils/interceptor/TokenInterceptor.java",
+          "what": "Every request carries the app's own appKey header; a session token too, but only for calls the server ties to an account."
         }
       ],
       "evidence": [
@@ -11621,12 +11616,6 @@
           "root": "E:/Builds/research/goboult-2026-12-24/jadx/sources/com/dinghefeng",
           "glob": ".java",
           "pattern": "FIELD_APPKEY",
-          "expect": "some"
-        },
-        {
-          "root": "E:/Builds/research/goboult-2026-12-24/jadx/sources/com/dinghefeng",
-          "glob": ".java",
-          "pattern": "LoginFromBoultActivity",
           "expect": "some"
         }
       ]
@@ -11662,11 +11651,18 @@
       "models": [
         "All GOBOULT products"
       ],
-      "status": "needs-report",
-      "what": "The app also drives earbuds with a screen charging case and a neckband with a screen (its own frames relayed between the case and the earbuds, wallpaper and screensaver uploads, weather, music and caller name on the case, the case's own name). Which GOBOULT product, if any, has one is only in the server's screen-device list, so PairFree builds none of it.",
+      "status": "not-applicable",
+      "what": "The app also drives earbuds with a screen charging case and a neckband with a screen (its own frames relayed between the case and the earbuds, wallpaper and screensaver uploads, weather, music and caller name on the case, the case's own name). Which GOBOULT product, if any, has one is in the server's screen-device list, now read: none of GOBOULT's 28 products (its whole catalogue) are in it, so PairFree builds none of it and none is known to need it.",
       "reported": "GOBOULT integration, 2026-12-24",
-      "needs": "Ask for the name of any GOBOULT product with a screen on its charging case that the Goboult Amp app drives, or the owner's sign-in (E:/Builds/research/goboult-emulator/sign-in.ps1) to read the app's Supported Devices and screen-device lists.",
       "read": [
+        {
+          "path": "server_dump/goboult",
+          "what": "api/device/getScreenDevice's pid/vid list (public, unauthenticated, not specific to GOBOULT) has no overlap with any of GOBOULT's 28 pid/vid pairs from getDeviceByType."
+        },
+        {
+          "path": "data/goboult/server_products.json",
+          "what": "Each of the 28 products' own `features.screen_case` is false, from that comparison."
+        },
         {
           "path": "E:/Builds/research/goboult-2026-12-24/jadx/sources/com/dinghefeng/earbuds/utils/bluetooth/D12Manager.java",
           "what": "The screen case is found by the server's screen-device list and relays noise mode, equalizer, game mode and find between case and earbuds."
@@ -11741,7 +11737,7 @@
         "All GOBOULT products"
       ],
       "status": "needs-report",
-      "what": "The Bluetrum equalizer's slider labels (8, 31, 62, 125, 250, 500, 1k, 2k, 4k, 16k, as the app shows them), the gain ranges and the mode numbers of the JieLi presets (the app's two screens disagree on 3 and 5) rest on the app's code alone.",
+      "what": "The Bluetrum equalizer's slider labels (8, 31, 62, 125, 250, 500, 1k, 2k, 4k, 16k, as the app shows them), the gain ranges and the mode numbers of the JieLi presets (the app's two screens disagree on 3 and 5) rest on the app's code alone. The maker's server's per-product settings (read 2026-12-24, data/goboult/server_products.json) confirm the equalizer screen is real and shown for all 28 products, but carry only `eq.show`, no band, range or preset detail, so this does not narrow further.",
       "reported": "GOBOULT integration, 2026-12-24",
       "needs": "From an owner: a device report with the equalizer set to a preset and to a custom curve in Goboult Amp, or a recording of it.",
       "read": [

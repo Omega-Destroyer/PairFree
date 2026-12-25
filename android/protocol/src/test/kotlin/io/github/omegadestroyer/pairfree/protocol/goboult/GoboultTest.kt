@@ -194,6 +194,19 @@ class GoboultTest {
     }
 
     @Test
+    fun jieliLongAndTripleKeys() {
+        // The maker's per-product settings tables (fetched 2026-12-24) show most products offer a long press (action 3) and a triple tap (action 4)
+        // besides single and double; left held long for game mode, right tapped three times for the voice assistant.
+        val talk = jieliTalk()
+        talk.feed(jieli(0xC1, "07 02 01030d 02040c".replace(" ", "")))
+        assertEquals("game_mode", (rows(talk)[GoboultKeys.key("left", "long")] as Setting.Choice).value)
+        assertEquals("assistant", (rows(talk)[GoboultKeys.key("right", "triple")] as Setting.Choice).value)
+        val write = talk.change(SettingChange.Choice(GoboultKeys.key("left", "long"), "noise"))!!.single()
+        assertTrue(hex(write).endsWith("04020103ffef"), hex(write))
+        assertTrue(talk.allowed(write))
+    }
+
+    @Test
     fun findPlaysAndStops() {
         val talk = jieliTalk()
         assertNotNull(rows(talk)[GoboultKeys.FIND_LEFT])

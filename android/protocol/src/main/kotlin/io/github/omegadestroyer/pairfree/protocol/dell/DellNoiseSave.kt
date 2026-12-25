@@ -1,11 +1,13 @@
 package io.github.omegadestroyer.pairfree.protocol.dell
 
+import io.github.omegadestroyer.pairfree.protocol.airoha.AirohaNvJob
+
 /**
  * Keeps the noise mode on the headset as Dell Audio does after switching to noise cancelling or transparency (not off): the SDK reads its 12-byte record,
  * changes the part for that mode and writes it back (setAncSetting with save, key E1E0). Only headsets take this path: the earbuds (EB525) set noise
  * control with Dell's own command, so there is no peer to write to.
  */
-internal class DellNoiseSave(mode: Int, gain100: Int) : DellNvJob(false) {
+internal class DellNoiseSave(mode: Int, gain100: Int) : AirohaNvJob(false) {
     private var record = ByteArray(SIZE)
 
     init {

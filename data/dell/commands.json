@@ -1,16 +1,28 @@
 {
-  "_about": "The command ids of the Dell Audio app (1.2.0) and the Airoha SDK it carries, as docs/dell/PROTOCOL.md lists them (Reads and controls in PairFree; Other controls and remaining packet work). RACE ids are the two-byte command of `05 type len id payload`. GapAuditTest checks that each id is sent or read by Dell's own code (its hex literal, or a shared constant of the Airoha RACE table, JblRace, with that value) or explained in data/unused_ids.json. The `peq` family is the equalizer's NV records and save status (docs/dell/PROTOCOL.md, Playback EQ), which Dell's equalizer code (DellEq, DellEqSave, DellNvJob) writes, with the shared Airoha PEQ implementation it builds its records on (jbl/JblAirohaEq.kt).",
+  "_about": "The command ids of the Dell Audio app (1.2.0) and the Airoha SDK it carries, as docs/dell/PROTOCOL.md lists them (Reads and controls in PairFree; Other controls and remaining packet work). RACE ids are the two-byte command of `05 type len id payload`. GapAuditTest checks that each id is sent or read by Dell's own code (its hex literal, or a shared constant of the Airoha RACE table, JblRace, with that value) or explained in data/unused_ids.json. The `peq` family is the equalizer's NV records and save status (docs/dell/PROTOCOL.md, Playback EQ), which Dell's equalizer code (DellEq, DellEqSave, and the shared airoha/AirohaNvJob) writes, with the shared Airoha PEQ implementation it builds its records on (jbl/JblAirohaEq.kt).",
   "object": "DellCommands",
   "package": "io.github.omegadestroyer.pairfree.protocol.dell",
   "families": {
-    "peq": {
+    "race": {
       "dirs": [
         "dell",
-        "jbl"
+        "airoha"
       ],
       "files": [
         "Dell",
-        "JblAirohaEq"
+        "Airoha"
+      ]
+    },
+    "peq": {
+      "dirs": [
+        "dell",
+        "jbl",
+        "airoha"
+      ],
+      "files": [
+        "Dell",
+        "JblAirohaEq",
+        "Airoha"
       ]
     }
   },

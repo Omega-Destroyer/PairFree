@@ -1,6 +1,7 @@
 package io.github.omegadestroyer.pairfree.protocol.dell
 
 import io.github.omegadestroyer.pairfree.protocol.EqBandTune
+import io.github.omegadestroyer.pairfree.protocol.airoha.AirohaNvJob
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblAirohaEq
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblRace
 import io.github.omegadestroyer.pairfree.protocol.jbl.RacePacket
@@ -15,7 +16,7 @@ internal class DellEqSave(
     val gains: List<Double>,
     coefficients: ByteArray,
     rateMask: Int,
-) : DellNvJob(paired) {
+) : AirohaNvJob(paired) {
     private val coefficient = byteArrayOf(path.coefficientKey.toByte(), (path.coefficientKey shr 8).toByte())
     private val savedSubset = if (path.createsGroup) {
         val size = path.group

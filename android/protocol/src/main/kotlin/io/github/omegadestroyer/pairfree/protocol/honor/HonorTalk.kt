@@ -108,7 +108,7 @@ public class HonorTalk(private val product: HonorProduct) : SessionTalk<HonorMes
     override val pacing: Pacing = Pacing(replyMs = 650, gapMs = 35)
 
     override val state: EarbudState
-        get() = EarbudState(values.toMap(), noiseModeValues = product.noiseModes.ifEmpty { null }, fit = fit, fitTest = hasFit, fitSound = hasFit)
+        get() = EarbudState(values.toMap(), noiseModeValues = product.noiseModes.ifEmpty { null }, fit = fit, fitTest = hasFit)
 
     override val fitTest: FitTest? get() = if (hasFit) this else null
 
@@ -502,12 +502,12 @@ public class HonorTalk(private val product: HonorProduct) : SessionTalk<HonorMes
 
     /* ---- the rows --------------------------------------------------------------------------------------------------------------------------- */
 
-    /** A choice the earbuds list the values of (`tag 3`), for the value they report now; hidden until they have, or when none has a word. */
+    /** A choice the earbuds list the values of (`tag 3`), for the value they report now; hidden until they have, or when they offer nothing but "no action". */
     private fun listed(key: String, report: List<HuaweiTlv>?, tag: Int, words: Map<Int, String>): Setting.Choice? {
         val offered = report?.value(3)?.map { it.toInt() and 0xff }?.filter { it in words } ?: return null
         val value = report.byte(tag) ?: return null
         val options = offered.map { words.getValue(it) }.distinct()
-        if (options.isEmpty()) return null
+        if (options.all { it == NONE }) return null
         return Setting.Choice(key, words[value]?.takeIf { it in options }, options)
     }
 
@@ -686,6 +686,7 @@ public class HonorTalk(private val product: HonorProduct) : SessionTalk<HonorMes
         const val PINCH_CYCLE = "hn_pinch_cycle"
         const val PRIORITY = "hn_priority"
         const val AUTO = "hn_auto"
+        const val NONE = "hn_opt_none"
         const val PROPERTIES_PER_READ = 7
         const val INTELLIGENT = 3
 

@@ -34,11 +34,11 @@ import androidx.compose.ui.unit.dp
 import io.github.omegadestroyer.pairfree.R
 import io.github.omegadestroyer.pairfree.bluetooth.EarbudsConnection
 import io.github.omegadestroyer.pairfree.bluetooth.Paired
+import io.github.omegadestroyer.pairfree.brands.modelOf
 import io.github.omegadestroyer.pairfree.protocol.Command
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
 import io.github.omegadestroyer.pairfree.protocol.FitResult
 import io.github.omegadestroyer.pairfree.hearing.TonePlayer
-import io.github.omegadestroyer.pairfree.protocol.Models
 import io.github.omegadestroyer.pairfree.protocol.FitSoundKind
 import io.github.omegadestroyer.pairfree.protocol.qcy.QcyFitSound
 import io.github.omegadestroyer.pairfree.protocol.tozo.TozoFitSound
@@ -64,7 +64,7 @@ internal fun FitTestScreen(
     var run by rememberSaveable { mutableIntStateOf(initialRun) }
     var timedOut by rememberSaveable { mutableStateOf(false) }
     // Noise control goes off before the test on most models (EarbudsConnection.startFitTest).
-    val model = Models.find(state.firmware?.code, device.name)
+    val model = modelOf(device, state)
     val ancOn = (state.number(Command.ANC_MODE) ?: 0) != 0 && model?.fitKeepsAnc != true
     var switchingAnc by rememberSaveable { mutableStateOf(false) }
     val result = state.fit.takeIf { run > 0 }

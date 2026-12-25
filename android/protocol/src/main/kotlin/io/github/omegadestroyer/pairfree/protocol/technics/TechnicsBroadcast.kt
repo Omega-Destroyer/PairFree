@@ -120,16 +120,6 @@ internal class TechnicsBroadcast {
         else -> null
     }
 
-    /** True for the commands this class builds (and nothing else of the 22xx family). */
-    fun allows(packet: RacePacket): Boolean = when (packet.id) {
-        GET_STATE, STOP_PLAY, RESET -> packet.payload.isEmpty()
-        SCAN_SOURCES -> packet.payload.size == 1 && packet.payload.u8(0) in setOf(0, 3)
-        SELECT -> selected?.let { packet.payload.contentEquals(it.address + techBytes(it.type, it.sid)) } == true
-        PLAY -> packet.payload.size == 1 && packet.payload.u8(0) in subgroups
-        SET_CODE -> state == State.SELECTING && packet.payload.contentEquals(codePacket().payload)
-        else -> false
-    }
-
     /** True when [got] is what [sent] waits for: the select and the play also wait for the headphones' indication. */
     fun answers(sent: RacePacket, got: RacePacket): Boolean = when (sent.id) {
         SELECT, PLAY -> got.type == JblRace.TYPE_INDICATION || got.status > 0

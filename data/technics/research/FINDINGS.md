@@ -14,7 +14,7 @@
 
 - [Models](models.json) lists names, regional model IDs, categories and feature gates.
 - [Routing](routing.json) identifies the handset names and control transports, including the EQ route.
-- [Protocol](PROTOCOL.md) documents framing, transport, session acquisition, custom EQ, bulk reads and broadcast control.
+- [Protocol](../../../docs/technics/PROTOCOL.md) documents framing, transport, session acquisition, custom EQ, bulk reads and broadcast control.
 - [Commands](commands.json) records the Panasonic table plus shared transactions used by the settings and the administrative exclusions.
 - [Settings](settings.md) gives the app-facing settings by screen and the read/write paths.
 - [Controls](controls.json) gives choice values, sensor slots, action menus, side layout, ranges and applicability.

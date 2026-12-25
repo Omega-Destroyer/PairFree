@@ -71,7 +71,7 @@ The command IDs are hexadecimal. The control inventory carries menu order, numer
 | --- | --- | --- | --- |
 | 2D code | — | — | A1000. Create or scan a QR representation of a custom curve. Applying it enters the ordinary EQ preview/save flow. |
 | Sound Enhancement | 0x0901 | 0x0900 | All nine families. Module u16le=0; bank at write offset 2. Available banks and order depend on the screen generation. |
-| CUSTOM | 0x0901, 0x0A00, 0x0D00 | 0x0900, 0x0E03, 0x0A03, 0x0A01, 0x09FD, 0x0D01 | All nine families. Five bands gen 1–3, eight gen 4–5; fixed frequency/Q. Preview uses the vendor coefficients; save uses separate coefficient and UI NV records. See PROTOCOL.md. |
+| CUSTOM | 0x0901, 0x0A00, 0x0D00 | 0x0900, 0x0E03, 0x0A03, 0x0A01, 0x09FD, 0x0D01 | All nine families. Five bands gen 1–3, eight gen 4–5; fixed frequency/Q. Preview uses the vendor coefficients; save uses separate coefficient and UI NV records. See docs/technics/PROTOCOL.md. |
 
 ## Eligibility details
 

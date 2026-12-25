@@ -135,7 +135,7 @@ The source's name and address stay in memory for the connection; reports list on
 
 Command 1 (provisioning the model ID), 3 (body colour), 41 (erase the log), 65 (factory initialization), 66 (power off), and every firmware transfer: the FOTA commands (`1C01` to `1C19` but `1C07`), the voice and wake word packages (which are transferred the same way), flash and storage erase, assert and software reset. `TechnicsTalk.allowed` is a closed list.
 
-## What the app has and PairFree does not show
+## Left to the app
 
 - The Just My Voice trial (command 47): the phone records and plays back, which needs the microphone permission PairFree does not ask for. blocked: a permission the owner has not allowed; checked: `JustMyVoiceActivity`, `JustMyVoiceAPI33Activity`, PairFree's manifest.
 - The QR code that shares a custom curve (A1000): the app's own format, shown and scanned with the camera; PairFree shares curves as equalizer profiles. blocked: a camera permission PairFree does not ask for; checked: `CustomShareMakeQRcodeFragment`, `CustomShareScanQRcodeFragment`.

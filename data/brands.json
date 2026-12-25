@@ -310,5 +310,13 @@
     "page": "docs/devices/technics.md",
     "slug": "technics",
     "table": "gen_technics_table"
+  },
+  "lenovo": {
+    "maker": "LENOVO",
+    "name": "Lenovo",
+    "class": "Lenovo",
+    "page": "docs/devices/lenovo.md",
+    "slug": "lenovo",
+    "table": "gen_lenovo_table"
   }
 }

@@ -12178,6 +12178,133 @@
           "expect": "none"
         }
       ]
+    },
+    {
+      "id": "lenovo-brand-build",
+      "brand": "lenovo",
+      "models": [
+        "All Lenovo products"
+      ],
+      "status": "built",
+      "what": "Lenovo from Smart Wearable 1.2.0 (the PS-1551B, ASCII commands over classic serial) and Smart Wearable+ 1.2.6 (G40, LEGION GH500, S40, S20, QD700, binary \"BN\" frames over JieLi's AE00 BLE service): every command either app sends, built as the app's own rows and labels.",
+      "reported": "research findings, no pull request (E:/Builds/research/lenovo-2026-12-24/FINDINGS.md, by a PairFree research agent, 2026-12-24)"
+    },
+    {
+      "id": "lenovo-hardware-confirmation",
+      "brand": "lenovo",
+      "models": [
+        "All Lenovo products"
+      ],
+      "status": "needs-report",
+      "what": "No Lenovo product has been tried with PairFree: whether the PS-1551B's and the Benio-platform earbuds' replies are laid out as the apps parse them, and whether each setting actually changes the earbuds.",
+      "reported": "Lenovo integration, 2026-12-25",
+      "needs": "A device report (or the connection report if it does not connect) from a Lenovo PS-1551B, G40, LEGION GH500, S40, S20 or QD700 owner, naming the model and which settings changed the earbuds.",
+      "read": [
+        {
+          "path": "docs/lenovo/PROTOCOL.md",
+          "what": "Every frame and value table is from the apps' own code; the last section lists what rests on the code alone."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/lenovo-2026-12-24/sw/jadx/sources/com/lenovo/aurora",
+          "glob": ".java",
+          "pattern": "AuroraCommand",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "lenovo-benio-server-models",
+      "brand": "lenovo",
+      "models": [
+        "Lenovo O40",
+        "T08",
+        "T21",
+        "T24",
+        "CS-A100W",
+        "A60",
+        "GUDE X20S",
+        "COUPANG B20S",
+        "AL-SoundPro",
+        "BENIO O50"
+      ],
+      "status": "needs-report",
+      "what": "These names are on the ODM's (Benio/Bird) server product list but not in Smart Wearable+ 1.2.6's own code; the app treats every connected headset the same (no per-model check before sending a BN frame), so whether they answer the BN protocol at all, and which commands, is unconfirmed.",
+      "reported": "Lenovo integration, 2026-12-25",
+      "needs": "A device report (or connection report) from an owner of any of these naming which Lenovo app (if either) controls it, and which settings worked.",
+      "read": [
+        {
+          "path": "E:/Builds/research/lenovo-2026-12-24/wear/jadx/sources/com/benio/business/DeviceModelEnum.java",
+          "what": "Only the five coded models are named in Java; the others come from the server's findByAll list only."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/lenovo-2026-12-24/wear/jadx/sources/com/benio",
+          "glob": ".java",
+          "pattern": "DeviceModelEnum",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "lenovo-benio-anc",
+      "brand": "lenovo",
+      "models": [
+        "T08",
+        "T21",
+        "T24"
+      ],
+      "status": "not-applicable",
+      "what": "The ODM's server marks T08/T21/T24 as ANC-capable, but Smart Wearable+ 1.2.6 has no noise-control screen and its own SDK enum gives \"open\" and \"transparent\" the same wire value for BN command 33, so no real noise mode could be driven through it even if a screen called it.",
+      "reported": "Lenovo integration, 2026-12-25",
+      "read": [
+        {
+          "path": "E:/Builds/research/lenovo-2026-12-24/wear/jadx/sources/com/benio/business/headset/HeadSetBleManager.java",
+          "what": "setANCMode exists as a Java SDK method, but the Flutter plugin's own listener for it (headSetANCModeChange) has an empty body, and no Dart pool or string file names it."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/lenovo-2026-12-24/wear",
+          "glob": ".txt",
+          "pattern": "setANCMode",
+          "expect": "none"
+        }
+      ]
+    },
+    {
+      "id": "lenovo-thinkplus-apps",
+      "brand": "lenovo",
+      "models": [
+        "thinkplus GM2 Pro",
+        "thinkplus XT62"
+      ],
+      "status": "needs-report",
+      "what": "thinkplus GM2 Pro (issues #461, #486, wishlist lenovo-gm2-pro) and thinkplus XT62 (issue #449) are in none of the three Lenovo apps read for this brand (Smart Connect, Smart Wearable, Smart Wearable+): no thinkplus string, model id or device table in any of them.",
+      "reported": "issues #461, #486, #449",
+      "needs": "The name of the phone app each requester actually uses to control their earbuds (Settings > Apps, or the app's own name on their phone), so its APK can be read.",
+      "read": [
+        {
+          "path": "E:/Builds/research/lenovo-2026-12-24/FINDINGS.md",
+          "what": "Section 1: a search of all three decompiles, the Flutter string pool, the Smart Connect device tables and the Smart Wearable+ server list for \"thinkplus\", \"GM2\" and \"XT62\" found no hit."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/lenovo-2026-12-24/sc",
+          "glob": "iot_device_info.*\\.json",
+          "pattern": "companionApp",
+          "expect": "some"
+        },
+        {
+          "root": "E:/Builds/research/lenovo-2026-12-24/wear",
+          "glob": ".txt",
+          "pattern": "thinkplus",
+          "expect": "none"
+        }
+      ]
     }
   ]
 }

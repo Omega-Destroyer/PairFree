@@ -103,6 +103,7 @@ PairFree controls earbuds of other brands too:
 - [boAt](https://omega-destroyer.github.io/PairFree/open-source-boat-app/)
 - [GOBOULT](https://omega-destroyer.github.io/PairFree/open-source-goboult-app/)
 - [HOCO](https://omega-destroyer.github.io/PairFree/open-source-hoco-app/)
+- [Lenovo](https://omega-destroyer.github.io/PairFree/open-source-lenovo-app/)
 
 ---
 

@@ -561,6 +561,7 @@ object Brands {
             GoboultSpec,
             TechnicsSpec,
             HocoSpec,
+            LenovoSpec,
         )
     }
 

@@ -441,6 +441,17 @@ BRANDS = [
         ],
         notes="HOCO support is read from the hoco.music app. It has not been tried with PairFree on any product yet.",
     ),
+    dict(
+        slug="lenovo", page="lenovo", name="Lenovo", app="Smart Wearable+ or Smart Wearable",
+        title="Open-source Smart Wearable+ or Smart Wearable alternative",
+        lead="PairFree is a free, open-source Android and Windows app that controls Lenovo earbuds and headphones without the Smart Wearable+ or Smart Wearable app: no account, no internet access.",
+        does=[
+            "Battery for each earbud and the case, firmware, equalizer presets and your own curve, and finding an earbud by sound, on the Lenovo PS-1551B.",
+            "Battery, firmware, the equalizer, field effect, auto power off, prompt language, low latency, handset gain and microphone gain, favourite lists and button assignments, on Lenovo G40, LEGION GH500, S40, S20 and QD700.",
+            "No account and no server: every setting is read from and written to the earbuds themselves over Bluetooth.",
+        ],
+        notes="Lenovo support is read from the Smart Wearable+ and Smart Wearable apps. It has not been tried with PairFree on any product yet.",
+    ),
 ]
 
 QUESTIONS = [

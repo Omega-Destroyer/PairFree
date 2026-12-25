@@ -170,7 +170,8 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [GOBOULT](docs/devices/goboult.md) | 30 | — |
 | [Technics](docs/devices/technics.md) | 9 | — |
 | [HOCO](docs/devices/hoco.md) | 39 | — |
-| **Total: 36 brands** | **1771** | **67 tried** |
+| [Lenovo](docs/devices/lenovo.md) | 16 | — |
+| **Total: 37 brands** | **1787** | **67 tried** |
 <!-- devices-summary:end -->
 
 ## Help add your model
@@ -246,6 +247,7 @@ Each brand also has a page on the [web site](https://omega-destroyer.github.io/P
 - [Open-source Goboult Amp alternative](https://omega-destroyer.github.io/PairFree/open-source-goboult-app/)
 - [Open-source Technics Audio Connect alternative](https://omega-destroyer.github.io/PairFree/open-source-technics-app/)
 - [Open-source hoco.music alternative](https://omega-destroyer.github.io/PairFree/open-source-hoco-app/)
+- [Open-source Smart Wearable+ or Smart Wearable alternative](https://omega-destroyer.github.io/PairFree/open-source-lenovo-app/)
 <!-- site-links:end -->
 
 ## Is this allowed?

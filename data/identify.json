@@ -91,7 +91,8 @@
     "BOAT": ["boAt"],
     "GOBOULT": ["GOBOULT", "BOULT"],
     "TECHNICS": ["Technics"],
-    "HOCO": ["HOCO"]
+    "HOCO": ["HOCO"],
+    "LENOVO": ["Lenovo"]
   },
   "weak_brands": ["WALKERS"],
   "not_ours": [

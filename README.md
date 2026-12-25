@@ -33,7 +33,7 @@ does what the Android app does for the same earbuds, in a window made for a mous
 | **Windows** 10 or 11, 64-bit | `PairFree.exe` from the [GitHub releases](https://github.com/Omega-Destroyer/PairFree/releases/latest). Put it anywhere and run it. |
 | **Linux**, 64-bit, with GTK 4 and BlueZ | `PairFree-<version>-linux-<x86_64 or aarch64>.AppImage` (no installation, its own GTK 4 and BlueZ) or `PairFree-<version>-linux-x86_64.tar.gz` (uses the system's libraries and has `install.sh`) from the [GitHub releases](https://github.com/Omega-Destroyer/PairFree/releases/latest). See [PairFree for Linux](docs/LINUX.md). |
 
-Latest release: v0.40.0. Your earbuds must be paired in the phone's or computer's Bluetooth settings first. A few brands need a newer Android:
+Latest release: v0.41.0. Your earbuds must be paired in the phone's or computer's Bluetooth settings first. A few brands need a newer Android:
 AirPods need Android 17, or one of the few phones on Android 16 that already open their settings channel
 ([AirPods and Beats](docs/devices/apple.md)); they are not on Windows or Linux.
 
@@ -103,7 +103,7 @@ installer from this repository and, with it, that release's tarball and its sign
 release key:
 
 ```
-curl -fsSL https://raw.githubusercontent.com/Omega-Destroyer/PairFree/v0.40.0/tools/install_linux.sh | sh
+curl -fsSL https://raw.githubusercontent.com/Omega-Destroyer/PairFree/v0.41.0/tools/install_linux.sh | sh
 ```
 
 The tarball needs GTK 4 and BlueZ, which every mainstream desktop has; the AppImage brings both with it. The earbuds must be paired in the system's Bluetooth settings.
@@ -172,7 +172,8 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [HOCO](docs/devices/hoco.md) | 39 | — |
 | [Lenovo](docs/devices/lenovo.md) | 16 | — |
 | [Shokz](docs/devices/shokz.md) | 25 | — |
-| **Total: 38 brands** | **1812** | **67 tried** |
+| [Vivo](docs/devices/vivo.md) | 21 | — |
+| **Total: 39 brands** | **1833** | **67 tried** |
 <!-- devices-summary:end -->
 
 ## Help add your model
@@ -250,6 +251,7 @@ Each brand also has a page on the [web site](https://omega-destroyer.github.io/P
 - [Open-source hoco.music alternative](https://omega-destroyer.github.io/PairFree/open-source-hoco-app/)
 - [Open-source Smart Wearable+ or Smart Wearable alternative](https://omega-destroyer.github.io/PairFree/open-source-lenovo-app/)
 - [Open-source Shokz alternative](https://omega-destroyer.github.io/PairFree/open-source-shokz-app/)
+- [Open-source vivo TWS alternative](https://omega-destroyer.github.io/PairFree/open-source-vivo-app/)
 <!-- site-links:end -->
 
 ## Is this allowed?
@@ -276,7 +278,7 @@ be read promptly and anything that is your protected material will be removed. A
 PairFree will use it and credit you.
 
 PairFree is an independent project. It is not affiliated with or endorsed by SOUNDPEATS, Anker, Samsung, Sony, Bose, Harman (JBL), Apple, Nothing (and its
-CMF brand), Google, QCY, 1MORE, EarFun, Cambridge Audio, Sennheiser, Jabra, Skullcandy, Huawei, Honor, OnePlus, OPPO, Baseus, Dell, Fairphone, Moondrop, Yandex, Beyerdynamic, Teufel, Motorola, KZ, Xiaomi, TOZO, Walker's, EPOS, boAt, GOBOULT, Technics, HOCO, Lenovo or Shokz.
+CMF brand), Google, QCY, 1MORE, EarFun, Cambridge Audio, Sennheiser, Jabra, Skullcandy, Huawei, Honor, OnePlus, OPPO, Baseus, Dell, Fairphone, Moondrop, Yandex, Beyerdynamic, Teufel, Motorola, KZ, Xiaomi, TOZO, Walker's, EPOS, boAt, GOBOULT, Technics, HOCO, Lenovo, Shokz or Vivo.
 
 ## Credits
 

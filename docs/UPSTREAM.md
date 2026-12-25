@@ -281,6 +281,24 @@ No open-source project for EPOS headsets was found, so the check is the contribu
 
 Not reported to the contributor beyond the reply on the pull request.
 
+## Gadgetbridge: Shokz against the reading of the Shokz app 6.3.0
+
+Checked against Gadgetbridge's Shokz support and `cn.com.aftershokz.app` 6.3.0's own code (`data/shokz/research/FINDINGS.md` section 10; no pull request, a prior research pass). The app wins where they differ:
+
+| What | Gadgetbridge | The app |
+|---|---|---|
+| Service | Opens FEF0 for every Shokz device | FEF0 for most models; FC4A for OpenSwim Pro 2, OpenDots Air, OpenDots 2, OpenMeet2, OpenFit Air 2, OpenRun Air 2 and OpenRun Pro 2s; plain SPP for OpenRun Pro, OpenFit and OpenFit SE |
+| Head tracking read | `GET 0x3C` | `GET 0x3A` (`0x3C` reads the noise-reduction switch in the app) |
+| Noise-reduction read | `GET 0x3E` | `GET 0x3C` (`0x3E` reads the latency mode in the app) |
+| `GET 0x1E` | Named "MP3 mode set" | Call status |
+| Header | `01 00` | `01 00` too, except the app's Flutter screen (OpenFit 2 AI), which sends `01 01`; no difference on the classic models |
+
+Confirmed by the app: the frame layout and CRC, the OpenRun Pro 2's second gain-set bytes, the MAC-zeroed payload for turning multipoint off, OpenSwim's two button shortcuts, the language codes and the battery steps.
+
+Gadgetbridge-only, not seen in the app's code: a reported bug where the OpenRun Pro 2 sends a wrong CRC and device count on the paired-devices list once more than two devices are paired. PairFree's own paired-list read (`ShokzSession.pairedListRow`) takes the count byte as the app's own GET does, with no workaround for that case; a report would be needed to reproduce it.
+
+Not reported to the Gadgetbridge project (no pull request exists for this difference).
+
 ## OpenSCQ30: equalizer writes against the Soundcore app 5.0.35
 
 Checked 2026-12-22 against `CmmBtCmdService.j5` and the models' `CmdService` classes (the app picks the builder by the model's flags):

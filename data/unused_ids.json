@@ -1271,5 +1271,29 @@
     "TechnicsCommand.SET_MODEL_ID": "blocked: factory provisioning of the model number (never sent); checked: AirohaMmiMgr.setModelId and its callers (none)",
     "TechnicsCommand.SET_SOUND_MODE": "blocked: the app's sound mode selects the Airoha PEQ bank (0900/0901, sent here); this command is not used for it; checked: DeviceMmiAiroha4.setSoundMode (mPeqMgr.setPeqGroupIdx), SoundModeFragmentZui",
     "TechnicsCommand.START_JUSTMYVOICE": "blocked: starts a microphone trial in which the phone records and plays back, which needs the microphone permission that PairFree does not ask for; checked: JustMyVoiceActivity, JustMyVoiceAPI33Activity, android/app/src/main/AndroidManifest.xml"
+  },
+  "shokz": {
+    "ShokzCommands.CONNECT_DEVICE": "blocked: connects to one paired device by its own identity from a list the app reads live; no Setting kind holds a per-item list with its own connect/disconnect/delete actions (Settings.kt: Toggle, Choice, Level, Action, Text, Information, Pick); checked: Settings.kt, NEW.getBondedDevices/connectDevice call sites",
+    "ShokzCommands.DISCONNECT_DEVICE": "blocked: same per-item list gap as ShokzCommands.CONNECT_DEVICE; checked: Settings.kt, NEW.disconnectDevice call sites",
+    "ShokzCommands.DELETE_PAIRED_DEVICE": "blocked: same per-item list gap as ShokzCommands.CONNECT_DEVICE; removing one paired device by address, not the earbuds' own pairing list; checked: Settings.kt, NEW.deletePairedDevice call sites",
+    "ShokzCommands.CALLING_EQ": "blocked: OpenMeet2's separate equalizer for calls; BandEq (android/protocol/.../BandEq.kt) offers one equalizer per session for the Sound tab, not a second one for calls; checked: BandEq.kt, FINDINGS.md section 4 (CustomEQUtil calling-EQ methods)",
+    "ShokzCommands.CALLING_CUSTOM_EQ": "blocked: same single-equalizer gap as ShokzCommands.CALLING_EQ; checked: BandEq.kt",
+    "ShokzCommands.MEDIA_PLAY": "blocked: play/pause/skip duplicate the phone's own media keys, which already reach the earbuds over AVRCP; no PairFree screen sends player control (Goboult's BLUETRUM_21 is the same call); checked: FINDINGS.md section 12's media key builders, no app screen calling them outside its own now-playing bar",
+    "ShokzCommands.MEDIA_PAUSE": "blocked: same AVRCP duplicate as ShokzCommands.MEDIA_PLAY; checked: FINDINGS.md section 12",
+    "ShokzCommands.MEDIA_PREVIOUS": "blocked: same AVRCP duplicate as ShokzCommands.MEDIA_PLAY; checked: FINDINGS.md section 12",
+    "ShokzCommands.MEDIA_NEXT": "blocked: same AVRCP duplicate as ShokzCommands.MEDIA_PLAY; checked: FINDINGS.md section 12",
+    "ShokzCommands.RECONNECT_DEVICE": "never sent: FINDINGS.md section 8's NEVER_SEND list (reconnect-as-reboot); hard rule, no firmware/reset/reboot traffic without an on-screen confirmation PairFree does not offer for this one",
+    "ShokzCommands.RESET_EARBUDS": "never sent: factory reset (CLAUDE.md hard rules; FINDINGS.md section 8)",
+    "ShokzCommands.EXIT_OTA_MODE": "never sent: firmware-update traffic (CLAUDE.md hard rules; FINDINGS.md section 8)",
+    "ShokzCommands.ERASE_STORAGE": "never sent: format/erase (CLAUDE.md hard rules; FINDINGS.md section 8)",
+    "ShokzCommands.WIFI_OTA_CRC": "never sent: Wi-Fi OTA traffic (CLAUDE.md hard rules; FINDINGS.md section 8)",
+    "ShokzCommands.WIFI_OTA_URL": "never sent: Wi-Fi OTA traffic (CLAUDE.md hard rules; FINDINGS.md section 8)",
+    "ShokzCommands.ENCRYPT_HANDSHAKE": "never sent: the encrypted update handshake (CLAUDE.md hard rules; FINDINGS.md section 8)",
+    "ShokzCommands.GET_TIMESTAMP": "blocked: app-internal clock sync for its own logs; no setting; checked: FINDINGS.md section 8/15, NEW.getCurrentTime callers",
+    "ShokzCommands.B_MULTIPOINT_CONNECT_MODE": "blocked: same per-item list gap as ShokzCommands.CONNECT_DEVICE, on the OpenRun Pro's GAIA dialect; checked: FINDINGS.md section 1's GAIA command table",
+    "ShokzCommands.B_CONNECT_DEVICE": "blocked: same per-item list gap as ShokzCommands.CONNECT_DEVICE, on the OpenRun Pro's GAIA dialect; checked: FINDINGS.md section 1",
+    "ShokzCommands.B_DISCONNECT_DEVICE": "blocked: same per-item list gap as ShokzCommands.CONNECT_DEVICE, on the OpenRun Pro's GAIA dialect; checked: FINDINGS.md section 1",
+    "ShokzCommands.B_PLAYING_STATE": "blocked: same AVRCP duplicate as ShokzCommands.MEDIA_PLAY, on the OpenRun Pro's GAIA dialect; checked: FINDINGS.md section 1",
+    "ShokzCommands.B_MEDIA_KEY": "blocked: same AVRCP duplicate as ShokzCommands.MEDIA_PLAY, on the OpenRun Pro's GAIA dialect; checked: FINDINGS.md section 1"
   }
 }

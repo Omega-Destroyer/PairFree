@@ -560,6 +560,7 @@ object Brands {
             BoatSpec,
             GoboultSpec,
             TechnicsSpec,
+            LenovoSpec,
         )
     }
 

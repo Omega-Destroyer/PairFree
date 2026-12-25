@@ -11498,6 +11498,35 @@
           "expect": "some"
         }
       ]
+    },
+    {
+      "id": "boat-per-model-choices",
+      "brand": "boat",
+      "models": [
+        "All boAt products"
+      ],
+      "status": "open",
+      "what": "boAt's app trims each model's button choices (and the noise modes a few BES models write) by name; PairFree offers the family's list, so a model may be shown a choice the app does not offer for it.",
+      "reported": "boAt integration, 2026-12-24",
+      "needs": "Reading and building; no user input.",
+      "read": [
+        {
+          "path": "E:/Builds/research/boat-2026-12-24/jadx/sources/defpackage/m70.java",
+          "what": "f() filters the BES button functions per model and press; only the common list was ported."
+        },
+        {
+          "path": "E:/Builds/research/boat-2026-12-24/jadx/sources/defpackage/xad.java",
+          "what": "e4() lists the WuQi choices per press (ported) and the screen trims the Bluetrum ones by model name (not ported)."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/boat-2026-12-24/jadx/sources/defpackage",
+          "glob": ".java",
+          "pattern": "BluetrumTaps",
+          "expect": "some"
+        }
+      ]
     }
   ]
 }

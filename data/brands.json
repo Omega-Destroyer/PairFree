@@ -334,5 +334,13 @@
     "page": "docs/devices/shokz.md",
     "slug": "shokz",
     "table": "gen_shokz_table"
+  },
+  "philips": {
+    "maker": "PHILIPS",
+    "name": "Philips",
+    "class": "Philips",
+    "page": "docs/devices/philips.md",
+    "slug": "philips",
+    "table": "gen_philips_table"
   }
 }

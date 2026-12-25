@@ -99,7 +99,7 @@ public class BoatBluetrumTalk(model: BoatModel?) : BoatTalk(model) {
             KEY -> d.size == 3 && d[0] in 1..8 && d[1] == 1 && d[2] <= 11
             WORK_MODE, IN_EAR, SPATIAL -> d.size == 1 && d[0] <= 1
             MULTIPOINT -> d.size == 3 && d[0] == 1 && d[1] == 1 && d[2] <= 1
-            ANC -> d.size == 3 && d[0] in 1..2 && d[1] == 1 && d[2] <= 5
+            ANC -> d.size == 3 && d[1] == 1 && (d[0] == 1 && d[2] <= 5 || d[0] == 2 && d[2] in LEVELS.values)
             else -> false
         }
     }
@@ -148,6 +148,7 @@ public class BoatBluetrumTalk(model: BoatModel?) : BoatTalk(model) {
             TAG_WORK_MODE -> toggle(BoatRowsKeys.GAME, first == 1)
             TAG_IN_EAR -> toggle(BoatRowsKeys.IN_EAR, first == 1)
             TAG_ANC -> takeAnc(first)
+            TAG_ANC_LEVEL -> takeLevel(first)
             TAG_SPATIAL -> toggle(BoatRowsKeys.SPATIAL, first != 0)
             TAG_MULTIPOINT -> toggle(BoatRowsKeys.MULTIPOINT, first == 1)
             else -> false
@@ -169,6 +170,11 @@ public class BoatBluetrumTalk(model: BoatModel?) : BoatTalk(model) {
             changed = choice(BoatRowsKeys.ANC_PROFILE, PROFILE_OF[mode], PROFILES.keys.toList()) || changed
         }
         return changed
+    }
+
+    private fun takeLevel(value: Int): Boolean {
+        val name = LEVELS.entries.firstOrNull { it.value == value }?.key ?: return false
+        return has("anc") && choice(BoatRowsKeys.ANC_STRENGTH, name, LEVELS.keys.toList())
     }
 
     private fun takeKeys(v: ByteArray): Boolean {
@@ -200,6 +206,10 @@ public class BoatBluetrumTalk(model: BoatModel?) : BoatTalk(model) {
         val on = if (value == true) 1 else 0
         fun back(tag: Int) = readBack(message(DEVICE_INFO, tag, 0))
         return when (key) {
+            BoatRowsKeys.ANC_STRENGTH -> {
+                val level = LEVELS[value] ?: return null
+                listOf(message(ANC, 2, 1, level)).also { back(TAG_ANC_LEVEL) }
+            }
             BoatRowsKeys.ANC_PROFILE -> {
                 val mode = PROFILES[value] ?: return null
                 listOf(message(ANC, 1, 1, mode)).also { back(TAG_ANC) }
@@ -247,10 +257,11 @@ public class BoatBluetrumTalk(model: BoatModel?) : BoatTalk(model) {
         const val TAG_WORK_MODE = 8
         const val TAG_IN_EAR = 9
         const val TAG_ANC = 12
+        const val TAG_ANC_LEVEL = 17
         const val TAG_SPATIAL = 24
         const val TAG_MULTIPOINT = 25
 
-        val TAGS = listOf(TAG_POWER, TAG_FIRMWARE, TAG_EQ, TAG_KEYS, TAG_WORK_MODE, TAG_IN_EAR, TAG_ANC, TAG_SPATIAL, TAG_MULTIPOINT)
+        val TAGS = listOf(TAG_POWER, TAG_FIRMWARE, TAG_EQ, TAG_KEYS, TAG_WORK_MODE, TAG_IN_EAR, TAG_ANC, TAG_ANC_LEVEL, TAG_SPATIAL, TAG_MULTIPOINT)
 
         val FUNCTIONS = mapOf(
             "disabled" to 0, "recall" to 1, "assistant" to 2, "previous" to 3, "next" to 4, "volume_up" to 5, "volume_down" to 6, "play_pause" to 7,
@@ -264,5 +275,8 @@ public class BoatBluetrumTalk(model: BoatModel?) : BoatTalk(model) {
 
         val PROFILES = linkedMapOf("noisy" to 1, "commute" to 3, "indoor" to 4, "adaptive" to 5)
         val PROFILE_OF = mapOf(1 to "noisy", 3 to "commute", 4 to "indoor", 5 to "adaptive")
+
+        /** The app's three strengths and the bytes it sends for them. */
+        val LEVELS = linkedMapOf("low" to 0, "mid" to 2, "high" to 4)
     }
 }

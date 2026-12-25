@@ -342,5 +342,13 @@
     "page": "docs/devices/philips.md",
     "slug": "philips",
     "table": "gen_philips_table"
+  },
+  "ugreen": {
+    "maker": "UGREEN",
+    "name": "UGREEN",
+    "class": "Ugreen",
+    "page": "docs/devices/ugreen.md",
+    "slug": "ugreen",
+    "table": "gen_ugreen_table"
   }
 }

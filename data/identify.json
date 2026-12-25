@@ -94,7 +94,8 @@
     "HOCO": ["HOCO"],
     "LENOVO": ["Lenovo"],
     "SHOKZ": ["Shokz"],
-    "PHILIPS": ["Philips"]
+    "PHILIPS": ["Philips"],
+    "UGREEN": ["UGREEN"]
   },
   "weak_brands": ["WALKERS"],
   "not_ours": [

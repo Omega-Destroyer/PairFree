@@ -4502,3 +4502,10 @@ val generatePhilipsTables = tasks.register<GenerateBrandTables>("generatePhilips
     packageName = "io.github.omegadestroyer.pairfree.protocol.philips"
     outputDir = layout.buildDirectory.dir("generated/philips")
 }
+
+val generateUgreenTables = tasks.register<GenerateBrandTables>("generateUgreenTables") {
+    commandsJson = rootProject.layout.projectDirectory.file("../data/ugreen/commands.json")
+    brandClass = "Ugreen"
+    packageName = "io.github.omegadestroyer.pairfree.protocol.ugreen"
+    outputDir = layout.buildDirectory.dir("generated/ugreen")
+}

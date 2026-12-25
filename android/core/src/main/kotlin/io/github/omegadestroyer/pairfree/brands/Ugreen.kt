@@ -1,0 +1,85 @@
+package io.github.omegadestroyer.pairfree.brands
+
+import io.github.omegadestroyer.pairfree.bluetooth.Brand
+import io.github.omegadestroyer.pairfree.bluetooth.ControlLink
+import io.github.omegadestroyer.pairfree.bluetooth.Paired
+import io.github.omegadestroyer.pairfree.eq.BandEqTarget
+import io.github.omegadestroyer.pairfree.eq.EqSource
+import io.github.omegadestroyer.pairfree.protocol.EarbudState
+import io.github.omegadestroyer.pairfree.protocol.Form
+import io.github.omegadestroyer.pairfree.protocol.Model
+import io.github.omegadestroyer.pairfree.protocol.ugreen.UgreenModel
+import io.github.omegadestroyer.pairfree.protocol.ugreen.UgreenModels
+import io.github.omegadestroyer.pairfree.protocol.ugreen.UgreenSession
+
+/**
+ * UGREEN's current-generation ("UG3 standard", schema-driven) headphones, read from the app's own bundled protocol schema
+ * (docs/ugreen/PROTOCOL.md): one 0xAA-framed TLV command per feature, over classic RFCOMM SPP, the standard UUID (the
+ * app's device-registration data lists only SPP/CLASSIC for every current headphone model; no BLE). The app also bundles
+ * two older chip SDKs (JieLi, Realtek) for about 37 earlier models that do not speak this schema at all; those are not
+ * covered here (docs/ugreen/PROTOCOL.md section 2). Recognised by the model names of the app's device-registration
+ * files and, as a fallback, by the brand word, so an unlisted product still gets what its features offer. Not tried on
+ * any device.
+ */
+object UgreenSpec : BrandSpec(Brand.UGREEN) {
+    override val officialApp = "UGREEN Audio"
+
+    /** The words and confirmations of the brand's rows: data/ugreen/rows.json, made into Kotlin by tools/gen_brand_rows.py (docs/ROWS_CLEANUP.md). */
+    override val rows get() = io.github.omegadestroyer.pairfree.rows.UgreenRows.data
+
+    override val offersRecording: Boolean get() = false
+
+    override fun mayHaveEq(device: Paired): Boolean = true
+
+    private fun product(device: Paired): UgreenModel? = UgreenModels.ALL.firstOrNull { it.name == device.model } ?: UgreenModels.fromName(device.name)
+
+    override fun paired(address: String, name: String, uuids: List<String>): Paired? {
+        val known = UgreenModels.fromName(name)
+        if (known == null && !name.contains("UGREEN", ignoreCase = true)) return null
+        return Paired(address, name, brand, null, known?.name)
+    }
+
+    override fun model(device: Paired, state: EarbudState): Model = Model(
+        code = product(device)?.name ?: "UGREEN",
+        names = listOf(device.name),
+        family = "ugreen",
+        form = Form.EARBUDS,
+    )
+
+    override fun driver(device: Paired, host: DriverHost): BrandDriver = UgreenDriver(host, product(device))
+}
+
+private class UgreenDriver(host: DriverHost, private val product: UgreenModel?) : TalkDriver<ByteArray, UgreenSession>(host) {
+    override fun talk(opened: ControlLink): UgreenSession = UgreenSession(product)
+
+    /** The preset equalizer, once `queryHeadphoneStatus` has answered the EQ mode. The custom curve's own band grid is not sent (docs/ugreen/PROTOCOL.md: the schema gives no default). */
+    override fun eqSource(device: Paired, model: Model?): EqSource? {
+        val eq = talk?.takeIf { it.eqKnown } ?: return null
+        val target = BandEqTarget(eq)
+        return EqSource(eq.eqPresetNames to eq.eqBandsHz, target.layout, target) { existing -> eq.eqReport?.let { target.reportedAs(it, existing) } }
+    }
+
+    override fun sendEq(frames: List<ByteArray>) {
+        val current = talk ?: return
+        if (!host.connected) return
+        if (send(current, frames, replaces = EQ_WRITE)) publish(current)
+    }
+
+    override fun report(info: ReportInfo): String? {
+        val current = talk ?: return null
+        fun hex(bytes: ByteArray) = bytes.joinToString("") { (it.toInt() and 0xFF).toString(16).padStart(2, '0') }
+        return buildString {
+            reportHead(info)
+            appendLine("Brand:           UGREEN")
+            appendLine("Model:           ${product?.name ?: "not matched by name"}")
+            appendLine("Firmware:        ${current.state.firmware?.text ?: "unknown"}")
+            appendLine("Battery:         ${current.state.batteryLeft ?: "-"}/${current.state.batteryRight ?: "-"}/${current.state.batteryCase ?: "-"}")
+            appendLine("Settings read:   ${current.groups.flatMap { it.settings }.joinToString { it.key }}")
+            reportTraffic()
+            appendLine()
+            appendLine("The last answer to each command PairFree asked (cmdType: bytes as hex):")
+            for ((id, bytes) in current.replies) appendLine("  $id: ${hex(bytes)}")
+            reportApp(info)
+        }
+    }
+}

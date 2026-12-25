@@ -564,6 +564,7 @@ object Brands {
             LenovoSpec,
             ShokzSpec,
             PhilipsSpec,
+            UgreenSpec,
         )
     }
 

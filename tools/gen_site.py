@@ -474,6 +474,18 @@ BRANDS = [
         ],
         notes="Philips support is read from the Philips Headphones app. It has not been tried with PairFree on any product yet.",
     ),
+    dict(
+        slug="ugreen", page="ugreen", name="UGREEN", app="UGREEN",
+        title="Open-source UGREEN alternative",
+        lead="PairFree is a free, open-source Android and Windows app that controls UGREEN earbuds and headphones without the UGREEN app: no account, no internet access.",
+        does=[
+            "Batteries, firmware, noise cancelling with depth and a custom level, and transparency",
+            "Game mode, wind noise reduction, spatial audio and dual device connection",
+            "High-resolution audio, audio sharing with up to two phones, and wear detection",
+            "13 named EQ presets, touch and physical key gestures, voice prompts, AI switches and reminders",
+        ],
+        notes="UGREEN support is read from the UGREEN app's own bundled protocol schema. It has not been tried with PairFree on any product yet.",
+    ),
 ]
 
 QUESTIONS = [

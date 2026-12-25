@@ -173,7 +173,8 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [Lenovo](docs/devices/lenovo.md) | 16 | — |
 | [Shokz](docs/devices/shokz.md) | 25 | — |
 | [Philips](docs/devices/philips.md) | 93 | — |
-| **Total: 39 brands** | **1905** | **67 tried** |
+| [UGREEN](docs/devices/ugreen.md) | 14 | — |
+| **Total: 40 brands** | **1919** | **67 tried** |
 <!-- devices-summary:end -->
 
 ## Help add your model
@@ -252,6 +253,7 @@ Each brand also has a page on the [web site](https://omega-destroyer.github.io/P
 - [Open-source Smart Wearable+ or Smart Wearable alternative](https://omega-destroyer.github.io/PairFree/open-source-lenovo-app/)
 - [Open-source Shokz alternative](https://omega-destroyer.github.io/PairFree/open-source-shokz-app/)
 - [Open-source Philips Headphones alternative](https://omega-destroyer.github.io/PairFree/open-source-philips-app/)
+- [Open-source UGREEN alternative](https://omega-destroyer.github.io/PairFree/open-source-ugreen-app/)
 <!-- site-links:end -->
 
 ## Is this allowed?

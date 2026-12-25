@@ -61,6 +61,7 @@ import io.github.omegadestroyer.pairfree.protocol.Form
 import io.github.omegadestroyer.pairfree.protocol.Model
 import io.github.omegadestroyer.pairfree.protocol.SettingGroup
 import io.github.omegadestroyer.pairfree.protocol.SettingTab
+import io.github.omegadestroyer.pairfree.protocol.SoundpeatsSettings
 import io.github.omegadestroyer.pairfree.protocol.apple.AppleModels
 import io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreState
 import io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreTouch
@@ -81,14 +82,20 @@ internal enum class Tab(@StringRes val title: Int) {
 @Composable
 internal fun ConnectedScreen(vm: AppViewModel, device: Paired, live: Boolean, localSleep: LocalSleepSelection) {
     val state by vm.connection.state.collectAsStateWithLifecycle()
-    val model = modelOf(device, state)
+    val model = remember(device, state.firmware?.code, state.firmware?.text, state.supports(Command.BATTERY_RIGHT)) { modelOf(device, state) }
     LaunchedEffect(device.address, model) { vm.openEqualizer(device, model) }
     val eq by vm.equalizer.state.collectAsStateWithLifecycle()
     val extra by vm.connection.extra.collectAsStateWithLifecycle()
     val soundcore = extra as? SoundcoreState
     val brandSettings by vm.connection.settings.collectAsStateWithLifecycle()
-    // The driver's rows, or for SOUNDPEATS earbuds the rows that follow from the state they answered.
-    val settings = Brands[device.brand].groups(state, model, brandSettings)
+    // The driver's rows, or for SOUNDPEATS earbuds the rows that follow from the state they answered. Battery and
+    // signal updates leave the rows alone: only the values they read are part of the key.
+    val settingsState = if (device.brand == Brand.SOUNDPEATS) {
+        state.values.filterKeys { it in SoundpeatsSettings.stateCommands }
+    } else {
+        null
+    }
+    val settings = remember(device.brand, model, brandSettings, settingsState) { Brands[device.brand].groups(state, model, brandSettings) }
     val status by vm.statusUi.collectAsStateWithLifecycle()
     val prompt by vm.statusPrompt.collectAsStateWithLifecycle()
     StatusPrompts(prompt, device.address, vm::statusPromptDone)
@@ -123,41 +130,47 @@ internal fun ConnectedScreen(
     var sealCheck by rememberSaveable { mutableStateOf(false) }
     var sleepSounds by rememberSaveable { mutableStateOf(false) }
     var finder by rememberSaveable { mutableStateOf(false) }
-    val model = modelOf(device, state)
+    val model = remember(device, state.firmware?.code, state.firmware?.text, state.supports(Command.BATTERY_RIGHT)) { modelOf(device, state) }
     if (sealCheck) {
         SealCheckScreen(onClose = { sealCheck = false })
         return
     }
     val uploader = if (Brands[device.brand].offersSleepSounds(device)) actions.sleepUploader() else null
     if (sleepSounds && uploader != null) {
-        SleepSoundScreen(device.address, uploader, onClose = { sleepSounds = false })
+        SleepSoundScreen(device.address, uploader, settings, onClose = { sleepSounds = false })
         return
     }
     if (fitTest) {
         FitTestScreen(device, state, actions, onClose = { fitTest = false })
         return
     }
-    val oneplusTest = remember(device.address, state) { actions.oneplusHearingTest() }
+    val oneplusTest = remember(device.address, state.firmware?.code, live) { actions.oneplusHearingTest() }
     if (hearingTest && oneplusTest != null) {
-        // The test that was there when the screen opened stays until it closes: `oneplusTest` is made anew whenever the
-        // earbuds report anything, and a new one mid-test would start its points over under another id.
+        // The test that was there when the screen opened stays until it closes; a new one mid-test would start its points over.
         val running = remember { oneplusTest }
         OneplusHearingTestScreen(running, actions::sendFrames, onClose = { hearingTest = false })
         return
     }
     val ownHearing = Brands[device.brand].ownHearingTest(device)
-    val jblPersonifi = if (ownHearing is OwnHearingTest.Jbl) remember(device.address, state) { actions.jblPersonifi() } else null
+    val jblPersonifi = if (ownHearing is OwnHearingTest.Jbl) remember(device.address, state.firmware?.code, live) { actions.jblPersonifi() } else null
     if (hearingTest && jblPersonifi != null) {
         // As the Oneplus test: the hold on the channel that was there when the screen opened stays until it closes.
         val host = remember { jblPersonifi }
         JblPersonifiScreen(host, onClose = { hearingTest = false })
         return
     }
-    val soundcoreHearing = if (ownHearing is OwnHearingTest.Soundcore) remember(device.address, state) { actions.soundcoreHearing() } else null
+    val soundcoreHearing = if (ownHearing is OwnHearingTest.Soundcore) remember(device.address, state.firmware?.code, live) { actions.soundcoreHearing() } else null
     if (hearingTest && soundcoreHearing != null) {
         // As the Oneplus test: the hold on the channel that was there when the screen opened stays until it closes.
         val host = remember { soundcoreHearing }
         SoundcoreHearingScreen(host, onClose = { hearingTest = false })
+        return
+    }
+    val soundcoreHearId5 = if (ownHearing is OwnHearingTest.SoundcoreHearId5) remember(device.address, state) { actions.soundcoreHearId5() } else null
+    if (hearingTest && soundcoreHearId5 != null) {
+        // As the Oneplus test: the hold on the channel that was there when the screen opened stays until it closes.
+        val host = remember { soundcoreHearId5 }
+        SoundcoreHearId5Screen(host, onClose = { hearingTest = false })
         return
     }
     val qcyHearing = ownHearing as? OwnHearingTest.Qcy
@@ -187,10 +200,10 @@ internal fun ConnectedScreen(
                 Tab.SOUND -> SoundScreen(
                     eq, eqActions, if (Brands[device.brand].offersRecording) actions::openCapture else null, settings, actions::changeSetting,
                     unavailableNote = Brands[device.brand].eqNote(device).text,
-                    onHearingTest = if (samsungHearing || qcyHearing != null || jblPersonifi != null || soundcoreHearing != null || oneplusTest != null || hearing != null) ({ hearingTest = true }) else null,
+                    onHearingTest = if (samsungHearing || qcyHearing != null || jblPersonifi != null || soundcoreHearing != null || soundcoreHearId5 != null || oneplusTest != null || hearing != null) ({ hearingTest = true }) else null,
                     onFinder = if (eq != null && eq.target.hasCustom) ({ finder = true }) else null,
                 )
-                Tab.CONTROLS -> ControlsScreen(device, state, actions, touch, settings)
+                Tab.CONTROLS -> ControlsScreen(device, state, actions, touch, settings, model)
                 Tab.DEVICE -> DeviceScreen(device, state, model, actions, settings, status, { fitTest = true }, { sealCheck = true }, if (uploader != null) ({ sleepSounds = true }) else null, localSleep)
             }
         }
@@ -242,12 +255,12 @@ private fun HomeScreen(
     onOpenSound: () -> Unit,
 ) {
     val form = model?.form ?: Form.EARBUDS
-    val art = deviceArt(state.firmware?.code, device.name, form)
+    val art = remember(state.firmware?.code, device.name, form) { deviceArt(state.firmware?.code, device.name, form) }
     TabContent {
         // Model name and connection state, and a button to switch earbuds.
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(device.name, style = Look.type.title)
+                Text(device.shownName, style = Look.type.title)
                 val firmware = state.firmware?.let { stringResource(R.string.firmware, it.version) }
                 val link = stringResource(if (live) R.string.connected else R.string.reconnecting)
                 Label(listOfNotNull(link, firmware).joinToString("  ·  "), color = if (live) Look.colors.label else Look.colors.accent)
@@ -269,9 +282,9 @@ private fun HomeScreen(
         // Battery for left, case and right: drawing, then a percentage and a bar, or one bar per step
         // for devices that report steps. Headphones and speakers show the whole product
         // and a case where the device reports one.
-        val wholeProduct = AppleModels.b2p(device.name) != null
+        val wholeProduct = AppleModels.b2p(device.name) != null || model?.wholeBattery == true
         val batteries = when (form) {
-            // Apple's Beats report one level for the whole product (docs/apple/B2P.md): not a left bud.
+            // Apple's Beats report one level for the whole product (docs/apple/B2P.md), and some earbuds for the pair ([Model.wholeBattery]): not a left bud.
             Form.EARBUDS -> if (wholeProduct) listOfNotNull(
                 Battery(R.string.earbuds_battery, state.battery(Command.BATTERY_LEFT), art.bud, mirrored = false)
                     .takeIf { state.supports(Command.BATTERY_LEFT) },
@@ -294,6 +307,7 @@ private fun HomeScreen(
         if (batteries.isEmpty()) {
             // The older Beats (BCD) have no battery or noise control that PairFree reads: say so instead of waiting for ever.
             if (AppleModels.bcd(device.name) != null) Label(stringResource(R.string.beats_bcd_home))
+            else if (state.pairing == 0) Label(stringResource(R.string.waiting_pairing))
             else if (!reportOnly) Label(stringResource(R.string.reading))
         } else {
             Panel {
@@ -447,13 +461,20 @@ private fun SwitchTile(
     val shape = Look.shape.control
     val on = state.switch(command) == true
     val blocked = state.blockedByLdac(command, model)
+    val explain = command in state.blocked
+    var blockedNotice by remember { mutableStateOf(false) }
+    if (blockedNotice) NoticeDialog(title, stringResource(R.string.needs_ldac_off)) { blockedNotice = false }
     Column(
         modifier
             .fillMaxHeight()
             .surface(shape, c.raised, if (on && !blocked) c.accent else c.outline, raised = !blocked)
             .toggleable(value = on, enabled = !blocked, role = Role.Switch) {
-                actions.set(command, if (it) 1 else 0)
-                if (it) onTurnedOn()
+                if (it && explain) {
+                    blockedNotice = true
+                } else {
+                    actions.set(command, if (it) 1 else 0)
+                    if (it) onTurnedOn()
+                }
             }
             .padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -464,7 +485,7 @@ private fun SwitchTile(
         }
         Text(
             when {
-                blocked -> stringResource(R.string.needs_ldac_off)
+                blocked || explain -> stringResource(R.string.needs_ldac_off)
                 on -> stringResource(R.string.on)
                 else -> stringResource(R.string.off)
             },

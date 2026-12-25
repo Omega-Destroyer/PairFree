@@ -1,0 +1,17 @@
+moto buds 2 (XT2643-1): a user's device report, PairFree 0.30.0, Android 17
+Source:  GitHub issue #315, 2026-12-19, unedited except that the connection log's repeated 'send (contents not recorded)' lines are left out.
+
+**PairFree device report**
+Bluetooth name:  moto buds 2
+Brand:           Motorola
+Model:           moto buds 2
+Protocol:        Motorola MIPP PDU (HEAD/TAIL frames)
+Firmware:        2021
+Battery:         92/93/99
+Settings read:   motorola_noise_mode, motorola_hi_res, motorola_low_latency, motorola_volume_boost, motorola_bass_enhancement, motorola_eq_reset, motorola_device_name, motorola_dual_connection, motorola_in_ear_detection, motorola_gesture_left_double_tap, motorola_gesture_right_double_tap, motorola_gesture_left_triple_tap, motorola_gesture_right_triple_tap, motorola_gesture_left_long_press, motorola_gesture_right_long_press, motorola_gesture_tutorial, motorola_find_left, motorola_find_right
+Channel:         2170 bytes sent, 6465 received
+App:             PairFree 0.30.0
+OS:              Android 17 (API 37)
+Captured:        2026-12-19 13:23 UTC
+
+Connection log (last 100 lines, milliseconds since the attempt began; no message contents):

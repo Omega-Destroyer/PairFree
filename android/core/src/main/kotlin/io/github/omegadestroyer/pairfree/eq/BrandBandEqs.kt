@@ -70,7 +70,7 @@ class QcyBandEq(private val session: QcyControl, eq: QcyEq) : BandEq {
 
     /** A preset goes to the earbuds as the curve it is, through the same write as the user's own curve (whole dB, within the model's range). */
     override fun eqPresetFrames(name: String): List<ByteArray>? =
-        curves[name]?.let { c -> session.eqCustom(c.map { it.roundToInt().coerceIn(-eqRangeDb, eqRangeDb) }) } ?: session.eqPreset(name)
+        session.eqPreset(name) ?: curves[name]?.let { c -> session.eqCustom(c.map { it.roundToInt().coerceIn(-eqRangeDb, eqRangeDb) }) }
     override fun eqCustomFrames(gains: List<Int>): List<ByteArray>? = session.eqCustom(gains)
 
     /** What [eq] says the earbuds hold; null while they hold one of QCY's presets, whose curve is unknown, or another band set. */
@@ -270,13 +270,15 @@ class SamsungBandEq(private val model: SamsungModel, private val curves: List<Li
 /**
  * Melomania Connect's equalizer (docs/cambridge/PROTOCOL.md section 9): Qualcomm's music processing user set, whose bands the earbuds report (frequency and
  * gain, in tenths of a dB on the wire). The app's presets are band gains it writes to that set, so they are curves here, and so is the user's own. The range is
- * the app's: down to -9 dB, up to +3 dB; the screen offers 9 either way and the session clamps what goes out. The models whose curve the app does not let
+ * the app's: down to -9 dB, up to +3 dB, which the screen offers as it is (the layout's lowest and highest gain). The models whose curve the app does not let
  * the user edit (the X100) take presets only.
  */
 class CambridgeBandEq(private val session: CambridgeConnectSession) : BandEq {
     private val presets: List<Pair<String, List<Double>>> = session.eqPresets
     override val eqBandsHz: List<Int> = session.eqBands?.map { it.first }.orEmpty()
     override val eqRangeDb: Int = maxOf(abs(session.eqMinDb), abs(session.eqMaxDb)).roundToInt()
+    override val eqLowestDb: Int = kotlin.math.ceil(session.eqMinDb).toInt()
+    override val eqHighestDb: Int = kotlin.math.floor(session.eqMaxDb).toInt()
     override val eqPresetNames: List<String> = presets.map { it.first }
     override val eqPresetGains: Map<String, List<Double>> = if (eqBandsHz.isEmpty()) emptyMap() else presets.toMap()
     override val eqReport: BandEqReport? = null
@@ -311,6 +313,13 @@ class SennheiserBandEq(private val session: io.github.omegadestroyer.pairfree.pr
     override val eqPresetGains: Map<String, List<Double>> = if (eqBandsHz.isEmpty()) emptyMap() else presets.toMap()
     override val eqReport: BandEqReport? = null
 
+    /** The IE 80S BT's app sets each band's filter frequency and Q itself (Q 0.707); those are the defaults, and the user may move them. The other products' filters are fixed by the app's calculation. */
+    override val eqBaseBands: List<EqBand> = session.eqBaseBands
+    override val eqTuning: EqTuning? = EqTuning(minQ = 0.25, maxQ = 8.0, qStep = 0.05).takeIf { eqBaseBands.isNotEmpty() }
+    override val eqWritesBands: Boolean = true
+
+    override fun eqTunedFrames(gains: List<Double>, tune: List<EqBandTune>, preampDb: Int): List<ByteArray>? = session.eqTunedCurve(gains, tune)
+
     override fun eqPresetFrames(name: String): List<ByteArray>? = presets.firstOrNull { it.first == name }?.let { session.eqCurve(it.second) }
 
     override fun eqCustomFrames(gains: List<Int>): List<ByteArray>? = if (eqBandsHz.isEmpty()) null else session.eqCurve(gains.map(Int::toDouble))
@@ -329,15 +338,24 @@ class SennheiserBandEq(private val session: io.github.omegadestroyer.pairfree.pr
 
 /**
  * Jabra's music equalizer (docs/jabra/PROTOCOL.md, Music EQ and presets): the bands the earbuds describe, each with a maximum of its own (the screen's range is
- * the smallest), written whole as the Sound+ app's native setter writes them. The six presets are the app's percentages of each band's maximum, applied as a curve.
+ * the largest and each band is held to its own maximum), written whole as the Sound+ app's native setter writes them. The six presets are the app's percentages of each band's maximum, applied as a curve.
  */
 class JabraBandEq(private val session: io.github.omegadestroyer.pairfree.protocol.jabra.JabraEqSource) : BandEq {
     private val presets: List<Pair<String, List<Double>>> = session.eqPresets.map { (name, gains) -> (PRESET_NAMES[name] ?: name) to gains }
     override val eqBandsHz: List<Int> = session.eqBandsHz
-    override val eqRangeDb: Int = kotlin.math.floor(session.eqMaxDb).toInt()
+    /** Each band's own maximum, as the app gives it (feature 7); the range is the largest, and a band is held to its own. */
+    override val eqBandLimitsDb: List<Double>? = session.eqBandMaxDb.takeIf { it.size == session.eqBandsHz.size && it.isNotEmpty() }
+    override val eqRangeDb: Int = eqBandLimitsDb?.let { kotlin.math.floor(it.max()).toInt() } ?: kotlin.math.floor(session.eqMaxDb).toInt()
     override val eqPresetNames: List<String> = presets.map { it.first }
     override val eqPresetGains: Map<String, List<Double>> = if (eqBandsHz.isEmpty()) emptyMap() else presets.toMap()
     override val eqReport: BandEqReport? = null
+
+    /** Jabra's definitions give only ranges (20 Hz to 20 kHz, Q 0.25 to 8); the Gnp write carries each band's frequency and Q, the Qualcomm one gains only. */
+    override val eqBaseBands: List<EqBand> = session.eqBaseBands
+    override val eqTuning: EqTuning? = EqTuning(minQ = 0.25, maxQ = 8.0, qStep = 0.05).takeIf { eqBaseBands.isNotEmpty() }
+    override val eqWritesBands: Boolean = true
+
+    override fun eqTunedFrames(gains: List<Double>, tune: List<EqBandTune>, preampDb: Int): List<ByteArray>? = session.eqTunedCurve(gains, tune)
 
     override fun eqPresetFrames(name: String): List<ByteArray>? = presets.firstOrNull { it.first == name }?.let { session.eqCurve(it.second) }
 

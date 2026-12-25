@@ -1,0 +1,1733 @@
+{
+ "_about": "boAt's earbuds, headphones and neckbands as boAt Hearables holds them (docs/boat/PROTOCOL.md): the service of each chip family, the commands each family's classes build (1.8.4, checked against 1.9.1 for what changed) and the products of the app's own list, read from the app after the owner signed in, with those its code names besides (transport = family, chip = the flags of what their rows may show). Nothing here was tried on a device.",
+ "wire": {
+  "wuqi_uuid": "00007034-0000-1000-8000-00805f9b34fb",
+  "bes_uuid": "66666666-6666-6666-6666-666666666666",
+  "airoha_uuid": "00000000-0000-0000-0099-aabbccddeeff",
+  "spp_uuid": "00001101-0000-1000-8000-00805f9b34fb",
+  "bluetrum_uuid": "b6632277-0642-458b-a7a0-23fb1dc92c93",
+  "case_service": "0000fae0-0000-1000-8000-00805f9b34fb"
+ },
+ "families": {
+  "wuqiget": {
+   "files": [
+    "BoatWuqi"
+   ]
+  },
+  "wuqiset": {
+   "files": [
+    "BoatWuqi"
+   ]
+  },
+  "wuqieq": {
+   "files": [
+    "BoatWuqi"
+   ]
+  },
+  "wuqimimi": {
+   "files": [
+    "BoatWuqi"
+   ]
+  },
+  "wuqireset": {
+   "files": [
+    "BoatNoReset"
+   ]
+  },
+  "bes": {
+   "files": [
+    "BoatBes"
+   ]
+  },
+  "bluetrum": {
+   "files": [
+    "BoatBluetrum"
+   ]
+  },
+  "jieli": {
+   "files": [
+    "BoatJieli"
+   ]
+  },
+  "airoha": {
+   "files": [
+    "BoatAiroha"
+   ]
+  },
+  "case": {
+   "files": [
+    "BoatCase"
+   ]
+  },
+  "ceva": {
+   "files": [
+    "BoatCeva"
+   ]
+  }
+ },
+ "features": {},
+ "commands": [
+  {
+   "family": "wuqiget",
+   "id": "WUQIGET_05",
+   "name": "battery",
+   "what": "read the batteries (group 01)",
+   "command": 5,
+   "source": "vendor_app"
+  },
+  {
+   "family": "wuqiget",
+   "id": "WUQIGET_02",
+   "name": "firmware",
+   "what": "read the firmware version",
+   "command": 2,
+   "source": "vendor_app"
+  },
+  {
+   "family": "wuqiget",
+   "id": "WUQIGET_08",
+   "name": "eq",
+   "what": "read the equalizer",
+   "command": 8,
+   "source": "vendor_app"
+  },
+  {
+   "family": "wuqiget",
+   "id": "WUQIGET_07",
+   "name": "buttons",
+   "what": "read the button map",
+   "command": 7,
+   "source": "vendor_app"
+  },
+  {
+   "family": "wuqiget",
+   "id": "WUQIGET_0C",
+   "name": "anc",
+   "what": "read the noise mode",
+   "command": 12,
+   "source": "vendor_app"
+  },
+  {
+   "family": "wuqiget",
+   "id": "WUQIGET_09",
+   "name": "in_ear",
+   "what": "read in-ear detection",
+   "command": 9,
+   "source": "vendor_app"
+  },
+  {
+   "family": "wuqiget",
+   "id": "WUQIGET_0A",
+   "name": "multipoint",
+   "what": "read two devices at once",
+   "command": 10,
+   "source": "vendor_app"
+  },
+  {
+   "family": "wuqiget",
+   "id": "WUQIGET_0B",
+   "name": "spatial",
+   "what": "read spatial audio",
+   "command": 11,
+   "source": "vendor_app"
+  },
+  {
+   "family": "wuqiget",
+   "id": "WUQIGET_0F",
+   "name": "codec",
+   "what": "read the codec",
+   "command": 15,
+   "source": "vendor_app"
+  },
+  {
+   "family": "wuqiget",
+   "id": "WUQIGET_04",
+   "name": "tws",
+   "what": "read whether the earbuds are linked",
+   "command": 4,
+   "source": "vendor_app"
+  },
+  {
+   "family": "wuqiget",
+   "id": "WUQIGET_06",
+   "name": "ids",
+   "what": "read the product and vendor ids",
+   "command": 6,
+   "source": "vendor_app"
+  },
+  {
+   "family": "wuqiget",
+   "id": "WUQIGET_12",
+   "name": "unknown_12",
+   "what": "a constant of the app's table with no caller",
+   "command": 18,
+   "source": "vendor_app"
+  },
+  {
+   "family": "wuqiset",
+   "id": "WUQISET_01",
+   "name": "button",
+   "what": "set one button",
+   "command": 1,
+   "source": "vendor_app"
+  },
+  {
+   "family": "wuqiset",
+   "id": "WUQISET_04",
+   "name": "in_ear",
+   "what": "set in-ear detection",
+   "command": 4,
+   "source": "vendor_app"
+  },
+  {
+   "family": "wuqiset",
+   "id": "WUQISET_05",
+   "name": "anc",
+   "what": "set the noise mode",
+   "command": 5,
+   "source": "vendor_app"
+  },
+  {
+   "family": "wuqiset",
+   "id": "WUQISET_06",
+   "name": "spatial",
+   "what": "set spatial audio",
+   "command": 6,
+   "source": "vendor_app"
+  },
+  {
+   "family": "wuqiset",
+   "id": "WUQISET_07",
+   "name": "spatial_crystl",
+   "what": "set spatial audio on Nirvana Crystl and Iris",
+   "command": 7,
+   "source": "vendor_app"
+  },
+  {
+   "family": "wuqiset",
+   "id": "WUQISET_08",
+   "name": "multipoint",
+   "what": "set two devices at once",
+   "command": 8,
+   "source": "vendor_app"
+  },
+  {
+   "family": "wuqiset",
+   "id": "WUQISET_0A",
+   "name": "unknown_0A",
+   "what": "a constant of the app's table with no caller",
+   "command": 10,
+   "source": "vendor_app"
+  },
+  {
+   "family": "wuqieq",
+   "id": "WUQIEQ_81",
+   "name": "eq",
+   "what": "write the equalizer (group 03)",
+   "command": 129,
+   "source": "vendor_app"
+  },
+  {
+   "family": "wuqimimi",
+   "id": "WUQIMIMI_00",
+   "name": "mimi_id",
+   "what": "read Mimi's technology id (group 06)",
+   "command": 0,
+   "source": "vendor_app"
+  },
+  {
+   "family": "wuqimimi",
+   "id": "WUQIMIMI_01",
+   "name": "mimi",
+   "what": "switch Mimi",
+   "command": 1,
+   "source": "vendor_app"
+  },
+  {
+   "family": "wuqimimi",
+   "id": "WUQIMIMI_03",
+   "name": "mimi_preset",
+   "what": "write a Mimi hearing preset",
+   "command": 3,
+   "source": "vendor_app"
+  },
+  {
+   "family": "wuqimimi",
+   "id": "WUQIMIMI_05",
+   "name": "mimi_preset_read",
+   "what": "read Mimi's preset state",
+   "command": 5,
+   "source": "vendor_app"
+  },
+  {
+   "family": "wuqireset",
+   "id": "WUQIRESET_01",
+   "name": "factory_reset",
+   "what": "factory reset (group 05)",
+   "command": 1,
+   "source": "vendor_app"
+  },
+  {
+   "family": "bes",
+   "id": "BES_01",
+   "name": "button",
+   "what": "set one button",
+   "command": 1,
+   "source": "vendor_app"
+  },
+  {
+   "family": "bes",
+   "id": "BES_02",
+   "name": "factory_reset",
+   "what": "factory reset",
+   "command": 2,
+   "source": "vendor_app"
+  },
+  {
+   "family": "bes",
+   "id": "BES_04",
+   "name": "battery",
+   "what": "read a battery",
+   "command": 4,
+   "source": "vendor_app"
+  },
+  {
+   "family": "bes",
+   "id": "BES_05",
+   "name": "find_state",
+   "what": "a reply naming two sides",
+   "command": 5,
+   "source": "vendor_app"
+  },
+  {
+   "family": "bes",
+   "id": "BES_07",
+   "name": "in_ear",
+   "what": "in-ear detection",
+   "command": 7,
+   "source": "vendor_app"
+  },
+  {
+   "family": "bes",
+   "id": "BES_08",
+   "name": "unknown_08",
+   "what": "a reply with one of two values",
+   "command": 8,
+   "source": "vendor_app"
+  },
+  {
+   "family": "bes",
+   "id": "BES_10",
+   "name": "button_map",
+   "what": "read the button map",
+   "command": 16,
+   "source": "vendor_app"
+  },
+  {
+   "family": "bes",
+   "id": "BES_11",
+   "name": "model_string",
+   "what": "read the product's model string",
+   "command": 17,
+   "source": "vendor_app"
+  },
+  {
+   "family": "bes",
+   "id": "BES_12",
+   "name": "anc",
+   "what": "noise mode",
+   "command": 18,
+   "source": "vendor_app"
+  },
+  {
+   "family": "bes",
+   "id": "BES_13",
+   "name": "eq",
+   "what": "equalizer",
+   "command": 19,
+   "source": "vendor_app"
+  },
+  {
+   "family": "bes",
+   "id": "BES_14",
+   "name": "dolby",
+   "what": "Dolby",
+   "command": 20,
+   "source": "vendor_app"
+  },
+  {
+   "family": "bes",
+   "id": "BES_15",
+   "name": "spatial",
+   "what": "spatial audio",
+   "command": 21,
+   "source": "vendor_app"
+  },
+  {
+   "family": "bes",
+   "id": "BES_16",
+   "name": "mimi",
+   "what": "Mimi",
+   "command": 22,
+   "source": "vendor_app"
+  },
+  {
+   "family": "bes",
+   "id": "BES_17",
+   "name": "ceva",
+   "what": "CEVA spatial audio",
+   "command": 23,
+   "source": "vendor_app"
+  },
+  {
+   "family": "bes",
+   "id": "BES_19",
+   "name": "role",
+   "what": "which earbud is the main one",
+   "command": 25,
+   "source": "vendor_app"
+  },
+  {
+   "family": "bes",
+   "id": "BES_1A",
+   "name": "multipoint",
+   "what": "two devices at once",
+   "command": 26,
+   "source": "vendor_app"
+  },
+  {
+   "family": "bes",
+   "id": "BES_1C",
+   "name": "light",
+   "what": "light mode (speakers)",
+   "command": 28,
+   "source": "vendor_app"
+  },
+  {
+   "family": "bes",
+   "id": "BES_1D",
+   "name": "spatial_mode",
+   "what": "spatial audio mode",
+   "command": 29,
+   "source": "vendor_app"
+  },
+  {
+   "family": "bes",
+   "id": "BES_1E",
+   "name": "broadcast",
+   "what": "broadcast (speakers)",
+   "command": 30,
+   "source": "vendor_app"
+  },
+  {
+   "family": "bes",
+   "id": "BES_1F",
+   "name": "unknown_1F",
+   "what": "a reply the app reads and does not show",
+   "command": 31,
+   "source": "vendor_app"
+  },
+  {
+   "family": "bes",
+   "id": "BES_20",
+   "name": "head_off",
+   "what": "head tracking off",
+   "command": 32,
+   "source": "vendor_app"
+  },
+  {
+   "family": "bes",
+   "id": "BES_21",
+   "name": "head_on",
+   "what": "head tracking on",
+   "command": 33,
+   "source": "vendor_app"
+  },
+  {
+   "family": "bes",
+   "id": "BES_26",
+   "name": "recenter_slow",
+   "what": "a second re-centre",
+   "command": 38,
+   "source": "vendor_app"
+  },
+  {
+   "family": "bes",
+   "id": "BES_27",
+   "name": "recenter",
+   "what": "re-centre the head tracking",
+   "command": 39,
+   "source": "vendor_app"
+  },
+  {
+   "family": "bes",
+   "id": "BES_28",
+   "name": "recenter_other",
+   "what": "a third re-centre",
+   "command": 40,
+   "source": "vendor_app"
+  },
+  {
+   "family": "bes",
+   "id": "BES_63",
+   "name": "head",
+   "what": "read head tracking",
+   "command": 99,
+   "source": "vendor_app"
+  },
+  {
+   "family": "bes",
+   "id": "BES_65",
+   "name": "head_data",
+   "what": "read the head's orientation",
+   "command": 101,
+   "source": "vendor_app"
+  },
+  {
+   "family": "bes",
+   "id": "BES_80",
+   "name": "codec",
+   "what": "read the codec",
+   "command": 128,
+   "source": "vendor_app"
+  },
+  {
+   "family": "bes",
+   "id": "BES_81",
+   "name": "game",
+   "what": "game (Beast) mode",
+   "command": 129,
+   "source": "vendor_app"
+  },
+  {
+   "family": "bes",
+   "id": "BES_83",
+   "name": "unknown_83",
+   "what": "sent with 3; its meaning is not in the app",
+   "command": 131,
+   "source": "vendor_app"
+  },
+  {
+   "family": "bes",
+   "id": "BES_84",
+   "name": "dolby_capable",
+   "what": "tells the earbuds the phone can decode Dolby",
+   "command": 132,
+   "source": "vendor_app"
+  },
+  {
+   "family": "bes",
+   "id": "BES_85",
+   "name": "head_stream",
+   "what": "ask for head orientation",
+   "command": 133,
+   "source": "vendor_app"
+  },
+  {
+   "family": "bes",
+   "id": "BES_86",
+   "name": "unknown_86",
+   "what": "sent before head tracking starts",
+   "command": 134,
+   "source": "vendor_app"
+  },
+  {
+   "family": "bluetrum",
+   "id": "BLUETRUM_20",
+   "name": "eq",
+   "what": "equalizer",
+   "command": 32,
+   "source": "vendor_app"
+  },
+  {
+   "family": "bluetrum",
+   "id": "BLUETRUM_21",
+   "name": "music",
+   "what": "music control",
+   "command": 33,
+   "source": "vendor_app"
+  },
+  {
+   "family": "bluetrum",
+   "id": "BLUETRUM_22",
+   "name": "key",
+   "what": "set a button",
+   "command": 34,
+   "source": "vendor_app"
+  },
+  {
+   "family": "bluetrum",
+   "id": "BLUETRUM_23",
+   "name": "auto_shutdown",
+   "what": "auto power off",
+   "command": 35,
+   "source": "vendor_app"
+  },
+  {
+   "family": "bluetrum",
+   "id": "BLUETRUM_24",
+   "name": "factory_reset",
+   "what": "factory reset",
+   "command": 36,
+   "source": "vendor_app"
+  },
+  {
+   "family": "bluetrum",
+   "id": "BLUETRUM_25",
+   "name": "work_mode",
+   "what": "game mode",
+   "command": 37,
+   "source": "vendor_app"
+  },
+  {
+   "family": "bluetrum",
+   "id": "BLUETRUM_26",
+   "name": "in_ear",
+   "what": "in-ear detection",
+   "command": 38,
+   "source": "vendor_app"
+  },
+  {
+   "family": "bluetrum",
+   "id": "BLUETRUM_27",
+   "name": "info",
+   "what": "read the device information",
+   "command": 39,
+   "source": "vendor_app"
+  },
+  {
+   "family": "bluetrum",
+   "id": "BLUETRUM_28",
+   "name": "notify",
+   "what": "the earbuds' notifications",
+   "command": 40,
+   "source": "vendor_app"
+  },
+  {
+   "family": "bluetrum",
+   "id": "BLUETRUM_29",
+   "name": "language",
+   "what": "prompt language",
+   "command": 41,
+   "source": "vendor_app"
+  },
+  {
+   "family": "bluetrum",
+   "id": "BLUETRUM_2A",
+   "name": "find",
+   "what": "find my earbuds",
+   "command": 42,
+   "source": "vendor_app"
+  },
+  {
+   "family": "bluetrum",
+   "id": "BLUETRUM_2B",
+   "name": "auto_answer",
+   "what": "auto answer",
+   "command": 43,
+   "source": "vendor_app"
+  },
+  {
+   "family": "bluetrum",
+   "id": "BLUETRUM_2C",
+   "name": "anc_mode_old",
+   "what": "the older noise mode write",
+   "command": 44,
+   "source": "vendor_app"
+  },
+  {
+   "family": "bluetrum",
+   "id": "BLUETRUM_2D",
+   "name": "name",
+   "what": "rename",
+   "command": 45,
+   "source": "vendor_app"
+  },
+  {
+   "family": "bluetrum",
+   "id": "BLUETRUM_2E",
+   "name": "led",
+   "what": "lights",
+   "command": 46,
+   "source": "vendor_app"
+  },
+  {
+   "family": "bluetrum",
+   "id": "BLUETRUM_2F",
+   "name": "clear_pairing",
+   "what": "clear the pairing list",
+   "command": 47,
+   "source": "vendor_app"
+  },
+  {
+   "family": "bluetrum",
+   "id": "BLUETRUM_30",
+   "name": "anc_gain",
+   "what": "noise cancelling gain",
+   "command": 48,
+   "source": "vendor_app"
+  },
+  {
+   "family": "bluetrum",
+   "id": "BLUETRUM_31",
+   "name": "transparency_gain",
+   "what": "transparency gain",
+   "command": 49,
+   "source": "vendor_app"
+  },
+  {
+   "family": "bluetrum",
+   "id": "BLUETRUM_32",
+   "name": "spatial",
+   "what": "spatial audio",
+   "command": 50,
+   "source": "vendor_app"
+  },
+  {
+   "family": "bluetrum",
+   "id": "BLUETRUM_33",
+   "name": "multipoint",
+   "what": "two devices at once",
+   "command": 51,
+   "source": "vendor_app"
+  },
+  {
+   "family": "bluetrum",
+   "id": "BLUETRUM_34",
+   "name": "voice",
+   "what": "voice recognition",
+   "command": 52,
+   "source": "vendor_app"
+  },
+  {
+   "family": "bluetrum",
+   "id": "BLUETRUM_35",
+   "name": "anc",
+   "what": "noise mode and level",
+   "command": 53,
+   "source": "vendor_app"
+  },
+  {
+   "family": "bluetrum",
+   "id": "BLUETRUM_36",
+   "name": "bass",
+   "what": "bass engine",
+   "command": 54,
+   "source": "vendor_app"
+  },
+  {
+   "family": "bluetrum",
+   "id": "BLUETRUM_37",
+   "name": "wind",
+   "what": "wind noise",
+   "command": 55,
+   "source": "vendor_app"
+  },
+  {
+   "family": "jieli",
+   "id": "JIELI_07",
+   "name": "sys_get",
+   "what": "read system information",
+   "command": 7,
+   "source": "vendor_app"
+  },
+  {
+   "family": "jieli",
+   "id": "JIELI_08",
+   "name": "sys_set",
+   "what": "write system information (equalizer and voice mode)",
+   "command": 8,
+   "source": "vendor_app"
+  },
+  {
+   "family": "jieli",
+   "id": "JIELI_C1",
+   "name": "adv_get",
+   "what": "read the advanced settings (batteries)",
+   "command": 193,
+   "source": "vendor_app"
+  },
+  {
+   "family": "jieli",
+   "id": "JIELI_C0",
+   "name": "adv_set",
+   "what": "write the advanced settings",
+   "command": 192,
+   "source": "vendor_app"
+  },
+  {
+   "family": "jieli",
+   "id": "JIELI_FF",
+   "name": "custom",
+   "what": "boAt's own command: noise mode",
+   "command": 255,
+   "source": "vendor_app"
+  },
+  {
+   "family": "airoha",
+   "id": "AIROHA_0100",
+   "name": "mimi_set",
+   "what": "switch Mimi",
+   "command": 256,
+   "source": "vendor_app"
+  },
+  {
+   "family": "airoha",
+   "id": "AIROHA_0101",
+   "name": "mimi_get",
+   "what": "read Mimi",
+   "command": 257,
+   "source": "vendor_app"
+  },
+  {
+   "family": "airoha",
+   "id": "AIROHA_0110",
+   "name": "dolby_set",
+   "what": "switch Dolby",
+   "command": 272,
+   "source": "vendor_app"
+  },
+  {
+   "family": "airoha",
+   "id": "AIROHA_0111",
+   "name": "dolby_get",
+   "what": "read Dolby",
+   "command": 273,
+   "source": "vendor_app"
+  },
+  {
+   "family": "case",
+   "id": "CASE_01",
+   "name": "light",
+   "what": "case light and colours",
+   "command": 1,
+   "source": "vendor_app"
+  },
+  {
+   "family": "case",
+   "id": "CASE_02",
+   "name": "motor",
+   "what": "case haptics",
+   "command": 2,
+   "source": "vendor_app"
+  },
+  {
+   "family": "case",
+   "id": "CASE_03",
+   "name": "button",
+   "what": "case taps",
+   "command": 3,
+   "source": "vendor_app"
+  },
+  {
+   "family": "case",
+   "id": "CASE_04",
+   "name": "battery_notify",
+   "what": "case battery notification",
+   "command": 4,
+   "source": "vendor_app"
+  },
+  {
+   "family": "case",
+   "id": "CASE_05",
+   "name": "version",
+   "what": "case version",
+   "command": 5,
+   "source": "vendor_app"
+  },
+  {
+   "family": "case",
+   "id": "CASE_06",
+   "name": "info",
+   "what": "read the case's settings",
+   "command": 6,
+   "source": "vendor_app"
+  },
+  {
+   "family": "case",
+   "id": "CASE_07",
+   "name": "factory_reset",
+   "what": "case factory reset",
+   "command": 7,
+   "source": "vendor_app"
+  },
+  {
+   "family": "case",
+   "id": "CASE_08",
+   "name": "lock",
+   "what": "lock the case screen",
+   "command": 8,
+   "source": "vendor_app"
+  },
+  {
+   "family": "airoha",
+   "id": "AIROHA_0320",
+   "name": "switch_set",
+   "what": "set a switch of the app's class lia (in-ear detection 0, two devices 1, speak-through 3, in-ear voice prompt 6)",
+   "command": 800,
+   "source": "vendor_app"
+  },
+  {
+   "family": "airoha",
+   "id": "AIROHA_0321",
+   "name": "switch_get",
+   "what": "read one of those switches",
+   "command": 801,
+   "source": "vendor_app"
+  },
+  {
+   "family": "ceva",
+   "id": "CEVA_0B",
+   "name": "battery",
+   "what": "read the battery voltage (01 E0 FC 02 DF 0B)",
+   "command": 11,
+   "source": "vendor_app"
+  },
+  {
+   "family": "ceva",
+   "id": "CEVA_01",
+   "name": "hello",
+   "what": "the read the app sends before the version (01 E0 FC 02 DF 01)",
+   "command": 1,
+   "source": "vendor_app"
+  },
+  {
+   "family": "ceva",
+   "id": "CEVA_06",
+   "name": "firmware",
+   "what": "read the firmware version (01 E0 FC 02 DF 06)",
+   "command": 6,
+   "source": "vendor_app"
+  },
+  {
+   "family": "ceva",
+   "id": "CEVA_08",
+   "name": "calibrate",
+   "what": "calibrate head tracking by hand (01 E0 FC 03 DF 08 20)",
+   "command": 8,
+   "source": "vendor_app"
+  }
+ ],
+ "never_send": [
+  {
+   "id": "WUQIRESET_01",
+   "what": "factory reset (WuQi)"
+  },
+  {
+   "id": "BES_02",
+   "what": "factory reset (BES)"
+  },
+  {
+   "id": "BLUETRUM_24",
+   "what": "factory reset (Bluetrum)"
+  },
+  {
+   "id": "BLUETRUM_2F",
+   "what": "clear the pairing list (Bluetrum)"
+  },
+  {
+   "id": "jieli 0A 01 and 1E 02 02 00",
+   "what": "JieLi custom commands on the app's reset screen"
+  },
+  {
+   "id": "firmware update",
+   "what": "every family's update traffic, and Beken's update commands under 01 E0 FC (only the Nirvana Eutopia's four DF frames are built)"
+  },
+  {
+   "id": "CASE_07",
+   "what": "factory reset of the Nirvana Crown's case"
+  }
+ ],
+ "models": [
+  {
+   "name": "Nirvana Crystl",
+   "transport": "wuqi",
+   "chip": "spatial,multipoint,anc,inear,mimi",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "Nirvana Crystl",
+    "boAt Nirvana Crystl"
+   ]
+  },
+  {
+   "name": "Nirvana Ion",
+   "transport": "wuqi",
+   "chip": "mimi,inear",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "Nirvana Ion",
+    "boAt Nirvana Ion"
+   ]
+  },
+  {
+   "name": "Nirvana Ion ANC",
+   "transport": "wuqi",
+   "chip": "anc,mimi,multipoint,inear",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "Nirvana Ion ANC",
+    "boAt Nirvana Ion ANC"
+   ]
+  },
+  {
+   "name": "Nirvana Ion ANC Pro",
+   "transport": "wuqi",
+   "chip": "anc,mimi,multipoint,inear",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "Nirvana Ion ANC Pro",
+    "boAt Nirvana Ion ANC Pro"
+   ]
+  },
+  {
+   "name": "Nirvana Iris",
+   "transport": "wuqi",
+   "chip": "anc,spatial,multipoint,inear,mimi",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "Nirvana Iris",
+    "boAt Nirvana Iris"
+   ]
+  },
+  {
+   "name": "Rockerz 150 Pro",
+   "transport": "wuqi",
+   "chip": "multipoint",
+   "kind": "neckband",
+   "bluetooth_names": [
+    "Rockerz 150 Pro",
+    "boAt Rockerz 150 Pro"
+   ]
+  },
+  {
+   "name": "Rockerz 255 ANC",
+   "transport": "wuqi",
+   "chip": "anc,multipoint,spatial,mimi",
+   "kind": "neckband",
+   "bluetooth_names": [
+    "Rockerz 255 ANC",
+    "boAt Rockerz 255 ANC"
+   ]
+  },
+  {
+   "name": "Rockerz Trinity Gen 2",
+   "transport": "wuqi",
+   "chip": "multipoint",
+   "kind": "neckband",
+   "bluetooth_names": [
+    "Rockerz Trinity Gen 2",
+    "boAt Rockerz Trinity Gen 2"
+   ]
+  },
+  {
+   "name": "Rockerz Trinity Grande",
+   "transport": "wuqi",
+   "chip": "multipoint",
+   "kind": "neckband",
+   "bluetooth_names": [
+    "Rockerz Trinity Grande",
+    "boAt Rockerz Trinity Grande"
+   ]
+  },
+  {
+   "name": "Airdopes 300",
+   "transport": "bes",
+   "chip": "eq,multipoint,game,spatial,find,inear",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "Airdopes 300",
+    "boAt Airdopes 300"
+   ]
+  },
+  {
+   "name": "Airdopes 800",
+   "transport": "bes",
+   "chip": "eq,multipoint,game,dolby,inear,mimi",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "Airdopes 800",
+    "boAt Airdopes 800"
+   ]
+  },
+  {
+   "name": "Airdopes 800 HiDef",
+   "transport": "bes",
+   "chip": "game,multipoint,inear,mimi",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "Airdopes 800 HiDef",
+    "boAt Airdopes 800 HiDef"
+   ]
+  },
+  {
+   "name": "Airdopes Prime 300",
+   "transport": "bes",
+   "chip": "eq,multipoint,game,spatial,inear",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "Airdopes Prime 300",
+    "boAt Airdopes Prime 300"
+   ]
+  },
+  {
+   "name": "Airdopes Prime 412",
+   "transport": "bes",
+   "chip": "eq,multipoint,game",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "Airdopes Prime 412",
+    "boAt Airdopes Prime 412"
+   ]
+  },
+  {
+   "name": "Airdopes Prime 413",
+   "transport": "bes",
+   "chip": "eq,multipoint,game",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "Airdopes Prime 413",
+    "boAt Airdopes Prime 413"
+   ]
+  },
+  {
+   "name": "Airdopes Prime 511",
+   "transport": "bes",
+   "chip": "eq,multipoint,game",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "Airdopes Prime 511",
+    "boAt Airdopes Prime 511"
+   ]
+  },
+  {
+   "name": "Airdopes Prime 512",
+   "transport": "bes",
+   "chip": "eq,multipoint,game",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "Airdopes Prime 512",
+    "boAt Airdopes Prime 512"
+   ]
+  },
+  {
+   "name": "Airdopes Prime 701 ANC",
+   "transport": "bes",
+   "chip": "eq,multipoint,game,anc,spatial,ceva,inear,mimi",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "Airdopes Prime 701 ANC",
+    "boAt Airdopes Prime 701 ANC"
+   ]
+  },
+  {
+   "name": "Airdopes Prime 800D",
+   "transport": "bes",
+   "chip": "eq,multipoint,game,dolby,find,inear",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "Airdopes Prime 800D",
+    "boAt Airdopes Prime 800D"
+   ]
+  },
+  {
+   "name": "Airdopes Prime Raga",
+   "transport": "bes",
+   "chip": "eq,multipoint,game,dolby,inear",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "Airdopes Prime Raga",
+    "boAt Airdopes Prime Raga"
+   ]
+  },
+  {
+   "name": "Airdopes Prime Supreme",
+   "transport": "bes",
+   "chip": "eq,multipoint,game,spatial,inear",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "Airdopes Prime Supreme",
+    "boAt Airdopes Prime Supreme"
+   ]
+  },
+  {
+   "name": "Airdopes Supreme",
+   "transport": "bes",
+   "chip": "game,inear,spatial",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "Airdopes Supreme",
+    "boAt Airdopes Supreme"
+   ]
+  },
+  {
+   "name": "Airdopes Ultra Pro",
+   "transport": "bes",
+   "chip": "anc,eq,multipoint,game,spatial,inear",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "Airdopes Ultra Pro",
+    "boAt Airdopes Ultra Pro"
+   ]
+  },
+  {
+   "name": "NIRVANA NEBULA",
+   "transport": "bes",
+   "chip": "game,anc,inear,dolby,mimi",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "NIRVANA NEBULA",
+    "boAt NIRVANA NEBULA"
+   ]
+  },
+  {
+   "name": "NIRVANA ZENITH",
+   "transport": "bes",
+   "chip": "game,anc,inear,dolby,mimi",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "NIRVANA ZENITH",
+    "boAt NIRVANA ZENITH"
+   ]
+  },
+  {
+   "name": "Nirvana Ion ANC 2",
+   "transport": "bes",
+   "chip": "game,anc,inear,spatial",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "Nirvana Ion ANC 2",
+    "boAt Nirvana Ion ANC 2"
+   ]
+  },
+  {
+   "name": "Nirvana Ivy",
+   "transport": "bes",
+   "chip": "anc,eq,multipoint,game,spatialmode,dolby,head,mimi,inear",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "Nirvana Ivy",
+    "boAt Nirvana Ivy"
+   ]
+  },
+  {
+   "name": "Nirvana Ivy Pro",
+   "transport": "bes",
+   "chip": "anc,eq,multipoint,game,spatial,dolby,head,mimi,ai,inear",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "Nirvana Ivy Pro",
+    "boAt Nirvana Ivy Pro"
+   ]
+  },
+  {
+   "name": "Nirvana Space 2",
+   "transport": "bes",
+   "chip": "anc,eq,multipoint,game,dolby,inear",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "Nirvana Space 2",
+    "boAt Nirvana Space 2"
+   ]
+  },
+  {
+   "name": "Nirvana X TWS",
+   "transport": "bes",
+   "chip": "anc,eq,multipoint,game,inear,spatial,mimi",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "Nirvana X TWS",
+    "boAt Nirvana X TWS"
+   ]
+  },
+  {
+   "name": "Nirvana Zenith Pro",
+   "transport": "bes",
+   "chip": "anc,eq,multipoint,game,spatial,head,ai,inear,mimi",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "Nirvana Zenith Pro",
+    "boAt Nirvana Zenith Pro"
+   ]
+  },
+  {
+   "name": "Rockerz 210 ANC",
+   "transport": "bes",
+   "chip": "eq,multipoint,game,anc,spatial,mimi",
+   "kind": "neckband",
+   "bluetooth_names": [
+    "Rockerz 210 ANC",
+    "boAt Rockerz 210 ANC"
+   ]
+  },
+  {
+   "name": "Rockerz 255 Z Plus",
+   "transport": "bes",
+   "chip": "game,multipoint,spatial,mimi",
+   "kind": "neckband",
+   "bluetooth_names": [
+    "Rockerz 255 Z Plus",
+    "boAt Rockerz 255 Z Plus"
+   ]
+  },
+  {
+   "name": "Rockerz 650 Pro",
+   "transport": "bes",
+   "chip": "eq,multipoint,game,dolby,mimi",
+   "kind": "headphones",
+   "bluetooth_names": [
+    "Rockerz 650 Pro",
+    "boAt Rockerz 650 Pro"
+   ]
+  },
+  {
+   "name": "Rockerz Prime 205",
+   "transport": "bes",
+   "chip": "game,multipoint,spatial,mimi",
+   "kind": "neckband",
+   "bluetooth_names": [
+    "Rockerz Prime 205",
+    "boAt Rockerz Prime 205"
+   ]
+  },
+  {
+   "name": "Rockerz Prime 255Z",
+   "transport": "bes",
+   "chip": "game,multipoint,spatial,mimi",
+   "kind": "neckband",
+   "bluetooth_names": [
+    "Rockerz Prime 255Z",
+    "boAt Rockerz Prime 255Z"
+   ]
+  },
+  {
+   "name": "Rockerz Prime 415",
+   "transport": "bes",
+   "chip": "eq,multipoint,game,spatial,find",
+   "kind": "headphones",
+   "bluetooth_names": [
+    "Rockerz Prime 415",
+    "boAt Rockerz Prime 415"
+   ]
+  },
+  {
+   "name": "Rockerz 301 ANC",
+   "transport": "jieli",
+   "chip": "anc",
+   "kind": "neckband",
+   "bluetooth_names": [
+    "Rockerz 301 ANC",
+    "boAt Rockerz 301 ANC"
+   ]
+  },
+  {
+   "name": "Rockerz 512 ANC",
+   "transport": "jieli",
+   "chip": "anc",
+   "kind": "headphones",
+   "bluetooth_names": [
+    "Rockerz 512 ANC",
+    "boAt Rockerz 512 ANC"
+   ]
+  },
+  {
+   "name": "Rockerz 551 ANC Pro",
+   "transport": "jieli",
+   "chip": "anc,profile",
+   "kind": "headphones",
+   "bluetooth_names": [
+    "Rockerz 551 ANC Pro",
+    "boAt Rockerz 551 ANC Pro"
+   ]
+  },
+  {
+   "name": "Rockerz Plus 550 ANC",
+   "transport": "jieli",
+   "chip": "anc",
+   "kind": "headphones",
+   "bluetooth_names": [
+    "Rockerz Plus 550 ANC",
+    "boAt Rockerz Plus 550 ANC"
+   ]
+  },
+  {
+   "name": "Rockerz Zen ANC",
+   "transport": "jieli",
+   "chip": "anc",
+   "kind": "neckband",
+   "bluetooth_names": [
+    "Rockerz Zen ANC",
+    "boAt Rockerz Zen ANC"
+   ]
+  },
+  {
+   "name": "Airdopes Flex 454 ANC",
+   "transport": "airoha",
+   "chip": "anc,mimi,multipoint,inear,speakthru",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "Airdopes Flex 454 ANC",
+    "boAt Airdopes Flex 454 ANC"
+   ]
+  },
+  {
+   "name": "Nirvana 525ANC",
+   "transport": "airoha",
+   "chip": "anc,mimi,dolby",
+   "kind": "neckband",
+   "bluetooth_names": [
+    "Nirvana 525ANC",
+    "boAt Nirvana 525ANC"
+   ]
+  },
+  {
+   "name": "Nirvana Lucid",
+   "transport": "airoha",
+   "chip": "anc,mimi,multipoint,inear,speakthru",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "Nirvana Lucid",
+    "boAt Nirvana Lucid"
+   ]
+  },
+  {
+   "name": "Nirvana Space",
+   "transport": "airoha",
+   "chip": "anc,mimi,multipoint,inear,spatial,speakthru",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "Nirvana Space",
+    "boAt Nirvana Space"
+   ]
+  },
+  {
+   "name": "Rockerz 255 Pro+",
+   "transport": "airoha",
+   "chip": "",
+   "kind": "neckband",
+   "bluetooth_names": [
+    "Rockerz 255 Pro+",
+    "boAt Rockerz 255 Pro+"
+   ]
+  },
+  {
+   "name": "Rockerz 330 Pro",
+   "transport": "airoha",
+   "chip": "",
+   "kind": "neckband",
+   "bluetooth_names": [
+    "Rockerz 330 Pro",
+    "boAt Rockerz 330 Pro"
+   ]
+  },
+  {
+   "name": "Rockerz 333",
+   "transport": "airoha",
+   "chip": "",
+   "kind": "neckband",
+   "bluetooth_names": [
+    "Rockerz 333",
+    "boAt Rockerz 333"
+   ]
+  },
+  {
+   "name": "Rockerz 333 Pro",
+   "transport": "airoha",
+   "chip": "",
+   "kind": "neckband",
+   "bluetooth_names": [
+    "Rockerz 333 Pro",
+    "boAt Rockerz 333 Pro"
+   ]
+  },
+  {
+   "name": "Airdopes 172",
+   "transport": "bluetrum",
+   "chip": "",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "Airdopes 172",
+    "boAt Airdopes 172"
+   ]
+  },
+  {
+   "name": "Airdopes 341ANC",
+   "transport": "bluetrum",
+   "chip": "anc,profile,spatial,multipoint",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "Airdopes 341ANC",
+    "boAt Airdopes 341ANC"
+   ]
+  },
+  {
+   "name": "Airdopes 393ANC",
+   "transport": "bluetrum",
+   "chip": "anc,profile,spatial,multipoint",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "Airdopes 393ANC",
+    "boAt Airdopes 393ANC"
+   ]
+  },
+  {
+   "name": "Airdopes 423 ANC",
+   "transport": "bluetrum",
+   "chip": "anc,profile,spatial,multipoint,find",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "Airdopes 423 ANC",
+    "boAt Airdopes 423 ANC"
+   ]
+  },
+  {
+   "name": "Airdopes 441",
+   "transport": "bluetrum",
+   "chip": "multipoint",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "Airdopes 441",
+    "boAt Airdopes 441"
+   ]
+  },
+  {
+   "name": "Airdopes Clip",
+   "transport": "bluetrum",
+   "chip": "multipoint,spatial,find",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "Airdopes Clip",
+    "boAt Airdopes Clip"
+   ]
+  },
+  {
+   "name": "Airdopes Harry Potter",
+   "transport": "bluetrum",
+   "chip": "anc,find,multipoint,spatial",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "Airdopes Harry Potter",
+    "boAt Airdopes Harry Potter"
+   ]
+  },
+  {
+   "name": "Airdopes Plus 221",
+   "transport": "bluetrum",
+   "chip": "multipoint,spatial,find",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "Airdopes Plus 221",
+    "boAt Airdopes Plus 221"
+   ]
+  },
+  {
+   "name": "Airdopes Plus 222",
+   "transport": "bluetrum",
+   "chip": "multipoint,spatial,find",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "Airdopes Plus 222",
+    "boAt Airdopes Plus 222"
+   ]
+  },
+  {
+   "name": "Airdopes Plus 223",
+   "transport": "bluetrum",
+   "chip": "multipoint,spatial,find",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "Airdopes Plus 223",
+    "boAt Airdopes Plus 223"
+   ]
+  },
+  {
+   "name": "Airdopes Plus 224",
+   "transport": "bluetrum",
+   "chip": "multipoint,spatial,find",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "Airdopes Plus 224",
+    "boAt Airdopes Plus 224"
+   ]
+  },
+  {
+   "name": "Airdopes Plus 421 ANC",
+   "transport": "bluetrum",
+   "chip": "anc,profile,spatial,multipoint,find",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "Airdopes Plus 421 ANC",
+    "boAt Airdopes Plus 421 ANC"
+   ]
+  },
+  {
+   "name": "Airdopes Plus 422 ANC",
+   "transport": "bluetrum",
+   "chip": "anc,profile,spatial,multipoint",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "Airdopes Plus 422 ANC",
+    "boAt Airdopes Plus 422 ANC"
+   ]
+  },
+  {
+   "name": "Airdopes Plus Aura",
+   "transport": "bluetrum",
+   "chip": "multipoint,spatial",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "Airdopes Plus Aura",
+    "boAt Airdopes Plus Aura"
+   ]
+  },
+  {
+   "name": "Airdopes Plus Neo",
+   "transport": "bluetrum",
+   "chip": "multipoint,spatial,find",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "Airdopes Plus Neo",
+    "boAt Airdopes Plus Neo"
+   ]
+  },
+  {
+   "name": "Airdopes Plus Nova",
+   "transport": "bluetrum",
+   "chip": "spatial,find,multipoint",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "Airdopes Plus Nova",
+    "boAt Airdopes Plus Nova"
+   ]
+  },
+  {
+   "name": "Airdopes Plus Spark ANC",
+   "transport": "bluetrum",
+   "chip": "anc,profile,spatial,multipoint,find",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "Airdopes Plus Spark ANC",
+    "boAt Airdopes Plus Spark ANC"
+   ]
+  },
+  {
+   "name": "Airdopes Plus Wave",
+   "transport": "bluetrum",
+   "chip": "multipoint,spatial,find",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "Airdopes Plus Wave",
+    "boAt Airdopes Plus Wave"
+   ]
+  },
+  {
+   "name": "Airdopes Prime 513 ANC",
+   "transport": "bluetrum",
+   "chip": "anc,profile,spatial,multipoint",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "Airdopes Prime 513 ANC",
+    "boAt Airdopes Prime 513 ANC"
+   ]
+  },
+  {
+   "name": "Airdopes Prime 700 ANC",
+   "transport": "bluetrum",
+   "chip": "anc,profile,spatial,multipoint,find",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "Airdopes Prime 700 ANC",
+    "boAt Airdopes Prime 700 ANC"
+   ]
+  },
+  {
+   "name": "Airdopes Prime 702 ANC",
+   "transport": "bluetrum",
+   "chip": "anc,profile,spatial,multipoint,find",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "Airdopes Prime 702 ANC",
+    "boAt Airdopes Prime 702 ANC"
+   ]
+  },
+  {
+   "name": "Airdopes ProClip",
+   "transport": "bluetrum",
+   "chip": "find,multipoint",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "Airdopes ProClip",
+    "boAt Airdopes ProClip"
+   ]
+  },
+  {
+   "name": "Nirvana Crown",
+   "transport": "bluetrum",
+   "chip": "anc,profile,spatial,multipoint,inear,find",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "Nirvana Crown",
+    "boAt Nirvana Crown"
+   ]
+  },
+  {
+   "name": "Nirvana Eutopia 2 ANC",
+   "transport": "bluetrum",
+   "chip": "anc,profile,spatial,multipoint,find",
+   "kind": "headphones",
+   "bluetooth_names": [
+    "Nirvana Eutopia 2 ANC",
+    "boAt Nirvana Eutopia 2 ANC"
+   ]
+  },
+  {
+   "name": "Nirvana Ion V2",
+   "transport": "bluetrum",
+   "chip": "multipoint,inear",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "Nirvana Ion V2",
+    "boAt Nirvana Ion V2"
+   ]
+  },
+  {
+   "name": "Rockerz 255 Max",
+   "transport": "bluetrum",
+   "chip": "",
+   "kind": "neckband",
+   "bluetooth_names": [
+    "Rockerz 255 Max",
+    "boAt Rockerz 255 Max"
+   ]
+  },
+  {
+   "name": "Rockerz 351 ANC",
+   "transport": "bluetrum",
+   "chip": "anc,profile,spatial,multipoint",
+   "kind": "neckband",
+   "bluetooth_names": [
+    "Rockerz 351 ANC",
+    "boAt Rockerz 351 ANC"
+   ]
+  },
+  {
+   "name": "Rockerz Plus 450 ANC",
+   "transport": "bluetrum",
+   "chip": "anc,profile,spatial,multipoint,find",
+   "kind": "headphones",
+   "bluetooth_names": [
+    "Rockerz Plus 450 ANC",
+    "boAt Rockerz Plus 450 ANC"
+   ]
+  },
+  {
+   "name": "Nirvana Eutopia",
+   "transport": "ceva",
+   "chip": "",
+   "kind": "headphones",
+   "bluetooth_names": [
+    "Nirvana Eutopia",
+    "boAt Nirvana Eutopia"
+   ]
+  }
+ ]
+}

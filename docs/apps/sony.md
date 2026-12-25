@@ -1,11 +1,11 @@
 ---
 layout: page
 title: "Open-source Sony headphones app (a Sound Connect alternative)"
-description: "PairFree is a free, open-source Android and Windows app that controls Sony earbuds and headphones without Sony | Sound Connect: no account, no internet access."
+description: "PairFree is a free, open-source Android, Windows and Linux app that controls Sony earbuds and headphones without Sony | Sound Connect: no account, no internet access."
 permalink: /open-source-sony-app/
 ---
 
-PairFree is a free, open-source Android and Windows app that controls Sony earbuds and headphones without Sony | Sound Connect: no account, no internet access.
+PairFree is a free, open-source Android, Windows and Linux app that controls Sony earbuds and headphones without Sony | Sound Connect: no account, no internet access.
 
 PairFree does not need the Sony | Sound Connect app to run, but only one app can hold the control connection to the earbuds at a time, so close the Sony | Sound Connect app first.
 
@@ -18,15 +18,17 @@ Each model shows only the settings it has:
 - What each touch sensor or button does, from the choices the model lists.
 - The connection mode, automatic power-off, pause when taken off, voice guidance and two devices at once.
 
-## On Windows too
+## On Windows and Linux too
 
 Almost none of these brands makes a Windows app, so on a PC their earbuds are plain Bluetooth audio. PairFree for Windows is one small portable program (no installer) with the same settings as the Android app, in a window made for a mouse and with a tray icon for the battery and quick switches. It needs Windows 10 (version 1809) or 11, 64-bit, with the earbuds paired in Windows' Bluetooth settings. Sony is covered.
+
+PairFree for Linux is the same program, drawn with GTK 4 and a system-tray icon. It needs GTK 4 and BlueZ, with the earbuds paired in the system's Bluetooth settings. The few models it cannot open yet are listed in [docs/LINUX.md](https://github.com/Omega-Destroyer/PairFree/blob/main/docs/LINUX.md).
 
 <p><img src="https://omega-destroyer.github.io/PairFree/screenshots/android-home.png" width="250" alt="PairFree on Android: Home"> <img src="https://omega-destroyer.github.io/PairFree/screenshots/android-sound.png" width="250" alt="PairFree on Android: Sound"> <img src="https://omega-destroyer.github.io/PairFree/screenshots/windows-home.png" width="420" alt="PairFree on Windows: Home"></p>
 
 ## Sony models
 
-PairFree knows 24 Sony models. Models that have been tried on real earbuds: WF-1000XM5, WF-1000XM6.
+PairFree knows 24 Sony models. Models that have been tried on real earbuds: WF-1000XM5, WF-1000XM6, WF-C500, WH-1000XM4.
 
 Sony support is read from Sony's own app and checked against Gadgetbridge's Sony support. Each model says itself what it has when PairFree connects. It has not been tried on Sony earbuds or headphones yet; two ULT Field speakers have been read.
 
@@ -37,13 +39,13 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <div style="overflow-x:auto">
 24 models. Sony's earbuds and headphones say themselves what they have when PairFree connects, so every model gets what it lists, and a model missing here works the same once the phone shows Sony's service for it. <b>Table set</b> is the one the model answered with in <a href="https://codeberg.org/Freeyourgadget/Gadgetbridge">Gadgetbridge</a>'s notes (commit <code>53e478e</code>); PairFree reads it from the earbuds either way.
 
-<b>Tested</b> (2): tried with PairFree. <b>Not tested</b>: from Sony's app and Gadgetbridge alone. A device report from any model helps (<a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Help add your model</a>).
+<b>Tested</b> (4): tried with PairFree. <b>Not tested</b>: from Sony's app and Gadgetbridge alone. A device report from any model helps (<a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Help add your model</a>).
 
 <table>
 <tr><th>Model</th><th>Type</th><th>Table set</th><th>Status</th><th>Name from</th></tr>
 <tr><td>WH-1000XM2</td><td>Headphones</td><td>—</td><td>Not tested</td><td>Gadgetbridge</td></tr>
 <tr><td>WH-1000XM3</td><td>Headphones</td><td>1</td><td>Not tested</td><td>Gadgetbridge</td></tr>
-<tr><td>WH-1000XM4</td><td>Headphones</td><td>—</td><td>Not tested</td><td>Gadgetbridge</td></tr>
+<tr><td><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/data/sony/reports/WH-1000XM4_3.0.1.txt">WH-1000XM4</a></td><td>Headphones</td><td>1</td><td>Tested</td><td>Gadgetbridge</td></tr>
 <tr><td>WH-1000XM5</td><td>Headphones</td><td>2</td><td>Not tested</td><td>Gadgetbridge</td></tr>
 <tr><td>WH-1000XM6</td><td>Headphones</td><td>—</td><td>Not tested</td><td>Gadgetbridge</td></tr>
 <tr><td>WH-CH720N</td><td>Headphones</td><td>—</td><td>Not tested</td><td>Gadgetbridge</td></tr>
@@ -53,7 +55,7 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <tr><td><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/data/sony/reports/WF-1000XM5_6.1.0.txt">WF-1000XM5</a></td><td>Earbuds</td><td>2</td><td>Tested</td><td>Gadgetbridge</td></tr>
 <tr><td><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/data/sony/reports/WF-1000XM6_0.11.2.txt">WF-1000XM6</a></td><td>Earbuds</td><td>—</td><td>Tested</td><td>Sony's app</td></tr>
 <tr><td>WF-SP800N</td><td>Earbuds</td><td>1</td><td>Not tested</td><td>Gadgetbridge</td></tr>
-<tr><td>WF-C500</td><td>Earbuds</td><td>—</td><td>Not tested</td><td>Gadgetbridge</td></tr>
+<tr><td><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/data/sony/reports/WF-C500_1.0.4.txt">WF-C500</a></td><td>Earbuds</td><td>2</td><td>Tested</td><td>Gadgetbridge</td></tr>
 <tr><td>WF-C510</td><td>Earbuds</td><td>—</td><td>Not tested</td><td>Gadgetbridge</td></tr>
 <tr><td>WF-C700N</td><td>Earbuds</td><td>—</td><td>Not tested</td><td>Gadgetbridge</td></tr>
 <tr><td>WF-C710N</td><td>Earbuds</td><td>—</td><td>Not tested</td><td>Gadgetbridge</td></tr>
@@ -75,12 +77,12 @@ The same list is on [GitHub](https://github.com/Omega-Destroyer/PairFree/blob/ma
 - **No account and no internet.** The app has no internet permission, so it cannot go online.
 - **One app for several brands.** The same screens for every brand, instead of one app per pair of earbuds.
 - **Open source.** GPL-3.0; the protocol is documented in the repository with tests, so anyone can check what the app sends to the earbuds.
-- **Small and quick:** about 7 MB on Android and 22 MB on Windows, and reproducible: the published APK can be rebuilt from the source.
-- **On Windows as well as Android,** where most of these brands have no app at all.
+- **Small and quick:** about 8 MB on Android and 26 MB on Windows and Linux, and reproducible: the published APK can be rebuilt from the source.
+- **On Windows and Linux as well as Android,** where most of these brands have no app at all.
 
 ## Get PairFree
 
-On Android, PairFree is on [F-Droid](https://f-droid.org/packages/io.github.omegadestroyer.pairfree/) and on the [GitHub releases page](https://github.com/Omega-Destroyer/PairFree/releases/latest); it needs Android 12 or later. On Windows 10 or 11, download `PairFree.exe` from the same releases page and run it.
+On Android, PairFree is on [F-Droid](https://f-droid.org/packages/io.github.omegadestroyer.pairfree/) and on the [GitHub releases page](https://github.com/Omega-Destroyer/PairFree/releases/latest); it needs Android 12 or later. On Windows 10 or 11, download `PairFree.exe` from the same releases page and run it. On Linux, download `PairFree-<version>-linux-x86_64.tar.gz` from the releases page, unpack it and run `./install.sh` or `./PairFree`.
 
 ## Other brands
 
@@ -104,9 +106,20 @@ PairFree controls earbuds of other brands too:
 - [Baseus](https://omega-destroyer.github.io/PairFree/open-source-baseus-app/)
 - [Dell Audio](https://omega-destroyer.github.io/PairFree/open-source-dell-app/)
 - [Fairphone](https://omega-destroyer.github.io/PairFree/open-source-fairbuds-app/)
-- [Technics](https://omega-destroyer.github.io/PairFree/open-source-technics-app/)
-- [Huawei and Honor](https://omega-destroyer.github.io/PairFree/open-source-huawei-app/)
-- [OnePlus and OPPO](https://omega-destroyer.github.io/PairFree/open-source-oneplus-app/)
+- [Moondrop](https://omega-destroyer.github.io/PairFree/open-source-moondrop-app/)
+- [Huawei](https://omega-destroyer.github.io/PairFree/open-source-huawei-app/)
+- [OnePlus, OPPO and realme](https://omega-destroyer.github.io/PairFree/open-source-oneplus-app/)
+- [Yandex](https://omega-destroyer.github.io/PairFree/open-source-yandex-app/)
+- [Beyerdynamic](https://omega-destroyer.github.io/PairFree/open-source-beyerdynamic-app/)
+- [Teufel](https://omega-destroyer.github.io/PairFree/open-source-teufel-app/)
+- [Motorola](https://omega-destroyer.github.io/PairFree/open-source-motorola-app/)
+- [KZ](https://omega-destroyer.github.io/PairFree/open-source-kz-app/)
+- [Xiaomi](https://omega-destroyer.github.io/PairFree/open-source-xiaomi-app/)
+- [TOZO](https://omega-destroyer.github.io/PairFree/open-source-tozo-app/)
+- [Walker's](https://omega-destroyer.github.io/PairFree/open-source-walkers-app/)
+- [EPOS](https://omega-destroyer.github.io/PairFree/open-source-epos-app/)
+- [HONOR](https://omega-destroyer.github.io/PairFree/open-source-honor-app/)
+- [boAt](https://omega-destroyer.github.io/PairFree/open-source-boat-app/)
 
 ---
 

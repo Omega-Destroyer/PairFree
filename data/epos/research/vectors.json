@@ -1,0 +1,95 @@
+{
+  "vectors": [
+    {
+      "name": "get_noise_cancellation_state",
+      "input": "GetAdaptiveNoiseCancelationState []",
+      "bytes": "ebfe0100010000000400800017000400",
+      "evidence": "libsrcp-lib.so (getSupportedCommands, getCommand and sendCommand run in an emulator harness; the app's Java names the commands); packet as the library hands it to the app, before the app escapes it and adds the 2A delimiter",
+      "status": "emulated"
+    },
+    {
+      "name": "get_software_version",
+      "input": "GetSwVersion []",
+      "bytes": "ebfe0100010000000400f80001000300",
+      "evidence": "libsrcp-lib.so (getSupportedCommands, getCommand and sendCommand run in an emulator harness; the app's Java names the commands); packet as the library hands it to the app, before the app escapes it and adds the 2A delimiter",
+      "status": "emulated"
+    },
+    {
+      "name": "get_battery_percent",
+      "input": "GetBatteryPercent []",
+      "bytes": "ebfe0100010000000400a50012000300",
+      "evidence": "libsrcp-lib.so (getSupportedCommands, getCommand and sendCommand run in an emulator harness; the app's Java names the commands); packet as the library hands it to the app, before the app escapes it and adds the 2A delimiter",
+      "status": "emulated"
+    },
+    {
+      "name": "get_level_and_state",
+      "input": "GetLevelAndState []",
+      "bytes": "ebfe0100010000000400db0012000500",
+      "evidence": "libsrcp-lib.so (getSupportedCommands, getCommand and sendCommand run in an emulator harness; the app's Java names the commands); packet as the library hands it to the app, before the app escapes it and adds the 2A delimiter",
+      "status": "emulated"
+    },
+    {
+      "name": "set_preset_director",
+      "input": "SetPreset [4]",
+      "bytes": "ebfe010001000000060084000a0007000400",
+      "evidence": "libsrcp-lib.so (getSupportedCommands, getCommand and sendCommand run in an emulator harness; the app's Java names the commands); packet as the library hands it to the app, before the app escapes it and adds the 2A delimiter",
+      "status": "emulated"
+    },
+    {
+      "name": "set_sidetone",
+      "input": "SetSideToneGain [200]",
+      "bytes": "ebfe01000100000006007d000a000b00c800",
+      "evidence": "libsrcp-lib.so (getSupportedCommands, getCommand and sendCommand run in an emulator harness; the app's Java names the commands); packet as the library hands it to the app, before the app escapes it and adds the 2A delimiter",
+      "status": "emulated"
+    },
+    {
+      "name": "set_noise_mode",
+      "input": "ANC_SetModeEx [3]",
+      "bytes": "ebfe0100010000000600640017001f000300",
+      "evidence": "libsrcp-lib.so (getSupportedCommands, getCommand and sendCommand run in an emulator harness; the app's Java names the commands); packet as the library hands it to the app, before the app escapes it and adds the 2A delimiter",
+      "status": "emulated"
+    },
+    {
+      "name": "set_auto_off_1800",
+      "input": "SetAutoPowerOffTimerValue [1800]",
+      "bytes": "ebfe0100010000000600e300010021000807",
+      "evidence": "libsrcp-lib.so (getSupportedCommands, getCommand and sendCommand run in an emulator harness; the app's Java names the commands); packet as the library hands it to the app, before the app escapes it and adds the 2A delimiter",
+      "status": "emulated"
+    },
+    {
+      "name": "set_wear_switch",
+      "input": "ConfigureMMI [2, 1]",
+      "bytes": "ebfe0100010000000a00ac000800ef000a0002000100",
+      "evidence": "libsrcp-lib.so (getSupportedCommands, getCommand and sendCommand run in an emulator harness; the app's Java names the commands); packet as the library hands it to the app, before the app escapes it and adds the 2A delimiter",
+      "status": "emulated"
+    },
+    {
+      "name": "set_boost",
+      "input": "SetEQMode [4, 2]",
+      "bytes": "ebfe0100010000000a00c2000a00ff00070004000200",
+      "evidence": "libsrcp-lib.so (getSupportedCommands, getCommand and sendCommand run in an emulator harness; the app's Java names the commands); packet as the library hands it to the app, before the app escapes it and adds the 2A delimiter",
+      "status": "emulated"
+    },
+    {
+      "name": "get_dlc",
+      "input": "GetDLC [4]",
+      "bytes": "ebfe010001000000080002000a00ff000a000400",
+      "evidence": "libsrcp-lib.so (getSupportedCommands, getCommand and sendCommand run in an emulator harness; the app's Java names the commands); packet as the library hands it to the app, before the app escapes it and adds the 2A delimiter",
+      "status": "emulated"
+    },
+    {
+      "name": "factory_reset_never_sent",
+      "input": "FactoryReset []",
+      "bytes": "ebfe0100010000000400af0001001300",
+      "evidence": "libsrcp-lib.so (getSupportedCommands, getCommand and sendCommand run in an emulator harness; the app's Java names the commands); packet as the library hands it to the app, before the app escapes it and adds the 2A delimiter",
+      "status": "emulated"
+    },
+    {
+      "name": "escaping",
+      "input": "packet bytes 2a 00 3f 01",
+      "bytes": "3f2f003f3f012a",
+      "evidence": "p100w1/b.java onSendBytes: 2A becomes 3F 2F, 3F becomes 3F 3F, one 2A follows",
+      "status": "read"
+    }
+  ]
+}

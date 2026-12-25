@@ -47,6 +47,11 @@ captures/
 *.iml
 .kotlin/
 
+# AppImage packaging output
+*.AppImage
+*.AppImage.zsync
+*.AppDir/
+
 # IDEs and OS
 .idea/
 .vscode/
@@ -57,3 +62,11 @@ Thumbs.db
 
 # Agent notes hold personal paths: kept on the owner machine only
 CLAUDE.md
+.claude/agents/
+docs/*/AGENTS.md
+
+# The owner's local reminder of the mirror-build command
+Sync.txt
+
+# Logs of tools/verify_all.py
+build-logs/

@@ -36,6 +36,17 @@ internal class JblExtras(private val model: JblModel, clock: () -> JblWallClock?
     private var hiRes: Boolean? = null
     private var adaptiveAnc: Boolean? = null
 
+    /** The voice assistant the earbuds are set to (the whole status's `MultiAI` byte), null until it is read. */
+    private var assistant: Int? = null
+
+    /** The noise cancelling mode of the Tour One's `AscCardForAncMode` (command 91's sub-modes): 5 True Adaptive NC, 2 Everyday; on the Club Pro+ 4 Active (the sports filter), 2 Everyday. */
+    private var ancStyle: Int? = null
+
+    /** The Club Pro+'s noise filter, which carries its mode (the sports filter is Active): the session passes what the earbuds report. */
+    fun styleIs(sports: Boolean) {
+        ancStyle = if (sports) STYLE_ACTIVE else STYLE_EVERYDAY
+    }
+
     /** The noise cancelling and Ambient Aware levels the earbuds last reported on command 91 (AdvancedAncCmd types 04 and A1), 0 to 7. */
     /** Leakage and ear canal compensation, the other two switches of JBL's customize page (AdvancedAncCmd types 05 and 06; the Harman models only). */
     private var leakageComp: Boolean? = null
@@ -51,6 +62,10 @@ internal class JblExtras(private val model: JblModel, clock: () -> JblWallClock?
     // Each gesture's action, by JBL's gesture id (1 left tap, 2 right tap and so on).
     private val gestures = mutableMapOf<Int, Int>()
 
+    // The older gesture variant (the Live 300TWS, docs/jbl/PROTOCOL.md section 4.9.2): the action each gesture's byte answered with, and the set last written to each side.
+    private val oldGestures = mutableMapOf<Int, Int>()
+    private val oldChosen = mutableMapOf<String, String>()
+
     // The touch sensitivity of each earbud (protocol 4 features 4033 and 4034), a step from 0.
     private val sensitivity = arrayOfNulls<Int>(2)
 
@@ -62,6 +77,65 @@ internal class JblExtras(private val model: JblModel, clock: () -> JblWallClock?
 
     /** PSAP, the smart case, the clock, the fit test and the ear tips (docs/jbl/PROTOCOL.md section 4.11). */
     val kit = JblHarmanKit(model, clock, env)
+
+    /** The assistant byte of the whole status, or the answer to the assistant read. */
+    fun assistantIs(value: Int) {
+        assistant = value
+    }
+
+    /** The voice assistant the earbuds are set to, null until it is read. */
+    val assistantRaw: Int? get() = assistant
+
+    // The hot word mode by voice assistant (HandleParse case 24): true is on.
+    private val hotWord = mutableMapOf<Int, Boolean>()
+
+    /** The hot word switch of the Alexa page: shown while Alexa is the assistant and the earbuds have said what the mode is. */
+    fun hotwordRows(): List<Setting> {
+        if (!model.hotword || assistant != JblAssistant.ALEXA) return emptyList()
+        return listOfNotNull(hotWord[JblAssistant.ALEXA]?.let { Setting.Toggle(HOTWORD_KEY, it) })
+    }
+
+    /**
+     * What JBL's page writes when the assistant becomes [raw] (`gs.m`'s onOK, then `setMultiAIStatus`), in its order: the touch sets' holds as they are for the new assistant
+     * ([JblAssistant.rewrite], as one batch write, or for the headphones with a customized gesture page the right side's playback set), the hot word mode on for Alexa where the model has
+     * it, and the choice itself (`AA 34`, one byte). Each shows at once.
+     */
+    fun assistantWrite(raw: Int): List<JblFrame> {
+        val out = mutableListOf<JblFrame>()
+        val pairs = when {
+            model.assistantHeadband -> JblAssistant.headband(raw)
+            has(GESTURES) -> JblAssistant.rewrite(raw, race, model.gestureUll) { gestures[it] }
+            else -> emptyList()
+        }
+        if (pairs.isNotEmpty()) {
+            pairs.forEach { (id, action) -> gestures[id] = action }
+            out += JblPacket.of(JblCommand.GESTURES, SET, *pairs.flatMap { (id, action) -> listOf(ID_WIRE.getValue(id), action) }.toIntArray())
+        }
+        if (raw == JblAssistant.ALEXA && model.hotword) {
+            hotWord[JblAssistant.ALEXA] = true
+            out += JblPacket.of(JblCommand.HOTWORD, SET, JblAssistant.ALEXA, 1)
+        }
+        assistant = raw
+        out += JblPacket.of(JblCommand.MULTI_AI, raw)
+        return out
+    }
+
+    /** The reads that confirm a new assistant: the status type JBL's page asks for (`getMultiAIStatus`), and the gestures and the hot word mode it changed. */
+    fun assistantReadBacks(): List<JblFrame> = listOfNotNull(
+        JblPacket.of(JblCommand.STATUS, JblStatus.MULTI_AI),
+        gestureRead().takeIf { has(GESTURES) || model.assistantHeadband },
+        JblPacket.of(JblCommand.HOTWORD, READ).takeIf { model.hotword },
+    )
+
+    /**
+     * The action a set gives the hold gesture, as `xp.p.b` builds it: the playback set holds for the assistant the earbuds are set to (Google Assistant 164, Alexa 166, Xiaowei 168, else the
+     * phone's own, 161), the other sets for the phone's own only while that is the choice, and nothing when another assistant has the hold.
+     */
+    private fun holdAction(option: String): Int = when {
+        option == PLAYBACK -> JblAssistant.playbackHold(assistant)
+        JblAssistant.isPhone(assistant, race) -> ACTION_ASSISTANT
+        else -> 0
+    }
 
     /** The reads of a direct or feature model, after its own. */
     fun reads(): List<JblFrame> = if (p4 || race) emptyList() else buildList {
@@ -75,8 +149,11 @@ internal class JblExtras(private val model: JblModel, clock: () -> JblWallClock?
         if (has(SPEAK_TO_CHAT)) add(JblPacket.of(JblCommand.SPEAK_TO_CHAT, READ))
         if (has(LOW_VOLUME_EQ) && model.family == JblModel.Family.DIRECT) add(JblPacket.of(JblCommand.LOW_VOLUME_EQ, READ))
         if (has(GESTURES) || has(QUANTUM_DIALS) || ui4.isNotEmpty() && !p4) add(gestureRead())
+        if (has(GESTURES_OLD)) addAll(oldGestureReads())
+        if (model.hotword) add(JblPacket.of(JblCommand.HOTWORD, READ))
         if (has(FUNCTION_BUTTON)) add(JblPacket.of(JblCommand.FUNCTION_BUTTON, READ))
         if (has(TOUCH_PANEL)) add(JblPacket.of(JblCommand.TOUCH_PANEL, READ))
+        if (has(ANC_STYLE)) add(JblPacket.of(JblCommand.NOISE_MODES, READ))
         if (has(ADAPTIVE_ANC) || has(AUTO_COMPENSATION) || has(ANC_LEVEL) || has(AA_LEVEL) || has(LEAKAGE_COMP) || has(EAR_CANAL_COMP)) add(JblPacket.of(JblCommand.NOISE_MODES, ADVANCED_READ))
         val features = listOfNotNull(
             JblFeature.SOUND_EFFECT.takeIf { has(SOUND_EFFECT) },
@@ -87,8 +164,8 @@ internal class JblExtras(private val model: JblModel, clock: () -> JblWallClock?
         if (features.isNotEmpty()) add(JblPacket.featureGet(features))
     }
 
-    /** The protocol 4 features read with the model's own. */
-    fun p4Features(): List<Int> = if (!p4) emptyList() else kit.p4Features() + ui4Ids().map { P4_GESTURE.getValue(it) } + listOfNotNull(
+    /** The protocol 4 features the model's dashboard and PairFree's own settings need. */
+    fun p4BaseFeatures(): List<Int> = if (!p4) emptyList() else kit.p4BaseFeatures() + listOfNotNull(
         JblP4.FEATURE_SMART_SWITCH.takeIf { has(SMART_AV) },
         JblP4.FEATURE_VOICE_PROMPT.takeIf { has(VOICE_PROMPTS) },
         JblP4.FEATURE_BALANCE.takeIf { has(BALANCE) },
@@ -105,6 +182,11 @@ internal class JblExtras(private val model: JblModel, clock: () -> JblWallClock?
         JblP4.FEATURE_LEFT_TOUCH_SENSITIVITY.takeIf { has(TOUCH_SENSITIVITY) },
         JblP4.FEATURE_RIGHT_TOUCH_SENSITIVITY.takeIf { has(TOUCH_SENSITIVITY) },
     )
+
+    fun p4PersonifiFeatures(): List<Int> = if (!p4) emptyList() else kit.p4PersonifiFeatures()
+    fun p4GestureFeatures(): List<Int> = if (!p4) emptyList() else ui4Ids().map { P4_GESTURE.getValue(it) }
+    fun p4LeAudioFeatures(): List<Int> = if (!p4) emptyList() else kit.p4LeAudioFeatures()
+    fun p4Features(): List<Int> = p4BaseFeatures() + p4PersonifiFeatures() + p4GestureFeatures() + p4LeAudioFeatures()
 
     /** The reads of an Airoha model, after its own: each setting's read as JBL's app sends it over RACE (docs/jbl/PROTOCOL.md section 10). */
     fun raceReads(): List<JblFrame> = if (!race) emptyList() else buildList {
@@ -181,6 +263,15 @@ internal class JblExtras(private val model: JblModel, clock: () -> JblWallClock?
         if (kit.reportsAa(command)) return kit.aa(command, p)
         when (command) {
             JblCommand.SMART_SWITCH -> if (p.u8(0) == RET && p.size >= 9) smartSwitch = (0 until 4).map { p.u16(1 + it * 2) }
+            // Find My Buds' state (BeepingCmd.parse): 02, then the left and the right earbud, 1 beeping. Both silent ends the search,
+            // as when the earbuds stop on their own.
+            JblCommand.FIND_ME_STATUS -> if (model.findStatus && p.u8(0) == RET && p.size >= 3) {
+                val left = p.u8(1) == 1
+                val right = p.u8(2) == 1
+                finding = left || right
+                mutedLeft = finding && !left
+                mutedRight = finding && !right
+            }
             // The BES models' reply holds the four numbers with no sub-command in front.
             JblCommand.SMART_SWITCH_BES_REPLY -> if (p.size >= 8) smartSwitch = (0 until 4).map { p.u16(it * 2) }
             // 05 and the type; 02 is the prompt language's version, which PairFree does not show.
@@ -204,7 +295,10 @@ internal class JblExtras(private val model: JblModel, clock: () -> JblWallClock?
                 talkSeconds = p.u8(2)
             }
             // Advanced noise cancelling (AdvancedAncCmd.parse): 22, then pairs of type and value. Noise control reads the other sub-commands.
-            JblCommand.NOISE_MODES -> if (p.u8(0) == ADVANCED_RET) {
+            // 02 and the sub-mode (HandleParse case 23: ANCSubModes, 0 off, 2 everyday, 5 adaptive); the noise modes are the session's.
+            JblCommand.NOISE_MODES -> if (p.u8(0) == RET) {
+                if (p.size >= 2) ancStyle = p.u8(1)
+            } else if (p.u8(0) == ADVANCED_RET) {
                 var at = 1
                 while (at + 1 < p.size) {
                     when (p.u8(at)) {
@@ -221,6 +315,10 @@ internal class JblExtras(private val model: JblModel, clock: () -> JblWallClock?
             // The sub-command, the function id and the category (HandleParse, cases 19 and 20).
             JblCommand.FUNCTION_BUTTON -> if (p.size >= 3) functionButton = p.u8(2)
             JblCommand.TOUCH_PANEL -> if (p.size >= 3) touchPanel = p.u8(2)
+            // The hot word mode (HandleParse case 24): the sub-command, the voice assistant and its status.
+            JblCommand.HOTWORD -> if (p.size >= 3) hotWord[p.u8(1)] = p.u8(2) == 1
+            // The older variant's answer to one gesture (HandleParse case 16): the enable byte, the gesture's byte and the action.
+            JblCommand.GESTURE_OLD_GET_REPLY -> if (p.size >= 3) oldGestures[p.u8(1)] = p.u8(2)
             // 01 or 02, then pairs of gesture and action (HandleParse.parseGestureData).
             JblCommand.GESTURES -> if (p.u8(0) == 1 || p.u8(0) == 2) {
                 var at = 1
@@ -295,6 +393,7 @@ internal class JblExtras(private val model: JblModel, clock: () -> JblWallClock?
 
     /** Adaptive noise cancelling and auto compensation, the noise card's "customize" entries in JBL's app. */
     fun adaptiveRows(): List<Setting> = listOfNotNull(
+        ancStyle?.takeIf { has(ANC_STYLE) && it in STYLE_NAMES }?.let { Setting.Choice(ANC_STYLE_KEY, STYLE_NAMES[it], model.ancSubModes.ifEmpty { STYLE_ORDER }) },
         adaptiveAnc?.takeIf { has(ADAPTIVE_ANC) }?.let { Setting.Toggle(ADAPTIVE_KEY, it) },
         autoCompensation?.takeIf { has(AUTO_COMPENSATION) }?.let { Setting.Toggle(COMPENSATION_KEY, it) },
         leakageComp?.takeIf { has(LEAKAGE_COMP) }?.let { Setting.Toggle(LEAKAGE_KEY, it) },
@@ -404,6 +503,7 @@ internal class JblExtras(private val model: JblModel, clock: () -> JblWallClock?
 
     /** The touch set of one earbud ("left" or "right"), as JBL's gesture page offers them. */
     fun touchRows(side: String): List<Setting> {
+        if (has(GESTURES_OLD)) return oldTouchRows(side)
         if (ui4.isNotEmpty()) return if (model.form == Form.HEADPHONES) emptyList() else ui4Row(side, TOUCH_KEYS.getValue(side))
         if (!has(GESTURES)) return emptyList()
         val ids = SIDE_GESTURES.getValue(side)
@@ -492,11 +592,12 @@ internal class JblExtras(private val model: JblModel, clock: () -> JblWallClock?
             LEAKAGE_KEY -> listOf(JblPacket.of(JblCommand.NOISE_MODES, ADVANCED_SET, ADVANCED_LEAKAGE, if (change.on) 1 else 0)).also { leakageComp = change.on }
             EAR_CANAL_KEY -> listOf(JblPacket.of(JblCommand.NOISE_MODES, ADVANCED_SET, ADVANCED_EAR_CANAL, if (change.on) 1 else 0)).also { earCanalComp = change.on }
             MUTE_LEFT, MUTE_RIGHT -> mute(change.key == MUTE_LEFT, change.on)
+            HOTWORD_KEY -> if (model.hotword) listOf(JblPacket.of(JblCommand.HOTWORD, SET, JblAssistant.ALEXA, if (change.on) 1 else 0)).also { hotWord[JblAssistant.ALEXA] = change.on } else null
             else -> null
         }
         is SettingChange.Choice -> when (change.key) {
-            TOUCH_LEFT -> (if (ui4.isNotEmpty()) ui4Touch("left", change.option) else touch("left", change.option))?.let(::listOf)
-            TOUCH_RIGHT -> (if (ui4.isNotEmpty()) ui4Touch("right", change.option) else touch("right", change.option))?.let(::listOf)
+            TOUCH_LEFT -> if (has(GESTURES_OLD)) oldTouch("left", change.option) else (if (ui4.isNotEmpty()) ui4Touch("left", change.option) else touch("left", change.option))?.let(::listOf)
+            TOUCH_RIGHT -> if (has(GESTURES_OLD)) oldTouch("right", change.option) else (if (ui4.isNotEmpty()) ui4Touch("right", change.option) else touch("right", change.option))?.let(::listOf)
             UI4_BUTTON -> ui4Touch("left", change.option)?.let(::listOf)
             UI4_PANEL -> ui4Touch("right", change.option)?.let(::listOf)
             SMART_KEY -> smart(change.option)?.let(::listOf)
@@ -506,6 +607,8 @@ internal class JblExtras(private val model: JblModel, clock: () -> JblWallClock?
             TALK_KEY -> listOf(talk(change.option))
             FUNCTION_KEY -> FUNCTION_NAMES.entries.firstOrNull { it.value == change.option }?.key?.let { c -> functionButton = c; listOf(JblPacket.of(JblCommand.FUNCTION_BUTTON, SET, 1, c)) }
             PANEL_KEY -> PANEL_NAMES.entries.firstOrNull { it.value == change.option }?.key?.let { c -> touchPanel = c; listOf(JblPacket.of(JblCommand.TOUCH_PANEL, SET, 1, c)) }
+            // CmdGen.genSetANCSubModes: the sub-command 00 and the sub-mode.
+            ANC_STYLE_KEY -> if (race) null else STYLE_NAMES.entries.firstOrNull { it.value == change.option && has(ANC_STYLE) && (model.ancSubModes.isEmpty() || it.value in model.ancSubModes) }?.key?.let { c -> ancStyle = c; listOf(JblPacket.of(JblCommand.NOISE_MODES, SET, c)) }
             DIAL_ONE_KEY, DIAL_TWO_KEY, BUTTON_KEY -> dial(change.key, change.option)?.let(::listOf)
             else -> null
         }
@@ -520,6 +623,10 @@ internal class JblExtras(private val model: JblModel, clock: () -> JblWallClock?
         }
         is SettingChange.Press -> if (change.key == FIND_KEY) find(!finding) else null
     }
+
+    /** The reads that confirm a change to [key]: the one [readBack] names, or on the older gesture variant the four it reads. */
+    fun readBacks(key: String): List<JblFrame> =
+        if (has(GESTURES_OLD) && (key == TOUCH_LEFT || key == TOUCH_RIGHT)) oldGestureReads() else listOfNotNull(readBack(key))
 
     /** The read that confirms a change to [key]. */
     fun readBack(key: String): JblFrame? {
@@ -571,6 +678,8 @@ internal class JblExtras(private val model: JblModel, clock: () -> JblWallClock?
                 if (p4) JblP4Packet.get(ui4Ids().map { P4_GESTURE.getValue(it) }) else gestureRead()
             FUNCTION_KEY -> JblPacket.of(JblCommand.FUNCTION_BUTTON, READ)
             PANEL_KEY -> JblPacket.of(JblCommand.TOUCH_PANEL, READ)
+            ANC_STYLE_KEY -> JblPacket.of(JblCommand.NOISE_MODES, READ)
+            HOTWORD_KEY -> JblPacket.of(JblCommand.HOTWORD, READ)
             ADAPTIVE_KEY, COMPENSATION_KEY, LEAKAGE_KEY, EAR_CANAL_KEY -> JblPacket.of(JblCommand.NOISE_MODES, ADVANCED_READ)
             LOW_EQ_KEY -> if (model.family == JblModel.Family.DIRECT) {
                 JblPacket.of(JblCommand.LOW_VOLUME_EQ, READ)
@@ -607,9 +716,9 @@ internal class JblExtras(private val model: JblModel, clock: () -> JblWallClock?
         val ids = SIDE_GESTURES.getValue(side)
         val noise = gestures[ids[0]]?.takeIf { it in NOISE_CYCLES } ?: model.gestureNoise
         val actions = when (option) {
-            PLAYBACK -> listOf(ACTION_PLAY_PAUSE_VA, ACTION_NEXT, ACTION_PREVIOUS, ACTION_ASSISTANT)
-            AMBIENT -> listOf(noise, ACTION_TALK_THRU, 0, ACTION_ASSISTANT)
-            VOLUME -> listOf(ACTION_VOLUME_UP, ACTION_VOLUME_DOWN, 0, ACTION_ASSISTANT)
+            PLAYBACK -> listOf(ACTION_PLAY_PAUSE_VA, ACTION_NEXT, ACTION_PREVIOUS, holdAction(option))
+            AMBIENT -> listOf(noise, ACTION_TALK_THRU, 0, holdAction(option))
+            VOLUME -> listOf(ACTION_VOLUME_UP, ACTION_VOLUME_DOWN, 0, holdAction(option))
             NONE -> listOf(0, 0, 0, 0)
             else -> return null
         }
@@ -618,6 +727,76 @@ internal class JblExtras(private val model: JblModel, clock: () -> JblWallClock?
             listOf(ID_WIRE.getValue(id), action)
         }
         return JblPacket.of(JblCommand.GESTURES, SET, *pairs.toIntArray())
+    }
+
+    // ---- the older gesture variant (Live300TwsSdkControl with ProtocolVersion.VERSION_OLD) -------------------------------------------------------------
+
+    /** The four gestures JBL's app reads (BesDeviceStatusControl, case 14): the left and right forward swipes and the right double and triple tap, one frame each. */
+    private fun oldGestureReads(): List<JblFrame> = OLD_READS.map { JblPacket.of(JblCommand.GESTURE_OLD_GET, READ, it) }
+
+    /**
+     * A side's set as far as the earbuds tell it: the one last written in this connection, else for the right earbud what its double tap answered (the only one of the
+     * four reads that tells a set apart: 5 playback, 4 TalkThru under noise control, 2 volume). JBL's app keeps its own record of the sets (storage), which PairFree
+     * does not have, and reads nothing of the left earbud's.
+     */
+    private fun oldSetName(side: String): String? {
+        oldChosen[side]?.let { return it }
+        if (side != "right") return null
+        return when (oldGestures[OLD_RIGHT_DOUBLE]) {
+            ACTION_NEXT -> PLAYBACK
+            ACTION_TALK_THRU -> AMBIENT
+            ACTION_VOLUME_DOWN -> VOLUME
+            else -> null
+        }
+    }
+
+    private fun oldTouchRows(side: String): List<Setting> {
+        if (oldGestures.isEmpty() && oldChosen.isEmpty()) return emptyList()
+        return listOf(Setting.Choice(TOUCH_KEYS.getValue(side), oldSetName(side), OLD_SETS))
+    }
+
+    /**
+     * One earbud's gestures and their actions for [option], in the order JBL's settings page builds them (`AppUtils.setCommandAiRoHaGesture`, not Airoha): the hold is the phone's
+     * voice assistant's (161) while that is the choice, else nothing (the playback set holds for the assistant chosen instead, `holdAction`'s way is the gesture card's).
+     */
+    private fun oldSet(side: String, option: String): List<Pair<Int, Int>>? {
+        val left = side == "left"
+        val (tap, double, triple, hold) = SIDE_GESTURES.getValue(side)
+        val phone = assistant.let { it == null || it == 0 || it == ASSISTANT_PHONE }
+        val holdA = if (phone) ACTION_ASSISTANT else 0
+        return when (option) {
+            PLAYBACK -> listOf(tap to ACTION_PLAY_PAUSE, double to ACTION_NEXT, triple to ACTION_PREVIOUS, hold to holdA)
+            // The Live 300TWS' tap is Ambient Aware (3), where the other models' is the noise cycle.
+            AMBIENT -> if (left) listOf(tap to OLD_AMBIENT_TAP, double to ACTION_TALK_THRU, triple to 0, hold to holdA) else listOf(tap to OLD_AMBIENT_TAP, triple to 0, double to ACTION_TALK_THRU, hold to holdA)
+            VOLUME -> listOf(tap to ACTION_VOLUME_UP, double to ACTION_VOLUME_DOWN, triple to 0, hold to holdA)
+            VOICE_ASSISTANT -> when (assistant) {
+                ASSISTANT_GOOGLE -> listOf(tap to 162, double to 163, hold to ACTION_GOOGLE, triple to 0)
+                ASSISTANT_ALEXA -> listOf(tap to 0, hold to ACTION_ALEXA, double to 0, triple to 0)
+                ASSISTANT_XIAOWEI, ASSISTANT_AIROHA_XIAOWEI -> listOf(tap to 167, double to 0, triple to 0, hold to ACTION_XIAOWEI)
+                else -> listOf(tap to 160, hold to ACTION_ASSISTANT, double to 0, triple to 0)
+            }
+            NONE -> listOf(double to 0, triple to 0, tap to 0, hold to 0)
+            else -> null
+        }
+    }
+
+    /**
+     * A set written one frame a gesture (`BesDeviceStatusControl` case 15, `genSetGestureControlOld71`): the enable byte, the gesture's byte and the action. The voice assistant is
+     * on one earbud at a time (`em.o`): when the other side has it, that side goes to playback (the right) or noise control (the left) in the same write.
+     */
+    private fun oldTouch(side: String, option: String): List<JblFrame>? {
+        var list = oldSet(side, option) ?: return null
+        val other = if (side == "left") "right" else "left"
+        val sides = mutableListOf(side to option)
+        if (option == VOICE_ASSISTANT && oldSetName(other) == VOICE_ASSISTANT) {
+            list = list + (oldSet(other, if (other == "right") PLAYBACK else AMBIENT) ?: return null)
+            sides += other to if (other == "right") PLAYBACK else AMBIENT
+        }
+        sides.forEach { (s, o) -> oldChosen[s] = o }
+        return list.map { (id, action) ->
+            oldGestures[ID_WIRE.getValue(id)] = action
+            JblPacket.of(JblCommand.GESTURE_OLD_SET, OLD_ENABLE, ID_WIRE.getValue(id), action)
+        }
     }
 
     private fun smart(option: String): JblFrame? {
@@ -795,6 +974,8 @@ internal class JblExtras(private val model: JblModel, clock: () -> JblWallClock?
         return when {
             p4 -> beep(!mutedLeft, !mutedRight)
             race -> listOf(findMe(left, !muted))
+            // One earbud changed, the other left as it is (FF), as JBL's LEFT_SILENT and LEFT_BEEPING write it.
+            model.findStatus -> listOf(findStatus(if (left) !muted else null, if (left) null else !muted), FIND_STATUS_READ)
             else -> listOf(JblPacket.of(JblCommand.BEEPING, beepValue(left, !muted)))
         }
     }
@@ -813,8 +994,20 @@ internal class JblExtras(private val model: JblModel, clock: () -> JblWallClock?
             val value = ((if (right) 1 else 0) shl 6) or ((if (left) 1 else 0) shl 5) or 0x1F
             return listOf(JblP4Packet.set(JblP4.FEATURE_FIND_MY_BUDS to byteArrayOf(value.toByte())))
         }
+        // Both earbuds in one write, then the read JBL's app sends after it (setFindMyBuds, getFindMyBuds).
+        if (model.findStatus) return listOf(findStatus(left, right), FIND_STATUS_READ)
         // One earbud per command, as JBL's app sends them.
         return listOf(JblPacket.of(JblCommand.BEEPING, beepValue(true, left)), JblPacket.of(JblCommand.BEEPING, beepValue(false, right)))
+    }
+
+    /** FIND_ME_STATUS's write (BeepingCmd.toBytesSet): 00, then each earbud 01 to beep, 00 to stop, FF ([null]) to leave as it is. */
+    private fun findStatus(left: Boolean?, right: Boolean?): JblPacket =
+        JblPacket.of(JblCommand.FIND_ME_STATUS, SET, findByte(left), findByte(right))
+
+    private fun findByte(on: Boolean?): Int = when (on) {
+        null -> FIND_LEAVE
+        true -> 1
+        false -> 0
     }
 
     private fun beepValue(left: Boolean, on: Boolean): Int = when {
@@ -841,6 +1034,10 @@ internal class JblExtras(private val model: JblModel, clock: () -> JblWallClock?
         const val HI_RES = "hi_res"
         const val FIND_BUDS = "find_buds"
         const val GESTURES = "gestures"
+        const val GESTURES_OLD = "gestures_old"
+        const val ASSISTANT_KEY = "jbl_assistant"
+        const val HOTWORD_KEY = "jbl_hotword"
+        const val VOICE_ASSISTANT = "voice_assistant"
         const val QUANTUM_DIALS = "quantum_dials"
         const val TOUCH_SENSITIVITY = "touch_sensitivity"
         const val SENS_LEFT_KEY = "jbl_sens_left"
@@ -865,6 +1062,13 @@ internal class JblExtras(private val model: JblModel, clock: () -> JblWallClock?
         private val DIAL_ACTIONS = linkedMapOf(0xAA to "volume", 0xA9 to "game_chat", 0 to NONE)
         private val BUTTON_ACTIONS = linkedMapOf(0xAB to "mic_mute", 0xAC to "led", 0 to NONE)
         const val ADAPTIVE_ANC = "adaptive_anc"
+        const val ANC_STYLE = "anc_style"
+        const val ANC_STYLE_KEY = "jbl_anc_style"
+        // ANCSubModes: 0 off and 2 everyday show as Everyday, 1 sports and 4 active as Active, 3 travel, 5 adaptive (ln.r.o).
+        private const val STYLE_EVERYDAY = 2
+        private const val STYLE_ACTIVE = 4
+        private val STYLE_NAMES = linkedMapOf(5 to "adaptive", 4 to "active", 3 to "travel", 2 to "everyday", 1 to "active", 0 to "everyday")
+        private val STYLE_ORDER = listOf("adaptive", "everyday")
         const val LOW_VOLUME_EQ = "low_volume_eq"
         const val LOW_EQ_KEY = "jbl_low_volume_eq"
         const val AUTO_COMPENSATION = "auto_compensation"
@@ -921,6 +1125,13 @@ internal class JblExtras(private val model: JblModel, clock: () -> JblWallClock?
         const val OTHER = "other"
         private val TOUCH_SETS = listOf(PLAYBACK, AMBIENT, VOLUME, NONE)
 
+        // The older variant: the settings page's sets, the enable byte of a write, the Live 300TWS' tap for the ambient set and the gesture bytes read (left and right forward swipe, right double and triple tap).
+        private val OLD_SETS = listOf(PLAYBACK, AMBIENT, VOLUME, VOICE_ASSISTANT, NONE)
+        private const val OLD_ENABLE = 1
+        private const val OLD_AMBIENT_TAP = 3
+        private const val OLD_RIGHT_DOUBLE = 0x0A
+        private val OLD_READS = listOf(0x02, 0x04, OLD_RIGHT_DOUBLE, 0x0B)
+
         // JBL's gesture ids for each side's tap, double tap, triple tap and hold, and their bytes on the wire
         // (GestureType's order through CmdBase.values).
         private val SIDE_GESTURES = mapOf("left" to listOf(1, 3, 7, 49), "right" to listOf(2, 4, 8, 50))
@@ -938,6 +1149,14 @@ internal class JblExtras(private val model: JblModel, clock: () -> JblWallClock?
         private const val ACTION_PLAY_PAUSE_VA = 10
         private const val ACTION_SPORTS = 15
         private const val ACTION_ASSISTANT = 161
+        private const val ACTION_GOOGLE = 164
+        private const val ACTION_ALEXA = 166
+        private const val ACTION_XIAOWEI = 168
+        private const val ASSISTANT_GOOGLE = 1
+        private const val ASSISTANT_ALEXA = 2
+        private const val ASSISTANT_XIAOWEI = 3
+        private const val ASSISTANT_AIROHA_XIAOWEI = 4
+        private const val ASSISTANT_PHONE = 0xDF
         // Noise cancelling and Ambient Aware, noise cancelling and ambient sound, noise cancelling and off, Ambient Aware and off.
         private val NOISE_CYCLES = setOf(9, 11, 12, 13)
         private val ASSISTANTS = setOf(160, 164, 166, 168)
@@ -954,8 +1173,10 @@ internal class JblExtras(private val model: JblModel, clock: () -> JblWallClock?
 
         private val AA_COMMANDS = setOf(
             JblCommand.FUNCTION_BUTTON, JblCommand.TOUCH_PANEL,
+            JblCommand.FIND_ME_STATUS,
             JblCommand.SMART_SWITCH, JblCommand.SMART_SWITCH_BES_REPLY, JblCommand.VOICE_PROMPTS, JblCommand.BALANCE, JblCommand.VOICE_AWARE,
             JblCommand.SAFE_SOUND, JblCommand.SPATIAL, JblCommand.SPEAK_TO_CHAT, JblCommand.GESTURES, JblCommand.LOW_VOLUME_EQ,
+            JblCommand.GESTURE_OLD_GET_REPLY, JblCommand.HOTWORD,
         )
 
         // The sub-commands of these Harman commands (CmdBase): 00 set, 01 read, 02 reply; voice prompts 03, 04 and 05.
@@ -994,6 +1215,10 @@ internal class JblExtras(private val model: JblModel, clock: () -> JblWallClock?
 
         // Speak to chat: the seconds before the music comes back (SpeakToChatCard).
         private val TALK_SECONDS = listOf(5, 15, 20)
+
+        // FIND_ME_STATUS's read (BeepingCmd.toBytesReq) and its "leave this earbud" byte.
+        private val FIND_STATUS_READ = JblPacket.of(JblCommand.FIND_ME_STATUS, 0x01)
+        private const val FIND_LEAVE = 0xFF
 
         // Command 36's values (CmdBase.values_ear_beeping by BesBeepingType).
         private const val STOP_RIGHT = 0x00

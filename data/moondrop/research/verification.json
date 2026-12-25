@@ -1,0 +1,3555 @@
+{
+  "scope": "Offline ARM64 function emulation only; no Bluetooth, USB, audio playback or vendor server calls. Host math caveat applies to floating-point DSP.",
+  "checks": [
+    {
+      "name": "native-endian-verification.json",
+      "observations": {
+        "symbol": "BytesUtils::putIntToByteArray",
+        "offset": "0x6b7f8",
+        "engine": "Unicorn 2.1.4",
+        "vectors": [
+          {
+            "value": "0x1234",
+            "width": 2,
+            "bytes": "12 34",
+            "expected": "12 34",
+            "pass": true
+          },
+          {
+            "value": "0x1d",
+            "width": 2,
+            "bytes": "00 1d",
+            "expected": "00 1d",
+            "pass": true
+          },
+          {
+            "value": "0x1a01",
+            "width": 2,
+            "bytes": "1a 01",
+            "expected": "1a 01",
+            "pass": true
+          },
+          {
+            "value": "0x12345678",
+            "width": 4,
+            "bytes": "12 34 56 78",
+            "expected": "12 34 56 78",
+            "pass": true
+          },
+          {
+            "value": "0xffa6",
+            "width": 2,
+            "bytes": "ff a6",
+            "expected": "ff a6",
+            "pass": true
+          }
+        ]
+      },
+      "evidence": [
+        "app/base.apk Java callers named in PROTOCOL.md",
+        "matching supplied arm64 library; symbol and offset in observations/PROTOCOL.md"
+      ],
+      "status": "emulated"
+    },
+    {
+      "name": "native-q88-verification.json",
+      "observations": {
+        "library": "libutils-lib.so",
+        "writer_offset": "0x79484",
+        "reader_offset": "0x79544",
+        "engine": "Unicorn 2.1.4",
+        "jni": "minimal local array adapter; no Android or USB calls",
+        "vectors": [
+          {
+            "input": -12.5,
+            "bytes": "80 f3",
+            "decoded": -12.5,
+            "pass": true
+          },
+          {
+            "input": -3,
+            "bytes": "00 fd",
+            "decoded": -3.0,
+            "pass": true
+          },
+          {
+            "input": -0.001953125,
+            "bytes": "00 00",
+            "decoded": 0.0,
+            "pass": true
+          },
+          {
+            "input": 0,
+            "bytes": "00 00",
+            "decoded": 0.0,
+            "pass": true
+          },
+          {
+            "input": 0.001953125,
+            "bytes": "01 00",
+            "decoded": 0.00390625,
+            "pass": true
+          },
+          {
+            "input": 0.7,
+            "bytes": "b3 00",
+            "decoded": 0.69921875,
+            "pass": true
+          },
+          {
+            "input": 1,
+            "bytes": "00 01",
+            "decoded": 1.0,
+            "pass": true
+          },
+          {
+            "input": 3,
+            "bytes": "00 03",
+            "decoded": 3.0,
+            "pass": true
+          },
+          {
+            "input": 12.5,
+            "bytes": "80 0c",
+            "decoded": 12.5,
+            "pass": true
+          },
+          {
+            "input": 127.99,
+            "bytes": "fd 7f",
+            "decoded": 127.98828125,
+            "pass": true
+          }
+        ]
+      },
+      "evidence": [
+        "app/base.apk Java callers named in PROTOCOL.md",
+        "matching supplied arm64 library; symbol and offset in observations/PROTOCOL.md"
+      ],
+      "status": "emulated"
+    },
+    {
+      "name": "native-peq-verification.json",
+      "observations": {
+        "engine": "Unicorn 2.1.4; host math hooks",
+        "imports_used": [
+          "__memcpy_chk",
+          "atan2",
+          "exp",
+          "free",
+          "hypot",
+          "log",
+          "log10",
+          "malloc",
+          "memcpy",
+          "memset",
+          "pow",
+          "qsort",
+          "sincos"
+        ],
+        "vectors": [
+          {
+            "sample_rate": 44100,
+            "bands": 1,
+            "frequency_hz": 1000,
+            "gain_db": 3,
+            "q": 1,
+            "generate_result": 0,
+            "rescale_result": 0,
+            "word_count": 13,
+            "words": [
+              1,
+              27536,
+              8704,
+              -25137,
+              -8448,
+              23250,
+              -17920,
+              -30608,
+              27392,
+              29073,
+              -14592,
+              882,
+              -17408
+            ],
+            "bytes_le": "01 00 90 6b 00 22 cf 9d 00 df d2 5a 00 ba 70 88 00 6b 91 71 00 c7 72 03 00 bc"
+          },
+          {
+            "sample_rate": 48000,
+            "bands": 1,
+            "frequency_hz": 1000,
+            "gain_db": 3,
+            "q": 1,
+            "generate_result": 0,
+            "rescale_result": 0,
+            "word_count": 13,
+            "words": [
+              1,
+              27536,
+              8704,
+              -25336,
+              -26880,
+              23571,
+              -5120,
+              -30797,
+              28672,
+              29356,
+              -25600,
+              881,
+              13056
+            ],
+            "bytes_le": "01 00 90 6b 00 22 08 9d 00 97 13 5c 00 ec b3 87 00 70 ac 72 00 9c 71 03 00 33"
+          },
+          {
+            "sample_rate": 96000,
+            "bands": 1,
+            "frequency_hz": 1000,
+            "gain_db": 3,
+            "q": 1,
+            "generate_result": 0,
+            "rescale_result": 0,
+            "word_count": 13,
+            "words": [
+              1,
+              27536,
+              8704,
+              -26450,
+              -13568,
+              25475,
+              -14336,
+              -31823,
+              -16640,
+              31013,
+              4352,
+              872,
+              13312
+            ],
+            "bytes_le": "01 00 90 6b 00 22 ae 98 00 cb 83 63 00 c8 b1 83 00 bf 25 79 00 11 68 03 00 34"
+          },
+          {
+            "sample_rate": 192000,
+            "bands": 1,
+            "frequency_hz": 1000,
+            "gain_db": 3,
+            "q": 1,
+            "generate_result": 0,
+            "rescale_result": 0,
+            "word_count": 13,
+            "words": [
+              1,
+              27536,
+              8704,
+              -26997,
+              -32000,
+              26485,
+              -15104,
+              -32306,
+              14848,
+              31878,
+              10240,
+              867,
+              -32256
+            ],
+            "bytes_le": "01 00 90 6b 00 22 8b 96 00 83 75 67 00 c5 ce 81 00 3a 86 7c 00 28 63 03 00 82"
+          }
+        ]
+      },
+      "evidence": [
+        "app/base.apk Java callers named in PROTOCOL.md",
+        "matching supplied arm64 library; symbol and offset in observations/PROTOCOL.md"
+      ],
+      "status": "emulated"
+    },
+    {
+      "name": "native-iir-verification.json",
+      "observations": {
+        "symbol": "_ZN19IIRFilterCalculator16computeIIRFilterEiddNS_10FilterTypeE",
+        "offset": "0x6ad94",
+        "method": "ARM64 ELF emulation; host mathematical hooks; no device connection",
+        "imports": [
+          "cos",
+          "free",
+          "malloc",
+          "memset",
+          "pow",
+          "sin"
+        ],
+        "vectors": [
+          {
+            "frequency_hz": 1000,
+            "gain_db": 3,
+            "q": 1,
+            "filter": 1,
+            "bytes": "7d 8b 83 40 8f 07 7a 85 e2 6d 52 3a 36 a7 91 7a 67 b5 35 c5",
+            "i32le": [
+              1082362749,
+              -2055600241,
+              978480610,
+              2056365878,
+              -986335897
+            ]
+          },
+          {
+            "frequency_hz": 1000,
+            "gain_db": 3,
+            "q": 1,
+            "filter": 2,
+            "bytes": "6d fe b4 40 03 bf b1 83 44 8a dd 3b fd 40 4e 7c 4f 77 6d c3",
+            "i32le": [
+              1085603437,
+              -2085503229,
+              1004374596,
+              2085503229,
+              -1016236209
+            ]
+          },
+          {
+            "frequency_hz": 1000,
+            "gain_db": 3,
+            "q": 1,
+            "filter": 3,
+            "bytes": "dc ae ae 59 00 00 00 80 58 c6 61 52 ad 24 8c 79 86 7d 24 c6",
+            "i32le": [
+              1504620252,
+              -2147483648,
+              1382139480,
+              2039227565,
+              -970687098
+            ]
+          },
+          {
+            "frequency_hz": 1000,
+            "gain_db": 3,
+            "q": 1,
+            "filter": 4,
+            "bytes": "fa fb 10 00 f5 f7 21 00 fa fb 10 00 21 6e ae 7b f6 a1 0d c4",
+            "i32le": [
+              1113082,
+              2226165,
+              1113082,
+              2075029025,
+              -1005739530
+            ]
+          },
+          {
+            "frequency_hz": 1000,
+            "gain_db": 3,
+            "q": 1,
+            "filter": 5,
+            "bytes": "0b 33 e8 3d ea 99 2f 84 0b 33 e8 3d 21 6e ae 7b f6 a1 0d c4",
+            "i32le": [
+              1038627595,
+              -2077255190,
+              1038627595,
+              2075029025,
+              -1005739530
+            ]
+          }
+        ]
+      },
+      "evidence": [
+        "app/base.apk Java callers named in PROTOCOL.md",
+        "matching supplied arm64 library; symbol and offset in observations/PROTOCOL.md"
+      ],
+      "status": "emulated"
+    },
+    {
+      "name": "native-synopsys-verification.json",
+      "observations": {
+        "engine": "Unicorn 2.1.4 with host mathematical hooks",
+        "symbol": "_Z29CxAudioConvertEqParams2CoeffsjP17EQ_BAND_PARAM_TAGP23_CX207xx_BAND_EQ_COEFFSi",
+        "offset": "0x2abc",
+        "imports": [
+          "acos",
+          "cosf",
+          "log",
+          "log10f",
+          "pow",
+          "sincos",
+          "sincosf",
+          "sinf",
+          "sinh"
+        ],
+        "vectors": [
+          {
+            "sample_rate": 48000,
+            "bits": 16,
+            "filter": 0,
+            "frequency_hz": 1000,
+            "q": 1,
+            "gain_db": 3,
+            "result": 0,
+            "coefficients": {
+              "B0": 16737,
+              "B1": -30791,
+              "B2": 14320,
+              "A0": 30791,
+              "A1": -14673
+            },
+            "Gain": 3,
+            "reverse_result": 0,
+            "reverse_flags_frequency_q256_gain256": [
+              0,
+              1001,
+              256,
+              768
+            ]
+          },
+          {
+            "sample_rate": 48000,
+            "bits": 16,
+            "filter": 1,
+            "frequency_hz": 1000,
+            "q": 1,
+            "gain_db": 3,
+            "result": 0,
+            "coefficients": {
+              "B0": 16581,
+              "B1": -30647,
+              "B2": 14381,
+              "A0": 30693,
+              "A1": -14532
+            },
+            "Gain": 3,
+            "reverse_result": 0,
+            "reverse_flags_frequency_q256_gain256": [
+              1,
+              1000,
+              256,
+              768
+            ]
+          },
+          {
+            "sample_rate": 48000,
+            "bits": 16,
+            "filter": 2,
+            "frequency_hz": 1000,
+            "q": 1,
+            "gain_db": 3,
+            "result": 0,
+            "coefficients": {
+              "B0": 11433,
+              "B1": -21419,
+              "B2": 10141,
+              "A0": 15141,
+              "A1": -7104
+            },
+            "Gain": 4,
+            "reverse_result": 0,
+            "reverse_flags_frequency_q256_gain256": [
+              2,
+              1000,
+              256,
+              768
+            ]
+          },
+          {
+            "sample_rate": 48000,
+            "bits": 16,
+            "filter": 3,
+            "frequency_hz": 1000,
+            "q": 1,
+            "gain_db": 3,
+            "result": 0,
+            "coefficients": {
+              "B0": 93,
+              "B1": 186,
+              "B2": 93,
+              "A0": 30497,
+              "A1": -14376
+            },
+            "Gain": 3,
+            "reverse_result": 0,
+            "reverse_flags_frequency_q256_gain256": [
+              3,
+              1000,
+              256,
+              771
+            ]
+          },
+          {
+            "sample_rate": 48000,
+            "bits": 16,
+            "filter": 4,
+            "frequency_hz": 1000,
+            "q": 1,
+            "gain_db": 3,
+            "result": 0,
+            "coefficients": {
+              "B0": 10816,
+              "B1": -21633,
+              "B2": 10817,
+              "A0": 15249,
+              "A1": -7189
+            },
+            "Gain": 4,
+            "reverse_result": 0,
+            "reverse_flags_frequency_q256_gain256": [
+              4,
+              1002,
+              257,
+              768
+            ]
+          },
+          {
+            "sample_rate": 48000,
+            "bits": 24,
+            "filter": 0,
+            "frequency_hz": 1000,
+            "q": 1,
+            "gain_db": 3,
+            "result": 0,
+            "coefficients": {
+              "B0": 4284636,
+              "B1": -7882656,
+              "B2": 3666039,
+              "A0": 7882656,
+              "A1": -3756371
+            },
+            "Gain": 3,
+            "reverse_result": 0,
+            "reverse_flags_frequency_q256_gain256": [
+              0,
+              1000,
+              256,
+              768
+            ]
+          },
+          {
+            "sample_rate": 48000,
+            "bits": 24,
+            "filter": 1,
+            "frequency_hz": 1000,
+            "q": 1,
+            "gain_db": 3,
+            "result": 0,
+            "coefficients": {
+              "B0": 4244870,
+              "B1": -7845722,
+              "B2": 3681380,
+              "A0": 7857482,
+              "A1": -3720187
+            },
+            "Gain": 3,
+            "reverse_result": 0,
+            "reverse_flags_frequency_q256_gain256": [
+              1,
+              1000,
+              256,
+              768
+            ]
+          },
+          {
+            "sample_rate": 48000,
+            "bits": 24,
+            "filter": 2,
+            "frequency_hz": 1000,
+            "q": 1,
+            "gain_db": 3,
+            "result": 0,
+            "coefficients": {
+              "B0": 2927018,
+              "B1": -5483387,
+              "B2": 2596153,
+              "A0": 3876131,
+              "A1": -1818763
+            },
+            "Gain": 4,
+            "reverse_result": 0,
+            "reverse_flags_frequency_q256_gain256": [
+              2,
+              1000,
+              256,
+              768
+            ]
+          },
+          {
+            "sample_rate": 48000,
+            "bits": 24,
+            "filter": 3,
+            "frequency_hz": 1000,
+            "q": 1,
+            "gain_db": 3,
+            "result": 0,
+            "coefficients": {
+              "B0": 23790,
+              "B1": 47581,
+              "B2": 23790,
+              "A0": 7807313,
+              "A1": -3680378
+            },
+            "Gain": 3,
+            "reverse_result": 0,
+            "reverse_flags_frequency_q256_gain256": [
+              3,
+              1000,
+              256,
+              768
+            ]
+          },
+          {
+            "sample_rate": 48000,
+            "bits": 24,
+            "filter": 4,
+            "frequency_hz": 1000,
+            "q": 1,
+            "gain_db": 3,
+            "result": 0,
+            "coefficients": {
+              "B0": 2768926,
+              "B1": -5537852,
+              "B2": 2768926,
+              "A0": 3903657,
+              "A1": -1840190
+            },
+            "Gain": 4,
+            "reverse_result": 0,
+            "reverse_flags_frequency_q256_gain256": [
+              4,
+              1000,
+              256,
+              768
+            ]
+          }
+        ]
+      },
+      "evidence": [
+        "libcxaudiodsplib_embca_jni.so CxAudioConvertEqParams2Coeffs @0x2abc, CxAudioConvertCoeffs2EqParams @0x2ea0",
+        "convertEQParamFromJni @0x2194; init_coeffs_res @0x2064; convertCoeffsToJni @0x255c"
+      ],
+      "status": "emulated",
+      "caveat": "Core function roundtrip only; inverse JNI adapter has a separate signed16 truncation issue. Host libm hooks are not Android reference libm."
+    },
+    {
+      "name": "native-peq-multiband-verification.json",
+      "observations": {
+        "engine": "Unicorn 2.1.4; host math and qsort hooks",
+        "qsort_hook": "16-byte records sorted by native comparator rules; both comparator functions were separately executed to check ordering. No device contacted.",
+        "vectors": [
+          {
+            "sample_rate": 44100,
+            "bands": [
+              {
+                "frequency_hz": 500.0,
+                "gain_db": -2.0,
+                "q": 0.7
+              },
+              {
+                "frequency_hz": 4000.0,
+                "gain_db": 3.0,
+                "q": 1.0
+              }
+            ],
+            "generate_result": 0,
+            "rescale_result": 0,
+            "word_count": 23,
+            "bytes_le": "02 00 90 6b 00 22 6c bb 00 a0 55 37 00 6c 2a a8 00 c1 a4 50 00 1c ff 7f 00 ff db 85 00 f0 e7 74 00 24 36 87 00 fe 2f 72 00 44 9c 03 00 a1"
+          },
+          {
+            "sample_rate": 44100,
+            "bands": [
+              {
+                "frequency_hz": 31.0,
+                "gain_db": -2.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 63.0,
+                "gain_db": 3.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 125.0,
+                "gain_db": -2.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 250.0,
+                "gain_db": 3.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 500.0,
+                "gain_db": -2.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 1000.0,
+                "gain_db": 3.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 2000.0,
+                "gain_db": -2.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 4000.0,
+                "gain_db": 3.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 8000.0,
+                "gain_db": -2.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 16000.0,
+                "gain_db": 3.0,
+                "q": 1.0
+              }
+            ],
+            "generate_result": 0,
+            "rescale_result": 0,
+            "word_count": 103,
+            "bytes_le": "0a 00 90 6b 00 22 03 95 00 11 6b 6a 00 f1 7c 80 00 96 09 7f 00 76 ff 7f 00 ff bb 82 00 6d b1 7a 00 dc f8 81 00 26 38 7c 00 a8 ff 7f 00 ff 28 8b 00 01 14 6c 00 5d 70 88 00 6b 91 71 00 c7 ff 7f 00 ff 65 ae 00 1a d8 41 00 da 2a a8 00 c1 a4 50 00 1c ff 7f 00 ff 6a 39 00 f6 6a 30 00 82 26 3f 00 c8 08 42 00 61 ff 7f 00 ff 40 80 00 b0 7f 7f 00 44 51 80 00 50 5e 7f 00 04 ff 7f 00 ff 07 81 00 27 fc 7d 00 01 49 81 00 49 77 7d 00 b9 ff 7f 00 ff 3f 84 00 f5 21 78 00 32 3a 85 00 26 2b 76 00 8c ff 7f 00 ff d6 92 00 26 80 63 00 3b e5 95 00 1c 20 5d 00 81 ff 7f 00 ff ef d9 00 b9 39 36 00 04 94 dc 00 5a 91 29 00 c3 bd 03 00 82"
+          },
+          {
+            "sample_rate": 48000,
+            "bands": [
+              {
+                "frequency_hz": 500.0,
+                "gain_db": -2.0,
+                "q": 0.7
+              },
+              {
+                "frequency_hz": 4000.0,
+                "gain_db": 3.0,
+                "q": 1.0
+              }
+            ],
+            "generate_result": 0,
+            "rescale_result": 0,
+            "word_count": 23,
+            "bytes_le": "02 00 90 6b 00 22 2f b8 00 83 49 3a 00 07 69 a4 00 ee 82 53 00 60 ff 7f 00 ff 61 85 00 27 c4 75 00 67 a2 86 00 b6 3f 73 00 e8 99 03 00 82"
+          },
+          {
+            "sample_rate": 48000,
+            "bands": [
+              {
+                "frequency_hz": 31.0,
+                "gain_db": -2.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 63.0,
+                "gain_db": 3.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 125.0,
+                "gain_db": -2.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 250.0,
+                "gain_db": 3.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 500.0,
+                "gain_db": -2.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 1000.0,
+                "gain_db": 3.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 2000.0,
+                "gain_db": -2.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 4000.0,
+                "gain_db": 3.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 8000.0,
+                "gain_db": -2.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 16000.0,
+                "gain_db": 3.0,
+                "q": 1.0
+              }
+            ],
+            "generate_result": 0,
+            "rescale_result": 0,
+            "word_count": 103,
+            "bytes_le": "0a 00 90 6b 00 22 f7 94 00 15 83 6a 00 91 72 80 00 66 1d 7f 00 6c ff 7f 00 ff 82 82 00 2e 1e 7b 00 10 ce 81 00 3a 86 7c 00 28 ff 7f 00 ff 3a 8a 00 dd 92 6d 00 96 b3 87 00 70 ac 72 00 9c ff 7f 00 ff 8a aa 00 75 5c 45 00 06 69 a4 00 ee 82 53 00 60 ff 7f 00 ff 41 2a 00 1e 04 29 00 77 e8 2e 00 c8 a3 3b 00 22 ff 7f 00 ff 3b 80 00 6b 89 7f 00 b5 4a 80 00 b2 6b 7f 00 25 ff 7f 00 ff f1 80 00 8b 25 7e 00 9f 2e 81 00 64 ab 7d 00 e9 ff 7f 00 ff e4 83 00 29 c0 78 00 07 cb 84 00 70 f0 76 00 7a ff 7f 00 ff 25 91 00 9a 86 65 00 f5 09 94 00 a1 8a 5f 00 b1 ff 7f 00 ff d2 d1 00 46 b6 38 00 e6 ed d4 00 4d 4a 2c 00 cb c9 03 00 8a"
+          },
+          {
+            "sample_rate": 96000,
+            "bands": [
+              {
+                "frequency_hz": 500.0,
+                "gain_db": -2.0,
+                "q": 0.7
+              },
+              {
+                "frequency_hz": 4000.0,
+                "gain_db": 3.0,
+                "q": 1.0
+              }
+            ],
+            "generate_result": 0,
+            "rescale_result": 0,
+            "word_count": 23,
+            "bytes_le": "02 00 90 6b 00 22 f3 a5 00 ab e2 4e 00 ee 80 90 00 7d dc 66 00 d5 ff 7f 00 ff ad 82 00 cb c6 7a 00 ca 56 83 00 66 75 79 00 66 83 03 00 6c"
+          },
+          {
+            "sample_rate": 96000,
+            "bands": [
+              {
+                "frequency_hz": 31.0,
+                "gain_db": -2.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 63.0,
+                "gain_db": 3.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 125.0,
+                "gain_db": -2.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 250.0,
+                "gain_db": 3.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 500.0,
+                "gain_db": -2.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 1000.0,
+                "gain_db": 3.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 2000.0,
+                "gain_db": -2.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 4000.0,
+                "gain_db": 3.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 8000.0,
+                "gain_db": -2.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 16000.0,
+                "gain_db": 3.0,
+                "q": 1.0
+              }
+            ],
+            "generate_result": 0,
+            "rescale_result": 0,
+            "word_count": 103,
+            "bytes_le": "0a 00 90 6b 00 22 b3 94 00 68 09 6b 00 85 39 80 00 05 8e 7f 00 83 ff 7f 00 ff 3f 81 00 e1 88 7d 00 ee e4 80 00 5e 3f 7e 00 fa ff 7f 00 ff 0d 85 00 72 6c 76 00 2e b1 83 00 bf 25 79 00 11 ff 7f 00 ff d7 94 00 b9 df 5d 00 f7 80 90 00 7d dc 66 00 d5 ff 7f 00 ff be d5 00 e2 04 29 00 77 17 d1 00 38 a3 3b 00 22 ff 7f 00 ff 1d 80 00 ab c4 7f 00 cd 25 80 00 53 b5 7f 00 7d ff 7f 00 ff 78 80 00 1f 11 7f 00 f1 96 80 00 cd d4 7e 00 96 ff 7f 00 ff e8 81 00 33 52 7c 00 30 5f 82 00 de 62 7b 00 b9 ff 7f 00 ff 12 88 00 22 ed 71 00 95 c0 89 00 f9 88 6e 00 78 ff 7f 00 ff 58 a5 00 ea 5a 51 00 78 6e a9 00 7d eb 47 00 d3 da 03 00 ff"
+          },
+          {
+            "sample_rate": 192000,
+            "bands": [
+              {
+                "frequency_hz": 500.0,
+                "gain_db": -2.0,
+                "q": 0.7
+              },
+              {
+                "frequency_hz": 4000.0,
+                "gain_db": 3.0,
+                "q": 1.0
+              }
+            ],
+            "generate_result": 0,
+            "rescale_result": 0,
+            "word_count": 23,
+            "bytes_le": "02 00 90 6b 00 22 08 9d 00 97 13 5c 00 ec b3 87 00 70 ac 72 00 9c ff 7f 00 ff 56 81 00 22 5c 7d 00 6a ac 81 00 74 af 7c 00 c0 75 03 00 53"
+          },
+          {
+            "sample_rate": 192000,
+            "bands": [
+              {
+                "frequency_hz": 31.0,
+                "gain_db": -2.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 63.0,
+                "gain_db": 3.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 125.0,
+                "gain_db": -2.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 250.0,
+                "gain_db": 3.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 500.0,
+                "gain_db": -2.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 1000.0,
+                "gain_db": 3.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 2000.0,
+                "gain_db": -2.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 4000.0,
+                "gain_db": 3.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 8000.0,
+                "gain_db": -2.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 16000.0,
+                "gain_db": 3.0,
+                "q": 1.0
+              }
+            ],
+            "generate_result": 0,
+            "rescale_result": 0,
+            "word_count": 103,
+            "bytes_le": "0a 00 90 6b 00 22 91 94 00 9e 4c 6b 00 bf 1c 80 00 77 c7 7f 00 35 ff 7f 00 ff 9f 80 00 a1 c2 7e 00 ee 71 80 00 7d 1f 7f 00 36 ff 7f 00 ff 82 82 00 2e 1e 7b 00 10 ce 81 00 3a 86 7c 00 28 ff 7f 00 ff 3a 8a 00 dd 92 6d 00 96 b3 87 00 70 ac 72 00 9c ff 7f 00 ff 8a aa 00 75 5c 45 00 06 69 a4 00 ee 82 53 00 60 ff 7f 00 ff 0e 80 00 d3 e2 7f 00 63 12 80 00 a8 da 7f 00 b9 ff 7f 00 ff 3b 80 00 e6 88 7f 00 c1 4b 80 00 4d 69 7f 00 f3 ff 7f 00 ff f1 80 00 8b 25 7e 00 9f 2e 81 00 64 ab 7d 00 e9 ff 7f 00 ff e4 83 00 29 c0 78 00 07 cb 84 00 70 f0 76 00 7a ff 7f 00 ff 25 91 00 9a 86 65 00 f5 09 94 00 a1 8a 5f 00 b1 c0 03 00 e6"
+          }
+        ]
+      },
+      "evidence": [
+        "libnative-peq.so native entrypoints listed in PROTOCOL.md; compare1 @0x1e6c8/compare2 @0x1e6e0; ua.a"
+      ],
+      "status": "emulated"
+    },
+    {
+      "name": "spv-equation-verification.json",
+      "observations": {
+        "method": "Own mathematical equations derived from ARM64 and compared with actual native function. Host libm hooks; saturation and half-away rounding included.",
+        "evidence": [
+          "IIRFilterCalculator::computeIIRFilter @0x6ad94..0x6b480",
+          "ELF double constant @0x2fbc8 =2pi; fixed sample rate96000",
+          "native quantisation @0x6b294 and output order @0x6b368"
+        ],
+        "vectors": [
+          {
+            "frequency_hz": 1000,
+            "gain_db": 3.0,
+            "q_or_shelf_slope": 1.0,
+            "filter": 1,
+            "native_i32le": [
+              1082362749,
+              -2055600241,
+              978480610,
+              2056365878,
+              -986335897
+            ],
+            "equation_i32le": [
+              1082362749,
+              -2055600241,
+              978480610,
+              2056365878,
+              -986335897
+            ],
+            "deltas": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pass": true
+          },
+          {
+            "frequency_hz": 1000,
+            "gain_db": 3.0,
+            "q_or_shelf_slope": 1.0,
+            "filter": 2,
+            "native_i32le": [
+              1085603437,
+              -2085503229,
+              1004374596,
+              2085503229,
+              -1016236209
+            ],
+            "equation_i32le": [
+              1085603437,
+              -2085503229,
+              1004374596,
+              2085503229,
+              -1016236209
+            ],
+            "deltas": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pass": true
+          },
+          {
+            "frequency_hz": 1000,
+            "gain_db": 3.0,
+            "q_or_shelf_slope": 1.0,
+            "filter": 3,
+            "native_i32le": [
+              1504620252,
+              -2147483648,
+              1382139480,
+              2039227565,
+              -970687098
+            ],
+            "equation_i32le": [
+              1504620252,
+              -2147483648,
+              1382139480,
+              2039227565,
+              -970687098
+            ],
+            "deltas": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pass": true
+          },
+          {
+            "frequency_hz": 1000,
+            "gain_db": 3.0,
+            "q_or_shelf_slope": 1.0,
+            "filter": 4,
+            "native_i32le": [
+              1113082,
+              2226165,
+              1113082,
+              2075029025,
+              -1005739530
+            ],
+            "equation_i32le": [
+              1113082,
+              2226165,
+              1113082,
+              2075029025,
+              -1005739530
+            ],
+            "deltas": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pass": true
+          },
+          {
+            "frequency_hz": 1000,
+            "gain_db": 3.0,
+            "q_or_shelf_slope": 1.0,
+            "filter": 5,
+            "native_i32le": [
+              1038627595,
+              -2077255190,
+              1038627595,
+              2075029025,
+              -1005739530
+            ],
+            "equation_i32le": [
+              1038627595,
+              -2077255190,
+              1038627595,
+              2075029025,
+              -1005739530
+            ],
+            "deltas": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pass": true
+          },
+          {
+            "frequency_hz": 2000,
+            "gain_db": -4.0,
+            "q_or_shelf_slope": 0.7,
+            "filter": 1,
+            "native_i32le": [
+              1047459795,
+              -1893589912,
+              859097705,
+              1889797585,
+              -836608003
+            ],
+            "equation_i32le": [
+              1047459795,
+              -1893589912,
+              859097705,
+              1889797585,
+              -836608003
+            ],
+            "deltas": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pass": true
+          },
+          {
+            "frequency_hz": 2000,
+            "gain_db": -4.0,
+            "q_or_shelf_slope": 0.7,
+            "filter": 2,
+            "native_i32le": [
+              1032117447,
+              -1905461195,
+              889785898,
+              1905461195,
+              -848161521
+            ],
+            "equation_i32le": [
+              1032117447,
+              -1905461195,
+              889785898,
+              1905461195,
+              -848161521
+            ],
+            "deltas": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pass": true
+          },
+          {
+            "frequency_hz": 2000,
+            "gain_db": -4.0,
+            "q_or_shelf_slope": 0.7,
+            "filter": 3,
+            "native_i32le": [
+              694484213,
+              -1222299959,
+              541108707,
+              1941102366,
+              -880653503
+            ],
+            "equation_i32le": [
+              694484213,
+              -1222299959,
+              541108707,
+              1941102366,
+              -880653503
+            ],
+            "deltas": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pass": true
+          },
+          {
+            "frequency_hz": 2000,
+            "gain_db": -4.0,
+            "q_or_shelf_slope": 0.7,
+            "filter": 4,
+            "native_i32le": [
+              4201305,
+              8402610,
+              4201305,
+              1947536928,
+              -890600323
+            ],
+            "equation_i32le": [
+              4201305,
+              8402610,
+              4201305,
+              1947536928,
+              -890600323
+            ],
+            "deltas": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pass": true
+          },
+          {
+            "frequency_hz": 2000,
+            "gain_db": -4.0,
+            "q_or_shelf_slope": 0.7,
+            "filter": 5,
+            "native_i32le": [
+              977969769,
+              -1955939538,
+              977969769,
+              1947536928,
+              -890600323
+            ],
+            "equation_i32le": [
+              977969769,
+              -1955939538,
+              977969769,
+              1947536928,
+              -890600323
+            ],
+            "deltas": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pass": true
+          },
+          {
+            "frequency_hz": 20000,
+            "gain_db": -3.0,
+            "q_or_shelf_slope": 1.2,
+            "filter": 1,
+            "native_i32le": [
+              928648599,
+              -390051373,
+              227299761,
+              232070742,
+              -240187168
+            ],
+            "equation_i32le": [
+              928648599,
+              -390051373,
+              227299761,
+              232070742,
+              -240187168
+            ],
+            "deltas": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pass": true
+          },
+          {
+            "frequency_hz": 20000,
+            "gain_db": -3.0,
+            "q_or_shelf_slope": 1.2,
+            "filter": 2,
+            "native_i32le": [
+              972275272,
+              -375969933,
+              480361002,
+              375969933,
+              -378894449
+            ],
+            "equation_i32le": [
+              972275272,
+              -375969933,
+              480361002,
+              375969933,
+              -378894449
+            ],
+            "deltas": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pass": true
+          },
+          {
+            "frequency_hz": 20000,
+            "gain_db": -3.0,
+            "q_or_shelf_slope": 1.2,
+            "filter": 3,
+            "native_i32le": [
+              878917945,
+              -189962927,
+              196606677,
+              450993490,
+              -262813362
+            ],
+            "equation_i32le": [
+              878917945,
+              -189962927,
+              196606677,
+              450993490,
+              -262813362
+            ],
+            "deltas": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pass": true
+          },
+          {
+            "frequency_hz": 20000,
+            "gain_db": -3.0,
+            "q_or_shelf_slope": 1.2,
+            "filter": 4,
+            "native_i32le": [
+              283727104,
+              567454209,
+              283727104,
+              396307961,
+              -457474555
+            ],
+            "equation_i32le": [
+              283727104,
+              567454209,
+              283727104,
+              396307961,
+              -457474555
+            ],
+            "deltas": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pass": true
+          },
+          {
+            "frequency_hz": 20000,
+            "gain_db": -3.0,
+            "q_or_shelf_slope": 1.2,
+            "filter": 5,
+            "native_i32le": [
+              481881085,
+              -963762170,
+              481881085,
+              396307961,
+              -457474555
+            ],
+            "equation_i32le": [
+              481881085,
+              -963762170,
+              481881085,
+              396307961,
+              -457474555
+            ],
+            "deltas": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "pass": true
+          }
+        ]
+      },
+      "evidence": [
+        "IIRFilterCalculator::computeIIRFilter @0x6ad94..0x6b480",
+        "ELF double constant @0x2fbc8 =2pi; fixed sample rate96000",
+        "native quantisation @0x6b294 and output order @0x6b368"
+      ],
+      "status": "emulated",
+      "caveat": "Offline native function execution with host ordinary math imports; no Android libm/device recording. All equations independently described in PROTOCOL.md; harness source remains local."
+    },
+    {
+      "name": "airoha-equation-verification-final.json",
+      "observations": {
+        "method": "Own mathematical specification compared with saved native emulation output. Includes global gain/4 headroom, per-stage coefficient limits, quantisation, rescale and high-word-first packing. Android libm equivalence remains unrecorded.",
+        "evidence": [
+          "libnative-peq.so peaking @0x1dfac",
+          "generate_cofe raw-response/max/headroom/order @0x1f7d0..0x1fb4c",
+          "first-stage quantisation @0x1fb4c..0x20334, later stage @0x20334..0x20c84",
+          "packing @0x20c84..0x20dbc; rescale @0x21010; get_cofe_count @0x223f8"
+        ],
+        "vectors": [
+          {
+            "sample_rate": 44100,
+            "bands": [
+              {
+                "frequency_hz": 500.0,
+                "gain_db": -2.0,
+                "q": 0.7
+              },
+              {
+                "frequency_hz": 4000.0,
+                "gain_db": 3.0,
+                "q": 1.0
+              }
+            ],
+            "pass": true,
+            "differing_offsets": [],
+            "normalizers": [
+              1.2808181258974027,
+              0.988900660164502
+            ],
+            "max_response": 1.4027262392165392,
+            "native_bytes": "02 00 90 6b 00 22 6c bb 00 a0 55 37 00 6c 2a a8 00 c1 a4 50 00 1c ff 7f 00 ff db 85 00 f0 e7 74 00 24 36 87 00 fe 2f 72 00 44 9c 03 00 a1",
+            "equation_bytes": "02 00 90 6b 00 22 6c bb 00 a0 55 37 00 6c 2a a8 00 c1 a4 50 00 1c ff 7f 00 ff db 85 00 f0 e7 74 00 24 36 87 00 fe 2f 72 00 44 9c 03 00 a1"
+          },
+          {
+            "sample_rate": 44100,
+            "bands": [
+              {
+                "frequency_hz": 31.0,
+                "gain_db": -2.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 63.0,
+                "gain_db": 3.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 125.0,
+                "gain_db": -2.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 250.0,
+                "gain_db": 3.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 500.0,
+                "gain_db": -2.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 1000.0,
+                "gain_db": 3.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 2000.0,
+                "gain_db": -2.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 4000.0,
+                "gain_db": 3.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 8000.0,
+                "gain_db": -2.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 16000.0,
+                "gain_db": 3.0,
+                "q": 1.0
+              }
+            ],
+            "pass": true,
+            "differing_offsets": [],
+            "normalizers": [
+              1.1918467987902113,
+              1.0060892632139757,
+              1.0232544723373458,
+              1.0763177528549603,
+              1.0998587024745508,
+              0.9994916398916002,
+              0.9979655097412119,
+              0.9921026041959167,
+              0.9719828188672264,
+              0.9305611799035796
+            ],
+            "max_response": 1.3903682616785131,
+            "native_bytes": "0a 00 90 6b 00 22 03 95 00 11 6b 6a 00 f1 7c 80 00 96 09 7f 00 76 ff 7f 00 ff bb 82 00 6d b1 7a 00 dc f8 81 00 26 38 7c 00 a8 ff 7f 00 ff 28 8b 00 01 14 6c 00 5d 70 88 00 6b 91 71 00 c7 ff 7f 00 ff 65 ae 00 1a d8 41 00 da 2a a8 00 c1 a4 50 00 1c ff 7f 00 ff 6a 39 00 f6 6a 30 00 82 26 3f 00 c8 08 42 00 61 ff 7f 00 ff 40 80 00 b0 7f 7f 00 44 51 80 00 50 5e 7f 00 04 ff 7f 00 ff 07 81 00 27 fc 7d 00 01 49 81 00 49 77 7d 00 b9 ff 7f 00 ff 3f 84 00 f5 21 78 00 32 3a 85 00 26 2b 76 00 8c ff 7f 00 ff d6 92 00 26 80 63 00 3b e5 95 00 1c 20 5d 00 81 ff 7f 00 ff ef d9 00 b9 39 36 00 04 94 dc 00 5a 91 29 00 c3 bd 03 00 82",
+            "equation_bytes": "0a 00 90 6b 00 22 03 95 00 11 6b 6a 00 f1 7c 80 00 96 09 7f 00 76 ff 7f 00 ff bb 82 00 6d b1 7a 00 dc f8 81 00 26 38 7c 00 a8 ff 7f 00 ff 28 8b 00 01 14 6c 00 5d 70 88 00 6b 91 71 00 c7 ff 7f 00 ff 65 ae 00 1a d8 41 00 da 2a a8 00 c1 a4 50 00 1c ff 7f 00 ff 6a 39 00 f6 6a 30 00 82 26 3f 00 c8 08 42 00 61 ff 7f 00 ff 40 80 00 b0 7f 7f 00 44 51 80 00 50 5e 7f 00 04 ff 7f 00 ff 07 81 00 27 fc 7d 00 01 49 81 00 49 77 7d 00 b9 ff 7f 00 ff 3f 84 00 f5 21 78 00 32 3a 85 00 26 2b 76 00 8c ff 7f 00 ff d6 92 00 26 80 63 00 3b e5 95 00 1c 20 5d 00 81 ff 7f 00 ff ef d9 00 b9 39 36 00 04 94 dc 00 5a 91 29 00 c3 bd 03 00 82"
+          },
+          {
+            "sample_rate": 48000,
+            "bands": [
+              {
+                "frequency_hz": 500.0,
+                "gain_db": -2.0,
+                "q": 0.7
+              },
+              {
+                "frequency_hz": 4000.0,
+                "gain_db": 3.0,
+                "q": 1.0
+              }
+            ],
+            "pass": true,
+            "differing_offsets": [],
+            "normalizers": [
+              1.2753178515711705,
+              0.9897562871458533
+            ],
+            "max_response": 1.402642266781966,
+            "native_bytes": "02 00 90 6b 00 22 2f b8 00 83 49 3a 00 07 69 a4 00 ee 82 53 00 60 ff 7f 00 ff 61 85 00 27 c4 75 00 67 a2 86 00 b6 3f 73 00 e8 99 03 00 82",
+            "equation_bytes": "02 00 90 6b 00 22 2f b8 00 83 49 3a 00 07 69 a4 00 ee 82 53 00 60 ff 7f 00 ff 61 85 00 27 c4 75 00 67 a2 86 00 b6 3f 73 00 e8 99 03 00 82"
+          },
+          {
+            "sample_rate": 48000,
+            "bands": [
+              {
+                "frequency_hz": 31.0,
+                "gain_db": -2.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 63.0,
+                "gain_db": 3.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 125.0,
+                "gain_db": -2.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 250.0,
+                "gain_db": 3.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 500.0,
+                "gain_db": -2.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 1000.0,
+                "gain_db": 3.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 2000.0,
+                "gain_db": -2.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 4000.0,
+                "gain_db": 3.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 8000.0,
+                "gain_db": -2.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 16000.0,
+                "gain_db": 3.0,
+                "q": 1.0
+              }
+            ],
+            "pass": true,
+            "differing_offsets": [],
+            "normalizers": [
+              1.1916972687081007,
+              1.0056014102358442,
+              1.021474096402299,
+              1.071695673589219,
+              1.1101648795197807,
+              0.9995328500983149,
+              0.9981292932872622,
+              0.9927206339052602,
+              0.9739228803585253,
+              0.9327486732300262
+            ],
+            "max_response": 1.3839285064753761,
+            "native_bytes": "0a 00 90 6b 00 22 f7 94 00 15 83 6a 00 91 72 80 00 66 1d 7f 00 6c ff 7f 00 ff 82 82 00 2e 1e 7b 00 10 ce 81 00 3a 86 7c 00 28 ff 7f 00 ff 3a 8a 00 dd 92 6d 00 96 b3 87 00 70 ac 72 00 9c ff 7f 00 ff 8a aa 00 75 5c 45 00 06 69 a4 00 ee 82 53 00 60 ff 7f 00 ff 41 2a 00 1e 04 29 00 77 e8 2e 00 c8 a3 3b 00 22 ff 7f 00 ff 3b 80 00 6b 89 7f 00 b5 4a 80 00 b2 6b 7f 00 25 ff 7f 00 ff f1 80 00 8b 25 7e 00 9f 2e 81 00 64 ab 7d 00 e9 ff 7f 00 ff e4 83 00 29 c0 78 00 07 cb 84 00 70 f0 76 00 7a ff 7f 00 ff 25 91 00 9a 86 65 00 f5 09 94 00 a1 8a 5f 00 b1 ff 7f 00 ff d2 d1 00 46 b6 38 00 e6 ed d4 00 4d 4a 2c 00 cb c9 03 00 8a",
+            "equation_bytes": "0a 00 90 6b 00 22 f7 94 00 15 83 6a 00 91 72 80 00 66 1d 7f 00 6c ff 7f 00 ff 82 82 00 2e 1e 7b 00 10 ce 81 00 3a 86 7c 00 28 ff 7f 00 ff 3a 8a 00 dd 92 6d 00 96 b3 87 00 70 ac 72 00 9c ff 7f 00 ff 8a aa 00 75 5c 45 00 06 69 a4 00 ee 82 53 00 60 ff 7f 00 ff 41 2a 00 1e 04 29 00 77 e8 2e 00 c8 a3 3b 00 22 ff 7f 00 ff 3b 80 00 6b 89 7f 00 b5 4a 80 00 b2 6b 7f 00 25 ff 7f 00 ff f1 80 00 8b 25 7e 00 9f 2e 81 00 64 ab 7d 00 e9 ff 7f 00 ff e4 83 00 29 c0 78 00 07 cb 84 00 70 f0 76 00 7a ff 7f 00 ff 25 91 00 9a 86 65 00 f5 09 94 00 a1 8a 5f 00 b1 ff 7f 00 ff d2 d1 00 46 b6 38 00 e6 ed d4 00 4d 4a 2c 00 cb c9 03 00 8a"
+          },
+          {
+            "sample_rate": 96000,
+            "bands": [
+              {
+                "frequency_hz": 500.0,
+                "gain_db": -2.0,
+                "q": 0.7
+              },
+              {
+                "frequency_hz": 4000.0,
+                "gain_db": 3.0,
+                "q": 1.0
+              }
+            ],
+            "pass": true,
+            "differing_offsets": [],
+            "normalizers": [
+              1.2382048066986608,
+              0.9947445942193741
+            ],
+            "max_response": 1.4022992585780245,
+            "native_bytes": "02 00 90 6b 00 22 f3 a5 00 ab e2 4e 00 ee 80 90 00 7d dc 66 00 d5 ff 7f 00 ff ad 82 00 cb c6 7a 00 ca 56 83 00 66 75 79 00 66 83 03 00 6c",
+            "equation_bytes": "02 00 90 6b 00 22 f3 a5 00 ab e2 4e 00 ee 80 90 00 7d dc 66 00 d5 ff 7f 00 ff ad 82 00 cb c6 7a 00 ca 56 83 00 66 75 79 00 66 83 03 00 6c"
+          },
+          {
+            "sample_rate": 96000,
+            "bands": [
+              {
+                "frequency_hz": 31.0,
+                "gain_db": -2.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 63.0,
+                "gain_db": 3.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 125.0,
+                "gain_db": -2.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 250.0,
+                "gain_db": 3.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 500.0,
+                "gain_db": -2.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 1000.0,
+                "gain_db": 3.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 2000.0,
+                "gain_db": -2.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 4000.0,
+                "gain_db": 3.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 8000.0,
+                "gain_db": -2.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 16000.0,
+                "gain_db": 3.0,
+                "q": 1.0
+              }
+            ],
+            "pass": true,
+            "differing_offsets": [],
+            "normalizers": [
+              1.190850111110875,
+              1.0028202239293924,
+              1.0110469876194492,
+              1.0405082409232445,
+              1.1101648795197807,
+              0.9997661590030731,
+              0.9990603421100244,
+              0.9962927975856266,
+              0.9859669845880306,
+              0.9549459811152383
+            ],
+            "max_response": 1.3557726048219676,
+            "native_bytes": "0a 00 90 6b 00 22 b3 94 00 68 09 6b 00 85 39 80 00 05 8e 7f 00 83 ff 7f 00 ff 3f 81 00 e1 88 7d 00 ee e4 80 00 5e 3f 7e 00 fa ff 7f 00 ff 0d 85 00 72 6c 76 00 2e b1 83 00 bf 25 79 00 11 ff 7f 00 ff d7 94 00 b9 df 5d 00 f7 80 90 00 7d dc 66 00 d5 ff 7f 00 ff be d5 00 e2 04 29 00 77 17 d1 00 38 a3 3b 00 22 ff 7f 00 ff 1d 80 00 ab c4 7f 00 cd 25 80 00 53 b5 7f 00 7d ff 7f 00 ff 78 80 00 1f 11 7f 00 f1 96 80 00 cd d4 7e 00 96 ff 7f 00 ff e8 81 00 33 52 7c 00 30 5f 82 00 de 62 7b 00 b9 ff 7f 00 ff 12 88 00 22 ed 71 00 95 c0 89 00 f9 88 6e 00 78 ff 7f 00 ff 58 a5 00 ea 5a 51 00 78 6e a9 00 7d eb 47 00 d3 da 03 00 ff",
+            "equation_bytes": "0a 00 90 6b 00 22 b3 94 00 68 09 6b 00 85 39 80 00 05 8e 7f 00 83 ff 7f 00 ff 3f 81 00 e1 88 7d 00 ee e4 80 00 5e 3f 7e 00 fa ff 7f 00 ff 0d 85 00 72 6c 76 00 2e b1 83 00 bf 25 79 00 11 ff 7f 00 ff d7 94 00 b9 df 5d 00 f7 80 90 00 7d dc 66 00 d5 ff 7f 00 ff be d5 00 e2 04 29 00 77 17 d1 00 38 a3 3b 00 22 ff 7f 00 ff 1d 80 00 ab c4 7f 00 cd 25 80 00 53 b5 7f 00 7d ff 7f 00 ff 78 80 00 1f 11 7f 00 f1 96 80 00 cd d4 7e 00 96 ff 7f 00 ff e8 81 00 33 52 7c 00 30 5f 82 00 de 62 7b 00 b9 ff 7f 00 ff 12 88 00 22 ed 71 00 95 c0 89 00 f9 88 6e 00 78 ff 7f 00 ff 58 a5 00 ea 5a 51 00 78 6e a9 00 7d eb 47 00 d3 da 03 00 ff"
+          },
+          {
+            "sample_rate": 192000,
+            "bands": [
+              {
+                "frequency_hz": 500.0,
+                "gain_db": -2.0,
+                "q": 0.7
+              },
+              {
+                "frequency_hz": 4000.0,
+                "gain_db": 3.0,
+                "q": 1.0
+              }
+            ],
+            "pass": true,
+            "differing_offsets": [],
+            "normalizers": [
+              1.2155541747187357,
+              0.9973379388498039
+            ],
+            "max_response": 1.4022130346368349,
+            "native_bytes": "02 00 90 6b 00 22 08 9d 00 97 13 5c 00 ec b3 87 00 70 ac 72 00 9c ff 7f 00 ff 56 81 00 22 5c 7d 00 6a ac 81 00 74 af 7c 00 c0 75 03 00 53",
+            "equation_bytes": "02 00 90 6b 00 22 08 9d 00 97 13 5c 00 ec b3 87 00 70 ac 72 00 9c ff 7f 00 ff 56 81 00 22 5c 7d 00 6a ac 81 00 74 af 7c 00 c0 75 03 00 53"
+          },
+          {
+            "sample_rate": 192000,
+            "bands": [
+              {
+                "frequency_hz": 31.0,
+                "gain_db": -2.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 63.0,
+                "gain_db": 3.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 125.0,
+                "gain_db": -2.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 250.0,
+                "gain_db": 3.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 500.0,
+                "gain_db": -2.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 1000.0,
+                "gain_db": 3.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 2000.0,
+                "gain_db": -2.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 4000.0,
+                "gain_db": 3.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 8000.0,
+                "gain_db": -2.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 16000.0,
+                "gain_db": 3.0,
+                "q": 1.0
+              }
+            ],
+            "pass": true,
+            "differing_offsets": [],
+            "normalizers": [
+              1.1904254248057895,
+              1.001414995651591,
+              1.0056014102358442,
+              1.021474096402299,
+              1.071695673589219,
+              0.9998830129364787,
+              0.9995290914070222,
+              0.9981292932872622,
+              0.9927206339052602,
+              0.9739228803585253
+            ],
+            "max_response": 1.3487969367577564,
+            "native_bytes": "0a 00 90 6b 00 22 91 94 00 9e 4c 6b 00 bf 1c 80 00 77 c7 7f 00 35 ff 7f 00 ff 9f 80 00 a1 c2 7e 00 ee 71 80 00 7d 1f 7f 00 36 ff 7f 00 ff 82 82 00 2e 1e 7b 00 10 ce 81 00 3a 86 7c 00 28 ff 7f 00 ff 3a 8a 00 dd 92 6d 00 96 b3 87 00 70 ac 72 00 9c ff 7f 00 ff 8a aa 00 75 5c 45 00 06 69 a4 00 ee 82 53 00 60 ff 7f 00 ff 0e 80 00 d3 e2 7f 00 63 12 80 00 a8 da 7f 00 b9 ff 7f 00 ff 3b 80 00 e6 88 7f 00 c1 4b 80 00 4d 69 7f 00 f3 ff 7f 00 ff f1 80 00 8b 25 7e 00 9f 2e 81 00 64 ab 7d 00 e9 ff 7f 00 ff e4 83 00 29 c0 78 00 07 cb 84 00 70 f0 76 00 7a ff 7f 00 ff 25 91 00 9a 86 65 00 f5 09 94 00 a1 8a 5f 00 b1 c0 03 00 e6",
+            "equation_bytes": "0a 00 90 6b 00 22 91 94 00 9e 4c 6b 00 bf 1c 80 00 77 c7 7f 00 35 ff 7f 00 ff 9f 80 00 a1 c2 7e 00 ee 71 80 00 7d 1f 7f 00 36 ff 7f 00 ff 82 82 00 2e 1e 7b 00 10 ce 81 00 3a 86 7c 00 28 ff 7f 00 ff 3a 8a 00 dd 92 6d 00 96 b3 87 00 70 ac 72 00 9c ff 7f 00 ff 8a aa 00 75 5c 45 00 06 69 a4 00 ee 82 53 00 60 ff 7f 00 ff 0e 80 00 d3 e2 7f 00 63 12 80 00 a8 da 7f 00 b9 ff 7f 00 ff 3b 80 00 e6 88 7f 00 c1 4b 80 00 4d 69 7f 00 f3 ff 7f 00 ff f1 80 00 8b 25 7e 00 9f 2e 81 00 64 ab 7d 00 e9 ff 7f 00 ff e4 83 00 29 c0 78 00 07 cb 84 00 70 f0 76 00 7a ff 7f 00 ff 25 91 00 9a 86 65 00 f5 09 94 00 a1 8a 5f 00 b1 c0 03 00 e6"
+          },
+          {
+            "sample_rate": 48000,
+            "bands": [
+              {
+                "frequency_hz": 1000.0,
+                "gain_db": 12.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 1000.0,
+                "gain_db": 12.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 1000.0,
+                "gain_db": -6.0,
+                "q": 1.0
+              }
+            ],
+            "pass": true,
+            "differing_offsets": [],
+            "normalizers": [
+              2.58625193881807,
+              1.0944195922958007,
+              0.9578974500501266
+            ],
+            "max_response": 7.9432823472428025,
+            "native_bytes": "03 00 2a 36 00 60 7c d0 00 30 af 29 00 2c 1d 85 00 51 e4 77 00 47 ff 7f 00 ff b7 8f 00 60 81 62 00 53 1d 85 00 51 e4 77 00 47 ff 7f 00 ff b3 86 00 11 b1 74 00 c7 ce 8b 00 79 64 6a 00 66 5d 01 00 85",
+            "equation_bytes": "03 00 2a 36 00 60 7c d0 00 30 af 29 00 2c 1d 85 00 51 e4 77 00 47 ff 7f 00 ff b7 8f 00 60 81 62 00 53 1d 85 00 51 e4 77 00 47 ff 7f 00 ff b3 86 00 11 b1 74 00 c7 ce 8b 00 79 64 6a 00 66 5d 01 00 85"
+          },
+          {
+            "sample_rate": 48000,
+            "bands": [
+              {
+                "frequency_hz": 500.0,
+                "gain_db": 12.0,
+                "q": 0.7
+              },
+              {
+                "frequency_hz": 1000.0,
+                "gain_db": 12.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 2000.0,
+                "gain_db": -12.0,
+                "q": 2.0
+              }
+            ],
+            "pass": true,
+            "differing_offsets": [],
+            "normalizers": [
+              2.2376718256936488,
+              1.0944195922958007,
+              0.914380022121162
+            ],
+            "max_response": 7.041357323449882,
+            "native_bytes": "03 00 1a 3d 00 84 39 c8 00 de af 32 00 06 32 83 00 39 24 7a 00 aa ff 7f 00 ff b7 8f 00 60 81 62 00 53 1d 85 00 51 e4 77 00 47 ff 7f 00 ff 3e 88 00 bc f5 77 00 7a 7f 92 00 9c ba 62 00 89 45 01 00 a6",
+            "equation_bytes": "03 00 1a 3d 00 84 39 c8 00 de af 32 00 06 32 83 00 39 24 7a 00 aa ff 7f 00 ff b7 8f 00 60 81 62 00 53 1d 85 00 51 e4 77 00 47 ff 7f 00 ff 3e 88 00 bc f5 77 00 7a 7f 92 00 9c ba 62 00 89 45 01 00 a6"
+          },
+          {
+            "sample_rate": 48000,
+            "bands": [
+              {
+                "frequency_hz": 20.0,
+                "gain_db": 12.0,
+                "q": 10.0
+              }
+            ],
+            "pass": true,
+            "differing_offsets": [],
+            "normalizers": [
+              1.1902327174919372
+            ],
+            "max_response": 3.9810717055389375,
+            "native_bytes": "01 00 90 6b 00 22 77 94 00 26 81 6b 00 c1 02 80 00 43 fb 7f 00 b3 32 01 00 26",
+            "equation_bytes": "01 00 90 6b 00 22 77 94 00 26 81 6b 00 c1 02 80 00 43 fb 7f 00 b3 32 01 00 26"
+          },
+          {
+            "sample_rate": 192000,
+            "bands": [
+              {
+                "frequency_hz": 1000.0,
+                "gain_db": 12.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 1000.0,
+                "gain_db": 12.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 1000.0,
+                "gain_db": -6.0,
+                "q": 1.0
+              }
+            ],
+            "pass": true,
+            "differing_offsets": [],
+            "normalizers": [
+              2.420417204070837,
+              1.0242436051591195,
+              0.9887335522504999
+            ],
+            "max_response": 7.943282347243297,
+            "native_bytes": "03 00 2a 36 00 60 93 cb 00 20 bd 32 00 c0 1b 81 00 e3 eb 7d 00 07 ff 7f 00 ff 1c 84 00 c7 e8 77 00 6c 1b 81 00 e3 eb 7d 00 07 ff 7f 00 ff 88 81 00 82 11 7d 00 ac f5 82 00 43 37 7a 00 c5 3b 01 00 fd",
+            "equation_bytes": "03 00 2a 36 00 60 93 cb 00 20 bd 32 00 c0 1b 81 00 e3 eb 7d 00 07 ff 7f 00 ff 1c 84 00 c7 e8 77 00 6c 1b 81 00 e3 eb 7d 00 07 ff 7f 00 ff 88 81 00 82 11 7d 00 ac f5 82 00 43 37 7a 00 c5 3b 01 00 fd"
+          },
+          {
+            "sample_rate": 192000,
+            "bands": [
+              {
+                "frequency_hz": 500.0,
+                "gain_db": 12.0,
+                "q": 0.7
+              },
+              {
+                "frequency_hz": 1000.0,
+                "gain_db": 12.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 2000.0,
+                "gain_db": -12.0,
+                "q": 2.0
+              }
+            ],
+            "pass": true,
+            "differing_offsets": [],
+            "normalizers": [
+              2.1308829045750977,
+              1.0242436051591195,
+              0.9763425079737688
+            ],
+            "max_response": 7.040413540369542,
+            "native_bytes": "03 00 1c 3d 00 9d 49 c4 00 ee 53 3a 00 9e c3 80 00 2d 82 7e 00 5e ff 7f 00 ff 1c 84 00 c7 e8 77 00 6c 1b 81 00 e3 eb 7d 00 07 ff 7f 00 ff 4f 81 00 ef eb 7d 00 50 4f 84 00 32 e9 77 00 7f 35 01 00 ef",
+            "equation_bytes": "03 00 1c 3d 00 9d 49 c4 00 ee 53 3a 00 9e c3 80 00 2d 82 7e 00 5e ff 7f 00 ff 1c 84 00 c7 e8 77 00 6c 1b 81 00 e3 eb 7d 00 07 ff 7f 00 ff 4f 81 00 ef eb 7d 00 50 4f 84 00 32 e9 77 00 7f 35 01 00 ef"
+          },
+          {
+            "sample_rate": 192000,
+            "bands": [
+              {
+                "frequency_hz": 20.0,
+                "gain_db": 12.0,
+                "q": 10.0
+              }
+            ],
+            "pass": true,
+            "differing_offsets": [],
+            "normalizers": [
+              1.1900581822978962
+            ],
+            "max_response": 3.9810717055331466,
+            "native_bytes": "01 00 90 6b 00 22 71 94 00 ab 8c 6b 00 8a 00 80 00 8b fe 7f 00 ed 32 01 00 1a",
+            "equation_bytes": "01 00 90 6b 00 22 71 94 00 ab 8c 6b 00 8a 00 80 00 8b fe 7f 00 ed 32 01 00 1a"
+          },
+          {
+            "sample_rate": 44100,
+            "bands": [
+              {
+                "frequency_hz": 1000,
+                "gain_db": 3,
+                "q": 1
+              }
+            ],
+            "pass": true,
+            "differing_offsets": [],
+            "normalizers": [
+              1.2176728220814415
+            ],
+            "max_response": 1.4125375446227542,
+            "native_bytes": "01 00 90 6b 00 22 cf 9d 00 df d2 5a 00 ba 70 88 00 6b 91 71 00 c7 72 03 00 bc",
+            "equation_bytes": "01 00 90 6b 00 22 cf 9d 00 df d2 5a 00 ba 70 88 00 6b 91 71 00 c7 72 03 00 bc"
+          },
+          {
+            "sample_rate": 48000,
+            "bands": [
+              {
+                "frequency_hz": 1000,
+                "gain_db": 3,
+                "q": 1
+              }
+            ],
+            "pass": true,
+            "differing_offsets": [],
+            "normalizers": [
+              1.2155541747187357
+            ],
+            "max_response": 1.4125375446227557,
+            "native_bytes": "01 00 90 6b 00 22 08 9d 00 97 13 5c 00 ec b3 87 00 70 ac 72 00 9c 71 03 00 33",
+            "equation_bytes": "01 00 90 6b 00 22 08 9d 00 97 13 5c 00 ec b3 87 00 70 ac 72 00 9c 71 03 00 33"
+          },
+          {
+            "sample_rate": 96000,
+            "bands": [
+              {
+                "frequency_hz": 1000,
+                "gain_db": 3,
+                "q": 1
+              }
+            ],
+            "pass": true,
+            "differing_offsets": [],
+            "normalizers": [
+              1.2031459152671444
+            ],
+            "max_response": 1.4125375446227557,
+            "native_bytes": "01 00 90 6b 00 22 ae 98 00 cb 83 63 00 c8 b1 83 00 bf 25 79 00 11 68 03 00 34",
+            "equation_bytes": "01 00 90 6b 00 22 ae 98 00 cb 83 63 00 c8 b1 83 00 bf 25 79 00 11 68 03 00 34"
+          },
+          {
+            "sample_rate": 192000,
+            "bands": [
+              {
+                "frequency_hz": 1000,
+                "gain_db": 3,
+                "q": 1
+              }
+            ],
+            "pass": true,
+            "differing_offsets": [],
+            "normalizers": [
+              1.1966656781806544
+            ],
+            "max_response": 1.4125375446227533,
+            "native_bytes": "01 00 90 6b 00 22 8b 96 00 83 75 67 00 c5 ce 81 00 3a 86 7c 00 28 63 03 00 82",
+            "equation_bytes": "01 00 90 6b 00 22 8b 96 00 83 75 67 00 c5 ce 81 00 3a 86 7c 00 28 63 03 00 82"
+          }
+        ]
+      },
+      "evidence": [
+        "libnative-peq.so peaking @0x1dfac",
+        "generate_cofe raw-response/max/headroom/order @0x1f7d0..0x1fb4c",
+        "first-stage quantisation @0x1fb4c..0x20334, later stage @0x20334..0x20c84",
+        "packing @0x20c84..0x20dbc; rescale @0x21010; get_cofe_count @0x223f8"
+      ],
+      "status": "emulated",
+      "caveat": "Offline native function execution with host ordinary math imports; no Android libm/device recording. All equations independently described in PROTOCOL.md; harness source remains local."
+    },
+    {
+      "name": "native-peq-stress-verification.json",
+      "observations": {
+        "engine": "Offline ARM64 emulator; host math/qsort hooks; no hardware traffic. Stress calculations are not listening settings.",
+        "vectors": [
+          {
+            "sample_rate": 48000,
+            "bands": [
+              {
+                "frequency_hz": 1000.0,
+                "gain_db": 12.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 1000.0,
+                "gain_db": 12.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 1000.0,
+                "gain_db": -6.0,
+                "q": 1.0
+              }
+            ],
+            "generate_result": 0,
+            "rescale_result": 0,
+            "word_count": 33,
+            "bytes_le": "03 00 2a 36 00 60 7c d0 00 30 af 29 00 2c 1d 85 00 51 e4 77 00 47 ff 7f 00 ff b7 8f 00 60 81 62 00 53 1d 85 00 51 e4 77 00 47 ff 7f 00 ff b3 86 00 11 b1 74 00 c7 ce 8b 00 79 64 6a 00 66 5d 01 00 85"
+          },
+          {
+            "sample_rate": 48000,
+            "bands": [
+              {
+                "frequency_hz": 500.0,
+                "gain_db": 12.0,
+                "q": 0.7
+              },
+              {
+                "frequency_hz": 1000.0,
+                "gain_db": 12.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 2000.0,
+                "gain_db": -12.0,
+                "q": 2.0
+              }
+            ],
+            "generate_result": 0,
+            "rescale_result": 0,
+            "word_count": 33,
+            "bytes_le": "03 00 1a 3d 00 84 39 c8 00 de af 32 00 06 32 83 00 39 24 7a 00 aa ff 7f 00 ff b7 8f 00 60 81 62 00 53 1d 85 00 51 e4 77 00 47 ff 7f 00 ff 3e 88 00 bc f5 77 00 7a 7f 92 00 9c ba 62 00 89 45 01 00 a6"
+          },
+          {
+            "sample_rate": 48000,
+            "bands": [
+              {
+                "frequency_hz": 20.0,
+                "gain_db": 12.0,
+                "q": 10.0
+              }
+            ],
+            "generate_result": 0,
+            "rescale_result": 0,
+            "word_count": 13,
+            "bytes_le": "01 00 90 6b 00 22 77 94 00 26 81 6b 00 c1 02 80 00 43 fb 7f 00 b3 32 01 00 26"
+          },
+          {
+            "sample_rate": 192000,
+            "bands": [
+              {
+                "frequency_hz": 1000.0,
+                "gain_db": 12.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 1000.0,
+                "gain_db": 12.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 1000.0,
+                "gain_db": -6.0,
+                "q": 1.0
+              }
+            ],
+            "generate_result": 0,
+            "rescale_result": 0,
+            "word_count": 33,
+            "bytes_le": "03 00 2a 36 00 60 93 cb 00 20 bd 32 00 c0 1b 81 00 e3 eb 7d 00 07 ff 7f 00 ff 1c 84 00 c7 e8 77 00 6c 1b 81 00 e3 eb 7d 00 07 ff 7f 00 ff 88 81 00 82 11 7d 00 ac f5 82 00 43 37 7a 00 c5 3b 01 00 fd"
+          },
+          {
+            "sample_rate": 192000,
+            "bands": [
+              {
+                "frequency_hz": 500.0,
+                "gain_db": 12.0,
+                "q": 0.7
+              },
+              {
+                "frequency_hz": 1000.0,
+                "gain_db": 12.0,
+                "q": 1.0
+              },
+              {
+                "frequency_hz": 2000.0,
+                "gain_db": -12.0,
+                "q": 2.0
+              }
+            ],
+            "generate_result": 0,
+            "rescale_result": 0,
+            "word_count": 33,
+            "bytes_le": "03 00 1c 3d 00 9d 49 c4 00 ee 53 3a 00 9e c3 80 00 2d 82 7e 00 5e ff 7f 00 ff 1c 84 00 c7 e8 77 00 6c 1b 81 00 e3 eb 7d 00 07 ff 7f 00 ff 4f 81 00 ef eb 7d 00 50 4f 84 00 32 e9 77 00 7f 35 01 00 ef"
+          },
+          {
+            "sample_rate": 192000,
+            "bands": [
+              {
+                "frequency_hz": 20.0,
+                "gain_db": 12.0,
+                "q": 10.0
+              }
+            ],
+            "generate_result": 0,
+            "rescale_result": 0,
+            "word_count": 13,
+            "bytes_le": "01 00 90 6b 00 22 71 94 00 ab 8c 6b 00 8a 00 80 00 8b fe 7f 00 ed 32 01 00 1a"
+          }
+        ]
+      },
+      "evidence": [
+        "libnative-peq.so generate_cofe/change_rescale_cofe; native-peq-stress-verification harness"
+      ],
+      "status": "emulated",
+      "caveat": "Offline native function execution with host ordinary math imports; no Android libm/device recording. All equations independently described in PROTOCOL.md; harness source remains local."
+    },
+    {
+      "name": "synopsys-equation-verification.json",
+      "observations": {
+        "method": "Own equations and32-neighbour fixed-point search derived from ARM64, compared against saved native core observations; Float32 response/FMA and host math imports.",
+        "evidence": [
+          "EqDesign @0x30ec/0x31b0",
+          "EqDesignFx @0x3510",
+          "fixed coefficient search @0x63ac..0x6b7c",
+          "CxAudioConvertEqParams2Coeffs @0x2abc"
+        ],
+        "vectors": [
+          {
+            "sample_rate": 48000,
+            "frequency_hz": 1000,
+            "gain_db": 3,
+            "q": 1,
+            "filter": 0,
+            "bits": 16,
+            "native_coefficients": {
+              "B0": 16737,
+              "B1": -30791,
+              "B2": 14320,
+              "A0": 30791,
+              "A1": -14673
+            },
+            "equation_coefficients": {
+              "B0": 16737,
+              "B1": -30791,
+              "B2": 14320,
+              "A0": 30791,
+              "A1": -14673
+            },
+            "native_gain_exponent": 3,
+            "equation_gain_exponent": 3,
+            "candidate_mask": 13,
+            "exact_match": true
+          },
+          {
+            "sample_rate": 48000,
+            "frequency_hz": 1000,
+            "gain_db": 3,
+            "q": 1,
+            "filter": 1,
+            "bits": 16,
+            "native_coefficients": {
+              "B0": 16581,
+              "B1": -30647,
+              "B2": 14381,
+              "A0": 30693,
+              "A1": -14532
+            },
+            "equation_coefficients": {
+              "B0": 16581,
+              "B1": -30647,
+              "B2": 14381,
+              "A0": 30693,
+              "A1": -14532
+            },
+            "native_gain_exponent": 3,
+            "equation_gain_exponent": 3,
+            "candidate_mask": 27,
+            "exact_match": true
+          },
+          {
+            "sample_rate": 48000,
+            "frequency_hz": 1000,
+            "gain_db": 3,
+            "q": 1,
+            "filter": 2,
+            "bits": 16,
+            "native_coefficients": {
+              "B0": 11433,
+              "B1": -21419,
+              "B2": 10141,
+              "A0": 15141,
+              "A1": -7104
+            },
+            "equation_coefficients": {
+              "B0": 11433,
+              "B1": -21419,
+              "B2": 10141,
+              "A0": 15141,
+              "A1": -7104
+            },
+            "native_gain_exponent": 4,
+            "equation_gain_exponent": 4,
+            "candidate_mask": 9,
+            "exact_match": true
+          },
+          {
+            "sample_rate": 48000,
+            "frequency_hz": 1000,
+            "gain_db": 3,
+            "q": 1,
+            "filter": 3,
+            "bits": 16,
+            "native_coefficients": {
+              "B0": 93,
+              "B1": 186,
+              "B2": 93,
+              "A0": 30497,
+              "A1": -14376
+            },
+            "equation_coefficients": {
+              "B0": 93,
+              "B1": 186,
+              "B2": 93,
+              "A0": 30497,
+              "A1": -14376
+            },
+            "native_gain_exponent": 3,
+            "equation_gain_exponent": 3,
+            "candidate_mask": 29,
+            "exact_match": true
+          },
+          {
+            "sample_rate": 48000,
+            "frequency_hz": 1000,
+            "gain_db": 3,
+            "q": 1,
+            "filter": 4,
+            "bits": 16,
+            "native_coefficients": {
+              "B0": 10816,
+              "B1": -21633,
+              "B2": 10817,
+              "A0": 15249,
+              "A1": -7189
+            },
+            "equation_coefficients": {
+              "B0": 10816,
+              "B1": -21633,
+              "B2": 10817,
+              "A0": 15249,
+              "A1": -7189
+            },
+            "native_gain_exponent": 4,
+            "equation_gain_exponent": 4,
+            "candidate_mask": 18,
+            "exact_match": true
+          },
+          {
+            "sample_rate": 48000,
+            "frequency_hz": 1000,
+            "gain_db": 3,
+            "q": 1,
+            "filter": 0,
+            "bits": 24,
+            "native_coefficients": {
+              "B0": 4284636,
+              "B1": -7882656,
+              "B2": 3666039,
+              "A0": 7882656,
+              "A1": -3756371
+            },
+            "equation_coefficients": {
+              "B0": 4284636,
+              "B1": -7882656,
+              "B2": 3666039,
+              "A0": 7882656,
+              "A1": -3756371
+            },
+            "native_gain_exponent": 3,
+            "equation_gain_exponent": 3,
+            "candidate_mask": 9,
+            "exact_match": true
+          },
+          {
+            "sample_rate": 48000,
+            "frequency_hz": 1000,
+            "gain_db": 3,
+            "q": 1,
+            "filter": 1,
+            "bits": 24,
+            "native_coefficients": {
+              "B0": 4244870,
+              "B1": -7845722,
+              "B2": 3681380,
+              "A0": 7857482,
+              "A1": -3720187
+            },
+            "equation_coefficients": {
+              "B0": 4244870,
+              "B1": -7845722,
+              "B2": 3681380,
+              "A0": 7857482,
+              "A1": -3720187
+            },
+            "native_gain_exponent": 3,
+            "equation_gain_exponent": 3,
+            "candidate_mask": 12,
+            "exact_match": true
+          },
+          {
+            "sample_rate": 48000,
+            "frequency_hz": 1000,
+            "gain_db": 3,
+            "q": 1,
+            "filter": 2,
+            "bits": 24,
+            "native_coefficients": {
+              "B0": 2927018,
+              "B1": -5483387,
+              "B2": 2596153,
+              "A0": 3876131,
+              "A1": -1818763
+            },
+            "equation_coefficients": {
+              "B0": 2927018,
+              "B1": -5483387,
+              "B2": 2596153,
+              "A0": 3876131,
+              "A1": -1818763
+            },
+            "native_gain_exponent": 4,
+            "equation_gain_exponent": 4,
+            "candidate_mask": 9,
+            "exact_match": true
+          },
+          {
+            "sample_rate": 48000,
+            "frequency_hz": 1000,
+            "gain_db": 3,
+            "q": 1,
+            "filter": 3,
+            "bits": 24,
+            "native_coefficients": {
+              "B0": 23790,
+              "B1": 47581,
+              "B2": 23790,
+              "A0": 7807313,
+              "A1": -3680378
+            },
+            "equation_coefficients": {
+              "B0": 23790,
+              "B1": 47581,
+              "B2": 23790,
+              "A0": 7807313,
+              "A1": -3680378
+            },
+            "native_gain_exponent": 3,
+            "equation_gain_exponent": 3,
+            "candidate_mask": 8,
+            "exact_match": true
+          },
+          {
+            "sample_rate": 48000,
+            "frequency_hz": 1000,
+            "gain_db": 3,
+            "q": 1,
+            "filter": 4,
+            "bits": 24,
+            "native_coefficients": {
+              "B0": 2768926,
+              "B1": -5537852,
+              "B2": 2768926,
+              "A0": 3903657,
+              "A1": -1840190
+            },
+            "equation_coefficients": {
+              "B0": 2768926,
+              "B1": -5537852,
+              "B2": 2768926,
+              "A0": 3903657,
+              "A1": -1840190
+            },
+            "native_gain_exponent": 4,
+            "equation_gain_exponent": 4,
+            "candidate_mask": 22,
+            "exact_match": true
+          },
+          {
+            "sample_rate": 48000,
+            "frequency_hz": 2000,
+            "gain_db": -4,
+            "q": 0.75,
+            "filter": 0,
+            "bits": 16,
+            "native_coefficients": {
+              "B0": 15293,
+              "B1": -25942,
+              "B2": 11564,
+              "A0": 25943,
+              "A1": -10474
+            },
+            "equation_coefficients": {
+              "B0": 15293,
+              "B1": -25942,
+              "B2": 11564,
+              "A0": 25943,
+              "A1": -10474
+            },
+            "native_gain_exponent": 3,
+            "equation_gain_exponent": 3,
+            "candidate_mask": 10,
+            "exact_match": true,
+            "native_result": 0
+          },
+          {
+            "sample_rate": 48000,
+            "frequency_hz": 2000,
+            "gain_db": -4,
+            "q": 0.75,
+            "filter": 1,
+            "bits": 16,
+            "native_coefficients": {
+              "B0": 15731,
+              "B1": -26515,
+              "B2": 11524,
+              "A0": 26299,
+              "A1": -11088
+            },
+            "equation_coefficients": {
+              "B0": 15731,
+              "B1": -26515,
+              "B2": 11524,
+              "A0": 26299,
+              "A1": -11088
+            },
+            "native_gain_exponent": 3,
+            "equation_gain_exponent": 3,
+            "candidate_mask": 9,
+            "exact_match": true,
+            "native_result": 0
+          },
+          {
+            "sample_rate": 48000,
+            "frequency_hz": 2000,
+            "gain_db": -4,
+            "q": 0.75,
+            "filter": 2,
+            "bits": 16,
+            "native_coefficients": {
+              "B0": 10767,
+              "B1": -17283,
+              "B2": 7287,
+              "A0": 27616,
+              "A1": -12003
+            },
+            "equation_coefficients": {
+              "B0": 10767,
+              "B1": -17283,
+              "B2": 7287,
+              "A0": 27616,
+              "A1": -12003
+            },
+            "native_gain_exponent": 3,
+            "equation_gain_exponent": 3,
+            "candidate_mask": 21,
+            "exact_match": true,
+            "native_result": 0
+          },
+          {
+            "sample_rate": 48000,
+            "frequency_hz": 2000,
+            "gain_db": -4,
+            "q": 0.75,
+            "filter": 3,
+            "bits": 16,
+            "native_coefficients": {
+              "B0": 151,
+              "B1": 300,
+              "B2": 150,
+              "A0": 26993,
+              "A1": -11562
+            },
+            "equation_coefficients": {
+              "B0": 151,
+              "B1": 300,
+              "B2": 150,
+              "A0": 26993,
+              "A1": -11562
+            },
+            "native_gain_exponent": 3,
+            "equation_gain_exponent": 3,
+            "candidate_mask": 5,
+            "exact_match": true,
+            "native_result": 0
+          },
+          {
+            "sample_rate": 48000,
+            "frequency_hz": 2000,
+            "gain_db": -4,
+            "q": 0.75,
+            "filter": 4,
+            "bits": 16,
+            "native_coefficients": {
+              "B0": 8666,
+              "B1": -17332,
+              "B2": 8666,
+              "A0": 26994,
+              "A1": -11562
+            },
+            "equation_coefficients": {
+              "B0": 8666,
+              "B1": -17332,
+              "B2": 8666,
+              "A0": 26994,
+              "A1": -11562
+            },
+            "native_gain_exponent": 3,
+            "equation_gain_exponent": 3,
+            "candidate_mask": 8,
+            "exact_match": true,
+            "native_result": 0
+          },
+          {
+            "sample_rate": 48000,
+            "frequency_hz": 2000,
+            "gain_db": -4,
+            "q": 0.75,
+            "filter": 0,
+            "bits": 24,
+            "native_coefficients": {
+              "B0": 3915129,
+              "B1": -6641359,
+              "B2": 2960512,
+              "A0": 6641360,
+              "A1": -2681338
+            },
+            "equation_coefficients": {
+              "B0": 3915129,
+              "B1": -6641359,
+              "B2": 2960512,
+              "A0": 6641360,
+              "A1": -2681338
+            },
+            "native_gain_exponent": 3,
+            "equation_gain_exponent": 3,
+            "candidate_mask": 8,
+            "exact_match": true,
+            "native_result": 0
+          },
+          {
+            "sample_rate": 48000,
+            "frequency_hz": 2000,
+            "gain_db": -4,
+            "q": 0.75,
+            "filter": 1,
+            "bits": 24,
+            "native_coefficients": {
+              "B0": 4027187,
+              "B1": -6788056,
+              "B2": 2950389,
+              "A0": 6732631,
+              "A1": -2838696
+            },
+            "equation_coefficients": {
+              "B0": 4027187,
+              "B1": -6788056,
+              "B2": 2950389,
+              "A0": 6732631,
+              "A1": -2838696
+            },
+            "native_gain_exponent": 3,
+            "equation_gain_exponent": 3,
+            "candidate_mask": 13,
+            "exact_match": true,
+            "native_result": 0
+          },
+          {
+            "sample_rate": 48000,
+            "frequency_hz": 2000,
+            "gain_db": -4,
+            "q": 0.75,
+            "filter": 2,
+            "bits": 24,
+            "native_coefficients": {
+              "B0": 2756246,
+              "B1": -4424283,
+              "B2": 1865422,
+              "A0": 7069741,
+              "A1": -3072822
+            },
+            "equation_coefficients": {
+              "B0": 2756246,
+              "B1": -4424283,
+              "B2": 1865422,
+              "A0": 7069741,
+              "A1": -3072822
+            },
+            "native_gain_exponent": 3,
+            "equation_gain_exponent": 3,
+            "candidate_mask": 9,
+            "exact_match": true,
+            "native_result": 0
+          },
+          {
+            "sample_rate": 48000,
+            "frequency_hz": 2000,
+            "gain_db": -4,
+            "q": 0.75,
+            "filter": 3,
+            "bits": 24,
+            "native_coefficients": {
+              "B0": 38452,
+              "B1": 76906,
+              "B2": 38452,
+              "A0": 6910410,
+              "A1": -2959878
+            },
+            "equation_coefficients": {
+              "B0": 38452,
+              "B1": 76906,
+              "B2": 38452,
+              "A0": 6910410,
+              "A1": -2959878
+            },
+            "native_gain_exponent": 3,
+            "equation_gain_exponent": 3,
+            "candidate_mask": 8,
+            "exact_match": true,
+            "native_result": 0
+          },
+          {
+            "sample_rate": 48000,
+            "frequency_hz": 2000,
+            "gain_db": -4,
+            "q": 0.75,
+            "filter": 4,
+            "bits": 24,
+            "native_coefficients": {
+              "B0": 2218540,
+              "B1": -4437079,
+              "B2": 2218539,
+              "A0": 6910409,
+              "A1": -2959878
+            },
+            "equation_coefficients": {
+              "B0": 2218540,
+              "B1": -4437079,
+              "B2": 2218539,
+              "A0": 6910409,
+              "A1": -2959878
+            },
+            "native_gain_exponent": 3,
+            "equation_gain_exponent": 3,
+            "candidate_mask": 5,
+            "exact_match": true,
+            "native_result": 0
+          },
+          {
+            "sample_rate": 96000,
+            "frequency_hz": 18000,
+            "gain_db": 6,
+            "q": 1.25,
+            "filter": 0,
+            "bits": 16,
+            "native_coefficients": {
+              "B0": 20511,
+              "B1": -9366,
+              "B2": 3962,
+              "A0": 9366,
+              "A1": -8090
+            },
+            "equation_coefficients": {
+              "B0": 20511,
+              "B1": -9366,
+              "B2": 3962,
+              "A0": 9366,
+              "A1": -8090
+            },
+            "native_gain_exponent": 3,
+            "equation_gain_exponent": 3,
+            "candidate_mask": 0,
+            "exact_match": true,
+            "native_result": 0
+          },
+          {
+            "sample_rate": 96000,
+            "frequency_hz": 18000,
+            "gain_db": 6,
+            "q": 1.25,
+            "filter": 1,
+            "bits": 16,
+            "native_coefficients": {
+              "B0": 21024,
+              "B1": -6854,
+              "B2": 9235,
+              "A0": 12692,
+              "A1": -8038
+            },
+            "equation_coefficients": {
+              "B0": 21024,
+              "B1": -6854,
+              "B2": 9235,
+              "A0": 12692,
+              "A1": -8038
+            },
+            "native_gain_exponent": 3,
+            "equation_gain_exponent": 3,
+            "candidate_mask": 2,
+            "exact_match": true,
+            "native_result": 0
+          },
+          {
+            "sample_rate": 96000,
+            "frequency_hz": 18000,
+            "gain_db": 6,
+            "q": 1.25,
+            "filter": 2,
+            "bits": 16,
+            "native_coefficients": {
+              "B0": 25475,
+              "B1": -19733,
+              "B2": 12498,
+              "A0": 5341,
+              "A1": -7197
+            },
+            "equation_coefficients": {
+              "B0": 25475,
+              "B1": -19733,
+              "B2": 12498,
+              "A0": 5341,
+              "A1": -7197
+            },
+            "native_gain_exponent": 3,
+            "equation_gain_exponent": 3,
+            "candidate_mask": 11,
+            "exact_match": true,
+            "native_result": 0
+          },
+          {
+            "sample_rate": 96000,
+            "frequency_hz": 18000,
+            "gain_db": 6,
+            "q": 1.25,
+            "filter": 3,
+            "bits": 16,
+            "native_coefficients": {
+              "B0": 14735,
+              "B1": 29470,
+              "B2": 14735,
+              "A0": 18312,
+              "A1": -15084
+            },
+            "equation_coefficients": {
+              "B0": 14735,
+              "B1": 29470,
+              "B2": 14735,
+              "A0": 18312,
+              "A1": -15084
+            },
+            "native_gain_exponent": 2,
+            "equation_gain_exponent": 2,
+            "candidate_mask": 29,
+            "exact_match": true,
+            "native_result": 0
+          },
+          {
+            "sample_rate": 96000,
+            "frequency_hz": 18000,
+            "gain_db": 6,
+            "q": 1.25,
+            "filter": 4,
+            "bits": 16,
+            "native_coefficients": {
+              "B0": 8251,
+              "B1": -16502,
+              "B2": 8251,
+              "A0": 4578,
+              "A1": -3771
+            },
+            "equation_coefficients": {
+              "B0": 8251,
+              "B1": -16502,
+              "B2": 8251,
+              "A0": 4578,
+              "A1": -3771
+            },
+            "native_gain_exponent": 4,
+            "equation_gain_exponent": 4,
+            "candidate_mask": 21,
+            "exact_match": true,
+            "native_result": 0
+          },
+          {
+            "sample_rate": 96000,
+            "frequency_hz": 18000,
+            "gain_db": 6,
+            "q": 1.25,
+            "filter": 0,
+            "bits": 24,
+            "native_coefficients": {
+              "B0": 5250880,
+              "B1": -2397664,
+              "B2": 1014516,
+              "A0": 2397664,
+              "A1": -2071093
+            },
+            "equation_coefficients": {
+              "B0": 5250880,
+              "B1": -2397664,
+              "B2": 1014516,
+              "A0": 2397664,
+              "A1": -2071093
+            },
+            "native_gain_exponent": 3,
+            "equation_gain_exponent": 3,
+            "candidate_mask": 2,
+            "exact_match": true,
+            "native_result": 0
+          },
+          {
+            "sample_rate": 96000,
+            "frequency_hz": 18000,
+            "gain_db": 6,
+            "q": 1.25,
+            "filter": 1,
+            "bits": 24,
+            "native_coefficients": {
+              "B0": 5382211,
+              "B1": -1754623,
+              "B2": 2364187,
+              "A0": 3249009,
+              "A1": -2057706
+            },
+            "equation_coefficients": {
+              "B0": 5382211,
+              "B1": -1754623,
+              "B2": 2364187,
+              "A0": 3249009,
+              "A1": -2057706
+            },
+            "native_gain_exponent": 3,
+            "equation_gain_exponent": 3,
+            "candidate_mask": 29,
+            "exact_match": true,
+            "native_result": 0
+          },
+          {
+            "sample_rate": 96000,
+            "frequency_hz": 18000,
+            "gain_db": 6,
+            "q": 1.25,
+            "filter": 2,
+            "bits": 24,
+            "native_coefficients": {
+              "B0": 6521675,
+              "B1": -5051847,
+              "B2": 3199503,
+              "A0": 1367360,
+              "A1": -1842387
+            },
+            "equation_coefficients": {
+              "B0": 6521675,
+              "B1": -5051847,
+              "B2": 3199503,
+              "A0": 1367360,
+              "A1": -1842387
+            },
+            "native_gain_exponent": 3,
+            "equation_gain_exponent": 3,
+            "candidate_mask": 7,
+            "exact_match": true,
+            "native_result": 0
+          },
+          {
+            "sample_rate": 96000,
+            "frequency_hz": 18000,
+            "gain_db": 6,
+            "q": 1.25,
+            "filter": 3,
+            "bits": 24,
+            "native_coefficients": {
+              "B0": 3772153,
+              "B1": 7544307,
+              "B2": 3772154,
+              "A0": 4687930,
+              "A1": -3861543
+            },
+            "equation_coefficients": {
+              "B0": 3772153,
+              "B1": 7544307,
+              "B2": 3772154,
+              "A0": 4687930,
+              "A1": -3861543
+            },
+            "native_gain_exponent": 2,
+            "equation_gain_exponent": 2,
+            "candidate_mask": 18,
+            "exact_match": true,
+            "native_result": 0
+          },
+          {
+            "sample_rate": 96000,
+            "frequency_hz": 18000,
+            "gain_db": 6,
+            "q": 1.25,
+            "filter": 4,
+            "bits": 24,
+            "native_coefficients": {
+              "B0": 2112245,
+              "B1": -4224489,
+              "B2": 2112244,
+              "A0": 1171983,
+              "A1": -965386
+            },
+            "equation_coefficients": {
+              "B0": 2112245,
+              "B1": -4224489,
+              "B2": 2112244,
+              "A0": 1171983,
+              "A1": -965386
+            },
+            "native_gain_exponent": 4,
+            "equation_gain_exponent": 4,
+            "candidate_mask": 6,
+            "exact_match": true,
+            "native_result": 0
+          }
+        ]
+      },
+      "evidence": [
+        "EqDesign @0x30ec/0x31b0",
+        "EqDesignFx @0x3510",
+        "fixed coefficient search @0x63ac..0x6b7c",
+        "CxAudioConvertEqParams2Coeffs @0x2abc"
+      ],
+      "status": "emulated",
+      "caveat": "Core function only; JNI inverse truncation is separately documented. Host math imports, no hardware."
+    },
+    {
+      "name": "native-synopsys-additional-verification.json",
+      "observations": {
+        "engine": "Unicorn2.1.4 with ordinary host math imports",
+        "vectors": [
+          {
+            "sample_rate": 48000,
+            "frequency_hz": 2000,
+            "gain_db": -4,
+            "q": 0.75,
+            "filter": 0,
+            "bits": 16,
+            "native_coefficients": {
+              "B0": 15293,
+              "B1": -25942,
+              "B2": 11564,
+              "A0": 25943,
+              "A1": -10474
+            },
+            "equation_coefficients": {
+              "B0": 15293,
+              "B1": -25942,
+              "B2": 11564,
+              "A0": 25943,
+              "A1": -10474
+            },
+            "native_gain_exponent": 3,
+            "equation_gain_exponent": 3,
+            "candidate_mask": 10,
+            "exact_match": true,
+            "native_result": 0,
+            "raw_output_hex": "bd 3b 00 00 aa 9a ff ff 2c 2d 00 00 57 65 00 00 16 d7 ff ff 03 00 00 00"
+          },
+          {
+            "sample_rate": 48000,
+            "frequency_hz": 2000,
+            "gain_db": -4,
+            "q": 0.75,
+            "filter": 1,
+            "bits": 16,
+            "native_coefficients": {
+              "B0": 15731,
+              "B1": -26515,
+              "B2": 11524,
+              "A0": 26299,
+              "A1": -11088
+            },
+            "equation_coefficients": {
+              "B0": 15731,
+              "B1": -26515,
+              "B2": 11524,
+              "A0": 26299,
+              "A1": -11088
+            },
+            "native_gain_exponent": 3,
+            "equation_gain_exponent": 3,
+            "candidate_mask": 9,
+            "exact_match": true,
+            "native_result": 0,
+            "raw_output_hex": "73 3d 00 00 6d 98 ff ff 04 2d 00 00 bb 66 00 00 b0 d4 ff ff 03 00 00 00"
+          },
+          {
+            "sample_rate": 48000,
+            "frequency_hz": 2000,
+            "gain_db": -4,
+            "q": 0.75,
+            "filter": 2,
+            "bits": 16,
+            "native_coefficients": {
+              "B0": 10767,
+              "B1": -17283,
+              "B2": 7287,
+              "A0": 27616,
+              "A1": -12003
+            },
+            "equation_coefficients": {
+              "B0": 10767,
+              "B1": -17283,
+              "B2": 7287,
+              "A0": 27616,
+              "A1": -12003
+            },
+            "native_gain_exponent": 3,
+            "equation_gain_exponent": 3,
+            "candidate_mask": 21,
+            "exact_match": true,
+            "native_result": 0,
+            "raw_output_hex": "0f 2a 00 00 7d bc ff ff 77 1c 00 00 e0 6b 00 00 1d d1 ff ff 03 00 00 00"
+          },
+          {
+            "sample_rate": 48000,
+            "frequency_hz": 2000,
+            "gain_db": -4,
+            "q": 0.75,
+            "filter": 3,
+            "bits": 16,
+            "native_coefficients": {
+              "B0": 151,
+              "B1": 300,
+              "B2": 150,
+              "A0": 26993,
+              "A1": -11562
+            },
+            "equation_coefficients": {
+              "B0": 151,
+              "B1": 300,
+              "B2": 150,
+              "A0": 26993,
+              "A1": -11562
+            },
+            "native_gain_exponent": 3,
+            "equation_gain_exponent": 3,
+            "candidate_mask": 5,
+            "exact_match": true,
+            "native_result": 0,
+            "raw_output_hex": "97 00 00 00 2c 01 00 00 96 00 00 00 71 69 00 00 d6 d2 ff ff 03 00 00 00"
+          },
+          {
+            "sample_rate": 48000,
+            "frequency_hz": 2000,
+            "gain_db": -4,
+            "q": 0.75,
+            "filter": 4,
+            "bits": 16,
+            "native_coefficients": {
+              "B0": 8666,
+              "B1": -17332,
+              "B2": 8666,
+              "A0": 26994,
+              "A1": -11562
+            },
+            "equation_coefficients": {
+              "B0": 8666,
+              "B1": -17332,
+              "B2": 8666,
+              "A0": 26994,
+              "A1": -11562
+            },
+            "native_gain_exponent": 3,
+            "equation_gain_exponent": 3,
+            "candidate_mask": 8,
+            "exact_match": true,
+            "native_result": 0,
+            "raw_output_hex": "da 21 00 00 4c bc ff ff da 21 00 00 72 69 00 00 d6 d2 ff ff 03 00 00 00"
+          },
+          {
+            "sample_rate": 48000,
+            "frequency_hz": 2000,
+            "gain_db": -4,
+            "q": 0.75,
+            "filter": 0,
+            "bits": 24,
+            "native_coefficients": {
+              "B0": 3915129,
+              "B1": -6641359,
+              "B2": 2960512,
+              "A0": 6641360,
+              "A1": -2681338
+            },
+            "equation_coefficients": {
+              "B0": 3915129,
+              "B1": -6641359,
+              "B2": 2960512,
+              "A0": 6641360,
+              "A1": -2681338
+            },
+            "native_gain_exponent": 3,
+            "equation_gain_exponent": 3,
+            "candidate_mask": 8,
+            "exact_match": true,
+            "native_result": 0,
+            "raw_output_hex": "79 bd 3b 00 31 a9 9a ff 80 2c 2d 00 d0 56 65 00 06 16 d7 ff 03 00 00 00"
+          },
+          {
+            "sample_rate": 48000,
+            "frequency_hz": 2000,
+            "gain_db": -4,
+            "q": 0.75,
+            "filter": 1,
+            "bits": 24,
+            "native_coefficients": {
+              "B0": 4027187,
+              "B1": -6788056,
+              "B2": 2950389,
+              "A0": 6732631,
+              "A1": -2838696
+            },
+            "equation_coefficients": {
+              "B0": 4027187,
+              "B1": -6788056,
+              "B2": 2950389,
+              "A0": 6732631,
+              "A1": -2838696
+            },
+            "native_gain_exponent": 3,
+            "equation_gain_exponent": 3,
+            "candidate_mask": 13,
+            "exact_match": true,
+            "native_result": 0,
+            "raw_output_hex": "33 73 3d 00 28 6c 98 ff f5 04 2d 00 57 bb 66 00 58 af d4 ff 03 00 00 00"
+          },
+          {
+            "sample_rate": 48000,
+            "frequency_hz": 2000,
+            "gain_db": -4,
+            "q": 0.75,
+            "filter": 2,
+            "bits": 24,
+            "native_coefficients": {
+              "B0": 2756246,
+              "B1": -4424283,
+              "B2": 1865422,
+              "A0": 7069741,
+              "A1": -3072822
+            },
+            "equation_coefficients": {
+              "B0": 2756246,
+              "B1": -4424283,
+              "B2": 1865422,
+              "A0": 7069741,
+              "A1": -3072822
+            },
+            "native_gain_exponent": 3,
+            "equation_gain_exponent": 3,
+            "candidate_mask": 9,
+            "exact_match": true,
+            "native_result": 0,
+            "raw_output_hex": "96 0e 2a 00 a5 7d bc ff ce 76 1c 00 2d e0 6b 00 ca 1c d1 ff 03 00 00 00"
+          },
+          {
+            "sample_rate": 48000,
+            "frequency_hz": 2000,
+            "gain_db": -4,
+            "q": 0.75,
+            "filter": 3,
+            "bits": 24,
+            "native_coefficients": {
+              "B0": 38452,
+              "B1": 76906,
+              "B2": 38452,
+              "A0": 6910410,
+              "A1": -2959878
+            },
+            "equation_coefficients": {
+              "B0": 38452,
+              "B1": 76906,
+              "B2": 38452,
+              "A0": 6910410,
+              "A1": -2959878
+            },
+            "native_gain_exponent": 3,
+            "equation_gain_exponent": 3,
+            "candidate_mask": 8,
+            "exact_match": true,
+            "native_result": 0,
+            "raw_output_hex": "34 96 00 00 6a 2c 01 00 34 96 00 00 ca 71 69 00 fa d5 d2 ff 03 00 00 00"
+          },
+          {
+            "sample_rate": 48000,
+            "frequency_hz": 2000,
+            "gain_db": -4,
+            "q": 0.75,
+            "filter": 4,
+            "bits": 24,
+            "native_coefficients": {
+              "B0": 2218540,
+              "B1": -4437079,
+              "B2": 2218539,
+              "A0": 6910409,
+              "A1": -2959878
+            },
+            "equation_coefficients": {
+              "B0": 2218540,
+              "B1": -4437079,
+              "B2": 2218539,
+              "A0": 6910409,
+              "A1": -2959878
+            },
+            "native_gain_exponent": 3,
+            "equation_gain_exponent": 3,
+            "candidate_mask": 5,
+            "exact_match": true,
+            "native_result": 0,
+            "raw_output_hex": "2c da 21 00 a9 4b bc ff 2b da 21 00 c9 71 69 00 fa d5 d2 ff 03 00 00 00"
+          },
+          {
+            "sample_rate": 96000,
+            "frequency_hz": 18000,
+            "gain_db": 6,
+            "q": 1.25,
+            "filter": 0,
+            "bits": 16,
+            "native_coefficients": {
+              "B0": 20511,
+              "B1": -9366,
+              "B2": 3962,
+              "A0": 9366,
+              "A1": -8090
+            },
+            "equation_coefficients": {
+              "B0": 20511,
+              "B1": -9366,
+              "B2": 3962,
+              "A0": 9366,
+              "A1": -8090
+            },
+            "native_gain_exponent": 3,
+            "equation_gain_exponent": 3,
+            "candidate_mask": 0,
+            "exact_match": true,
+            "native_result": 0,
+            "raw_output_hex": "1f 50 00 00 6a db ff ff 7a 0f 00 00 96 24 00 00 66 e0 ff ff 03 00 00 00"
+          },
+          {
+            "sample_rate": 96000,
+            "frequency_hz": 18000,
+            "gain_db": 6,
+            "q": 1.25,
+            "filter": 1,
+            "bits": 16,
+            "native_coefficients": {
+              "B0": 21024,
+              "B1": -6854,
+              "B2": 9235,
+              "A0": 12692,
+              "A1": -8038
+            },
+            "equation_coefficients": {
+              "B0": 21024,
+              "B1": -6854,
+              "B2": 9235,
+              "A0": 12692,
+              "A1": -8038
+            },
+            "native_gain_exponent": 3,
+            "equation_gain_exponent": 3,
+            "candidate_mask": 2,
+            "exact_match": true,
+            "native_result": 0,
+            "raw_output_hex": "20 52 00 00 3a e5 ff ff 13 24 00 00 94 31 00 00 9a e0 ff ff 03 00 00 00"
+          },
+          {
+            "sample_rate": 96000,
+            "frequency_hz": 18000,
+            "gain_db": 6,
+            "q": 1.25,
+            "filter": 2,
+            "bits": 16,
+            "native_coefficients": {
+              "B0": 25475,
+              "B1": -19733,
+              "B2": 12498,
+              "A0": 5341,
+              "A1": -7197
+            },
+            "equation_coefficients": {
+              "B0": 25475,
+              "B1": -19733,
+              "B2": 12498,
+              "A0": 5341,
+              "A1": -7197
+            },
+            "native_gain_exponent": 3,
+            "equation_gain_exponent": 3,
+            "candidate_mask": 11,
+            "exact_match": true,
+            "native_result": 0,
+            "raw_output_hex": "83 63 00 00 eb b2 ff ff d2 30 00 00 dd 14 00 00 e3 e3 ff ff 03 00 00 00"
+          },
+          {
+            "sample_rate": 96000,
+            "frequency_hz": 18000,
+            "gain_db": 6,
+            "q": 1.25,
+            "filter": 3,
+            "bits": 16,
+            "native_coefficients": {
+              "B0": 14735,
+              "B1": 29470,
+              "B2": 14735,
+              "A0": 18312,
+              "A1": -15084
+            },
+            "equation_coefficients": {
+              "B0": 14735,
+              "B1": 29470,
+              "B2": 14735,
+              "A0": 18312,
+              "A1": -15084
+            },
+            "native_gain_exponent": 2,
+            "equation_gain_exponent": 2,
+            "candidate_mask": 29,
+            "exact_match": true,
+            "native_result": 0,
+            "raw_output_hex": "8f 39 00 00 1e 73 00 00 8f 39 00 00 88 47 00 00 14 c5 ff ff 02 00 00 00"
+          },
+          {
+            "sample_rate": 96000,
+            "frequency_hz": 18000,
+            "gain_db": 6,
+            "q": 1.25,
+            "filter": 4,
+            "bits": 16,
+            "native_coefficients": {
+              "B0": 8251,
+              "B1": -16502,
+              "B2": 8251,
+              "A0": 4578,
+              "A1": -3771
+            },
+            "equation_coefficients": {
+              "B0": 8251,
+              "B1": -16502,
+              "B2": 8251,
+              "A0": 4578,
+              "A1": -3771
+            },
+            "native_gain_exponent": 4,
+            "equation_gain_exponent": 4,
+            "candidate_mask": 21,
+            "exact_match": true,
+            "native_result": 0,
+            "raw_output_hex": "3b 20 00 00 8a bf ff ff 3b 20 00 00 e2 11 00 00 45 f1 ff ff 04 00 00 00"
+          },
+          {
+            "sample_rate": 96000,
+            "frequency_hz": 18000,
+            "gain_db": 6,
+            "q": 1.25,
+            "filter": 0,
+            "bits": 24,
+            "native_coefficients": {
+              "B0": 5250880,
+              "B1": -2397664,
+              "B2": 1014516,
+              "A0": 2397664,
+              "A1": -2071093
+            },
+            "equation_coefficients": {
+              "B0": 5250880,
+              "B1": -2397664,
+              "B2": 1014516,
+              "A0": 2397664,
+              "A1": -2071093
+            },
+            "native_gain_exponent": 3,
+            "equation_gain_exponent": 3,
+            "candidate_mask": 2,
+            "exact_match": true,
+            "native_result": 0,
+            "raw_output_hex": "40 1f 50 00 20 6a db ff f4 7a 0f 00 e0 95 24 00 cb 65 e0 ff 03 00 00 00"
+          },
+          {
+            "sample_rate": 96000,
+            "frequency_hz": 18000,
+            "gain_db": 6,
+            "q": 1.25,
+            "filter": 1,
+            "bits": 24,
+            "native_coefficients": {
+              "B0": 5382211,
+              "B1": -1754623,
+              "B2": 2364187,
+              "A0": 3249009,
+              "A1": -2057706
+            },
+            "equation_coefficients": {
+              "B0": 5382211,
+              "B1": -1754623,
+              "B2": 2364187,
+              "A0": 3249009,
+              "A1": -2057706
+            },
+            "native_gain_exponent": 3,
+            "equation_gain_exponent": 3,
+            "candidate_mask": 29,
+            "exact_match": true,
+            "native_result": 0,
+            "raw_output_hex": "43 20 52 00 01 3a e5 ff 1b 13 24 00 71 93 31 00 16 9a e0 ff 03 00 00 00"
+          },
+          {
+            "sample_rate": 96000,
+            "frequency_hz": 18000,
+            "gain_db": 6,
+            "q": 1.25,
+            "filter": 2,
+            "bits": 24,
+            "native_coefficients": {
+              "B0": 6521675,
+              "B1": -5051847,
+              "B2": 3199503,
+              "A0": 1367360,
+              "A1": -1842387
+            },
+            "equation_coefficients": {
+              "B0": 6521675,
+              "B1": -5051847,
+              "B2": 3199503,
+              "A0": 1367360,
+              "A1": -1842387
+            },
+            "native_gain_exponent": 3,
+            "equation_gain_exponent": 3,
+            "candidate_mask": 7,
+            "exact_match": true,
+            "native_result": 0,
+            "raw_output_hex": "4b 83 63 00 39 ea b2 ff 0f d2 30 00 40 dd 14 00 2d e3 e3 ff 03 00 00 00"
+          },
+          {
+            "sample_rate": 96000,
+            "frequency_hz": 18000,
+            "gain_db": 6,
+            "q": 1.25,
+            "filter": 3,
+            "bits": 24,
+            "native_coefficients": {
+              "B0": 3772153,
+              "B1": 7544307,
+              "B2": 3772154,
+              "A0": 4687930,
+              "A1": -3861543
+            },
+            "equation_coefficients": {
+              "B0": 3772153,
+              "B1": 7544307,
+              "B2": 3772154,
+              "A0": 4687930,
+              "A1": -3861543
+            },
+            "native_gain_exponent": 2,
+            "equation_gain_exponent": 2,
+            "candidate_mask": 18,
+            "exact_match": true,
+            "native_result": 0,
+            "raw_output_hex": "f9 8e 39 00 f3 1d 73 00 fa 8e 39 00 3a 88 47 00 d9 13 c5 ff 02 00 00 00"
+          },
+          {
+            "sample_rate": 96000,
+            "frequency_hz": 18000,
+            "gain_db": 6,
+            "q": 1.25,
+            "filter": 4,
+            "bits": 24,
+            "native_coefficients": {
+              "B0": 2112245,
+              "B1": -4224489,
+              "B2": 2112244,
+              "A0": 1171983,
+              "A1": -965386
+            },
+            "equation_coefficients": {
+              "B0": 2112245,
+              "B1": -4224489,
+              "B2": 2112244,
+              "A0": 1171983,
+              "A1": -965386
+            },
+            "native_gain_exponent": 4,
+            "equation_gain_exponent": 4,
+            "candidate_mask": 6,
+            "exact_match": true,
+            "native_result": 0,
+            "raw_output_hex": "f5 3a 20 00 17 8a bf ff f4 3a 20 00 0f e2 11 00 f6 44 f1 ff 04 00 00 00"
+          }
+        ]
+      },
+      "evidence": [
+        "CxAudioConvertEqParams2Coeffs @0x2abc; EqDesign @0x31b0; EqDesignFx @0x3510; search @0x63ac"
+      ],
+      "status": "emulated",
+      "caveat": "Core function only; JNI inverse truncation is separately documented. Host math imports, no hardware."
+    }
+  ]
+}

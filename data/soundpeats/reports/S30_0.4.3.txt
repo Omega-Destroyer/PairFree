@@ -1,0 +1,51 @@
+Bluetooth name:  SOUNDPEATS Aura Nebula
+Firmware:        S30_20261015_V0.4.3
+Firmware code:   S30
+App:             PairFree 0.31.0 (SPP)
+OS:              Android 17 (API 37)
+Captured:        2026-12-24 01:55 UTC
+
+The app asked the earbuds every read it knows. Each line is the feature,
+its command, the decoded reply and the raw bytes. "no reply" means the
+firmware does not support that read.
+
+firmware_version     0309  'S30_20261015_V0.4.3'                    raw=00 53 33 30 5f 32 30 32 36 31 30 31 35 5f 56 30 2e 34 2e 33
+battery_left         0306  100                                      raw=00 64
+battery_right        0307  100                                      raw=00 64
+battery_case         0323  78                                       raw=00 4e
+anc_mode             0310  2                                        raw=00 02
+anc_level            0324  0x11*, 0x12, 0x13, 0x14, 0x16 (* = active) raw=00 11 01 12 00 13 00 14 00 16 00
+transparency_level   034C  0x01, 0x02* (* = active)                 raw=00 01 00 02 01
+anc_env_adaptive     0364  no reply
+game_mode            030E  0                                        raw=00 00
+multipoint           0314  0                                        raw=00 00
+ldac                 0338  1                                        raw=00 01
+le_audio             0335  1                                        raw=00 01
+in_ear_detection     030C  no reply
+touch_disabled       0312  0                                        raw=00 00
+custom_keys          03AA  tap L -> vol-, tap R -> vol+, double L -> play/pause, double R -> play/pause, triple L -> prev, triple R -> next, hold L -> ANC, hold R -> assistant raw=00 01 02 02 01 03 03 04 03 05 05 06 06 07 07 08 08
+prompt_volume        0319  30                                       raw=00 1e
+auto_shutdown        036E  0                                        raw=00 00
+voice_language       0321  0                                        raw=00 00
+dynamic_eq           0331  no reply
+dynamic_bass         033C  no reply
+movie_mode           0327  no reply
+spatial_audio        0357  no reply
+panoramic_sound      0329  no reply
+dolby                0348  no reply
+adaptive_volume      0346  no reply
+personal_volume      0340  no reply
+ear_volume_left      0342  no reply
+ear_volume_right     0343  no reply
+light_effect         030A  no reply
+privacy_mode         036B  no reply
+fall_detection       0355  no reply
+water_drain          0350  0                                        raw=00 00
+reset_state          0367  no reply
+find_left            034A  0                                        raw=00 00
+find_right           034B  0                                        raw=00 00
+earbud_color         0326  0                                        raw=00 00
+hearing_protection   034E  no reply
+volume_balance       0375  no reply
+phone_codec          0377  4                                        raw=00 04
+gaia_features        0001  00 01 05 06 07 08 0c 0d

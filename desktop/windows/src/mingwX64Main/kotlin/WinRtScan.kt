@@ -2,11 +2,15 @@
 
 package io.github.omegadestroyer.pairfree.windows
 
+import io.github.omegadestroyer.pairfree.brands.TozoSighting
 import io.github.omegadestroyer.pairfree.brands.LeTarget
 import io.github.omegadestroyer.pairfree.brands.QcyFound
+import io.github.omegadestroyer.pairfree.protocol.boat.BoatCaseAdvert
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblAdvert
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblModel
+import io.github.omegadestroyer.pairfree.protocol.jbl.JblScan
 import io.github.omegadestroyer.pairfree.protocol.qcy.QcyAdvert
+import io.github.omegadestroyer.pairfree.protocol.tozo.TozoAdvert
 import kotlinx.cinterop.ByteVar
 import kotlinx.cinterop.CFunction
 import kotlinx.cinterop.COpaquePointerVar
@@ -133,27 +137,22 @@ internal object LeScan {
 
     private const val SCAN_MS = 10_000L
     private const val HARMAN_SERVICE = "fddf"
-    private const val SAME_ADDRESS = 3
-    private const val ADDRESS_CRC = 2
 
     /** The LE side of paired JBL earbuds, when they do not answer over LE on their classic address (docs/jbl/PROTOCOL.md section 3). */
     suspend fun findJbl(model: JblModel, address: String, hostName: String?, log: (String) -> Unit): LeTarget? {
-        var sure: String? = null
-        val byName = mutableMapOf<String, String>()
+        val picker = JblScan(model, address, hostName)
+        var found: String? = null
         log("scanning for ${model.name}")
         scan(SCAN_MS, log) { a ->
             val data = a.manufacturer[JblAdvert.COMPANY] ?: a.serviceData[HARMAN_SERVICE] ?: return@scan false
-            val score = if (a.address.equals(address, ignoreCase = true) && JblAdvert.pid(data)?.let { it in model.pids } == true) SAME_ADDRESS
-            else JblAdvert.score(data, model, address, hostName)
-            when {
-                score >= ADDRESS_CRC -> { sure = a.address; true }
-                score > 0 -> { byName[a.address] = a.address; false }
-                else -> false
+            if (picker.offer(data, a.address)) {
+                found = a.address
+                true
+            } else {
+                false
             }
         }
-        // Only the computer's name matched: take it when exactly one device did, never a guess between several.
-        val found = sure ?: byName.values.singleOrNull()
-        log("scan found ${if (found == null) "nothing" else "the earbuds"}")
+        log("scan found ${if (found == null) "nothing" else "the earbuds"} (${picker.seen} Harman adverts seen, ${picker.ours} with this model's product id)")
         return found?.let { WinLeTarget(it) }
     }
 
@@ -181,6 +180,66 @@ internal object LeScan {
             else "scan found vendor id ${result.advert.vendorId}, ${if (result.advert.hasBattery) "with" else "without"} batteries (${senders.size} sender${if (senders.size == 1) "" else "s"} of its adverts)",
         )
         return result
+    }
+
+    /**
+     * The product mark of paired TOZO earbuds from their advert (docs/tozo/PROTOCOL.md section 2): the advert that carries the paired address. Earbuds that are
+     * connected may not advertise, so the scan can end with nothing, as on Android; the session then works from the earbuds' answers.
+     */
+    suspend fun findTozoAdvert(address: String, log: (String) -> Unit): TozoSighting? {
+        var mark: String? = null
+        var sender: String? = null
+        var heard = 0
+        scan(SCAN_MS, log) { a ->
+            for ((company, data) in a.manufacturer) {
+                val advert = TozoAdvert.fromManufacturer(company, data) ?: continue
+                heard++
+                if (advert.address.equals(address, ignoreCase = true)) {
+                    mark = advert.mark
+                    sender = a.address
+                    return@scan true
+                }
+            }
+            false
+        }
+        log(if (mark == null) "scan heard $heard TOZO adverts, none of this pair" else "scan read the product mark of this pair's advert")
+        return mark?.let { TozoSighting(it, WinLeTarget(sender!!)) }
+    }
+
+    /**
+     * The smart charging case of TOZO earbuds whose id byte is [id] (a batch of 09 to 0C; docs/tozo/PROTOCOL.md section 11): the first such advert heard. The scanner here
+     * does not give the signal strength, so with two cases about it is the first to be heard, and the case's own answer about its earbuds then settles whose it is.
+     */
+    suspend fun findTozoCase(id: String, log: (String) -> Unit): LeTarget? {
+        var found: String? = null
+        scan(SCAN_MS, log) { a ->
+            for ((company, data) in a.manufacturer) {
+                val advert = TozoAdvert.fromManufacturer(company, data) ?: continue
+                if (advert.id.equals(id, ignoreCase = true) && advert.batch.toIntOrNull(16) in 9..12) {
+                    found = a.address
+                    return@scan true
+                }
+            }
+            false
+        }
+        log(if (found == null) "scan heard no charging case of id $id" else "scan found a charging case of id $id")
+        return found?.let { WinLeTarget(it) }
+    }
+
+    /** The charging case that names the earbuds at [address] (docs/boat/PROTOCOL.md section 10). */
+    suspend fun findBoatCase(address: String, log: (String) -> Unit): LeTarget? {
+        var found: String? = null
+        scan(SCAN_MS, log) { a ->
+            for ((company, data) in a.manufacturer) {
+                if (BoatCaseAdvert.earbuds(company, data).equals(address, ignoreCase = true)) {
+                    found = a.address
+                    return@scan true
+                }
+            }
+            false
+        }
+        log(if (found == null) "scan heard no charging case of these earbuds" else "scan found the charging case")
+        return found?.let { WinLeTarget(it) }
     }
 
     private val SENNHEISER_SERVICES = setOf("0000fdce-0000-1000-8000-00805f9b34fb", "0000fcfe-0000-1000-8000-00805f9b34fb", "63331337-23c1-11e5-b696-feff819cdc9f")

@@ -25,14 +25,23 @@ import io.github.omegadestroyer.pairfree.protocol.qcy.QcyTalk
 import io.github.omegadestroyer.pairfree.protocol.qcy.QcyWire
 import io.github.omegadestroyer.pairfree.protocol.widget.NoiseChoice
 import io.github.omegadestroyer.pairfree.protocol.widget.Sub
+import io.github.omegadestroyer.pairfree.protocol.qcy.QcyAdvertRule
 import kotlinx.io.IOException
 
 /** QCY (docs/qcy/PROTOCOL.md), and SOUNDPEATS' QCY-built models, which come here from [SoundpeatsSpec] with `soldAs`. */
 object QcySpec : BrandSpec(Brand.QCY) {
-    override val officialApp = "QCY"
+    override val officialApp = "QCY"
+
+    override val rows get() = io.github.omegadestroyer.pairfree.rows.QcyRows.data
+
+    override val rowFormat get() = QcyRowFormat
+
 
     /** QCY's earbuds are always found by a scan (docs/qcy/PROTOCOL.md section 2). */
     override val needsScan: Boolean get() = true
+
+    /** A renamed pair is placed by the advert that carries its address (docs/DESIGN.md, Finding the earbuds). */
+    override val placeByAdvert get() = QcyAdvertRule
 
     override fun eqNote(device: Paired): EqNote = EqNote.QCY
 
@@ -64,7 +73,8 @@ object QcySpec : BrandSpec(Brand.QCY) {
             transport.findQcy(company, device.address, env.linkLog) ?: throw NotFound()
         }
         driver.found = found
-        val jieli = QcyModels.of(found.advert.vendorId)?.protocol.let { it == QcyProtocol.JIELI || it == QcyProtocol.JIELI_CUSTOM }
+        // A model the table lacks is told as QCY's app tells it, by the vendor id (QcyModels.protocolOf): the C50i that advertises 0x9073 is JieLi's (issue #131).
+        val jieli = QcyModels.protocolOf(found.advert.vendorId).let { it == QcyProtocol.JIELI || it == QcyProtocol.JIELI_CUSTOM }
         val service = if (jieli) JieliWire.SERVICE else QcyWire.SERVICE
         env.note("LE (GATT) service $service")
         return try {

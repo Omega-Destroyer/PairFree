@@ -57,6 +57,13 @@ public data class NothingConfig(
     val callTransparency: Boolean = false,
     /** The model has the advanced equalizer (`advancedEq`; `F04F` writes the mode, `C04C` reads it). */
     val advancedEq: Boolean = false,
+    /** The model has sound leakage protection (`supportLeakageProtection`; the scenario mode, `F075` writes, `C071` reads). */
+    val leakageProtection: Boolean = false,
+    /**
+     * The spatial audio modes beyond on and off that Nothing X's card offers (`concert` and `movie`: bits 8 and 16 of the table's `spatialAudio`,
+     * read in `EarSpatialAudioCard.initSpatialList` of 3.10.5; `F052` writes the mode as its first byte, 2 and 3).
+     */
+    val spatialModes: List<String> = emptyList(),
 ) {
     /**
      * True when [firmware] is in this range. Nothing X's ranges name the last two fields ("*.*.1.74"),

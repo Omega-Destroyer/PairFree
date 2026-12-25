@@ -13,7 +13,9 @@ import kotlin.math.floor
  * ends it, as the SDK's manager does.
  *
  * The AB155x keeps JBL's presets on the earbuds and picks them by group; a curve of the user's own goes to custom slot
- * 2 (category 103). The other chips take every curve, presets too, into custom slot 0.
+ * 2 (category 103). The other chips take every curve, presets too, into custom slot 0. [CUSTOM] is the older
+ * EQSettings entry's category for a curve of the user's own; the models written through EQSettings2 (see
+ * [UiFields]) pass 230 (EQSettings2.CUSTOMIZED_EQ) and payload id -1 instead.
  */
 internal class JblAirohaEq private constructor(
     private val chip: RaceChip,
@@ -105,13 +107,14 @@ internal class JblAirohaEq private constructor(
     val sent: MutableSet<RacePacket> = mutableSetOf()
 
     /** What [readBack] found the earbuds hold: the category of the running group and, for a custom one, its enabled bands. */
-    internal class Held(val category: Int, val custom: Boolean, val bands: List<JblEqBand>)
+    internal class Held(val category: Int, val custom: Boolean, val bands: List<JblEqBand>, val masterDb: Float = 0f)
 
     /** Set by a [readBack] once its steps have been answered. */
     var held: Held? = null
         private set
 
     private var reading = false
+    private var readsExt = false
     private var runningIndex = 0
 
     /** True once every step has been answered. */
@@ -350,6 +353,13 @@ internal class JblAirohaEq private constructor(
                         at += 18
                     }
                     held = Held(r.category, true, out)
+                    // The extra data (PeqStageLoadUiExtData, EF10 plus the slot): the category the curve was written under (a preset on the chips that keep every curve in slot 0),
+                    // the payload id, the sample rate, the band count and the master gain in hundredths of a dB.
+                    if (readsExt) steps += Step(false, { nvRead(JblRace.PEQ_UI_EXT + r.offset) }) { e ->
+                        val x = e.data
+                        if (x.size >= UI_EXT_SIZE) held = Held(i32(x, 0), true, out, i32(x, UI_EXT_GAIN_AT) / 100f)
+                        true
+                    }
                     true
                 }
             }
@@ -378,7 +388,9 @@ internal class JblAirohaEq private constructor(
         val answer = if (step.relay) {
             relayAnswer(p) ?: return false
         } else {
-            if (p.type != JblRace.TYPE_RESPONSE || p.id != pendingId) return false
+            // PeqStage.handleRespOrInd takes any frame that carries the step's id (the earbuds answer some steps with an
+            // indication), as the gesture and assistant flows here already do.
+            if (p.type == JblRace.TYPE_COMMAND || p.type == JblRace.TYPE_COMMAND_NO_RESPONSE || p.id != pendingId) return false
             p
         }
         waiting = null
@@ -438,9 +450,14 @@ internal class JblAirohaEq private constructor(
 
     companion object {
         private const val UI_BANDS = 10
+        private const val UI_EXT_SIZE = 18
+        private const val UI_EXT_GAIN_AT = 14
         private const val CUSTOM_FIRST = 101
 
-        /** The custom category JBL's app writes a curve of the user's own under on Airoha (EqCatIndex.CUSTOM_EQ). */
+        /**
+         * The custom category of JBL's older Airoha entry (EqCatIndex.CUSTOM_EQ, the EQSettings path). JBL's app writes
+         * EQSettings2's CUSTOMIZED_EQ, 230, on the models whose control class calls G1; see [JblEqSpec.eqSettings2].
+         */
         const val CUSTOM = 103
 
         private const val RATE_441 = 1
@@ -456,10 +473,11 @@ internal class JblAirohaEq private constructor(
         /** The read of what the earbuds hold, for [chip]; see [planRead]. */
         fun readBack(
             chip: RaceChip, earbuds: Boolean, nvdmVersion: Int?, library: AirohaPeq.Library = AirohaPeq.Library.SERIALIZE,
-            strictReadPaths: Boolean = false,
+            strictReadPaths: Boolean = false, readExt: Boolean = false,
         ): JblAirohaEq {
             val w = JblAirohaEq(chip, earbuds, nvdmVersion, 0, emptyList(), 0f, library, false, strictReadPaths = strictReadPaths)
             w.reading = true
+            w.readsExt = readExt
             w.planRead()
             return w
         }

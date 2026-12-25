@@ -3,9 +3,8 @@
 This records the design decisions made so far. It covers the Android app first.
 iOS and Windows follow the same structure.
 
-Mockups for every screen live on a private design canvas held by the
-project owner. Before the repository goes public, export screenshots into
-`docs/design/` so this document stands on its own.
+Screenshots of the built app are in `docs/screenshots/`, and the looks are
+described below and in [LOOKS.md](LOOKS.md).
 
 ## Requirements
 
@@ -40,13 +39,12 @@ These came from the owner and are not up for trade.
 - The protocol code sits in its own module with no Android dependencies, so iOS can
   reuse it through Kotlin Multiplatform or reimplement it against
   `data/soundpeats/test_vectors.json`.
-- Permissions: `BLUETOOTH_CONNECT`. Add `POST_NOTIFICATIONS`, and what the companion
+- Permissions: `BLUETOOTH_CONNECT`, and the old `BLUETOOTH` (a normal permission, no prompt; an MIUI phone on Android 12 refused the serial channel without it, issue #469). Add `POST_NOTIFICATIONS`, and what the companion
   device setup and the background connection need, when the notification ships. And for JBL
   alone, `BLUETOOTH_SCAN` with `neverForLocation` (owner, 2026-10-15): most JBL models take
   their settings over Bluetooth LE, and when their LE side does not answer on the paired
   address, the only way to find it is its advert (`docs/jbl/PROTOCOL.md` section 3). It is
-  asked for only when the user opens a JBL model (and, since the owner's 2026-11-15 answer that Bluetooth LE may be used for any vendor whenever its app needs it, a Sennheiser model that Smart Control opens only over LE), the scan lasts at most 10 s and keeps
-  nothing, and connecting goes ahead without it where the direct way works. The owner allowed the
+  asked for only when the user opens a JBL model (and, since the owner's 2026-11-15 answer that Bluetooth LE may be used for any vendor whenever its app needs it, a Sennheiser model that Smart Control opens only over LE), the scan lasts at most 10 s, and connecting goes ahead without it where the direct way works. The LE address a scan finds is kept in the app's settings, for 10 minutes when it is random and 30 days when it is public, so a reconnect can skip the scan; only that address is kept, and it never goes in a connection report. JBL, Sennheiser, Baseus, Moondrop and Skullcandy's Qualcomm models use that memory. The owner allowed the
   same for QCY on 2026-10-18 ("still related to a Bluetooth permission"): QCY's earbuds are
   controlled over Bluetooth LE, and their advert names both the model and the LE side to connect to
   (`docs/qcy/PROTOCOL.md` section 2); SOUNDPEATS' QCY-built Capsule3 Pro and Pro+ are found the same way
@@ -228,6 +226,8 @@ whatever the connected model needs. The labels above are the official app's
 generic custom layout. The H3's is 50, 160, 350, 800, 1.6k, 2.8k, 4.6k, 8k, 12k and
 17k, from -6 to +6 dB in whole dB.
 
+Gain range (owner, 2026-12-23, after a report that SOUNDPEATS Engine 4 can use 12 dB): each brand offers the range its vendor's app offers, per model, not one number for all. The range may be asymmetric (`BandEq.eqLowestDb` and `eqHighestDb`, `EqLayout.userMinDb` and `userMaxDb`): Dell -6 to +4, Cambridge Audio -9 to +3, Moondrop earbuds -12 to +3. The audit is `eq-range-vendor-apps` in `data/completeness.json`; SOUNDPEATS' own apps allow only -6 to +6 on every model. Per product: Moondrop's catalogue entries with a gain range (`eq_min_db`, `eq_max_db` in `data/moondrop/commands.json`) override the route's default; Jabra's bands each have their own maximum (`EqLayout.bandLimitsDb`, the screen's range is the largest and each band is held to its own). Beyond the apps by the owner's choice (2026-12-24): SOUNDPEATS models whose own presets reach 12 dB offer 12, and Soundcore's A3909 family keeps 12 where its app offers 6.
+
 Gain steps (owner, 2026-11-13): the gains are in dB and move in the step the earbuds' wire takes, which the brand's `BandEq` states
 (`eqGainStepDb`): half a dB for SOUNDPEATS (the layout's frames carry hundredths of a dB), Soundcore models whose values are tenths of a dB,
 Nothing and CMF (the filters' gains are floats), the Pixel Buds (Google's own sliders move in halves) and Melomania Connect (tenths of a dB on
@@ -244,13 +244,16 @@ change both (`BandEq.eqTuning`, `eqTunedFrames`; `protocol/EqTuning.kt`):
 | EarFun | every model with an equalizer | 0.1 to 10 | |
 | 1MORE | models with a custom curve | 0.1 to 10 | the earbuds report where their bands are |
 | JBL | the A2, protocol 4, Realtek and Airoha writes | 0.1 to 10; whole numbers from 1 on the plain A2 write | the earbuds report their bands; JBL's calibration is worked out from the moved curve |
-| Soundcore | the parametric `03 8A` models | 0.1 to 10 | |
 | Baseus | the filter-row models and the Bowie MH1 | 0.1 to 10 | |
+| TOZO | the products with the senior equalizer (unified protocol, not Airoha chips) | none: the frequency only, over the app's 91-value grid from 20 Hz to 12.8 kHz | the app has no Q control for this curve, so the Q byte the earbuds report goes back as it came (`EqTuning.qFixed`) |
 | Skullcandy | the Airoha models | 0.1 to 10 | the curve is read back with its bands |
 | Skullcandy | the BES models | 0.1 to 5.4 (Q is one byte) | defaults are the app's five bands at Q 0.91 |
 | Skullcandy | Bragi's parametric equalizer, where it has five bands | 0.1 to 10 | the same defaults |
 | QCY | the models whose control panel gives a Q and that answer for their parametric equalizer | 0.1 to 10 | defaults are the panel's frequencies and Q |
 | Dell | every product with an equalizer | 0.1 to 10 | Airoha stored settings, as the vendor app writes them; defaults are its five bands at Q 1 |
+| Jabra | the models on the Gnp channel (`13/7D`; the older Qualcomm GAIA models write gains only) | 0.25 to 8 (its device definitions) | defaults are the bands the earbuds first reported (see below) |
+| Moondrop | the earbuds with the GAIA equalizer (feature 5), Airoha ones included | 0.1 to 10 | defaults are the bands the earbuds first reported; the filter byte stays as reported |
+| Sennheiser | the IE 80S BT's five filters (Gaia v2) | 0.25 to 8 | defaults are the app's own: filters at 32, 125, 500, 2000 and 8000 Hz, Q 0.707; only moved bands are written again |
 | Fairphone | Fairbuds 2 and XL | 0.1 to 10 | defaults are the Fairbuds app's five bands (Q 1 on the Fairbuds 2, 0.7 on the XL); the original Fairbuds fix the frequencies |
 
 On Airoha's chips (JBL and Skullcandy) the curve is kept in the earbuds' stored settings. PairFree writes the same keys, in the same layout, as the
@@ -260,7 +263,12 @@ the screen allows.
 **Defaults are the vendor app's flat curve, never what the earbuds report** (owner, 2026-11-29): what they report may be the user's own earlier
 change. Where the earbuds keep whatever bands they were last given (QCY, Skullcandy's BES and Bragi models; `BandEq.eqWritesBands`), every curve is
 written with all of them, preset curves included. Jabra's app has no flat curve of its own (it writes back whatever the earbuds report, and its device
-definitions give only ranges: 20 Hz to 20 kHz, Q 0.25 to 8), so Jabra's bands stay fixed.
+definitions give only ranges: 20 Hz to 20 kHz, Q 0.25 to 8), and neither has Moondrop's: owner, 2026-12-20, "anywhere the buds supported a Q value, ensure that the
+parametric EQ can be used", so for those two the defaults are the bands the earbuds first reported on the connection (a later report does not replace them), and the
+earbuds are written with all bands.
+
+Soundcore's parametric `03 8A` write carries a frequency and a Q per filter, and every model with it except the Space 2 Pro may be tuned: the Soundcore app's own custom curve is always its eight bands (100 Hz to 12.8 kHz, Q 0.7; `CmmBtCmdService.j5`), but a Liberty 5 Pro's owner used the tuning before 0.24.2 (issue #342). A tone test on the Space 2 Pro (issue #276) showed those headphones keep the app's frequencies and take only the gains, so the Space 2 Pro (`SoundcoreNormalizedBandEq.FIXED_BANDS`) stays fixed; the Pro Max, the same line but untested, is tuned until a report says otherwise (owner, 2026-12-17: a model that a user reports as ignoring it is added to `FIXED_BANDS` one at a time). Every other Soundcore equalizer sends gains at the earbuds' own fixed bands.
+
 
 - A frequency stays between 20 Hz and 20 kHz and between the neighbouring bands, so the bands keep their order. It is typed into a box under the gain.
 - Q has a slider spaced by ratio, minus and plus buttons, an information button saying what Q does, and a line saying from where to where the band
@@ -273,8 +281,10 @@ definitions give only ranges: 20 Hz to 20 kHz, Q 0.25 to 8), so Jabra's bands st
 Not offered, and why:
 
 - JBL's older `41` writes: the app sends the user's curve as a graphic equalizer.
-- Jabra (no defaults in the app, see above; its older GAIA models write gains only), Cambridge (gains only), Huawei, OnePlus (no Q), Sony, Samsung, Pixel, Sennheiser, Bose, QCY's models
-  without a parametric equalizer and Soundcore's other models (gains only).
+- Jabra's older GAIA models, Cambridge, KZ, Beyerdynamic, Yandex, Huawei, Xiaomi (frequency and gain only), OnePlus (no Q), Sony, Samsung, Pixel, Bose, the other
+  Sennheiser products (their shelves are calculated), Teufel (a pad of three bands), QCY's models without a parametric equalizer and Soundcore's other models:
+  their writes carry gains only, or a calculated shape (checked 2026-12-20 in each session's EQ write). Moondrop's USB products (the SPV and Jiu protocols carry
+  frequency and Q) have no Android route, so the Sound tab never reaches them.
 
 The gains on screen are the user's, on top of the model's base curve, the way the
 official app does it, so 0 dB on every band is the earbuds' own tuning (the Stock
@@ -352,15 +362,27 @@ cycles through (at least one stays on), and Reset gestures, each only where the 
 - Maintenance: copy device report, record the EQ from PeatsAudio, factory reset.
 
 Copy device report puts the same information as `tools/probe.py` on the clipboard,
-so anyone can contribute a new model from their phone. Factory reset asks for
-confirmation every time. A device report's Bluetooth name keeps the model's part and masks the owner's
-(`ReportPrivacy`): "Tyler's Pixel Buds Pro" becomes "XXX's Pixel Buds Pro".
+so anyone can contribute a new model from their phone. It offers three versions: the report
+alone, the report with the connection steps, or that with when each message was sent or received.
+The log behind the last two keeps a message as its direction and time and never its contents
+(`ConnectionLog`): a log line cannot tell a private message, a firmware message or an unasked
+reply naming other devices from an ordinary one, so the rules of the report itself (a whole
+message only when it answers something PairFree reads or writes) hold at every level; addresses
+in it are masked and long hex runs withheld. Factory reset asks for confirmation every time. A device report's
+Bluetooth name keeps the model's part and masks the owner's (`ReportPrivacy`): "Tyler's Pixel
+Buds Pro" becomes "XXX's Pixel Buds Pro".
 
 When the controls cannot be reached, for any brand, the message on the connect screen has a Copy
 connection report button (GitHub issue #3): which channel PairFree tried and how each try ended
 (the exception and how long it took), the device's type, pairing state and cached services, and the
 phone's make, Android version and build. Release builds log nothing, so this is the only way to see why
 a connection failed. Addresses keep only their first three bytes, and no serial number is read.
+
+A paired device that is not in the list at all has no connection to report, so the connect screen has a Missing your earbuds? button (issues
+#95 and #103): the user picks one of the paired devices that are not listed, and what Android says about it is copied (`UnlistedReport`): its
+own Bluetooth name with the owner's part masked, the first three bytes of its address, class, type, cached services, why PairFree left it out,
+and the phone, and what the scan for renamed earbuds saw (below, Finding the earbuds). Nothing is sent to the device. Screens call a device by the name the user gave it in Android (`Paired.shownName`); every
+report and the identification use the device's own.
 
 ### Settings only one brand has
 
@@ -526,11 +548,47 @@ PairFree decides the **brand** of each paired audio device first, then lets that
    offer them.
 3. Else a whole word of the name that names one brand (`brand_words`: "JBL", "Galaxy", "soundcore", ...).
 4. Else the name is exactly one brand's model name (Sony's, whose names hold no brand word, as Sony matches them).
+5. Else a brand word that is also a person's name (`weak_brands`: "Walker's"), so that "Walker's AirPods" stays Apple's.
+
+One exception to step 2: EPOS' headsets open the same serial service as Sennheiser's Nautilus headphones (EPOS was Sennheiser's headset line), so a name of EPOS' (a model of its app, or the word EPOS) decides over that service, and "C20" or "C50" alone, which name no maker, are EPOS' only with it.
 
 Two brands claiming a device leave it out rather than guess. The **model** comes from the earbuds once
 connected wherever their protocol reports one (product ids, model ids, firmware codes); the name only gives the
 first guess. `names` in `data/identify.json` is the test corpus, and every detection bug gets an entry there;
 `IdentifyTest` also checks that every model name in each brand's table comes out as that brand.
+
+Android's device class is a last, coarse filter (`BrandSpec.listedForClass`), the same for every brand (owner, 2026-12-08, after seven earbuds
+were dropped one issue at a time): audio/video, and a missing, uncategorised (0x1F00) or miscellaneous (0x0000) class, which Android gives many
+earbuds, are listed; phones, computers, wearables (a Galaxy Fit3 is 0x0704) and peripherals are not. A non-earbud product that Android files as
+uncategorised goes in `not_ours`.
+
+**Renamed earbuds (owner, 2026-12-15, issue #393: a QCY T13 ANC 2 called "French Quack", whose services were only the standard ones and
+Airoha's serial alternative).** The name and the services can say nothing, because the user renamed the earbuds, or the vendor's app did. Where the
+vendor's own app does not find its earbuds by name or service but by their Bluetooth LE adverts, PairFree may do the same, for any device that
+supports renaming. It is one mechanism, driven by data in the brand's own file: `BrandSpec.placeByAdvert` gives an `AdvertRule` (the company
+id the adverts carry, "does this advert carry the paired address", "which model does it name"), and `AdvertPlacer` in the protocol module does
+the matching, with no Bluetooth in it. It never runs by itself: on the connect screen, under Missing your earbuds?, the button **Find renamed earbuds by
+scanning** asks for `BLUETOOTH_SCAN` at that moment (declared `neverForLocation`; never at start-up), scans for about 10 s (`AdvertScanner`, stops
+early once every unlisted device is placed), and matches each advert to the paired devices that no brand claimed. A device placed is stored per address
+(`placed_by_advert` in the settings), listed from then on without a scan, and shown under the name the user gave it; its own name is replaced by the
+model's name, which is what the brand's code reads, and a device that Identify recognises later is no longer looked up. Two models for one address
+place nothing. The device report of an unlisted device has a `Scan:` line with counts, sizes and company ids only (never an address, and the
+bytes of an advert whose model is unknown only as their first four), so "no adverts" and "adverts of another address" can be told apart.
+Which brands' apps place by advert (read 2026-12-15, evidence in each brand's PROTOCOL):
+
+| Brand | By advert | How |
+|-------|-----------|-----|
+| QCY | built | company id `0x521C`; the paired classic address inside the advert (bytes 11-16, or the other earbud's 18-23); the model from the vendor id (docs/qcy/PROTOCOL.md section 2, QCY 4.0.7) |
+| JBL | built | Harman's company id `0x0ECB`; a product id of a known JBL model and the CRC of the paired classic address (the app's own comparison, docs/jbl/PROTOCOL.md section 3); a phone's name CRC is never taken, and the 16-bit CRC needs the known product id beside it |
+| EarFun | built | the app scans every advert and searches its bytes for the paired classic address; the product id after it picks the model (docs/earfun/PROTOCOL.md section 2, EarFun Audio 20.1.61). The rule reads the whole record, so the scan is not narrowed to a company id (`AdvertRule.raw`). Only the product ids the app's code gives as plain numbers are in the data |
+| SOUNDPEATS (Capsule3 Pro, QCY-built) | not built | the same QCY advert under SOUNDPEATS' company id; the brand is SOUNDPEATS' with QCY's protocol, and its name carries "SOUNDPEATS", so it needs no placing; add a rule if a renamed one is reported |
+| Yandex | no | the app scans company id `0x0905` for the device type, but the advert does not carry the classic address (docs/yandex/PROTOCOL.md section 2); its state service on the classic radio already identifies it |
+| Sennheiser | no | Smart Control Plus identifies a product from Sonova's advertisement data, which holds no classic address that was read; Sennheiser's serial services identify the classic ones |
+| Skullcandy, Moondrop, Baseus, Sony, others | no | the apps match by name or by service; their LE scans look for the model name (`findNamedLe`), not for a paired address |
+
+Windows and Linux: not built. Their LE layers (`windows` module's Windows Runtime LE, `desktop/linux` BlueZ) connect to GATT devices and subscribe;
+neither has an advert scan in the shared `Transport`, and the desktop apps list paired devices by the system's own names. A rule is plain
+protocol code, so a desktop scan only needs to feed `AdvertPlacer` adverts; it waits for a report from a desktop user with a renamed pair.
 
 ## Outside the app
 
@@ -583,9 +641,22 @@ first guess. `names` in `data/identify.json` is the test corpus, and every detec
 - While it shows, the official app cannot connect; the recording steps say to choose None
   first.
 
-Planned, not yet designed:
+### Quick settings tile (2026-12-05)
 
-- A quick settings tile that cycles the noise mode.
+A tile in Android's Quick Settings cycles the connected earbuds' noise mode, as the status
+notification's noise button does. It shows **Noise: off**, **Noise: cancelling** or **Noise:
+transparency** and lights up for cancelling and transparency. With no earbuds connected it
+says **Open PairFree**; on earbuds that do not report noise control it says **No noise
+control**. A tap in either case opens PairFree.
+
+The tile is `tile/NoiseTileService`, exported behind Android's `BIND_QUICK_SETTINGS_TILE`
+permission. It does not hold a channel: a tap on earbuds connected for sound starts
+`widget/WidgetService`, which opens the channel if needed, cycles the bare modes the model
+offers, waits for the read-back and lets go. The tile follows `Hub.connection` while it is
+listening, so a change made on the earbuds or from another screen appears there too. With
+PairFree closed it uses the sound link and the last mode `WidgetNoise` cached, and the last
+pair used when several are paired (`WidgetTargets`); the notification's noise button, the
+widget and the tile all take their mode order from `WidgetOptions`.
 
 ### Widget (owner, 2026-11-07)
 

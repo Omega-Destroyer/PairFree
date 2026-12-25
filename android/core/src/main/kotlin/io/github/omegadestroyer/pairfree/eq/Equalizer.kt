@@ -137,12 +137,18 @@ data class EqState(
      * for a preset, its gain minus the base curve's at the same band.
      */
     val curve: List<Double>
-        get() = preset?.let(layout::ownBands)?.takeIf { it.size == layout.bands.size }
-            ?.mapIndexed { i, b -> b.gainDb - layout.bands[i].gainDb }
-            ?: setting.gains
+        get() {
+            val own = presetBands ?: return setting.gains
+            // A preset with as many bands as the user's curve is compared band by band; one with other bands (the Clip1's presets carry 8 of its 10) at the same pitch.
+            return if (own.size == layout.bands.size) own.mapIndexed { i, b -> b.gainDb - layout.bands[i].gainDb }
+            else own.map { b -> b.gainDb - (layout.bands.firstOrNull { it.hz == b.hz } ?: layout.bands.firstOrNull())?.gainDb.let { it ?: 0.0 } }
+        }
 
-    /** The bands of [curve], leaving out the layout's fixed bands. A preset may move some bands. */
-    val curveBands: List<EqBand> get() = preset?.let(layout::ownBands)?.takeIf { it.size == layout.bands.size } ?: bands
+    /** The bands of [curve], leaving out the layout's fixed bands. A preset may move some bands, or hold fewer than the user's curve (issue #127: its graph stayed flat). */
+    val curveBands: List<EqBand> get() = presetBands ?: bands
+
+    /** The preset's own bands, after the layout's fixed ones; null when no preset is on or it has none of its own. */
+    private val presetBands: List<EqBand>? get() = preset?.let(layout::ownBands)?.takeIf { it.isNotEmpty() }
 
     /** The user's curve's bands, where the user put them. */
     val bands: List<EqBand> get() = layout.tuned(setting.tune).bands
@@ -366,7 +372,7 @@ class Equalizer(
         val s = _state.value ?: return
         if (band !in s.layout.bands.indices || s.preset != null) return
         val gains = s.setting.gains.toMutableList()
-        gains[band] = snap(db, s.target.gainStepDb, s.layout.userRangeDb)
+        gains[band] = snapBand(s.layout, band, db, s.target.gainStepDb)
         apply(s.setting.copy(gains = gains))
     }
 
@@ -415,8 +421,7 @@ class Equalizer(
     override fun applyCurve(name: String, gains: List<Int>) {
         val s = _state.value ?: return
         if (gains.size != s.layout.bands.size) return
-        val r = s.layout.userRangeDb
-        apply(s.setting.copy(profileId = null, gains = gains.map { it.coerceIn(-r, r).toDouble() }, tune = null))
+        apply(s.setting.copy(profileId = null, gains = gains.mapIndexed { i, g -> g.toDouble().coerceIn(s.layout.lowestFor(i), s.layout.highestFor(i)) }, tune = null))
         save(name)
     }
 
@@ -425,7 +430,7 @@ class Equalizer(
     override fun previewDb(gains: List<Double>, tune: List<EqBandTune>?) {
         val s = _state.value ?: return
         if (gains.size != s.layout.bands.size) return
-        apply(s.setting.copy(profileId = null, gains = gains.map { snap(it, s.target.gainStepDb, s.layout.userRangeDb) }, tune = tune))
+        apply(s.setting.copy(profileId = null, gains = gains.mapIndexed { i, g -> snapBand(s.layout, i, g, s.target.gainStepDb) }, tune = tune))
     }
 
     override fun delete(profile: EqProfile) {
@@ -466,8 +471,7 @@ class Equalizer(
             if (json.optString("format") !in FORMATS || json.optInt("version") != 1) return false
             val hz = json.array("bands_hz").ints()
             if (hz != s.layout.bands.map { it.hz }) return false
-            val range = -s.layout.userRangeDb..s.layout.userRangeDb
-            val gains = json.array("gains_db").doubles().map { snap(it, s.target.gainStepDb, range.last) }
+            val gains = json.array("gains_db").doubles().mapIndexed { i, g -> snapBand(s.layout, i, g, s.target.gainStepDb) }
             // One gain per band: a file with fewer or more would break the curve the screen draws.
             if (gains.size != hz.size) return false
             val name = json.optString("name").trim().take(MAX_NAME).ifEmpty { importedName().take(MAX_NAME) }
@@ -593,7 +597,13 @@ class Equalizer(
         const val PREAMP_MIN_DB = -6
 
         /** [db] on the grid of [step] dB, within plus or minus [range]. */
-        fun snap(db: Double, step: Double, range: Int): Double = (floor(db / step + 0.5) * step).coerceIn(-range.toDouble(), range.toDouble())
+        fun snap(db: Double, step: Double, range: Int): Double = snap(db, step, -range, range)
+
+        /** [db] on the step, held inside what band [band] takes (its own limit where the earbuds give one per band). */
+        fun snapBand(layout: EqLayout, band: Int, db: Double, step: Double): Double =
+            (floor(db / step + 0.5) * step).coerceIn(layout.lowestFor(band), layout.highestFor(band))
+
+        fun snap(db: Double, step: Double, min: Int, max: Int): Double = (floor(db / step + 0.5) * step).coerceIn(min.toDouble(), max.toDouble())
 
         const val FORMAT = "pairfree-eq"
 

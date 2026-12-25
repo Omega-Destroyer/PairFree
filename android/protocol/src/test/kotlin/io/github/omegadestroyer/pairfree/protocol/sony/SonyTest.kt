@@ -145,7 +145,7 @@ class SonyProtocolTest {
         assertEquals(SonyWire.SET2_SERVICE, SonyModels.identify("My headphones", both)?.service)
         assertNull(SonyModels.identify("My headphones", both)?.model)
         assertEquals(SonyWire.SET1_SERVICE, SonyModels.identify("WH-1000XM3", emptyList())?.service, "Gadgetbridge saw set 1")
-        assertEquals(SonyWire.SET2_SERVICE, SonyModels.identify("WH-1000XM4", emptyList())?.service, "set 2 when nobody saw")
+        assertEquals(SonyWire.SET2_SERVICE, SonyModels.identify("WH-1000XM2", emptyList())?.service, "set 2 when nobody saw")
         assertNull(SonyModels.identify("Galaxy Buds3", emptyList()))
         assertEquals(1, SonyModels.tableSetOf(SonyWire.SET1_SERVICE))
         assertEquals(2, SonyModels.tableSetOf(SonyWire.SET2_SERVICE))
@@ -278,6 +278,25 @@ class SonySessionTest {
         // A flexible alert (type 6): message, a count of items, the items, then the action type.
         m.receive(message(0x99, 0x06, 0x03, 0x01, 0x07, 0x02))
         assertEquals(listOf(out(0x98, 0x06, 0x03, 0x01)), m.takeOutbox())
+    }
+
+    @Test
+    fun theEarbudsNameTheRouteToReconnectOverAndAskToDropTheGattLink() {
+        // LEA_NTFY_PARAM type 0E: 0 the serial channel, 1 Sony's GATT service, then the address as 17 ASCII characters (docs/sony/PROTOCOL.md, LE Audio).
+        val s = set2(SonyFunction.Set2.CLASSIC_ONLY_LE_CLASSIC_SETTING)
+        assertNull(s.reconnectRoute)
+        val address = "AA:BB:CC:DD:EE:FF".encodeToByteArray().map { it.toInt() }.toIntArray()
+        s.receive(message(0x49, 0x0E, 0x01, *address))
+        assertEquals(1, s.reconnectRoute)
+        s.receive(message(0x49, 0x0E, 0x00, *address))
+        assertEquals(0, s.reconnectRoute)
+        // The switch notification of type 12 still reads as before.
+        s.receive(message(0x49, 0x0C, 0x01, 0x00))
+        assertEquals(0, s.reconnectRoute)
+        // COMMON_NTFY_PARAM 0A: DISCONNECT_TANDEM_GATT_REQUEST; the conversation is told to close the channel.
+        assertFalse(s.closeRequested())
+        s.receive(message(0x19, 0x0A))
+        assertTrue(s.dropRequested && s.closeRequested())
     }
 
     @Test
@@ -750,6 +769,21 @@ class SonySessionTest {
         assertTrue(out(0x46, 0x30, table = 2) in s.takeOutbox(), "battery voice's read")
         s.receive(message(0x47, 0x30, 0x01, table = 2))
         assertEquals(listOf(out(0x48, 0x30, 0x00, table = 2)), s.change(SettingChange.Toggle("battery_voice", true)))
+    }
+
+    /** Issue #444: the WH-1000XM4's two-devices switch, from the capability and value its recording from Sony's app holds. */
+    @Test
+    fun theXm4TwoDevicesSwitchIsReadAndWrittenInSetOnesLayout() {
+        val s = set1(0xD1, 0xD2)
+        val title = "MULTIPOINT_SETTING".encodeToByteArray().map { it.toInt() }
+        val summary = "MULTIPOINT_SETTING_SUMMARY".encodeToByteArray().map { it.toInt() }
+        s.takeOutbox()
+        s.receive(message(0xD1, 0xD2, 0x02, title.size, *title.toIntArray(), summary.size, *summary.toIntArray(), 0x01, 0x00))
+        assertEquals(listOf(out(0xD6, 0xD2)), s.takeOutbox())
+        s.receive(message(0xD7, 0xD2, 0x01, 0x01))
+        assertEquals(Value.Switch(true), s.state.values[Command.MULTIPOINT])
+        assertEquals(listOf(out(0xD8, 0xD2, 0x01, 0x00)), s.set(Command.MULTIPOINT, 0))
+        assertEquals(Value.Switch(false), s.state.values[Command.MULTIPOINT])
     }
 
     @Test

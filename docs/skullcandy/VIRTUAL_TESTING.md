@@ -28,7 +28,7 @@ that this product uses it. In this run the app selected none of those RFCOMM con
 Trace the Flutter setup/provisioning path, transport configuration and offline cache, using the
 bundled manifest, Bragi SDK and configuration strategy classes already indexed in [PROTOCOL.md](PROTOCOL.md).
 If a configuration request is public, inspect/fetch it using an external unauthenticated research
-script as allowed by CLAUDE.md. If it needs server authentication, record that actual requirement;
+script as allowed by the project's research rules ([CONTRIBUTING.md](../../CONTRIBUTING.md#what-does-not-belong-here)). If it needs server authentication, record that actual requirement;
 do not invent configuration or use app credentials. The observed dialog alone does not settle it.
 Local secure-channel requirements also remain to be exercised; no device trust comparison or
 authenticated-access exchange took place.

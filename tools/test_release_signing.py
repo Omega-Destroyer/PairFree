@@ -28,6 +28,22 @@ class ReleaseSigning(unittest.TestCase):
         self.assertIn('UPDATE_KEY_X = "' + "a" * 64 + '"', text)
         self.assertIn("package io.github.omegadestroyer.pairfree.shell", text)
 
+    def test_raw_signatures_become_der_and_back(self):
+        raw = bytes([0x80]) + bytes(31) + bytes([0x01, 0x02]) + bytes(30)
+        der = rs.raw_to_der(raw)
+        self.assertEqual(raw, rs.der_to_raw(der))
+
+    @unittest.skipUnless(shutil.which("openssl"), "needs the openssl command")
+    def test_a_real_signature_verifies_and_a_changed_file_does_not(self):
+        with tempfile.TemporaryDirectory() as d:
+            key = pathlib.Path(d) / "k.pem"
+            subprocess.run(["openssl", "ecparam", "-name", "prime256v1", "-genkey", "-noout", "-out", str(key)], check=True, capture_output=True)
+            x, y = rs.public_coordinates(key)
+            signature = rs.sign_bytes(key, b"data")
+            self.assertTrue(rs.verify_bytes(b"data", signature, x, y))
+            self.assertFalse(rs.verify_bytes(b"changed", signature, x, y))
+            self.assertFalse(rs.verify_bytes(b"data", signature[:-1] + bytes([signature[-1] ^ 1]), x, y))
+
     @unittest.skipUnless(shutil.which("openssl"), "needs the openssl command")
     def test_a_real_key_signs_to_64_bytes_and_its_public_half_is_32_and_32(self):
         with tempfile.TemporaryDirectory() as d:

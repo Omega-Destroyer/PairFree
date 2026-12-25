@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Źródło: desktop/strings/en.xml; nadpisuje teksty z wersji Androida na komputerze. -->
+    <!-- Na komputerze wygląd korzystający z kolorów telefonu używa kolorów systemu (koloru wiodącego oraz trybu jasnego lub ciemnego). -->
+    <string name="look_material_you">Systemowy</string>
+    <string name="app_language_system">Taki jak na komputerze</string>
+    <string name="no_paired">Brak sparowanych obsługiwanych słuchawek. Najpierw sparuj je w ustawieniach Bluetooth komputera.</string>
+    <string name="privacy_line">Bez konta. Bez internetu. Nic nie opuszcza tego komputera.</string>
+    <string name="ldac_phone_note">Kodek wybiera komputer, a wiele komputerów nie obsługuje LDAC — to ustawienie zmienia jedynie to, co oferują słuchawki.</string>
+    <string name="eq_unknown_hint">Te słuchawki nie potrafią zgłaszać swojego korektora, a ten komputer jeszcze go nie ustawił. Wybierz profil lub przesuń pasmo, aby go ustawić.</string>
+    <string name="eq_delete_body">Profil zostanie usunięty z tego komputera. Słuchawki zachowają obecne brzmienie.</string>
+    <string name="eq_note">0 dB na każdym paśmie to własne strojenie słuchawek. Słuchawki nie potrafią zgłaszać ustawień korektora, więc za każdym razem po połączeniu PairFree przywraca ostatni profil ustawiony na tym komputerze — tak jak oficjalna aplikacja.</string>
+    <string name="setting_call_path_note">Rozmowy są odtwarzane przez słuchawki, gdy masz je w uszach, oraz przez komputer, gdy je wyjmiesz.</string>
+    <string name="le_audio_note">Korzysta z Bluetooth LE Audio, jeśli komputer je obsługuje. Słuchawki uruchomią się ponownie, aby przełączyć tryb, i połączą się same.</string>
+    <string name="setting_jbl_touch_assistant">Asystent głosowy: przytrzymaj, aby porozmawiać z asystentem głosowym urządzenia, z którym słuchawki są połączone</string>
+    <string name="setting_codec_note">Kodek jest wybierany przez komputer podczas łączenia ze słuchawkami. Połącz je ponownie, aby zmiana zaczęła obowiązywać.</string>
+    <string name="setting_sleep_listening_mode_note">Tryb Bluetooth odtwarza dźwięk z komputera. Tryb lokalny odtwarza dźwięki zapisane w słuchawkach, co wydłuża czas pracy na baterii.</string>
+    <string name="factory_reset_body">Wszystkie ustawienia słuchawek zostaną przywrócone do wartości fabrycznych. Słuchawki mogą też zapomnieć ten komputer — w takim przypadku sparuj je ponownie w ustawieniach Bluetooth komputera.</string>
+    <string name="setting_sony_connection_priority_note">Priorytet jakości dźwięku pozwala słuchawkom oferować LDAC; stabilne połączenie rzadziej przerywa w zatłoczonych miejscach.</string>
+    <string name="setting_bose_le_audio_note">Korzysta z LE Audio — nowszego standardu dźwięku Bluetooth — jeśli komputer go obsługuje. Zmiana tej opcji powoduje ponowne połączenie słuchawek, więc połączenie na chwilę zostanie przerwane.</string>
+    <string name="setting_ef_codec_in_use_note">Kodek dźwięku Bluetooth zgłaszany obecnie przez słuchawki. Wybiera go komputer, a PairFree jedynie go wyświetla.</string>
+    <string name="setting_connection_mode_note">Tryb gry zmniejsza opóźnienie dźwięku, a LDAC podnosi jego jakość tam, gdzie komputer go obsługuje. Komputer nadal wybiera kodek podczas łączenia ze słuchawkami.</string>
+    <string name="setting_ca_codec_note">Zmiana języka i kodeka wymaga obu słuchawek. Preferencja kodeka zmienia to, co oferują słuchawki, a aktywny kodek wybiera komputer. Zmiana może spowodować ponowne połączenie słuchawek.</string>
+    <string name="setting_sh_fit_note">Załóż obie słuchawki i uruchom test. PairFree odtworzy z komputera jednostajny, niski ton, podczas gdy słuchawki będą wykonywać pomiar przez około 25 sekund — ustaw głośność na komfortowy, średni poziom i zachowaj ciszę.</string>
+</resources>

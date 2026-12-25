@@ -4,6 +4,12 @@
 
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
 
+    <!-- Android 12 and later ask only for BLUETOOTH_CONNECT, but a Xiaomi M2007J20CG on Android 12 answered the first
+         serial channel with "lacks permission android.permission.BLUETOOTH" (issue #469). The old permission is a normal one
+         (granted at install, no prompt, no new access: the user still has to allow the connect permission above), so
+         declaring it costs nothing and removes that check. Not confirmed on the phone yet. -->
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+
     <!-- JBL and QCY only (docs/DESIGN.md, Permissions): most JBL models are controlled over
          Bluetooth LE, and when their LE side does not answer on the paired address, PairFree looks
          for its advert; QCY's always need their advert, which names the model and the LE side.
@@ -113,5 +119,18 @@
             android:name=".widget.WidgetService"
             android:exported="false"
             android:foregroundServiceType="connectedDevice" />
+
+        <!-- The quick settings tile (docs/DESIGN.md, Quick settings tile): Android binds it, so it is exported behind the
+             system's BIND_QUICK_SETTINGS_TILE permission. -->
+        <service
+            android:name=".tile.NoiseTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_status"
+            android:label="@string/noise_control"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
     </application>
 </manifest>

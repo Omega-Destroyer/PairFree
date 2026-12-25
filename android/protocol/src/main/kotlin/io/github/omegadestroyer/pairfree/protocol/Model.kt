@@ -36,6 +36,10 @@ public data class Model(
      * the model offers with its scene codes. Empty: the model has none. Null: the server's list was not fetched, so only the earbuds' replies tell.
      */
     val noiseModes: List<NoiseModeInfo>? = null,
+    /** Earbuds that answer one battery level for the pair (Walker's GAIA earbuds): the screens show it alone, as the maker's app does. */
+    val wholeBattery: Boolean = false,
+    /** Settings the vendor's app does not show for this model, though its earbuds may answer them (SOUNDPEATS' per-model feature lists, issue #501). */
+    val hidden: Set<Command> = emptySet(),
 ) {
     /** Qualcomm chips also answer GAIA v3 on vendor `00 1D` ([Gaia]). */
     val isQualcomm: Boolean get() = family == QUALCOMM_FAMILY

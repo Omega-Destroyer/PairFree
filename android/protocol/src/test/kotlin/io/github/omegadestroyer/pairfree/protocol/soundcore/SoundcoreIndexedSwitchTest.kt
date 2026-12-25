@@ -26,6 +26,20 @@ class SoundcoreIndexedSwitchTest {
 
     private fun SoundcoreSession.rows() = groups.flatMap { it.settings }.associateBy { it.key }
 
+    /** Issue #342: the Liberty 5 Pro and Pro Max read the sensitivity from record 58 (`A3956AnalysisService`); the app lists it only when the record is there and not 255, with three levels (2 high, 1 medium, 0 low) on any firmware. */
+    @Test
+    fun theLiberty5ProPairHasThreePressLevelsWhenTheEarbudsReportOne() {
+        for (model in listOf("D1203", "D1204")) {
+            val s = session(model, record(2, 1), record(58, 2))
+            val press = s.rows()["sc_press_sensitivity"] as Setting.Choice
+            assertEquals("high", press.value, model)
+            assertEquals(listOf("low", "medium", "high"), press.options, model)
+            assertEquals("04 85 01", s.write(SettingChange.Choice("sc_press_sensitivity", "medium")), model)
+            assertNull(session(model, record(2, 1), record(58, 255)).rows()["sc_press_sensitivity"], "$model: 255 is the app's no-value")
+            assertNull(session(model, record(2, 1)).rows()["sc_press_sensitivity"], "$model: no record")
+        }
+    }
+
     @Test
     fun theLibertyBuds2WritesItsSwitchesByBit() {
         val s = session("D1206", record(5, 0x30, 0x31, 0x2E, 0x38, 0x30), record(6, 0x30, 0x31, 0x2E, 0x38, 0x30), record(2, 1), record(26, 0b1111), record(27, 0b1110, 0b0001, 0, 0, 0), record(58, 1))

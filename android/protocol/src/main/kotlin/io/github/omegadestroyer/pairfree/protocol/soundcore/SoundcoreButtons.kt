@@ -40,7 +40,20 @@ public data class SoundcoreButtonGroup(
     val duringCall: Boolean = false,
     /** The action write carries the value with both earbuds in and the value with one as two bytes (`04 8C`), not as one packed byte. */
     val wide: Boolean = false,
+    /**
+     * Enabled flags the earbuds hold in bytes of their own after the group's fields (A3939 firmware above 7.00, `A3933DeviceManager.a1`
+     * and `S0`): one byte per entry, each replacing the enabled flag of the press at [EnabledOverride.index] in [order].
+     */
+    val enabledOverride: List<EnabledOverride> = emptyList(),
+    /** Bytes the enabled write (`04 83`) carries after the packed flags (A3961 firmware 1.79 and later: a trailing 1, `A3933DeviceManager.k1`). */
+    val enabledSuffix: List<Int> = emptyList(),
 )
+
+/** One enabled byte kept apart: the high four bits are the flag with one earbud in and the low four with both, or the low four stand for both when [lowOnly]. */
+public data class EnabledOverride(val index: Int, val lowOnly: Boolean = false)
+
+/** The touch controls of the firmware from [minFirmware] on (the version's digits as a number: 07.01 is 701), where the app reads them differently. */
+public data class SoundcoreButtonVariant(val minFirmware: Int, val groups: List<SoundcoreButtonGroup>)
 
 /** A model's touch controls (data/soundcore/devices.json buttons), read from OpenSCQ30. */
 public data class SoundcoreButtonSpec(
@@ -52,7 +65,15 @@ public data class SoundcoreButtonSpec(
     val fixed: Map<TouchPress, String> = emptyMap(),
     /** What confirms the writes: `hardware` or `openscq30_tests`; null when nothing does yet. */
     val checked: String? = null,
+    /** Groups the app reads on newer firmware; the last one whose [SoundcoreButtonVariant.minFirmware] the earbuds reach replaces [groups]. */
+    val variants: List<SoundcoreButtonVariant> = emptyList(),
 ) {
+    /** This spec as the app reads it on firmware number [firmware] (the larger of both earbuds'), or as it is when no variant applies. */
+    public fun forFirmware(firmware: Int?): SoundcoreButtonSpec {
+        val v = variants.filter { firmware != null && firmware >= it.minFirmware }.maxByOrNull { it.minFirmware } ?: return this
+        return copy(groups = v.groups, variants = emptyList())
+    }
+
     public companion object {
         public fun of(model: String?): SoundcoreButtonSpec? = SOUNDCORE_BUTTONS.firstOrNull { it.model == model }
 
@@ -113,7 +134,7 @@ public object SoundcoreButtons {
     internal fun parse(group: SoundcoreButtonGroup, bytes: ByteArray): List<Status>? {
         var at = 0
         fun next(): Int? = bytes.getOrNull(at++)?.toInt()?.and(0xFF)
-        return group.order.map { (_, press) ->
+        val statuses = group.order.map { (_, press) ->
             val p = group.presses.getValue(press)
             val enabled = when (p.enabled) {
                 ButtonByte.NONE -> null
@@ -126,6 +147,15 @@ public object SoundcoreButtons {
             val action = if (p.action == ButtonByte.TWS) Part(ButtonByte.TWS, b and 0xF, b shr 4) else Part(ButtonByte.SINGLE, b, b)
             Status(enabled, action)
         }
+        if (group.enabledOverride.isEmpty()) return statuses
+        val out = statuses.toMutableList()
+        for ((k, o) in group.enabledOverride.withIndex()) {
+            val b = next() ?: return null
+            val low = if (b and 0xF == 1) 1 else 0
+            val high = if (o.lowOnly) low else if (b shr 4 == 1) 1 else 0
+            out[o.index] = out[o.index].copy(enabled = Part(ButtonByte.TWS, low, high))
+        }
+        return out
     }
 
     /** Both earbuds in, as the TWS status says; models without one count as both in, as in OpenSCQ30. */
@@ -189,7 +219,7 @@ public object SoundcoreButtons {
         }
         val changed = target.indices.filter { target[it] != current[it] }
         val packets = if (group.setAll && changed.size > 1) {
-            listOf(SoundcorePacket(SoundcoreCommand.ALL_BUTTONS, all(target)))
+            listOf(SoundcorePacket(SoundcoreCommand.ALL_BUTTONS, all(group, target).copyOf(target.sumOf { it.bytes().size })))
         } else {
             changed.flatMap { i ->
                 val (s, pr) = group.order[i]
@@ -204,15 +234,19 @@ public object SoundcoreButtons {
                         null
                     },
                     target[i].enabled?.takeIf { current[i].enabled != it }?.let {
-                        SoundcorePacket(SoundcoreCommand.BUTTON_ENABLED, body(s.byte, id, it.byte()))
+                        SoundcorePacket(SoundcoreCommand.BUTTON_ENABLED, body(s.byte, id, it.byte(), *group.enabledSuffix.toIntArray()))
                     },
                 )
             }
         }
-        return Change(packets, withBytes(group, state, all(target)))
+        return Change(packets, withBytes(group, state, all(group, target)))
     }
 
-    private fun all(statuses: List<Status>): ByteArray = statuses.flatMap { it.bytes() }.map { it.toByte() }.toByteArray()
+    private fun all(group: SoundcoreButtonGroup, statuses: List<Status>): ByteArray {
+        val main = statuses.flatMap { it.bytes() }
+        val apart = group.enabledOverride.map { o -> statuses[o.index].enabled?.let { if (o.lowOnly) it.connected else it.byte() } ?: 0 }
+        return (main + apart).map { it.toByte() }.toByteArray()
+    }
 
     private fun body(vararg values: Int): ByteArray = ByteArray(values.size) { values[it].toByte() }
 

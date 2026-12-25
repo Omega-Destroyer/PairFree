@@ -96,6 +96,10 @@ class BoseTest {
         assertTrue(BoseModels.isBose("Fargo", listOf("0000FDD2-0000-1000-8000-00805F9B34FB")))
         assertTrue(BoseModels.isBose("Bose QC45", emptyList()))
         assertFalse(BoseModels.isBose("WH-1000XM4", listOf("00001101-0000-1000-8000-00805f9b34fb")))
+        // Issue #324: a renamed QC 45 lists BMAP's record next to a service of its own; BMAP's record alone is a Qualcomm default.
+        val qc45 = listOf("00000000-deca-fade-deca-deafdecacaff", "00001101-0000-1000-8000-00805f9b34fb", "9b26d8c0-a8ed-440b-95b0-c4714a518bcc")
+        assertTrue(BoseModels.isBose("My headphones", qc45))
+        assertFalse(BoseModels.isBose("My headphones", qc45.take(2)))
     }
 
     @Test
@@ -107,6 +111,107 @@ class BoseTest {
         // Bose's app, run against a virtual QC Ultra 2 (data/bose/emulator_vectors.json), opened with 00.01, 00.02 and 00.03 (GET).
         val vectors = Json.parseToJsonElement(repoFile("data/bose/emulator_vectors.json").readText()).jsonObject.getValue("cases").jsonArray.map { it.jsonObject.getValue("frame").jsonPrimitive.content }
         assertEquals(vectors, start.take(3).map { p -> p.bytes().joinToString("") { "%02x".format(it) } })
+    }
+
+    @Test
+    fun noModelShowsAStartModeRowAndModesWithTheirOwnLevelWriteItInTheMode() {
+        // Issue #106: Bose's app has no screen for the mode at start (31.4), on any model.
+        assertNull(setting(ultra2(), "bose_default_mode"))
+        // A QuietComfort Headphones (4075) answers 31.2 and sends each mode's 31.6 with 47 bytes; the level is the mode's own.
+        val s = BoseSession()
+        s.receive(status(BoseFunction.PRODUCT_INFO_PRODUCT_ID_VARIANTS, "407501"))
+        s.receive(status(BoseFunction.AUDIO_MODES_CAPABILITIES, "0804000000"))
+        s.receive(status(BoseFunction.AUDIO_MODES_CURRENT_MODE, "02"))
+        val name = "Mine".toByteArray().copyOf(32)
+        val reply = byteArrayOf(2, 0, 7, 1, 1, 0) + name + byteArrayOf(0, 0, 0, 0x09, 4, 0, 2, 0, 0)
+        assertEquals(47, reply.size)
+        s.receive(BosePacket(BoseFunction.AUDIO_MODES_MODE_CONFIG, BoseOperator.STATUS, reply))
+        assertEquals(Setting.Level("bose_anc_level", 6, 0, 10), setting(s, "bose_anc_level"))
+        assertNull(setting(s, "noise_level"))
+        val sent = s.change(SettingChange.Level("bose_anc_level", 9))!!.single()
+        assertEquals(BoseFunction.AUDIO_MODES_MODE_CONFIG, sent.function)
+        assertEquals(BoseOperator.SETGET, sent.operator)
+        // [index, prompt x2, name x32, level (wire 1 = strength 9), auto, spatial, wind]: 39 bytes, no ANC byte on 47.
+        assertEquals(byteArrayOf(2, 0, 7).toList() + name.toList() + byteArrayOf(1, 0, 2, 0).toList(), sent.payload.toList())
+        assertEquals(Setting.Level("bose_anc_level", 9, 0, 10), setting(s, "bose_anc_level"))
+    }
+
+    @Test
+    fun qcHeadphonesShowTheLevelOnlyWhereTheModeAllowsItAndWindBlockIsOff() {
+        // The four modes of the report in issue #106 (data/bose/reports/4075_1.0.6_after_mode_button.txt), names zeroed: Quiet and Aware have flag 00,
+        // the third mode flag 09 with wind block on (last byte 01), the fourth flag 09 without.
+        fun config(index: Int, prompt: Int, flags: Int, level: Int, wind: Int) =
+            byteArrayOf(index.toByte(), 0, prompt.toByte(), 0, 0, 1) + ByteArray(32) + byteArrayOf(0, 0, 0, flags.toByte(), level.toByte(), 0, 0, 0, wind.toByte())
+        val s = BoseSession()
+        s.receive(status(BoseFunction.PRODUCT_INFO_PRODUCT_ID_VARIANTS, "407501"))
+        s.receive(status(BoseFunction.AUDIO_MODES_CAPABILITIES, "0804000000"))
+        s.receive(status(BoseFunction.SETTINGS_CNC, "0b0a03"))
+        val modes = listOf(config(0, 1, 0x00, 0, 0), config(1, 2, 0x00, 10, 0), config(2, 8, 0x09, 0, 1), config(3, 14, 0x09, 10, 0))
+        for (m in modes) s.receive(BosePacket(BoseFunction.AUDIO_MODES_MODE_CONFIG, BoseOperator.STATUS, m))
+        val shows = (0..3).map { mode ->
+            s.receive(status(BoseFunction.AUDIO_MODES_CURRENT_MODE, "0$mode"))
+            setting(s, "bose_anc_level") != null
+        }
+        assertEquals(listOf(false, false, false, true), shows)
+        assertNull(setting(s, "noise_level"), "the 1.5 slider is not the level of a device whose modes hold it")
+        // The wind block switch is the mode's own where its flag bit 3 is set (09): off in mode 3, on in mode 2, absent in Quiet and Aware (flag 00).
+        assertEquals(Setting.Toggle("bose_wind_block", false), setting(s, "bose_wind_block"))
+        val sent = s.change(SettingChange.Toggle("bose_wind_block", true))!!.single()
+        assertEquals(BoseFunction.AUDIO_MODES_MODE_CONFIG, sent.function)
+        assertEquals(BoseOperator.SETGET, sent.operator)
+        // [index, prompt x2, name x32, level (wire 10), auto, spatial, wind]: the same mode with only the wind byte changed.
+        assertEquals(byteArrayOf(3, 0, 14).toList() + ByteArray(32).toList() + byteArrayOf(10, 0, 0, 1).toList(), sent.payload.toList())
+        assertNull(setting(s, "bose_anc_level"), "a mode with wind block on has no level")
+        s.receive(status(BoseFunction.AUDIO_MODES_CURRENT_MODE, "02"))
+        assertEquals(Setting.Toggle("bose_wind_block", true), setting(s, "bose_wind_block"))
+        s.receive(status(BoseFunction.AUDIO_MODES_CURRENT_MODE, "00"))
+        assertNull(setting(s, "bose_wind_block"))
+    }
+
+    @Test
+    fun theModePollReadsTheCurrentModeOnceKnown() {
+        val s = BoseSession()
+        assertEquals(listOf(BoseFunction.STATUS_BATTERY_LEVEL), s.batteryRequests().map { it.function })
+        s.receive(status(BoseFunction.AUDIO_MODES_CURRENT_MODE, "02"))
+        assertEquals(listOf(BoseFunction.STATUS_BATTERY_LEVEL, BoseFunction.AUDIO_MODES_CURRENT_MODE), s.batteryRequests().map { it.function })
+        assertTrue(s.batteryRequests().all { s.allowed(it) && it.operator == BoseOperator.GET })
+    }
+
+    @Test
+    fun theHeadphonesAreAskedToPushChangesAsBosesAppAsksAndThePushedModeShowsAtOnce() {
+        // Issue #106. Bose's app (BluetoothCapableConnectionService) answers the block list by enabling notifications for the blocks it wants among those listed: 9.2 SETGET, 01, the bit set.
+        val s = BoseSession()
+        // blocks 0 ProductInfo, 1 Settings, 2 Status, 4 DeviceManagement, 5 AudioManagement, 7 Control, 9 Notification, 31 AudioModes (Control is not asked for)
+        s.receive(status(BoseFunction.PRODUCT_INFO_ALL_FBLOCKS, "800002b7"))
+        val ask = s.takeOutbox().single()
+        assertEquals(BoseFunction.NOTIFICATION_BY_FBLOCK, ask.function)
+        assertEquals(BoseOperator.SETGET, ask.operator)
+        assertEquals("0180000237", ask.payload.joinToString("") { "%02x".format(it) })
+        assertTrue(s.allowed(ask))
+        // asked once per channel
+        s.receive(status(BoseFunction.PRODUCT_INFO_ALL_FBLOCKS, "800002b7"))
+        assertTrue(s.takeOutbox().isEmpty())
+        // fewer blocks, fewer bytes (the highest block 9 needs two)
+        val small = BoseSession()
+        small.receive(status(BoseFunction.PRODUCT_INFO_ALL_FBLOCKS, "0207"))
+        assertEquals("010207", small.takeOutbox().single().payload.joinToString("") { "%02x".format(it) })
+        // a device without the Notification block is not asked
+        val none = BoseSession()
+        none.receive(status(BoseFunction.PRODUCT_INFO_ALL_FBLOCKS, "0007"))
+        assertTrue(none.takeOutbox().isEmpty())
+        // the pushed 31.3 (unasked, a STATUS) moves the mode row to the new mode at once: the QuietComfort Headphones' four modes of issue #106
+        fun config(index: Int, prompt: Int, flags: Int, level: Int, wind: Int) =
+            byteArrayOf(index.toByte(), 0, prompt.toByte(), 0, 0, 1) + "Mode $index".encodeToByteArray().copyOf(32) + byteArrayOf(0, 0, 0, flags.toByte(), level.toByte(), 0, 0, 0, wind.toByte())
+        val q = BoseSession()
+        q.receive(status(BoseFunction.PRODUCT_INFO_PRODUCT_ID_VARIANTS, "407501"))
+        q.receive(status(BoseFunction.AUDIO_MODES_CAPABILITIES, "0804000000"))
+        for (m in listOf(config(0, 1, 0x00, 0, 0), config(1, 2, 0x00, 10, 0), config(2, 8, 0x09, 0, 1), config(3, 14, 0x09, 10, 0))) q.receive(BosePacket(BoseFunction.AUDIO_MODES_MODE_CONFIG, BoseOperator.STATUS, m))
+        q.receive(status(BoseFunction.AUDIO_MODES_CURRENT_MODE, "03"))
+        val three = setting(q, "audio_mode") as Setting.Choice
+        q.receive(status(BoseFunction.AUDIO_MODES_CURRENT_MODE, "00"))
+        val zero = setting(q, "audio_mode") as Setting.Choice
+        assertTrue(three.value != null && zero.value != null && three.value != zero.value, "$three then $zero")
+        assertEquals(three.options, zero.options)
     }
 
     @Test
@@ -389,7 +494,7 @@ class BoseTest {
         val mode = setting(s, "audio_mode") as Setting.Choice
         assertEquals(listOf("Quiet", "Aware", "Home"), mode.options, "an empty user slot is left out")
         assertEquals("Aware", mode.value)
-        assertEquals(listOf(BosePacket.start(BoseFunction.AUDIO_MODES_CURRENT_MODE, 4, 0)), s.change(SettingChange.Choice("audio_mode", "Home")))
+        assertEquals(listOf(BosePacket.start(BoseFunction.AUDIO_MODES_CURRENT_MODE, 4, 1)), s.change(SettingChange.Choice("audio_mode", "Home")))
         assertEquals("Home", (setting(s, "audio_mode") as Setting.Choice).value)
         // The device answers the switch with the mode it took.
         s.receive(BosePacket(BoseFunction.AUDIO_MODES_CURRENT_MODE, BoseOperator.RESULT, byteArrayOf(0)))
@@ -421,6 +526,16 @@ class BoseTest {
         // a device with the standard port keeps it, even when it lists BMAP too, and so does one that lists neither
         assertEquals(null, BoseService.forServices(earbuds + "00001101-0000-1000-8000-00805F9B34FB"))
         assertEquals(null, BoseService.forServices(emptyList()))
+    }
+
+    @Test
+    fun theLeBoseRomEarbudsOfIssue400AreBosesAndOpenBmap() {
+        // issue #400: services of the report (BMAP and two of the earbuds' own; none of FEBE, FDD2, Bragi, no serial port)
+        val uuids = listOf("00000000-deca-fade-deca-deafdecacaff", "0000eb03-d102-11e1-9b23-00025b00a5a5", "85dbf2f9-73e3-43f5-a129-971b91c72f1e")
+        assertEquals(io.github.omegadestroyer.pairfree.protocol.Maker.BOSE, io.github.omegadestroyer.pairfree.protocol.Identify.maker("LE-BoseRom", uuids))
+        assertEquals(io.github.omegadestroyer.pairfree.protocol.Maker.BOSE, io.github.omegadestroyer.pairfree.protocol.Identify.maker("LE-BoseRom", emptyList()))
+        // with no standard serial port the channel opens on BMAP's service, as for the earbuds of issue #69
+        assertEquals("00000000-deca-fade-deca-deafdecacaff", BoseService.forServices(uuids))
     }
 
     @Test

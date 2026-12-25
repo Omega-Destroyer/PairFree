@@ -220,12 +220,22 @@ abstract class TalkDriver<M, T : Talk<M>>(host: DriverHost) : BrandDriver(host) 
         private set
     private var conversation: Conversation<M>? = null
 
+    /** The channel now or last open; its byte counts go in the device report, so a silent channel shows as one. */
+    protected var link: ControlLink? = null
+        private set
+
+    /** The device report's line on the channel's traffic, where the link counts it. */
+    protected fun StringBuilder.reportTraffic() {
+        link?.traffic?.let { appendLine("Channel:         $it") }
+    }
+
     /** The talk for the channel that has just opened, or null when the model is not one PairFree can talk to. */
     protected abstract fun talk(opened: ControlLink): T?
 
     final override suspend fun serve(opened: ControlLink) {
         val talk = talk(opened) ?: return
         this.talk = talk
+        link = opened
         val wire = object : TalkWire {
             override suspend fun send(frame: ByteArray) = opened.send(frame)
             override fun reads(): Flow<ByteArray> = opened.reads()
@@ -325,6 +335,11 @@ class NeedsNewerAndroid : IOException("needs Android 17")
  * Everything the app knows about one brand apart from talking to its earbuds: how to tell its earbuds among the paired
  * devices, which model they are, how their channel opens, and what the screens and the widget say about the brand.
  */
+/** Android's major device classes (`BluetoothClass.Device.Major`), as the numbers the platform gives. */
+private const val AUDIO_VIDEO_CLASS = 0x0400
+private const val UNCATEGORIZED_CLASS = 0x1F00
+private const val MISC_CLASS = 0x0000
+
 abstract class BrandSpec(val brand: Brand) {
     /** The brand's own app, which holds the control channel while it is open. A name, so not translated; empty when there is none. */
     abstract val officialApp: String
@@ -332,11 +347,24 @@ abstract class BrandSpec(val brand: Brand) {
     /** True when finding the earbuds may take an LE scan, so the permission is asked for when the user opens them. */
     open val needsScan: Boolean get() = false
 
+    /**
+     * How an advert of the brand's own earbuds places a paired device whose name tells nothing, as the vendor's app finds them (owner,
+     * 2026-12-15, issue #393; docs/DESIGN.md, Finding the earbuds). Null where the brand's app does not match adverts to the paired address.
+     * The scan runs only when the user asks for it on the connect screen ("Find renamed earbuds"), never for a device already placed.
+     */
+    open val placeByAdvert: io.github.omegadestroyer.pairfree.protocol.AdvertRule? get() = null
+
     /** True when this device may need the scan: by default the brand's [needsScan]; Sennheiser's only for the products Smart Control opens over LE. */
     open fun needsScan(device: Paired): Boolean = needsScan
 
-    /** Some devices omit the classic Audio/Video class, such as earbuds paired over LE. */
-    open val matchesWithoutAudioClass: Boolean get() = false
+    /**
+     * Whether a paired device of this brand is listed given Android's major device class (null when it gives none). Audio/video always; also a
+     * missing, uncategorised (0x1F00) or miscellaneous (0x0000) class, which Android gives many earbuds (issues #169, #172, #190, #202, #229, #231 and
+     * #285): the brand's own recognition ([io.github.omegadestroyer.pairfree.bluetooth.Identify], then [paired]) decides what they are. Any other class
+     * (phone, computer, wearable such as a fitness band, peripheral) is not listed.
+     */
+    fun listedForClass(major: Int?): Boolean =
+        major == AUDIO_VIDEO_CLASS || major == null || major == UNCATEGORIZED_CLASS || major == MISC_CLASS
 
     /** What the Controls tab shows: by default the driver's rows. */
     open val controls: Controls get() = Controls.ROWS
@@ -375,6 +403,12 @@ abstract class BrandSpec(val brand: Brand) {
 
     /** The model's table entry, as far as the name or the earbuds' answers so far say. */
     abstract fun model(device: Paired, state: EarbudState): Model?
+
+    /** The words and confirmations of this brand's setting rows (data/<brand>/rows.json, written into the brand's rows file by tools/gen_brand_rows.py); null when the screens' own tables still hold them. */
+    open val rows: io.github.omegadestroyer.pairfree.rows.RowData? get() = null
+
+    /** What the rows' tables cannot say: the words of rows whose keys are built from numbers or names the earbuds report; the brand's own code. */
+    open val rowFormat: io.github.omegadestroyer.pairfree.rows.RowFormatter? get() = null
 
     /** The rows the screens show: by default the ones the driver reported. */
     open fun groups(state: EarbudState, model: Model?, reported: List<SettingGroup>): List<SettingGroup> = reported
@@ -423,6 +457,24 @@ sealed interface OwnHearingTest {
 
     /** Soundcore's HearID test (docs/soundcore/PROTOCOL.md, HearID), on the models whose screen in its app was read. */
     data class Soundcore(val spec: io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreHearingSpec) : OwnHearingTest
+
+    /** Soundcore's HearID 5 (docs/soundcore/PROTOCOL.md, HearID 5): seven rounds of comparing two curves over the listener's own music. */
+    data object SoundcoreHearId5 : OwnHearingTest
+}
+
+/** What Soundcore's HearID 5 test needs of the open channel and of the phone's storage. Implemented by the Soundcore driver. */
+interface SoundcoreHearId5Host {
+    /** What the earlier tests of these earbuds settled, or null for a first test. */
+    val profile: io.github.omegadestroyer.pairfree.protocol.soundcore.HearId5Profile?
+
+    /** Plays [curve] on the earbuds while the listener compares; false when it could not be sent. */
+    fun preview(curve: List<io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreFilter>): Boolean
+
+    /** Keeps [curve] in the earbuds with HearID on and stores [profile] on the phone; false when it could not be sent. */
+    fun keep(curve: List<io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreFilter>, profile: io.github.omegadestroyer.pairfree.protocol.soundcore.HearId5Profile): Boolean
+
+    /** Leaves the test without keeping anything. */
+    fun leave()
 }
 
 /** What Soundcore's hearing test needs of the open channel. Implemented by the Soundcore driver. */
@@ -449,6 +501,15 @@ interface SoundcoreHearingHost {
 interface PersonifiHost {
     /** True on the open-fit models. */
     val openFit: Boolean
+
+    /** False on the models whose wizard tests the nine frequencies only (PersoniFi 2.0). */
+    val extraTones: Boolean get() = true
+
+    /** True on the Club One, whose test is PersoniFi 1's: the earbuds' output level is set for each tone and the user answers with buttons. */
+    val version1: Boolean get() = false
+
+    /** PersoniFi 1: the earbuds' output level (0 to 1) for the tone in one ear. */
+    fun volume(left: Boolean, value: Float) {}
 
     /** The setup flow starts. */
     fun begin()
@@ -486,7 +547,17 @@ object Brands {
     val ALL: List<BrandSpec> by lazy {
         listOf(
             SoundpeatsSpec, SoundcoreSpec, SamsungSpec, SonySpec, BoseSpec, JblSpec, AppleSpec, NothingSpec, PixelSpec,
-            QcySpec, OneMoreSpec, EarfunSpec, CambridgeSpec, OneplusSpec, SennheiserSpec, JabraSpec, SkullcandySpec, HuaweiSpec, BaseusSpec, DellSpec, FairbudsSpec, TechnicsSpec,
+            QcySpec, OneMoreSpec, EarfunSpec, CambridgeSpec, OneplusSpec, SennheiserSpec, JabraSpec, SkullcandySpec, HuaweiSpec, BaseusSpec, DellSpec, FairbudsSpec, MoondropSpec,
+            YandexSpec, BeyerdynamicSpec,
+            TeufelSpec,
+            MotorolaSpec,
+            KzSpec,
+            XiaomiSpec,
+            TozoSpec,
+            WalkersSpec,
+            EposSpec,
+            HonorSpec,
+            BoatSpec,
         )
     }
 

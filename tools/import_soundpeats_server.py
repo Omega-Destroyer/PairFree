@@ -26,6 +26,16 @@ COMMANDS = ROOT / "data" / "soundpeats" / "commands.json"
 DUMP = ROOT / "server_dump" / "soundpeats" / "v2"
 STYLE = {"1": "append_after_classic", "2": "onto_classic_bands", "3": "opera"}
 RANGE_DB = 6
+# Owner, 2026-12-24: the models whose own preset curves reach 12 dB (50 of the 78 stop at exactly 12, the design range of the server's tables) offer 12 dB on the
+# sliders; both apps' sliders stop at 6 (docs/soundpeats/PROTOCOL.md section 4).
+WIDE_RANGE_DB = 12
+
+
+def range_db(eq, style):
+    """The sliders' range: 12 where the model's own preset bands (not the classic curve ahead of them) reach 12 dB, else 6."""
+    lead = len(eq.get("fixed_bands", [])) if style == "append_after_classic" else 0
+    reach = max([abs(b["gain_db"]) for p in eq.get("presets", []) for b in p["bands"][lead:]] or [0])
+    return WIDE_RANGE_DB if reach >= WIDE_RANGE_DB else RANGE_DB
 
 
 def num(v):
@@ -68,6 +78,7 @@ def eq_entry(model, presets, custom):
         eq["bands"] = [{"hz": h, "q": custom["q"], "base_gain_db": 0} for h in custom["hz"][model.get("custom_eq_bands", 10)]]
         lead = [] if style == "opera" else base
         eq["presets"] = [{"name": p["name"], "bands": lead + curve(p)} for p in others]
+    eq["user_range_db"] = range_db(eq, style)
     return style, eq
 
 

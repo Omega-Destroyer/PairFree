@@ -21,7 +21,7 @@
       "eq": {
         "command": "0E01",
         "master_gain_db": 0,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "bands": [
           {
             "hz": 20,
@@ -65,6 +65,51 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 20,
+                "q": 1,
+                "gain_db": -4
+              },
+              {
+                "hz": 30,
+                "q": 0.5,
+                "gain_db": -5
+              },
+              {
+                "hz": 180,
+                "q": 1.2,
+                "gain_db": -12
+              },
+              {
+                "hz": 500,
+                "q": 0.4,
+                "gain_db": -7
+              },
+              {
+                "hz": 2000,
+                "q": 2.5,
+                "gain_db": 3
+              },
+              {
+                "hz": 3000,
+                "q": 2,
+                "gain_db": -5
+              },
+              {
+                "hz": 5000,
+                "q": 2,
+                "gain_db": -12
+              },
+              {
+                "hz": 8000,
+                "q": 2.5,
+                "gain_db": -2
+              }
+            ]
+          },
           {
             "name": "Bass boost",
             "bands": [
@@ -458,7 +503,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -1.3,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 60,
@@ -564,6 +609,111 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 60,
+                "q": 1,
+                "gain_db": 0
+              },
+              {
+                "hz": 105,
+                "q": 1,
+                "gain_db": 2.2
+              },
+              {
+                "hz": 212,
+                "q": 1.7,
+                "gain_db": -6.9
+              },
+              {
+                "hz": 355,
+                "q": 1.5,
+                "gain_db": -3.6
+              },
+              {
+                "hz": 1420,
+                "q": 2.9,
+                "gain_db": -11.9
+              },
+              {
+                "hz": 10300,
+                "q": 1.6,
+                "gain_db": 1.7
+              },
+              {
+                "hz": 2180,
+                "q": 1.3,
+                "gain_db": -11.8
+              },
+              {
+                "hz": 3900,
+                "q": 1.7,
+                "gain_db": -8
+              },
+              {
+                "hz": 5150,
+                "q": 2.4,
+                "gain_db": -6.9
+              },
+              {
+                "hz": 7800,
+                "q": 2.5,
+                "gain_db": 2.1
+              },
+              {
+                "hz": 31,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 62,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 125,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 250,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 500,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 1000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 2000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 4000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 8000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 16000,
+                "q": 1.8,
+                "gain_db": 0
+              }
+            ]
+          },
           {
             "name": "Treble enhancement",
             "bands": [
@@ -1747,7 +1897,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -1,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 50,
@@ -1833,6 +1983,91 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 50,
+                "q": 0.9,
+                "gain_db": 0
+              },
+              {
+                "hz": 128,
+                "q": 0.75,
+                "gain_db": 1
+              },
+              {
+                "hz": 330,
+                "q": 1.2,
+                "gain_db": -9
+              },
+              {
+                "hz": 590,
+                "q": 0.75,
+                "gain_db": 1.2
+              },
+              {
+                "hz": 1450,
+                "q": 1.2,
+                "gain_db": 4.5
+              },
+              {
+                "hz": 2200,
+                "q": 0.7,
+                "gain_db": -12
+              },
+              {
+                "hz": 6190,
+                "q": 2.5,
+                "gain_db": -7.3
+              },
+              {
+                "hz": 7830,
+                "q": 2.8,
+                "gain_db": -8
+              },
+              {
+                "hz": 62,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 125,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 250,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 500,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 1000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 2000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 4000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 8000,
+                "q": 1.8,
+                "gain_db": 0
+              }
+            ]
+          },
           {
             "name": "Treble enhancement",
             "bands": [
@@ -2802,7 +3037,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -1,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "bands": [
           {
             "hz": 50,
@@ -2846,6 +3081,51 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 50,
+                "q": 0.9,
+                "gain_db": 0
+              },
+              {
+                "hz": 128,
+                "q": 0.75,
+                "gain_db": 1
+              },
+              {
+                "hz": 330,
+                "q": 1.2,
+                "gain_db": -9
+              },
+              {
+                "hz": 590,
+                "q": 0.75,
+                "gain_db": 1.2
+              },
+              {
+                "hz": 1450,
+                "q": 1.2,
+                "gain_db": 4.5
+              },
+              {
+                "hz": 2200,
+                "q": 0.7,
+                "gain_db": -12
+              },
+              {
+                "hz": 6190,
+                "q": 2.5,
+                "gain_db": -7.3
+              },
+              {
+                "hz": 7830,
+                "q": 2.8,
+                "gain_db": -8
+              }
+            ]
+          },
           {
             "name": "Bass boost",
             "bands": [
@@ -3378,7 +3658,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -7,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "bands": [
           {
             "hz": 30,
@@ -3422,6 +3702,51 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 30,
+                "q": 1,
+                "gain_db": -20
+              },
+              {
+                "hz": 100,
+                "q": 0.7,
+                "gain_db": 4
+              },
+              {
+                "hz": 250,
+                "q": 1,
+                "gain_db": -2
+              },
+              {
+                "hz": 500,
+                "q": 1.2,
+                "gain_db": -6
+              },
+              {
+                "hz": 1000,
+                "q": 1,
+                "gain_db": -2
+              },
+              {
+                "hz": 2500,
+                "q": 1.2,
+                "gain_db": -4
+              },
+              {
+                "hz": 5000,
+                "q": 1.5,
+                "gain_db": -1
+              },
+              {
+                "hz": 8000,
+                "q": 1.5,
+                "gain_db": -7
+              }
+            ]
+          },
           {
             "name": "Bass boost",
             "bands": [
@@ -3907,7 +4232,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -3,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "bands": [
           {
             "hz": 30,
@@ -3951,6 +4276,51 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 30,
+                "q": 0.75,
+                "gain_db": 0
+              },
+              {
+                "hz": 90,
+                "q": 0.75,
+                "gain_db": 3
+              },
+              {
+                "hz": 200,
+                "q": 1.5,
+                "gain_db": 2
+              },
+              {
+                "hz": 350,
+                "q": 1,
+                "gain_db": -5
+              },
+              {
+                "hz": 1300,
+                "q": 1,
+                "gain_db": -1
+              },
+              {
+                "hz": 2200,
+                "q": 1,
+                "gain_db": -1
+              },
+              {
+                "hz": 4150,
+                "q": 3,
+                "gain_db": -7
+              },
+              {
+                "hz": 7400,
+                "q": 1.5,
+                "gain_db": -1.5
+              }
+            ]
+          },
           {
             "name": "Treble enhancement",
             "bands": [
@@ -4479,7 +4849,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -2,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 55,
@@ -4565,6 +4935,91 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 55,
+                "q": 0.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 100,
+                "q": 1.3,
+                "gain_db": 2
+              },
+              {
+                "hz": 220,
+                "q": 1.5,
+                "gain_db": -3
+              },
+              {
+                "hz": 2000,
+                "q": 1.2,
+                "gain_db": 2
+              },
+              {
+                "hz": 3200,
+                "q": 2,
+                "gain_db": 3.5
+              },
+              {
+                "hz": 4100,
+                "q": 4.5,
+                "gain_db": -6
+              },
+              {
+                "hz": 5200,
+                "q": 2,
+                "gain_db": -8
+              },
+              {
+                "hz": 7500,
+                "q": 2,
+                "gain_db": 2
+              },
+              {
+                "hz": 62,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 125,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 250,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 500,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 1000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 2000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 4000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 8000,
+                "q": 1.8,
+                "gain_db": 0
+              }
+            ]
+          },
           {
             "name": "Treble enhancement",
             "bands": [
@@ -5537,7 +5992,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -4,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "bands": [
           {
             "hz": 31,
@@ -5591,6 +6046,61 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 31,
+                "q": 1,
+                "gain_db": 5
+              },
+              {
+                "hz": 120,
+                "q": 1.3,
+                "gain_db": -2.5
+              },
+              {
+                "hz": 250,
+                "q": 1.5,
+                "gain_db": 0.1
+              },
+              {
+                "hz": 500,
+                "q": 1.5,
+                "gain_db": 0.1
+              },
+              {
+                "hz": 1000,
+                "q": 1.5,
+                "gain_db": 0.1
+              },
+              {
+                "hz": 2000,
+                "q": 0.75,
+                "gain_db": 2
+              },
+              {
+                "hz": 4000,
+                "q": 1.5,
+                "gain_db": 0.1
+              },
+              {
+                "hz": 6800,
+                "q": 4.5,
+                "gain_db": -11
+              },
+              {
+                "hz": 9000,
+                "q": 1.5,
+                "gain_db": 0.1
+              },
+              {
+                "hz": 12000,
+                "q": 1.5,
+                "gain_db": 0.1
+              }
+            ]
+          },
           {
             "name": "Bass boost",
             "bands": [
@@ -6144,7 +6654,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -10,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 20,
@@ -6245,6 +6755,106 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 20,
+                "q": 0.7,
+                "gain_db": -0.5
+              },
+              {
+                "hz": 125,
+                "q": 0.7,
+                "gain_db": -9.7
+              },
+              {
+                "hz": 360,
+                "q": 0.6,
+                "gain_db": -8
+              },
+              {
+                "hz": 1100,
+                "q": 1.2,
+                "gain_db": 2.5
+              },
+              {
+                "hz": 2000,
+                "q": 1.5,
+                "gain_db": -2.5
+              },
+              {
+                "hz": 3200,
+                "q": 1.2,
+                "gain_db": 8
+              },
+              {
+                "hz": 4500,
+                "q": 1.5,
+                "gain_db": -1
+              },
+              {
+                "hz": 5000,
+                "q": 3,
+                "gain_db": -1.5
+              },
+              {
+                "hz": 15000,
+                "q": 0.7,
+                "gain_db": 4
+              },
+              {
+                "hz": 31,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 62,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 125,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 250,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 500,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 1000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 2000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 4000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 8000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 16000,
+                "q": 1.8,
+                "gain_db": 0
+              }
+            ]
+          },
           {
             "name": "Treble enhancement",
             "bands": [
@@ -7392,7 +8002,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -6,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 50,
@@ -7488,6 +8098,101 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 50,
+                "q": 0.7,
+                "gain_db": 0
+              },
+              {
+                "hz": 150,
+                "q": 1.2,
+                "gain_db": -5
+              },
+              {
+                "hz": 200,
+                "q": 0.9,
+                "gain_db": -2
+              },
+              {
+                "hz": 1500,
+                "q": 1.5,
+                "gain_db": 4
+              },
+              {
+                "hz": 2000,
+                "q": 1.2,
+                "gain_db": 0
+              },
+              {
+                "hz": 3000,
+                "q": 1.2,
+                "gain_db": 5
+              },
+              {
+                "hz": 8000,
+                "q": 3.5,
+                "gain_db": -3
+              },
+              {
+                "hz": 12000,
+                "q": 0.9,
+                "gain_db": 3
+              },
+              {
+                "hz": 31,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 62,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 125,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 250,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 500,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 1000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 2000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 4000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 8000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 16000,
+                "q": 1.8,
+                "gain_db": 0
+              }
+            ]
+          },
           {
             "name": "Treble enhancement",
             "bands": [
@@ -8578,7 +9283,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -5.5,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 50,
@@ -8674,6 +9379,101 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 50,
+                "q": 1,
+                "gain_db": 5
+              },
+              {
+                "hz": 120,
+                "q": 0.8,
+                "gain_db": 4
+              },
+              {
+                "hz": 240,
+                "q": 0.7,
+                "gain_db": -2
+              },
+              {
+                "hz": 509,
+                "q": 0.7,
+                "gain_db": -1
+              },
+              {
+                "hz": 2000,
+                "q": 2,
+                "gain_db": 3
+              },
+              {
+                "hz": 3600,
+                "q": 1.6,
+                "gain_db": 4
+              },
+              {
+                "hz": 5800,
+                "q": 1.9,
+                "gain_db": 2.7
+              },
+              {
+                "hz": 9800,
+                "q": 1.1,
+                "gain_db": 4.5
+              },
+              {
+                "hz": 31,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 62,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 125,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 250,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 500,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 1000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 2000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 4000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 8000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 16000,
+                "q": 1.8,
+                "gain_db": 0
+              }
+            ]
+          },
           {
             "name": "Treble enhancement",
             "bands": [
@@ -9750,7 +10550,7 @@
       "eq": {
         "command": "000B",
         "master_gain_db": 0,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "bands": [
           {
             "hz": 20,
@@ -9799,6 +10599,56 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 20,
+                "q": 0.5,
+                "gain_db": -7
+              },
+              {
+                "hz": 240,
+                "q": 0.4,
+                "gain_db": -15.5
+              },
+              {
+                "hz": 600,
+                "q": 0.6,
+                "gain_db": 0.5
+              },
+              {
+                "hz": 1600,
+                "q": 1.2,
+                "gain_db": -3.5
+              },
+              {
+                "hz": 2800,
+                "q": 1.2,
+                "gain_db": 6
+              },
+              {
+                "hz": 4200,
+                "q": 3,
+                "gain_db": -1.5
+              },
+              {
+                "hz": 7000,
+                "q": 1.5,
+                "gain_db": 5
+              },
+              {
+                "hz": 8500,
+                "q": 3,
+                "gain_db": -6
+              },
+              {
+                "hz": 14000,
+                "q": 1,
+                "gain_db": 6
+              }
+            ]
+          },
           {
             "name": "Bass boost",
             "bands": [
@@ -10210,7 +11060,7 @@
       "eq": {
         "command": "000B",
         "master_gain_db": 0,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "bands": [
           {
             "hz": 20,
@@ -10259,6 +11109,56 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 20,
+                "q": 0.5,
+                "gain_db": -7
+              },
+              {
+                "hz": 240,
+                "q": 0.4,
+                "gain_db": -15.5
+              },
+              {
+                "hz": 600,
+                "q": 0.6,
+                "gain_db": 0.5
+              },
+              {
+                "hz": 1600,
+                "q": 1.2,
+                "gain_db": -3.5
+              },
+              {
+                "hz": 2800,
+                "q": 1.2,
+                "gain_db": 6
+              },
+              {
+                "hz": 4200,
+                "q": 3,
+                "gain_db": -1.5
+              },
+              {
+                "hz": 7000,
+                "q": 1.5,
+                "gain_db": 5
+              },
+              {
+                "hz": 8500,
+                "q": 3,
+                "gain_db": -6
+              },
+              {
+                "hz": 14000,
+                "q": 1,
+                "gain_db": 6
+              }
+            ]
+          },
           {
             "name": "Bass boost",
             "bands": [
@@ -10669,7 +11569,7 @@
       "eq": {
         "command": "0E01",
         "master_gain_db": -6,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "bands": [
           {
             "hz": 20,
@@ -10723,6 +11623,61 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 20,
+                "q": 0.5,
+                "gain_db": -13
+              },
+              {
+                "hz": 60,
+                "q": 1,
+                "gain_db": 3
+              },
+              {
+                "hz": 100,
+                "q": 0.8,
+                "gain_db": -4
+              },
+              {
+                "hz": 200,
+                "q": 1,
+                "gain_db": -7
+              },
+              {
+                "hz": 320,
+                "q": 1.5,
+                "gain_db": -3
+              },
+              {
+                "hz": 500,
+                "q": 1,
+                "gain_db": -8
+              },
+              {
+                "hz": 800,
+                "q": 1.5,
+                "gain_db": -5
+              },
+              {
+                "hz": 1600,
+                "q": 1.5,
+                "gain_db": 4
+              },
+              {
+                "hz": 3500,
+                "q": 0.25,
+                "gain_db": 0
+              },
+              {
+                "hz": 7000,
+                "q": 0.25,
+                "gain_db": 0
+              }
+            ]
+          },
           {
             "name": "Bass boost",
             "bands": [
@@ -11200,6 +12155,9 @@
       "transport": "spp",
       "eq_command": "0E01",
       "eq_merge": "onto_classic_bands",
+      "reports": [
+        "data/soundpeats/reports/AIR4PRO-BS588R2E_0.1.4.txt"
+      ],
       "custom_eq_bands": 10,
       "eq": {
         "command": "0E01",
@@ -11253,6 +12211,56 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 20,
+                "q": 0.5,
+                "gain_db": -2
+              },
+              {
+                "hz": 100,
+                "q": 0.8,
+                "gain_db": -4
+              },
+              {
+                "hz": 150,
+                "q": 0.8,
+                "gain_db": -10
+              },
+              {
+                "hz": 320,
+                "q": 1.5,
+                "gain_db": -3
+              },
+              {
+                "hz": 500,
+                "q": 0.7,
+                "gain_db": -7
+              },
+              {
+                "hz": 800,
+                "q": 1.5,
+                "gain_db": -4
+              },
+              {
+                "hz": 2500,
+                "q": 0.8,
+                "gain_db": 7
+              },
+              {
+                "hz": 5500,
+                "q": 2,
+                "gain_db": -4
+              },
+              {
+                "hz": 12000,
+                "q": 1.2,
+                "gain_db": 5
+              }
+            ]
+          },
           {
             "name": "Bass boost",
             "bands": [
@@ -11743,7 +12751,7 @@
       "eq": {
         "command": "0E01",
         "master_gain_db": -9,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "bands": [
           {
             "hz": 180,
@@ -11787,6 +12795,51 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 180,
+                "q": 0.8,
+                "gain_db": -14
+              },
+              {
+                "hz": 200,
+                "q": 4,
+                "gain_db": -6
+              },
+              {
+                "hz": 350,
+                "q": 1,
+                "gain_db": -4
+              },
+              {
+                "hz": 550,
+                "q": 0.8,
+                "gain_db": -7
+              },
+              {
+                "hz": 1200,
+                "q": 1.6,
+                "gain_db": -2
+              },
+              {
+                "hz": 3300,
+                "q": 1.5,
+                "gain_db": 8
+              },
+              {
+                "hz": 5500,
+                "q": 1.5,
+                "gain_db": -4
+              },
+              {
+                "hz": 9000,
+                "q": 1.5,
+                "gain_db": 2
+              }
+            ]
+          },
           {
             "name": "Bass boost",
             "bands": [
@@ -12238,6 +13291,31 @@
         ],
         "presets": [
           {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 70,
+                "q": 1,
+                "gain_db": 5
+              },
+              {
+                "hz": 300,
+                "q": 1,
+                "gain_db": -4
+              },
+              {
+                "hz": 800,
+                "q": 1,
+                "gain_db": -9
+              },
+              {
+                "hz": 2000,
+                "q": 2,
+                "gain_db": 7
+              }
+            ]
+          },
+          {
             "name": "Bass boost",
             "bands": [
               {
@@ -12510,7 +13588,7 @@
       "eq": {
         "command": "0E01",
         "master_gain_db": -6,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "bands": [
           {
             "hz": 70,
@@ -12549,6 +13627,46 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 70,
+                "q": 1,
+                "gain_db": 4
+              },
+              {
+                "hz": 300,
+                "q": 1,
+                "gain_db": -4
+              },
+              {
+                "hz": 800,
+                "q": 1,
+                "gain_db": -12
+              },
+              {
+                "hz": 2000,
+                "q": 2,
+                "gain_db": 5
+              },
+              {
+                "hz": 2500,
+                "q": 2,
+                "gain_db": 3
+              },
+              {
+                "hz": 6000,
+                "q": 3.5,
+                "gain_db": -5
+              },
+              {
+                "hz": 8500,
+                "q": 4,
+                "gain_db": 0
+              }
+            ]
+          },
           {
             "name": "Bass boost",
             "bands": [
@@ -13028,6 +14146,41 @@
         ],
         "presets": [
           {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 50,
+                "q": 2,
+                "gain_db": 2
+              },
+              {
+                "hz": 175,
+                "q": 1,
+                "gain_db": -4
+              },
+              {
+                "hz": 2000,
+                "q": 1,
+                "gain_db": 3
+              },
+              {
+                "hz": 2200,
+                "q": 11,
+                "gain_db": 2
+              },
+              {
+                "hz": 3200,
+                "q": 10,
+                "gain_db": -5
+              },
+              {
+                "hz": 9000,
+                "q": 9,
+                "gain_db": -4
+              }
+            ]
+          },
+          {
             "name": "Bass boost",
             "bands": [
               {
@@ -13397,6 +14550,46 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 20,
+                "q": 1,
+                "gain_db": -4
+              },
+              {
+                "hz": 180,
+                "q": 0.8,
+                "gain_db": -10.5
+              },
+              {
+                "hz": 400,
+                "q": 0.5,
+                "gain_db": -3
+              },
+              {
+                "hz": 2200,
+                "q": 2,
+                "gain_db": 4
+              },
+              {
+                "hz": 5500,
+                "q": 2,
+                "gain_db": 0
+              },
+              {
+                "hz": 6000,
+                "q": 3,
+                "gain_db": -4
+              },
+              {
+                "hz": 7000,
+                "q": 3,
+                "gain_db": -3
+              }
+            ]
+          },
           {
             "name": "Bass boost",
             "bands": [
@@ -13803,6 +14996,51 @@
         ],
         "presets": [
           {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 30,
+                "q": 1,
+                "gain_db": -2
+              },
+              {
+                "hz": 100,
+                "q": 0.7,
+                "gain_db": 4
+              },
+              {
+                "hz": 250,
+                "q": 1,
+                "gain_db": -2
+              },
+              {
+                "hz": 500,
+                "q": 1.2,
+                "gain_db": -6
+              },
+              {
+                "hz": 1000,
+                "q": 1,
+                "gain_db": -2
+              },
+              {
+                "hz": 2500,
+                "q": 1.2,
+                "gain_db": -4
+              },
+              {
+                "hz": 5000,
+                "q": 1.5,
+                "gain_db": -1
+              },
+              {
+                "hz": 8000,
+                "q": 1.5,
+                "gain_db": -7
+              }
+            ]
+          },
+          {
             "name": "Bass boost",
             "bands": [
               {
@@ -14177,7 +15415,7 @@
       "eq": {
         "command": "0E01",
         "master_gain_db": 0,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "bands": [
           {
             "hz": 31,
@@ -14231,6 +15469,61 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 31,
+                "q": 1.5,
+                "gain_db": 0.1
+              },
+              {
+                "hz": 62,
+                "q": 1.5,
+                "gain_db": 0.1
+              },
+              {
+                "hz": 125,
+                "q": 1.5,
+                "gain_db": 0.1
+              },
+              {
+                "hz": 250,
+                "q": 1.5,
+                "gain_db": 0.1
+              },
+              {
+                "hz": 500,
+                "q": 1.5,
+                "gain_db": 0.1
+              },
+              {
+                "hz": 1000,
+                "q": 1.5,
+                "gain_db": 0.1
+              },
+              {
+                "hz": 2000,
+                "q": 1.5,
+                "gain_db": 0.1
+              },
+              {
+                "hz": 4000,
+                "q": 1.5,
+                "gain_db": 0.1
+              },
+              {
+                "hz": 8000,
+                "q": 1.5,
+                "gain_db": 0.1
+              },
+              {
+                "hz": 16000,
+                "q": 1.5,
+                "gain_db": 0.1
+              }
+            ]
+          },
           {
             "name": "Treble enhancement",
             "bands": [
@@ -14920,7 +16213,7 @@
       "eq": {
         "command": "0E01",
         "master_gain_db": -12,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "bands": [
           {
             "hz": 32,
@@ -14974,6 +16267,61 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 32,
+                "q": 1,
+                "gain_db": 2.5
+              },
+              {
+                "hz": 65,
+                "q": 1.5,
+                "gain_db": 3
+              },
+              {
+                "hz": 180,
+                "q": 1.2,
+                "gain_db": -6
+              },
+              {
+                "hz": 500,
+                "q": 1.5,
+                "gain_db": 0.5
+              },
+              {
+                "hz": 800,
+                "q": 1.5,
+                "gain_db": 1
+              },
+              {
+                "hz": 1800,
+                "q": 1.2,
+                "gain_db": 8
+              },
+              {
+                "hz": 3600,
+                "q": 3,
+                "gain_db": 3.5
+              },
+              {
+                "hz": 5500,
+                "q": 2,
+                "gain_db": -5
+              },
+              {
+                "hz": 8000,
+                "q": 3.5,
+                "gain_db": -3
+              },
+              {
+                "hz": 12000,
+                "q": 1.5,
+                "gain_db": 8
+              }
+            ]
+          },
           {
             "name": "Bass boost",
             "bands": [
@@ -15711,6 +17059,61 @@
         ],
         "presets": [
           {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 50,
+                "q": 0.5,
+                "gain_db": 5
+              },
+              {
+                "hz": 160,
+                "q": 1.6,
+                "gain_db": -5
+              },
+              {
+                "hz": 350,
+                "q": 0.7,
+                "gain_db": -0.5
+              },
+              {
+                "hz": 800,
+                "q": 1,
+                "gain_db": 0.5
+              },
+              {
+                "hz": 1600,
+                "q": 1,
+                "gain_db": 4
+              },
+              {
+                "hz": 2800,
+                "q": 2.8,
+                "gain_db": -3
+              },
+              {
+                "hz": 5000,
+                "q": 2,
+                "gain_db": 4
+              },
+              {
+                "hz": 8000,
+                "q": 6,
+                "gain_db": -5
+              },
+              {
+                "hz": 12000,
+                "q": 1,
+                "gain_db": 2.5
+              },
+              {
+                "hz": 17000,
+                "q": 1,
+                "gain_db": -1
+              }
+            ]
+          },
+          {
             "name": "Bass boost",
             "bands": [
               {
@@ -16425,7 +17828,7 @@
       "eq": {
         "command": "0E01",
         "master_gain_db": -6,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "bands": [
           {
             "hz": 20,
@@ -16474,6 +17877,56 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 20,
+                "q": 0.6,
+                "gain_db": -11
+              },
+              {
+                "hz": 62,
+                "q": 1,
+                "gain_db": 1
+              },
+              {
+                "hz": 190,
+                "q": 0.75,
+                "gain_db": -12
+              },
+              {
+                "hz": 200,
+                "q": 1.5,
+                "gain_db": -6
+              },
+              {
+                "hz": 400,
+                "q": 1,
+                "gain_db": -4
+              },
+              {
+                "hz": 880,
+                "q": 0.75,
+                "gain_db": -7.5
+              },
+              {
+                "hz": 1280,
+                "q": 1.6,
+                "gain_db": -8
+              },
+              {
+                "hz": 2420,
+                "q": 1,
+                "gain_db": 8
+              },
+              {
+                "hz": 15500,
+                "q": 1,
+                "gain_db": 3.6
+              }
+            ]
+          },
           {
             "name": "Bass boost",
             "bands": [
@@ -16909,7 +18362,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": 0,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 180,
@@ -17000,6 +18453,96 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 180,
+                "q": 1,
+                "gain_db": 6
+              },
+              {
+                "hz": 310,
+                "q": 1,
+                "gain_db": -6
+              },
+              {
+                "hz": 1000,
+                "q": 1,
+                "gain_db": -1
+              },
+              {
+                "hz": 2500,
+                "q": 1.8,
+                "gain_db": -5
+              },
+              {
+                "hz": 3600,
+                "q": 2,
+                "gain_db": -9
+              },
+              {
+                "hz": 4300,
+                "q": 2.3,
+                "gain_db": -10
+              },
+              {
+                "hz": 10000,
+                "q": 2,
+                "gain_db": 3
+              },
+              {
+                "hz": 31,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 62,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 125,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 250,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 500,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 1000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 2000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 4000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 8000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 16000,
+                "q": 1.8,
+                "gain_db": 0
+              }
+            ]
+          },
           {
             "name": "Treble enhancement",
             "bands": [
@@ -18024,7 +19567,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": 0,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 6200,
@@ -18130,6 +19673,111 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 6200,
+                "q": 1,
+                "gain_db": -4
+              },
+              {
+                "hz": 50,
+                "q": 0.2,
+                "gain_db": -5
+              },
+              {
+                "hz": 90,
+                "q": 0.6,
+                "gain_db": 5.5
+              },
+              {
+                "hz": 200,
+                "q": 4,
+                "gain_db": -1.5
+              },
+              {
+                "hz": 300,
+                "q": 0.3,
+                "gain_db": -7
+              },
+              {
+                "hz": 450,
+                "q": 1.5,
+                "gain_db": 1.5
+              },
+              {
+                "hz": 800,
+                "q": 1.1,
+                "gain_db": -10.5
+              },
+              {
+                "hz": 2100,
+                "q": 1.8,
+                "gain_db": 5
+              },
+              {
+                "hz": 3500,
+                "q": 2.5,
+                "gain_db": -2
+              },
+              {
+                "hz": 5500,
+                "q": 1.5,
+                "gain_db": -5
+              },
+              {
+                "hz": 31,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 62,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 125,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 250,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 500,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 1000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 2000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 4000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 8000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 16000,
+                "q": 1.8,
+                "gain_db": 0
+              }
+            ]
+          },
           {
             "name": "Treble enhancement",
             "bands": [
@@ -19318,7 +20966,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -2,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 200,
@@ -19414,6 +21062,101 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 200,
+                "q": 0.8,
+                "gain_db": 5
+              },
+              {
+                "hz": 160,
+                "q": 2,
+                "gain_db": -3
+              },
+              {
+                "hz": 380,
+                "q": 1,
+                "gain_db": -8
+              },
+              {
+                "hz": 900,
+                "q": 1.2,
+                "gain_db": -5
+              },
+              {
+                "hz": 1650,
+                "q": 1.6,
+                "gain_db": -6
+              },
+              {
+                "hz": 2550,
+                "q": 2,
+                "gain_db": -5.5
+              },
+              {
+                "hz": 3800,
+                "q": 2.5,
+                "gain_db": -12
+              },
+              {
+                "hz": 5600,
+                "q": 2,
+                "gain_db": -5
+              },
+              {
+                "hz": 31,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 62,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 125,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 250,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 500,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 1000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 2000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 4000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 8000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 16000,
+                "q": 1.8,
+                "gain_db": 0
+              }
+            ]
+          },
           {
             "name": "Treble enhancement",
             "bands": [
@@ -20489,7 +22232,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -1,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 80,
@@ -20595,6 +22338,111 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 80,
+                "q": 1,
+                "gain_db": 0
+              },
+              {
+                "hz": 160,
+                "q": 1,
+                "gain_db": 3
+              },
+              {
+                "hz": 420,
+                "q": 0.5,
+                "gain_db": -6
+              },
+              {
+                "hz": 900,
+                "q": 0.9,
+                "gain_db": -4
+              },
+              {
+                "hz": 1560,
+                "q": 2,
+                "gain_db": 3
+              },
+              {
+                "hz": 2100,
+                "q": 1.2,
+                "gain_db": -9
+              },
+              {
+                "hz": 2550,
+                "q": 4,
+                "gain_db": 0
+              },
+              {
+                "hz": 3800,
+                "q": 2.5,
+                "gain_db": -9
+              },
+              {
+                "hz": 5200,
+                "q": 2.5,
+                "gain_db": -5
+              },
+              {
+                "hz": 12000,
+                "q": 2.29,
+                "gain_db": 3
+              },
+              {
+                "hz": 31,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 62,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 125,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 250,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 500,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 1000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 2000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 4000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 8000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 16000,
+                "q": 1.8,
+                "gain_db": 0
+              }
+            ]
+          },
           {
             "name": "Treble enhancement",
             "bands": [
@@ -21869,6 +23717,91 @@
         ],
         "presets": [
           {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 20,
+                "q": 1,
+                "gain_db": -4.5
+              },
+              {
+                "hz": 200,
+                "q": 0.6,
+                "gain_db": -11
+              },
+              {
+                "hz": 500,
+                "q": 0.8,
+                "gain_db": -1.5
+              },
+              {
+                "hz": 1300,
+                "q": 0.6,
+                "gain_db": -3.5
+              },
+              {
+                "hz": 2000,
+                "q": 1,
+                "gain_db": -1.5
+              },
+              {
+                "hz": 8000,
+                "q": 2.5,
+                "gain_db": -2
+              },
+              {
+                "hz": 31,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 62,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 125,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 250,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 500,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 1000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 2000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 4000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 8000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 16000,
+                "q": 1.8,
+                "gain_db": 0
+              }
+            ]
+          },
+          {
             "name": "Bass boost",
             "bands": [
               {
@@ -22345,6 +24278,101 @@
         ],
         "presets": [
           {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 20,
+                "q": 1,
+                "gain_db": -4
+              },
+              {
+                "hz": 62,
+                "q": 1,
+                "gain_db": -0.5
+              },
+              {
+                "hz": 125,
+                "q": 1,
+                "gain_db": -1
+              },
+              {
+                "hz": 200,
+                "q": 0.6,
+                "gain_db": -11
+              },
+              {
+                "hz": 500,
+                "q": 0.8,
+                "gain_db": -1
+              },
+              {
+                "hz": 1300,
+                "q": 0.6,
+                "gain_db": -3
+              },
+              {
+                "hz": 3200,
+                "q": 1.5,
+                "gain_db": 3
+              },
+              {
+                "hz": 8000,
+                "q": 2.5,
+                "gain_db": -2
+              },
+              {
+                "hz": 31,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 62,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 125,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 250,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 500,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 1000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 2000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 4000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 8000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 16000,
+                "q": 1.8,
+                "gain_db": 0
+              }
+            ]
+          },
+          {
             "name": "Bass boost",
             "bands": [
               {
@@ -22772,7 +24800,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -1,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 80,
@@ -22878,6 +24906,111 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 80,
+                "q": 1,
+                "gain_db": 0
+              },
+              {
+                "hz": 160,
+                "q": 1,
+                "gain_db": 3
+              },
+              {
+                "hz": 420,
+                "q": 0.5,
+                "gain_db": -6
+              },
+              {
+                "hz": 900,
+                "q": 0.9,
+                "gain_db": -4
+              },
+              {
+                "hz": 1560,
+                "q": 2,
+                "gain_db": 3
+              },
+              {
+                "hz": 2100,
+                "q": 1.2,
+                "gain_db": -9
+              },
+              {
+                "hz": 2550,
+                "q": 4,
+                "gain_db": 0
+              },
+              {
+                "hz": 3800,
+                "q": 2.5,
+                "gain_db": -9
+              },
+              {
+                "hz": 5200,
+                "q": 2.5,
+                "gain_db": -5
+              },
+              {
+                "hz": 12000,
+                "q": 2.29,
+                "gain_db": 3
+              },
+              {
+                "hz": 31,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 62,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 125,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 250,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 500,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 1000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 2000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 4000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 8000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 16000,
+                "q": 1.8,
+                "gain_db": 0
+              }
+            ]
+          },
           {
             "name": "Treble enhancement",
             "bands": [
@@ -24064,7 +26197,7 @@
       "eq": {
         "command": "0E01",
         "master_gain_db": -13,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "bands": [
           {
             "hz": 20,
@@ -24103,6 +26236,46 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 20,
+                "q": 1,
+                "gain_db": -4
+              },
+              {
+                "hz": 180,
+                "q": 0.8,
+                "gain_db": -10.5
+              },
+              {
+                "hz": 400,
+                "q": 0.6,
+                "gain_db": -3.2
+              },
+              {
+                "hz": 1000,
+                "q": 0.55,
+                "gain_db": -1.2
+              },
+              {
+                "hz": 2200,
+                "q": 2,
+                "gain_db": 4
+              },
+              {
+                "hz": 5700,
+                "q": 3,
+                "gain_db": -5
+              },
+              {
+                "hz": 7000,
+                "q": 3,
+                "gain_db": -3
+              }
+            ]
+          },
           {
             "name": "Bass boost",
             "bands": [
@@ -24503,7 +26676,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": 0,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 20,
@@ -24599,6 +26772,101 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 20,
+                "q": 0.5,
+                "gain_db": -13
+              },
+              {
+                "hz": 100,
+                "q": 0.8,
+                "gain_db": -4
+              },
+              {
+                "hz": 200,
+                "q": 1,
+                "gain_db": -7
+              },
+              {
+                "hz": 500,
+                "q": 1,
+                "gain_db": -8
+              },
+              {
+                "hz": 800,
+                "q": 1.5,
+                "gain_db": -5
+              },
+              {
+                "hz": 1600,
+                "q": 1.5,
+                "gain_db": 4
+              },
+              {
+                "hz": 320,
+                "q": 1.5,
+                "gain_db": -3
+              },
+              {
+                "hz": 60,
+                "q": 1,
+                "gain_db": 3
+              },
+              {
+                "hz": 31,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 62,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 125,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 250,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 500,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 1000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 2000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 4000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 8000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 16000,
+                "q": 1.8,
+                "gain_db": 0
+              }
+            ]
+          },
           {
             "name": "Treble enhancement",
             "bands": [
@@ -25716,6 +27984,46 @@
         ],
         "presets": [
           {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 20,
+                "q": 1,
+                "gain_db": -2
+              },
+              {
+                "hz": 50,
+                "q": 1.2,
+                "gain_db": 3
+              },
+              {
+                "hz": 140,
+                "q": 1,
+                "gain_db": -2
+              },
+              {
+                "hz": 260,
+                "q": 0.8,
+                "gain_db": -2
+              },
+              {
+                "hz": 1000,
+                "q": 0.6,
+                "gain_db": 1
+              },
+              {
+                "hz": 2000,
+                "q": 1,
+                "gain_db": 1
+              },
+              {
+                "hz": 3400,
+                "q": 1.5,
+                "gain_db": -2
+              }
+            ]
+          },
+          {
             "name": "Bass boost",
             "bands": [
               {
@@ -26082,7 +28390,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": 0,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 20,
@@ -26178,6 +28486,101 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 20,
+                "q": 1,
+                "gain_db": -9
+              },
+              {
+                "hz": 150,
+                "q": 0.6,
+                "gain_db": -2
+              },
+              {
+                "hz": 180,
+                "q": 0.8,
+                "gain_db": -2
+              },
+              {
+                "hz": 300,
+                "q": 0.8,
+                "gain_db": -0.5
+              },
+              {
+                "hz": 5000,
+                "q": 1.3,
+                "gain_db": -5
+              },
+              {
+                "hz": 8000,
+                "q": 1,
+                "gain_db": -11
+              },
+              {
+                "hz": 3000,
+                "q": 1.5,
+                "gain_db": 0.5
+              },
+              {
+                "hz": 550,
+                "q": 1.2,
+                "gain_db": 2
+              },
+              {
+                "hz": 31,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 62,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 125,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 250,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 500,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 1000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 2000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 4000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 8000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 16000,
+                "q": 1.8,
+                "gain_db": 0
+              }
+            ]
+          },
           {
             "name": "Treble enhancement",
             "bands": [
@@ -27251,13 +29654,15 @@
       "reports": [
         "data/soundpeats/reports/S22_0.7.5.txt",
         "data/soundpeats/reports/S22_0.7.5_recording.txt",
-        "data/soundpeats/reports/S22_0.7.5_recording_peatsaudio.txt"
+        "data/soundpeats/reports/S22_0.7.5_recording_peatsaudio.txt",
+        "data/soundpeats/reports/S22_0.7.5_recording_peatsaudio_2.txt",
+        "data/soundpeats/reports/S22_0.7.5_recording_2.txt"
       ],
       "notes": "Not in the official app's model lists; known from a user's device report (GitHub issue #5). Its chip family is not known. The EQ (9 bands, merged onto the classic bands as PeatsAudio does for S22) is from the user's recording of the official app (issue #10).",
       "eq": {
         "command": "0E02",
         "master_gain_db": -4.5,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "bands": [
           {
             "hz": 20,
@@ -27306,6 +29711,56 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 20,
+                "q": 1.5,
+                "gain_db": -10
+              },
+              {
+                "hz": 160,
+                "q": 1.4,
+                "gain_db": -8
+              },
+              {
+                "hz": 300,
+                "q": 0.8,
+                "gain_db": -5
+              },
+              {
+                "hz": 800,
+                "q": 1,
+                "gain_db": -3
+              },
+              {
+                "hz": 1800,
+                "q": 1.5,
+                "gain_db": 3.1
+              },
+              {
+                "hz": 2800,
+                "q": 1.5,
+                "gain_db": 3
+              },
+              {
+                "hz": 5000,
+                "q": 1,
+                "gain_db": -4
+              },
+              {
+                "hz": 8000,
+                "q": 1.2,
+                "gain_db": 4
+              },
+              {
+                "hz": 16000,
+                "q": 0.5,
+                "gain_db": 4
+              }
+            ]
+          },
           {
             "name": "Bass boost",
             "bands": [
@@ -27891,6 +30346,9 @@
       }
     },
     {
+      "not_offered": [
+        "personal_volume"
+      ],
       "firmware_code": "T2",
       "names": [
         "TRUEFREE Clip C10"
@@ -28784,7 +31242,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": 0,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 6200,
@@ -28890,6 +31348,111 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 6200,
+                "q": 1,
+                "gain_db": -4
+              },
+              {
+                "hz": 50,
+                "q": 0.2,
+                "gain_db": -5
+              },
+              {
+                "hz": 90,
+                "q": 0.6,
+                "gain_db": 5.5
+              },
+              {
+                "hz": 200,
+                "q": 4,
+                "gain_db": -1.5
+              },
+              {
+                "hz": 300,
+                "q": 0.3,
+                "gain_db": -7
+              },
+              {
+                "hz": 450,
+                "q": 1.5,
+                "gain_db": 1.5
+              },
+              {
+                "hz": 800,
+                "q": 1.1,
+                "gain_db": -10.5
+              },
+              {
+                "hz": 2100,
+                "q": 1.8,
+                "gain_db": 5
+              },
+              {
+                "hz": 3500,
+                "q": 2.5,
+                "gain_db": -2
+              },
+              {
+                "hz": 5500,
+                "q": 1.5,
+                "gain_db": -5
+              },
+              {
+                "hz": 31,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 62,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 125,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 250,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 500,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 1000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 2000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 4000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 8000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 16000,
+                "q": 1.8,
+                "gain_db": 0
+              }
+            ]
+          },
           {
             "name": "Treble enhancement",
             "bands": [
@@ -30130,6 +32693,61 @@
         ],
         "presets": [
           {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 20,
+                "q": 0.75,
+                "gain_db": -1.5
+              },
+              {
+                "hz": 30,
+                "q": 0.55,
+                "gain_db": -1
+              },
+              {
+                "hz": 60,
+                "q": 0.38,
+                "gain_db": -1
+              },
+              {
+                "hz": 200,
+                "q": 0.5,
+                "gain_db": -4.5
+              },
+              {
+                "hz": 500,
+                "q": 0.5,
+                "gain_db": -0.5
+              },
+              {
+                "hz": 800,
+                "q": 0.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 3000,
+                "q": 1.2,
+                "gain_db": -0.2
+              },
+              {
+                "hz": 5000,
+                "q": 1.8,
+                "gain_db": 0.6
+              },
+              {
+                "hz": 8000,
+                "q": 1.1,
+                "gain_db": -2.5
+              },
+              {
+                "hz": 9500,
+                "q": 4.2,
+                "gain_db": -3.5
+              }
+            ]
+          },
+          {
             "name": "Bass boost",
             "bands": [
               {
@@ -30596,7 +33214,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": 0,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 160,
@@ -30702,6 +33320,111 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 160,
+                "q": 1.2,
+                "gain_db": 1
+              },
+              {
+                "hz": 800,
+                "q": 1.3,
+                "gain_db": -5
+              },
+              {
+                "hz": 1850,
+                "q": 3,
+                "gain_db": -5
+              },
+              {
+                "hz": 2100,
+                "q": 2,
+                "gain_db": -6
+              },
+              {
+                "hz": 2550,
+                "q": 2.5,
+                "gain_db": -7
+              },
+              {
+                "hz": 3800,
+                "q": 2,
+                "gain_db": -7
+              },
+              {
+                "hz": 5200,
+                "q": 2,
+                "gain_db": -6
+              },
+              {
+                "hz": 1300,
+                "q": 2,
+                "gain_db": 3
+              },
+              {
+                "hz": 350,
+                "q": 0.3,
+                "gain_db": -6
+              },
+              {
+                "hz": 8000,
+                "q": 3,
+                "gain_db": 4
+              },
+              {
+                "hz": 31,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 62,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 125,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 250,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 500,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 1000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 2000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 4000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 8000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 16000,
+                "q": 1.8,
+                "gain_db": 0
+              }
+            ]
+          },
           {
             "name": "Treble enhancement",
             "bands": [
@@ -31886,7 +34609,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -1,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 80,
@@ -31992,6 +34715,111 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 80,
+                "q": 1,
+                "gain_db": 0
+              },
+              {
+                "hz": 160,
+                "q": 1,
+                "gain_db": 3
+              },
+              {
+                "hz": 420,
+                "q": 0.5,
+                "gain_db": -6
+              },
+              {
+                "hz": 900,
+                "q": 0.9,
+                "gain_db": -4
+              },
+              {
+                "hz": 1560,
+                "q": 2,
+                "gain_db": 3
+              },
+              {
+                "hz": 2100,
+                "q": 1.2,
+                "gain_db": -9
+              },
+              {
+                "hz": 2550,
+                "q": 4,
+                "gain_db": 0
+              },
+              {
+                "hz": 3800,
+                "q": 2.5,
+                "gain_db": -9
+              },
+              {
+                "hz": 5200,
+                "q": 2.5,
+                "gain_db": -5
+              },
+              {
+                "hz": 12000,
+                "q": 2.29,
+                "gain_db": 3
+              },
+              {
+                "hz": 31,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 62,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 125,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 250,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 500,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 1000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 2000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 4000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 8000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 16000,
+                "q": 1.8,
+                "gain_db": 0
+              }
+            ]
+          },
           {
             "name": "Treble enhancement",
             "bands": [
@@ -33178,7 +36006,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -1,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 80,
@@ -33284,6 +36112,111 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 80,
+                "q": 1,
+                "gain_db": 0
+              },
+              {
+                "hz": 160,
+                "q": 1,
+                "gain_db": 3
+              },
+              {
+                "hz": 420,
+                "q": 0.5,
+                "gain_db": -6
+              },
+              {
+                "hz": 900,
+                "q": 0.9,
+                "gain_db": -4
+              },
+              {
+                "hz": 1560,
+                "q": 2,
+                "gain_db": 3
+              },
+              {
+                "hz": 2100,
+                "q": 1.2,
+                "gain_db": -9
+              },
+              {
+                "hz": 2550,
+                "q": 4,
+                "gain_db": 0
+              },
+              {
+                "hz": 3800,
+                "q": 2.5,
+                "gain_db": -9
+              },
+              {
+                "hz": 5200,
+                "q": 2.5,
+                "gain_db": -5
+              },
+              {
+                "hz": 12000,
+                "q": 2.29,
+                "gain_db": 3
+              },
+              {
+                "hz": 31,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 62,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 125,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 250,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 500,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 1000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 2000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 4000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 8000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 16000,
+                "q": 1.8,
+                "gain_db": 0
+              }
+            ]
+          },
           {
             "name": "Treble enhancement",
             "bands": [
@@ -34525,6 +37458,61 @@
         ],
         "presets": [
           {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 20,
+                "q": 0.75,
+                "gain_db": -1.5
+              },
+              {
+                "hz": 60,
+                "q": 0.65,
+                "gain_db": 0.8
+              },
+              {
+                "hz": 90,
+                "q": 0.91,
+                "gain_db": 0.8
+              },
+              {
+                "hz": 200,
+                "q": 0.51,
+                "gain_db": -3
+              },
+              {
+                "hz": 800,
+                "q": 0.61,
+                "gain_db": 0.8
+              },
+              {
+                "hz": 3000,
+                "q": 1.1,
+                "gain_db": -2
+              },
+              {
+                "hz": 4000,
+                "q": 2.1,
+                "gain_db": -3
+              },
+              {
+                "hz": 7000,
+                "q": 1.2,
+                "gain_db": -1
+              },
+              {
+                "hz": 7800,
+                "q": 4,
+                "gain_db": -3
+              },
+              {
+                "hz": 9000,
+                "q": 3,
+                "gain_db": -1
+              }
+            ]
+          },
+          {
             "name": "Bass boost",
             "bands": [
               {
@@ -34991,7 +37979,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -10,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 150,
@@ -35082,6 +38070,96 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 150,
+                "q": 0.7,
+                "gain_db": 2.4
+              },
+              {
+                "hz": 320,
+                "q": 1,
+                "gain_db": 1.5
+              },
+              {
+                "hz": 580,
+                "q": 1.5,
+                "gain_db": 1
+              },
+              {
+                "hz": 900,
+                "q": 1,
+                "gain_db": 4.5
+              },
+              {
+                "hz": 1950,
+                "q": 0.8,
+                "gain_db": -7
+              },
+              {
+                "hz": 4000,
+                "q": 1.5,
+                "gain_db": -9
+              },
+              {
+                "hz": 8350,
+                "q": 0.7,
+                "gain_db": -5
+              },
+              {
+                "hz": 31,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 62,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 125,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 250,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 500,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 1000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 2000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 4000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 8000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 16000,
+                "q": 1.8,
+                "gain_db": 0
+              }
+            ]
+          },
           {
             "name": "Treble enhancement",
             "bands": [
@@ -36101,7 +39179,7 @@
       "eq": {
         "command": "000B",
         "master_gain_db": 0,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 20,
@@ -36187,6 +39265,91 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 20,
+                "q": 1.1,
+                "gain_db": -6
+              },
+              {
+                "hz": 50,
+                "q": 0.5,
+                "gain_db": -1
+              },
+              {
+                "hz": 220,
+                "q": 0.6,
+                "gain_db": -11
+              },
+              {
+                "hz": 900,
+                "q": 1,
+                "gain_db": 1
+              },
+              {
+                "hz": 2800,
+                "q": 0.8,
+                "gain_db": 5
+              },
+              {
+                "hz": 8000,
+                "q": 1.8,
+                "gain_db": -6
+              },
+              {
+                "hz": 31,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 62,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 125,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 250,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 500,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 1000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 2000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 4000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 8000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 16000,
+                "q": 1.8,
+                "gain_db": 0
+              }
+            ]
+          },
           {
             "name": "Treble enhancement",
             "bands": [
@@ -37168,7 +40331,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -5,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 40,
@@ -37269,6 +40432,106 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 40,
+                "q": 1,
+                "gain_db": 0
+              },
+              {
+                "hz": 65,
+                "q": 1,
+                "gain_db": 2.5
+              },
+              {
+                "hz": 150,
+                "q": 1.5,
+                "gain_db": 4
+              },
+              {
+                "hz": 430,
+                "q": 0.6,
+                "gain_db": -4.5
+              },
+              {
+                "hz": 860,
+                "q": 1,
+                "gain_db": -1
+              },
+              {
+                "hz": 1830,
+                "q": 2,
+                "gain_db": 0.5
+              },
+              {
+                "hz": 3000,
+                "q": 2,
+                "gain_db": 1
+              },
+              {
+                "hz": 4880,
+                "q": 2,
+                "gain_db": -8
+              },
+              {
+                "hz": 7000,
+                "q": 3,
+                "gain_db": -5
+              },
+              {
+                "hz": 31,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 62,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 125,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 250,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 500,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 1000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 2000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 4000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 8000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 16000,
+                "q": 1.8,
+                "gain_db": 0
+              }
+            ]
+          },
           {
             "name": "Treble enhancement",
             "bands": [
@@ -38399,7 +41662,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": 0,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 90,
@@ -38485,6 +41748,91 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 90,
+                "q": 0.9,
+                "gain_db": 0
+              },
+              {
+                "hz": 480,
+                "q": 0.7,
+                "gain_db": -7
+              },
+              {
+                "hz": 1500,
+                "q": 1.9,
+                "gain_db": 3.6
+              },
+              {
+                "hz": 2580,
+                "q": 0.8,
+                "gain_db": -16
+              },
+              {
+                "hz": 3760,
+                "q": 2.5,
+                "gain_db": 2.5
+              },
+              {
+                "hz": 5020,
+                "q": 3.5,
+                "gain_db": -0.5
+              },
+              {
+                "hz": 6190,
+                "q": 2.5,
+                "gain_db": -7
+              },
+              {
+                "hz": 7830,
+                "q": 2.8,
+                "gain_db": -8
+              },
+              {
+                "hz": 62,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 125,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 250,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 500,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 1000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 2000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 4000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 8000,
+                "q": 1.8,
+                "gain_db": 0
+              }
+            ]
+          },
           {
             "name": "Treble enhancement",
             "bands": [
@@ -39452,7 +42800,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": 0,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 35,
@@ -39523,6 +42871,76 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 35,
+                "q": 1.5,
+                "gain_db": -10
+              },
+              {
+                "hz": 250,
+                "q": 1.2,
+                "gain_db": -10
+              },
+              {
+                "hz": 550,
+                "q": 1,
+                "gain_db": -3
+              },
+              {
+                "hz": 31,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 62,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 125,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 250,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 500,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 1000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 2000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 4000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 8000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 16000,
+                "q": 1.8,
+                "gain_db": 0
+              }
+            ]
+          },
           {
             "name": "Treble enhancement",
             "bands": [
@@ -40377,6 +43795,61 @@
         ],
         "presets": [
           {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 20,
+                "q": 0.75,
+                "gain_db": -1.5
+              },
+              {
+                "hz": 60,
+                "q": 0.65,
+                "gain_db": 0.8
+              },
+              {
+                "hz": 90,
+                "q": 0.91,
+                "gain_db": 0.8
+              },
+              {
+                "hz": 200,
+                "q": 0.51,
+                "gain_db": -3
+              },
+              {
+                "hz": 800,
+                "q": 0.61,
+                "gain_db": 0.8
+              },
+              {
+                "hz": 3000,
+                "q": 1.1,
+                "gain_db": -2
+              },
+              {
+                "hz": 4000,
+                "q": 2.1,
+                "gain_db": -3
+              },
+              {
+                "hz": 7000,
+                "q": 1.2,
+                "gain_db": -1
+              },
+              {
+                "hz": 7800,
+                "q": 4,
+                "gain_db": -3
+              },
+              {
+                "hz": 9000,
+                "q": 3,
+                "gain_db": -1
+              }
+            ]
+          },
+          {
             "name": "Bass boost",
             "bands": [
               {
@@ -40843,7 +44316,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -5,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 35,
@@ -40919,6 +44392,81 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 35,
+                "q": 0.6,
+                "gain_db": -8
+              },
+              {
+                "hz": 210,
+                "q": 1.1,
+                "gain_db": -6
+              },
+              {
+                "hz": 350,
+                "q": 0.8,
+                "gain_db": -3
+              },
+              {
+                "hz": 630,
+                "q": 1.1,
+                "gain_db": -2
+              },
+              {
+                "hz": 1300,
+                "q": 1.6,
+                "gain_db": -2.5
+              },
+              {
+                "hz": 2300,
+                "q": 1.3,
+                "gain_db": 8
+              },
+              {
+                "hz": 62,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 125,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 250,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 500,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 1000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 2000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 4000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 8000,
+                "q": 1.8,
+                "gain_db": 0
+              }
+            ]
+          },
           {
             "name": "Treble enhancement",
             "bands": [
@@ -41795,7 +45343,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -3,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 50,
@@ -41881,6 +45429,91 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 50,
+                "q": 1,
+                "gain_db": 0
+              },
+              {
+                "hz": 100,
+                "q": 0.7,
+                "gain_db": 1.2
+              },
+              {
+                "hz": 300,
+                "q": 0.8,
+                "gain_db": -2
+              },
+              {
+                "hz": 2000,
+                "q": 1,
+                "gain_db": 1
+              },
+              {
+                "hz": 4000,
+                "q": 2,
+                "gain_db": -5
+              },
+              {
+                "hz": 8000,
+                "q": 1,
+                "gain_db": -3
+              },
+              {
+                "hz": 31,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 62,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 125,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 250,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 500,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 1000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 2000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 4000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 8000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 16000,
+                "q": 1.8,
+                "gain_db": 0
+              }
+            ]
+          },
           {
             "name": "Treble enhancement",
             "bands": [
@@ -42847,7 +46480,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -2.3,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 50,
@@ -42933,6 +46566,91 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 50,
+                "q": 1,
+                "gain_db": 0
+              },
+              {
+                "hz": 100,
+                "q": 0.7,
+                "gain_db": 1.2
+              },
+              {
+                "hz": 300,
+                "q": 0.8,
+                "gain_db": -2
+              },
+              {
+                "hz": 2000,
+                "q": 1,
+                "gain_db": 1
+              },
+              {
+                "hz": 4000,
+                "q": 2,
+                "gain_db": -6
+              },
+              {
+                "hz": 8000,
+                "q": 1,
+                "gain_db": -1
+              },
+              {
+                "hz": 31,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 62,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 125,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 250,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 500,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 1000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 2000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 4000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 8000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 16000,
+                "q": 1.8,
+                "gain_db": 0
+              }
+            ]
+          },
           {
             "name": "Treble enhancement",
             "bands": [
@@ -43950,6 +47668,56 @@
         ],
         "presets": [
           {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 60,
+                "q": 0.38,
+                "gain_db": -0.5
+              },
+              {
+                "hz": 125,
+                "q": 1.5,
+                "gain_db": 0.1
+              },
+              {
+                "hz": 250,
+                "q": 0.5,
+                "gain_db": -2.5
+              },
+              {
+                "hz": 500,
+                "q": 1.5,
+                "gain_db": 0.05
+              },
+              {
+                "hz": 1000,
+                "q": 1.5,
+                "gain_db": 0.05
+              },
+              {
+                "hz": 3000,
+                "q": 0.7,
+                "gain_db": 0.8
+              },
+              {
+                "hz": 5000,
+                "q": 0.5,
+                "gain_db": 3
+              },
+              {
+                "hz": 7000,
+                "q": 1.5,
+                "gain_db": 0.05
+              },
+              {
+                "hz": 9500,
+                "q": 2.8,
+                "gain_db": -3.5
+              }
+            ]
+          },
+          {
             "name": "Bass boost",
             "bands": [
               {
@@ -44416,7 +48184,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": 0,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 180,
@@ -44507,6 +48275,96 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 180,
+                "q": 1,
+                "gain_db": 6
+              },
+              {
+                "hz": 310,
+                "q": 1,
+                "gain_db": -6
+              },
+              {
+                "hz": 1000,
+                "q": 1,
+                "gain_db": -1
+              },
+              {
+                "hz": 2500,
+                "q": 1.8,
+                "gain_db": -5
+              },
+              {
+                "hz": 3600,
+                "q": 2,
+                "gain_db": -9
+              },
+              {
+                "hz": 4300,
+                "q": 2.3,
+                "gain_db": -10
+              },
+              {
+                "hz": 10000,
+                "q": 2,
+                "gain_db": 3
+              },
+              {
+                "hz": 31,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 62,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 125,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 250,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 500,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 1000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 2000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 4000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 8000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 16000,
+                "q": 1.8,
+                "gain_db": 0
+              }
+            ]
+          },
           {
             "name": "Treble enhancement",
             "bands": [
@@ -45528,7 +49386,7 @@
       "eq": {
         "command": "0E01",
         "master_gain_db": -3,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "bands": [
           {
             "hz": 31,
@@ -45582,6 +49440,61 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 31,
+                "q": 1.5,
+                "gain_db": 1
+              },
+              {
+                "hz": 62,
+                "q": 1.5,
+                "gain_db": 1.1
+              },
+              {
+                "hz": 125,
+                "q": 1.5,
+                "gain_db": -0.2
+              },
+              {
+                "hz": 250,
+                "q": 1.5,
+                "gain_db": -1.7
+              },
+              {
+                "hz": 500,
+                "q": 1.8,
+                "gain_db": 0.7
+              },
+              {
+                "hz": 1000,
+                "q": 1.8,
+                "gain_db": 0.7
+              },
+              {
+                "hz": 2000,
+                "q": 1.5,
+                "gain_db": 1.1
+              },
+              {
+                "hz": 4000,
+                "q": 3.5,
+                "gain_db": -1.8
+              },
+              {
+                "hz": 6000,
+                "q": 1.8,
+                "gain_db": 0.8
+              },
+              {
+                "hz": 8000,
+                "q": 1.8,
+                "gain_db": 0.2
+              }
+            ]
+          },
           {
             "name": "Bass boost",
             "bands": [
@@ -46104,7 +50017,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -3,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 15,
@@ -46190,6 +50103,91 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 15,
+                "q": 1.4,
+                "gain_db": -22
+              },
+              {
+                "hz": 80,
+                "q": 0.65,
+                "gain_db": 4
+              },
+              {
+                "hz": 355,
+                "q": 1,
+                "gain_db": -6.2
+              },
+              {
+                "hz": 3200,
+                "q": 1.5,
+                "gain_db": -2.7
+              },
+              {
+                "hz": 6150,
+                "q": 1.1,
+                "gain_db": -10.8
+              },
+              {
+                "hz": 9000,
+                "q": 1,
+                "gain_db": 0.6
+              },
+              {
+                "hz": 14080,
+                "q": 0.75,
+                "gain_db": -7.3
+              },
+              {
+                "hz": 20000,
+                "q": 0.55,
+                "gain_db": -4
+              },
+              {
+                "hz": 62,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 125,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 250,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 500,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 1000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 2000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 4000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 8000,
+                "q": 1.8,
+                "gain_db": 0
+              }
+            ]
+          },
           {
             "name": "Treble enhancement",
             "bands": [
@@ -47158,7 +51156,7 @@
       "eq": {
         "command": "0E01",
         "master_gain_db": -12,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "bands": [
           {
             "hz": 20,
@@ -47212,6 +51210,61 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 20,
+                "q": 1.2,
+                "gain_db": 3
+              },
+              {
+                "hz": 65,
+                "q": 2,
+                "gain_db": 2
+              },
+              {
+                "hz": 160,
+                "q": 1.5,
+                "gain_db": -8
+              },
+              {
+                "hz": 800,
+                "q": 1.5,
+                "gain_db": 1.5
+              },
+              {
+                "hz": 1800,
+                "q": 1.2,
+                "gain_db": 9
+              },
+              {
+                "hz": 3800,
+                "q": 6,
+                "gain_db": 2
+              },
+              {
+                "hz": 5500,
+                "q": 2,
+                "gain_db": -4.5
+              },
+              {
+                "hz": 8200,
+                "q": 3,
+                "gain_db": -4
+              },
+              {
+                "hz": 10000,
+                "q": 1.2,
+                "gain_db": 9
+              },
+              {
+                "hz": 16000,
+                "q": 0.8,
+                "gain_db": 10
+              }
+            ]
+          },
           {
             "name": "Bass boost",
             "bands": [
@@ -47768,7 +51821,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -4,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 70,
@@ -47864,6 +51917,101 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 70,
+                "q": 1,
+                "gain_db": 2
+              },
+              {
+                "hz": 100,
+                "q": 1.5,
+                "gain_db": -4
+              },
+              {
+                "hz": 150,
+                "q": 1,
+                "gain_db": -6
+              },
+              {
+                "hz": 200,
+                "q": 0.9,
+                "gain_db": -3
+              },
+              {
+                "hz": 300,
+                "q": 1,
+                "gain_db": -4
+              },
+              {
+                "hz": 800,
+                "q": 1.5,
+                "gain_db": -2
+              },
+              {
+                "hz": 4000,
+                "q": 0.8,
+                "gain_db": 3
+              },
+              {
+                "hz": 6000,
+                "q": 0.8,
+                "gain_db": 3
+              },
+              {
+                "hz": 31,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 62,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 125,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 250,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 500,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 1000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 2000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 4000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 8000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 16000,
+                "q": 1.8,
+                "gain_db": 0
+              }
+            ]
+          },
           {
             "name": "Treble enhancement",
             "bands": [
@@ -48953,7 +53101,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -9,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 20,
@@ -49059,6 +53207,111 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 20,
+                "q": 0.5,
+                "gain_db": -1
+              },
+              {
+                "hz": 50,
+                "q": 0.6,
+                "gain_db": 4
+              },
+              {
+                "hz": 280,
+                "q": 0.6,
+                "gain_db": -4
+              },
+              {
+                "hz": 800,
+                "q": 0.8,
+                "gain_db": 1
+              },
+              {
+                "hz": 1800,
+                "q": 0.8,
+                "gain_db": 1.5
+              },
+              {
+                "hz": 2900,
+                "q": 1,
+                "gain_db": 8
+              },
+              {
+                "hz": 4000,
+                "q": 1.5,
+                "gain_db": -5
+              },
+              {
+                "hz": 5000,
+                "q": 2,
+                "gain_db": -1
+              },
+              {
+                "hz": 8000,
+                "q": 2.5,
+                "gain_db": -1.5
+              },
+              {
+                "hz": 12000,
+                "q": 1,
+                "gain_db": 2
+              },
+              {
+                "hz": 31,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 62,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 125,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 250,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 500,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 1000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 2000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 4000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 8000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 16000,
+                "q": 1.8,
+                "gain_db": 0
+              }
+            ]
+          },
           {
             "name": "Treble enhancement",
             "bands": [
@@ -50282,6 +54535,41 @@
         ],
         "presets": [
           {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 60,
+                "q": 1,
+                "gain_db": 3
+              },
+              {
+                "hz": 180,
+                "q": 0.2,
+                "gain_db": -2
+              },
+              {
+                "hz": 350,
+                "q": 1,
+                "gain_db": -3
+              },
+              {
+                "hz": 900,
+                "q": 3,
+                "gain_db": -3
+              },
+              {
+                "hz": 3100,
+                "q": 3,
+                "gain_db": -3
+              },
+              {
+                "hz": 3000,
+                "q": 8,
+                "gain_db": 0
+              }
+            ]
+          },
+          {
             "name": "Bass boost",
             "bands": [
               {
@@ -50680,6 +54968,91 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 50,
+                "q": 0.9,
+                "gain_db": 0
+              },
+              {
+                "hz": 90,
+                "q": 0.7,
+                "gain_db": 0.1
+              },
+              {
+                "hz": 310,
+                "q": 1,
+                "gain_db": -4
+              },
+              {
+                "hz": 600,
+                "q": 1,
+                "gain_db": -1
+              },
+              {
+                "hz": 1550,
+                "q": 1.5,
+                "gain_db": 3
+              },
+              {
+                "hz": 2580,
+                "q": 0.8,
+                "gain_db": -10
+              },
+              {
+                "hz": 6200,
+                "q": 2.5,
+                "gain_db": -7
+              },
+              {
+                "hz": 7830,
+                "q": 2.8,
+                "gain_db": -8
+              },
+              {
+                "hz": 62,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 125,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 250,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 500,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 1000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 2000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 4000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 8000,
+                "q": 1.8,
+                "gain_db": 0
+              }
+            ]
+          },
           {
             "name": "Bass boost",
             "bands": [
@@ -51387,13 +55760,19 @@
       "family_conflict": false,
       "transport": "spp",
       "eq_command": "0E02",
-      "notes": "Untested.",
+      "reports": [
+        "data/soundpeats/reports/S7_0.0.26.txt",
+        "data/soundpeats/reports/S7_0.0.26_recording_peatsaudio.txt",
+        "data/soundpeats/reports/S7_0.0.26_recording.txt",
+        "data/soundpeats/reports/S7_0.0.26_recording_dolby_on.txt"
+      ],
+      "notes": "A user's device report and recordings of PeatsAudio and SOUNDPEATS (GitHub issues #99 and #102). PeatsAudio's presets are the table's byte for byte; its Classic curve, which is also its flat one, sends 0.1 dB on the adjustable bands, so those are the base here.",
       "eq_merge": "append_after_classic",
       "custom_eq_bands": 10,
       "eq": {
         "command": "0E02",
         "master_gain_db": -3,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 40,
@@ -51450,55 +55829,160 @@
           {
             "hz": 31,
             "q": 1.8,
-            "base_gain_db": 0
+            "base_gain_db": 0.1
           },
           {
             "hz": 62,
             "q": 1.8,
-            "base_gain_db": 0
+            "base_gain_db": 0.1
           },
           {
             "hz": 125,
             "q": 1.8,
-            "base_gain_db": 0
+            "base_gain_db": 0.1
           },
           {
             "hz": 250,
             "q": 1.8,
-            "base_gain_db": 0
+            "base_gain_db": 0.1
           },
           {
             "hz": 500,
             "q": 1.8,
-            "base_gain_db": 0
+            "base_gain_db": 0.1
           },
           {
             "hz": 1000,
             "q": 1.8,
-            "base_gain_db": 0
+            "base_gain_db": 0.1
           },
           {
             "hz": 2000,
             "q": 1.8,
-            "base_gain_db": 0
+            "base_gain_db": 0.1
           },
           {
             "hz": 4000,
             "q": 1.8,
-            "base_gain_db": 0
+            "base_gain_db": 0.1
           },
           {
             "hz": 8000,
             "q": 1.8,
-            "base_gain_db": 0
+            "base_gain_db": 0.1
           },
           {
             "hz": 16000,
             "q": 1.8,
-            "base_gain_db": 0
+            "base_gain_db": 0.1
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 40,
+                "q": 1,
+                "gain_db": 0
+              },
+              {
+                "hz": 80,
+                "q": 1,
+                "gain_db": 2
+              },
+              {
+                "hz": 250,
+                "q": 1.4,
+                "gain_db": -4.8
+              },
+              {
+                "hz": 600,
+                "q": 1,
+                "gain_db": -1
+              },
+              {
+                "hz": 1550,
+                "q": 1.5,
+                "gain_db": 2.5
+              },
+              {
+                "hz": 2000,
+                "q": 1,
+                "gain_db": -0.9
+              },
+              {
+                "hz": 2580,
+                "q": 0.8,
+                "gain_db": -9
+              },
+              {
+                "hz": 6200,
+                "q": 2.5,
+                "gain_db": -8
+              },
+              {
+                "hz": 7830,
+                "q": 2.8,
+                "gain_db": -11
+              },
+              {
+                "hz": 11500,
+                "q": 3,
+                "gain_db": 1
+              },
+              {
+                "hz": 31,
+                "q": 1.8,
+                "gain_db": 0.1
+              },
+              {
+                "hz": 62,
+                "q": 1.8,
+                "gain_db": 0.1
+              },
+              {
+                "hz": 125,
+                "q": 1.8,
+                "gain_db": 0.1
+              },
+              {
+                "hz": 250,
+                "q": 1.8,
+                "gain_db": 0.1
+              },
+              {
+                "hz": 500,
+                "q": 1.8,
+                "gain_db": 0.1
+              },
+              {
+                "hz": 1000,
+                "q": 1.8,
+                "gain_db": 0.1
+              },
+              {
+                "hz": 2000,
+                "q": 1.8,
+                "gain_db": 0.1
+              },
+              {
+                "hz": 4000,
+                "q": 1.8,
+                "gain_db": 0.1
+              },
+              {
+                "hz": 8000,
+                "q": 1.8,
+                "gain_db": 0.1
+              },
+              {
+                "hz": 16000,
+                "q": 1.8,
+                "gain_db": 0.1
+              }
+            ]
+          },
           {
             "name": "Treble enhancement",
             "bands": [
@@ -52581,7 +57065,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -4.5,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "bands": [
           {
             "hz": 20,
@@ -52630,6 +57114,56 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 20,
+                "q": 1.5,
+                "gain_db": -10
+              },
+              {
+                "hz": 160,
+                "q": 1.4,
+                "gain_db": -8
+              },
+              {
+                "hz": 300,
+                "q": 0.8,
+                "gain_db": -5
+              },
+              {
+                "hz": 800,
+                "q": 1,
+                "gain_db": -3
+              },
+              {
+                "hz": 1800,
+                "q": 1.5,
+                "gain_db": 3.1
+              },
+              {
+                "hz": 2800,
+                "q": 1.5,
+                "gain_db": 3
+              },
+              {
+                "hz": 5000,
+                "q": 1,
+                "gain_db": -4
+              },
+              {
+                "hz": 8000,
+                "q": 1.2,
+                "gain_db": 4
+              },
+              {
+                "hz": 16000,
+                "q": 0.5,
+                "gain_db": 4
+              }
+            ]
+          },
           {
             "name": "Bass boost",
             "bands": [
@@ -53231,7 +57765,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -3.5,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 20,
@@ -53317,6 +57851,91 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 20,
+                "q": 1.4,
+                "gain_db": -4
+              },
+              {
+                "hz": 60,
+                "q": 0.6,
+                "gain_db": 5.8
+              },
+              {
+                "hz": 230,
+                "q": 1.3,
+                "gain_db": -7
+              },
+              {
+                "hz": 650,
+                "q": 0.5,
+                "gain_db": -0.8
+              },
+              {
+                "hz": 2800,
+                "q": 0.75,
+                "gain_db": 4.9
+              },
+              {
+                "hz": 4040,
+                "q": 1.8,
+                "gain_db": -7.7
+              },
+              {
+                "hz": 6000,
+                "q": 1.8,
+                "gain_db": -6.8
+              },
+              {
+                "hz": 14500,
+                "q": 0.3,
+                "gain_db": 1.6
+              },
+              {
+                "hz": 62,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 125,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 250,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 500,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 1000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 2000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 4000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 8000,
+                "q": 1.8,
+                "gain_db": 0
+              }
+            ]
+          },
           {
             "name": "Treble enhancement",
             "bands": [
@@ -54288,7 +58907,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -2,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 20,
@@ -54374,6 +58993,91 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 20,
+                "q": 0.2,
+                "gain_db": -5.7
+              },
+              {
+                "hz": 180,
+                "q": 1,
+                "gain_db": -9.4
+              },
+              {
+                "hz": 420,
+                "q": 0.5,
+                "gain_db": -11
+              },
+              {
+                "hz": 2000,
+                "q": 3,
+                "gain_db": -4.2
+              },
+              {
+                "hz": 2800,
+                "q": 1.2,
+                "gain_db": 3.8
+              },
+              {
+                "hz": 3800,
+                "q": 3,
+                "gain_db": -3.2
+              },
+              {
+                "hz": 8200,
+                "q": 4,
+                "gain_db": -2
+              },
+              {
+                "hz": 14000,
+                "q": 0.1,
+                "gain_db": 3.5
+              },
+              {
+                "hz": 62,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 125,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 250,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 500,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 1000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 2000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 4000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 8000,
+                "q": 1.8,
+                "gain_db": 0
+              }
+            ]
+          },
           {
             "name": "Treble enhancement",
             "bands": [
@@ -55358,7 +60062,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -0.5,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 50,
@@ -55444,6 +60148,91 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 50,
+                "q": 0.75,
+                "gain_db": 0.75
+              },
+              {
+                "hz": 120,
+                "q": 1,
+                "gain_db": 1
+              },
+              {
+                "hz": 300,
+                "q": 1.5,
+                "gain_db": -7
+              },
+              {
+                "hz": 560,
+                "q": 0.75,
+                "gain_db": -2
+              },
+              {
+                "hz": 2000,
+                "q": 1.5,
+                "gain_db": -3.5
+              },
+              {
+                "hz": 4000,
+                "q": 3,
+                "gain_db": -6
+              },
+              {
+                "hz": 6500,
+                "q": 3,
+                "gain_db": -5
+              },
+              {
+                "hz": 8000,
+                "q": 1,
+                "gain_db": 0.3
+              },
+              {
+                "hz": 62,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 125,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 250,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 500,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 1000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 2000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 4000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 8000,
+                "q": 1.8,
+                "gain_db": 0
+              }
+            ]
+          },
           {
             "name": "Treble enhancement",
             "bands": [
@@ -56413,7 +61202,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -2,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 20,
@@ -56509,6 +61298,101 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 20,
+                "q": 1,
+                "gain_db": -2
+              },
+              {
+                "hz": 80,
+                "q": 0.9,
+                "gain_db": 2
+              },
+              {
+                "hz": 200,
+                "q": 0.9,
+                "gain_db": -14
+              },
+              {
+                "hz": 500,
+                "q": 2,
+                "gain_db": -2
+              },
+              {
+                "hz": 1600,
+                "q": 2,
+                "gain_db": -7
+              },
+              {
+                "hz": 2800,
+                "q": 3,
+                "gain_db": -2
+              },
+              {
+                "hz": 6000,
+                "q": 2.5,
+                "gain_db": 1
+              },
+              {
+                "hz": 8000,
+                "q": 2,
+                "gain_db": -8
+              },
+              {
+                "hz": 31,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 62,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 125,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 250,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 500,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 1000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 2000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 4000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 8000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 16000,
+                "q": 1.8,
+                "gain_db": 0
+              }
+            ]
+          },
           {
             "name": "Treble enhancement",
             "bands": [
@@ -57611,7 +62495,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -8,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 35,
@@ -57697,6 +62581,91 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 35,
+                "q": 0.55,
+                "gain_db": -4.5
+              },
+              {
+                "hz": 210,
+                "q": 1.1,
+                "gain_db": -5.5
+              },
+              {
+                "hz": 350,
+                "q": 0.8,
+                "gain_db": -4.5
+              },
+              {
+                "hz": 630,
+                "q": 1.1,
+                "gain_db": -3
+              },
+              {
+                "hz": 1000,
+                "q": 0.75,
+                "gain_db": 0.2
+              },
+              {
+                "hz": 1200,
+                "q": 1.6,
+                "gain_db": -0.5
+              },
+              {
+                "hz": 2300,
+                "q": 1.2,
+                "gain_db": 7
+              },
+              {
+                "hz": 3900,
+                "q": 1.8,
+                "gain_db": -2.5
+              },
+              {
+                "hz": 62,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 125,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 250,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 500,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 1000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 2000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 4000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 8000,
+                "q": 1.8,
+                "gain_db": 0
+              }
+            ]
+          },
           {
             "name": "Treble enhancement",
             "bands": [
@@ -58680,7 +63649,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -2,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 30,
@@ -58766,6 +63735,91 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 30,
+                "q": 0.9,
+                "gain_db": 0.2
+              },
+              {
+                "hz": 85,
+                "q": 0.6,
+                "gain_db": 4
+              },
+              {
+                "hz": 280,
+                "q": 1.5,
+                "gain_db": -5
+              },
+              {
+                "hz": 780,
+                "q": 1,
+                "gain_db": -1.2
+              },
+              {
+                "hz": 2800,
+                "q": 0.75,
+                "gain_db": 12
+              },
+              {
+                "hz": 3850,
+                "q": 0.95,
+                "gain_db": -22
+              },
+              {
+                "hz": 7700,
+                "q": 1.8,
+                "gain_db": -8.5
+              },
+              {
+                "hz": 16000,
+                "q": 0.3,
+                "gain_db": 3
+              },
+              {
+                "hz": 62,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 125,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 250,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 500,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 1000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 2000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 4000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 8000,
+                "q": 1.8,
+                "gain_db": 0
+              }
+            ]
+          },
           {
             "name": "Treble enhancement",
             "bands": [
@@ -59728,13 +64782,19 @@
       "family_conflict": false,
       "transport": "spp",
       "eq_command": "0E02",
-      "notes": "Untested.",
+      "reports": [
+        "data/soundpeats/reports/S19_0.2.9.txt",
+        "data/soundpeats/reports/S19_0.2.9_recording_peatsaudio.txt",
+        "data/soundpeats/reports/S19_0.2.9_recording.txt",
+        "data/soundpeats/reports/S19_0.2.9_recording_spatial_on.txt"
+      ],
+      "notes": "A user's device report and recordings of PeatsAudio and SOUNDPEATS (GitHub issues #98 and #101). PeatsAudio's presets are the table's byte for byte; its Classic curve, which is also its flat one, sends 0.1 dB on the adjustable bands, so those are the base here.",
       "eq_merge": "append_after_classic",
       "custom_eq_bands": 8,
       "eq": {
         "command": "0E02",
         "master_gain_db": -0.5,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 40,
@@ -59781,45 +64841,130 @@
           {
             "hz": 62,
             "q": 1.8,
-            "base_gain_db": 0
+            "base_gain_db": 0.1
           },
           {
             "hz": 125,
             "q": 1.8,
-            "base_gain_db": 0
+            "base_gain_db": 0.1
           },
           {
             "hz": 250,
             "q": 1.8,
-            "base_gain_db": 0
+            "base_gain_db": 0.1
           },
           {
             "hz": 500,
             "q": 1.8,
-            "base_gain_db": 0
+            "base_gain_db": 0.1
           },
           {
             "hz": 1000,
             "q": 1.8,
-            "base_gain_db": 0
+            "base_gain_db": 0.1
           },
           {
             "hz": 2000,
             "q": 1.8,
-            "base_gain_db": 0
+            "base_gain_db": 0.1
           },
           {
             "hz": 4000,
             "q": 1.8,
-            "base_gain_db": 0
+            "base_gain_db": 0.1
           },
           {
             "hz": 8000,
             "q": 1.8,
-            "base_gain_db": 0
+            "base_gain_db": 0.1
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 40,
+                "q": 0.9,
+                "gain_db": 0
+              },
+              {
+                "hz": 90,
+                "q": 0.8,
+                "gain_db": 3
+              },
+              {
+                "hz": 260,
+                "q": 1.5,
+                "gain_db": -5
+              },
+              {
+                "hz": 400,
+                "q": 0.8,
+                "gain_db": 1
+              },
+              {
+                "hz": 2300,
+                "q": 1.2,
+                "gain_db": 3.5
+              },
+              {
+                "hz": 3916,
+                "q": 1.3,
+                "gain_db": -7
+              },
+              {
+                "hz": 6800,
+                "q": 2,
+                "gain_db": -6
+              },
+              {
+                "hz": 9000,
+                "q": 1.6,
+                "gain_db": 2
+              },
+              {
+                "hz": 62,
+                "q": 1.8,
+                "gain_db": 0.1
+              },
+              {
+                "hz": 125,
+                "q": 1.8,
+                "gain_db": 0.1
+              },
+              {
+                "hz": 250,
+                "q": 1.8,
+                "gain_db": 0.1
+              },
+              {
+                "hz": 500,
+                "q": 1.8,
+                "gain_db": 0.1
+              },
+              {
+                "hz": 1000,
+                "q": 1.8,
+                "gain_db": 0.1
+              },
+              {
+                "hz": 2000,
+                "q": 1.8,
+                "gain_db": 0.1
+              },
+              {
+                "hz": 4000,
+                "q": 1.8,
+                "gain_db": 0.1
+              },
+              {
+                "hz": 8000,
+                "q": 1.8,
+                "gain_db": 0.1
+              }
+            ]
+          },
           {
             "name": "Treble enhancement",
             "bands": [
@@ -60791,7 +65936,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -9,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 20,
@@ -60897,6 +66042,111 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 20,
+                "q": 0.5,
+                "gain_db": -1
+              },
+              {
+                "hz": 50,
+                "q": 0.6,
+                "gain_db": 4
+              },
+              {
+                "hz": 280,
+                "q": 0.6,
+                "gain_db": -4
+              },
+              {
+                "hz": 800,
+                "q": 0.8,
+                "gain_db": 1
+              },
+              {
+                "hz": 1800,
+                "q": 0.8,
+                "gain_db": 1.5
+              },
+              {
+                "hz": 2900,
+                "q": 1,
+                "gain_db": 8
+              },
+              {
+                "hz": 4000,
+                "q": 1.5,
+                "gain_db": -5
+              },
+              {
+                "hz": 5000,
+                "q": 2,
+                "gain_db": -1
+              },
+              {
+                "hz": 8000,
+                "q": 2.5,
+                "gain_db": -1.5
+              },
+              {
+                "hz": 12000,
+                "q": 1,
+                "gain_db": 2
+              },
+              {
+                "hz": 31,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 62,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 125,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 250,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 500,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 1000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 2000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 4000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 8000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 16000,
+                "q": 1.8,
+                "gain_db": 0
+              }
+            ]
+          },
           {
             "name": "Treble enhancement",
             "bands": [
@@ -62085,7 +67335,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -0.5,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 40,
@@ -62171,6 +67421,91 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 40,
+                "q": 0.9,
+                "gain_db": 0
+              },
+              {
+                "hz": 90,
+                "q": 0.8,
+                "gain_db": 3
+              },
+              {
+                "hz": 260,
+                "q": 1.5,
+                "gain_db": -5
+              },
+              {
+                "hz": 400,
+                "q": 0.8,
+                "gain_db": 1
+              },
+              {
+                "hz": 2300,
+                "q": 1.2,
+                "gain_db": 3.5
+              },
+              {
+                "hz": 3916,
+                "q": 1.3,
+                "gain_db": -7
+              },
+              {
+                "hz": 6800,
+                "q": 2,
+                "gain_db": -6
+              },
+              {
+                "hz": 9000,
+                "q": 1.6,
+                "gain_db": 2
+              },
+              {
+                "hz": 62,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 125,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 250,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 500,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 1000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 2000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 4000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 8000,
+                "q": 1.8,
+                "gain_db": 0
+              }
+            ]
+          },
           {
             "name": "Treble enhancement",
             "bands": [
@@ -63142,7 +68477,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": 0,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "bands": [
           {
             "hz": 65,
@@ -63191,6 +68526,56 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 65,
+                "q": 0.8,
+                "gain_db": 3.2
+              },
+              {
+                "hz": 230,
+                "q": 1.8,
+                "gain_db": -4
+              },
+              {
+                "hz": 650,
+                "q": 0.6,
+                "gain_db": -2.5
+              },
+              {
+                "hz": 1800,
+                "q": 0.6,
+                "gain_db": 3.3
+              },
+              {
+                "hz": 2200,
+                "q": 1.8,
+                "gain_db": -7.5
+              },
+              {
+                "hz": 3800,
+                "q": 1.2,
+                "gain_db": -15.5
+              },
+              {
+                "hz": 6000,
+                "q": 2.1,
+                "gain_db": -8
+              },
+              {
+                "hz": 7800,
+                "q": 2.8,
+                "gain_db": 4
+              },
+              {
+                "hz": 12000,
+                "q": 0.3,
+                "gain_db": 2.5
+              }
+            ]
+          },
           {
             "name": "Bass boost",
             "bands": [
@@ -63832,7 +69217,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -1,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 40,
@@ -63918,6 +69303,91 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 40,
+                "q": 1,
+                "gain_db": 0
+              },
+              {
+                "hz": 85,
+                "q": 0.9,
+                "gain_db": 2.5
+              },
+              {
+                "hz": 250,
+                "q": 1.5,
+                "gain_db": -5.5
+              },
+              {
+                "hz": 490,
+                "q": 0.8,
+                "gain_db": 0.5
+              },
+              {
+                "hz": 2600,
+                "q": 1.2,
+                "gain_db": 3.5
+              },
+              {
+                "hz": 4200,
+                "q": 1.5,
+                "gain_db": -7
+              },
+              {
+                "hz": 6200,
+                "q": 2.5,
+                "gain_db": -7.5
+              },
+              {
+                "hz": 7800,
+                "q": 1.8,
+                "gain_db": 2.2
+              },
+              {
+                "hz": 62,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 125,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 250,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 500,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 1000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 2000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 4000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 8000,
+                "q": 1.8,
+                "gain_db": 0
+              }
+            ]
+          },
           {
             "name": "Treble enhancement",
             "bands": [
@@ -64884,13 +70354,16 @@
       "family_conflict": false,
       "transport": "spp",
       "eq_command": "0E01",
+      "reports": [
+        "data/soundpeats/reports/S30_0.4.3.txt"
+      ],
       "notes": "Untested.",
       "eq_merge": "onto_classic_bands",
       "custom_eq_bands": 10,
       "eq": {
         "command": "0E01",
         "master_gain_db": -6,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "bands": [
           {
             "hz": 31,
@@ -64944,6 +70417,61 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 31,
+                "q": 1.5,
+                "gain_db": 0.1
+              },
+              {
+                "hz": 62,
+                "q": 1.5,
+                "gain_db": 0.1
+              },
+              {
+                "hz": 125,
+                "q": 1.5,
+                "gain_db": 0.1
+              },
+              {
+                "hz": 250,
+                "q": 1.5,
+                "gain_db": 0.1
+              },
+              {
+                "hz": 500,
+                "q": 1.5,
+                "gain_db": 0.1
+              },
+              {
+                "hz": 1000,
+                "q": 1.5,
+                "gain_db": 0.1
+              },
+              {
+                "hz": 2000,
+                "q": 1.5,
+                "gain_db": 0.1
+              },
+              {
+                "hz": 4000,
+                "q": 1.5,
+                "gain_db": 0.1
+              },
+              {
+                "hz": 8000,
+                "q": 1.5,
+                "gain_db": 0.1
+              },
+              {
+                "hz": 16000,
+                "q": 1.5,
+                "gain_db": 0.1
+              }
+            ]
+          },
           {
             "name": "Treble enhancement",
             "bands": [
@@ -65612,7 +71140,7 @@
       "eq": {
         "command": "0E02",
         "master_gain_db": -3.5,
-        "user_range_db": 6,
+        "user_range_db": 12,
         "fixed_bands": [
           {
             "hz": 20,
@@ -65698,6 +71226,91 @@
           }
         ],
         "presets": [
+          {
+            "name": "Classic",
+            "bands": [
+              {
+                "hz": 20,
+                "q": 1,
+                "gain_db": -5
+              },
+              {
+                "hz": 65,
+                "q": 0.5,
+                "gain_db": 8
+              },
+              {
+                "hz": 230,
+                "q": 1.5,
+                "gain_db": -3.8
+              },
+              {
+                "hz": 450,
+                "q": 0.8,
+                "gain_db": 1
+              },
+              {
+                "hz": 2800,
+                "q": 0.75,
+                "gain_db": 5.1
+              },
+              {
+                "hz": 4040,
+                "q": 1.8,
+                "gain_db": -6
+              },
+              {
+                "hz": 6000,
+                "q": 1.8,
+                "gain_db": -7.8
+              },
+              {
+                "hz": 14500,
+                "q": 0.35,
+                "gain_db": 1.5
+              },
+              {
+                "hz": 62,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 125,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 250,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 500,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 1000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 2000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 4000,
+                "q": 1.8,
+                "gain_db": 0
+              },
+              {
+                "hz": 8000,
+                "q": 1.8,
+                "gain_db": 0
+              }
+            ]
+          },
           {
             "name": "Treble enhancement",
             "bands": [
@@ -66837,7 +72450,7 @@
     "H3": {
       "chip": "Qualcomm QCC3091",
       "expected_family": "QUALCOMM",
-      "source": "manufacturer listing, as recorded in CLAUDE.md",
+      "source": "manufacturer listing, as recorded in docs/soundpeats/PROTOCOL.md",
       "confirmed": "The H3 (S5) reports Qualcomm QCC3091 in its BLE Device Information service; see the S5 entry and data/soundpeats/reports/S5_0.4.9.txt."
     },
     "Air5 Pro+": {

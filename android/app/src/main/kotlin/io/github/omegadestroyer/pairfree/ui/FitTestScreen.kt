@@ -39,7 +39,9 @@ import io.github.omegadestroyer.pairfree.protocol.EarbudState
 import io.github.omegadestroyer.pairfree.protocol.FitResult
 import io.github.omegadestroyer.pairfree.hearing.TonePlayer
 import io.github.omegadestroyer.pairfree.protocol.Models
+import io.github.omegadestroyer.pairfree.protocol.FitSoundKind
 import io.github.omegadestroyer.pairfree.protocol.qcy.QcyFitSound
+import io.github.omegadestroyer.pairfree.protocol.tozo.TozoFitSound
 import io.github.omegadestroyer.pairfree.ui.theme.Look
 import kotlinx.coroutines.delay
 
@@ -79,7 +81,7 @@ internal fun FitTestScreen(
         delay(NO_RESULT_MS)
         timedOut = true
     }
-    val art = deviceArt(state.firmware?.code, device.name)
+    val art = remember(state.firmware?.code, device.name) { deviceArt(state.firmware?.code, device.name) }
     val c = Look.colors
     // QCY's earbuds measure against a sound the phone plays while the test runs (QcyFitSound); it stops with the test or when the screen closes.
     val context = LocalContext.current
@@ -87,8 +89,10 @@ internal fun FitTestScreen(
     val playing = testing && state.fitSound
     DisposableEffect(playing) {
         if (playing) {
-            val rate = FIT_SOUND_RATE
-            player.playLoop(QcyFitSound.make(rate, FIT_SOUND_SECONDS), rate)
+            when (state.fitSoundKind) {
+                FitSoundKind.COMPACTNESS -> player.playLoop(QcyFitSound.make(FIT_SOUND_RATE, FIT_SOUND_SECONDS), FIT_SOUND_RATE)
+                FitSoundKind.TOZO -> player.playLoop(TozoFitSound.make(TOZO_SOUND_RATE, TozoFitSound.SECONDS), TOZO_SOUND_RATE)
+            }
         } else {
             player.stop()
         }
@@ -174,6 +178,9 @@ private fun Earbud(@StringRes side: Int, drawing: Int, mirrored: Boolean, fit: F
 /** The sound QCY's earbuds measure against: 5 seconds, which loop ([QcyFitSound]). */
 private const val FIT_SOUND_RATE = 16_000
 private const val FIT_SOUND_SECONDS = 5
+
+/** TOZO's: 10 seconds, whose spectrum lies below 2 kHz, so a low rate does. */
+private const val TOZO_SOUND_RATE = 16_000
 
 /** The H3 reported about 9 s after Start. */
 private const val TEST_MS = 9_000L

@@ -26,8 +26,10 @@ public data class EarfunModel(
     val find: Boolean,
     val hearingProtection: Boolean,
     val spatial: Boolean,
-    /** Pausing and answering calls when the earbuds go in and out (the Air Pro 4+ and 5). */
+    /** The in-ear byte (GET_CHECK_EAR / SET_CHECK_EAR): the Air Pro 4's detection switch, and the Air Pro 4+'s and 5's pausing and answering calls when the earbuds go in and out. */
     val inEar: Boolean,
+    /** What [inEar] holds: [IN_EAR_DETECTION], one switch (whole byte 0 on, 1 off, the Air Pro 4), or [IN_EAR_BITS], bit 0 pausing off and bit 1 answering calls off (the Air Pro 4+ and 5). */
+    val inEarKind: String = IN_EAR_BITS,
     /** The case's battery has charging in bit 7 (the Air Pro 4+ and 5). */
     val caseChargeBit: Boolean,
     val autoOff: List<String>,
@@ -59,12 +61,16 @@ public data class EarfunModel(
     val buttons: EarfunButtons? = null,
     /** The settings EarFun's app enables per model beyond the shared ones: bass, manner, game_eq, dac, balance, usb_charge, ambient_voice, call_env (DeviceType's getFunctionEnable and combine groups). */
     val extras: List<String> = emptyList(),
+    /** The product id bytes EarFun's app finds in the earbuds' advert after the classic address (DeviceType.matchPid); empty where the app's code does not give plain numbers. */
+    val pids: List<List<Int>> = emptyList(),
 ) {
     val qualcomm: Boolean get() = protocol == QUALCOMM
 
     public companion object {
         public const val QUALCOMM: String = "qualcomm"
         public const val EARFUN: String = "earfun"
+        public const val IN_EAR_BITS: String = "bits"
+        public const val IN_EAR_DETECTION: String = "detection"
     }
 }
 
@@ -118,6 +124,10 @@ public object EarfunModels {
         val n = name.trim()
         return EARFUN_MODELS.firstOrNull { m -> m.name.equals(n, ignoreCase = true) || m.names.any { it.equals(n, ignoreCase = true) } }
     }
+
+    /** The model whose product id begins [id] (the bytes after the paired address in an advert), as EarFun's app compares them; null when none or when two do. */
+    public fun fromPid(id: ByteArray): EarfunModel? =
+        EARFUN_MODELS.filter { m -> m.pids.any { p -> id.size >= p.size && p.indices.all { (id[it].toInt() and 0xFF) == p[it] } } }.singleOrNull()
 
     /** The model by one of EarFun's codes (TW400) or its name, for the device page and reports. */
     public fun of(codeOrName: String?): EarfunModel? {

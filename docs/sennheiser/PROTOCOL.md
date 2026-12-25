@@ -170,6 +170,11 @@ into a number with 65535 and PairFree does the same). Two differences from the a
 the events (`000A:4003`, answered `C003`) are not registered by any command of the product files, so PairFree re-reads instead, and the HD 450SE's switch needs the Alexa app's set-up state (`Voice_Assistant_Config_Status`, `018A`),
 whose answer layout the product file gives only as two bytes.
 
+**The IE PRO BT Module (issue #303, 2026-12-08).** Smart Control lists it among its unsupported generic devices (`UNSUPPORTED_GENERIC_DEVICES`, bundle line 61325), and no product file describes it, yet the module offers the GAIA v2 serial service
+(`...42eb`) and the standard battery service (`180F`), so the vendor's own app has no controls for it but the module may well answer the same GAIA v2 reads as the IE 80S BT. `gaia2.json` therefore holds it as a read-only **probe**
+(`tools/import_sennheiser_app.py`): the reads of the serial products' product files that need no parameter (battery, charging, version, audio mode, sidetone, voice prompt mode and language, answer calls, smart pause, codec, multi-function button) and the
+automatic power off timer 0, no write, no row; the device report lists the last answer of each. A writable setting is built from what answers, in the same change as the report that shows it. Not tried on the module.
+
 ### 4.10 Nautilus headphones
 
 The Momentum 3, PXC 550 and PXC 550-II (`data/sennheiser/nautilus.json`). A packet is `EB FE 01 00 01 00 00 00`, the length of the header and payload (two bytes, little-endian), a CRC-8 over them (polynomial `07`, initial
@@ -234,3 +239,5 @@ esearch\sennheiser	ools	race.py` and `uses.py` summarise a function's strings, c
   screen and never `ANC_Status` or `TransparentHearing_Status`, which its product file lists; PairFree's three-way control writes those two, and the slider of section 4.2 is the app's own control. A report from a
   Momentum 4 will say which the headphones follow.
 - The fit test's music (section 4.6), the Nautilus and GAIA v2 headphones' replies, and the whole of this document: no product was available; each is a reading of the apps.
+
+**Power off (issue #356, read 2026-12-20).** `Control_SetPowerState` (`000A:0204`, one byte) is used by Smart Control only for its Power off tile (`Power_State.setValue(["POWER_OFF"])`, 0; POWER_ON is 1, never sent), which asks first. Only the CX 400BT True Wireless, the Momentum True Wireless (firmware 1.26.0 and later: `setPowerStateMinFwVersion`) and the Momentum True Wireless 2 have it in their product files; PairFree offers it there as the Power off action behind its confirmation. No Sennheiser product file has a command that switches the Bluetooth radio off for a while (checked: every `Power_*` property of the 4.9.4 catalogue, `catalog-sc-4.9.4.md`), so the Momentum 4 has nothing to build.

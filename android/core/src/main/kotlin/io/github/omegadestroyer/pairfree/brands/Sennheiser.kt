@@ -35,6 +35,9 @@ import io.github.omegadestroyer.pairfree.protocol.widget.NoiseChoice
 object SennheiserSpec : BrandSpec(Brand.SENNHEISER) {
     override val officialApp = "Sennheiser Smart Control"
 
+
+    override val rows get() = io.github.omegadestroyer.pairfree.rows.SennheiserRows.data
+
     override val offersRecording: Boolean get() = false
 
     private fun bleOf(device: Paired): SennheiserBle? = SennheiserModels.ALL.firstOrNull { it.name == device.model }?.ble ?: Gaia2Models.ALL.firstOrNull { it.name == device.model }?.bleUuids
@@ -59,11 +62,19 @@ object SennheiserSpec : BrandSpec(Brand.SENNHEISER) {
             env.note("failed: ${ConnectionReport.describe(e)}")
         }
         currentCoroutineContext().ensureActive()
-        if (!transport.mayScan) throw ScanNotAllowed()
         val names = (SennheiserModels.ALL.firstOrNull { it.name == device.model }?.names ?: Gaia2Models.ALL.firstOrNull { it.name == device.model }?.names).orEmpty() + device.name
+        val modelKey = device.model ?: device.name
+        val open: suspend (LeTarget) -> ControlLink = { target -> gatt(target).apply { connect() } }
+        transport.rememberedLe(device.brand, device.address, modelKey)?.let { remembered ->
+            env.note("LE (GATT) on the remembered address")
+            rememberedOrScan(env, device, modelKey, remembered, { transport.findSennheiser(names, device.address, env.linkLog) }, open)?.let { return it }
+            throw NotFound()
+        }
+        if (!transport.mayScan) throw ScanNotAllowed()
         val found = transport.findSennheiser(names, device.address, env.linkLog) ?: throw NotFound()
+        transport.rememberLe(device.brand, device.address, modelKey, found)
         env.note("LE (GATT) on the address the scan found")
-        return gatt(found).apply { connect() }
+        return open(found)
     }
 
     override fun paired(address: String, name: String, uuids: List<String>): Paired? =

@@ -1,0 +1,3 @@
+realme Buds T310 (product id 063C12), PairFree 0.30.0
+Issue #289, 2026-12-18, @Deepakraj1207: confirmed it works with PairFree 0.30.0 ("Working well").
+No device report was attached; this note records the confirmation only.

@@ -71,6 +71,64 @@ class NothingTest {
         assertEquals(null, setting(one, "power_off_time"))
     }
 
+    /** Nothing X 3.10.5: the scenario mode's 2 is sound leakage protection, on the models whose table row has it. */
+    @Test
+    fun soundLeakageProtectionOnTheClipPro() {
+        val clip = session("B189")
+        clip.receive(reply(NothingCommand.GET_SCENARIO_MODE, "00"))
+        assertEquals(Setting.Toggle("leakage_protection", false), setting(clip, "leakage_protection"))
+        val on = clip.change(SettingChange.Toggle("leakage_protection", true))!!.single()
+        assertEquals(NothingCommand.SET_SCENARIO_MODE, on.command)
+        assertEquals("02", hex(on.payload))
+        assertEquals("00", hex(clip.change(SettingChange.Toggle("leakage_protection", false))!!.single().payload))
+        val other = session("B171")
+        other.receive(reply(NothingCommand.GET_SCENARIO_MODE, "02"))
+        assertEquals(null, setting(other, "leakage_protection"))
+    }
+
+    /** The Headphone (1) Pro has head tracking (Nothing's page for it); the Headphone (a) has spatial audio alone. */
+    @Test
+    fun headTrackingOnTheHeadphone1ProOnly() {
+        val pro = session("B192")
+        pro.receive(reply(NothingCommand.GET_SPATIAL_AUDIO, "0100"))
+        assertEquals(Setting.Toggle("head_tracking", false, enabled = true), setting(pro, "head_tracking"))
+        assertEquals("0101", hex(pro.change(SettingChange.Toggle("head_tracking", true))!!.single().payload))
+        val a = session("B198")
+        a.receive(reply(NothingCommand.GET_SPATIAL_AUDIO, "0100"))
+        // Its card offers concert and movie beside on and off (Nothing X 3.10.5, EarSpatialAudioCard.initSpatialList: bits 8 and 16 of 28).
+        assertEquals(Setting.Choice("nt_spatial_mode", "on", listOf("off", "on", "concert", "movie")), setting(a, "nt_spatial_mode"))
+        assertEquals(null, setting(a, "head_tracking"))
+        assertEquals("00", hex(a.change(SettingChange.Choice("nt_spatial_mode", "off"))!!.single().payload))
+        assertEquals("02", hex(a.change(SettingChange.Choice("nt_spatial_mode", "concert"))!!.single().payload))
+        assertEquals("03", hex(a.change(SettingChange.Choice("nt_spatial_mode", "movie"))!!.single().payload))
+        a.receive(reply(NothingCommand.GET_SPATIAL_AUDIO, "03"))
+        assertEquals("movie", (setting(a, "nt_spatial_mode") as Setting.Choice).value)
+        // The Headphone (1) Pro's table says nothing of them.
+        assertEquals(null, setting(pro, "nt_spatial_mode"))
+    }
+
+    /** A user's report from a Nothing Ear (3) B201 (issue #334, data/nothing/reports/B201_1.0.1.68.txt): every answer in it is read. */
+    @Test
+    fun theB201ReportDecodes() {
+        val lines = repoFile("data/nothing/reports/B201_1.0.1.68.txt").readText().lines()
+        val answers = lines.mapNotNull { Regex("^ +(C[0-9A-F]{3}): ?([0-9a-f ]*)$").matchEntire(it.trimEnd()) }
+            .associate { it.groupValues[1].toInt(16) to it.groupValues[2].replace(" ", "") }
+        assertEquals(13, answers.size)
+        val s = NothingSession(null)
+        for ((command, payload) in answers) s.receive(reply(command, payload))
+        assertEquals("B201", s.productId)
+        assertEquals("Nothing Ear (3) (B201)", s.model?.name)
+        assertEquals("1.0.1.68", s.firmware)
+        assertEquals(Value.Number(100), s.state.values[Command.BATTERY_RIGHT])
+        // Bass boost on; spatial audio off; dual connection off; LDAC.
+        assertEquals(Setting.Toggle("bass_boost", true), setting(s, "bass_boost"))
+        assertEquals(Setting.Toggle("spatial_audio", false), setting(s, "spatial_audio"))
+        assertEquals(Setting.Toggle("dual_connection", false), setting(s, "dual_connection"))
+        assertEquals("ldac", (setting(s, "codec") as Setting.Choice).value)
+        // The custom curve: a low shelf of -4 dB at 140 Hz, a flat peak and a flat high shelf.
+        assertNotNull(s.eq)
+    }
+
     @Test
     fun theAdvancedEqualizerCurveOfARecording() {
         // data/nothing/reports/B174_1.0.1.28.txt (issue #91): the curve an Ear (open) answered C04D with, which is the one Nothing X had written.
@@ -150,6 +208,78 @@ class NothingTest {
         }
     }
 
+    /** A reply of [command]'s answer carrying [payload], built as the earbuds do, with the CRC bytes [crcOf] makes of the frame without them. */
+    private fun wire(request: Int, payload: String, crcOf: (ByteArray) -> Int = { NothingFrame.crc16(it) }): ByteArray {
+        val head = reply(request, payload).bytes().let { it.copyOfRange(0, it.size - 2) }
+        val crc = crcOf(head)
+        return head + byteArrayOf(crc.toByte(), (crc shr 8).toByte())
+    }
+
+    /**
+     * Issues #255, #335 and #341 (CMF Buds 2a, Neo and Pro 2): the earbuds answered every read and PairFree understood none, as it dropped
+     * each frame whose CRC it could not verify. Nothing X checks no CRC, nada takes such frames ("some devices have buggy CRC") and
+     * nadamas logs the mismatch and carries on, so the parser does too and counts them for the device report.
+     */
+    @Test
+    fun repliesWithACrcThatDoesNotMatchAreStillRead() {
+        val talk = NothingTalk(NothingModels.fromName("CMF Buds 2a"))
+        val stream = wire(NothingCommand.GET_DEVICE_MODEL, "85b1") { 0x1234 } +
+            wire(NothingCommand.GET_HOST_VERSION_DEVICE, hex("1.0.1.74".encodeToByteArray())) { 0 } +
+            wire(NothingCommand.GET_REMOTE_BATTERY_LEVEL, "03026403620463") { it.size }
+        // One read, or in pieces: the same frames come out.
+        val frames = talk.feed(stream).answers.map { it as NothingFrame }
+        assertEquals(listOf(0x401C, 0x4042, 0x4007), frames.map { it.command })
+        assertEquals(3, talk.parser.crcMismatches)
+        assertEquals(3, talk.parser.frames)
+        assertEquals(0L, talk.parser.skipped)
+        assertEquals("55 20 01 1c".split(' ').map { it.toInt(16).toByte() }, talk.parser.firstBytes.toList())
+        assertEquals("B185", talk.session.productId)
+        assertEquals("1.0.1.74", talk.session.firmware)
+        assertEquals(Value.Number(100), talk.session.state.values[Command.BATTERY_LEFT])
+        assertEquals(Value.Number(98), talk.session.state.values[Command.BATTERY_RIGHT])
+        assertEquals(Value.Number(99), talk.session.state.values[Command.BATTERY_CASE])
+        val split = NothingParser()
+        val piecewise = stream.toList().chunked(7).flatMap { split.feed(it.toByteArray()) }
+        assertEquals(3, piecewise.size)
+        assertEquals(3, split.crcMismatches)
+    }
+
+    /** Frames whose CRC follows another rule are read, and the parser names the rule so a device report settles which one the earbuds use. */
+    @Test
+    fun aCrcOfAnotherRuleIsNamed() {
+        val parser = NothingParser()
+        val noStart = wire(NothingCommand.GET_DEVICE_MODEL, "85b1") { NothingFrame.crc16(it, 1, it.size) }
+        val requestCmd = wire(NothingCommand.GET_HOST_VERSION_DEVICE, hex("1.0.1.74".encodeToByteArray())) {
+            NothingFrame.crc16(it.copyOf().also { b -> b[4] = (b[4].toInt() or 0x80).toByte() })
+        }
+        assertEquals(2, parser.feed(noStart + requestCmd).size)
+        assertEquals(mapOf("MODBUS without the start byte" to 1, "MODBUS with the command's bit 15 set" to 1), parser.crcVariantHits)
+        assertEquals(0, parser.crcMismatches)
+    }
+
+    /** A frame that sets the CRC bit but arrives as exactly header and payload is one without CRC bytes, as Nothing X's splitter takes it. */
+    @Test
+    fun repliesThatSetTheCrcBitWithoutCrcBytesAreStillRead() {
+        val one = wire(NothingCommand.GET_HOST_VERSION_DEVICE, hex("1.0.1.74".encodeToByteArray()))
+        val plain = one.copyOfRange(0, one.size - 2)
+        // The first reply on its own, as one read.
+        val alone = NothingParser()
+        assertEquals("1.0.1.74", alone.feed(plain).single().payload.decodeToString())
+        assertEquals(1, alone.crcMissing)
+        assertEquals(0, alone.pending)
+        // Several in one read: the next 55 shows where each ends.
+        val many = NothingParser()
+        val frames = many.feed(plain + wire(NothingCommand.GET_DEVICE_MODEL, "85b1").let { it.copyOfRange(0, it.size - 2) } + plain)
+        assertEquals(listOf(0x4042, 0x401C, 0x4042), frames.map { it.command })
+        assertEquals(3, many.crcMissing)
+        // Once a frame with a correct CRC has been read, a frame that stops short of its CRC waits for it.
+        val checked = NothingParser()
+        assertEquals(1, checked.feed(one).size)
+        assertEquals(0, checked.feed(plain).size)
+        assertEquals(1, checked.feed(one.copyOfRange(one.size - 2, one.size)).size)
+        assertEquals(0, checked.crcMissing)
+    }
+
     @Test
     fun theParserSplitsJoinsAndChecks() {
         val r = vectors.getValue("replies").jsonArray.single().jsonObject
@@ -165,9 +295,13 @@ class NothingTest {
         assertTrue(frames[0].ok)
         assertFalse(frames[0].isRequest)
         assertEquals(0, p.pending)
-        // A wrong CRC is dropped, and the next frame still comes through.
+        // A wrong CRC no longer drops a frame (Nothing X never checks it); the parser counts it.
         val bad = bytes.copyOf().also { it[it.size - 1] = (it[it.size - 1] + 1).toByte() }
-        assertEquals(1, NothingParser().feed(bad + bytes).size)
+        val q = NothingParser()
+        assertEquals(2, q.feed(bad + bytes).size)
+        assertEquals(1, q.crcMismatches)
+        // Bytes that are no frame, wrong CRC or not, are still dropped: a bad CRC followed by neither the end nor a next frame.
+        assertEquals(0, NothingParser().feed(bad + byteArrayOf(1, 2, 3, 4)).size)
         // The Ear (1)'s frames carry no CRC.
         val plain = NothingFrame(0x4007, "010255".hexBytes(), NothingFrame.control(false))
         assertEquals("010255", hex(NothingParser().feed(plain.bytes()).single().payload))
@@ -505,6 +639,24 @@ class NothingTest {
         cmf.receive(reply(NothingCommand.GET_KEY_CONFIGURATION, "04060a0701060a010b0605012306010716"))
         assertEquals(Setting.Choice("touch_single_slider_whole", "bass_boost", listOf("bass_boost", "treble_boost")), setting(cmf, "touch_single_slider_whole"))
         assertEquals("0106050124", hex(cmf.change(SettingChange.Choice("touch_single_slider_whole", "treble_boost"))!!.single().payload))
+    }
+
+    /**
+     * Issue #341: a CMF Buds Pro 2 that reports product B195, which Nothing X 3.10.5 does not list, answered the key table (its device
+     * report's C018) and PairFree offered no touch controls. B195's table is B187's, as its 15 keys are.
+     */
+    @Test
+    fun cmfBudsPro2WithProductB195HasTheTouchControlsAndTheCaseDial() {
+        val s = session("B195", "1.0.1.59")
+        assertEquals("CMF Buds Pro 2", s.model?.name)
+        s.receive(reply(NothingCommand.GET_KEY_CONFIGURATION,
+            "0f02010201020103010201070102010901030102010301030103010701030109010401010904010208040103010401070104010a010409020104090301"))
+        assertTrue(s.groups.any { it.key == "touch_left" } && s.groups.any { it.key == "touch_right" })
+        assertEquals(
+            listOf("touch_single_dial", "touch_double_dial", "touch_double_call_dial", "touch_triple_dial", "touch_triple_call_dial", "touch_hold_dial", "touch_turn_dial"),
+            s.groups.first { it.key == "touch_dial" }.settings.map { it.key },
+        )
+        assertEquals("0104010a17", hex(s.change(SettingChange.Choice("touch_turn_dial", "volume_control"))!!.single().payload))
     }
 
     @Test

@@ -1,0 +1,461 @@
+{
+  "identification": "The app matches Bluetooth names exactly and case-sensitively. It looks for the audio device (classic name) among connected bonded devices and scans Bluetooth LE for the LE name. No service identifies a product and no product id is read. PairFree takes the same names (case does not count) and the spellings of the app's tutorials as guesses, and any other name holding the word Walker's is tried as GAIA and then as a muff.",
+  "products": [
+    {
+      "name": "Razor",
+      "kind": "headphones",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "muff",
+      "features": [
+        "battery",
+        "ambient volume",
+        "listening mode",
+        "auto off"
+      ],
+      "eq_route": "none",
+      "identify": {
+        "via": "name",
+        "bluetooth_names": [
+          "Digital Razor BT 2.0"
+        ],
+        "le_names": [
+          "Digital Razor BT 2.0(BLE)"
+        ],
+        "guesses": []
+      },
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): WalkersDeviceValidator, DeviceListViewModel.getConnectedDevices, GaiaViewModel.connect, AWHAViewModel.connect, ABViewModel.connect, MuffViewModel.connect"
+      ],
+      "status": "read"
+    },
+    {
+      "name": "Razor (version 2)",
+      "kind": "headphones",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "muff",
+      "features": [
+        "battery",
+        "ambient volume",
+        "listening mode",
+        "auto off"
+      ],
+      "eq_route": "none",
+      "identify": {
+        "via": "name",
+        "bluetooth_names": [
+          "Digital BT Muff v2"
+        ],
+        "le_names": [
+          "Digital BT Muff v2(BLE)"
+        ],
+        "guesses": []
+      },
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): WalkersDeviceValidator, DeviceListViewModel.getConnectedDevices, GaiaViewModel.connect, AWHAViewModel.connect, ABViewModel.connect, MuffViewModel.connect"
+      ],
+      "status": "read"
+    },
+    {
+      "name": "Firemax BT",
+      "kind": "headphones",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "muff",
+      "features": [
+        "battery",
+        "ambient volume",
+        "listening mode",
+        "auto off"
+      ],
+      "eq_route": "none",
+      "identify": {
+        "via": "name",
+        "bluetooth_names": [
+          "Firemax Digital BT 2.0"
+        ],
+        "le_names": [
+          "Firemax Digital BT 2.0(BLE)"
+        ],
+        "guesses": []
+      },
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): WalkersDeviceValidator, DeviceListViewModel.getConnectedDevices, GaiaViewModel.connect, AWHAViewModel.connect, ABViewModel.connect, MuffViewModel.connect"
+      ],
+      "status": "read"
+    },
+    {
+      "name": "Recon BT",
+      "kind": "headphones",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "muff",
+      "features": [
+        "battery",
+        "ambient volume",
+        "listening mode",
+        "auto off"
+      ],
+      "eq_route": "none",
+      "identify": {
+        "via": "name",
+        "bluetooth_names": [
+          "Recon Digital BT 2.0"
+        ],
+        "le_names": [
+          "Recon Digital BT 2.0(BLE)"
+        ],
+        "guesses": [
+          "Recon BT 2.0"
+        ]
+      },
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): WalkersDeviceValidator, DeviceListViewModel.getConnectedDevices, GaiaViewModel.connect, AWHAViewModel.connect, ABViewModel.connect, MuffViewModel.connect"
+      ],
+      "status": "read"
+    },
+    {
+      "name": "XCel",
+      "kind": "headphones",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "muff",
+      "features": [
+        "battery",
+        "ambient volume",
+        "listening mode",
+        "auto off"
+      ],
+      "eq_route": "none",
+      "identify": {
+        "via": "name",
+        "bluetooth_names": [
+          "Xcel Digital BT 2.0"
+        ],
+        "le_names": [
+          "Xcel Digital BT 2.0_BLE"
+        ],
+        "guesses": []
+      },
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): WalkersDeviceValidator, DeviceListViewModel.getConnectedDevices, GaiaViewModel.connect, AWHAViewModel.connect, ABViewModel.connect, MuffViewModel.connect"
+      ],
+      "status": "read"
+    },
+    {
+      "name": "Razor WT",
+      "kind": "headphones",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "walkie",
+      "features": [
+        "battery",
+        "active preset",
+        "main channel",
+        "sub channel",
+        "priority channel",
+        "vox"
+      ],
+      "eq_route": "none",
+      "identify": {
+        "via": "name",
+        "bluetooth_names": [
+          "Razor WT BT 2.0"
+        ],
+        "le_names": [
+          "Razor WT BT 2.0(BLE)"
+        ],
+        "guesses": []
+      },
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): WalkersDeviceValidator, DeviceListViewModel.getConnectedDevices, GaiaViewModel.connect, AWHAViewModel.connect, ABViewModel.connect, MuffViewModel.connect"
+      ],
+      "status": "read"
+    },
+    {
+      "name": "Recon WT",
+      "kind": "headphones",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "walkie",
+      "features": [
+        "battery",
+        "active preset",
+        "main channel",
+        "sub channel",
+        "priority channel",
+        "vox"
+      ],
+      "eq_route": "none",
+      "identify": {
+        "via": "name",
+        "bluetooth_names": [
+          "Recon WT BT 2.0"
+        ],
+        "le_names": [
+          "Recon WT BT 2.0(BLE)"
+        ],
+        "guesses": []
+      },
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): WalkersDeviceValidator, DeviceListViewModel.getConnectedDevices, GaiaViewModel.connect, AWHAViewModel.connect, ABViewModel.connect, MuffViewModel.connect"
+      ],
+      "status": "read"
+    },
+    {
+      "name": "Silencer BT (Isolator)",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "gaia",
+      "features": [
+        "battery",
+        "ambient volume",
+        "listening mode",
+        "auto off",
+        "ear balance"
+      ],
+      "eq_route": "none",
+      "identify": {
+        "via": "name",
+        "bluetooth_names": [
+          "Silencer BT"
+        ],
+        "le_names": [
+          "Silencer BT"
+        ],
+        "guesses": [
+          "Isolator™",
+          "Isolator"
+        ]
+      },
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): WalkersDeviceValidator, DeviceListViewModel.getConnectedDevices, GaiaViewModel.connect, AWHAViewModel.connect, ABViewModel.connect, MuffViewModel.connect"
+      ],
+      "status": "read"
+    },
+    {
+      "name": "Silencer BT 2.0 (Restrictor)",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "gaia",
+      "features": [
+        "battery",
+        "ambient volume",
+        "listening mode",
+        "auto off",
+        "ear balance"
+      ],
+      "eq_route": "none",
+      "identify": {
+        "via": "name",
+        "bluetooth_names": [
+          "Silencer BT 2.0"
+        ],
+        "le_names": [
+          "Silencer BT 2.0"
+        ],
+        "guesses": [
+          "Restrictor™BT"
+        ]
+      },
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): WalkersDeviceValidator, DeviceListViewModel.getConnectedDevices, GaiaViewModel.connect, AWHAViewModel.connect, ABViewModel.connect, MuffViewModel.connect"
+      ],
+      "status": "read"
+    },
+    {
+      "name": "Razor XV 3.0",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "gaia",
+      "features": [
+        "battery",
+        "ambient volume",
+        "listening mode",
+        "auto off"
+      ],
+      "eq_route": "none",
+      "identify": {
+        "via": "name",
+        "bluetooth_names": [
+          "Razor XV 3.0"
+        ],
+        "le_names": [
+          "Razor XV 3.0"
+        ],
+        "guesses": []
+      },
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): WalkersDeviceValidator, DeviceListViewModel.getConnectedDevices, GaiaViewModel.connect, AWHAViewModel.connect, ABViewModel.connect, MuffViewModel.connect"
+      ],
+      "status": "read"
+    },
+    {
+      "name": "ATACS",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "gaia",
+      "features": [
+        "battery",
+        "ambient volume",
+        "listening mode",
+        "auto off"
+      ],
+      "eq_route": "none",
+      "identify": {
+        "via": "name",
+        "bluetooth_names": [
+          "Walker's ATACS"
+        ],
+        "le_names": [
+          "Walker's ATACS"
+        ],
+        "guesses": [
+          "Walkers ATACS"
+        ]
+      },
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): WalkersDeviceValidator, DeviceListViewModel.getConnectedDevices, GaiaViewModel.connect, AWHAViewModel.connect, ABViewModel.connect, MuffViewModel.connect"
+      ],
+      "status": "read"
+    },
+    {
+      "name": "Raptor",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "gaia",
+      "features": [
+        "battery",
+        "ambient volume",
+        "auto off",
+        "listening mode (no card in the app; offered by the owner's decision)"
+      ],
+      "eq_route": "none",
+      "identify": {
+        "via": "name",
+        "bluetooth_names": [
+          "Raptor"
+        ],
+        "le_names": [
+          "Raptor"
+        ],
+        "guesses": []
+      },
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): WalkersDeviceValidator, DeviceListViewModel.getConnectedDevices, GaiaViewModel.connect, AWHAViewModel.connect, ABViewModel.connect, MuffViewModel.connect"
+      ],
+      "status": "read"
+    },
+    {
+      "name": "Restrictor BT",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "gaia",
+      "features": [
+        "battery",
+        "ambient volume",
+        "listening mode",
+        "auto off"
+      ],
+      "eq_route": "none",
+      "identify": {
+        "via": "name",
+        "bluetooth_names": [
+          "Restrictor BT"
+        ],
+        "le_names": [
+          "Restrictor BT_BLE"
+        ],
+        "guesses": []
+      },
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): WalkersDeviceValidator, DeviceListViewModel.getConnectedDevices, GaiaViewModel.connect, AWHAViewModel.connect, ABViewModel.connect, MuffViewModel.connect"
+      ],
+      "status": "read"
+    },
+    {
+      "name": "Disrupter",
+      "kind": "earbuds",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "audiowise",
+      "features": [
+        "battery",
+        "ambient volume",
+        "ear balance",
+        "listening mode",
+        "listening focus",
+        "mode (max protection or life style)",
+        "noise cancelling",
+        "equalizer",
+        "preamp"
+      ],
+      "eq_route": "awha DSP 07 and 08",
+      "identify": {
+        "via": "name",
+        "bluetooth_names": [
+          "Disrupter"
+        ],
+        "le_names": [],
+        "guesses": []
+      },
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): WalkersDeviceValidator, DeviceListViewModel.getConnectedDevices, GaiaViewModel.connect, AWHAViewModel.connect, ABViewModel.connect, MuffViewModel.connect"
+      ],
+      "status": "read"
+    },
+    {
+      "name": "Suppressor",
+      "kind": "earbuds",
+      "transport": [
+        "ble"
+      ],
+      "protocol": "bluetrum",
+      "features": [
+        "battery",
+        "ambient volume",
+        "ear balance",
+        "listening mode",
+        "auto off"
+      ],
+      "eq_route": "none",
+      "identify": {
+        "via": "name",
+        "bluetooth_names": [
+          "Suppressor",
+          "Supressor"
+        ],
+        "le_names": [
+          "LE-Suppressor",
+          "LE-Supressor"
+        ],
+        "guesses": []
+      },
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): WalkersDeviceValidator, DeviceListViewModel.getConnectedDevices, GaiaViewModel.connect, AWHAViewModel.connect, ABViewModel.connect, MuffViewModel.connect"
+      ],
+      "status": "read"
+    }
+  ]
+}

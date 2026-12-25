@@ -2,7 +2,7 @@
 
 This is the technical side of the project. The [README](../README.md) is for people who want the app; this page is for people who want to read
 how it works, run the tests or add to it. The protocol of each brand is in `docs/<brand>/PROTOCOL.md`, the app's design in
-[DESIGN.md](DESIGN.md), the desktop apps' plan in [DESKTOP.md](DESKTOP.md) and the agents' working notes in `CLAUDE.md`.
+[DESIGN.md](DESIGN.md), the desktop apps' plan in [DESKTOP.md](DESKTOP.md) and the contribution guide in [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 ## Building
 
@@ -11,6 +11,8 @@ how it works, run the tests or add to it. The protocol of each brand is in `docs
   at build time; never type them by hand.
 - **Windows:** `desktop/` is its own Gradle build over the same sources (Kotlin/Native): `gradlew.bat -p ..\desktop :app:linkReleaseExecutableMingwX64`.
   See [DESKTOP.md](DESKTOP.md).
+- **Linux:** the same desktop build: `./gradlew -p ../desktop :app:linkDebugExecutableLinuxX64`. It needs GTK 4, BlueZ and Cairo's
+  development files; see [LINUX.md](LINUX.md).
 
 ## What is in the repo
 
@@ -56,11 +58,15 @@ Each brand has its own folders, named after the brand: `docs/<brand>/`, `data/<b
 ## Running the tests
 
 ```
+python -m pip install -r requirements.txt
 python -m unittest discover -s tools -v
 ```
 
-The Android protocol module runs the same test vectors. It needs JDK 17 or newer and
-the Android SDK; Android Studio brings both.
+[mise](https://mise.jdx.dev) can install the pinned tools and run the common tasks from `mise.toml` (`mise install`, `mise setup`, `mise run test`); it is optional.
+
+`requirements.txt` holds the one package the tools need (Pillow, for the icon and picture generators). CI (`.github/workflows/ci.yml`) runs the Python suite on Python 3.13, so an older Python may need an older Pillow.
+
+The Android protocol module runs the same test vectors. It needs the Android SDK, and Gradle runs on JDK 25 (`android/gradle/gradle-daemon-jvm.properties`; Gradle downloads it when it is missing). Android Studio brings both.
 
 ```
 cd android

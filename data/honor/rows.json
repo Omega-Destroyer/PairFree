@@ -1,0 +1,280 @@
+{
+  "brand": "honor",
+  "class": "Honor",
+  "prefix": [
+    "hn_"
+  ],
+  "complete": true,
+  "strings": {
+    "setting_hn_ear_health": "Healthy hearing reminders",
+    "setting_hn_surround": "Surround sound",
+    "setting_hn_high_quality": "High-quality audio",
+    "setting_hn_adaptive_loudness": "Adaptive loudness",
+    "setting_hn_drop_alert": "Fall reminder",
+    "setting_hn_ear_adapt": "Detect left and right",
+    "setting_hn_save_anc": "Keep the noise mode",
+    "setting_hn_dynamic_eq": "Dynamic equalizer",
+    "setting_hn_night_run": "Night running mode",
+    "setting_hn_nod_answer": "Answer calls by nodding",
+    "setting_hn_awareness": "AI awareness when you speak",
+    "setting_hn_awareness_time": "Music returns after",
+    "setting_hn_multi_switch": "Switch between HONOR devices automatically",
+    "setting_hn_call_tap2": "Double tap during calls",
+    "setting_hn_call_tap2_left": "Double tap during calls, left earbud",
+    "setting_hn_call_tap2_right": "Double tap during calls, right earbud",
+    "setting_hn_tap2_left": "Double tap, left earbud",
+    "setting_hn_tap2_right": "Double tap, right earbud",
+    "setting_hn_tap3_left": "Triple tap, left earbud",
+    "setting_hn_tap3_right": "Triple tap, right earbud",
+    "setting_hn_tap3": "Triple tap",
+    "setting_hn_music_hold_left": "Press and hold while playing, left earbud",
+    "setting_hn_music_hold_right": "Press and hold while playing, right earbud",
+    "setting_hn_pinch_hold": "Pinch and hold",
+    "setting_hn_pinch2_left": "Pinch twice, left earbud",
+    "setting_hn_pinch2_right": "Pinch twice, right earbud",
+    "setting_hn_pinch3_left": "Pinch three times, left earbud",
+    "setting_hn_pinch3_right": "Pinch three times, right earbud",
+    "setting_hn_pinch3": "Pinch three times",
+    "setting_hn_sensitivity_left": "Tap sensitivity, left earbud",
+    "setting_hn_sensitivity_right": "Tap sensitivity, right earbud",
+    "setting_hn_power_key": "Press the power button once",
+    "setting_hn_case_hold": "Press and hold an earbud in the case",
+    "setting_hn_case_space": "Case storage",
+    "setting_hn_case_music": "Copy an MP3 to the case",
+    "setting_hn_strength_now": "Strength now",
+    "setting_hn_case_cancel": "Copying to the case",
+    "setting_hn_case_status": "Last copy",
+    "setting_hn_case_delete": "Delete a song from the case",
+    "setting_hn_case_wallpaper": "Case wallpaper",
+    "setting_hn_case_picture": "Add a case wallpaper",
+    "setting_hn_case_picture_remove": "Remove a case wallpaper",
+    "setting_hn_ultimate": "Maximum (not for sudden noise)",
+    "setting_hn_ambient": "Surroundings",
+    "setting_hn_opt_voice_input": "Voice input",
+    "setting_hn_opt_ai_recording": "AI recording",
+    "setting_hn_opt_pair": "Start pairing",
+    "setting_hn_opt_level_1": "Two steps lower",
+    "setting_hn_opt_level_2": "One step lower",
+    "setting_hn_opt_level_3": "Default sensitivity",
+    "setting_hn_opt_level_4": "One step higher",
+    "setting_hn_opt_level_5": "Two steps higher",
+    "setting_hn_s5": "5 seconds",
+    "setting_hn_s10": "10 seconds",
+    "setting_hn_s30": "30 seconds",
+    "setting_hn_auto": "Automatic",
+    "setting_hn_up_failed": "Failed",
+    "setting_group_hn_case": "Charging case",
+    "setting_hn_case_note": "A new wallpaper can be a PNG, JPEG or GIF: PairFree crops its middle to the case's screen, and keeps the first 60 frames of a GIF. A progressive JPEG or an interlaced PNG cannot be read.",
+    "setting_hn_case_cancel_stop": "Cancel"
+  },
+  "titles": {
+    "hn_game_mode": "setting_hw_game_mode",
+    "hn_spatial": "setting_spatial_audio",
+    "hn_dynamic_bass": "setting_dynamic_bass",
+    "hn_voice_wake": "setting_hw_voice_wake",
+    "hn_ear_health": "setting_hn_ear_health",
+    "hn_surround": "setting_hn_surround",
+    "hn_high_quality": "setting_hn_high_quality",
+    "hn_ldac": "ldac",
+    "hn_lhdc": "setting_moondrop_lhdc",
+    "hn_wear": "setting_bose_on_head",
+    "hn_dual": "setting_dual_connection",
+    "hn_adaptive_anc": "setting_jbl_adaptive_anc",
+    "hn_adaptive_loudness": "setting_hn_adaptive_loudness",
+    "hn_drop_alert": "setting_hn_drop_alert",
+    "hn_ear_adapt": "setting_hn_ear_adapt",
+    "hn_save_anc": "setting_hn_save_anc",
+    "hn_dynamic_eq": "setting_hn_dynamic_eq",
+    "hn_night_run": "setting_hn_night_run",
+    "hn_nod_answer": "setting_hn_nod_answer",
+    "hn_head_tracking": "setting_head_tracking",
+    "hn_awareness": "setting_hn_awareness",
+    "hn_awareness_time": "setting_hn_awareness_time",
+    "hn_multi_switch": "setting_hn_multi_switch",
+    "hn_call_tap2": "setting_hn_call_tap2",
+    "hn_call_tap2_left": "setting_hn_call_tap2_left",
+    "hn_call_tap2_right": "setting_hn_call_tap2_right",
+    "hn_tap2_left": "setting_hn_tap2_left",
+    "hn_tap2_right": "setting_hn_tap2_right",
+    "hn_tap3_left": "setting_hn_tap3_left",
+    "hn_tap3_right": "setting_hn_tap3_right",
+    "hn_tap3": "setting_hn_tap3",
+    "hn_call_hold": "setting_hw_hold_call",
+    "hn_hold": "setting_hw_hold",
+    "hn_hold_left": "setting_hw_hold_left",
+    "hn_hold_right": "setting_hw_hold_right",
+    "hn_music_hold_left": "setting_hn_music_hold_left",
+    "hn_music_hold_right": "setting_hn_music_hold_right",
+    "hn_pinch_hold": "setting_hn_pinch_hold",
+    "hn_pinch_hold_left": "setting_hw_pinch_hold_left",
+    "hn_pinch_hold_right": "setting_hw_pinch_hold_right",
+    "hn_pinch2_left": "setting_hn_pinch2_left",
+    "hn_pinch2_right": "setting_hn_pinch2_right",
+    "hn_pinch3_left": "setting_hn_pinch3_left",
+    "hn_pinch3_right": "setting_hn_pinch3_right",
+    "hn_pinch3": "setting_hn_pinch3",
+    "hn_sensitivity_left": "setting_hn_sensitivity_left",
+    "hn_sensitivity_right": "setting_hn_sensitivity_right",
+    "hn_swipe": "setting_hw_swipe",
+    "hn_power_key": "setting_hn_power_key",
+    "hn_case_hold": "setting_hn_case_hold",
+    "hn_noise_cycle": "setting_hw_cycle",
+    "hn_pinch_cycle": "setting_hw_cycle",
+    "hn_priority": "setting_hw_peer_preferred",
+    "hn_peer_connect": "setting_bose_peer_connect",
+    "hn_peer_disconnect": "setting_bose_peer_disconnect",
+    "hn_peer_auto_on": "setting_hw_peer_auto_on",
+    "hn_peer_auto_off": "setting_hw_peer_auto_off",
+    "hn_ring_left": "setting_hw_ring_left",
+    "hn_ring_right": "setting_hw_ring_right",
+    "hn_case_space": "setting_hn_case_space",
+    "hn_case_music": "setting_hn_case_music",
+    "hn_strength_now": "setting_hn_strength_now",
+    "hn_case_cancel": "setting_hn_case_cancel",
+    "hn_case_status": "setting_hn_case_status",
+    "hn_case_delete": "setting_hn_case_delete",
+    "hn_case_wallpaper": "setting_hn_case_wallpaper",
+    "hn_case_picture": "setting_hn_case_picture",
+    "hn_case_picture_remove": "setting_hn_case_picture_remove"
+  },
+  "groups": {
+    "hn_peers": "setting_group_peers",
+    "hn_find": "setting_group_find_hub",
+    "hn_case": "setting_group_hn_case"
+  },
+  "group_notes": {
+    "hn_case": "setting_hn_case_note"
+  },
+  "option_any": {
+    "hn_cozy": [
+      "setting_hw_cozy"
+    ],
+    "hn_moderate": [
+      "setting_hw_moderate"
+    ],
+    "hn_ultra": [
+      "setting_hw_ultra"
+    ],
+    "hn_intelligent": [
+      "setting_hw_intelligent"
+    ],
+    "hn_ultimate": [
+      "setting_hn_ultimate"
+    ],
+    "hn_voice_boost": [
+      "setting_hw_voice_boost"
+    ],
+    "hn_ambient": [
+      "setting_hn_ambient"
+    ],
+    "hn_cycle_anc_off": [
+      "setting_hw_off_anc"
+    ],
+    "hn_cycle_all": [
+      "setting_hw_off_anc_aware"
+    ],
+    "hn_cycle_anc_aware": [
+      "setting_hw_anc_aware"
+    ],
+    "hn_cycle_off_aware": [
+      "setting_hw_off_aware"
+    ],
+    "hn_opt_answer": [
+      "setting_hw_answer_call"
+    ],
+    "hn_opt_reject": [
+      "setting_hw_reject_call"
+    ],
+    "hn_opt_none": [
+      "setting_hw_gesture_off"
+    ],
+    "hn_opt_play_pause": [
+      "setting_hw_play_pause"
+    ],
+    "hn_opt_next": [
+      "setting_hw_next_track"
+    ],
+    "hn_opt_previous": [
+      "setting_hw_previous_track"
+    ],
+    "hn_opt_assistant": [
+      "setting_hw_assistant"
+    ],
+    "hn_opt_volume_up": [
+      "setting_hw_volume_up"
+    ],
+    "hn_opt_volume_down": [
+      "setting_hw_volume_down"
+    ],
+    "hn_opt_volume": [
+      "setting_hw_change_volume"
+    ],
+    "hn_opt_game_mode": [
+      "setting_hw_game_mode"
+    ],
+    "hn_opt_switch_device": [
+      "setting_hw_switch_device"
+    ],
+    "hn_opt_voice_input": [
+      "setting_hn_opt_voice_input"
+    ],
+    "hn_opt_ai_recording": [
+      "setting_hn_opt_ai_recording"
+    ],
+    "hn_opt_noise": [
+      "setting_hw_cycle_noise"
+    ],
+    "hn_opt_pair": [
+      "setting_hn_opt_pair"
+    ],
+    "hn_opt_level_1": [
+      "setting_hn_opt_level_1"
+    ],
+    "hn_opt_level_2": [
+      "setting_hn_opt_level_2"
+    ],
+    "hn_opt_level_3": [
+      "setting_hn_opt_level_3"
+    ],
+    "hn_opt_level_4": [
+      "setting_hn_opt_level_4"
+    ],
+    "hn_opt_level_5": [
+      "setting_hn_opt_level_5"
+    ],
+    "hn_s5": [
+      "setting_hn_s5"
+    ],
+    "hn_s10": [
+      "setting_hn_s10"
+    ],
+    "hn_s30": [
+      "setting_hn_s30"
+    ],
+    "hn_auto": [
+      "setting_hn_auto"
+    ],
+    "hn_up_uploading": [
+      "setting_moondrop_upload_uploading"
+    ],
+    "hn_up_done": [
+      "setting_moondrop_upload_done"
+    ],
+    "hn_up_failed": [
+      "setting_hn_up_failed"
+    ]
+  },
+  "action_start": {
+    "hn_ring_left": "setting_find_start",
+    "hn_ring_right": "setting_find_start"
+  },
+  "action_stop": {
+    "hn_ring_left": "setting_find_stop",
+    "hn_ring_right": "setting_find_stop",
+    "hn_case_cancel": "setting_hn_case_cancel_stop"
+  },
+  "information_words": [
+    "hn_case_status",
+    "hn_strength_now"
+  ]
+}

@@ -40,7 +40,8 @@ class OneplusSessionTest {
         assertEquals("OnePlus Buds Pro 2", m.name)
         assertEquals(listOf("Balanced (Default)" to 0, "Bold" to 3, "Clear Vocals" to 2, "Bass" to 1), m.presets.map { it.name to it.index })
         assertEquals(m, OneplusModels.fromName("OnePlus Buds Pro 2"))
-        assertEquals(85, OneplusModels.ALL.size)
+        assertEquals(85, OneplusModels.ALL.count { !it.realme })
+        assertEquals(66, OneplusModels.ALL.count { it.realme })
     }
 
     @Test
@@ -56,6 +57,16 @@ class OneplusSessionTest {
             val mine = sent.first { "%04x".format(it.command) == command }
             assertEquals(v.getValue("payload").jsonPrimitive.content, mine.payload.joinToString("") { "%02x".format(it) })
         }
+    }
+
+    @Test
+    fun aCaseThatReadsZeroWhileBothEarbudsAreOutIsNotShownAsEmpty() {
+        // Issue #452 (Nord Buds 3 Pro): the case reads 0 with both earbuds out; realme Link shows the case only for 1 to 100.
+        val s = budsPro2()
+        s.start()
+        assertTrue(s.receive(reply(0x0106, 0, 3, 1, 80, 2, 85, 3, 0)))
+        assertEquals(Value.Number(null), s.state.values[Command.BATTERY_CASE])
+        assertEquals(Value.Number(80), s.state.values[Command.BATTERY_LEFT])
     }
 
     @Test
@@ -111,6 +122,62 @@ class OneplusSessionTest {
         assertEquals(listOf("less_noise", "standard_noise", "more_noise"), auto.options)
         val write = parsed(x4.change(SettingChange.Choice(OneplusSession.STRENGTH_KEY, "more_noise"))!!.single())
         assertEquals("01010040", write.payload.joinToString("") { "%02x".format(it) })
+    }
+
+    @Test
+    fun theNoiseModeFollowsTheEarbudsPushesOnceRegistered() {
+        // Issue #199: a mode changed on the Buds 4 did not show. HeyMelody asks for the event list (0200) after the capability list and registers the
+        // offered events (0205 count codes, capability bit 22); the earbuds then push event 3 with the current mode.
+        val s = OneplusSession(OneplusModels.byId("065414"))
+        s.start()
+        val bits = listOf(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 17, 19, 20, 22, 25, 27, 29, 30, 31, 32, 33, 34, 37, 38, 41, 42, 43, 53, 56, 57, 58)
+        val mask = IntArray(9).also { m -> bits.forEach { m[it / 8] = m[it / 8] or (1 shl (it % 8)) } }
+        s.receive(reply(0x0100, 0, *mask))
+        val ask = s.takeOutbox().map(::parsed).single { it.command == 0x0200 }
+        assertTrue(ask.payload.isEmpty())
+        assertTrue(s.allowed(OneplusPacket(0x0200, 1).bytes()))
+        // The Buds 4 offer 01 02 03 04 08 0B F1 F2 F3 (QuickBuds' capture); PairFree registers the three it reads (battery, noise, fit).
+        s.receive(reply(0x0200, 0, 9, 1, 2, 3, 4, 8, 0x0B, 0xF1, 0xF2, 0xF3))
+        val register = s.takeOutbox().map(::parsed).single()
+        assertEquals(0x0205, register.command)
+        assertEquals("03010304", register.payload.joinToString("") { "%02x".format(it) })
+        s.receive(reply(0x010C, 0, 1, 1, 0x02))
+        fun mode() = (s.groups.flatMap { it.settings }.first { it.key == OneplusSession.MODE_KEY } as Setting.Choice).value
+        assertEquals("noise_cancelling", mode())
+        // Pushed: Adaptive (bit 11), then transparency's child (bit 8), then the cycle mask, which is not a mode.
+        fun push(vararg p: Int) = s.receive(OneplusPacket(0x0204, 0xFF, ByteArray(p.size) { p[it].toByte() }).bytes())
+        // Issue #408: event 1 is the battery, `count, (type, level)...`; a case that closes on an earbud then shows its percentage.
+        assertTrue(push(1, 3, 1, 0x50, 2, 0x4F, 3, 0x80 or 61))
+        assertEquals(Value.Number(61), s.state.values[Command.BATTERY_CASE])
+        assertEquals(Value.Number(80), s.state.values[Command.BATTERY_LEFT])
+        assertTrue(push(3, 1, 1, 0x00, 0x08))
+        assertEquals("auto", mode())
+        assertTrue(push(3, 1, 1, 0x00, 0x01))
+        assertEquals("transparency", mode())
+        assertEquals(Value.Number(anc("transparency")), s.state.values[Command.ANC_MODE])
+        push(3, 2, 1, 0x07, 0x08)
+        assertEquals("transparency", mode())
+    }
+
+    @Test
+    fun theAdaptiveModeIsAChoiceAmongTheModelsTopModes() {
+        // The Buds 4 list an auto mode (protocol index 11), which HeyMelody names Adaptive: the shared three positions cannot select it (issue #199).
+        val s = OneplusSession(OneplusModels.byId("065414"))
+        s.start()
+        s.receive(reply(0x010C, 0, 1, 1, 0x02))
+        val row = s.groups.flatMap { it.settings }.first { it.key == OneplusSession.MODE_KEY } as Setting.Choice
+        assertEquals(listOf("noise_cancelling", "auto", "transparency", "off"), row.options)
+        assertEquals("noise_cancelling", row.value)
+        // Index 11 is bit 3 of the second byte of the bitmap.
+        val frame = parsed(s.change(SettingChange.Choice(OneplusSession.MODE_KEY, "auto"))!!.single())
+        assertEquals("0404", "%04x".format(frame.command))
+        assertEquals("01010008", frame.payload.joinToString("") { "%02x".format(it) })
+        assertEquals("auto", (s.groups.flatMap { it.settings }.first { it.key == OneplusSession.MODE_KEY } as Setting.Choice).value)
+        // A model with no auto mode keeps the shared control only.
+        val plain = budsPro2()
+        plain.start()
+        plain.receive(reply(0x010C, 0, 1, 1, 0x02))
+        assertTrue(plain.groups.flatMap { it.settings }.none { it.key == OneplusSession.MODE_KEY } || OneplusModels.byId("062014")!!.noise.any { it.type == "auto" })
     }
 
     @Test
@@ -308,5 +375,39 @@ class OneplusSessionTest {
         assertTrue(s.receive(OneplusPacket(0x0204, 0, byteArrayOf(4, 1, 1, 2, 3)).bytes()))
         assertEquals(io.github.omegadestroyer.pairfree.protocol.FitResult(io.github.omegadestroyer.pairfree.protocol.FitResult.Fit.GOOD, io.github.omegadestroyer.pairfree.protocol.FitResult.Fit.NOT_FIT), s.state.fit)
         assertEquals(null, OneplusSession(OneplusModels.ALL.first { !it.fitTest }).startFitTest())
+    }
+
+    @Test
+    fun theCodecChoiceIsReadWhenTheCapabilitiesListItAndWrittenAsHeyMelodyDoes() {
+        // The catalog's highAudio models (Enco X2, Air3 Pro, Free3) have HeyMelody's codec screen; no other model does.
+        assertEquals(listOf("063C10", "065C10", "066010"), OneplusModels.ALL.filter { it.codecChoice }.map { it.id }.sorted())
+        val s = OneplusSession(OneplusModels.byId("063C10"))
+        assertEquals(emptyList<ByteArray>(), s.takeOutbox())
+        // Capabilities with bit 17 (0114) and bit 37 (0123, 041A): the two reads follow at once, once.
+        s.receive(reply(0x0100, 0, 0, 0, 0x02, 0, 0x20, 0, 0, 0, 0))
+        // The event list (0200, issue #199) follows them on a model with noise control.
+        val reads = s.takeOutbox().map { parsed(it) }.filter { it.command != 0x0200 }
+        assertEquals(listOf(0x0114, 0x0123), reads.map { it.command })
+        assertTrue(reads.all { s.allowed(OneplusPacket(it.command, it.sequence, it.payload).bytes()) })
+        s.receive(reply(0x0100, 0, 0, 0, 0x02, 0, 0x20, 0, 0, 0, 0))
+        assertEquals(emptyList<ByteArray>(), s.takeOutbox())
+        assertTrue(s.groups.none { it.key == "oneplus_codec" })
+        // 0x87 = codecs 1, 2, 3 and 8; LHDC 7 is dropped when 8 is there, the order is HeyMelody's (8, 7, 3, 6, 5, 4, 2, 1).
+        s.receive(reply(0x0123, 0, 0x87, 0x00))
+        s.receive(reply(0x0114, 0, 2))
+        val row = s.groups.first { it.key == "oneplus_codec" }.settings.single() as Setting.Choice
+        assertEquals(OneplusSession.CODEC_KEY, row.key)
+        assertEquals("aac", row.value)
+        assertEquals(listOf("lhdc", "ldac", "aac", "sbc"), row.options)
+        // 041A: the codec, the high-resolution switch (kept only for LDAC and LHDC 5) and 0.
+        s.receive(reply(0x010D, 0, 1, 24, 1))
+        assertEquals(0x041A to "030100", s.change(SettingChange.Choice(OneplusSession.CODEC_KEY, "ldac"))!!.single().let { parsed(it).command to hex(parsed(it).payload) })
+        assertEquals(0x041A to "020000", s.change(SettingChange.Choice(OneplusSession.CODEC_KEY, "aac"))!!.single().let { parsed(it).command to hex(parsed(it).payload) })
+        assertEquals(0x041A to "080100", s.change(SettingChange.Choice(OneplusSession.CODEC_KEY, "lhdc"))!!.single().let { parsed(it).command to hex(parsed(it).payload) })
+        assertEquals(null, s.change(SettingChange.Choice(OneplusSession.CODEC_KEY, "aptx")))
+        // A model without the screen asks for nothing.
+        val other = budsPro2()
+        other.receive(reply(0x0100, 0, 0, 0, 0x02, 0, 0x20, 0, 0, 0, 0))
+        assertEquals(listOf(0x0200), other.takeOutbox().map { parsed(it).command })
     }
 }

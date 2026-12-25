@@ -12,6 +12,7 @@ import android.view.View
 import android.widget.RemoteViews
 import io.github.omegadestroyer.pairfree.R
 import io.github.omegadestroyer.pairfree.bluetooth.LinkStatus
+import io.github.omegadestroyer.pairfree.bluetooth.Paired
 import io.github.omegadestroyer.pairfree.hub
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
 import io.github.omegadestroyer.pairfree.protocol.Setting
@@ -124,30 +125,35 @@ class PairFreeWidget : AppWidgetProvider() {
         fun refresh(context: Context, ids: IntArray) {
             @Suppress("NAME_SHADOWING") val context = Languages.wrap(context)
             val manager = AppWidgetManager.getInstance(context)
-            for (id in ids) manager.updateAppWidget(id, build(context, id))
+            val hub = context.hub
+            val devices = if (hub.hasPermission()) hub.pairedEarbuds() else emptyList()
+            for (id in ids) manager.updateAppWidget(id, build(context, id, devices))
         }
 
         private const val REFRESH_DELAY_MS = 300L
         private const val DIMMED = 0.45f
 
-        private fun build(context: Context, id: Int): RemoteViews {
+        private fun build(context: Context, id: Int, devices: List<Paired>): RemoteViews {
             val hub = context.hub
             val config = WidgetStore.load(hub.prefs, id)
             val shown = config?.let { shownDevice(context, it) }
             if (config == null || shown == null) return setupViews(context, id)
             val (address, live) = shown
-            val device = if (hub.hasPermission()) hub.pairedEarbuds().firstOrNull { it.address == address } else null
+            val device = devices.firstOrNull { it.address == address }
             val slots = WidgetStore.padded(config.devices[address].orEmpty())
             val choices = device?.let { WidgetOptions.of(context, it) }
             val names = choices?.eq?.toMap().orEmpty()
-            val connection = hub.connection
             // What the earbuds last showed, kept while connected: the channel is closed most of the time, and a live state is
             // empty or half known for a moment after it opens.
             val (state, rows) = WidgetNoise.load(hub.prefs, address)?.asState() ?: (EarbudState() to emptyList())
             val selectedEq = hub.equalizer.profileOf(address)
+            val toggles = WidgetToggles.load(hub.prefs, address).toMap()
             val views = buildMap {
                 for (c in 1..WidgetGrid.PER_ROW) for (r in 1..2) {
-                    put(SizeF(WidgetGrid.minWidthDp(c), WidgetGrid.minHeightDp(r)), sizeViews(context, id, address, slots, c, r, live, rows, state, selectedEq, names))
+                    put(
+                        SizeF(WidgetGrid.minWidthDp(c), WidgetGrid.minHeightDp(r)),
+                        sizeViews(context, id, address, slots, c, r, live, rows, state, selectedEq, names, toggles),
+                    )
                 }
             }
             return RemoteViews(views)
@@ -197,6 +203,7 @@ class PairFreeWidget : AppWidgetProvider() {
             state: io.github.omegadestroyer.pairfree.protocol.EarbudState,
             selectedEq: String?,
             eqNames: Map<String, String>,
+            toggles: Map<String, Boolean>,
         ): RemoteViews {
             val views = RemoteViews(context.packageName, R.layout.widget)
             val look = WidgetLook(context)
@@ -239,7 +246,7 @@ class PairFreeWidget : AppWidgetProvider() {
                     is WidgetSlot.Toggle -> {
                         caption = context.getString(R.string.widget_caption_toggle)
                         label = WidgetLabels.toggle(context, slot.key)
-                        active = WidgetToggles.stateOf(context.hub.prefs, address, slot.key) == true
+                        active = toggles[slot.key] == true
                     }
                     is WidgetSlot.EqCycle -> {
                         caption = context.getString(R.string.widget_caption_eq)

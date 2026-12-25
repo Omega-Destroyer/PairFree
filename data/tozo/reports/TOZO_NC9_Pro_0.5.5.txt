@@ -1,0 +1,66 @@
+PairFree device report
+Paste this whole report into a new issue at
+https://github.com/Omega-Destroyer/PairFree/issues to help check
+this model. It holds no serial number, address or other personal data.
+
+Bluetooth name:  TOZO NC9 Pro
+Brand:           TOZO
+Product mark:    not read
+Channel:         GATT over LE on the classic address
+Firmware:        0.5.5
+Battery:         100/100
+Settings read:   tozo_noise_more, tozo_custom_level, tozo_boot_mode, tozo_spatial, tozo_balance, tozo_ldac, tozo_touch_left_single, tozo_touch_left_double, tozo_touch_left_triple, tozo_touch_left_long, tozo_touch_right_single, tozo_touch_right_double, tozo_touch_right_triple, tozo_touch_right_long
+Charging case:   not linked
+Bytes received:  166
+Last sent:       002a00 001500 000200 101829 101829 101829 101829 101829 101829 101829 101829 000200
+
+The last answer to each read PairFree made (command: payload as hex):
+  0001: 000505000505
+  0002: 6464
+  0030: 00
+  000f: 02
+  0012: 00
+  0003: 08030a06000102040500
+  0018: 1400ec003200ec006400ec00c800ec0090010a002003140040061400800c0a00001900000032e200
+  0006: 00
+  0025: 00
+  0029: 01
+  0013: 00
+  0026: 00
+  1018: 00
+App:             PairFree 0.32.0
+OS:              Android 17 (API 37)
+Captured:        2026-12-24 10:10 UTC
+
+Connection log (last 31 lines, milliseconds since the attempt began; no message contents):
+  +2838 gatt: link up (bond state bonded)
+  +3861 gatt: 3 services (status 0)
+  +3861 gatt: service 0000b610-0000-1000-8000-(hex withheld), notify 0000b612-0000-1000-8000-(hex withheld), write 0000b611-0000-1000-8000-(hex withheld) (properties 4), mtu 23
+  +4415 mtu 256 (status 0)
+  +12539 scan heard 5 TOZO adverts, none of this pair
+  +12550 send (contents not recorded)
+  +13082 send (contents not recorded)
+  +13614 send (contents not recorded)
+  +14137 send (contents not recorded)
+  +14668 send (contents not recorded)
+  +15203 send (contents not recorded)
+  +15706 send (contents not recorded)
+  +16239 send (contents not recorded)
+  +16773 send (contents not recorded)
+  +17310 send (contents not recorded)
+  +17842 send (contents not recorded)
+  +18139 send (contents not recorded)
+  +18238 send (contents not recorded)
+  +18334 send (contents not recorded)
+  +18431 send (contents not recorded)
+  +18962 send (contents not recorded)
+  +42552 send (contents not recorded)
+  +42765 send (contents not recorded)
+  +49018 send (contents not recorded)
+  +50678 send (contents not recorded)
+  +51081 send (contents not recorded)
+  +51731 send (contents not recorded)
+  +52557 send (contents not recorded)
+  +54708 send (contents not recorded)
+  +58822 send (contents not recorded)
+  +72555 send (contents not recorded)

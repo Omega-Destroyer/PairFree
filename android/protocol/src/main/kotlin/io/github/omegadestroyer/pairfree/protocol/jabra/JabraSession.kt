@@ -2,6 +2,7 @@ package io.github.omegadestroyer.pairfree.protocol.jabra
 
 import io.github.omegadestroyer.pairfree.protocol.Command
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
+import io.github.omegadestroyer.pairfree.protocol.EqBandTune
 import io.github.omegadestroyer.pairfree.protocol.Fed
 import io.github.omegadestroyer.pairfree.protocol.Pacing
 import io.github.omegadestroyer.pairfree.protocol.Setting
@@ -279,6 +280,9 @@ public class JabraSession(public val model: JabraModel) : SessionTalk<JabraPacke
     private class EqBand(val hz: Int, val maxDb: Double, val gainDb: Double, val q: Int, val freqRaw: Int)
 
     private var bands: List<EqBand>? = null
+
+    /** The bands as the earbuds first described them: the frequencies and Qs an unmoved band is written with, whatever the user chose since. */
+    private var baseBands: List<EqBand>? = null
     private var masterRaw = 0
     private var eqOn: Boolean? = null
 
@@ -296,14 +300,16 @@ public class JabraSession(public val model: JabraModel) : SessionTalk<JabraPacke
             val freq = u16(at + 1)
             EqBand(freq / 3, (body[at].toInt() and 0xFF) / 4.0, u16(at + 3).toShort().toInt() / 60.0, u16(at + 5), freq)
         }
+        if (baseBands == null) baseBands = bands
     }
 
     override val eqKnown: Boolean get() = bands != null
-    override val eqBandsHz: List<Int> get() = bands?.map { it.hz }.orEmpty()
+    override val eqBandsHz: List<Int> get() = (baseBands ?: bands)?.map { it.hz }.orEmpty()
     override val eqGains: List<Double>? get() = bands?.map { it.gainDb }
 
     /** What every band takes either way: the smallest of the bands' maxima, so one range fits the whole graph. */
     override val eqMaxDb: Double get() = bands?.minOfOrNull { it.maxDb } ?: 0.0
+    override val eqBandMaxDb: List<Double> get() = bands?.map { it.maxDb } ?: emptyList()
 
     /** The app's six presets: each band's own maximum times the preset's percentage (the app converts them the same way). */
     override val eqPresets: List<Pair<String, List<Double>>>
@@ -319,21 +325,35 @@ public class JabraSession(public val model: JabraModel) : SessionTalk<JabraPacke
      */
     override fun eqCurve(gains: List<Double>): List<ByteArray>? {
         val b = bands ?: return null
-        if (gains.size != b.size || gains.indices.any { kotlin.math.abs(gains[it]) > b[it].maxDb + 1e-9 }) return null
+        return write(gains, b.map { it.freqRaw }, b.map { it.q })
+    }
+
+    override val eqBaseBands: List<io.github.omegadestroyer.pairfree.protocol.EqBand>
+        get() = baseBands?.map { io.github.omegadestroyer.pairfree.protocol.EqBand(it.hz, it.q / 4096.0, 0.0) }.orEmpty()
+
+    /** Each band's frequency is written times three and its Q times 4096, both as unsigned 16 bits, as the earbuds' own reply holds them. */
+    override fun eqTunedCurve(gains: List<Double>, tune: List<EqBandTune>): List<ByteArray>? {
+        if (tune.size != gains.size) return null
+        return write(gains, tune.map { (it.hz * 3).coerceIn(0, 0xFFFF) }, tune.map { kotlin.math.round(it.q * 4096).toInt().coerceIn(0, 0xFFFF) })
+    }
+
+    private fun write(gains: List<Double>, freqRaw: List<Int>, qRaw: List<Int>): List<ByteArray>? {
+        val b = bands ?: return null
+        if (gains.size != b.size || freqRaw.size != b.size || gains.indices.any { kotlin.math.abs(gains[it]) > b[it].maxDb + 1e-9 }) return null
         val body = ByteArray(4 + 6 * b.size)
         body[0] = b.size.toByte()
         body[1] = 0
         body[2] = (masterRaw shr 8).toByte()
         body[3] = masterRaw.toByte()
-        for ((i, band) in b.withIndex()) {
+        for (i in b.indices) {
             val at = 4 + 6 * i
             val g = (gains[i].toFloat() * 60f).toInt()
-            body[at] = (band.freqRaw shr 8).toByte()
-            body[at + 1] = band.freqRaw.toByte()
+            body[at] = (freqRaw[i] shr 8).toByte()
+            body[at + 1] = freqRaw[i].toByte()
             body[at + 2] = (g shr 8).toByte()
             body[at + 3] = g.toByte()
-            body[at + 4] = (band.q shr 8).toByte()
-            body[at + 5] = band.q.toByte()
+            body[at + 4] = (qRaw[i] shr 8).toByte()
+            body[at + 5] = qRaw[i].toByte()
         }
         val out = mutableListOf<ByteArray>()
         val flat = gains.all { it == 0.0 }
@@ -342,7 +362,7 @@ public class JabraSession(public val model: JabraModel) : SessionTalk<JabraPacke
             out += packet(JabraWire.DESTINATION, JabraPacket.WRITE, JabraCommands.EQUALIZER_ENABLE, if (flat) 0 else 1).bytes()
         }
         out += packet(JabraWire.DESTINATION, JabraPacket.WRITE, JabraCommands.EQUALIZER.main, JabraCommands.EQUALIZER.sub, body).bytes()
-        bands = b.mapIndexed { i, band -> EqBand(band.hz, band.maxDb, (gains[i].toFloat() * 60f).toInt() / 60.0, band.q, band.freqRaw) }
+        bands = b.mapIndexed { i, band -> EqBand(freqRaw[i] / 3, band.maxDb, (gains[i].toFloat() * 60f).toInt() / 60.0, qRaw[i], freqRaw[i]) }
         return out
     }
 

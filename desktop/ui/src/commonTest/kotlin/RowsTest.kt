@@ -33,11 +33,14 @@ class RowsTest {
     private val strings = DesktopStrings("en")
     private val theme = Theme(DesktopLook.byId("studio"), true, SystemTones(0xFF0078D4.toInt()))
     private val changes = mutableListOf<SettingChange>()
+    private val notices = mutableListOf<Pair<String, String>>()
     private val call = RowCallbacks(
         change = { changes += it },
         confirm = { _, _, _, run -> run() },
+        notice = { title, body -> notices += title to body },
         askText = { _, _, _, _, done -> done("code") },
         openUrl = {},
+        pickFile = { null },
         changed = {},
     )
 
@@ -83,17 +86,34 @@ class RowsTest {
     }
 
     @Test
+    fun aBlockedToggleShowsItsNoticeInsteadOfChanging() {
+        val groups = listOf(SettingGroup("ef_quality", SettingTab.DEVICE, listOf(Setting.Toggle("ef_ldac", false, blocked = true))))
+        val (panels, _) = layout(groups)
+        val all = mutableListOf<Clickable>()
+        panels.forEach { it.collect(all) }
+        all.first { it.key == "row_ef_ldac" }.onClick()
+        assertEquals(emptyList<SettingChange>(), changes)
+        assertEquals(listOf("LDAC" to "Turn Two devices off before turning on LDAC."), notices)
+    }
+
+    @Test
     fun anOpenChoiceShowsItsOptionsAndPickingOneSendsIt() {
         val state = RowState()
-        val groups = listOf(SettingGroup("noise", SettingTab.DEVICE, listOf(Setting.Choice("sound_mode", "sleep_mode", listOf("sleep_mode", "normal_mode")))))
+        val groups = listOf(
+            SettingGroup(
+                "noise",
+                SettingTab.DEVICE,
+                listOf(Setting.Choice("sound_mode", "sleep_mode", listOf("sleep_mode", "normal_mode", "noise_mode", "transparency", "cinema_mode"))),
+            ),
+        )
         state.expanded = "sound_mode"
         val (panels, _) = layout(groups, state)
-        val all = mutableListOf<Widget>()
+        val all = mutableListOf<Clickable>()
         panels.forEach { it.collect(all) }
-        val options = all.filterIsInstance<Clickable>().filter { it.key.startsWith("opt_sound_mode_") }
-        assertEquals(2, options.size)
+        val options = all.filter { it.key.startsWith("opt_sound_mode_") }
+        assertEquals(5, options.size)
         options.last().onClick()
-        assertEquals(listOf<SettingChange>(SettingChange.Choice("sound_mode", "normal_mode")), changes)
+        assertEquals(listOf<SettingChange>(SettingChange.Choice("sound_mode", "cinema_mode")), changes)
     }
 
     @Test
@@ -101,9 +121,9 @@ class RowsTest {
         val state = RowState()
         val groups = listOf(SettingGroup("sound", SettingTab.DEVICE, listOf(Setting.Level("balance", 3, 0, 6))))
         val (panels, _) = layout(groups, state)
-        val all = mutableListOf<Widget>()
+        val all = mutableListOf<Clickable>()
         panels.forEach { it.collect(all) }
-        val slider = all.filterIsInstance<Clickable>().first { it.key == "ls_balance" }
+        val slider = all.first { it.key == "ls_balance" }
         slider.press(slider.x + slider.w, slider.y)
         assertEquals(6, state.pending["balance"])
         state.senders.getValue("balance")(6)

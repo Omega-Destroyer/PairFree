@@ -1,0 +1,278 @@
+{
+  "brand": "tozo",
+  "class": "Tozo",
+  "prefix": [
+    "tozo_"
+  ],
+  "strings": {
+    "setting_tozo_group_device": "Device",
+    "setting_tozo_more_modes": "More noise modes",
+    "setting_tozo_leisure": "Leisure mode",
+    "setting_tozo_custom": "Custom pattern",
+    "setting_tozo_custom_level": "Custom pattern level",
+    "setting_tozo_boot_mode": "Mode when the earbuds start",
+    "setting_tozo_note_boot": "The TOZO Tech app's \"Remember my settings\" sets this to the mode in use.",
+    "setting_tozo_ordinary": "Ordinary",
+    "setting_tozo_head_tracking": "Head tracking",
+    "setting_tozo_balance": "Volume balance",
+    "setting_tozo_note_balance": "The volume balance of the left and right earbuds, as the TOZO Tech app's slider from 0 to 11. The app does not say which end is which earbud.",
+    "setting_tozo_note_ldac": "The app warns that turning LDAC on or off restarts the earbuds, switches dual device connection off and lowers battery life.",
+    "setting_tozo_ldac_restart": "Turning LDAC on or off restarts the earbuds, which takes a few seconds. The earbuds also switch dual device connection and head tracking off while LDAC is on.",
+    "setting_tozo_spatial_restart": "Changing the sound effect can restart the earbuds. Head tracking switches LDAC off and sets the equalizer to Standard. The earbuds reconnect in a few seconds.",
+    "setting_tozo_confirm": "Change it",
+    "setting_tozo_note_touch": "Each gesture offers the actions the TOZO Tech app lets this model use; a gesture the app keeps fixed is shown as it is.",
+    "setting_tozo_switch_modes": "Switch noise modes",
+    "setting_tozo_normal_mode": "Normal mode",
+    "setting_tozo_touch_left_single": "Left earbud: single tap",
+    "setting_tozo_touch_left_double": "Left earbud: double tap",
+    "setting_tozo_touch_left_triple": "Left earbud: triple tap",
+    "setting_tozo_touch_left_long": "Left earbud: long press",
+    "setting_tozo_touch_right_single": "Right earbud: single tap",
+    "setting_tozo_touch_right_double": "Right earbud: double tap",
+    "setting_tozo_touch_right_triple": "Right earbud: triple tap",
+    "setting_tozo_touch_right_long": "Right earbud: long press",
+    "setting_tozo_chat_ai": "TOZO Chat AI",
+    "setting_tozo_bragi_ai": "Bragi AI",
+    "setting_tozo_head_call": "Answer or decline calls with your head",
+    "setting_tozo_note_head_call": "Nod twice to answer a call and shake your head twice to decline it, as the TOZO Tech app's head movement switch does.",
+    "setting_tozo_calibrate": "Calibrate head tracking",
+    "setting_tozo_note_calibrate": "Wear the earbuds, look straight ahead and keep still, then press. The TOZO Tech app asks for this before head tracking sounds right.",
+    "setting_tozo_neck_mode": "Neck monitoring mode",
+    "setting_tozo_neck_monitor": "Neck monitoring",
+    "setting_tozo_neck_angle": "Head angle",
+    "setting_tozo_neck_accurate": "Accurate",
+    "setting_tozo_neck_smart": "Smart",
+    "setting_tozo_neck_power_saving": "Power-saving",
+    "setting_tozo_note_neck_monitor": "Turns on the earbuds' head angle report and neck monitoring, as the TOZO Tech app's neck posture screen does, and shows the angle below. It uses more battery, so turn it off when you are done. PairFree does not judge your posture: the TOZO Tech app sends the angles to TOZO's server for that.",
+    "setting_tozo_note_neck_angle": "The head's vertical angle (↕) and horizontal angle (↔) in degrees, in steps of 5, as the earbuds report them.",
+    "setting_tozo_group_case": "Charging case",
+    "setting_tozo_case_battery": "Case battery",
+    "setting_tozo_case_firmware": "Case firmware",
+    "setting_tozo_case_brightness": "Case screen brightness",
+    "setting_tozo_case_duration": "Case screen on time",
+    "setting_tozo_case_language": "Case language",
+    "setting_tozo_case_time_format": "Case clock display",
+    "setting_tozo_case_wallpaper": "Case wallpaper",
+    "setting_tozo_note_case": "The case's own screen and clock. PairFree finds the case by its Bluetooth advert while the earbuds are connected and sets its clock to the phone's time when it connects, as the TOZO Tech app does.",
+    "setting_tozo_case_low": "Low",
+    "setting_tozo_case_medium": "Medium",
+    "setting_tozo_case_high": "High",
+    "setting_tozo_case_5s": "5 seconds",
+    "setting_tozo_case_10s": "10 seconds",
+    "setting_tozo_case_30s": "30 seconds",
+    "setting_tozo_case_60s": "60 seconds",
+    "setting_tozo_case_5m": "5 minutes",
+    "setting_tozo_case_24h": "24-hour",
+    "setting_tozo_case_12h": "12-hour",
+    "setting_tozo_case_lang_english": "English",
+    "setting_tozo_case_lang_french": "French",
+    "setting_tozo_case_lang_german": "German",
+    "setting_tozo_case_lang_italian": "Italian",
+    "setting_tozo_case_lang_spanish": "Spanish",
+    "setting_tozo_case_lang_portuguese": "Portuguese",
+    "setting_tozo_case_lang_japanese": "Japanese",
+    "setting_tozo_case_lang_russian": "Russian",
+    "setting_tozo_case_lang_chinese_simplified": "Simplified Chinese",
+    "setting_tozo_case_lang_chinese_traditional": "Traditional Chinese",
+    "setting_tozo_case_lang_indonesian": "Indonesian",
+    "setting_tozo_case_lang_korean": "Korean",
+    "setting_tozo_case_lang_thai": "Thai",
+    "setting_tozo_case_upload": "Set your own case wallpaper",
+    "setting_tozo_case_upload_status": "Case wallpaper transfer",
+    "setting_tozo_note_case_upload": "Pick a picture (PNG or JPEG); PairFree crops its middle to the case screen's shape and sends it, which takes about a minute. The case needs at least 20 percent battery. TOZO's own app makes the picture the same way. A progressive JPEG or an interlaced PNG cannot be read: save it again as an ordinary one.",
+    "setting_tozo_case_upload_uploading": "Sending the picture…",
+    "setting_tozo_case_upload_done": "Sent",
+    "setting_tozo_case_upload_failed": "The case stopped answering; try again",
+    "setting_tozo_case_upload_battery": "The case battery is too low (20 percent needed)",
+    "setting_tozo_case_upload_picture": "That picture cannot be read"
+  },
+  "titles": {
+    "tozo_noise_more": "setting_tozo_more_modes",
+    "tozo_custom_level": "setting_tozo_custom_level",
+    "tozo_boot_mode": "setting_tozo_boot_mode",
+    "tozo_spatial": "setting_spatial_audio",
+    "tozo_balance": "setting_tozo_balance",
+    "tozo_ldac": "=LDAC",
+    "tozo_voice_wake_up": "setting_voice_wakeup",
+    "tozo_touch_left_single": "setting_tozo_touch_left_single",
+    "tozo_touch_left_double": "setting_tozo_touch_left_double",
+    "tozo_touch_left_triple": "setting_tozo_touch_left_triple",
+    "tozo_touch_left_long": "setting_tozo_touch_left_long",
+    "tozo_touch_right_single": "setting_tozo_touch_right_single",
+    "tozo_touch_right_double": "setting_tozo_touch_right_double",
+    "tozo_touch_right_triple": "setting_tozo_touch_right_triple",
+    "tozo_touch_right_long": "setting_tozo_touch_right_long",
+    "tozo_head_call": "setting_tozo_head_call",
+    "tozo_calibrate_head": "setting_tozo_calibrate",
+    "tozo_neck_mode": "setting_tozo_neck_mode",
+    "tozo_neck_monitor": "setting_tozo_neck_monitor",
+    "tozo_neck_angle": "setting_tozo_neck_angle",
+    "tozo_case_battery": "setting_tozo_case_battery",
+    "tozo_case_firmware": "setting_tozo_case_firmware",
+    "tozo_case_brightness": "setting_tozo_case_brightness",
+    "tozo_case_duration": "setting_tozo_case_duration",
+    "tozo_case_language": "setting_tozo_case_language",
+    "tozo_case_time_format": "setting_tozo_case_time_format",
+    "tozo_case_wallpaper": "setting_tozo_case_wallpaper",
+    "tozo_case_wallpaper_upload": "setting_tozo_case_upload",
+    "tozo_case_upload_status": "setting_tozo_case_upload_status"
+  },
+  "title_prefixes": {},
+  "notes": {
+    "tozo_boot_mode": "setting_tozo_note_boot",
+    "tozo_balance": "setting_tozo_note_balance",
+    "tozo_ldac": "setting_tozo_note_ldac",
+    "tozo_head_call": "setting_tozo_note_head_call",
+    "tozo_calibrate_head": "setting_tozo_note_calibrate",
+    "tozo_neck_monitor": "setting_tozo_note_neck_monitor",
+    "tozo_neck_angle": "setting_tozo_note_neck_angle",
+    "tozo_case_wallpaper_upload": "setting_tozo_note_case_upload"
+  },
+  "groups": {
+    "tozo_noise": "setting_group_noise",
+    "tozo_sound": "setting_group_sound",
+    "tozo_device": "setting_tozo_group_device",
+    "tozo_touch": "setting_group_touch",
+    "tozo_case": "setting_tozo_group_case"
+  },
+  "group_notes": {
+    "tozo_touch": "setting_tozo_note_touch",
+    "tozo_case": "setting_tozo_note_case"
+  },
+  "options": {
+    "tozo_noise_more": {
+      "wind": "scene_wind",
+      "leisure": "setting_tozo_leisure",
+      "custom": "setting_tozo_custom",
+      "*": "{H}"
+    },
+    "tozo_boot_modes": {
+      "off": "anc_off",
+      "anc": "anc_cancelling",
+      "transparency": "anc_transparency",
+      "wind": "scene_wind",
+      "leisure": "setting_tozo_leisure",
+      "custom": "setting_tozo_custom",
+      "adaptive": "scene_adaptive",
+      "*": "{H}"
+    },
+    "tozo_spatial": {
+      "ordinary": "setting_tozo_ordinary",
+      "spatial": "setting_spatial_audio",
+      "head_tracking": "setting_tozo_head_tracking",
+      "*": "{H}"
+    },
+    "tozo_touch_actions": {
+      "none": "action_none",
+      "play_pause": "action_play_pause",
+      "next": "action_next",
+      "previous": "action_previous",
+      "assistant": "action_voice_assistant",
+      "volume_up": "action_volume_up",
+      "volume_down": "action_volume_down",
+      "game_mode": "action_game_mode",
+      "switch_modes": "setting_tozo_switch_modes",
+      "pass_through": "anc_transparency",
+      "anc_off": "setting_tozo_normal_mode",
+      "chat_ai": "setting_tozo_chat_ai",
+      "bragi_ai": "setting_tozo_bragi_ai",
+      "*": "{H}"
+    },
+    "tozo_neck_mode": {
+      "accurate": "setting_tozo_neck_accurate",
+      "smart": "setting_tozo_neck_smart",
+      "power_saving": "setting_tozo_neck_power_saving",
+      "*": "{H}"
+    },
+    "tozo_case_brightness": {
+      "low": "setting_tozo_case_low",
+      "medium": "setting_tozo_case_medium",
+      "high": "setting_tozo_case_high",
+      "*": "{H}"
+    },
+    "tozo_case_duration": {
+      "seconds_5": "setting_tozo_case_5s",
+      "seconds_10": "setting_tozo_case_10s",
+      "seconds_30": "setting_tozo_case_30s",
+      "seconds_60": "setting_tozo_case_60s",
+      "minutes_5": "setting_tozo_case_5m",
+      "*": "{H}"
+    },
+    "tozo_case_language": {
+      "english": "setting_tozo_case_lang_english",
+      "french": "setting_tozo_case_lang_french",
+      "german": "setting_tozo_case_lang_german",
+      "italian": "setting_tozo_case_lang_italian",
+      "spanish": "setting_tozo_case_lang_spanish",
+      "portuguese": "setting_tozo_case_lang_portuguese",
+      "japanese": "setting_tozo_case_lang_japanese",
+      "russian": "setting_tozo_case_lang_russian",
+      "chinese_simplified": "setting_tozo_case_lang_chinese_simplified",
+      "chinese_traditional": "setting_tozo_case_lang_chinese_traditional",
+      "indonesian": "setting_tozo_case_lang_indonesian",
+      "korean": "setting_tozo_case_lang_korean",
+      "thai": "setting_tozo_case_lang_thai",
+      "*": "{H}"
+    },
+    "tozo_case_time_format": {
+      "hours_24": "setting_tozo_case_24h",
+      "hours_12": "setting_tozo_case_12h",
+      "*": "{H}"
+    },
+    "tozo_case_wallpaper": {
+      "*": "{H}"
+    },
+    "tozo_case_upload_status": {
+      "uploading": "setting_tozo_case_upload_uploading",
+      "done": "setting_tozo_case_upload_done",
+      "failed": "setting_tozo_case_upload_failed",
+      "battery_low": "setting_tozo_case_upload_battery",
+      "bad_picture": "setting_tozo_case_upload_picture"
+    }
+  },
+  "option_keys": {
+    "tozo_noise_more": "tozo_noise_more",
+    "tozo_boot_mode": "tozo_boot_modes",
+    "tozo_spatial": "tozo_spatial",
+    "tozo_neck_mode": "tozo_neck_mode",
+    "tozo_case_brightness": "tozo_case_brightness",
+    "tozo_case_duration": "tozo_case_duration",
+    "tozo_case_language": "tozo_case_language",
+    "tozo_case_time_format": "tozo_case_time_format",
+    "tozo_case_wallpaper": "tozo_case_wallpaper",
+    "tozo_case_upload_status": "tozo_case_upload_status"
+  },
+  "option_prefixes": {
+    "tozo_touch_": "tozo_touch_actions"
+  },
+  "action_start": {
+    "tozo_calibrate_head": "setting_tozo_calibrate"
+  },
+  "action_stop": {},
+  "levels": {},
+  "links": {},
+  "information_words": [
+    "tozo_case_upload_status"
+  ],
+  "behaviours": {},
+  "text_dialogs": {},
+  "confirm": {
+    "choices": {
+      "tozo_ldac": {
+        "body": "setting_tozo_ldac_restart",
+        "confirm": "setting_tozo_confirm"
+      },
+      "tozo_spatial": {
+        "body": "setting_tozo_spatial_restart",
+        "confirm": "setting_tozo_confirm"
+      }
+    },
+    "actions": {},
+    "harmless": []
+  },
+  "_about": "TOZO's setting rows, read by tools/gen_brand_rows.py into TozoRows.kt and the generated strings section of android/app/src/main/res/values/strings.xml (docs/ROWS_CLEANUP.md). Keys follow docs/tozo/PROTOCOL.md and the TOZO Tech app 5.5.2; none of the rows has been tried on a device.",
+  "complete": true,
+  "information_word_prefixes": [
+    "tozo_touch_"
+  ]
+}

@@ -414,7 +414,10 @@ public class HuaweiTalk(private val product: HuaweiProduct, clock: () -> HuaweiC
     override fun set(command: Command, value: Int): List<HuaweiPacket>? {
         val read = activeNoiseRead() ?: return null
         if (command != Command.ANC_MODE || !state.supports(command) || value !in product.noiseModes) return null
-        val data = if (read == HuaweiCommand.NOISE_READ) byteArrayOf(value.toByte(), 0xff.toByte()) else byteArrayOf(value.toByte())
+        val data = when {
+            read != HuaweiCommand.NOISE_READ -> byteArrayOf(value.toByte())
+            else -> byteArrayOf(value.toByte(), 0xff.toByte())
+        }
         return respond(huaweiPacket(HuaweiCommand.NOISE_SET, listOf(HuaweiTlv(1, data))), read)
     }
 
@@ -692,7 +695,7 @@ public class HuaweiTalk(private val product: HuaweiProduct, clock: () -> HuaweiC
         val fitEnd = huaweiRead(HuaweiCommand.FIT_SET, 3)
         val HEAD_ACTIONS = mapOf("hw_nod" to 3, "hw_shake" to 4)
         val HEAD_CHOICES = mapOf(0 to "hw_gesture_off", 1 to "hw_answer_call", 2 to "hw_reject_call")
-        val VERSION_NUMBER = Regex("^[vV]?[0-9]{1,4}(?:\\.[0-9]{1,4}){1,4}(?![.0-9])")
+        val VERSION_NUMBER = Regex("(?<![0-9.])[vV]?[0-9]{1,4}(?:\\.[0-9]{1,4}){1,4}(?![.0-9])")
         val LOCALE = Regex("[a-zA-Z]{2,3}([-_][a-zA-Z0-9]{2,8}){0,3}")
         val STANDARD_PRESETS = mapOf(1 to "Default", 2 to "Bass boost", 3 to "Treble boost", 9 to "Voices")
 

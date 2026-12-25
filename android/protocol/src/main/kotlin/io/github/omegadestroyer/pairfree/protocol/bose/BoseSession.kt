@@ -62,6 +62,7 @@ public class BoseSession : FitTest {
     private var button: ByteArray? = null
     private var spatial: Int? = null
     private var currentMode: Int? = null
+    private var notificationsAsked = false      // the push registration (9.2) was sent on this channel
     private var settingsConfig: ByteArray? = null
     private val modes = mutableMapOf<Int, Mode>()
     private val outbox = mutableListOf<BosePacket>()
@@ -74,10 +75,16 @@ public class BoseSession : FitTest {
     private var volume: Pair<Int, Int>? = null    // the headphones' own volume: the highest level, then the current one
     private var defaultMode: Int? = null        // the mode the headphones start in
     private var modesPersist: Boolean? = null    // whether the headphones keep the mode they were in
+    private var modesCapabilities: ByteArray? = null  // 31.2, answered by the models whose level is edited in each mode
+    private val modeConfigs = linkedMapOf<Int, ByteArray>()  // every mode's last 31.6 reply, whole
     private var latency: Triple<Int, Int, Int>? = null   // the audio delay in ms: current, lowest, highest
     private var chirping: Boolean? = null         // the find chirp, null while the headphones have not answered
     private val peers = linkedMapOf<String, Peer>()   // the devices the headphones have paired (DeviceManagement), by address as hex
     private var pairingMode: Boolean? = null
+    private var favorites: List<Int>? = null       // 31.8: the modes in the quick list, as Bose's AudioModesFavoritesResponse reads the bitmask
+    private var namesSupported: Set<Int>? = null    // 31.11: the prompts a mode may be named with, when the headphones list them
+    private var pendingNew: Int? = null             // the slot a new mode was written to, until the headphones answer
+    private var pendingDelete: Int? = null          // the mode being cleared, until the headphones answer
 
     /** One device the headphones have paired: Bose's PairedDevice. The names and the phone's own entry come from the Info reply. */
     public class Peer(public val mac: ByteArray, public val name: String?, public val connected: Boolean, public val local: Boolean)
@@ -116,6 +123,9 @@ public class BoseSession : FitTest {
         add(BosePacket.get(BoseFunction.AUDIO_MANAGEMENT_SPATIAL_AUDIO_MODE))
         add(BosePacket.get(BoseFunction.AUDIO_MODES_CURRENT_MODE))
         add(BosePacket.get(BoseFunction.AUDIO_MODES_SETTINGS_CONFIG))
+        add(BosePacket.get(BoseFunction.AUDIO_MODES_CAPABILITIES))
+        add(BosePacket.get(BoseFunction.AUDIO_MODES_FAVORITES))
+        add(BosePacket.get(BoseFunction.AUDIO_MODES_NAMES_SUPPORTED))
         // The paired devices (multipoint, issue #71): the list, then each one's name as the list's answer asks.
         add(BosePacket.get(BoseFunction.DEVICE_MANAGEMENT_LIST_DEVICES))
         add(BosePacket.get(BoseFunction.DEVICE_MANAGEMENT_PAIRING_MODE))
@@ -126,8 +136,14 @@ public class BoseSession : FitTest {
     /** What the session wants sent next: settings to read again after a refused write. */
     public fun takeOutbox(): List<BosePacket> = outbox.toList().also { outbox.clear() }
 
-    /** The battery read, to send again now and then. */
-    public fun batteryRequests(): List<BosePacket> = listOf(BosePacket.get(BoseFunction.STATUS_BATTERY_LEVEL))
+    /**
+     * The reads to send again now and then: the battery, and the current mode once it is known, so a mode changed with the headphones' own button reaches the screen
+     * within one round even when the headphones do not push it (issue #106: the QC Headphones' 31.3 read 00 after the button where it read 03 before; whether it was pushed is not known).
+     */
+    public fun batteryRequests(): List<BosePacket> = buildList {
+        add(BosePacket.get(BoseFunction.STATUS_BATTERY_LEVEL))
+        if (currentMode != null) add(BosePacket.get(BoseFunction.AUDIO_MODES_CURRENT_MODE))
+    }
 
     /** True when [reply] answers [sent]: the same function, whatever the operator. */
     public fun answers(sent: BosePacket, reply: BosePacket): Boolean = reply.function == sent.function
@@ -136,11 +152,25 @@ public class BoseSession : FitTest {
     public fun receive(packet: BosePacket): Boolean {
         val p = packet.payload
         if (packet.function in REPORTED) _replies["${packet.block}.${BoseFunction.function(packet.function)} op ${packet.operator}"] = p.copyOf()
+        // Each mode's whole configuration, name zeroed (the user types it), so a report shows where its settings sit (issue #106).
+        if (packet.function == BoseFunction.AUDIO_MODES_MODE_CONFIG && packet.operator == BoseOperator.STATUS && p.size >= MODE_NAME_END) {
+            _replies["31.6 mode ${p.u8(0)} op ${packet.operator}"] = p.copyOf().also { it.fill(0, MODE_NAME_START, MODE_NAME_END) }
+        }
         val before = state to groups
         when (packet.operator) {
             BoseOperator.STATUS, BoseOperator.RESULT -> status(packet.function, p)
             // A refused write: read the setting again, so the screen shows what the device holds.
-            BoseOperator.ERROR -> if (packet.function in WRITTEN) outbox += BosePacket.get(packet.function)
+            BoseOperator.ERROR -> when {
+                // Bose's app clears a mode by hand when its reset fails (QP4.d2): the slot written back with no prompt and no name.
+                packet.function == BoseFunction.AUDIO_MODES_RESET -> clearByHand()
+                packet.function == BoseFunction.AUDIO_MODES_MODE_CONFIG -> {
+                    // A refused write of a new or cleared mode ends that step; the modes are read again below.
+                    pendingNew = null
+                    pendingDelete = null
+                    outbox += BosePacket.get(packet.function)
+                }
+                packet.function in WRITTEN -> outbox += BosePacket.get(packet.function)
+            }
         }
         refresh()
         return (state to groups) != before
@@ -152,6 +182,7 @@ public class BoseSession : FitTest {
                 productId = (p.u8(0) shl 8) or p.u8(1)
                 variant = p.u8(2)
             }
+            BoseFunction.PRODUCT_INFO_ALL_FBLOCKS -> enableNotifications(p)
             BoseFunction.PRODUCT_INFO_FIRMWARE_VERSION -> firmware = p.decodeToString().trim { it <= ' ' }.ifEmpty { null }
             BoseFunction.STATUS_BATTERY_LEVEL -> battery(p)
             BoseFunction.SETTINGS_VOICE_PROMPTS -> if (p.isNotEmpty()) voicePrompts = p.u8(0)
@@ -184,7 +215,17 @@ public class BoseSession : FitTest {
             BoseFunction.AUDIO_MANAGEMENT_SPATIAL_AUDIO_MODE -> if (p.isNotEmpty()) spatial = p.u8(0)
             BoseFunction.AUDIO_MODES_CURRENT_MODE -> if (p.isNotEmpty()) currentMode = p.u8(0)
             BoseFunction.AUDIO_MODES_SETTINGS_CONFIG -> if (p.size >= SETTINGS_CONFIG_SIZE) settingsConfig = p.copyOf(SETTINGS_CONFIG_SIZE)
-            BoseFunction.AUDIO_MODES_MODE_CONFIG -> mode(p)?.let { modes[it.index] = it }
+            BoseFunction.AUDIO_MODES_MODE_CONFIG -> mode(p)?.let {
+                modes[it.index] = it
+                if (p.size >= MODE_CONFIG_MIN) modeConfigs[it.index] = p.copyOf()
+                if (it.index == pendingNew) finishNew(it.index)
+                if (it.index == pendingDelete && it.prompt == PROMPT_NONE) finishDelete(it.index)
+            }
+            BoseFunction.AUDIO_MODES_FAVORITES -> favorites = favoritesOf(p)
+            BoseFunction.AUDIO_MODES_NAMES_SUPPORTED -> namesSupported = namesOf(p)
+            // The reset's answer: the mode is cleared.
+            BoseFunction.AUDIO_MODES_RESET -> pendingDelete?.let { finishDelete(it) }
+            BoseFunction.AUDIO_MODES_CAPABILITIES -> if (p.isNotEmpty()) modesCapabilities = p.copyOf()
             BoseFunction.DEVICE_MANAGEMENT_LIST_DEVICES -> peerList(p)
             BoseFunction.DEVICE_MANAGEMENT_INFO -> peerInfo(p)
             BoseFunction.DEVICE_MANAGEMENT_PAIRING_MODE -> if (p.isNotEmpty()) pairingMode = p.u8(0) and 1 == 1
@@ -192,6 +233,36 @@ public class BoseSession : FitTest {
             BoseFunction.DEVICE_MANAGEMENT_CONNECT, BoseFunction.DEVICE_MANAGEMENT_DISCONNECT, BoseFunction.DEVICE_MANAGEMENT_REMOVE_DEVICE ->
                 outbox += BosePacket.get(BoseFunction.DEVICE_MANAGEMENT_LIST_DEVICES)
         }
+    }
+
+    /**
+     * Asks the headphones to push what changes on them, as Bose's app does on connecting (`BluetoothCapableConnectionService`, `D0`): Notification's NotificationByFblock (9.2) SETGET,
+     * the mask Enable (1), then the bit set of the function blocks the app wants (Status, Settings, ProductInfo, DeviceManagement, AudioManagement, Authentication, Vpa, AudioModes
+     * and Notification) that the device lists in its 0.2 reply, one bit per block number, most significant byte first and only as long as its highest bit needs (4 bytes with AudioModes).
+     * Without it a mode changed with the headphones' button reaches the screen only on the next poll (issue #106). Sent once, and only to a device that lists Notification.
+     */
+    private fun enableNotifications(listed: ByteArray) {
+        if (notificationsAsked || listed.isEmpty()) return
+        val device = blockBits(listed)
+        if (NOTIFICATION_BLOCK !in device) return
+        val wanted = device intersect PUSHED_BLOCKS
+        notificationsAsked = true
+        outbox += BosePacket(BoseFunction.NOTIFICATION_BY_FBLOCK, BoseOperator.SETGET, byteArrayOf(NOTIFY_ENABLE.toByte()) + blockMask(wanted))
+    }
+
+    /** The block numbers set in [p], Bose's `BitSetUtil.fromByteArray`: the last byte holds blocks 0 to 7. */
+    private fun blockBits(p: ByteArray): Set<Int> = buildSet {
+        for (i in 0 until p.size * 8) if (p[p.size - 1 - i / 8].toInt() and (1 shl (i % 8)) != 0) add(i)
+    }
+
+    /** The payload bytes of a set of blocks, Bose's `createNotificationByFBlockPacketPayload`: big-endian, as long as the highest block needs (1, 2, 4 or 8 bytes), two zero bytes for none. */
+    private fun blockMask(blocks: Set<Int>): ByteArray {
+        if (blocks.isEmpty()) return ByteArray(2)
+        val length = (blocks.max() + 8) / 8
+        val width = when { length <= 1 -> 1; length == 2 -> 2; length <= 4 -> 4; else -> 8 }
+        val out = ByteArray(width)
+        for (b in blocks) out[width - 1 - b / 8] = (out[width - 1 - b / 8].toInt() or (1 shl (b % 8))).toByte()
+        return out
     }
 
     /**
@@ -359,13 +430,14 @@ public class BoseSession : FitTest {
     public val groups: List<SettingGroup>
         get() = listOfNotNull(
             group("noise", SettingTab.HOME, noiseRows()),
+            group("bose_modes", SettingTab.HOME, modeEditorRows()),
             group(
                 "sound", SettingTab.SOUND,
                 eq.mapNotNull { b -> EQ_KEYS[b.id]?.let { Setting.Level(it, b.value.coerceIn(b.min, b.max), b.min, b.max) } } +
                     listOfNotNull(
                         volume?.let { (max, now) -> Setting.Level("bose_volume", now, 0, max) },
                         latency?.takeIf { it.third > it.second }?.let { (now, low, high) -> Setting.Level("bose_latency", now.coerceIn(low, high), low, high) },
-                        (ultra2Config()?.u8(2) ?: spatial)?.let { v ->
+                        (modeSpatial()?.u8(MODE_CONFIG_SPATIAL) ?: ultra2Config()?.u8(2) ?: spatial)?.let { v ->
                             SPATIAL.firstOrNull { it.first == v }?.let { Setting.Choice(SPATIAL_KEY, it.second, SPATIAL.map { s -> s.second }) }
                         },
                     ),
@@ -425,14 +497,18 @@ public class BoseSession : FitTest {
         val current = currentMode
         if (listed.isNotEmpty() && current != null) {
             add(Setting.Choice("audio_mode", listed.firstOrNull { it.index == current }?.let(::optionOf), listed.map(::optionOf)))
-            defaultMode?.let { d -> add(Setting.Choice("bose_default_mode", listed.firstOrNull { it.index == d }?.let(::optionOf), listed.map(::optionOf))) }
+            // Bose's app (13.3.4) has no screen for the mode at start (31.4): it never reads or writes it (issue #106).
         }
+        modeLevel()?.let { add(Setting.Level(ANC_LEVEL_KEY, MODE_LEVEL_MAX - it.u8(MODE_CONFIG_CNC), 0, MODE_LEVEL_MAX)) }
+        modeWind()?.let { add(Setting.Toggle(WIND_BLOCK_KEY, it.u8(MODE_CONFIG_WIND) == 1)) }
+        modeAuto()?.let { add(Setting.Toggle(KEY_MODE_AUTO, it.u8(MODE_CONFIG_AUTO) == 1)) }
+        modeAnc()?.let { add(Setting.Toggle(KEY_MODE_ANC, it.u8(MODE_CONFIG_ANC) == 1)) }
         anr?.let { v -> add(Setting.Choice("anr", ANR.firstOrNull { it.first == v }?.second, ANR.map { it.second })) }
         ultra2Config()?.let { config ->
             if (config.u8(4) in 0..1) add(Setting.Toggle(ANC_KEY, config.u8(4) == 1))
             if (config.u8(3) in 0..1) add(Setting.Toggle(WIND_BLOCK_KEY, config.u8(3) == 1))
         }
-        cnc?.let { c ->
+        cnc?.takeIf { !levelInModes() }?.let { c ->
             val max = c.u8(0) - 1
             val step = ultra2Config()?.u8(0) ?: c.u8(1)
             if (max > 0) {
@@ -486,7 +562,9 @@ public class BoseSession : FitTest {
                     "pause_taken_off" -> BosePacket.setGet(BoseFunction.SETTINGS_AUTO_PLAY_PAUSE, b).also { autoPlayPause = on }
                     "auto_answer" -> BosePacket.setGet(BoseFunction.SETTINGS_AUTO_ANSWER, b).also { autoAnswer = on }
                     ANC_KEY -> changeAudioConfig(4, b) ?: return null
-                    WIND_BLOCK_KEY -> changeAudioConfig(3, b) ?: return null
+                    KEY_MODE_AUTO -> modeAuto()?.let { modeEdit(it.copyOf().also { c -> c[MODE_CONFIG_AUTO] = b.toByte() }) } ?: return null
+                    KEY_MODE_ANC -> modeAnc()?.let { modeEdit(it.copyOf().also { c -> c[MODE_CONFIG_ANC] = b.toByte() }) } ?: return null
+                    WIND_BLOCK_KEY -> modeWind()?.let { modeWrite(it.copyOf().also { c -> c[MODE_CONFIG_WIND] = b.toByte() }) } ?: changeAudioConfig(3, b) ?: return null
                     ALERT_RINGTONE, ALERT_HAPTICS -> {
                         // Bose's SettingsAlertsSetGetPacket: bit 0 the ringtone, bit 1 the haptics, in one byte.
                         val held = alerts ?: return null
@@ -527,7 +605,8 @@ public class BoseSession : FitTest {
                 if (setting !is Setting.Level) return null
                 val v = change.value.coerceIn(setting.min, setting.max)
                 when (change.key) {
-                    "noise_level", ANC_LEVEL_KEY -> noiseLevel(convertNoiseLevel(v, setting.max)) ?: return null
+                    ANC_LEVEL_KEY -> modeLevel()?.let { modeLevelWrite(it, v) } ?: noiseLevel(convertNoiseLevel(v, setting.max)) ?: return null
+                    "noise_level" -> noiseLevel(convertNoiseLevel(v, setting.max)) ?: return null
                     "bose_latency" -> {
                         latency = latency?.copy(first = v) ?: return null
                         BosePacket.setGet(BoseFunction.AUDIO_MANAGEMENT_LATENCY, v shr 8, v and 0xFF)
@@ -556,16 +635,11 @@ public class BoseSession : FitTest {
                         teamsButton = v
                         BosePacket.setGet(BoseFunction.SETTINGS_TEAMS_BUTTON_MODE, v)
                     }
-                    "bose_default_mode" -> {
-                        val mode = modes.sortedValues().firstOrNull { it.listed && optionOf(it) == change.option } ?: return null
-                        defaultMode = mode.index
-                        BosePacket.setGet(BoseFunction.AUDIO_MODES_DEFAULT_MODE, mode.index)
-                    }
                     "audio_mode" -> {
                         val mode = modes.sortedValues().firstOrNull { it.listed && optionOf(it) == change.option } ?: return null
                         currentMode = mode.index
-                        // The mode, then no voice prompt.
-                        BosePacket.start(BoseFunction.AUDIO_MODES_CURRENT_MODE, mode.index, 0)
+                        // The mode, then the voice prompt flag 1, as Bose's app sends it from its list (C19041rS4: START 31.3 [index, 1]).
+                        BosePacket.start(BoseFunction.AUDIO_MODES_CURRENT_MODE, mode.index, 1)
                     }
                     "anr" -> {
                         val v = ANR.firstOrNull { it.second == change.option }?.first ?: return null
@@ -579,9 +653,18 @@ public class BoseSession : FitTest {
                         if (m <= 0xFF) BosePacket.setGet(BoseFunction.SETTINGS_STANDBY_TIMER, m)
                         else BosePacket.setGet(BoseFunction.SETTINGS_STANDBY_TIMER, m and 0xFF, m shr 8)
                     }
+                    KEY_MODE_NEW -> createMode(change.option) ?: return null
+                    KEY_MODE_RENAME -> {
+                        val config = currentMode?.let { modeConfigs[it] } ?: return null
+                        val prompt = modeNames().firstOrNull { it.first == change.option }?.second ?: return null
+                        modeEdit(renamed(config, prompt, change.option))
+                    }
+                    KEY_MODE_DELETE -> clearMode(change.option) ?: return null
                     SPATIAL_KEY -> {
                         val v = SPATIAL.firstOrNull { it.second == change.option }?.first ?: return null
-                        if (ultra2Config() != null) changeAudioConfig(2, v) ?: return null
+                        val own = modeSpatial()
+                        if (own != null) modeEdit(own.copyOf().also { it[MODE_CONFIG_SPATIAL] = v.toByte() })
+                        else if (ultra2Config() != null) changeAudioConfig(2, v) ?: return null
                         else BosePacket.setGet(BoseFunction.AUDIO_MANAGEMENT_SPATIAL_AUDIO_MODE, v).also { spatial = v }
                     }
                     KEY_PEER_CONNECT, KEY_PEER_DISCONNECT, KEY_PEER_DELETE -> peerChange(change.key, change.option) ?: return null
@@ -633,6 +716,207 @@ public class BoseSession : FitTest {
         return changeAudioConfig(0, v) ?: BosePacket.setGet(BoseFunction.SETTINGS_CNC, v, c.u8(2) and CNC_ENABLED)
     }
 
+    /**
+     * The current mode's whole 31.6 reply when the noise cancelling level is that mode's own, as in Bose's app: the device answered 31.2 and not 31.10
+     * (the app builds the 1.5 slider only without 31.2, and 31.10 only when it answers) and the mode lets the level change (flag bit 0).
+     */
+    private fun modeLevel(): ByteArray? {
+        if (!levelInModes()) return null
+        val config = modeConfigs[currentMode ?: return null] ?: return null
+        // The level cannot change in a mode with wind block on (byte 46, WindBlockEnabled): the QC Headphones' report (issue #106, 2026-12-09) holds a mode with flag 09 and wind 01,
+        // which the owner's screenshots of Bose's app show without a level, and one with flag 09 and wind 00 with it; Quiet and Aware have flag 00.
+        if (config.size > MODE_CONFIG_WIND && config.u8(MODE_CONFIG_WIND) == 1) return null
+        return config.takeIf { it.u8(MODE_CONFIG_FLAGS) and MODE_CNC_MUTABLE != 0 }
+    }
+
+    /** Whether the noise cancelling level belongs to each mode (the device answered 31.2 and not 31.10) and not to the 1.5 slider. */
+    private fun levelInModes(): Boolean = modesCapabilities != null && settingsConfig == null
+
+    /**
+     * Bose's write for a mode's level: 31.6 SETGET, `[index, prompt, prompt, name x32, level, auto, (spatial, wind), (anc)]`
+     * (AudioModesModeConfigSetGetPacket), the other fields as the mode's last reply held them. The wire step runs 0 (strongest) to 10.
+     */
+    private fun modeLevelWrite(config: ByteArray, strength: Int): BosePacket {
+        val wire = (MODE_LEVEL_MAX - strength).coerceIn(0, MODE_LEVEL_MAX)
+        return modeWrite(config.copyOf().also { it[MODE_CONFIG_CNC] = wire.toByte() })
+    }
+
+    /** The same write for a [config] whose fields were changed: the app's packet carries the whole mode, so one changed byte is the rest as the device reported it. */
+    private fun modeWrite(config: ByteArray): BosePacket {
+        val name = config.copyOfRange(MODE_NAME_START, MODE_NAME_END).also { n -> n.indexOf(0).takeIf { it >= 0 }?.let { n.fill(0, it, n.size) } }
+        val payload = byteArrayOf(config[0], config[1], config[2]) + name + byteArrayOf(config[MODE_CONFIG_CNC], config[43]) +
+            (if (config.size >= 45) byteArrayOf(config[44], if (config.size >= 47) config[46] else 0) else byteArrayOf()) +
+            (if (config.size >= 48) byteArrayOf(config[47]) else byteArrayOf())
+        modeConfigs[config.u8(0)] = config.copyOf()
+        return BosePacket(BoseFunction.AUDIO_MODES_MODE_CONFIG, BoseOperator.SETGET, payload)
+    }
+
+    /**
+     * The current mode's whole 31.6 reply when the mode lets its wind block change (flag bit 3, the app's `anrWindToggleMutable`) and the reply carries the wind byte (47 bytes or more):
+     * the switch is the mode's own on a device whose modes hold their settings.
+     */
+    private fun modeWind(): ByteArray? {
+        if (!levelInModes()) return null
+        val config = modeConfigs[currentMode ?: return null] ?: return null
+        if (config.size <= MODE_CONFIG_WIND || config.u8(MODE_CONFIG_WIND) !in 0..1) return null
+        return config.takeIf { it.u8(MODE_CONFIG_FLAGS) and MODE_WIND_MUTABLE != 0 }
+    }
+
+    // ---- The mode editor (Bose's mode details and naming screens, QP4 and MQ4 of 13.3.4; docs/bose/PROTOCOL.md section 7) ----
+
+    /** A bit of the capabilities' byte 5 (Bose's AudioModesCapabilitiesResponse): 0 level, 1 auto level, 2 spatial audio, 3 wind block, 4 favourites, 5 ANC toggle. */
+    private fun capability(bit: Int): Boolean = modesCapabilities?.let { it.size > CAPABILITY_BITS && (it.u8(CAPABILITY_BITS) shr bit) and 1 == 1 } ?: false
+
+    /** The number of modes the headphones hold, Bose's and the user's together: the count the favourites' bitmask carries. */
+    private fun modeSlots(): Int = modesCapabilities?.takeIf { it.size >= 2 }?.let { it.u8(0) + it.u8(1) } ?: 0
+
+    private fun userModeSlots(): Int = modesCapabilities?.takeIf { it.size >= 2 }?.u8(1) ?: 0
+
+    /** How few favourites the headphones keep (the capabilities' seventh byte, 0 when it is not there). */
+    private fun minimumFavorites(): Int = modesCapabilities?.takeIf { it.size > CAPABILITY_BITS + 1 }?.u8(CAPABILITY_BITS + 1) ?: 0
+
+    /**
+     * The favourites as Bose's `AudioModesFavoritesResponse` reads them: a byte with the number of modes, then ceil(n / 8) bytes of bits, the last one holding modes 0 to 7.
+     */
+    private fun favoritesOf(p: ByteArray): List<Int>? {
+        if (p.isEmpty()) return null
+        val bytes = (p.u8(0) + 7) / 8
+        if (p.size < bytes + 1) return null
+        return buildList { for (i in bytes downTo 1) for (bit in 0 until 8) if ((p.u8(i) shr bit) and 1 == 1) add((bytes - i) * 8 + bit) }
+    }
+
+    /** Bose's `AudioModesFavoritesSetGetPacket` payload: the number of modes, then the bitmask with each favourite's bit, mode 0 in the last byte. */
+    private fun favoritesPacket(list: List<Int>): BosePacket {
+        val n = modeSlots()
+        val size = (n + 7) / 8 + 1
+        val out = ByteArray(size)
+        out[0] = n.toByte()
+        for (m in list) if (m < n) out[size - 1 - m / 8] = (out[size - 1 - m / 8].toInt() or (1 shl (m % 8))).toByte()
+        return BosePacket(BoseFunction.AUDIO_MODES_FAVORITES, BoseOperator.SETGET, out)
+    }
+
+    /** The prompts the headphones say a mode may carry (Bose's `AudioModesNamesResponse`: five bytes of bits, prompt 8 * byte + bit; the last byte only to bit 4). */
+    private fun namesOf(p: ByteArray): Set<Int> = buildSet {
+        for (i in 0 until minOf(p.size, 5)) for (bit in 0 until 8) if ((i != 4 || bit <= 4) && (p.u8(i) shr bit) and 1 == 1) add(i * 8 + bit)
+    }
+
+    /** The names Bose's naming screen offers (its `ModeNameCollection`), limited to those the headphones list when they list any. */
+    private fun modeNames(): List<Pair<String, Int>> {
+        val supported = namesSupported?.takeIf { it.isNotEmpty() }
+        return MODE_NAMES.filter { supported == null || it.second in supported }.ifEmpty { MODE_NAMES }
+    }
+
+    private fun modeNameKey(m: Mode): String? = MODE_NAMES.firstOrNull { it.second == m.prompt }?.first
+
+    /** The first slot with no prompt, which a new mode is written to (Bose's `C19041rS4.j2`), when the headphones have user modes. */
+    private fun emptySlot(): Mode? {
+        if (userModeSlots() == 0) return null
+        return modes.sortedValues().firstOrNull { it.prompt == PROMPT_NONE && it.userSlot && modeConfigs[it.index] != null }
+    }
+
+    /** The modes the user may clear: set up, in a user slot, and not one of the last favourites the headphones need. */
+    private fun clearableModes(): List<Mode> {
+        val keep = if (capability(4)) favorites?.takeIf { it.size <= minimumFavorites() }.orEmpty().toSet() else emptySet()
+        return modes.sortedValues().filter { it.userSlot && it.configured && it.listed && it.index !in keep && modeConfigs[it.index] != null }
+    }
+
+    /** The rows of the editor: rename the current mode, add a mode, clear a mode. Where the headphones answer 31.2 and have user modes only. */
+    private fun modeEditorRows(): List<Setting> {
+        if (modesCapabilities == null || userModeSlots() == 0) return emptyList()
+        val names = modeNames().map { it.first }
+        return buildList {
+            val current = currentMode?.let { modes[it] }
+            if (current != null && current.userSlot && current.configured && modeConfigs[current.index] != null) add(Setting.Choice(KEY_MODE_RENAME, modeNameKey(current), names))
+            if (emptySlot() != null) add(Setting.Choice(KEY_MODE_NEW, null, names))
+            clearableModes().takeIf { it.isNotEmpty() }?.let { add(Setting.Choice(KEY_MODE_DELETE, null, it.map(::optionOf))) }
+        }
+    }
+
+    /** The write that gives [config]'s mode the prompt and name [prompt] and [name], the rest as it is. */
+    private fun renamed(config: ByteArray, prompt: Int, name: String): ByteArray {
+        val next = config.copyOf()
+        next[1] = (prompt shr 8).toByte()
+        next[2] = prompt.toByte()
+        next.fill(0, MODE_NAME_START, MODE_NAME_END)
+        // Bose's `getModeName`: at most 31 bytes, then a zero.
+        name.encodeToByteArray().take(MODE_NAME_END - MODE_NAME_START - 1).toByteArray().copyInto(next, MODE_NAME_START)
+        return next
+    }
+
+    /** Writes a mode (31.6 SETGET) and keeps what the screen shows in step until the headphones answer. */
+    private fun modeEdit(config: ByteArray): BosePacket {
+        val packet = modeWrite(config)
+        mode(config)?.let { modes[it.index] = it }
+        return packet
+    }
+
+    private fun createMode(label: String): BosePacket? {
+        val slot = emptySlot() ?: return null
+        val (_, prompt) = modeNames().firstOrNull { it.first == label } ?: return null
+        val config = modeConfigs[slot.index] ?: return null
+        pendingNew = slot.index
+        // A new mode starts at level 5, as Bose's naming screen writes it (MQ4.F), the other fields as the empty slot holds them; it counts as set up at once.
+        val next = renamed(config, prompt, label).also { it[MODE_CONFIG_CNC] = NEW_MODE_LEVEL.toByte(); it[4] = 1 }
+        return modeEdit(next)
+    }
+
+    /** The new mode is there: it joins the favourites and becomes the current mode, as Bose's mode screen leaves it (QP4.s2 and r4). */
+    private fun finishNew(index: Int) {
+        pendingNew = null
+        val held = favorites
+        if (capability(4) && held != null && index !in held) {
+            val next = (held + index).sorted()
+            favorites = next
+            outbox += favoritesPacket(next)
+        }
+        currentMode = index
+        outbox += BosePacket.start(BoseFunction.AUDIO_MODES_CURRENT_MODE, index, 1)
+    }
+
+    /** Clears a user mode: its slot goes back to no prompt (31.9 START with the index, Bose's `AudioModesResetStartPacket`), as Bose's "Clear mode" does. */
+    private fun clearMode(label: String): BosePacket? {
+        val target = clearableModes().firstOrNull { optionOf(it) == label } ?: return null
+        pendingDelete = target.index
+        return BosePacket.start(BoseFunction.AUDIO_MODES_RESET, target.index)
+    }
+
+    /** When the reset is refused Bose's app writes the slot back with no prompt, no name and level 5 (QP4.n2). */
+    private fun clearByHand() {
+        val index = pendingDelete ?: return
+        val config = modeConfigs[index] ?: return
+        outbox += modeEdit(renamed(config, PROMPT_NONE, "").also { it[MODE_CONFIG_CNC] = NEW_MODE_LEVEL.toByte(); it[4] = 0 })
+    }
+
+    /** The mode is cleared: out of the favourites, off the screen when it was the current one, and every mode read again. */
+    private fun finishDelete(index: Int) {
+        pendingDelete = null
+        val held = favorites
+        if (capability(4) && held != null && index in held) {
+            val next = held - index
+            favorites = next
+            outbox += favoritesPacket(next)
+        }
+        if (currentMode == index) {
+            // Bose's app takes the first favourite, or the first mode where the headphones keep none (QP4.h2).
+            val next = if (capability(4)) favorites?.firstOrNull() ?: 0 else 0
+            currentMode = next
+            outbox += BosePacket.start(BoseFunction.AUDIO_MODES_CURRENT_MODE, next, 1)
+        }
+        modes[index]?.let { modes[index] = it.copy(prompt = PROMPT_NONE, name = "", configured = false) }
+        outbox += BosePacket.start(BoseFunction.AUDIO_MODES_GET_ALL)
+    }
+
+    /** The current mode's whole 31.6 reply when one of its fields is the mode's own: [mutableBit] says the mode lets it change and [capabilityBit] that the headphones have it. */
+    private fun modeField(mutableBit: Int, capabilityBit: Int, minSize: Int): ByteArray? {
+        if (!levelInModes() || !capability(capabilityBit)) return null
+        val config = modeConfigs[currentMode ?: return null] ?: return null
+        return config.takeIf { it.size >= minSize && it.u8(MODE_CONFIG_FLAGS) and mutableBit != 0 }
+    }
+
+    private fun modeAuto(): ByteArray? = modeField(MODE_AUTO_MUTABLE, 1, MODE_CONFIG_MIN)
+    private fun modeSpatial(): ByteArray? = modeField(MODE_SPATIAL_MUTABLE, 2, MODE_CONFIG_SPATIAL + 1)?.takeIf { it.u8(MODE_CONFIG_SPATIAL) in 0..2 }
+    private fun modeAnc(): ByteArray? = modeField(MODE_ANC_MUTABLE, 5, MODE_CONFIG_ANC + 1)?.takeIf { it.u8(MODE_CONFIG_ANC) in 0..1 }
+
     private fun ultra2Config(): ByteArray? = settingsConfig.takeIf { productId == QC_ULTRA_2_HEADPHONES }
 
     /** Convert between the QC Ultra 2's ambient step and the displayed cancellation strength. */
@@ -653,6 +937,12 @@ public class BoseSession : FitTest {
     private fun ByteArray.u8(at: Int): Int = this[at].toInt() and 0xFF
 
     public companion object {
+        private const val NOTIFICATION_BLOCK = 9
+        private const val NOTIFY_ENABLE = 1
+
+        /** The function blocks Bose's app asks to be told about (`WhitelistedBmapFunctionBlocks.NOTIFICATION_FBLOCKS`): ProductInfo, Settings, Status, DeviceManagement, AudioManagement, Notification, Vpa, Authentication, AudioModes. */
+        private val PUSHED_BLOCKS = setOf(2, 1, 0, 4, 5, 18, 16, 31, NOTIFICATION_BLOCK)
+
         /** Control's Power state for off (Bose's PowerState.Off). */
         private const val POWER_OFF = 0
 
@@ -699,11 +989,13 @@ public class BoseSession : FitTest {
             BoseFunction.AUDIO_MANAGEMENT_SPATIAL_AUDIO_MODE,
             BoseFunction.PRODUCT_INFO_BMAP_VERSION, BoseFunction.PRODUCT_INFO_PRODUCT_ID_VARIANTS, BoseFunction.PRODUCT_INFO_FIRMWARE_VERSION,
             BoseFunction.STATUS_BATTERY_LEVEL, BoseFunction.AUDIO_MODES_CURRENT_MODE, BoseFunction.AUDIO_MODES_SETTINGS_CONFIG,
+            BoseFunction.AUDIO_MODES_CAPABILITIES, BoseFunction.AUDIO_MODES_FAVORITES, BoseFunction.AUDIO_MODES_NAMES_SUPPORTED,
         )
 
         /** What PairFree writes, so a refusal of one is read again. */
         private val WRITTEN = SETTINGS.toSet() + setOf(
             BoseFunction.AUDIO_MODES_CURRENT_MODE, BoseFunction.AUDIO_MODES_SETTINGS_CONFIG, BoseFunction.AUDIO_MANAGEMENT_SPATIAL_AUDIO_MODE,
+            BoseFunction.AUDIO_MODES_MODE_CONFIG,
         )
 
         private val FIT_MODELS = setOf("Bose QC Earbuds II", "Bose QC Ultra Earbuds", "Bose QC Ultra 2 Earbuds")
@@ -724,6 +1016,34 @@ public class BoseSession : FitTest {
         private const val QC_ULTRA_2_HEADPHONES = 0x4082
         private const val ANC_KEY = "bose_anc"
         private const val ANC_LEVEL_KEY = "bose_anc_level"
+        /** A 31.6 reply is at least this long (Bose's app parses bytes 0 to 43 whatever the model). */
+        private const val MODE_CONFIG_MIN = 44
+        private const val MODE_LEVEL_MAX = 10
+        private const val MODE_CONFIG_FLAGS = 41
+        private const val MODE_CONFIG_CNC = 42
+        private const val MODE_CONFIG_WIND = 46
+        private const val MODE_CNC_MUTABLE = 1
+        private const val MODE_AUTO_MUTABLE = 2
+        private const val MODE_SPATIAL_MUTABLE = 4
+        private const val MODE_WIND_MUTABLE = 8
+        private const val MODE_ANC_MUTABLE = 16
+        private const val MODE_CONFIG_SPATIAL = 44
+        private const val MODE_CONFIG_AUTO = 43
+        private const val MODE_CONFIG_ANC = 47
+        private const val CAPABILITY_BITS = 5
+        private const val PROMPT_NONE = 0
+        private const val NEW_MODE_LEVEL = 5
+        public const val KEY_MODE_NEW: String = "bose_mode_new"
+        public const val KEY_MODE_RENAME: String = "bose_mode_rename"
+        public const val KEY_MODE_DELETE: String = "bose_mode_delete"
+        public const val KEY_MODE_AUTO: String = "bose_mode_auto"
+        public const val KEY_MODE_ANC: String = "bose_mode_anc"
+
+        /** The names Bose's naming screen offers (`ModeNameCollection`), each with its prompt (`AudioModesPrompt`): the key of its words, then the prompt. */
+        private val MODE_NAMES = listOf(
+            "Commute" to 7, "Focus" to 13, "Home" to 10, "Music" to 12, "Outdoor" to 8,
+            "Relax" to 14, "Run" to 20, "Walk" to 21, "Work" to 11, "Workout" to 9,
+        )
         private const val WIND_BLOCK_KEY = "bose_wind_block"
 
         // Bose's SettingsMultipointResponse: bit 0 on, bit 1 supported, bit 2 can be turned off.

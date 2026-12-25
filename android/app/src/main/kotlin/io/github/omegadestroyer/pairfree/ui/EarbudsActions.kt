@@ -1,6 +1,7 @@
 package io.github.omegadestroyer.pairfree.ui
 
 import io.github.omegadestroyer.pairfree.protocol.Command
+import io.github.omegadestroyer.pairfree.protocol.ReportDetail
 import io.github.omegadestroyer.pairfree.protocol.SettingChange
 import io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreButtons
 import io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreTouch
@@ -14,8 +15,8 @@ interface EarbudsActions {
     /** Factory reset. Call only from a confirmation the user has just accepted. */
     fun factoryResetConfirmedByUser()
 
-    /** The probe-style report of what the earbuds answered, for the clipboard. */
-    fun deviceReport(): String
+    /** The probe-style report of what the earbuds answered, for the clipboard, with as much of the connection log as [detail] asks. */
+    fun deviceReport(detail: ReportDetail = ReportDetail.CONCISE): String
 
     /** Back to the list of paired earbuds. */
     fun switchEarbuds()
@@ -53,6 +54,9 @@ interface EarbudsActions {
     /** The open channel's part in Soundcore's HearID test, or null where the earbuds have none. */
     fun soundcoreHearing(): io.github.omegadestroyer.pairfree.brands.SoundcoreHearingHost? = null
 
+    /** The open channel's part in Soundcore's HearID 5 test, or null where the earbuds have none. */
+    fun soundcoreHearId5(): io.github.omegadestroyer.pairfree.brands.SoundcoreHearId5Host? = null
+
     /** The Sleep A30's sound upload, or null where the earbuds have none. */
     fun sleepUploader(): io.github.omegadestroyer.pairfree.sleep.SleepUploader? = null
 
@@ -64,7 +68,7 @@ interface EarbudsActions {
 object NoActions : EarbudsActions {
     override fun set(command: Command, vararg payload: Int) = Unit
     override fun factoryResetConfirmedByUser() = Unit
-    override fun deviceReport(): String = ""
+    override fun deviceReport(detail: ReportDetail): String = ""
     override fun switchEarbuds() = Unit
     override fun openCapture() = Unit
     override fun startFitTest() = Unit

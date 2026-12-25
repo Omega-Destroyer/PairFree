@@ -1,11 +1,11 @@
 ---
 layout: page
 title: "Open-source Galaxy Buds app (without Galaxy Wearable)"
-description: "PairFree is a free, open-source Android and Windows app that controls Samsung Galaxy Buds without Galaxy Wearable, and on any Android phone: no account, no internet access."
+description: "PairFree is a free, open-source Android, Windows and Linux app that controls Samsung Galaxy Buds without Galaxy Wearable, and on any Android phone: no account, no internet access."
 permalink: /open-source-galaxy-buds-app/
 ---
 
-PairFree is a free, open-source Android and Windows app that controls Samsung Galaxy Buds without Galaxy Wearable, and on any Android phone: no account, no internet access.
+PairFree is a free, open-source Android, Windows and Linux app that controls Samsung Galaxy Buds without Galaxy Wearable, and on any Android phone: no account, no internet access.
 
 PairFree does not need Galaxy Wearable to run, but only one app can hold the control connection to the earbuds at a time, so close Galaxy Wearable first.
 
@@ -18,15 +18,17 @@ Each model shows only the settings it has:
 - Touch controls: what touch and hold does.
 - Ambient sound level, extra loud, voice focus, noise cancelling level, voice detect, the fit test and find my earbuds.
 
-## On Windows too
+## On Windows and Linux too
 
 Almost none of these brands makes a Windows app, so on a PC their earbuds are plain Bluetooth audio. PairFree for Windows is one small portable program (no installer) with the same settings as the Android app, in a window made for a mouse and with a tray icon for the battery and quick switches. It needs Windows 10 (version 1809) or 11, 64-bit, with the earbuds paired in Windows' Bluetooth settings. Samsung Galaxy Buds is covered.
+
+PairFree for Linux is the same program, drawn with GTK 4 and a system-tray icon. It needs GTK 4 and BlueZ, with the earbuds paired in the system's Bluetooth settings. The few models it cannot open yet are listed in [docs/LINUX.md](https://github.com/Omega-Destroyer/PairFree/blob/main/docs/LINUX.md).
 
 <p><img src="https://omega-destroyer.github.io/PairFree/screenshots/android-home.png" width="250" alt="PairFree on Android: Home"> <img src="https://omega-destroyer.github.io/PairFree/screenshots/android-sound.png" width="250" alt="PairFree on Android: Sound"> <img src="https://omega-destroyer.github.io/PairFree/screenshots/windows-home.png" width="420" alt="PairFree on Windows: Home"></p>
 
 ## Samsung Galaxy Buds models
 
-PairFree knows 16 Samsung Galaxy Buds models. No model of this brand has been tried on real earbuds with PairFree yet; support comes from the brand's own app and reports.
+PairFree knows 16 Samsung Galaxy Buds models. Models that have been tried on real earbuds: Buds3 Pro.
 
 Galaxy Buds support is built on GalaxyBudsClient (GPLv3) and Samsung's own plugin for the Buds4 family. It has not been tried on any Galaxy Buds yet: nobody on the project owns a pair.
 
@@ -37,7 +39,7 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <div style="overflow-x:auto">
 16 models. What each model has, and where each setting sits in its state, comes from <a href="https://github.com/timschneeb/GalaxyBudsClient">GalaxyBudsClient</a> (commit <code>754b6fd</code>, 2026-10-01), the open-source Galaxy Buds app by Tim Schneeberger. For the Buds4 family and three models GalaxyBudsClient does not have, it comes from Samsung's own Galaxy Buds plugin (budsunitemgr 9.0.10), which corrects GalaxyBudsClient where they differ.
 
-<b>Tested</b> (0): tried on the earbuds with PairFree. <b>Checked</b> (7): PairFree reads the state replies from the model that GalaxyBudsClient's tests hold. <b>Samsung's app</b>: read from Samsung's own plugin, with no reply from real earbuds yet. <b>Not tested</b>: read from GalaxyBudsClient's code alone. A device report from any model helps (<a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Help add your model</a>).
+<b>Tested</b> (1): tried on the earbuds with PairFree. <b>Checked</b> (7): PairFree reads the state replies from the model that GalaxyBudsClient's tests hold. <b>Samsung's app</b>: read from Samsung's own plugin, with no reply from real earbuds yet. <b>Not tested</b>: read from GalaxyBudsClient's code alone. A device report from any model helps (<a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Help add your model</a>).
 
 ✅ the model has it. — it does not, as far as GalaxyBudsClient knows. <i>rev. N+</i>: only with firmware whose state has revision N or later; the device report shows the revision. PairFree shows every column but the last two on the models that have them. <i>Hold switches between</i> says <i>Not yet</i> where PairFree shows the touch-and-hold action but not which modes it switches between.
 
@@ -52,7 +54,7 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <tr><td>Buds FE</td><td>SM-R400N</td><td>Checked</td><td>Each earbud, case</td><td>ANC, ambient</td><td>Presets</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>—</td><td>✅</td><td>✅</td><td>✅</td><td>—</td></tr>
 <tr><td>Buds Core</td><td>SM-R410</td><td>Not tested</td><td>Each earbud, case</td><td>ANC, ambient</td><td>Presets</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>—</td><td>✅</td><td>✅</td><td>✅</td><td>—</td></tr>
 <tr><td>Buds3</td><td>SM-R530</td><td>Not tested</td><td>Each earbud, case</td><td>ANC, ambient</td><td>Presets, custom</td><td>✅</td><td>Not yet</td><td>✅</td><td>✅</td><td>—</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
-<tr><td>Buds3 Pro</td><td>SM-R630</td><td>Not tested</td><td>Each earbud, case</td><td>ANC, ambient</td><td>Presets, custom</td><td>✅</td><td>Not yet</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
+<tr><td>Buds3 Pro</td><td><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/data/samsung/reports/SM-R630_R630XXU0AXJ1.txt">SM-R630</a></td><td>Tested</td><td>Each earbud, case</td><td>ANC, ambient</td><td>Presets, custom</td><td>✅</td><td>Not yet</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
 <tr><td>Buds3 FE</td><td>SM-R420</td><td>Not tested</td><td>Each earbud, case</td><td>ANC, ambient</td><td>Presets, custom</td><td>✅</td><td>Not yet</td><td>✅</td><td>✅</td><td>—</td><td>✅</td><td>✅</td><td>✅</td><td>—</td></tr>
 <tr><td>Buds4</td><td>SM-R540</td><td>Samsung's app</td><td>Each earbud, case</td><td>ANC, ambient</td><td>Presets, custom</td><td>✅</td><td>✅</td><td>—</td><td>—</td><td>—</td><td>✅</td><td>✅</td><td>—</td><td>—</td></tr>
 <tr><td>Buds4 Pro</td><td>SM-R640</td><td>Samsung's app</td><td>Each earbud, case</td><td>ANC, ambient</td><td>Presets, custom</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>—</td><td>—</td></tr>
@@ -69,12 +71,12 @@ The same list is on [GitHub](https://github.com/Omega-Destroyer/PairFree/blob/ma
 - **No account and no internet.** The app has no internet permission, so it cannot go online.
 - **One app for several brands.** The same screens for every brand, instead of one app per pair of earbuds.
 - **Open source.** GPL-3.0; the protocol is documented in the repository with tests, so anyone can check what the app sends to the earbuds.
-- **Small and quick:** about 7 MB on Android and 22 MB on Windows, and reproducible: the published APK can be rebuilt from the source.
-- **On Windows as well as Android,** where most of these brands have no app at all.
+- **Small and quick:** about 8 MB on Android and 26 MB on Windows and Linux, and reproducible: the published APK can be rebuilt from the source.
+- **On Windows and Linux as well as Android,** where most of these brands have no app at all.
 
 ## Get PairFree
 
-On Android, PairFree is on [F-Droid](https://f-droid.org/packages/io.github.omegadestroyer.pairfree/) and on the [GitHub releases page](https://github.com/Omega-Destroyer/PairFree/releases/latest); it needs Android 12 or later. On Windows 10 or 11, download `PairFree.exe` from the same releases page and run it.
+On Android, PairFree is on [F-Droid](https://f-droid.org/packages/io.github.omegadestroyer.pairfree/) and on the [GitHub releases page](https://github.com/Omega-Destroyer/PairFree/releases/latest); it needs Android 12 or later. On Windows 10 or 11, download `PairFree.exe` from the same releases page and run it. On Linux, download `PairFree-<version>-linux-x86_64.tar.gz` from the releases page, unpack it and run `./install.sh` or `./PairFree`.
 
 ## Other brands
 
@@ -98,9 +100,20 @@ PairFree controls earbuds of other brands too:
 - [Baseus](https://omega-destroyer.github.io/PairFree/open-source-baseus-app/)
 - [Dell Audio](https://omega-destroyer.github.io/PairFree/open-source-dell-app/)
 - [Fairphone](https://omega-destroyer.github.io/PairFree/open-source-fairbuds-app/)
-- [Technics](https://omega-destroyer.github.io/PairFree/open-source-technics-app/)
-- [Huawei and Honor](https://omega-destroyer.github.io/PairFree/open-source-huawei-app/)
-- [OnePlus and OPPO](https://omega-destroyer.github.io/PairFree/open-source-oneplus-app/)
+- [Moondrop](https://omega-destroyer.github.io/PairFree/open-source-moondrop-app/)
+- [Huawei](https://omega-destroyer.github.io/PairFree/open-source-huawei-app/)
+- [OnePlus, OPPO and realme](https://omega-destroyer.github.io/PairFree/open-source-oneplus-app/)
+- [Yandex](https://omega-destroyer.github.io/PairFree/open-source-yandex-app/)
+- [Beyerdynamic](https://omega-destroyer.github.io/PairFree/open-source-beyerdynamic-app/)
+- [Teufel](https://omega-destroyer.github.io/PairFree/open-source-teufel-app/)
+- [Motorola](https://omega-destroyer.github.io/PairFree/open-source-motorola-app/)
+- [KZ](https://omega-destroyer.github.io/PairFree/open-source-kz-app/)
+- [Xiaomi](https://omega-destroyer.github.io/PairFree/open-source-xiaomi-app/)
+- [TOZO](https://omega-destroyer.github.io/PairFree/open-source-tozo-app/)
+- [Walker's](https://omega-destroyer.github.io/PairFree/open-source-walkers-app/)
+- [EPOS](https://omega-destroyer.github.io/PairFree/open-source-epos-app/)
+- [HONOR](https://omega-destroyer.github.io/PairFree/open-source-honor-app/)
+- [boAt](https://omega-destroyer.github.io/PairFree/open-source-boat-app/)
 
 ---
 

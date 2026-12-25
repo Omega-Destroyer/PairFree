@@ -52,19 +52,30 @@ class JblRaceTest {
         assertTrue(answered.batteryRequests().none { it.hex() == read })
     }
 
+    /** Issue #317: the other earbud goes into the case and comes back, and its relay destination is asked again. */
+    @Test
+    fun theAb1562AsksForTheRelayDestinationEachRound() {
+        val s = session("JBL REFLECT MINI NC", "AB1562E")
+        assertTrue(s.batteryRequests().any { it.hex() == RacePacket(JblRace.RELAY_DST).hex() })
+    }
+
     @Test
     fun theAirohaModelsAreKnown() {
         val buds3 = model("JBL Live Buds 3")
         assertEquals(JblModel.Family.AIROHA, buds3.family)
         assertEquals(JblModel.Noise.RACE, buds3.noise)
         assertFalse(buds3.gatt, "the Live Buds 3 are reached over Airoha's serial channel")
-        assertTrue(model("JBL Endurance Race 2").gatt)
+        // JBL's app opens the Airoha models of its u3.airoha classes over the serial channel, whatever the product list says (issue #171).
+        for (name in listOf("JBL Endurance Race 2", "JBL Wave Beam 2", "JBL Vibe Beam 2", "JBL Tune 775NC", "JBL Tune 777NC", "JBL Quantum910", "JBL Quantum910P", "JBL Quantum910X")) {
+            assertFalse(model(name).gatt, "$name is reached over Airoha's serial channel")
+        }
         assertEquals(model("JBL Quantum910"), JblModels.fromName("JBL Quantum910 Wireless"), "the name JBL's app shows")
         assertFalse(model("JBL Quantum910").racePush)
         assertEquals(Form.HEADPHONES, model("JBL Tune 775NC").form)
         // The LE Audio models, on the same Airoha layer.
         assertEquals(JblModel.Family.AIROHA, model("JBL Tour Pro 3").family)
-        assertTrue(model("JBL Tune 670NC").gatt)
+        // The Tune 670NC and 770NC: their u3.lea class opens the serial link unless the pairing is LE Audio (gi.a.w, issue #247).
+        for (name in listOf("JBL Tune 670NC", "JBL Tune 770NC")) assertFalse(model(name).gatt, "$name is reached over Airoha's serial channel")
         assertEquals(model("JBL Tune 770NC"), JblModels.of(0x20B8))
     }
 
@@ -168,6 +179,31 @@ class JblRaceTest {
         ab1562.reply("anc_changed_to_anc")
         assertEquals(requests.getValue("anc_off_ab1562"), ab1562.set(Command.ANC_MODE, anc("off"))!!.single().hex())
         assertEquals(requests.getValue("anc_on_ab1562"), ab1562.set(Command.ANC_MODE, anc("anc"))!!.single().hex())
+    }
+
+    /** JBL Wave Beam 2 (AB1562E), issue #317: what its report showed and what JBL's AB1562 code does instead. */
+    @Test
+    fun theAb1562TakesItsOwnForms() {
+        val s = session("JBL Wave Beam 2", "AB1562E")
+        // Noise cancelling is mode 1 on the AB1562 (AirohaAB1562DeviceStatusControl), not 0: the Wave Beam 2 dropped its link with 0.
+        s.reply("anc_changed_to_anc")
+        assertEquals("055a0700060e000a010101", s.set(Command.ANC_MODE, anc("anc"))!!.single().hex())
+        assertEquals("055a0700060e000a090401", s.set(Command.ANC_MODE, anc("transparency"))!!.single().hex())
+        // The firmware is asked for one recipient (MmiStageGetFwVersion) and answers the count, the role, the length and the text.
+        assertTrue(s.takeOutbox().any { it.hex() == "055a0400071c01ff" })
+        assertTrue(s.allowed(RacePacket.of(JblRace.FIRMWARE, 1, 0xFF)))
+        s.receive(RacePacket(JblRace.FIRMWARE, "000100057631323334".hexBytes(), JblRace.TYPE_RESPONSE))
+        assertEquals("JBL Wave Beam 2_v1234", (s.state.values[Command.FIRMWARE_VERSION] as Value.Text).text)
+        // The other earbud's battery is a relayed read, once the destination is known (the report's 0D00 answer 00 00 05 08).
+        assertTrue(s.batteryRequests().none { it.hex().contains("010d0508") }, "no destination yet")
+        s.receive(RacePacket(JblRace.RELAY_DST, "00000508".hexBytes(), JblRace.TYPE_RESPONSE))
+        val relay = "055a0b00010d0508055a0300d60c00"
+        assertTrue(s.batteryRequests().any { it.hex() == relay })
+        assertTrue(s.allowed(s.batteryRequests().first { it.hex() == relay }), "the one relay besides the PEQ's and the touch controls'")
+        assertFalse(s.allowed(RacePacket(JblRace.RELAY, "0508055a0300d70c00".hexBytes())), "any other relay stays refused")
+        s.reply("agent_right")
+        RaceParser().feed("055d0d00010d0508055d0500d60c000058".hexBytes()).forEach { s.receive(it) }
+        assertEquals(Value.Number(88), s.state.values[Command.BATTERY_LEFT], "the other earbud, on the side the agent is not")
     }
 
     @Test

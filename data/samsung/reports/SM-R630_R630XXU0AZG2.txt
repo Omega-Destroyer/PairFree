@@ -1,0 +1,102 @@
+Samsung Galaxy Buds3 Pro (SM-R630): a user's device report
+Source:  GitHub issue #465 (IanTheC0d3r), 2026-12-20, PairFree 0.30.0 on Android 17 (API 37); firmware R630XXU0AZG2, message 97 revision 4.
+
+PairFree device report
+Paste this whole report into a new issue at
+https://github.com/Omega-Destroyer/PairFree/issues to help check
+this model. It holds no serial number, address or other personal data.
+
+Bluetooth name:  XXX's CyberBuds
+Brand:           Samsung
+Model:           SM-R630 (Galaxy Buds3 Pro)
+Found by:        model id 340 in the service list
+Firmware:        R630XXU0AZG2
+App:             PairFree 0.30.0
+OS:              Android 17 (API 37)
+Captured:        2026-12-20 23:30 UTC
+
+The earbuds' full state (message 97, revision 4, 61 bytes), as hex:
+04 08 5f 00 00 01 10 00 00 00 ff 22 02 00 54 01 54 01 03 00 04 bb 00 03 04 10 00 01 01 00 11 02 00 01 00 00 00 00 01 00 00 00 00 00 00 01 01 00 00 00 00 01 00 00 01 01 01 00 00 01 00
+
+As PairFree read it:
+  revision = 4
+  ear_type = 8
+  battery_l = 95
+  battery_r = 0
+  is_coupled = false
+  main_connection = 1
+  placement_l = 1
+  placement_r = 0
+  wear_state = 16
+  battery_case = 0
+  adjust_sound_sync = false
+  equalizer_mode = 0
+  touch_hold_on = true
+  triple_tap_on = true
+  double_tap_on = true
+  single_tap_on = true
+  touchpad_lock = false
+  touch_hold_on_for_call_on = true
+  double_tap_for_call_on = true
+  touchpad_option_l = 2
+  touchpad_option_r = 2
+  noise_control_mode = 2
+  voice_wake_up = false
+  color_l = 340
+  color_r = 340
+  voice_wake_up_lang = 3
+  seamless_connection_enabled = true
+  fmm_revision = 4
+  noise_cycle = 187
+  noise_control_touch_ambient = true
+  noise_control_touch_adaptive = true
+  noise_control_touch_off = false
+  noise_control_touch_anc = true
+  noise_control_touch_left_ambient = true
+  noise_control_touch_left_adaptive = true
+  noise_control_touch_left_off = false
+  noise_control_touch_left_anc = true
+  speak_seamlessly = false
+  ambient_sound_volume = 3
+  noise_reduction_level = 4
+  hearing_enhancements = 16
+  detect_conversations = false
+  detect_conversations_duration = 1
+  noise_controls_with_one_earbud = true
+  ambient_custom_volume_on = false
+  ambient_custom_volume_left = 1
+  ambient_custom_volume_right = 1
+  ambient_custom_sound_tone = 2
+  outside_double_tap = false
+  side_tone_enabled = true
+  call_path_control = true
+  spatial_audio = false
+  customize_conversation_boost = false
+  customize_noise_reduction_level = 0
+  neck_stretch = true
+  bixby_keyword = 0
+  noise_reduction_amplify = false
+  auto_adjust_sound = false
+  spatial_audio_head_tracking = false
+  is_left_charging = false
+  is_right_charging = false
+  is_case_charging = false
+  extra_clear_call_sound = false
+  extra_high_ambient_enabled = true
+  auto_pause_resume = true
+  hot_command_enabled = false
+  hot_command_language = 0
+  adjust_sound_fit = 0
+  adaptive_volume_enabled = false
+  lighting_control = 1
+  double_pinch_and_hold_advanced = 0
+  siren_detect = false
+  adapt_sound_enabled = true
+  hot_command_version = 1.1.0
+  voice_boost = false
+  volume_normalization = true
+  digital_assistant = 0
+
+
+
+Is there any way to turn on/off UHQ audio in the app like there is in the Galaxy Wearable app?

@@ -1,0 +1,30 @@
+Redmi Buds 6 Lite: a user's connection report (a failed connection)
+Source:  GitHub issue #495, 2026-12-23, PairFree 0.31.0, Samsung SM-A256B, Android 16 (API 36).
+Note:    the earbuds list only 110b, 110e and 111e among their services; every serial route PairFree tries (0000fd2d, 00001101-...-008584d01810, 00001101) fails with "read failed, socket might closed or timeout, read ret: -1", and the Jieli GATT service on the classic address gives no answer over LE.
+
+PairFree connection report
+Bluetooth name:  Redmi Buds 6 Lite
+App:             PairFree 0.31.0
+Brand:           xiaomi
+Model:           Redmi Buds 6 Lite
+Service:         the brand's default
+Failure:         could not open
+Device:          classic, paired
+Its services:    0000110b-0000-1000-8000-00805f9b34fb, 0000110e-0000-1000-8000-00805f9b34fb, 0000111e-0000-1000-8000-00805f9b34fb
+
+What PairFree tried, in order (milliseconds since it began):
+  +2 Xiaomi serial channel 0000fd2d-0000-1000-8000-00805f9b34fb
+  +426 socket attempt 1 failed: IOException: read failed, socket might closed or timeout, read ret: -1
+  +1448 socket attempt 2 failed: IOException: read failed, socket might closed or timeout, read ret: -1
+  +2149 Xiaomi serial channel 00001101-0000-1000-8000-008584d01810
+  +2516 socket attempt 1 failed: IOException: read failed, socket might closed or timeout, read ret: -1
+  +3530 socket attempt 2 failed: IOException: read failed, socket might closed or timeout, read ret: -1
+  +4235 Xiaomi serial channel 00001101-0000-1000-8000-00805f9b34fb
+  +4575 socket attempt 1 failed: IOException: read failed, socket might closed or timeout, read ret: -1
+  +5616 socket attempt 2 failed: IOException: read failed, socket might closed or timeout, read ret: -1
+  +6410 socket attempt 3 failed: IOException: read failed, socket might closed or timeout, read ret: -1
+  +6412 Xiaomi serial channel unavailable, trying the Jieli GATT service
+  +6413 Xiaomi Jieli GATT channel
+  +16453 gatt: closed
+  +16454 failed: IOException: no answer over LE
+  +16455 gatt: closed

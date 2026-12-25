@@ -21,10 +21,16 @@ internal abstract class Page(protected val s: DesktopStrings, protected val them
     /** True while the page shows something that moves with time, so the window keeps drawing. */
     open val animating: Boolean get() = false
 
+    /** How often the window asks for a frame while [animating]: a running test moves faster than a sound check. */
+    open val frameDelayMs: Int get() = 50
+
     abstract fun build(state: EarbudState): Widget
 
     /** Stops what the page started (a tone). */
     open fun stop() = Unit
+
+    /** The window went away: stop the tone or the test, and start again when it comes back. */
+    open fun windowHidden() = stop()
 
     fun close() {
         stop()
@@ -66,6 +72,16 @@ internal class FitTestPage(
 
     /** The page keeps drawing while a test runs, and before one starts to follow the sound on the computer. */
     override val animating: Boolean get() = runStarted == null || testing
+
+    /** A running test moves every frame; before it starts, only the sound check every half second. */
+    override val frameDelayMs: Int get() = if (testing) 50 else 500
+
+    override fun stop() {
+        runStarted = null
+        gotResult = false
+        switchingAnc = false
+        soundAsked = null
+    }
 
     override fun build(state: EarbudState): Widget {
         val model = modelOf(device, state)
@@ -137,6 +153,7 @@ internal class SealCheckPage(
     private val check = SealCheck()
     private var started = false
     private var busy = false
+    private var noVolume = false
 
     override fun stop() = tones.end()
 
@@ -152,8 +169,11 @@ internal class SealCheckPage(
             !started -> {
                 parts += Label(s.text("seal_check_intro"), theme.body, theme.secondaryText)
                 if (busy) parts += Label(s.text("hearing_test_music"), theme.body, theme.destructive)
+                if (noVolume) parts += Label(s.text("desktop_test_no_volume"), theme.body, theme.destructive)
                 parts += Button(s.text("hearing_test_start"), "seal_start", primary = true) {
-                    if (tones.musicActive) busy = true else { busy = false; started = true; tones.begin(); playCurrent() }
+                    noVolume = !tones.canSetLevel
+                    busy = !noVolume && tones.musicActive
+                    if (!noVolume && !busy) { started = true; tones.begin(); playCurrent() }
                     invalidate()
                 }
             }
@@ -215,6 +235,7 @@ internal class HearingTestPage(
     private val test = StaircaseTest(table)
     private var started = false
     private var busy = false
+    private var noVolume = false
 
     override fun stop() = tones.end()
 
@@ -233,8 +254,11 @@ internal class HearingTestPage(
             !started -> {
                 parts += Label(s.text("hearing_test_intro"), theme.body, theme.secondaryText)
                 if (busy) parts += Label(s.text("hearing_test_music"), theme.body, theme.destructive)
+                if (noVolume) parts += Label(s.text("desktop_test_no_volume"), theme.body, theme.destructive)
                 parts += Button(s.text("hearing_test_start"), "hearing_start", primary = true) {
-                    if (tones.musicActive) busy = true else { busy = false; started = true; tones.begin(); playCurrent() }
+                    noVolume = !tones.canSetLevel
+                    busy = !noVolume && tones.musicActive
+                    if (!noVolume && !busy) { started = true; tones.begin(); playCurrent() }
                     invalidate()
                 }
             }

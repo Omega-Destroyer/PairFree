@@ -1,0 +1,264 @@
+{
+  "brand": "cambridge",
+  "class": "Cambridge",
+  "prefix": [
+    "ca_"
+  ],
+  "complete": true,
+  "titles": {
+    "ca_ambient": "setting_ambient_sound",
+    "ca_ambient_level": "setting_ca_ambient_level",
+    "ca_auto_off": "setting_ca_auto_off",
+    "ca_balance": "setting_ca_balance",
+    "ca_band_1": "setting_ca_band_bass",
+    "ca_band_3": "setting_ca_band_mid",
+    "ca_band_5": "setting_ca_band_treble",
+    "ca_case_pairing": "setting_ca_case_pairing",
+    "ca_case_power": "setting_ca_case_power",
+    "ca_case_reset": "setting_ca_case_reset",
+    "ca_codec": "setting_ca_codec",
+    "ca_control_accept_call": "setting_ca_accept_call",
+    "ca_control_ambient": "setting_ca_ambient_control",
+    "ca_control_assistant": "setting_ca_assistant",
+    "ca_control_end_call": "setting_ca_end_call",
+    "ca_control_next": "setting_ca_next",
+    "ca_control_play_pause": "setting_ca_play_pause",
+    "ca_control_previous": "setting_ca_previous",
+    "ca_control_reject_call": "setting_ca_reject_call",
+    "ca_control_volume_down": "setting_ca_volume_down",
+    "ca_control_volume_up": "setting_ca_volume_up",
+    "ca_find_alert": "setting_ca_find_alert",
+    "ca_gaming": "setting_ca_gaming",
+    "ca_gesture_accept_call": "setting_ca_accept_call",
+    "ca_gesture_ambient_modes": "setting_ca_ambient_modes_control",
+    "ca_gesture_anc": "setting_ca_anc_control",
+    "ca_gesture_assistant": "setting_ca_assistant",
+    "ca_gesture_end_call": "setting_ca_end_call",
+    "ca_gesture_gaming": "setting_ca_gaming_control",
+    "ca_gesture_mic_mute": "setting_ca_mic_mute",
+    "ca_gesture_next": "setting_ca_next",
+    "ca_gesture_pairing_mode": "setting_ca_pairing_mode_control",
+    "ca_gesture_play_pause": "setting_ca_play_pause",
+    "ca_gesture_previous": "setting_ca_previous",
+    "ca_gesture_reject_call": "setting_ca_reject_call",
+    "ca_gesture_transparency": "setting_ca_transparency_control",
+    "ca_gesture_volume_down": "setting_ca_volume_down",
+    "ca_gesture_volume_up": "setting_ca_volume_up",
+    "ca_gesture_wear_detect": "setting_ca_wear_detect_control",
+    "ca_language": "setting_ca_language",
+    "ca_loudness": "setting_ca_loudness",
+    "ca_mono": "setting_ca_mono",
+    "ca_noise": "setting_ca_noise",
+    "ca_peer_connect": "setting_ca_peer_connect",
+    "ca_peer_disconnect": "setting_ca_peer_disconnect",
+    "ca_preset": "setting_ca_preset",
+    "ca_proximity": "setting_ca_proximity",
+    "ca_side_tone": "setting_ca_side_tone",
+    "ca_sleep": "setting_ca_sleep",
+    "ca_spatial": "setting_ca_spatial",
+    "ca_toggle_anc": "setting_ca_toggle_anc",
+    "ca_toggle_normal": "setting_ca_toggle_normal",
+    "ca_toggle_transparency": "setting_ca_toggle_transparency",
+    "ca_tp_double_tap_left": "setting_ca_tp_double_tap_left",
+    "ca_tp_double_tap_right": "setting_ca_tp_double_tap_right",
+    "ca_tp_long_press_left": "setting_ca_tp_long_press_left",
+    "ca_tp_long_press_right": "setting_ca_tp_long_press_right",
+    "ca_tp_tap_left": "setting_ca_tp_tap_left",
+    "ca_tp_tap_right": "setting_ca_tp_tap_right",
+    "ca_tp_triple_tap_left": "setting_ca_tp_triple_tap_left",
+    "ca_tp_triple_tap_right": "setting_ca_tp_triple_tap_right",
+    "ca_band_2": "setting_ca_band({tail})",
+    "ca_band_4": "setting_ca_band({tail})",
+    "ca_codec_aac": "=AAC",
+    "ca_codec_aptx": "=aptX",
+    "ca_codec_aptx_adaptive": "=aptX Adaptive",
+    "ca_codec_aptx_hd": "=aptX HD",
+    "ca_codec_aptx_ll": "=aptX Low Latency",
+    "ca_codec_aptx_lossless": "=aptX Lossless",
+    "ca_codec_lc3": "=LC3",
+    "ca_codec_ldac": "=LDAC",
+    "ca_codec_lhdc": "=LHDC",
+    "ca_codec_sbc": "=SBC"
+  },
+  "group_notes": {
+    "ca_case": "setting_ca_case_note",
+    "ca_connection": "setting_ca_codec_note",
+    "ca_eq": "setting_ca_eq_note",
+    "ca_sound": "setting_ca_balance_note"
+  },
+  "groups": {
+    "ca_case": "setting_ca_case_group",
+    "ca_connection": "connection",
+    "ca_eq": "setting_ca_eq",
+    "ca_sound": "setting_ca_sound",
+    "ca_touch": "setting_ca_touch_actions"
+  },
+  "options": {
+    "t_ca_auto_off": {
+      "*": [
+        "{o}"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "never": [
+        "setting_ca_never"
+      ]
+    },
+    "t_ca_case_": {
+      "*": [
+        "action_off"
+      ],
+      "@any": [
+        "{any}"
+      ]
+    },
+    "t_ca_codec": {
+      "*": [
+        "=AAC + aptX"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "aac": [
+        "=AAC"
+      ],
+      "aptx": [
+        "=aptX"
+      ],
+      "sbc": [
+        "=SBC"
+      ]
+    },
+    "t_ca_language": {
+      "*": [
+        "language_en"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "celebrity": [
+        "setting_ca_celebrity"
+      ],
+      "de": [
+        "language_de"
+      ],
+      "es": [
+        "language_es"
+      ],
+      "fr": [
+        "language_fr"
+      ],
+      "it": [
+        "language_it"
+      ],
+      "ja": [
+        "language_ja"
+      ],
+      "ko": [
+        "language_ko"
+      ],
+      "off": [
+        "action_off"
+      ],
+      "tones": [
+        "setting_ca_tones"
+      ],
+      "yue": [
+        "setting_ca_cantonese"
+      ],
+      "zh": [
+        "language_zh"
+      ]
+    },
+    "t_ca_noise": {
+      "*": [
+        "setting_ca_voice_focus"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "anc_high": [
+        "setting_ca_noise_anc_high"
+      ],
+      "anc_low": [
+        "setting_ca_noise_anc_low"
+      ],
+      "anc_med": [
+        "setting_ca_noise_anc_med"
+      ],
+      "off": [
+        "action_off"
+      ],
+      "transparency_high": [
+        "setting_ca_transparency_high"
+      ],
+      "transparency_low": [
+        "setting_ca_transparency_low"
+      ]
+    },
+    "t_ca_preset": {
+      "*": [
+        "setting_ca_voice"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "electronic": [
+        "setting_ca_electronic"
+      ],
+      "immersive": [
+        "setting_ca_immersive"
+      ],
+      "neutral": [
+        "setting_ca_neutral"
+      ],
+      "rnb": [
+        "setting_ca_rnb"
+      ],
+      "rock": [
+        "setting_ca_rock"
+      ]
+    },
+    "t_ca_tp_": {
+      "*": [
+        "action_none"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "anc_mode": [
+        "setting_ca_ambient_modes_control"
+      ],
+      "assistant": [
+        "setting_ca_assistant"
+      ],
+      "next": [
+        "setting_ca_next"
+      ],
+      "play_pause": [
+        "setting_ca_play_pause"
+      ],
+      "previous": [
+        "setting_ca_previous"
+      ],
+      "volume_down": [
+        "setting_ca_volume_down"
+      ],
+      "volume_up": [
+        "setting_ca_volume_up"
+      ]
+    }
+  },
+  "option_keys": {
+    "ca_auto_off": "t_ca_auto_off",
+    "ca_codec": "t_ca_codec",
+    "ca_language": "t_ca_language",
+    "ca_noise": "t_ca_noise",
+    "ca_preset": "t_ca_preset"
+  },
+  "option_prefixes": {
+    "ca_case_": "t_ca_case_",
+    "ca_tp_": "t_ca_tp_"
+  }
+}

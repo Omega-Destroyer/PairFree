@@ -1,11 +1,11 @@
 ---
 layout: page
 title: "Open-source HUAWEI AI Life alternative for FreeBuds"
-description: "PairFree is a free, open-source Android and Windows app that controls Huawei FreeBuds, FreeClip, FreeLace, Eyewear and Honor earbuds without HUAWEI AI Life: no account, no internet access."
+description: "PairFree is a free, open-source Android, Windows and Linux app that controls Huawei FreeBuds, FreeClip, FreeLace, FreeArc and Eyewear without HUAWEI AI Life: no account, no internet access."
 permalink: /open-source-huawei-app/
 ---
 
-PairFree is a free, open-source Android and Windows app that controls Huawei FreeBuds, FreeClip, FreeLace, Eyewear and Honor earbuds without HUAWEI AI Life: no account, no internet access.
+PairFree is a free, open-source Android, Windows and Linux app that controls Huawei FreeBuds, FreeClip, FreeLace, FreeArc and Eyewear without HUAWEI AI Life: no account, no internet access.
 
 PairFree does not need HUAWEI Audio Connect (formerly AI Life) to run, but only one app can hold the control connection to the earbuds at a time, so close HUAWEI Audio Connect (formerly AI Life) first.
 
@@ -18,29 +18,29 @@ Each model shows only the settings it has:
 - Touch, pinch and swipe controls, wear detection, low latency, two devices at once and the paired devices.
 - The newer models' spatial audio, head gestures, find my earbuds, rest reminders and case prompt sounds.
 
-## On Windows too
+## On Windows and Linux too
 
-Almost none of these brands makes a Windows app, so on a PC their earbuds are plain Bluetooth audio. PairFree for Windows is one small portable program (no installer) with the same settings as the Android app, in a window made for a mouse and with a tray icon for the battery and quick switches. It needs Windows 10 (version 1809) or 11, 64-bit, with the earbuds paired in Windows' Bluetooth settings. Huawei and Honor is covered.
+Almost none of these brands makes a Windows app, so on a PC their earbuds are plain Bluetooth audio. PairFree for Windows is one small portable program (no installer) with the same settings as the Android app, in a window made for a mouse and with a tray icon for the battery and quick switches. It needs Windows 10 (version 1809) or 11, 64-bit, with the earbuds paired in Windows' Bluetooth settings. Huawei is covered.
+
+PairFree for Linux is the same program, drawn with GTK 4 and a system-tray icon. It needs GTK 4 and BlueZ, with the earbuds paired in the system's Bluetooth settings. The few models it cannot open yet are listed in [docs/LINUX.md](https://github.com/Omega-Destroyer/PairFree/blob/main/docs/LINUX.md).
 
 <p><img src="https://omega-destroyer.github.io/PairFree/screenshots/android-home.png" width="250" alt="PairFree on Android: Home"> <img src="https://omega-destroyer.github.io/PairFree/screenshots/android-sound.png" width="250" alt="PairFree on Android: Sound"> <img src="https://omega-destroyer.github.io/PairFree/screenshots/windows-home.png" width="420" alt="PairFree on Windows: Home"></p>
 
-## Huawei and Honor models
+## Huawei models
 
-PairFree knows 52 Huawei and Honor models. No model of this brand has been tried on real earbuds with PairFree yet; support comes from the brand's own app and reports.
+PairFree knows 49 Huawei models. Models that have been tried on real earbuds: HUAWEI Eyewear 2.
 
-Huawei support is read from Huawei's own apps (HUAWEI Audio Connect 2.0.7.390, and AI Life 11.0.2.305 for the oldest models), checked against LibreBuds, HuaweiPods and OpenFreebuds. It has not been tried with PairFree on any product yet.
+Huawei support is read from Huawei's own apps (HUAWEI Audio Connect 2.0.7.390, and AI Life 11.0.2.305 for the oldest models), checked against LibreBuds, HuaweiPods and OpenFreebuds. A HUAWEI Eyewear 2 has been tried with PairFree on Linux (reads and device report); the other models have not been tried yet.
 
 If your model is not marked as tried, a device report from you adds it: see [how to help](https://github.com/Omega-Destroyer/PairFree#help-add-your-model).
 
-## What works on each Huawei and Honor model
+## What works on each Huawei model
 
 <div style="overflow-x:auto">
 <table>
 <tr><th>Model</th><th>PairFree controls</th><th>Evidence</th><th>Status</th></tr>
 <tr><td>FreeBuds 3</td><td>Battery, Noise control, Gestures, Device settings</td><td>Bundled APK</td><td>Awaiting PairFree hardware test</td></tr>
 <tr><td>FreeBuds 3i</td><td>Battery, Gestures</td><td>Bundled APK</td><td>Awaiting PairFree hardware test</td></tr>
-<tr><td>HONOR FlyPods 3</td><td>Battery, Gestures</td><td>Bundled APK</td><td>Awaiting PairFree hardware test</td></tr>
-<tr><td>HONOR Magic Earbuds</td><td>Battery, Gestures</td><td>Bundled APK</td><td>Awaiting PairFree hardware test</td></tr>
 <tr><td>FreeLace Pro</td><td>Battery, Noise control, Gestures, Device settings</td><td>Bundled APK and public research</td><td>Awaiting PairFree hardware test</td></tr>
 <tr><td>FreeGO Speaker</td><td>Battery</td><td>Bundled APK</td><td>Awaiting PairFree hardware test</td></tr>
 <tr><td>HUAWEI Eyewear</td><td>Battery, Gestures, Device settings</td><td>Bundled APK</td><td>Awaiting PairFree hardware test</td></tr>
@@ -78,7 +78,7 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <tr><td>FreeLace</td><td>Catalogue entry</td><td>Catalogue</td><td>Catalogue only</td></tr>
 <tr><td>FreeLace Lite</td><td>Battery, Device settings</td><td>Catalogue</td><td>Awaiting PairFree hardware test</td></tr>
 <tr><td>FreeBuds Lite</td><td>Catalogue entry</td><td>Catalogue</td><td>Catalogue only</td></tr>
-<tr><td>HUAWEI Eyewear 2</td><td>Battery, Gestures, Device settings</td><td>Catalogue</td><td>Awaiting PairFree hardware test</td></tr>
+<tr><td><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/data/huawei/reports/HUAWEI_Eyewear_2_5.0.0.178.txt">HUAWEI Eyewear 2</a></td><td>Battery, Gestures, Device settings</td><td>Catalogue</td><td>Tested</td></tr>
 <tr><td>HUAWEI Eyewear 3</td><td>Catalogue entry</td><td>Catalogue</td><td>Catalogue only</td></tr>
 <tr><td>HUAWEI Sound</td><td>Catalogue entry</td><td>Catalogue</td><td>Catalogue only</td></tr>
 <tr><td>HUAWEI Sound X</td><td>Catalogue entry</td><td>Catalogue</td><td>Catalogue only</td></tr>
@@ -86,7 +86,6 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <tr><td>FreeBuds 4E (open fit)</td><td>Battery, Gestures</td><td>Public research</td><td>Awaiting PairFree hardware test</td></tr>
 <tr><td>W Buds 2</td><td>Battery, Noise control, Gestures</td><td>Public research</td><td>Awaiting PairFree hardware test</td></tr>
 <tr><td>W Buds</td><td>Battery, Noise control, Gestures</td><td>Public research</td><td>Awaiting PairFree hardware test</td></tr>
-<tr><td>HONOR Earbuds 2 Lite</td><td>Battery</td><td>Catalogue</td><td>Awaiting PairFree hardware test</td></tr>
 <tr><td>HUAWEI Eyewear (2022)</td><td>Battery, Gestures, Device settings</td><td>Catalogue</td><td>Awaiting PairFree hardware test</td></tr>
 <tr><td>FreeBuds A1</td><td>Battery, Gestures, Device settings</td><td>Catalogue</td><td>Awaiting PairFree hardware test</td></tr>
 </table>
@@ -99,12 +98,12 @@ The same list is on [GitHub](https://github.com/Omega-Destroyer/PairFree/blob/ma
 - **No account and no internet.** The app has no internet permission, so it cannot go online.
 - **One app for several brands.** The same screens for every brand, instead of one app per pair of earbuds.
 - **Open source.** GPL-3.0; the protocol is documented in the repository with tests, so anyone can check what the app sends to the earbuds.
-- **Small and quick:** about 7 MB on Android and 22 MB on Windows, and reproducible: the published APK can be rebuilt from the source.
-- **On Windows as well as Android,** where most of these brands have no app at all.
+- **Small and quick:** about 8 MB on Android and 26 MB on Windows and Linux, and reproducible: the published APK can be rebuilt from the source.
+- **On Windows and Linux as well as Android,** where most of these brands have no app at all.
 
 ## Get PairFree
 
-On Android, PairFree is on [F-Droid](https://f-droid.org/packages/io.github.omegadestroyer.pairfree/) and on the [GitHub releases page](https://github.com/Omega-Destroyer/PairFree/releases/latest); it needs Android 12 or later. On Windows 10 or 11, download `PairFree.exe` from the same releases page and run it.
+On Android, PairFree is on [F-Droid](https://f-droid.org/packages/io.github.omegadestroyer.pairfree/) and on the [GitHub releases page](https://github.com/Omega-Destroyer/PairFree/releases/latest); it needs Android 12 or later. On Windows 10 or 11, download `PairFree.exe` from the same releases page and run it. On Linux, download `PairFree-<version>-linux-x86_64.tar.gz` from the releases page, unpack it and run `./install.sh` or `./PairFree`.
 
 ## Other brands
 
@@ -129,8 +128,19 @@ PairFree controls earbuds of other brands too:
 - [Baseus](https://omega-destroyer.github.io/PairFree/open-source-baseus-app/)
 - [Dell Audio](https://omega-destroyer.github.io/PairFree/open-source-dell-app/)
 - [Fairphone](https://omega-destroyer.github.io/PairFree/open-source-fairbuds-app/)
-- [Technics](https://omega-destroyer.github.io/PairFree/open-source-technics-app/)
-- [OnePlus and OPPO](https://omega-destroyer.github.io/PairFree/open-source-oneplus-app/)
+- [Moondrop](https://omega-destroyer.github.io/PairFree/open-source-moondrop-app/)
+- [OnePlus, OPPO and realme](https://omega-destroyer.github.io/PairFree/open-source-oneplus-app/)
+- [Yandex](https://omega-destroyer.github.io/PairFree/open-source-yandex-app/)
+- [Beyerdynamic](https://omega-destroyer.github.io/PairFree/open-source-beyerdynamic-app/)
+- [Teufel](https://omega-destroyer.github.io/PairFree/open-source-teufel-app/)
+- [Motorola](https://omega-destroyer.github.io/PairFree/open-source-motorola-app/)
+- [KZ](https://omega-destroyer.github.io/PairFree/open-source-kz-app/)
+- [Xiaomi](https://omega-destroyer.github.io/PairFree/open-source-xiaomi-app/)
+- [TOZO](https://omega-destroyer.github.io/PairFree/open-source-tozo-app/)
+- [Walker's](https://omega-destroyer.github.io/PairFree/open-source-walkers-app/)
+- [EPOS](https://omega-destroyer.github.io/PairFree/open-source-epos-app/)
+- [HONOR](https://omega-destroyer.github.io/PairFree/open-source-honor-app/)
+- [boAt](https://omega-destroyer.github.io/PairFree/open-source-boat-app/)
 
 ---
 

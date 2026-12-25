@@ -53,11 +53,14 @@ public object SoundcoreNormalizedEqualizer {
     public const val RANGE_DB: Int = 6
 
     /** The payload of `03 8A`: the position, the HearID switch, state and time, the filter count and each filter (type, then gain, Hz and Q as little-endian floats). */
-    public fun body(index: Int, hearIdState: Int, hearIdTime: Long, filters: List<SoundcoreFilter>): ByteArray {
+    public fun body(index: Int, hearIdState: Int, hearIdTime: Long, filters: List<SoundcoreFilter>): ByteArray = body(index, false, hearIdState, hearIdTime, filters)
+
+    /** The same with the HearID switch [hearIdOn]: the app's HearID screens send it true, with state 2 while a curve is tried, 1 when it is kept and 3 when the test is left. */
+    public fun body(index: Int, hearIdOn: Boolean, hearIdState: Int, hearIdTime: Long, filters: List<SoundcoreFilter>): ByteArray {
         val out = ByteArray(9 + 13 * filters.size)
         out[0] = index.toByte()
         out[1] = (index shr 8).toByte()
-        out[2] = 0 // the HearID switch: the app sends false
+        out[2] = if (hearIdOn) 1 else 0 // the HearID switch: the app sends false except from its HearID screens
         out[3] = hearIdState.toByte()
         for (i in 0 until 4) out[4 + i] = (hearIdTime shr (8 * i)).toByte()
         out[8] = filters.size.toByte()
@@ -87,7 +90,10 @@ public object SoundcoreNormalizedEqualizer {
     public fun preset(preset: SoundcoreNormalizedPreset, state: SoundcoreState?): SoundcorePacket =
         SoundcorePacket(SoundcoreCommand.EQ_NORMALIZED, body(preset.command, hearIdState(state), hearIdTime(state), preset.filters))
 
-    /** The packet that sets a custom curve of [gainsDb], one per [CUSTOM_HZ] band (missing bands are flat). */
+    /**
+     * The packet that sets a custom curve of [gainsDb], one per [CUSTOM_HZ] band (missing bands are flat). The app's own bands are [CUSTOM_HZ] at [CUSTOM_Q]
+     * (`CmmBtCmdService.j5`); [tune] gives the user's own frequency and Q per band, which the Space 2 Pro's headphones ignore (issue #276).
+     */
     public fun custom(gainsDb: List<Double>, state: SoundcoreState?, tune: List<EqBandTune>? = null): SoundcorePacket {
         val filters = CUSTOM_HZ.mapIndexed { i, hz ->
             val band = tune?.getOrNull(i)

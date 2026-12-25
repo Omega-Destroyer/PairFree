@@ -5,11 +5,13 @@ package io.github.omegadestroyer.pairfree.windows
 import io.github.omegadestroyer.pairfree.bluetooth.Brand
 import io.github.omegadestroyer.pairfree.bluetooth.ControlLink
 import io.github.omegadestroyer.pairfree.bluetooth.Paired
+import io.github.omegadestroyer.pairfree.brands.TozoSighting
 import io.github.omegadestroyer.pairfree.brands.GattChannel
 import io.github.omegadestroyer.pairfree.brands.GattSpec
 import io.github.omegadestroyer.pairfree.brands.LeTarget
 import io.github.omegadestroyer.pairfree.brands.LocalTime
 import io.github.omegadestroyer.pairfree.brands.PlatformInfo
+import io.github.omegadestroyer.pairfree.brands.PropertyGattChannel
 import io.github.omegadestroyer.pairfree.brands.QcyFound
 import io.github.omegadestroyer.pairfree.brands.Transport
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblModel
@@ -60,9 +62,14 @@ class WindowsTransport : Transport {
     /** Connected USB headsets are available even if the Windows Bluetooth radio is off. */
     fun devices(): List<Paired> = BoseUsbHid.interfaces().map { path ->
         Paired(BoseUsbHid.key(path), "Bose QC Ultra 2 HP (USB)", Brand.BOSE, model = "4082", wired = true)
-    } + PairedDevices.earbuds()
+    } + MoondropUsbHid.devices() + PairedDevices.earbuds()
 
     override fun usb(address: String): ControlLink {
+        if (address.startsWith("usb:35d8:")) {
+            val moondrop = MoondropUsbHid.interfaces().firstOrNull { MoondropUsbHid.key(it) == address }
+                ?: throw IOException("the Moondrop USB product is no longer connected")
+            return MoondropUsbLink(moondrop)
+        }
         val path = BoseUsbHid.interfaces().firstOrNull { BoseUsbHid.key(it) == address }
             ?: throw IOException("the Bose USB headset is no longer connected")
         return BoseUsbLink(path)
@@ -71,6 +78,9 @@ class WindowsTransport : Transport {
     override fun gatt(target: LeTarget, spec: GattSpec, log: (String) -> Unit): GattChannel = WinRtGattChannel(target.address, spec, log)
 
     override fun envelopeGatt(target: LeTarget, service: String, log: (String) -> Unit): ControlLink = WinRtEnvelopeLink(target.address, service, log)
+
+    override fun propertyGatt(target: LeTarget, aliases: Map<Int, String>, log: (String) -> Unit): PropertyGattChannel =
+        WinRtEnvelopeLink(target.address, null, log, aliases)
 
     override fun appleChannel(address: String, log: (String) -> Unit): ControlLink = throw IOException("AirPods are not supported on Windows")
 
@@ -81,6 +91,12 @@ class WindowsTransport : Transport {
     override suspend fun findSennheiser(names: List<String>, address: String, log: (String) -> Unit): LeTarget? = LeScan.findSennheiser(names, address, log)
 
     override suspend fun findNamedLe(names: List<String>, address: String, log: (String) -> Unit): LeTarget? = LeScan.findNamedLe(names, address, log)
+
+    override suspend fun findTozoAdvert(address: String, log: (String) -> Unit): TozoSighting? = LeScan.findTozoAdvert(address, log)
+
+    override suspend fun findTozoCase(id: String, log: (String) -> Unit): LeTarget? = LeScan.findTozoCase(id, log)
+
+    override suspend fun findBoatCase(address: String, log: (String) -> Unit): LeTarget? = LeScan.findBoatCase(address, log)
 
     companion object {
         /** What the connection and the reports say about this computer. */

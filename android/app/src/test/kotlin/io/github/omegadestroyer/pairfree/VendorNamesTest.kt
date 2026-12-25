@@ -26,7 +26,6 @@ import io.github.omegadestroyer.pairfree.protocol.sony.SonyEqs
 import io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreEqSpec
 import io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreNormalizedSpec
 import io.github.omegadestroyer.pairfree.protocol.sennheiser.SennheiserEqTables
-import io.github.omegadestroyer.pairfree.protocol.technics.TechnicsModels
 import io.github.omegadestroyer.pairfree.ui.VendorNames
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
@@ -69,7 +68,6 @@ class VendorNamesTest {
         vendor.add("Fairbuds", FairbudsTwsTalk().eqPresetNames)
         vendor.add("Fairbuds 2", Fairbuds2Talk().eqPresetNames)
         vendor.add("Fairbuds XL", FairbudsXlTalk.allPresetNames)
-        vendor.add("Technics", TechnicsModels.presetNames)
         vendor.add("Sony", SonyEqs.ALL.filter { !it.custom }.map { it.label })
         for (model in OneplusModels.ALL) vendor.add("OnePlus", model.presets.map { it.name })
         // 1MORE preset sounds PairFree has no word for show under the vendor's key.
@@ -80,6 +78,10 @@ class VendorNamesTest {
         })
         vendor.add("Baseus", io.github.omegadestroyer.pairfree.protocol.baseus.BaseusMh1Talk().eqPresetNames)
         vendor.add("Baseus", io.github.omegadestroyer.pairfree.protocol.baseus.BaseusSleepTalk().eqPresetNames)
+        vendor.add("beyerdynamic", io.github.omegadestroyer.pairfree.protocol.beyerdynamic.BeyerModels.presetNames)
+        vendor.add("KZ", io.github.omegadestroyer.pairfree.protocol.kz.KzTables.EQ_PRESET_NAMES)
+        vendor.add("TOZO", io.github.omegadestroyer.pairfree.protocol.tozo.TozoTables.eq_preset_names)
+        vendor.add("HONOR", io.github.omegadestroyer.pairfree.protocol.honor.HonorModels.eqNames)
         vendor.keys.removeAll(own.keys)
     }
 

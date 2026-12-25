@@ -26,6 +26,15 @@ public interface BandEq {
     /** The user's gain range: from minus this to plus this, in whole dB. */
     public val eqRangeDb: Int
 
+    /** The lowest gain the vendor's app offers, where its range is not symmetric (Dell, Moondrop, Cambridge Audio); [eqRangeDb] is then the larger magnitude. */
+    public val eqLowestDb: Int get() = -eqRangeDb
+
+    /** Each band's own largest gain, up and down, in dB, where the earbuds say one per band (Jabra); [eqRangeDb] is then the largest of them. */
+    public val eqBandLimitsDb: List<Double>? get() = null
+
+    /** The highest gain the vendor's app offers. */
+    public val eqHighestDb: Int get() = eqRangeDb
+
     /** The step of a band's gain in dB: 1 for whole dB, 0.5 where the earbuds' wire takes half steps ([eqCustomFramesDb] then carries them). */
     public val eqGainStepDb: Double get() = 1.0
 
@@ -37,7 +46,8 @@ public interface BandEq {
 
     /**
      * True where the earbuds keep whatever bands they were last given, so every curve is written with all of them, the default ones too ([eqTunedFrames]).
-     * The defaults ([eqBaseBands]) are the vendor app's flat curve, never what the earbuds report.
+     * The defaults ([eqBaseBands]) are the vendor app's flat curve, never what the earbuds report; only where the app holds none (Jabra's Gnp channel, Moondrop's GAIA
+     * bands, the owner's call of 2026-12-20: anywhere the write carries a Q the equalizer is parametric) they are the bands the earbuds first reported.
      */
     public val eqWritesBands: Boolean get() = false
 
@@ -124,6 +134,9 @@ public fun BandEq.toLayout(): EqLayout {
         command = 0,
         masterGainDb = eqMasterGainDb,
         userRangeDb = eqRangeDb,
+        userMinDb = eqLowestDb,
+        userMaxDb = eqHighestDb,
+        bandLimitsDb = eqBandLimitsDb,
         bands = bands,
         presets = eqPresetNames.map { name ->
             val curve = eqPresetGains[name]?.takeIf { it.size == bands.size }

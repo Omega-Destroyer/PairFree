@@ -20,12 +20,16 @@ import io.github.omegadestroyer.pairfree.protocol.widget.NoiseChoice
 
 /** Google's Pixel Buds (docs/pixel/PROTOCOL.md). */
 object PixelSpec : BrandSpec(Brand.PIXEL) {
-    override val officialApp = "Pixel Buds"
+    override val officialApp = "Pixel Buds"
+
+    override val rows get() = io.github.omegadestroyer.pairfree.rows.PixelRows.data
 
     override fun eqNote(device: Paired): EqNote = EqNote.PIXEL
 
-    /** The service the earbuds list picks the transport, else the model their name gives (docs/pixel/PROTOCOL.md section 1). */
-    override fun paired(address: String, name: String, uuids: List<String>): Paired {
+    /** The service the earbuds list picks the transport, else the model their name gives (docs/pixel/PROTOCOL.md section 1); null for the original Pixel Buds (2017), which PairFree cannot control yet (section 11). */
+    override fun paired(address: String, name: String, uuids: List<String>): Paired? {
+        // The 2017 earbuds share the 2020 model's name but refuse its channel (issue #379); Google's app code for them is not held, so nothing is opened.
+        if (PixelModels.isFirstGeneration(uuids)) return null
         val known = PixelModels.fromName(name)
         val transport = PixelModels.transportOf(uuids) ?: known?.transport ?: PixelTransport.MAESTRO
         return Paired(address, name, Brand.PIXEL, PixelModels.serviceFor(transport), known?.deviceType?.toString())

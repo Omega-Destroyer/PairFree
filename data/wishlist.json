@@ -29,19 +29,19 @@
       "id": "android-11-support",
       "brand": "all",
       "what": "Run on Android 11 (minSdk is 31): the Bluetooth permission model, dynamic colour and the notification code have Android 12 paths; a Redmi Note 10T on Android 11 cannot install it (F-Droid: not compatible; the APK: problem parsing the package). The owner decides whether it is worth the compatibility code.",
-      "reported": "issue #70"
+      "reported": "issue #70; issue #265 (Xiaomi Mi A3, Android 11: problem parsing the package)"
     },
     {
       "id": "altec-lansing-speakers",
       "brand": "altec-lansing",
       "what": "Altec Lansing Bluetooth speakers (HydraMini to SoundRover, 17 models, a BLE service with a write and a notify characteristic, lighting colours and battery): a new vendor and speakers, which are held back. The only source so far is a third party's notes on the app; the Altec Lansing app itself is not among the reference APKs, so nothing can be built from it yet.",
-      "reported": "issue #1 (a posted archive, not used)"
+      "reported": "issue #1 (a posted archive, not used); issue #1 (comments of 2026-11-26 and 2026-12-13: a Hydramotion 2 to test with)"
     },
     {
       "id": "motorola-moto-buds",
       "brand": "motorola",
-      "what": "Motorola Moto Buds (companion app com.motorola.motobuds): a new vendor. The issue holds a long protocol write-up from a user's reading of the app (RFCOMM service fc9d9fe0-4899-11ee-be56-0242ac120002 and BLE service fc9d9ff0-..., a PDU with a HEAD magic, CRC32 and an opcode registry); none of it is checked against the app or earbuds yet, and no Motorola APK is among the reference APKs.",
-      "reported": "issue #80"
+      "what": "Motorola Moto Buds (companion app com.motorola.motobuds): a new vendor. The issue holds a long protocol write-up from a user's reading of the app (RFCOMM service fc9d9fe0-4899-11ee-be56-0242ac120002 and BLE service fc9d9ff0-..., a PDU with a HEAD magic, CRC32 and an opcode registry); none of it is checked against the app or earbuds yet, and no Motorola APK is among the reference APKs. Moto Buds 2 (#315, 2026-12-09, on PairFree 0.23.0) lists fc9d9fe0-4899-11ee-be56-0242ac120002 and 1a2b0103-4899-11ee-be56-0242ac120002; research package #292 is open, so the issue stays open.",
+      "reported": "issue #80; issues #230 (moto buds+) and #256 (moto buds 2 plus): both list the service pair 18290100-4899-11ee-be56-0242ac120002 / fc9d9fe0-4899-11ee-be56-0242ac120002; pull request #292 (research package for Moto Buds 2.001.01.24); issue #315 (moto buds 2)"
     },
     {
       "id": "android-codec-switch",
@@ -60,12 +60,6 @@
       "brand": "all",
       "what": "A Linux version; a contributor offered a draft pull request.",
       "reported": "issue #59"
-    },
-    {
-      "id": "epos-headsets",
-      "brand": "all",
-      "what": "EPOS headsets (EPOS C20).",
-      "reported": "issue #95"
     },
     {
       "id": "aukey-earbuds",
@@ -108,6 +102,402 @@
       "brand": "fairbuds",
       "what": "The XL firmware stores a standby timer, transparency level, ANC type and ANC button choices that Fairphone's app does not offer. Their message numbers are not established: the handler is XAP code, for which no disassembler has been tried or written yet.",
       "reported": "2026-11-30"
+    },
+    {
+      "id": "samsung-buds2-phone-side-features",
+      "brand": "samsung",
+      "what": "Galaxy Buds2 on a non-Samsung phone: 360 Audio and the Samsung Seamless Codec. Both are the phone's work (the surround rendering from the head sensor, and the codec in its Bluetooth stack), so PairFree cannot supply them; Gaming mode, asked for with them, was built.",
+      "reported": "issue #100"
+    },
+    {
+      "id": "moondrop-brand",
+      "brand": "all",
+      "what": "Moondrop earbuds (Space Travel 2): not a brand PairFree has.",
+      "reported": "issues #104 and #108"
+    },
+    {
+      "id": "kz-brand",
+      "brand": "all",
+      "what": "KZ Bluetooth adapters (AZ09 and others, with the ZS10 Pro X): not a brand PairFree has.",
+      "reported": "issue #105; pull request #293 (research package for KZAUDIO 1.0.8; the app is also in the Reference APKs folder); issue #373 (KZ AZ09)"
+    },
+    {
+      "id": "soundcore-select-4-go",
+      "brand": "soundcore",
+      "what": "Soundcore Select 4 Go (A31B1, a speaker): its state reply is saved (data/soundcore/reports/A31B1_3.4.0.txt); speakers are held back (owner, 2026-10-30), so no entry in the model table yet.",
+      "reported": "issue #132"
+    },
+    {
+      "id": "mivi-hoco-acwo-onn-generic",
+      "brand": "all",
+      "what": "Mivi DuoPods D3, HOCO ES78, EQ10 Plus and EQ22 ANC, Borofone BW93, REMAX TWS-28, ACwO DwOTS 717 Pro and Muze, onn. True Wireless ENC, QS-T41, BW-CXR: not brands PairFree has; most show only the standard audio services (the HOCO EQ22 ANC and Borofone BW93 add the service fe010000-1234-5678-abcd-00805f9b34fb), so probably no vendor app or protocol to read. N35 (TWSN35, issue #339) and GOBOULT Buds Z40 Pro V2.0 (issue #326) list only standard audio services; Pthyrin J6PRO (issue #340) lists the standard ones and fe010000-1234-5678-abcd-00805f9b34fb.",
+      "reported": "issues #117 #119 #129 #136 #137 #141 #143; issue #268 (HOCO EQ10 Plus); issues #273 (HOCO EQ22 ANC), #274 (Borofone BW93), #306 (REMAX TWS-28); issues #326 #339 #340; discussion #118 (GOBOULT, 2026-12-15)"
+    },
+    {
+      "id": "denon-perl-pro",
+      "brand": "all",
+      "what": "Denon PerL Pro: not a brand PairFree has; its services look like Qualcomm's.",
+      "reported": "issue #142"
+    },
+    {
+      "id": "phonak-hearing-aid",
+      "brand": "all",
+      "what": "Phonak hearing aid (R-Phonak): not earbuds; not a brand PairFree has.",
+      "reported": "issue #115"
+    },
+    {
+      "id": "beyerdynamic-amiron-300",
+      "brand": "beyerdynamic",
+      "what": "beyerdynamic AMIRON 300: the brand is being worked on (branch brand/beyerdynamic, not released).",
+      "reported": "issue #134; pull request #294 (research package for MIY 2.10.0.1928)"
+    },
+    {
+      "id": "linux-appimage-flatpak",
+      "brand": "all",
+      "what": "Other Linux packages: an AppImage and a Flatpak on Flathub, besides the release tarball.",
+      "reported": "issue #111"
+    },
+    {
+      "id": "philips-tat5000",
+      "brand": "philips",
+      "what": "Philips TAT5000 earbuds (service df21fe2c-2515-4fdb-8886-f12c4d67927c, the Philips/TWS app family): no vendor app read.",
+      "reported": "issue #224"
+    },
+    {
+      "id": "marshall-minor-iv",
+      "brand": "marshall",
+      "what": "Marshall Minor IV earbuds (Airoha 0099-AABBCCDDEEFF and 5052494d-2dab-0341-6972-6f6861424c45): Marshall Bluetooth app not read. Marshall MAJOR IV headphones (issue #320: classic only, lists only the standard audio services, no vendor service) are the same brand and not read either.",
+      "reported": "issue #232; issue #320 (MAJOR IV, 2026-12-09); discussion #118 (Marshall Major IV and V, 2026-12-14)"
+    },
+    {
+      "id": "razer-opus-x",
+      "brand": "razer",
+      "what": "Razer Opus X headphones (service 66666666-6666-6666-6666-666666666666): Razer Audio app not read.",
+      "reported": "issue #253"
+    },
+    {
+      "id": "shokz-openrun-pro-2",
+      "brand": "shokz",
+      "what": "Shokz OpenRun Pro 2 (service 66666666-6666-6666-6666-666666666666): Shokz app not read.",
+      "reported": "issue #217"
+    },
+    {
+      "id": "edifier-wh700nb-pro",
+      "brand": "edifier",
+      "what": "Edifier WH700NB Pro headphones (service edf00000-edfe-dfed-fedf-edfedfedfedf, Edifier Connect): app not read. Edifier W820NB headphones (issue #329, 2026-12-10) list the same service edf00000-edfe-dfed-fedf-edfedfedfedf.",
+      "reported": "issue #243; issue #329"
+    },
+    {
+      "id": "havit-life-nc01t",
+      "brand": "havit",
+      "what": "HAVIT Life NC01T earbuds: no vendor app read.",
+      "reported": "issue #238"
+    },
+    {
+      "id": "iqoo-vivo-tws-1e",
+      "brand": "vivo",
+      "what": "iQOO TWS 1e and vivo TWS 4 (vivo; services 00000837-d102-11e1-9b23-00025b00a5a5 family, the TWS 4 with LE Audio services 1844, 184e, 184f): vivo/iQOO app not read.",
+      "reported": "issue #227; issue #280 (vivo TWS 4); issue #407 (iQOO Buds, services 00000837 and 8486eb04 of the same family, 2026-12-15)"
+    },
+    {
+      "id": "yandex-drops",
+      "brand": "yandex",
+      "what": "Yandex Drops earbuds (services 14bfa8af-f184-4487-ba10-c23450958a95, 664578b6-c390-42d8-956e-c1ae8b646436): Yandex app not read.",
+      "reported": "issue #249; pull request #272 (research package for Yandex Alice 26.33.0)"
+    },
+    {
+      "id": "unnamed-tws-2026-12-06",
+      "brand": "all",
+      "what": "Pairs whose names say little and whose reports hold no vendor hint: Signature S680 Airbud (#207), G105 (#220), Ultima Atom 520 Pro (#233), Nirvana Ion (#236), SHKOD AirLits1 Pro (#257), TWS (#261), T13New (#266), R100 Pro (#267: lists Airoha 0099-AABBCCDDEEFF). Added 2026-12-09: R100 Pro again (#313 and #314, 'Pro One R100 Pro': lists Airoha 0099-AABBCCDDEEFF), Raycon Fitness Earbuds (#310: lists Airoha 0099-AABBCCDDEEFF), TWS-19 (#318: standard services only) and BTH-16ANC (#321, renamed by the reporter 'Maginon BTH-16ANC': standard services and 1101 only) and Hama Spirit Calm (#322: standard services only).",
+      "reported": "issues #207 #220 #233 #236 #257 #261 #266 #267; issues #310 #313 #314 #318 #321 #322; issues #348 (1Hora AUT216), #361 (MINISO-M1), #376 (Kaidi KNC4231), #382 (M41), #384 (Twins 955)"
+    },
+    {
+      "id": "soundcore-speakers-held-back",
+      "brand": "soundcore",
+      "what": "Soundcore Boom 2 (A3138) and Soundcore 3 (A3117): speakers; the Boom 2 reply is saved (data/soundcore/reports/A3138_unknown.txt); speakers are held back (owner, 2026-10-30). Registry: soundcore-speakers-boom-2-soundcore-3.",
+      "reported": "issues #218 #223"
+    },
+    {
+      "id": "ios-ipa",
+      "brand": "all",
+      "what": "An iOS (.ipa) version for sideloading users; the owner has no Apple device to test on (his reply of 2026-12-04); the user has an iPhone 15 Pro Max and a paid certificate.",
+      "reported": "issue #192"
+    },
+    {
+      "id": "tozo-earbuds",
+      "brand": "tozo",
+      "what": "TOZO earbuds (NC9 Pro, OpenWear, AeroSound6 Pro): not a brand PairFree has. A research package from TOZO 5.5.1 with replies recorded from an AeroSound6 Pro is open as pull request #300 (BLE advertisement markers WR/WOER, control service 00004d45-0000-1000-8000-00805f9b34fb).",
+      "reported": "issues #182 #191 #298; pull request #300; issue #386 (TOZO-A1, only the standard audio services, 2026-12-14)"
+    },
+    {
+      "id": "teufel-airy-tws",
+      "brand": "teufel",
+      "what": "Teufel AIRY TWS PRO and the Teufel Go app: not a brand PairFree has; a research package is open as pull request #193.",
+      "reported": "issue #148; pull request #193"
+    },
+    {
+      "id": "technics-eah-az100",
+      "brand": "technics",
+      "what": "Technics EAH-AZ100 and the Arclet app's features for Android: not a brand PairFree has. Technics Audio Connect 5.0.1 is in the Reference APKs folder (not read yet); the request to work with the Arclet developer is a question for the owner.",
+      "reported": "issue #290"
+    },
+    {
+      "id": "honor-choice-earbuds",
+      "brand": "honor",
+      "what": "HONOR CHOICE Earbuds X7 and X7 Pro: not recognised; probably another maker's product under Honor's Choice label (BES serial service on the X7), not in HUAWEI Audio Connect 2.0.7's product list. Registry: honor-choice-earbuds.",
+      "reported": "issues #277 #286; issue #367 (X7); the app for the X7 Pro is named in #286: HONOR AI Space 10.63.10.303; issue #387 (HONOR CHOICE Earbuds Clip, only the standard audio services, 2026-12-14); issue #385 (Earbuds X7i: the reporter says they work with HONOR AI Space, com.hihonor.magichome, 2026-12-16)"
+    },
+    {
+      "id": "noise-alt-buds-s",
+      "brand": "noise",
+      "what": "Noise ALT Buds(S): not a brand PairFree has; only the standard audio services.",
+      "reported": "issue #278"
+    },
+    {
+      "id": "tecno-buds-4",
+      "brand": "tecno",
+      "what": "TECNO Buds 4: not a brand PairFree has; only the standard audio services. TECNO Buds 4 Air (issue #330, 2026-12-10) lists only the standard audio services.",
+      "reported": "issue #271; issue #330"
+    },
+    {
+      "id": "small-brands-2026-12-03",
+      "brand": "all",
+      "what": "Tecsox TWS4 (#149), Kieslect Earbuds Open (#166), itel BudsAce New (#168), IMIKI MT2 (#194), SF-TWS-E067 (#196), UGREEN EchoBuds Plus WS222 (#197), G-TAB CLIP4 (#162), Mildstore T90 Pro (#302), A9 pro ANC (#284): not brands PairFree has; their reports hold no vendor service of a brand PairFree knows. IMIKI MT2 follow-up (#194, 2026-12-09, solixx144): classic only, class 0x0404, services SPP, A2DP, AVRCP and HFP; no BLE advert seen; Jieli's own demo app (RCSP over the SPP channel, frames FE DC BA) got no answer, only flow-control credits, so it is not JieLi RCSP over SPP at least in that state. The official app (IMIKI Buds 1.0.11, com.yc.imikibuds, a smartwatch app with Jieli and Realtek modules, 32-bit only) crashed on the reporter's phone; reading its APK (not in the reference folder) would show which stack the MT2 uses.",
+      "reported": "issues #149 #162 #166 #168 #194 #196 #197 #284 #302; issue #194 follow-up"
+    },
+    {
+      "id": "apple-try-anyway-unlisted-phones",
+      "brand": "apple",
+      "what": "AirPods on a phone whose Bluetooth stack is not on LibrePods' list (Android 15 and earlier, other makers): PairFree does not try the L2CAP channel and says it needs Android 17 (owner's choice, 2026-10-15). Two users on Android 14 and 15 (a Samsung A72 and a Xiaomi Mi 8 Pro on an AOSP build) ask for it, one saying the CAPod app works; CAPod's way of reading the AirPods has not been read, so that does not show the channel would open. An option to try anyway is for the owner to decide.",
+      "reported": "issues #281 #304; issue #372 (a pair named Breaking Air 3, listing Apple's service, on a HONOR phone with Android 16)"
+    },
+    {
+      "id": "soundcore-extra-low-eq-bands",
+      "brand": "soundcore",
+      "what": "Dedicated 30 Hz and 60 Hz bands on the Space 2 Pro's equalizer (the custom curve has eight bands from 100 Hz; the user may move each band's frequency, which the user reports to have no audible effect, registry soundcore-space-2-pro-low-eq-frequency).",
+      "reported": "issue #276"
+    },
+    {
+      "id": "haylou-n55",
+      "brand": "haylou",
+      "what": "Haylou N55 headphones (issue #319, 2026-12-09: Bluetooth name 'SyntexHyperSoft-MrFeast', the user says they are Haylou N55; lists the standard services, 1101 and df21fe2c-2515-4fdb-8886-f12c4d67927c, classic and LE): Haylou's app (Haylou Sound) not read.",
+      "reported": "issue #319; issue #347 (HAYLOU Flowbuds N55); discussion #118 (Haylou FlowBuds N55, again, 2026-12-14)"
+    },
+    {
+      "id": "russian-translation",
+      "brand": "all",
+      "what": "A Russian translation of the app (asked in issue #319, 2026-12-09). Translations arrive as a pull request from a translator (docs/TRANSLATING.md); Russian is not among the six languages the app has. Russian arrived as pull request #346 and is in PairFree 0.24.2.",
+      "reported": "issue #319"
+    },
+    {
+      "id": "ugreen-earbuds",
+      "brand": "ugreen",
+      "what": "UGREEN earbuds (issue #352 Studio Pro, issue #358 EchoBuds Magic): both list only the standard serial and headset services (classic, and LE), no vendor service. UGREEN's app not read.",
+      "reported": "issues #352 and #358"
+    },
+    {
+      "id": "fiitii-hifidots",
+      "brand": "fiitii",
+      "what": "FiiTii HiFiDots (issue #355, Bluetooth name 'HiFiDots'): lists the serial and headset services and four 0000eb04 to eb07-d102-11e1-9b23-00025b00a5a5 services (the d102-11e1 family is Qualcomm's). FiiTii's app not read.",
+      "reported": "issue #355"
+    },
+    {
+      "id": "creative-outlier-air-v3",
+      "brand": "creative",
+      "what": "Creative Outlier Air V3 (issue #357, Bluetooth name 'OutlierAirV3 (...)', classic only, service 9bb9aa1a-0e6e-47f6-ac48-cb86c575ec22). Creative's app (Creative app) not read.",
+      "reported": "issue #357"
+    },
+    {
+      "id": "belkin-soundform-rhythm",
+      "brand": "belkin",
+      "what": "Belkin SoundForm Rhythm ANC (issue #375, classic only, standard services). Belkin's app not read.",
+      "reported": "issue #375"
+    },
+    {
+      "id": "sony-wh-ch510",
+      "brand": "sony",
+      "what": "Sony WH-CH510 headphones (issue #375, comment of 2026-12-13; Bluetooth name 'WH-CH510', standard services only). Not in PairFree's Sony tables, and the Sound Connect 13.3.0 sources hold no CH510 (searched the string), so Sony's app probably does not control them. A Sony model Sound Connect does not list.",
+      "reported": "issue #375"
+    },
+    {
+      "id": "sennheiser-bluetooth-off",
+      "brand": "sennheiser",
+      "what": "A way to switch the Momentum 4's Bluetooth off for a while (privacy) without the physical switch. The vendor-app side (Control_SetPowerState) is the registry item sennheiser-set-power-state; a Bluetooth-off that survives is not in Smart Control as far as read.",
+      "reported": "issue #356"
+    },
+    {
+      "id": "portuguese-brazil-translation",
+      "brand": "all",
+      "what": "A Brazilian Portuguese (pt-rBR) translation of the app (asked in issue #380). Translations arrive as a pull request from a translator (docs/TRANSLATING.md).",
+      "reported": "issue #380"
+    },
+    {
+      "id": "jlab-go-sport-plus",
+      "brand": "all",
+      "what": "JLab earbuds (JLab GO Sport+; services: the standard audio ones and df21fe2c-2515-4fdb-8886-f12c4d67927c, which Airoha chips and JBL's earbuds list too): not a brand PairFree has; JLab's own app (JLab Audio) not read.",
+      "reported": "issue #399"
+    },
+    {
+      "id": "audeon-he-029a",
+      "brand": "all",
+      "what": "Audeon Earbuds (Bluetooth name HE-029A, only the standard audio services): not a brand PairFree has; the maker's app is not known.",
+      "reported": "issue #406"
+    },
+    {
+      "id": "earbuds-x7i-unnamed",
+      "brand": "all",
+      "what": "'Earbuds X7i' (name only; services: the standard audio ones with two 00000000-0000-1000-8000-00805f9b34fb entries, as on the HONOR CHOICE X7 and other BES-based earbuds; phone Infinix X6827): maker not known.",
+      "reported": "issue #385"
+    },
+    {
+      "id": "mono-sound-toggle",
+      "brand": "all",
+      "what": "A switch for mono sound that goes on with one earbud in and back to stereo with both: not a vendor app's setting. Android has its own mono audio setting in Accessibility; a switch driven by the earbuds' in-ear state would need a per-brand wear event.",
+      "reported": "issue #390; a second user in the thread (2026-12-17) wants it automatic, by one earbud in the case or both out, and working with the app closed"
+    },
+    {
+      "id": "linux-arm64-build",
+      "brand": "all",
+      "what": "A Linux build for aarch64 (Fedora Asahi): Kotlin/Native has no aarch64 host, so it needs cross compiling from an x86_64 CI job with an aarch64 sysroot and GTK 4, BlueZ, GIO and cairo headers; the reporter offers to test a workflow_dispatch build (issue #388). A diag binary would smoke test SDP and RFCOMM.",
+      "reported": "issue #388"
+    },
+    {
+      "id": "x08-unbranded",
+      "brand": "all",
+      "what": "'X08' (issue #409, PairFree 0.24.1, Galaxy S24 Ultra-class phone, Android 17): classic, only the standard audio services (1101, 110b, 110e, 111e); no maker or app named.",
+      "reported": "issue #409"
+    },
+    {
+      "id": "sleve-air-one-anc",
+      "brand": "all",
+      "what": "'Sleve Air One Anc' (issue #410, PairFree 0.24.2, Xiaomi, Android 15; the user writes Sleeve): classic, the standard audio services and fe010000-1234-5678-abcd-00805f9b34fb, which is JieLi's default custom serial service (registry jbl-tune-670nc-770nc-serial-route), so the chip is probably JieLi; maker and app not named.",
+      "reported": "issue #410"
+    },
+    {
+      "id": "lava-probuds-t12",
+      "brand": "all",
+      "what": "LAVA Probuds T12 (issue #414, vivo V2543, Android 16, PairFree 0.24.1): classic, the standard audio services and fe010000-1234-5678-abcd-00805f9b34fb (JieLi's default custom serial service); LAVA's app not named. Requested under LAVA in vendor-requests.",
+      "reported": "issue #414"
+    },
+    {
+      "id": "eppfun-dx08-pro",
+      "brand": "all",
+      "what": "Eppfun DX08 Pro (issue #418, motorola razr fold, Android 16, PairFree 0.24.1): classic and LE, the standard audio services, battery 180f and LE Audio's 1844, 184e and 184f; Eppfun's app not named.",
+      "reported": "issue #418"
+    },
+    {
+      "id": "kz-sora",
+      "brand": "kz",
+      "what": "KZ Sora (issue #426, nubia NX733J, Android 16, PairFree 0.24.2): classic, only the standard audio services. KZ Audio 1.0.8 bundles only the Carol and Carol Pro (registry kz-model-binding-and-transport), so the Sora's app is unknown; ask which app the user controls it with.",
+      "reported": "issue #426"
+    },
+    {
+      "id": "automation-on-connect-actions",
+      "brand": "all",
+      "what": "Events with actions (for example 'on connect, turn noise control off'; issue #415, JBL Wave Beam 2, where one earbud in use switches to ambient aware): not a vendor app's setting. PairFree has no automation rules; the home screen widget and notification buttons are manual.",
+      "reported": "issue #415 (again 2026-12-17: noise control off by default when the earbuds connect)"
+    },
+    {
+      "id": "gesture-profiles",
+      "brand": "all",
+      "what": "Saved profiles for the touch and gesture settings, switched with one tap (for example all gestures off while running in the rain, back later; issue #446). Not a vendor app's setting: PairFree has no stored sets of settings.",
+      "reported": "issue #446"
+    },
+    {
+      "id": "xiaomi-personal-spatial-measuring",
+      "brand": "xiaomi",
+      "what": "Measure your own personal spatial audio profile in PairFree (the guided sweep at three points, the earbuds' recordings, the profile sent back) instead of in Xiaomi's app. The switch and the profile's existence already work. Built only when someone asks (owner, 2026-12-20): see the registry item of the same name for the plan and what is already built.",
+      "reported": "owner decision, 2026-12-21"
+    },
+    {
+      "id": "baseus-encok-w3",
+      "brand": "baseus",
+      "what": "Baseus Encok W3: not in the Baseus app's catalogue (the Encok W04, W05 Lite, W11 and others are), and it lists only the standard audio services (A2DP source/sink, AVRCP, hands-free), so PairFree has no channel to talk to it. It needs the Baseus app's entry for it or a recording from the Baseus app.",
+      "reported": "issue #464, 2026-12-20"
+    },
+    {
+      "id": "sendem-g400-tws",
+      "brand": "all",
+      "what": "Sendem G400-TWS (Bluetooth name 'G400'; the reporter thinks the chip is a Jieli 'Jerry6973D4', not confirmed): lists only the standard audio services (110b, 110e, 111e), so there is no maker's app named and no channel to open. Wanted: touch controls, battery, equalizer.",
+      "reported": "issue #494, 2026-12-23"
+    },
+    {
+      "id": "rose-ceramics-mk2",
+      "brand": "all",
+      "what": "ROSE (Roseselsea) Ceramics MK2, app RoseLink (config names ceramics_mk2_5736 / ceramics_mk2_8912f): service 0cf12d31-fac3-4553-bd80-d6832e7b3931 over RFCOMM with its own framing (FF SEQ LEN BODY CS AA from the host, DD ... CS AA back), firmware 1.6.0; the reporter gives real frames from an HCI capture of RoseLink and links an open-source project (AkiraLyu/ceramics-mk2-ctl, licence not checked, not read). The RoseLink app itself is not among the reference APKs, so nothing is built; the vendor's app has to be read first.",
+      "reported": "issue #490, 2026-12-23"
+    },
+    {
+      "id": "harman-kardon-aura-studio-4",
+      "brand": "all",
+      "what": "Harman Kardon Aura Studio 4 (a speaker; services 110b and 110e only): not earbuds, and speakers are held back; the vendor's app is not among the reference APKs.",
+      "reported": "issue/discussion #487, 2026-12-23"
+    },
+    {
+      "id": "lenovo-gm2-pro",
+      "brand": "all",
+      "what": "Lenovo thinkplus GM2 Pro (Bluetooth name in Chinese, thinkplus-GM2 pro; lists 1101 and the standard audio services): no vendor service shows and the maker's app is not named.",
+      "reported": "issue #486, 2026-12-23; other Lenovo requests #449 #461"
+    },
+    {
+      "id": "honor-earbuds-a-a-pro",
+      "brand": "huawei",
+      "what": "HONOR Earbuds A and A Pro (PAK-B10): not listed; see the registry item honor-earbuds-a-a-pro-not-listed.",
+      "reported": "discussion #485 and issue #496, 2026-12-23"
+    },
+    {
+      "id": "walkers-device-art",
+      "brand": "walkers",
+      "what": "Drawings of the Walker's muffs and earbuds: the screens show the generic drawings until they are traced from product pictures.",
+      "reported": "integration of the brand (2026-12-24)"
+    },
+    {
+      "id": "soaiy-sr300",
+      "brand": "soaiy",
+      "what": "Support for the SOAIY SR300 (not a brand PairFree has).",
+      "reported": "issue #484"
+    },
+    {
+      "id": "audionic-trance-airbud-815",
+      "brand": "audionic",
+      "what": "Support for the Audionic Trance Airbud 815.",
+      "reported": "issue #471"
+    },
+    {
+      "id": "c6-unbranded",
+      "brand": "unbranded",
+      "what": "Support for unbranded C6 earbuds.",
+      "reported": "issue #480"
+    },
+    {
+      "id": "pixel-buds-2017",
+      "brand": "pixel",
+      "what": "The 2017 Pixel Buds: no app that manages them has been found.",
+      "reported": "issue #379"
+    },
+    {
+      "id": "genki-waveform",
+      "brand": "genki",
+      "what": "Support for the Genki Waveform.",
+      "reported": "issue #444"
+    },
+    {
+      "id": "stop-taking-over-on-reconnect",
+      "brand": "app",
+      "what": "An option to stop PairFree taking the headphones back when they reconnect.",
+      "reported": "issue #444"
+    },
+    {
+      "id": "epos-device-art",
+      "brand": "epos",
+      "what": "Drawings of the EPOS headsets and earbuds: the screens show the generic drawings until they are traced from product pictures.",
+      "reported": "integration of the brand (2026-12-24)"
+    },
+    {
+      "id": "boat-speakers",
+      "brand": "boat",
+      "what": "boAt Stone and Aavante speakers and soundbars in boAt Hearables: held with every brand's speakers.",
+      "reported": "boAt integration, 2026-12-24"
     }
   ]
 }

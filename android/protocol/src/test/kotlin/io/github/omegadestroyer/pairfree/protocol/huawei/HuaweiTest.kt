@@ -91,7 +91,7 @@ class HuaweiTest {
     }
 
     @Test fun walrusHoldUsesOnlyTheRightSlotAndItsAdvertisedMask() {
-        val walrus = talk("HONOR Magic Earbuds")
+        val walrus = talk("FreeBuds 3i")
         assertNull(walrus.change(SettingChange.Choice("hw_hold", "hw_off_anc")))
         walrus.receive(huaweiPacket(0x2b17, listOf(HuaweiTlv(1, byteArrayOf(3)), HuaweiTlv(2, byteArrayOf(3)),
             HuaweiTlv(3, byteArrayOf(3, 5, -1)))))
@@ -236,6 +236,12 @@ class HuaweiTest {
         assertEquals("1.0.2.42", glasses.state.firmware?.version)
         val line = glasses.reportLines.single { it.startsWith("0107:") }
         assertTrue("09=" in line && "393837363534" !in line, "an unrequested field's bytes stay out of the report: $line")
+    }
+
+    @Test fun firmwareAcceptsHarmonyOsPrefix() {
+        val glasses = talk("HUAWEI Eyewear 2")
+        glasses.receive(huaweiPacket(0x0107, listOf(HuaweiTlv(7, "HarmonyOS 5.0.0.178(F001H003C90)".encodeToByteArray()))))
+        assertEquals("5.0.0.178", glasses.state.firmware?.version)
     }
 
     /** data/huawei/test_vectors.json: every frame there is rebuilt byte for byte. */

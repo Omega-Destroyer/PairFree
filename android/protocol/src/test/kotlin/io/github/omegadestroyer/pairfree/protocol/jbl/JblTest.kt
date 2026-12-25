@@ -240,6 +240,50 @@ class JblTest {
         assertEquals(0, JblAdvert.score(advert(0x210C, 0, crc), m, mac, "Pixel 9"))
     }
 
+    @Test
+    fun anAdvertOfASiblingEntryOfTheSameNameIsTheModelsToo() {
+        // Issues #325 and #395: the Tune 520BT is two entries (20B3 and 20F7) with one name; the paired device's name finds the first, and a scan that took its product id alone
+        // saw "0 adverts with this model's product id" for a unit whose id is the second.
+        val first = model("JBL Tune 520BT")
+        assertEquals(listOf(0x20B3), first.pids)
+        val mac = "12:34:56:78:9A:BC"
+        val crc = JblAdvert.crc16(JblAdvert.macBytes(mac)!!)
+        fun advert(pid: Int) = byteArrayOf(pid.toByte(), (pid shr 8).toByte(), 1, 0, 0, 0, 0, crc.toByte(), (crc shr 8).toByte(), 0)
+        assertEquals(2, JblAdvert.score(advert(0x20F7), first, mac, null))
+        assertEquals(2, JblAdvert.score(advert(0x20B3), first, mac, null))
+        assertTrue(JblAdvert.isModel(advert(0x20F7), first))
+        assertFalse(JblAdvert.isModel(advert(0x210E), first))
+        assertEquals(0, JblAdvert.score(advert(0x210E), first, mac, null))
+        // Every pair of entries that share a name.
+        assertEquals(setOf("JBL Tune 520BT", "JBL Tune 530BT", "JBL Endurance Peak 3"), JblModels.ALL.groupBy { it.name }.filterValues { it.size > 1 }.keys)
+    }
+
+    @Test
+    fun anAdvertMatchedOnlyByThePhonesNameEndsTheScanAtOnce() {
+        // Issue #327 (Wave Buds 2, 0.23.1): the scan ran its full 10 s (+10018..+20039) only because the advert carried no classic address CRC.
+        // JBL's app takes the first advert whose product id is the model's and whose CRC matches, the phone's name CRC included (qi.n.I).
+        val wave = model("JBL Wave Buds 2")
+        val classic = "AA:BB:CC:DD:EE:FF"
+        val phone = "Xiaomi 2602EPTC0G"
+        val crc = JblAdvert.crc16(phone.encodeToByteArray())
+        fun classicAdvert(pid: Int, source1: Int) =
+            byteArrayOf(pid.toByte(), (pid shr 8).toByte(), 1, source1.toByte(), (source1 shr 8).toByte(), 0, 0, 0, 0, 0)
+        val scan = JblScan(wave, classic, phone)
+        assertTrue(scan.offer(classicAdvert(0x2100, crc), "11:22:33:44:55:66"), "the phone's name CRC ends the scan at the first advert")
+        assertEquals(1, scan.ours)
+        // An advert of another model, or one with neither CRC matching, does not end it; the model's product id is still counted.
+        val other = JblScan(wave, classic, phone)
+        assertFalse(other.offer(classicAdvert(0x210E, crc), "11:22:33:44:55:66"))
+        assertEquals(0, other.ours)
+        assertFalse(other.offer(classicAdvert(0x2100, 0), "11:22:33:44:55:66"))
+        assertEquals(1, other.ours)
+        assertEquals(2, other.seen)
+        // The Tune 520BT's other entry (20F7) with the phone's name CRC ends its scan too (issues #325, #395).
+        val tune = JblScan(model("JBL Tune 520BT"), classic, phone)
+        assertTrue(tune.offer(classicAdvert(0x20F7, crc), "11:22:33:44:55:66"))
+        assertEquals(1, tune.ours)
+    }
+
     /** A protocol 4 answer as JBL's app reads it: identifier, command, one packet, length, status 0, then [records]. */
     private fun p4Reply(command: Int, records: String): ByteArray {
         val payload = "0000$records".hexBytes()
@@ -447,7 +491,8 @@ class JblTest {
 
     @Test
     fun findMyBudsStartsBothEarbudsAndMutesEach() {
-        val s = JblSession(model("JBL Tune Flex 2"))
+        // TuneFlexControl sends command 36 through BesDeviceStatusControl.setFindMyBuds, one earbud per command.
+        val s = JblSession(model("JBL TUNE FLEX"))
         assertEquals(listOf(Setting.Action("find")), s.groups.single { it.key == "find" }.settings)
         assertEquals(listOf("aa360111", "aa360110"), s.change(SettingChange.Press("find"))!!.map { it.hex() })
         assertEquals(Setting.Toggle("find_mute_left", false), setting(s, "find_mute_left"))
@@ -465,10 +510,36 @@ class JblTest {
     }
 
     @Test
+    fun findMyBudsGoesAsFindMeStatusWhereTheControlClassSendsIt() {
+        // Issue #229: TuneBudsControl (and TuneFlex2Control, WaveControl, TourPro2Control...) send MessageID.FIND_ME_STATUS, which
+        // BesDeviceStatusControl and HmProtocol3DeviceStatusControl write with BeepingCmd: AA 23, 00 and both earbuds, then read with 01.
+        for (name in listOf("JBL TUNE BUDS", "JBL Tune Flex 2", "JBL WAVE BUDS", "JBL TOUR PRO 2", "JBL Live Beam 3")) {
+            assertTrue(model(name).findStatus, name)
+        }
+        for (name in listOf("JBL TUNE FLEX", "JBL TUNE230NC TWS", "JBL LIVE PRO 2 TWS", "JBL TOUR PRO+ TWS")) assertFalse(model(name).findStatus, name)
+        val s = JblSession(model("JBL TUNE BUDS"))
+        assertEquals(listOf("aa2303000101", "aa230101"), s.change(SettingChange.Press("find"))!!.map { it.hex() })
+        // LEFT_SILENT: the left stops, the right left as it is (FF).
+        assertEquals(listOf("aa23030000ff", "aa230101"), s.change(SettingChange.Toggle("find_mute_left", true))!!.map { it.hex() })
+        assertEquals(listOf("aa230300ff00", "aa230101"), s.change(SettingChange.Toggle("find_mute_right", true))!!.map { it.hex() })
+        assertEquals(listOf("aa23030001ff", "aa230101"), s.change(SettingChange.Toggle("find_mute_left", false))!!.map { it.hex() })
+        // The earbuds' answer (BeepingCmd.parse): 02, left, right.
+        s.receive(packet("aa2303020100"))
+        assertEquals(Setting.Toggle("find_mute_left", false), setting(s, "find_mute_left"))
+        assertEquals(Setting.Toggle("find_mute_right", true), setting(s, "find_mute_right"))
+        // Both silent: the search is over, as when the earbuds stop on their own.
+        s.receive(packet("aa2303020000"))
+        assertEquals(Setting.Action("find", false), setting(s, "find"))
+        assertNull(setting(s, "find_mute_left"))
+        assertEquals(listOf("aa2303000101", "aa230101"), s.change(SettingChange.Press("find"))!!.map { it.hex() })
+        assertEquals(listOf("aa2303000000", "aa230101"), s.change(SettingChange.Press("find"))!!.map { it.hex() })
+    }
+
+    @Test
     fun theTuneFlex3sOtherSettingsAreProtocol4Features() {
         val s = JblSession(model("JBL Tune Flex 3"))
-        val read = s.start()[1] as JblP4Packet
-        val ids = read.payload.toList().chunked(2).map { (it[0].toInt() and 0xFF) or ((it[1].toInt() and 0xFF) shl 8) }
+        val ids = s.start().filterIsInstance<JblP4Packet>().filter { it.command == JblP4.GET }
+            .flatMap { read -> read.payload.toList().chunked(2).map { (it[0].toInt() and 0xFF) or ((it[1].toInt() and 0xFF) shl 8) } }
         for (id in listOf(JblP4.FEATURE_SMART_SWITCH, JblP4.FEATURE_BALANCE, JblP4.FEATURE_SPATIAL_SCENE, JblP4.FEATURE_SMART_TALK, JblP4.FEATURE_SOUND_EFFECT)) {
             assertTrue(id in ids, id.toString())
         }
@@ -498,6 +569,63 @@ class JblTest {
             listOf(JblP4.FEATURE_SPATIAL_SCENE, JblP4.FEATURE_BALANCE, JblP4.FEATURE_SMART_TALK, JblP4.FEATURE_SMART_SWITCH).map { JblP4Packet.get(listOf(it)) },
             s.takeReadBacks(),
         )
+    }
+
+    @Test
+    fun protocol4FeaturesAreReadInSmallGroups() {
+        val s = JblSession(model("JBL Tour One M3"))
+        val reads = s.start().filterIsInstance<JblP4Packet>().filter { it.command == JblP4.GET }
+        assertTrue(reads.size > 1, "the features are read in groups")
+        assertTrue(reads.all { it.payload.size <= 20 }, "each group holds at most 10 features")
+        val first = reads.first().payload.toList().chunked(2).map { (lo, hi) -> (lo.toInt() and 0xFF) or ((hi.toInt() and 0xFF) shl 8) }
+        assertTrue(JblP4.FEATURE_PAIRING_STATUS !in first, "mode 1 does not ask the mode 2 pairing status")
+        assertTrue("p4.0004" in s.askedFeatures, "the report lists what was asked")
+    }
+
+    @Test
+    fun protocol4Mode2WaitsForPairingStatusBeforeReading() {
+        val s = JblSession(model("JBL Endurance Peak 4"))
+        val first = s.start().filterIsInstance<JblP4Packet>()
+        assertEquals(listOf(JblP4.SET, JblP4.GET), first.map { it.command })
+        assertEquals(listOf(JblP4.FEATURE_PAIRING_STATUS), first[1].payload.toList().chunked(2).map { (lo, hi) -> (lo.toInt() and 0xFF) or ((hi.toInt() and 0xFF) shl 8) })
+        // PairingStatus 1 opens the rest of the reads through the outbox.
+        s.receive(JblReader().feed(JblP4Packet(JblP4.NOTIFICATION, byteArrayOf(0, 0, 0x2e, 0, 1, 0, 1)).bytes()).single())
+        assertEquals(1, s.pairingStatus)
+        val opened = s.takeOutbox().filterIsInstance<JblP4Packet>().filter { it.command == JblP4.GET }
+        assertTrue(opened.isNotEmpty())
+        val firstIds = opened.first().payload.toList().chunked(2).map { (lo, hi) -> (lo.toInt() and 0xFF) or ((hi.toInt() and 0xFF) shl 8) }
+        for (id in listOf(JblP4.FEATURE_PRODUCT_ID, JblP4.FEATURE_FIRMWARE, JblP4.FEATURE_BATTERY_LEFT, JblP4.FEATURE_ANC)) {
+            assertTrue(id in firstIds, "the first group keeps the product, firmware, battery and noise ($id)")
+        }
+        assertTrue(JblP4.FEATURE_AMBIENT_SOUND_CONTROL !in firstIds, "the unsupported Ambient Sound Control stays out of the core group")
+        assertTrue(0x0F04 !in firstIds, "the UI4 gestures stay out of the core group")
+        assertTrue(JblP4.FEATURE_LE_AUDIO_UNICAST !in firstIds, "LE Audio stays out of the core group")
+        val allIds = opened.flatMap { it.payload.toList().chunked(2).map { (lo, hi) -> (lo.toInt() and 0xFF) or ((hi.toInt() and 0xFF) shl 8) } }
+        assertTrue(allIds.indexOf(0x0F04) > allIds.indexOf(JblP4.FEATURE_AUDIO_LIMITER), "the newer gesture page is read after the known settings")
+        // The fallback start has nothing left to send once the reply opened the reads.
+        assertTrue(s.start().isEmpty())
+    }
+
+    @Test
+    fun peak4FindsItsAdvertBeforeTryingTheClassicAddress() {
+        assertTrue(model("JBL Endurance Peak 4").scanFirst, "the classic address can take nine seconds to refuse the LE link")
+        assertFalse(model("JBL Tune Flex 2").scanFirst, "the Tune Flex 2 answers on the classic address")
+    }
+
+    @Test
+    fun protocol4PacketsAreSplitToTheLinkMtu() {
+        val talk = JblTalk(model("JBL Endurance Peak 4"), notifications = true, mtu = 23)
+        assertTrue(talk.start().none { it is JblP4Part }, "the first mode 2 start only asks the host type and PairingStatus")
+        val parts = talk.start().filterIsInstance<JblP4Part>()
+        assertTrue(parts.isNotEmpty(), "the 26-byte core read is split at mtu 23")
+        assertTrue(parts.all { it.bytes().size <= 20 }, "each part fits an ATT payload of mtu 23")
+        assertTrue(parts.all { it.count > 1 })
+        assertTrue(parts.filter { !it.last }.all { talk.replyMs(it) == 0L }, "only the last part waits for the answer")
+        assertTrue(parts.filter { it.last }.all { talk.replyMs(it) == 1000L })
+        val parser = JblP4Parser()
+        val joined = parts.flatMap { parser.feed(it.bytes()) }
+        val core = listOf(0x0004, 0x000C, 0x000D, 0x000E, 0x1F03, 0x0018, 0x0019, 0x001A, 0x0012)
+        assertTrue(joined.any { it.command == JblP4.GET && it.payload.contentEquals(JblP4Packet.get(core).payload) }, "the parts rejoin the core read")
     }
 
     @Test
@@ -570,6 +698,12 @@ class JblTest {
         val p4 = JblSession(model("JBL Live 780NC"))
         p4.receive(JblReader().feed(p4Reply(JblP4.GET, "2400010080")).single())
         assertEquals(JblP4Packet.set(JblP4.FEATURE_LOW_VOLUME_EQ to byteArrayOf(0x7F)), p4.change(SettingChange.Toggle("jbl_low_volume_eq", false))!!.single())
+    }
+
+    @Test
+    fun thePeak4ScansBeforeTryingTheClassicAddress() {
+        assertTrue(model("JBL Endurance Peak 4").scanFirst, "its classic address can take nine seconds to refuse the LE link")
+        assertFalse(model("JBL Tune Flex 2").scanFirst, "the Tune Flex 2 answers on the classic address")
     }
 
     private fun anc(name: String): Int = Command.ANC_MODE.labels.entries.first { it.value == name }.key

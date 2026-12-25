@@ -4,7 +4,6 @@ import io.github.omegadestroyer.pairfree.bluetooth.Paired
 import io.github.omegadestroyer.pairfree.brands.Brands
 import io.github.omegadestroyer.pairfree.protocol.Command
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
-import io.github.omegadestroyer.pairfree.protocol.Form
 import io.github.omegadestroyer.pairfree.protocol.Model
 import io.github.omegadestroyer.pairfree.protocol.blockedByLdac
 import io.github.omegadestroyer.pairfree.protocol.offers
@@ -12,10 +11,15 @@ import io.github.omegadestroyer.pairfree.shell.DesktopStrings
 import io.github.omegadestroyer.pairfree.shell.LabelWords
 import io.github.omegadestroyer.pairfree.shell.Side
 
+/** The prompt language and auto-shutdown codes, sorted once: their tables never change. */
+private val VOICE_LANGUAGE_CODES = Command.VOICE_LANGUAGE.labels.keys.sorted()
+private val AUTO_SHUTDOWN_CODES = Command.AUTO_SHUTDOWN.labels.keys.sorted()
+
 /** What the Device tab asks the app for. */
 internal class DeviceCallbacks(
     val set: (Command, IntArray) -> Unit,
     val confirm: (title: String, body: String, confirm: String, onConfirm: () -> Unit) -> Unit,
+    val notice: (title: String, body: String) -> Unit,
     val copyReport: () -> Unit,
     val factoryReset: () -> Unit,
     val openFit: () -> Unit,
@@ -58,15 +62,18 @@ internal class DeviceTab(
             connection.forEachIndexed { i, (command, title) ->
                 if (i > 0) out += Divider()
                 val blocked = state.blockedByLdac(command, model)
+                val explain = command in state.blocked
                 val on = state.switch(command) == true
                 val noteText = when {
-                    blocked -> s.text("needs_ldac_off")
+                    blocked || explain -> s.text("needs_ldac_off")
                     command == Command.LE_AUDIO -> s.text("le_audio_note")
                     command == Command.LDAC && on -> s.text("ldac_phone_note")
                     else -> null
                 }
                 val titleWidget = Column(listOfNotNull<Widget>(Label(s.text(title), color = if (blocked) theme.secondaryText else null), noteText?.let(::note)), 2f)
-                out += switchRow("conn_${command.name}", titleWidget, on, enabled = !blocked) { v -> call.set(command, intArrayOf(if (v) 1 else 0)) }
+                out += switchRow("conn_${command.name}", titleWidget, on, enabled = !blocked) { v ->
+                    if (v && explain) call.notice(s.text(title), s.text("needs_ldac_off")) else call.set(command, intArrayOf(if (v) 1 else 0))
+                }
             }
             if (model?.ldacOrMultipoint == true) out += note(s.text("ldac_or_multipoint"))
             parts += Panel(Column(out, 8f))
@@ -75,18 +82,16 @@ internal class DeviceTab(
         // Earbuds without a fit test of their own can still use the tone check (PairFree's version, for every brand). A test that needs a sound from the phone (QCY's) is left to
         // Android until the desktop plays it: without the sound the earbuds' result would mean nothing.
         val ownFit = state.hasFitTest && !state.fitSound
-        if (ownFit || model == null || model.form == Form.EARBUDS) {
-            parts += Panel(
-                Column(
-                    listOf(
-                        label(s.text("ear_tips")),
-                        note(s.text(if (ownFit) "fit_test_about" else "seal_check_about")),
-                        if (ownFit) Button(s.text("fit_test_open"), "fit_open") { call.openFit() } else Button(s.text("seal_check_open"), "seal_open") { call.openSeal() },
-                    ),
-                    8f,
+        parts += Panel(
+            Column(
+                listOf(
+                    label(s.text("ear_tips")),
+                    note(s.text(if (ownFit) "fit_test_about" else "seal_check_about")),
+                    if (ownFit) Button(s.text("fit_test_open"), "fit_open") { call.openFit() } else Button(s.text("seal_check_open"), "seal_open") { call.openSeal() },
                 ),
-            )
-        }
+                8f,
+            ),
+        )
 
         if (state.supports(Command.WATER_DRAIN)) {
             val draining = state.switch(Command.WATER_DRAIN) == true
@@ -128,14 +133,14 @@ internal class DeviceTab(
             }
             if (language != null) {
                 if (volume) out += Divider()
-                val codes = Command.VOICE_LANGUAGE.labels.keys.sorted()
+                val codes = VOICE_LANGUAGE_CODES
                 out += choiceRow(rowState, "prompt_language", Label(s.text("prompt_language")), words.languageName(language), codes.map(words::languageName), codes.indexOf(language).takeIf { it >= 0 }, theme, call.changed) {
                     call.set(Command.VOICE_LANGUAGE, intArrayOf(codes[it]))
                 }
             }
             if (shutdown != null) {
                 if (volume || language != null) out += Divider()
-                val codes = Command.AUTO_SHUTDOWN.labels.keys.sorted()
+                val codes = AUTO_SHUTDOWN_CODES
                 out += choiceRow(rowState, "auto_shutdown", Label(s.text("auto_shutdown")), words.shutdownName(shutdown), codes.map(words::shutdownName), codes.indexOf(shutdown).takeIf { it >= 0 }, theme, call.changed) {
                     call.set(Command.AUTO_SHUTDOWN, intArrayOf(codes[it]))
                 }

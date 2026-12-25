@@ -1,11 +1,11 @@
 ---
 layout: page
 title: "Open-source Dell Audio app alternative"
-description: "PairFree is a free, open-source Android and Windows app that controls Dell headsets, earbuds and speakerphone without the Dell Audio app: no account, no internet access."
+description: "PairFree is a free, open-source Android, Windows and Linux app that controls Dell headsets, earbuds and speakerphone without the Dell Audio app: no account, no internet access."
 permalink: /open-source-dell-app/
 ---
 
-PairFree is a free, open-source Android and Windows app that controls Dell headsets, earbuds and speakerphone without the Dell Audio app: no account, no internet access.
+PairFree is a free, open-source Android, Windows and Linux app that controls Dell headsets, earbuds and speakerphone without the Dell Audio app: no account, no internet access.
 
 PairFree does not need Dell Audio to run, but only one app can hold the control connection to the earbuds at a time, so close Dell Audio first.
 
@@ -18,15 +18,17 @@ Each model shows only the settings it has:
 - Wear detection, sidetone, microphone noise cancelling, busy light and automatic power off, as the device reports them.
 - The EB525's press controls and case, and a find sound on the models that have one.
 
-## On Windows too
+## On Windows and Linux too
 
 Almost none of these brands makes a Windows app, so on a PC their earbuds are plain Bluetooth audio. PairFree for Windows is one small portable program (no installer) with the same settings as the Android app, in a window made for a mouse and with a tray icon for the battery and quick switches. It needs Windows 10 (version 1809) or 11, 64-bit, with the earbuds paired in Windows' Bluetooth settings. Dell Audio is covered.
+
+PairFree for Linux is the same program, drawn with GTK 4 and a system-tray icon. It needs GTK 4 and BlueZ, with the earbuds paired in the system's Bluetooth settings. The few models it cannot open yet are listed in [docs/LINUX.md](https://github.com/Omega-Destroyer/PairFree/blob/main/docs/LINUX.md).
 
 <p><img src="https://omega-destroyer.github.io/PairFree/screenshots/android-home.png" width="250" alt="PairFree on Android: Home"> <img src="https://omega-destroyer.github.io/PairFree/screenshots/android-sound.png" width="250" alt="PairFree on Android: Sound"> <img src="https://omega-destroyer.github.io/PairFree/screenshots/windows-home.png" width="420" alt="PairFree on Windows: Home"></p>
 
 ## Dell Audio models
 
-PairFree knows 9 Dell Audio models. No model of this brand has been tried on real earbuds with PairFree yet; support comes from the brand's own app and reports.
+PairFree knows 9 Dell Audio models. Models that have been tried on real earbuds: EB525.
 
 Dell support is read from the Dell Audio app 1.2.0. It has not been tried with PairFree on any product yet.
 
@@ -40,7 +42,7 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <tr><td>WL3024</td><td>Dell Pro Wireless Headset</td><td>Battery, firmware, settings and EQ as reported</td><td>Awaiting hardware test</td></tr>
 <tr><td>WL5024</td><td>Dell Pro Plus Wireless ANC Headset</td><td>Battery, firmware, settings and EQ as reported, noise control</td><td>Awaiting hardware test</td></tr>
 <tr><td>WL7024</td><td>Dell Pro Premium Wireless ANC Headset</td><td>Battery, firmware, settings and EQ as reported, noise control</td><td>Awaiting hardware test</td></tr>
-<tr><td>EB525</td><td>Dell Pro 5 Earbuds</td><td>Battery, firmware, settings and EQ as reported, noise control, press controls</td><td>Awaiting hardware test</td></tr>
+<tr><td>EB525</td><td>Dell Pro 5 Earbuds</td><td>Battery, firmware, settings and EQ as reported, noise control, press controls</td><td>Hardware tested</td></tr>
 <tr><td>SL525</td><td>Dell Pro 5 Wireless Speakerphone</td><td>Battery, firmware, settings and EQ as reported</td><td>Awaiting hardware test</td></tr>
 <tr><td>WL327</td><td>Dell Pro 3 Wireless ANC Headset</td><td>Battery, firmware, settings and EQ as reported, noise control</td><td>Awaiting hardware test</td></tr>
 <tr><td>WL527</td><td>Dell Pro 5 Wireless ANC Headset</td><td>Battery, firmware, settings and EQ as reported, noise control</td><td>Awaiting hardware test</td></tr>
@@ -56,12 +58,12 @@ The same list is on [GitHub](https://github.com/Omega-Destroyer/PairFree/blob/ma
 - **No account and no internet.** The app has no internet permission, so it cannot go online.
 - **One app for several brands.** The same screens for every brand, instead of one app per pair of earbuds.
 - **Open source.** GPL-3.0; the protocol is documented in the repository with tests, so anyone can check what the app sends to the earbuds.
-- **Small and quick:** about 7 MB on Android and 22 MB on Windows, and reproducible: the published APK can be rebuilt from the source.
-- **On Windows as well as Android,** where most of these brands have no app at all.
+- **Small and quick:** about 8 MB on Android and 26 MB on Windows and Linux, and reproducible: the published APK can be rebuilt from the source.
+- **On Windows and Linux as well as Android,** where most of these brands have no app at all.
 
 ## Get PairFree
 
-On Android, PairFree is on [F-Droid](https://f-droid.org/packages/io.github.omegadestroyer.pairfree/) and on the [GitHub releases page](https://github.com/Omega-Destroyer/PairFree/releases/latest); it needs Android 12 or later. On Windows 10 or 11, download `PairFree.exe` from the same releases page and run it.
+On Android, PairFree is on [F-Droid](https://f-droid.org/packages/io.github.omegadestroyer.pairfree/) and on the [GitHub releases page](https://github.com/Omega-Destroyer/PairFree/releases/latest); it needs Android 12 or later. On Windows 10 or 11, download `PairFree.exe` from the same releases page and run it. On Linux, download `PairFree-<version>-linux-x86_64.tar.gz` from the releases page, unpack it and run `./install.sh` or `./PairFree`.
 
 ## Other brands
 
@@ -85,9 +87,20 @@ PairFree controls earbuds of other brands too:
 - [Skullcandy](https://omega-destroyer.github.io/PairFree/open-source-skullcandy-app/)
 - [Baseus](https://omega-destroyer.github.io/PairFree/open-source-baseus-app/)
 - [Fairphone](https://omega-destroyer.github.io/PairFree/open-source-fairbuds-app/)
-- [Technics](https://omega-destroyer.github.io/PairFree/open-source-technics-app/)
-- [Huawei and Honor](https://omega-destroyer.github.io/PairFree/open-source-huawei-app/)
-- [OnePlus and OPPO](https://omega-destroyer.github.io/PairFree/open-source-oneplus-app/)
+- [Moondrop](https://omega-destroyer.github.io/PairFree/open-source-moondrop-app/)
+- [Huawei](https://omega-destroyer.github.io/PairFree/open-source-huawei-app/)
+- [OnePlus, OPPO and realme](https://omega-destroyer.github.io/PairFree/open-source-oneplus-app/)
+- [Yandex](https://omega-destroyer.github.io/PairFree/open-source-yandex-app/)
+- [Beyerdynamic](https://omega-destroyer.github.io/PairFree/open-source-beyerdynamic-app/)
+- [Teufel](https://omega-destroyer.github.io/PairFree/open-source-teufel-app/)
+- [Motorola](https://omega-destroyer.github.io/PairFree/open-source-motorola-app/)
+- [KZ](https://omega-destroyer.github.io/PairFree/open-source-kz-app/)
+- [Xiaomi](https://omega-destroyer.github.io/PairFree/open-source-xiaomi-app/)
+- [TOZO](https://omega-destroyer.github.io/PairFree/open-source-tozo-app/)
+- [Walker's](https://omega-destroyer.github.io/PairFree/open-source-walkers-app/)
+- [EPOS](https://omega-destroyer.github.io/PairFree/open-source-epos-app/)
+- [HONOR](https://omega-destroyer.github.io/PairFree/open-source-honor-app/)
+- [boAt](https://omega-destroyer.github.io/PairFree/open-source-boat-app/)
 
 ---
 

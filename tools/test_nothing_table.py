@@ -31,7 +31,7 @@ class NothingTable(unittest.TestCase):
     def test_summary(self):
         s = gen.summary()
         self.assertEqual(len(self.data["devices"]), s["models"])
-        self.assertEqual(["Nothing Ear", "Nothing Ear (open)"], s["tested"], "from users' device reports (issues #41 and #91)")
+        self.assertEqual(["CMF Buds 2a", "CMF Buds Neo", "CMF Buds Pro 2", "Nothing Ear", "Nothing Ear (3) (B201)", "Nothing Ear (open)", "Nothing Headphone (1)", "Nothing Headphone (a)"], s["tested"], "from users' device reports (issues #41, #91, #97, #309, #255, #334, #335 and #341)")
 
     def test_rows(self):
         b184 = self.row("B184")
@@ -64,7 +64,7 @@ class NothingData(unittest.TestCase):
         # The Ear (1) alone sends no CRC.
         self.assertEqual(["B181"], [d["product_id"] for d in devices if not d["crc"]])
         repeated = {n for n in names if names.count(n) > 1}
-        self.assertEqual({"cmf buds pro 2"}, repeated, "the B172 and B187 share a name; the product id tells them apart")
+        self.assertEqual({"cmf buds pro 2", "nothing headphone (a)"}, repeated, "B172 and B187, and B186 and B198, share a name each; the product id tells them apart")
 
     def test_commands(self):
         data = load("commands.json")

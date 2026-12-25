@@ -31,7 +31,7 @@ class QcyTable(unittest.TestCase):
     def test_summary(self):
         s = gen.summary()
         self.assertEqual(len(self.data["devices"]), s["models"])
-        self.assertEqual(["QCY H3 Pro", "QCY MeloBuds Pro", "QCY T13 ANC2"], s["tested"], "users' device reports of 2026-11-11, 11-12 and 11-20 (issues #34, #35, #64)")
+        self.assertEqual(["QCY H3 Pro", "QCY MeloBuds N30", "QCY MeloBuds N65", "QCY MeloBuds Pro", "QCY T13 ANC2", "QCY T18"], s["tested"], "users' device reports of 2026-11-11, 11-12, 11-20, 12-02, 12-05 and 12-21 (issues #34, #35, #64, #125, #190, #476)")
 
     def test_rows(self):
         n70 = self.row("5D45")

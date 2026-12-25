@@ -22,6 +22,7 @@ import kotlinx.cinterop.toLong
 import kotlinx.io.buffered
 import kotlinx.io.files.Path
 import kotlinx.io.files.SystemFileSystem
+import kotlinx.io.readByteArray
 import kotlinx.io.readString
 import kotlinx.io.writeString
 import platform.windows.GetProcAddress
@@ -45,18 +46,18 @@ internal object FileDialogs {
     private fun wide(text: String): List<UShort> = text.map { it.code.toUShort() }
 
     /** Shows a dialog; returns the chosen path or null. */
-    private fun ask(owner: HWND?, save: Boolean, suggested: String): String? = memScoped {
+    private fun ask(owner: HWND?, save: Boolean, suggested: String, pattern: String = "*.json"): String? = memScoped {
         val fn = library?.let { GetProcAddress(it, if (save) "GetSaveFileNameW" else "GetOpenFileNameW") } ?: return@memScoped null
         val call = fn.reinterpret<CFunction<(COpaquePointer?) -> Int>>()
         val ofn = allocArray<ByteVar>(SIZE)
         val file = allocArray<UShortVar>(PATH_CHARS)
         for ((i, c) in wide(suggested).take(PATH_CHARS - 1).withIndex()) file[i] = c
         // "*.json" and "*.*": the pattern is the label, each text ends with a zero and the list with another.
-        val filterText = "*.json\u0000*.json\u0000*.*\u0000*.*\u0000\u0000"
+        val filterText = "$pattern\u0000$pattern\u0000*.*\u0000*.*\u0000\u0000"
         val filter = allocArray<UShortVar>(filterText.length + 1)
         for ((i, c) in wide(filterText).withIndex()) filter[i] = c
         val ext = allocArray<UShortVar>(5)
-        for ((i, c) in wide("json").withIndex()) ext[i] = c
+        for ((i, c) in wide(pattern.substringAfterLast('.').take(3)).withIndex()) ext[i] = c
         ofn.reinterpret<UIntVar>()[0] = SIZE.toUInt()
         ofn.reinterpret<LongVar>()[1] = (owner?.toLong() ?: 0L)
         ofn.reinterpret<LongVar>()[3] = filter.toLong()
@@ -74,6 +75,16 @@ internal object FileDialogs {
         val path = ask(owner, false, "") ?: return null
         return try {
             SystemFileSystem.source(Path(path)).buffered().use { it.readString() }
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    /** A binary file of the [pattern] kind (such as "*.mp3"): its name and bytes, or null. */
+    fun openBytes(owner: HWND?, pattern: String): Pair<String, ByteArray>? {
+        val path = ask(owner, false, "", pattern) ?: return null
+        return try {
+            path.substringAfterLast('\\').substringAfterLast('/') to SystemFileSystem.source(Path(path)).buffered().use { it.readByteArray() }
         } catch (_: Exception) {
             null
         }

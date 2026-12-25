@@ -4,7 +4,8 @@ Read-only probe for SoundPEATS earbuds (written for the H3).
 
 It opens the earbuds' Bluetooth serial (SPP / RFCOMM) channel, sends every
 known GET command from the PeatsAudio app, and prints what comes back.
-Nothing here changes a setting. Use --set only when you mean to.
+Nothing here changes a setting. Use --set only when you mean to; factory reset and
+reboot are refused unless --force is given as well.
 
 Pair the earbuds with the PC first, and close PeatsAudio on your phone so it
 is not holding the serial channel.
@@ -17,6 +18,7 @@ Usage
       python probe.py --mac AA:BB:CC:DD:EE:FF --channel 7
   Send one SET command (hex command, hex payload):
       python probe.py --mac ... --set 0311 02
+  Factory reset (0305) and reboot (0316) are refused unless you add --force.
 """
 import argparse
 import socket
@@ -73,6 +75,20 @@ GESTURES = {1: "tap L", 2: "tap R", 3: "double L", 4: "double R",
             5: "triple L", 6: "triple R", 7: "hold L", 8: "hold R"}
 ACTIONS = {0: "none", 1: "vol+", 2: "vol-", 3: "play/pause", 4: "game mode",
            5: "prev", 6: "next", 7: "ANC", 8: "assistant"}
+
+# Commands that must not be sent by a stray --set. They are marked "Dangerous"
+# in data/soundpeats/commands.json; --force is the explicit way past this.
+DANGEROUS_SETS = {
+    0x0305: "factory reset",
+    0x0316: "reboot",
+}
+
+
+def set_refusal(command, force=False):
+    """What --set would do to the earbuds, or None when it may be sent."""
+    if force:
+        return None
+    return DANGEROUS_SETS.get(command)
 
 
 def build(command, payload=b"", vendor=VENDOR_MAIN):
@@ -206,7 +222,23 @@ def main():
     ap.add_argument("--mac", help="earbud Bluetooth address")
     ap.add_argument("--channel", type=int, help="RFCOMM channel (found automatically if omitted)")
     ap.add_argument("--set", nargs=2, metavar=("CMD", "PAYLOAD"), help="send one SET, both in hex")
+    ap.add_argument("--force", action="store_true", help="send a dangerous SET (factory reset, reboot) too")
     a = ap.parse_args()
+
+    if a.set:
+        try:
+            cmd = int(a.set[0], 16)
+        except ValueError:
+            ap.error("--set CMD must be hex, e.g. 0311")
+        if not 0 <= cmd <= 0xFFFF:
+            ap.error("--set CMD must fit in two bytes, e.g. 0311")
+        try:
+            bytes.fromhex(a.set[1])
+        except ValueError:
+            ap.error("--set PAYLOAD must be hex, e.g. 02")
+        refusal = set_refusal(cmd, a.force)
+        if refusal:
+            ap.error(f"refusing {refusal} (0x{cmd:04X}); pass --force if you really mean it")
 
     if a.port:
         link = SerialLink(a.port)

@@ -114,7 +114,7 @@ MMI module replies have the LE module number before status.
 | `0901` module `0005` | Read ANC state. Module/status, filter, optional signed gain in hundredths of a dB, optional engine mode. |
 | `0901` module `0007` | Read transparency gain as signed LE16 hundredths of a dB. |
 | `0e06` | Set mode `00 0a filter mode [sync]`, disable `00 0b [sync]`, or set gain `00 0f gainLE16 [sync]`. |
-| `0e17` | Wind query `02`, reply `status 00 on`, write `00` or `01`. Environment query `03 02`, reply `status 03 on`, write `03 on`. |
+| `0e17` | Payload selector then state: wind `00`, environment `03`; state `00`/`01` writes, `02` queries. Wind query `00 02` (`AncStageGetWindDetectionStatus`, `w5.j` case 2, called from `m8.l0` case 36); a lone `02` is not a query and gets status `03` (issue #138 report). Write `00 on` (`AncStageSetWindDetectionStatus`). Environment query `03 02`, write `03 on` (`w5.i`). Response and unasked indication (`5d`, `u5.b.a`, notify module 302/303) payload: status, selector, state. As the SDK does, a query or indication counts only with status `00`; the response to a write means the state written when its status is `00`, else the state in its third byte. Up to 0.24.1 PairFree's own send filter dropped the wind write `00 01`, so the toggle could be switched off by the earbuds' indication but never on (issue #138). |
 | `2c01` | Ring `01 00 side` with 0 left, 1 right or 2 both. Stop `00 00 02`. `getFindMyBuds` is an SDK cache read. |
 
 The MMI paths are in `m8.l0`, stages `com.airoha.libmmi.stage.b` through `f` and `k`, `f8.c`, `u5.b`, `w5.i`/`j`
@@ -141,6 +141,10 @@ PairFree follows this framing, limiting each write to the smaller of 512 and the
 waits for the RACE reply after all chunks have been sent. It closes the GATT stream if a write fails during
 this sequence so that a later command cannot follow an incomplete RACE frame. This path also handles long
 peer relay packets. Incoming RACE bytes are reassembled from the encoded length across notifications.
+
+## Command ids and the gap audit
+
+`data/fairbuds/commands.json` lists the command ids of the three tables above by family (`qxw`, `gaia`, `race`). `GapAuditTest` checks that each family's session file writes each id or that `data/unused_ids.json` explains it: `24` (factory reset) and `2D` (rename) of the original Fairbuds' firmware are never sent.
 
 ## What the firmware handles beyond the app
 

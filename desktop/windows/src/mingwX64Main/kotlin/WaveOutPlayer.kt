@@ -1,4 +1,4 @@
-@file:OptIn(kotlinx.cinterop.ExperimentalForeignApi::class, DelicateCoroutinesApi::class)
+@file:OptIn(kotlinx.cinterop.ExperimentalForeignApi::class)
 
 package io.github.omegadestroyer.pairfree.windows
 
@@ -14,9 +14,7 @@ import kotlinx.cinterop.reinterpret
 import kotlinx.cinterop.set
 import kotlinx.cinterop.sizeOf
 import kotlinx.cinterop.value
-import kotlinx.coroutines.DelicateCoroutinesApi
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import platform.windows.*
@@ -30,7 +28,10 @@ import kotlin.math.sin
  * relative to full scale, so the tests mean what they say only at the volume the user has set (the screens say so).
  * [runOnUi] runs a function on the window's thread, where the screens keep their state.
  */
-class WaveOutPlayer(private val runOnUi: (() -> Unit) -> Unit) : TonePlayer {
+class WaveOutPlayer(
+    private val scope: CoroutineScope,
+    private val runOnUi: (() -> Unit) -> Unit,
+) : TonePlayer {
     private var device: HWAVEOUT? = null
     private var header: CPointer<WAVEHDR>? = null
     private var data: CPointer<ByteVar>? = null
@@ -110,7 +111,7 @@ class WaveOutPlayer(private val runOnUi: (() -> Unit) -> Unit) : TonePlayer {
         waveOutWrite(out.value, hdr.ptr, sizeOf<WAVEHDR>().convert())
         if (!loop) {
             // The buffer reports itself done when it has played out; the poll lives as long as this play does.
-            GlobalScope.launch(Dispatchers.Default) {
+            scope.launch {
                 while (generation == mine && (hdr.dwFlags.toInt() and WHDR_DONE) == 0) delay(40)
                 if (generation == mine) runOnUi { if (generation == mine) onEnd() }
             }

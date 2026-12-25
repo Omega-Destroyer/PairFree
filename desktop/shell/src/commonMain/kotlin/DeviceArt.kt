@@ -27,8 +27,13 @@ class ArtDrawing(val width: Float, val height: Float, val paths: List<ArtPath>) 
     companion object {
         private val ROLES = mapOf('B' to ArtRole.BACKGROUND, 'P' to ArtRole.PANEL, 'R' to ArtRole.RAISED, 'H' to ArtRole.HAIRLINE, 'I' to ArtRole.INK, 'G' to ArtRole.GUIDE, 'A' to ArtRole.ACCENT)
 
+        /** Drawings already parsed: the Home and Controls screens ask for the same one on every frame. */
+        private val parsed = HashMap<String, ArtDrawing>()
+
         /** The drawing called [name] (`device_h3_bud`), or null for a name no drawing has. */
-        fun of(name: String): ArtDrawing? = DeviceArtTables.drawings[name]?.let(::parse)
+        fun of(name: String): ArtDrawing? = DeviceArtTables.drawings[name]?.let { text ->
+            parsed.getOrPut(name) { parse(text) }
+        }
 
         internal fun parse(text: String): ArtDrawing {
             val lines = text.lines()

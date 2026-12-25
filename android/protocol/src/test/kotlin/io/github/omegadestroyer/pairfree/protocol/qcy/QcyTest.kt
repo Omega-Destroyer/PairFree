@@ -132,7 +132,7 @@ class QcyTest {
         val reads = start.map { GattEnvelope.out(it)!! }.filter { it.operation == GattEnvelope.READ }.map { it.short }
         assertEquals(listOf(QcyWire.VERSION_SHORT, QcyWire.BATTERY_SHORT, QcyWire.SETTINGS_SHORT, QcyWire.KEYS_SHORT, QcyWire.EQ_SHORT), reads)
         val asked = start.map { GattEnvelope.out(it)!! }.filter { it.operation == GattEnvelope.WRITE }.map { QcyPacket.parse(it.value).single().u8(0) }
-        assertEquals(listOf(QcyItem.TONE_VOLUME, QcyItem.ANC_SETTING, QcyItem.GAME_MODE, QcyItem.WIND_DETECTION, QcyItem.SLEEP_MODE, QcyItem.LDAC, QcyItem.MULTIPOINT, QcyItem.BALANCE, QcyItem.POWER_MANAGER, QcyItem.MULTI_EQ_2, QcyItem.MAX_EQ_COUNT), asked)
+        assertEquals(listOf(QcyItem.TONE_VOLUME, QcyItem.ANC_SETTING, QcyItem.GAME_MODE, QcyItem.WIND_DETECTION, QcyItem.SLEEP_MODE, QcyItem.LDAC, QcyItem.MULTIPOINT, QcyItem.BALANCE, QcyItem.POWER_MANAGER, QcyItem.DISCONNECT_POWER, QcyItem.MULTI_EQ_2, QcyItem.MAX_EQ_COUNT), asked)
         val s = n70()
         assertTrue(start.all(s::allowed))
         assertFalse(s.allowed(GattEnvelope.write(QcyWire.COMMAND_SHORT, QcyPacket.of(QcyItem.FACTORY_RESET))))
@@ -231,8 +231,218 @@ class QcyTest {
         assertEquals(listOf("none", "play_pause", "previous", "next", "voice_assistant", "volume_up", "volume_down", "game_mode"), double.options)
         val write = GattEnvelope.out(s.change(SettingChange.Choice("touch_double_left", "previous"))!!.single())!!
         assertEquals(QcyWire.KEYS_SHORT, write.short)
-        assertEquals("0101020103020402050406040905" + "0a06", hex(write.value))
+        // Only the key and its action, as QCY's app writes a button (ControlerPanl's cmdBytes, QCYConnectManager.setKeyFunction; issue #125).
+        assertEquals("0302", hex(write.value))
+        assertEquals("previous", (s.groups.first { it.key == "touch_left" }.settings.first { it.key == "touch_double_left" } as Setting.Choice).value)
         assertNotNull(s.groups.firstOrNull { it.key == "touch_right" })
+    }
+
+    @Test
+    fun aT18TouchWriteIsTheOneKeyChanged() {
+        // Issue #125: the T18 (1.0.98) kept its old triple tap and hold while PairFree wrote the whole table; QCY's app writes the event id and the action alone.
+        val s = QcySession(QcyModels.of(0x4A11))
+        s.receive(GattEnvelope.received(QcyWire.KEYS_SHORT, "0100020103030403050206020700080009020a03".hexBytes()))
+        assertEquals("0603", hex(GattEnvelope.out(s.change(SettingChange.Choice("touch_triple_right", "next"))!!.single())!!.value))
+        assertEquals("0a01", hex(GattEnvelope.out(s.change(SettingChange.Choice("touch_hold_right", "play_pause"))!!.single())!!.value))
+    }
+
+    @Test
+    fun theN65WritesItsPanelsOffBytesAndKeepsLdacAndTwoDevicesApart() {
+        // Issue #190 and the N65's panel (vendor id 32891): its switches' off bytes are 00 (270100, 230100, 240100), and its LDAC note says LDAC turns
+        // multi-device connection off; the user found the reverse too.
+        val s = QcySession(QcyModels.of(32891))
+        s.receive(settings("ff0c" + "270101" + "230101" + "240100"))
+        assertEquals("ff03270100", packet(s.change(SettingChange.Toggle("dynamic_eq", false))))
+        assertEquals("ff03240101", packet(s.set(Command.MULTIPOINT, 1)))
+        assertEquals(false, (s.state.values[Command.LDAC] as Value.Switch).on, "the earbuds turn LDAC off")
+        assertTrue(s.takeReadBacks().map { hex(GattEnvelope.out(it)!!.value) }.containsAll(listOf("ff03fe0124", "ff03fe0123")))
+        assertEquals("ff03230101", packet(s.set(Command.LDAC, 1)))
+        assertEquals(false, (s.state.values[Command.MULTIPOINT] as Value.Switch).on)
+        assertEquals("ff03230100", packet(s.set(Command.LDAC, 0)))
+    }
+
+    // The vectors of the next tests are those of grosserknallkopf's pull request #359 (issue #190), read on a MeloBuds N65 with the app he names, unless a
+    // comment says PairFree's own: the saved capture in data/qcy/reports predates these rows, so no capture of ours holds them.
+    @Test
+    fun theN65sNewerRowsHeadAiSpatialGameSleepAndDisconnectPower() {
+        val s = QcySession(QcyModels.of(32891))
+        val ai = "5606010001030101"
+        val matrix = "562d" + "0100010102" + "0101010102" + "0102010202" + "0200010101" + "0201010102" + "0202010402" + "0300010400" + "0301010400" + "0302010402"
+        for (packet in listOf("ff03500101", "ff0a51080101020203000400", "ff0854" + ai.substring(2), "ff035b0101", "ff044a020000", "ff03100102", "ff041f020500")) {
+            s.receive(settings(packet))
+        }
+        s.receive(settings("ff2f" + matrix))
+        assertEquals(Setting.Toggle("qcy_head_control", true), setting(s, "qcy_head_control"))
+        assertEquals("accept", (setting(s, "qcy_head_nod") as Setting.Choice).value)
+        assertEquals("reject", (setting(s, "qcy_head_shake") as Setting.Choice).value)
+        assertEquals(Setting.Toggle("qcy_ai_anc", true), setting(s, "qcy_ai_anc"))
+        assertEquals("anc_noisy_3", (setting(s, "qcy_ai_2_1") as Setting.Choice).value)
+        assertEquals("anc_anti_wind_3", (setting(s, "qcy_ai_2_2") as Setting.Choice).value)
+        val aiOptions = (setting(s, "qcy_ai_1_0") as Setting.Choice).options
+        assertTrue(aiOptions.contains("transparency_4"))
+        assertFalse(aiOptions.contains("transparency_5"), "the N65 takes four transparency levels, not six")
+        assertFalse(aiOptions.contains("adaptive"), "QCY's AI matrix has no adaptive target")
+        assertEquals("off", (setting(s, "qcy_spatial") as Setting.Choice).value)
+        // The game mode is the Home tab's quick switch; only the effects are a row.
+        assertNull(setting(s, "qcy_game_mode"))
+        assertEquals(Setting.Toggle("qcy_game_effects", false), setting(s, "qcy_game_effects"))
+        assertEquals(false, (s.state.values[Command.GAME_MODE] as Value.Switch).on)
+        // Item 10 stays the older sleep mode on this model: QCY's panel calls it "Sleeping Mode" (01 on, 02 off), and 02 is off.
+        assertEquals(Setting.Toggle("sleep_mode", false), setting(s, "sleep_mode"))
+        assertNull(setting(s, "qcy_touch_controls"))
+        assertEquals("5", (setting(s, "qcy_disconnect_power") as Setting.Choice).value)
+
+        assertEquals("ff03500100", packet(s.change(SettingChange.Toggle("qcy_head_control", false))))
+        assertEquals("ff0451020102", packet(s.change(SettingChange.Choice("qcy_head_nod", "reject"))))
+        assertEquals("ff085406040000000001", packet(s.change(SettingChange.Toggle("qcy_ai_anc", false))))
+        assertEquals("ff0756050201010301", packet(s.change(SettingChange.Choice("qcy_ai_2_1", "anc_indoor_2"))))
+        assertEquals("ff0756050202010400", packet(s.change(SettingChange.Choice("qcy_ai_2_2", "anc_anti_wind_1"))))
+        assertEquals("ff0756050100030106", packet(s.change(SettingChange.Choice("qcy_ai_1_0", "transparency_4"))))
+        assertEquals("ff035b0102", packet(s.change(SettingChange.Choice("qcy_spatial", "fixed"))))
+        assertEquals("ff044a020100", packet(s.set(Command.GAME_MODE, 1)))
+        assertEquals("ff044a020101", packet(s.change(SettingChange.Toggle("qcy_game_effects", true))))
+        assertEquals("ff03100101", packet(s.change(SettingChange.Toggle("sleep_mode", true))))
+        assertEquals("ff03100102", packet(s.change(SettingChange.Toggle("sleep_mode", false))))
+        assertEquals("ff041f021e00", packet(s.change(SettingChange.Choice("qcy_disconnect_power", "30"))))
+    }
+
+    @Test
+    fun aTransparencyCellIsReadFromTheLowByteOfTheModelsFirstLevel() {
+        // PairFree's own vectors (review of #359): the N65's item 17 range starts at 0x030103, so a cell holding value 5 is level 3 and value 3 is level 1,
+        // and writing level 3 puts the value 5 back. Before, the packed `from` was subtracted and every transparency cell read as level 1.
+        val s = QcySession(QcyModels.of(32891))
+        s.receive(settings("ff2f562d" + "0100030105" + "0101030103" + "0102030106" + "0200010101" + "0201010102" + "0202010402" + "0300010400" + "0301010400" + "0302010402"))
+        assertEquals("transparency_3", (setting(s, "qcy_ai_1_0") as Setting.Choice).value)
+        assertEquals("transparency_1", (setting(s, "qcy_ai_1_1") as Setting.Choice).value)
+        assertEquals("transparency_4", (setting(s, "qcy_ai_1_2") as Setting.Choice).value)
+        assertEquals("ff0756050100030105", packet(s.change(SettingChange.Choice("qcy_ai_1_0", "transparency_3"))))
+        assertEquals("ff0756050101030103", packet(s.change(SettingChange.Choice("qcy_ai_1_1", "transparency_1"))))
+    }
+
+    @Test
+    fun theOtherN65SMatrixStartsWhereItsPanelDoes() {
+        // The 807E has not been tried on earbuds: its transparency range is its panel's (030100 to 030106), and the panel's AI row starts at level 1 and ends at 6.
+        val s = QcySession(QcyModels.of(32894))
+        s.receive(settings("ff2f562d" + "0100030104" + "0101010102" + "0102010202" + "0200010101" + "0201010102" + "0202010402" + "0300010400" + "0301010400" + "0302010402"))
+        val options = (setting(s, "qcy_ai_1_0") as Setting.Choice).options
+        assertTrue(options.contains("transparency_6"))
+        assertFalse(options.contains("transparency_7"))
+        assertEquals("transparency_4", (setting(s, "qcy_ai_1_0") as Setting.Choice).value)
+        assertEquals("ff0756050100030101", packet(s.change(SettingChange.Choice("qcy_ai_1_0", "transparency_1"))))
+    }
+
+    @Test
+    fun theNewerRowsAreAskedOnlyOnTheModelsWhosePanelListsThem() {
+        fun asked(session: QcySession) = session.start().map { GattEnvelope.out(it)!! }.filter { it.operation == GattEnvelope.WRITE }.map { QcyPacket.parse(it.value).single().u8(0) }
+        val newer = listOf(QcyItem.HEAD_ACTION, QcyItem.SENSOR_CONFIG, QcyItem.AI_ANC, QcyItem.AI_ANC_DEFAULT, QcyItem.AI_ANC_CONFIG, QcyItem.SPACE_AUDIO_MODE, QcyItem.GAME_CONFIG, QcyItem.DISCONNECT_POWER, QcyItem.PHONE_INFO, QcyItem.PHONE_STATUS, QcyItem.MULTI_PAIR)
+        // The T7 (19858): its panel has none of the newer rows. The N70's has "Disconnect and power off", so it is asked for item 1F and nothing else of them.
+        val older = asked(QcySession(QcyModels.of(19858)))
+        assertTrue(newer.none { it in older }, "an older model is not asked for rows its panel lacks: $older")
+        val n70 = asked(n70())
+        assertTrue(QcyItem.DISCONNECT_POWER in n70 && (newer - QcyItem.DISCONNECT_POWER).none { it in n70 }, n70.toString())
+        val n65 = asked(QcySession(QcyModels.of(32891)))
+        assertTrue(n65.containsAll(newer), "the N65's panel has them all: $n65")
+        val unknown = asked(QcySession(null))
+        assertTrue(unknown.containsAll(newer), "a model PairFree does not know is asked for everything: $unknown")
+        // The item 1F row is only on a model whose panel lists it (61 models); another model's answer to it shows nothing.
+        val without = QcySession(QcyModels.of(19858))
+        without.receive(settings("ff041f020500"))
+        assertNull(setting(without, "qcy_disconnect_power"))
+    }
+
+    @Test
+    fun thePhoneListAndPairingModeShowOnlyOnceTheEarbudsAnswer() {
+        // The 4D vector is the contributor's. The pairing button waits for an answer to item 66 or 4D, and names with a comma or called "none" stay as they are.
+        val s = QcySession(QcyModels.of(32891))
+        assertNull(setting(s, "qcy_pair"))
+        assertNull(s.change(SettingChange.Press("qcy_pair")))
+        s.receive(settings("ff0e4d0c010a02c4aa21edb03c414243"))
+        assertEquals("ABC", (setting(s, "qcy_phones_connected") as Setting.Information).value)
+        assertEquals(Setting.Action("qcy_pair", false), setting(s, "qcy_pair"))
+        assertEquals("ff03660101", packet(s.change(SettingChange.Press("qcy_pair"))))
+        assertEquals(Setting.Action("qcy_pair", true), setting(s, "qcy_pair"))
+        assertEquals("ff03660100", packet(s.change(SettingChange.Press("qcy_pair"))))
+
+        // Two phones, one called "none" and one "Ann, Bob's": the lines show the names whole.
+        val names = QcySession(QcyModels.of(32891))
+        val none = "6e6f6e65"
+        val comma = "416e6e2c20426f622773"
+        fun entry(status: String, mac: String, name: String) = "%02x".format(7 + name.length / 2) + status + mac + name
+        val list = "02" + entry("02", "c4aa21edb03c", none) + entry("01", "c4aa21edb03d", comma)
+        names.receive(settings("ff" + "%02x".format(2 + list.length / 2) + "4d" + "%02x".format(list.length / 2) + list))
+        assertEquals("none", (setting(names, "qcy_phones_connected") as Setting.Information).value)
+        assertEquals("none, Ann, Bob's", (setting(names, "qcy_phones_paired") as Setting.Information).value)
+    }
+
+    @Test
+    fun aPhoneIsConnectedDisconnectedAndDeletedByItem4DAsQcyAudioSendsIt() {
+        // QCY Audio 1.2.2 (MultiConfigVM, QCYDeviceManager.setPhoneBTAction): item 4D, action (1 connect, 2 delete, 3 disconnect), the phone's six address bytes in list order.
+        val s = QcySession(QcyModels.of(32891))
+        fun entry(status: String, mac: String, name: String) = "%02x".format(7 + name.length / 2) + status + mac + name
+        val list = "02" + entry("02", "c4aa21edb03c", "414243") + entry("01", "c4aa21edb03d", "416e6e")
+        s.receive(settings("ff" + "%02x".format(2 + list.length / 2) + "4d" + "%02x".format(list.length / 2) + list))
+        assertEquals(listOf("Ann"), (setting(s, "qcy_phone_connect") as Setting.Choice).options)
+        assertEquals(listOf("ABC"), (setting(s, "qcy_phone_disconnect") as Setting.Choice).options)
+        assertEquals(listOf("ABC", "Ann"), (setting(s, "qcy_phone_delete") as Setting.Choice).options)
+        assertEquals("ff094d0701c4aa21edb03d", packet(s.change(SettingChange.Choice("qcy_phone_connect", "Ann"))))
+        assertEquals("ff094d0703c4aa21edb03c", packet(s.change(SettingChange.Choice("qcy_phone_disconnect", "ABC"))))
+        assertEquals("ff094d0702c4aa21edb03d", packet(s.change(SettingChange.Choice("qcy_phone_delete", "Ann"))))
+        assertNull(s.change(SettingChange.Choice("qcy_phone_delete", "nobody")))
+        // A phone that is connecting (status 4) blocks connecting another; three connected phones are the most.
+        val busy = QcySession(QcyModels.of(32891))
+        val l2 = "02" + entry("04", "c4aa21edb03c", "414243") + entry("01", "c4aa21edb03d", "416e6e")
+        busy.receive(settings("ff" + "%02x".format(2 + l2.length / 2) + "4d" + "%02x".format(l2.length / 2) + l2))
+        assertNull(setting(busy, "qcy_phone_connect"))
+    }
+
+    @Test
+    fun theNoiseButtonsCycleIsWrittenAsTriplesAndEcoAndBassAreSwitches() {
+        // QCY Audio 1.2.2 (BtnAncCfgVM): item 65 is the triples of mode, scene and level, no count. Its row is in the A30's panel (32893) only.
+        val a30 = QcySession(QcyModels.of(32893))
+        assertNull(setting(a30, "qcy_btn_off"))
+        a30.receive(settings("ff0865" + "06" + "010400" + "020000"))
+        assertEquals(Setting.Toggle("qcy_btn_wind", true), setting(a30, "qcy_btn_wind"))
+        assertEquals(Setting.Toggle("qcy_btn_off", true), setting(a30, "qcy_btn_off"))
+        assertEquals(Setting.Toggle("qcy_btn_transparency", false), setting(a30, "qcy_btn_transparency"))
+        assertEquals("ff0b65" + "09" + "010400" + "020000" + "030104", packet(a30.change(SettingChange.Toggle("qcy_btn_transparency", true))))
+        assertEquals("ff0865" + "06" + "020000" + "030104", packet(a30.change(SettingChange.Toggle("qcy_btn_wind", false))))
+        assertEquals("ff0565" + "03" + "030104", packet(a30.change(SettingChange.Toggle("qcy_btn_off", false))))
+        assertNull(a30.change(SettingChange.Toggle("qcy_btn_transparency", false)), "the cycle keeps one mode at least")
+        assertNull(setting(QcySession(QcyModels.of(32891)), "qcy_btn_off"))
+        // Eco Mode (item 53, the A30) and bass boost (item 57, the C50i): 01 on, 00 off.
+        a30.receive(settings("ff03530101"))
+        assertEquals(Setting.Toggle("power_saving", true), setting(a30, "power_saving"))
+        assertEquals("ff03530100", packet(a30.change(SettingChange.Toggle("power_saving", false))))
+        val c50i = QcySession(QcyModels.of(32890))
+        c50i.receive(settings("ff03570100"))
+        assertEquals(Setting.Toggle("bass_boost", false), setting(c50i, "bass_boost"))
+        assertEquals("ff03570101", packet(c50i.change(SettingChange.Toggle("bass_boost", true))))
+    }
+
+    @Test
+    fun theReportNeverKeepsThePairedPhones() {
+        // Items 4D (each phone's address and name) and 4F (an address) are the user's and other people's; the N65's own capture of 4F is masked in data/qcy/reports.
+        val s = QcySession(QcyModels.of(32891))
+        s.receive(settings("ff0e4d0c010a02c4aa21edb03c414243"))
+        s.receive(settings("ff094f07bbfb3403dc3c03"))
+        s.receive(settings("ff03100102"))
+        assertFalse(s.replies.containsKey("4D"), s.replies.keys.toString())
+        assertFalse(s.replies.containsKey("4F"), s.replies.keys.toString())
+        assertTrue(s.replies.containsKey("10"))
+        val jieli = QcyJieliSession(QcyModels.of(32891))
+        assertTrue(jieli.replies.keys.none { it == "4D" || it == "4F" })
+    }
+
+    @Test
+    fun findMyEarbudsIsThePhonesSound() {
+        // The panel's "Find headset" row: QCY's app (4.0.7, LocalMapActivity.playAlarm) plays a looping sound on the phone and sends nothing to the earbuds.
+        val s = QcySession(QcyModels.of(32891))
+        val find = s.groups.first { it.key == "find" }
+        assertEquals(listOf<Setting>(Setting.Action("find_phone", false)), find.settings)
+        assertEquals(emptyList<ByteArray>(), s.change(SettingChange.Press("find_phone")))
+        assertEquals(Setting.Action("find_phone", true), setting(s, "find_phone"))
+        assertEquals(emptyList<ByteArray>(), s.change(SettingChange.Press("find_phone")))
+        assertEquals(Setting.Action("find_phone", false), setting(s, "find_phone"))
     }
 
     @Test

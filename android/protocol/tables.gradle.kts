@@ -132,6 +132,8 @@ abstract class GenerateTables : DefaultTask() {
         out.appendLine()
         out.appendLine("/** Every model in data/soundpeats/devices.json. Use [Models] to look one up. */")
         out.appendLine("internal val MODEL_TABLE: List<Model> = listOf(")
+        // The feature codes that make SOUNDPEATS' app show each command's setting.
+        val featureCodes = commands.mapNotNull { c -> (c["feature_codes"] as List<*>?)?.let { c.getValue("id") as String to it } }.toMap()
         fun num(v: Any?) = (v as Number).toDouble().toString()
         // Each model's EQ is built in a function of its own: in one initializer they pass the JVM's 64 KB method limit.
         val eqFunctions = StringBuilder()
@@ -172,7 +174,12 @@ abstract class GenerateTables : DefaultTask() {
                 }
                 ", noiseModes = noiseModes(\"$modes\")"
             }
-            out.appendLine("    Model(${str(d["firmware_code"])}, $names, ${str(d["family"])}, $excludes, $either, $eq, $confirmed, $keepsAnc, fastPair = ${d["fast_pair"]}$noise, touchInverted = ${d["touch_disable_inverted"] == true}),")
+            // A setting is hidden when the model's feature list is known and names none of its codes, or a report showed the app has no such control (`not_offered`).
+            val listed = featuresJson?.get("features") as List<*>?
+            val hiddenIds = (if (listed == null) emptyList() else featureCodes.filterValues { codes -> codes.none { it in listed } }.keys.toList()) +
+                (d["not_offered"] as List<*>? ?: emptyList<Any>()).map { it as String }
+            val hidden = if (hiddenIds.isEmpty()) "" else ", hidden = " + hiddenIds.distinct().joinToString(", ", "setOf(", ")") { "Command.${it.uppercase()}" }
+            out.appendLine("    Model(${str(d["firmware_code"])}, $names, ${str(d["family"])}, $excludes, $either, $eq, $confirmed, $keepsAnc, fastPair = ${d["fast_pair"]}$noise$hidden, touchInverted = ${d["touch_disable_inverted"] == true}),")
         }
         out.appendLine(")")
         out.appendLine()
@@ -319,11 +326,21 @@ abstract class GenerateSoundcoreTables : DefaultTask() {
                 val s = battery[key] as Map<String, Any?>? ?: return "null"
                 return "BatteryScale(${(s.getValue("max") as Number).toInt()}, ${(s.getValue("offset") as Number).toInt()})"
             }
+            val singleBattery = if (battery["single"] == true) ", singleBattery = true" else ""
             val checksum = d["checksum"] != false
             val uuid = (d["service_uuid"] as String?)?.let { str(it) } ?: "null"
             @Suppress("UNCHECKED_CAST")
             val gaming = ((d["commands"] as Map<String, Any?>?)?.get("gaming_mode") as String?)?.let { "0x$it" }
                 ?: "SoundcoreCommand.GAMING_MODE"
+            // The other per-model command numbers, by the state field they write (a6611: auto_power_off_prompt).
+            @Suppress("UNCHECKED_CAST")
+            val commandFor = ((d["commands"] as Map<String, Any?>?) ?: emptyMap()).filterKeys { it != "gaming_mode" }
+                .entries.joinToString(", ", ", commandFor = mapOf(", ")") { (k, v) -> "${str(k)} to 0x${v as String}" }
+                .let { if (it.endsWith("mapOf()")) "" else it }
+            @Suppress("UNCHECKED_CAST")
+            val nameServices = ((d["name_services"] as Map<String, Any?>?) ?: emptyMap())
+                .entries.joinToString(", ", ", nameServices = mapOf(", ")") { (k, v) -> "${str(k)} to ${str(v)}" }
+                .let { if (it.endsWith("mapOf()")) "" else it }
             @Suppress("UNCHECKED_CAST")
             val minFirmware = (d["min_firmware"] as Map<String, Any?>? ?: emptyMap())
                 .entries.joinToString(", ", "mapOf(", ")") { (k, v) -> "${str(k)} to ${str(v)}" }
@@ -359,7 +376,7 @@ abstract class GenerateSoundcoreTables : DefaultTask() {
             val stateCommand = (d["state_command"] as String?)?.let { hex ->
                 ", stateCommand = SoundcoreCommand.${(commands.first { it["command"] == hex }["id"] as String).uppercase()}"
             } ?: ""
-            layoutLines += "        SoundcoreLayout(${str(d["model"])}, $fields, ${scale("earbuds")}, ${scale("case")}, $checksum, $uuid, $gaming, $minFirmware, $features, $vendorIds$tlv$tlvPrivate$stateCommand),"
+            layoutLines += "        SoundcoreLayout(${str(d["model"])}, $fields, ${scale("earbuds")}, ${scale("case")}, $checksum, $uuid, $gaming, $minFirmware, $features, $vendorIds$tlv$tlvPrivate$stateCommand$singleBattery$commandFor$nameServices),"
         }
         val chunks = layoutLines.chunked(12)
         chunks.forEachIndexed { i, lines ->
@@ -374,14 +391,20 @@ abstract class GenerateSoundcoreTables : DefaultTask() {
         fun enumName(v: Any?) = (v as String).uppercase()
         fun side(button: String) = if (button.startsWith("left_")) "TouchSide.LEFT" else "TouchSide.RIGHT"
         fun press(name: String) = "TouchPress.${enumName(name)}"
+        fun enabledOverride(g: Map<String, Any?>, order: List<*>): String {
+            @Suppress("UNCHECKED_CAST")
+            val from = g["enabled_from"] as List<Map<String, Any?>>? ?: return "emptyList()"
+            return from.joinToString(", ", "listOf(", ")") { e ->
+                "EnabledOverride(${order.indexOf(e.getValue("button"))}, ${e["low_only"] == true})"
+            }
+        }
         out.appendLine()
         out.appendLine("/** Every model's touch controls (data/soundcore/devices.json buttons, data/soundcore/button_actions.json), read from OpenSCQ30. */")
         out.appendLine("internal val SOUNDCORE_BUTTONS: List<SoundcoreButtonSpec> = listOf(")
         for (d in devices) {
             @Suppress("UNCHECKED_CAST")
             val buttons = d["buttons"] as Map<String, Any?>? ?: continue
-            @Suppress("UNCHECKED_CAST")
-            val groups = (buttons.getValue("groups") as List<Map<String, Any?>>).joinToString(",\n        ", "listOf(\n        ", ",\n    )") { g ->
+            fun groupsOf(list: List<Map<String, Any?>>) = list.joinToString(",\n        ", "listOf(\n        ", ",\n    )") { g ->
                 val order = (g.getValue("order") as List<*>).joinToString(", ", "listOf(", ")") {
                     val b = it as String
                     "${side(b)} to ${press(b.substringAfter('_'))}"
@@ -403,13 +426,22 @@ abstract class GenerateSoundcoreTables : DefaultTask() {
                 val command = (g["command"] as String?)?.let { "0x$it" } ?: "SoundcoreCommand.BUTTON_ACTION"
                 "SoundcoreButtonGroup(${(g.getValue("fields") as List<*>).joinToString(", ", "listOf(", ")") { str(it) }}, $order, $presses, " +
                     "setAll = ${g["set_all"] == true}, ignoreEnabled = ${g["ignore_enabled"] == true}, actionCommand = $command, " +
-                    "duringCall = ${g["during"] == "call"}, wide = ${g["wide"] == true})"
+                    "duringCall = ${g["during"] == "call"}, wide = ${g["wide"] == true}, " +
+                    "enabledOverride = ${enabledOverride(g, order = g.getValue("order") as List<*>)}, " +
+                    "enabledSuffix = ${((g["enabled_suffix"] as List<*>?) ?: emptyList<Any?>()).joinToString(", ", "listOf(", ")") { (it as Number).toInt().toString() }})"
+            }
+            @Suppress("UNCHECKED_CAST")
+            val groups = groupsOf(buttons.getValue("groups") as List<Map<String, Any?>>)
+            @Suppress("UNCHECKED_CAST")
+            val variants = ((buttons["variants"] as List<Map<String, Any?>>?) ?: emptyList()).joinToString(", ", "listOf(", ")") { v ->
+                @Suppress("UNCHECKED_CAST")
+                "SoundcoreButtonVariant(${(v.getValue("min_firmware") as Number).toInt()}, ${groupsOf(v.getValue("groups") as List<Map<String, Any?>>)})"
             }
             @Suppress("UNCHECKED_CAST")
             val fixed = (buttons["fixed"] as Map<String, Any?>? ?: emptyMap()).entries.joinToString(", ", "mapOf(", ")") { (k, v) -> "${press(k)} to ${str(v)}" }
             out.appendLine(
                 "    SoundcoreButtonSpec(${str(d["model"])}, $groups, reset = ${buttons["reset"] == true}, fixed = $fixed, " +
-                    "checked = ${(buttons["checked"] as String?)?.let { str(it) } ?: "null"}),",
+                    "checked = ${(buttons["checked"] as String?)?.let { str(it) } ?: "null"}, variants = $variants),",
             )
         }
         out.appendLine(")")
@@ -575,7 +607,9 @@ abstract class GenerateSamsungTables : DefaultTask() {
             @Suppress("UNCHECKED_CAST")
             val colors = (g.getValue("colors") as Map<String, Any?>).entries.joinToString(", ", "mapOf(", ")") { (k, v) -> "$k to ${str(v)}" }
             @Suppress("UNCHECKED_CAST")
-            val features = (g.getValue("features") as Map<String, Any?>).entries.joinToString(", ", "mapOf(", ")") { (k, v) ->
+            val added = app["added_features"] as Map<String, Any?>? ?: emptyMap()
+            @Suppress("UNCHECKED_CAST")
+            val features = ((g.getValue("features") as Map<String, Any?>) + added).entries.joinToString(", ", "mapOf(", ")") { (k, v) ->
                 "${str(k)} to ${(v as Number?)?.toInt() ?: "null"}"
             }
             out.appendLine(
@@ -649,6 +683,11 @@ abstract class GenerateSonyTables : DefaultTask() {
         out.appendLine("    public const val SET1_SERVICE: String = ${str(services["set1"])}")
         out.appendLine("    /** The RFCOMM service of table set 2. */")
         out.appendLine("    public const val SET2_SERVICE: String = ${str(services["set2"])}")
+        out.appendLine("    /** Sony's GATT service of table set 2 (TANDEM_V2_HPC_SERVICE), used while LE Audio is on: frames are written to [GATT_WRITE] in chunks of the length [GATT_LENGTH] gives and come back as notifications of [GATT_NOTIFY]. */")
+        out.appendLine("    public const val GATT_SERVICE: String = ${str(services["gatt_service"])}")
+        out.appendLine("    public const val GATT_WRITE: String = ${str(services["gatt_write"])}")
+        out.appendLine("    public const val GATT_NOTIFY: String = ${str(services["gatt_notify"])}")
+        out.appendLine("    public const val GATT_LENGTH: String = ${str(services["gatt_length"])}")
         out.appendLine("    public const val ACK: Int = ${hex(int(types["ack"]))}")
         out.appendLine("    /** The data type of table 1's messages. */")
         out.appendLine("    public const val TABLE1: Int = ${hex(int(types["table1"]))}")
@@ -1053,16 +1092,20 @@ abstract class GenerateJblTables : DefaultTask() {
                 val range = (e.getValue("range") as List<Number>).maxOf { Math.abs(it.toInt()) }
                 "JblEqSpec(JblEqSpec.Path.$path, $presets, $range, readsDesign = ${e["design"] == true}, calibrate = ${e["calibrate"] == true}, airohaLib = ${e["lib"] == "airoha"}, " +
                     "halveCustomUntil = ${(e["halve_custom_until"] as String?)?.let { str(it) }}, " +
-                    "airohaRates = listOf(${(e["rates"] as List<*>?).orEmpty().joinToString(", ") { int(it).toString() }}))"
+                    "airohaRates = listOf(${(e["rates"] as List<*>?).orEmpty().joinToString(", ") { int(it).toString() }}), " +
+                    "eqSettings2 = ${e["eq_settings2"] == true})"
             } ?: "null"
             out.appendLine(
                 "    JblModel(${str(d["name"])}, listOf($pids), io.github.omegadestroyer.pairfree.protocol.Form.$form, gatt = $gatt, " +
                     "family = JblModel.Family.$family, noise = $noise, modes = listOf($modes), autoOff = $autoOff, " +
                     "autoOffMinutes = listOf($minutes), autoPlayPause = ${d["auto_play_pause"] == true}, security = $security, " +
-                    "extras = $extras, smartAudioVideo = $sav, besSmartSwitch = ${d["smart_switch"] == "bes"}, effects = $effects, gestureNoise = ${(d["gesture_noise"] as Number?)?.toInt() ?: 11}, " +
+                    "extras = $extras, smartAudioVideo = $sav, besSmartSwitch = ${d["smart_switch"] == "bes"}, findStatus = ${d["find"] == "status"}, effects = $effects, gestureNoise = ${(d["gesture_noise"] as Number?)?.toInt() ?: 11}, " +
                     "racePush = ${d["push_status"] != false}, names = ${(d["names"] as List<*>? ?: emptyList<Any>()).joinToString(", ", "listOf(", ")") { str(it) }}, eq = $eq, " +
                     "airohaGestures = ${d["airoha_gestures"]?.let { str(it) } ?: "null"}, gestureUll = ${d["gesture_ull"] == true}, " +
-                    "p5Gestures = ${d["p5_gestures"]?.let { str(it) } ?: "null"}, ui4Gestures = ${ui4(d["ui4_gestures"])}),",
+                    "p5Gestures = ${d["p5_gestures"]?.let { str(it) } ?: "null"}, ui4Gestures = ${ui4(d["ui4_gestures"])}, scanFirst = ${d["scan_first"] == true}, leAudio = ${d["le_audio"] == true}, " +
+                    "ancSubModes = ${(d["anc_sub_modes"] as List<*>? ?: emptyList<Any>()).joinToString(", ", "listOf(", ")") { str(it) }}, " +
+                    "assistants = ${(d["assistants"] as List<*>? ?: emptyList<Any>()).joinToString(", ", "listOf(", ")") { str(it) }}, alexaAfter = ${d["alexa_after"]?.let { str(it) } ?: "null"}, " +
+                    "assistantHeadband = ${d["assistant_headband"] == true}, hotword = ${d["hotword"] == true}),",
             )
         }
         out.appendLine(")")
@@ -1276,7 +1319,7 @@ abstract class GenerateNothingTables : DefaultTask() {
                 out.appendLine("            NothingConfig(")
                 out.appendLine("                minFirmware = ${c["min_firmware"]?.let(::str) ?: "null"}, maxFirmware = ${c["max_firmware"]?.let(::str) ?: "null"},")
                 out.appendLine("                anc = ${strings(c["anc"])}, eqPresets = ${c["eq_presets"]}, bassBoost = ${c["bass_boost"]}, spatialAudio = ${c["spatial_audio"]},")
-                out.appendLine("                codecs = ${strings(c["codecs"])}, earDetection = ${c["ear_detection"]}, lowLatency = ${c["low_latency"]}, fitTest = ${c["fit_test"] == true}, dualConnection = ${c["dual_connection"] == true}, diracOpteo = ${c["dirac_opteo"] == true}, personalizedAnc = ${c["personalized_anc"] == true}, powerOffTime = ${c["power_off_time"] == true}, callTransparency = ${c["call_transparency"] == true}, advancedEq = ${c["advanced_eq"] == true},")
+                out.appendLine("                codecs = ${strings(c["codecs"])}, earDetection = ${c["ear_detection"]}, lowLatency = ${c["low_latency"]}, fitTest = ${c["fit_test"] == true}, dualConnection = ${c["dual_connection"] == true}, diracOpteo = ${c["dirac_opteo"] == true}, personalizedAnc = ${c["personalized_anc"] == true}, powerOffTime = ${c["power_off_time"] == true}, callTransparency = ${c["call_transparency"] == true}, advancedEq = ${c["advanced_eq"] == true}, leakageProtection = ${c["leakage_protection"] == true}, spatialModes = ${strings(c["spatial_modes"] ?: emptyList<String>())},")
                 out.appendLine("                gestures = $gestures,")
                 @Suppress("UNCHECKED_CAST")
                 val simple = c["simple_eq"] as Map<String, Any?>?
@@ -1353,6 +1396,8 @@ abstract class GeneratePixelTables : DefaultTask() {
         out.appendLine("    /** The plain frames' serial service, on the Pixel Buds (2020) and A-Series. */")
         out.appendLine("    public const val TLV_UUID: String = ${str(tlv["uuid"])}")
         out.appendLine("    public const val TLV_UUID_REVERSED: String = ${str(tlv["uuid_reversed"])}")
+        out.appendLine("    /** The original Pixel Buds' (2017) three services, all listed together (data/pixel/commands.json, first_generation). */")
+        out.appendLine("    public val FIRST_GENERATION_UUIDS: List<String> = ${strings(obj(c["first_generation"])["uuids"])}")
         out.appendLine("    public const val HDLC_CONTROL: Int = ${int(maestro["hdlc_control"])}")
         out.appendLine("    /** The RPC channels to try, each as its HDLC address: source << 6 | target << 10. */")
         @Suppress("UNCHECKED_CAST")
@@ -1491,6 +1536,9 @@ abstract class GenerateIdentifyTables : DefaultTask() {
         for ((k, v) in words) out.appendLine("        ${str(k)} to listOf(${v.joinToString(", ") { str(it) }}),")
         out.appendLine("    )")
         out.appendLine("    val NOT_OURS: List<String> = listOf(${notOurs.joinToString(", ") { str(it) }})")
+        // Brands whose word is also a person's name: it counts only when no other brand and no model name claims the device.
+        val weak = (data["weak_brands"] as List<*>?)?.map { it as String } ?: emptyList()
+        out.appendLine("    val WEAK_BRANDS: Set<String> = setOf(${weak.joinToString(", ") { str(it) }})")
         out.appendLine("}")
         val dir = outputDir.get().asFile.resolve(packageName.get().replace('.', '/'))
         dir.mkdirs()
@@ -1634,6 +1682,11 @@ abstract class GenerateQcyTables : DefaultTask() {
             } ?: "null"
             out.appendLine("        touch = $touch, balance = ${d["balance"] == true}, settings = $settings, sleepTimer = ${d["sleep_timer"] == true}, fitTest = ${d["fit_test"] == true}, jieliNoise = ${d["jieli_noise"] == true},")
             out.appendLine("        eq = $eq,")
+            // The switches whose off byte the panel gives as 00, and LDAC and two devices excluding each other (tools/import_qcy_panels.py --switches).
+            val zeroOff = (d["zero_off"] as List<*>?).orEmpty().joinToString(", ", "setOf(", ")") { hex(it) }
+            out.appendLine("        zeroOff = $zeroOff, ldacExcludesMultipoint = ${d["ldac_excludes_multipoint"] == true},")
+            out.appendLine("        findTone = ${d["find_tone"] == true}, headControl = ${d["head_control"] == true}, phoneList = ${d["phone_list"] == true},")
+            out.appendLine("        aiAnc = ${d["ai_anc"] == true}, spatialAudio = ${d["spatial_audio"] == true}, gameConfig = ${d["game_config"] == true}, disconnectPower = ${d["disconnect_power"] == true},")
             out.appendLine("    ),")
         }
         out.appendLine(")")
@@ -1918,6 +1971,14 @@ abstract class GenerateEarfunTables : DefaultTask() {
             out.appendLine("        noise = $noise,")
             out.appendLine("        game = ${d["game"]}, multipoint = ${d["multipoint"]}, mic = ${d["mic"]}, promptVolume = ${d["prompt_volume"]}, find = ${d["find"]},")
             out.appendLine("        hearingProtection = ${d["hearing_protection"]}, spatial = ${d["spatial"]}, inEar = ${d["in_ear"]}, caseChargeBit = ${d["case_charge_bit"]},")
+            // in_ear_kind: bits (pausing and answering calls off, the Air Pro 4+ and 5) or detection (one switch, the Air Pro 4); absent means bits.
+            val inEarKind = when (val kind = d["in_ear_kind"]) {
+                null -> "EarfunModel.IN_EAR_BITS"
+                "detection" -> "EarfunModel.IN_EAR_DETECTION"
+                "bits" -> "EarfunModel.IN_EAR_BITS"
+                else -> error("unknown in_ear_kind $kind on ${d["name"]}")
+            }
+            out.appendLine("        inEarKind = $inEarKind,")
             out.appendLine("        autoOff = ${strings(d["auto_off"])}, autoOffTable = ${d["auto_off_table"]?.let(::str) ?: "null"},")
             out.appendLine("        touch = $touch,")
             out.appendLine("        eq = $eq,")
@@ -1925,6 +1986,8 @@ abstract class GenerateEarfunTables : DefaultTask() {
             out.appendLine("        quality = ${strings(d["quality"])}, ldacAptxConflict = ${d["ldac_aptx_conflict"]}, ldacMultipointConflict = ${d["ldac_multipoint_conflict"]},")
             out.appendLine("        ldacGameConflict = ${d["ldac_game_conflict"]}, multipointRestart = ${d["multipoint_restart"]}, restart = ${d["restart"]}, powerOff = ${d["power_off"]},")
             out.appendLine("        voiceLanguages = ${strings(d["voice_languages"])}, promptVolumes = ${strings(d["prompt_volumes"])}, buttons = $buttons, extras = ${strings(d["extras"])},")
+            val pids = (d["pids"] as List<*>?).orEmpty().joinToString(", ", "listOf(", ")") { ints(it) }
+            out.appendLine("        pids = $pids,")
             out.appendLine("    ),")
         }
         out.appendLine(")")
@@ -2090,17 +2153,20 @@ val generateOneplusTables = tasks.register<GenerateOneplusTables>("generateOnepl
     outputDir = layout.buildDirectory.dir("generated/oneplus")
 }
 
-/** The OnePlus and OPPO model table from data/oneplus/devices.json (tools/import_heymelody_catalog.py). */
+/** The OnePlus, OPPO, realme and DIZO model table from data/oneplus/devices.json (tools/import_heymelody_catalog.py) and data/oneplus/realme.json (tools/import_realme_link.py). */
 abstract class GenerateOneplusModels : DefaultTask() {
     @get:InputFile @get:PathSensitive(PathSensitivity.NONE)
     abstract val devicesJson: RegularFileProperty
+    @get:InputFile @get:PathSensitive(PathSensitivity.NONE)
+    abstract val realmeJson: RegularFileProperty
     @get:OutputDirectory abstract val outputDir: DirectoryProperty
 
     @TaskAction
     fun generate() {
         fun str(v: Any?) = "\"" + (v as String).replace("\\", "\\\\").replace("\"", "\\\"").replace("$", "\\$") + "\""
         @Suppress("UNCHECKED_CAST")
-        val devices = (JsonSlurper().parse(devicesJson.get().asFile) as Map<String, Any?>).getValue("devices") as List<Map<String, Any?>>
+        val devices = ((JsonSlurper().parse(devicesJson.get().asFile) as Map<String, Any?>).getValue("devices") as List<Map<String, Any?>>) +
+            ((JsonSlurper().parse(realmeJson.get().asFile) as Map<String, Any?>).getValue("devices") as List<Map<String, Any?>>)
         fun noise(list: Any?): String {
             @Suppress("UNCHECKED_CAST")
             val items = (list as? List<Map<String, Any?>>).orEmpty()
@@ -2108,16 +2174,19 @@ abstract class GenerateOneplusModels : DefaultTask() {
         }
         fun touch(list: Any?): String {
             @Suppress("UNCHECKED_CAST")
-            val items = (list as? List<Map<String, Any?>>).orEmpty().filter { (it["button"] == 1 || it["button"] == 6) && it["functions"] != null }
+            val items = (list as? List<Map<String, Any?>>).orEmpty().filter { (it["button"] == 1 || it["button"] == 6 || it["side"] != null) && it["functions"] != null }
             return items.joinToString(", ", "listOf(", ")") { t ->
                 @Suppress("UNCHECKED_CAST")
                 val fns = (t["functions"] as List<Map<String, Any?>>).filter { it["wire"] != null }.joinToString(", ", "listOf(", ")") { "OneplusFunction(${str(it["key"])}, ${it["wire"]})" }
-                "OneplusTouch(${str(t["gesture"])}, ${t["action_byte"]}, $fns, ${t["button"]})"
+                "OneplusTouch(${str(t["gesture"])}, ${t["action_byte"]}, $fns, ${t["button"]}, ${if (t["side"] != null) t["device_type"] else 0}, ${if (t["side"] != null) str(t["side"]) else "\"\""})"
             }
         }
         val out = StringBuilder("// Generated from data/oneplus/devices.json; do not edit.\npackage io.github.omegadestroyer.pairfree.protocol.oneplus\n\n")
-        out.appendLine("internal val ONEPLUS_MODELS: List<OneplusModel> = listOf(")
-        for (d in devices) {
+        // One function for each dozen models: a single list of all of them is too large for a JVM method.
+        val parts = (devices.size + 11) / 12
+        out.appendLine("internal val ONEPLUS_MODELS: List<OneplusModel> = " + (0 until parts).joinToString(" + ") { "oneplusPart$it()" } + "\n")
+        for ((position, d) in devices.withIndex()) {
+            if (position % 12 == 0) out.appendLine("private fun oneplusPart${position / 12}(): List<OneplusModel> = listOf(")
             @Suppress("UNCHECKED_CAST")
             val eq = d["eq"] as? Map<String, Any?>
             @Suppress("UNCHECKED_CAST")
@@ -2128,10 +2197,10 @@ abstract class GenerateOneplusModels : DefaultTask() {
             val names = (d["names"] as List<String>).joinToString(", ") { str(it) }
             out.appendLine(
                 "    OneplusModel(${str(d["id"])}, ${str(d["name"])}, listOf($names), ${str(d["brand"])}, ${d["hidden"] == true}, " +
-                    "${noise(d["noise"])}, $presets, ${eq?.get("custom") == true}, ${features?.get("gameMode") == 1}, ${touch(d["touch"])}, ${((eq?.get("frequencies") as? List<*>).orEmpty()).joinToString(", ", "listOf(", ")")}, ${eq?.get("slots") ?: 0}, ${d["noise"] != null && ((features?.get("longPressType") as? Number)?.toInt() ?: 0) == 0}, ${((features?.get("spatialTypes") as? List<*>).orEmpty()).joinToString(", ", "listOf(", ")")}, ${features?.get("heyFindDevice") == 1 || features?.get("findDevice") == 1}, ${((d["switches"] as? List<*>).orEmpty()).joinToString(", ", "listOf(", ")")}, ${(d["prompt_volume"] as? Map<*, *>)?.let { "listOf(${it["min"]}, ${it["max"]})" } ?: "emptyList()"}, ${d["tap_level"] == true}, ${d["fit_test"] == true}),",
+                    "${noise(d["noise"])}, $presets, ${eq?.get("custom") == true}, ${features?.get("gameMode") == 1}, ${touch(d["touch"])}, ${((eq?.get("frequencies") as? List<*>).orEmpty()).joinToString(", ", "listOf(", ")")}, ${eq?.get("slots") ?: 0}, ${if (d["transport"] != null) d["noise_cycle"] == true else (d["noise"] != null && ((features?.get("longPressType") as? Number)?.toInt() ?: 0) == 0)}, ${((features?.get("spatialTypes") as? List<*>).orEmpty()).joinToString(", ", "listOf(", ")")}, ${features?.get("heyFindDevice") == 1 || features?.get("findDevice") == 1}, ${((d["switches"] as? List<*>).orEmpty()).joinToString(", ", "listOf(", ")")}, ${(d["prompt_volume"] as? Map<*, *>)?.let { "listOf(${it["min"]}, ${it["max"]})" } ?: "emptyList()"}, ${d["tap_level"] == true}, ${d["fit_test"] == true}, ${features?.get("highAudio") == 1}, ${d["transport"] != null}, ${d["transport"] == "tl"}, ${d["noise_write_type"] ?: 1}, ${str(d["bass"] ?: "")}, ${d["volume_enhancer"] == true}, ${d["transport"] == "ld"}, ${d["dynamic_bass"] == true}, ${str(if (d["transport"] == "wm") (d["wm"] ?: "") else "")}, ${d["ear_scan"] == true}, ${str(d["hearing"] ?: "")}),",
             )
+            if (position % 12 == 11 || position == devices.size - 1) out.appendLine(")\n")
         }
-        out.appendLine(")")
         val target = outputDir.get().asFile.resolve("io/github/omegadestroyer/pairfree/protocol/oneplus/OneplusModelTable.kt")
         target.parentFile.mkdirs()
         target.writeText(out.toString())
@@ -2139,6 +2208,7 @@ abstract class GenerateOneplusModels : DefaultTask() {
 }
 val generateOneplusModels = tasks.register<GenerateOneplusModels>("generateOneplusModels") {
     devicesJson = rootProject.layout.projectDirectory.file("../data/oneplus/devices.json")
+    realmeJson = rootProject.layout.projectDirectory.file("../data/oneplus/realme.json")
     outputDir = layout.buildDirectory.dir("generated/oneplus-models")
 }
 
@@ -2313,7 +2383,7 @@ abstract class GenerateSennheiserTables : DefaultTask() {
         out.appendLine("/** One property of a GAIA v2 product: the vendor and command of its read and its write (null when it has none), and the app's map of names to numbers. */")
         out.appendLine("public class Gaia2Prop(public val id: String, public val getVendor: Int?, public val get: Int?, public val setVendor: Int?, public val set: Int?, public val values: Map<String, Int>)")
         out.appendLine()
-        out.appendLine("public class Gaia2Model(public val name: String, public val form: io.github.omegadestroyer.pairfree.protocol.Form, public val names: List<String>, public val ble: Boolean, public val eq: Boolean, public val props: Map<String, Gaia2Prop>, public val bleUuids: SennheiserBle? = null)")
+        out.appendLine("public class Gaia2Model(public val name: String, public val form: io.github.omegadestroyer.pairfree.protocol.Form, public val names: List<String>, public val ble: Boolean, public val eq: Boolean, public val props: Map<String, Gaia2Prop>, public val bleUuids: SennheiserBle? = null, public val probe: Boolean = false)")
         out.appendLine()
         out.appendLine("internal val GAIA2_MODELS: List<Gaia2Model> = listOf(")
         @Suppress("UNCHECKED_CAST")
@@ -2333,7 +2403,7 @@ abstract class GenerateSennheiserTables : DefaultTask() {
             out.appendLine("            $props,")
             @Suppress("UNCHECKED_CAST")
             val g2ble = p["ble"] as Map<String, Any?>?
-            out.appendLine("    ), ${if (g2ble == null) "null" else "SennheiserBle(${str(g2ble["service"])}, ${str(g2ble["write"])}, ${str(g2ble["notify"])}, ${str(g2ble["data"])}, ${str(g2ble["pairing"])})"}),")
+            out.appendLine("    ), ${if (g2ble == null) "null" else "SennheiserBle(${str(g2ble["service"])}, ${str(g2ble["write"])}, ${str(g2ble["notify"])}, ${str(g2ble["data"])}, ${str(g2ble["pairing"])})"}, ${p["probe"] == true}),")
         }
         out.appendLine(")")
         out.appendLine()
@@ -2842,14 +2912,34 @@ val generateHuaweiTables = tasks.register<GenerateHuaweiTables>("generateHuaweiT
 
 /** Baseus model routes, settings and filters from the APK catalogue and public preset data. */
 abstract class GenerateBaseusTables : DefaultTask() {
+    /** The opcodes the Baseus app's classifier knows, as constants a test can check are used (data/baseus/opcodes.json). */
+    private fun writeOpcodes() {
+        val ops = JsonSlurper().parse(opcodes.get().asFile) as Map<*, *>
+        val reads = (ops["reads"] as String).split(" ")
+        val writes = (ops["writes"] as String).split(" ")
+        val out = StringBuilder("// Generated from data/baseus/opcodes.json. Do not edit.\npackage io.github.omegadestroyer.pairfree.protocol.baseus\n\n")
+        out.appendLine("internal object BaseusOpcodes {")
+        for (op in reads) out.appendLine("    const val READ_${op.uppercase()}: Int = 0x$op")
+        for (op in writes) out.appendLine("    const val WRITE_${op.uppercase()}: Int = 0x$op")
+        out.appendLine("    val READS: Set<Int> = setOf(${reads.joinToString(", ") { "READ_${it.uppercase()}" }})")
+        out.appendLine("    val WRITES: Set<Int> = setOf(${writes.joinToString(", ") { "WRITE_${it.uppercase()}" }})")
+        out.appendLine("}")
+        val target = outputDir.get().asFile.resolve("io/github/omegadestroyer/pairfree/protocol/baseus/BaseusOpcodes.kt")
+        target.parentFile.mkdirs()
+        target.writeText(out.toString())
+    }
+
     @get:InputFile @get:PathSensitive(PathSensitivity.NONE)
     abstract val catalogue: RegularFileProperty
     @get:InputFile @get:PathSensitive(PathSensitivity.NONE)
     abstract val presets: RegularFileProperty
+    @get:InputFile @get:PathSensitive(PathSensitivity.NONE)
+    abstract val opcodes: RegularFileProperty
     @get:OutputDirectory abstract val outputDir: DirectoryProperty
 
     @TaskAction
     fun generate() {
+        writeOpcodes()
         val source = JsonSlurper().parse(catalogue.get().asFile) as Map<*, *>
         val eq = JsonSlurper().parse(presets.get().asFile) as Map<*, *>
         val presetProfiles = eq["profiles"] as List<*>
@@ -2928,6 +3018,7 @@ abstract class GenerateBaseusTables : DefaultTask() {
 }
 
 val generateBaseusTables = tasks.register<GenerateBaseusTables>("generateBaseusTables") {
+    opcodes = rootProject.layout.projectDirectory.file("../data/baseus/opcodes.json")
     catalogue = rootProject.layout.projectDirectory.file("../data/baseus/catalogue.json")
     presets = rootProject.layout.projectDirectory.file("../data/baseus/eq-presets.json")
     outputDir = layout.buildDirectory.dir("generated/baseus")
@@ -2977,49 +3068,1181 @@ tasks.register<GenerateDellModels>("generateDellModels") {
     outputDir = layout.buildDirectory.dir("generated/dell")
 }
 
-/** Writes the Audio Connect model IDs from the catalogue shared with the device page. */
-abstract class GenerateTechnicsModels : DefaultTask() {
+/** Writes Moondrop's GAIA v3 commands, mode tables and models from data/moondrop/commands.json. */
+abstract class GenerateMoondropTables : DefaultTask() {
     @get:InputFile
     @get:PathSensitive(PathSensitivity.NONE)
-    abstract val devices: RegularFileProperty
+    abstract val commandsJson: RegularFileProperty
+
+    @get:Input
+    abstract val packageName: Property<String>
 
     @get:OutputDirectory
     abstract val outputDir: DirectoryProperty
 
     @TaskAction
     fun generate() {
-        val data = JsonSlurper().parse(devices.get().asFile) as Map<*, *>
-        val dir = outputDir.get().asFile.apply { mkdirs() }
-        val usedIds = mutableSetOf<Int>()
-        dir.resolve("TechnicsCatalog.kt").writeText(buildString {
-            appendLine("// Generated from data/technics/devices.json. Do not edit.")
-            appendLine("package io.github.omegadestroyer.pairfree.protocol.technics")
-            appendLine()
-            appendLine("import io.github.omegadestroyer.pairfree.protocol.Form")
-            appendLine()
-            appendLine("internal val TECHNICS_CATALOG: List<TechnicsProduct> = listOf(")
-            for (product in data["products"] as List<*>) {
-                val row = product as Map<*, *>
-                val name = row["name"] as String
-                val generation = row["generation"] as Int
-                val form = row["form"] as String
-                val ids = (row["ids"] as List<*>).map { it as Int }
-                val anc = row["anc"] as Boolean
-                val legacy = row["legacy"] as Boolean
-                val aliases = (row["aliases"] as List<*>).map { it as String }
-                require(aliases.all { it.startsWith(name) && it.matches(Regex("EAH-[A-Z0-9]+")) })
-                require(name.matches(Regex("EAH-[A-Z0-9]+")) && generation in 1..5)
-                require(form in setOf("HEADPHONES", "EARBUDS"))
-                require(ids.isNotEmpty() && ids.all { it in 1..65535 && usedIds.add(it) })
-                val names = aliases.joinToString(", ") { "\"$it\"" }
-                appendLine("    TechnicsProduct(\"$name\", $generation, Form.$form, setOf(${ids.joinToString(", ")}), $anc, $legacy, listOf($names)),")
-            }
-            appendLine(")")
-        })
+        @Suppress("UNCHECKED_CAST")
+        val data = JsonSlurper().parse(commandsJson.get().asFile) as Map<String, Any?>
+        fun str(v: Any?) = "\"" + (v as String).replace("\\", "\\\\").replace("\"", "\\\"").replace("$", "\\$") + "\""
+        fun hex(v: Any?) = "0x" + (v as String).uppercase()
+        fun num(v: Any?) = (v as Number).toInt()
+        @Suppress("UNCHECKED_CAST")
+        val transport = data.getValue("transport") as Map<String, Any?>
+        @Suppress("UNCHECKED_CAST")
+        val features = data.getValue("features") as Map<String, Any?>
+        @Suppress("UNCHECKED_CAST")
+        val commands = data.getValue("commands") as List<Map<String, Any?>>
+        @Suppress("UNCHECKED_CAST")
+        val tables = data.getValue("tables") as Map<String, Any?>
+        @Suppress("UNCHECKED_CAST")
+        val curation = tables.getValue("curation") as Map<String, Any?>
+        @Suppress("UNCHECKED_CAST")
+        val dac = tables.getValue("dac_gain") as Map<String, Any?>
+        @Suppress("UNCHECKED_CAST")
+        val models = data.getValue("models") as List<Map<String, Any?>>
+
+        val out = StringBuilder()
+        out.appendLine("// Generated from data/moondrop/commands.json by the generateMoondropTables task. Do not edit.")
+        out.appendLine("package ${packageName.get()}")
+        out.appendLine()
+        out.appendLine("/** The transports and the vendor ids (data/moondrop/commands.json). */")
+        out.appendLine("public object MoondropWire {")
+        for ((name, key) in listOf("GAIA_SERVICE" to "gaia_service", "GAIA_WRITE" to "gaia_write", "GAIA_NOTIFY" to "gaia_notify", "CLASSIC_UUID" to "classic_uuid", "CLASSIC_GAIA_UUID" to "classic_gaia_uuid")) {
+            out.appendLine("    public const val $name: String = ${str(transport[key])}")
+        }
+        out.appendLine("    public const val VENDOR: Int = ${hex(transport["vendor"])}")
+        out.appendLine("    public const val NEGOTIATION_VENDOR: Int = ${hex(transport["negotiation_vendor"])}")
+        out.appendLine("    public const val NEGOTIATION_WORD: Int = ${hex(transport["negotiation_word"])}")
+        out.appendLine("    public const val MTU: Int = ${num(transport["mtu"])}")
+        for ((k, v) in features) out.appendLine("    public const val FEATURE_${k.uppercase()}: Int = ${num(v)}")
+        out.appendLine("}")
+        out.appendLine()
+        out.appendLine("/** One command: [get] is the read's command number (or the only one), [set] the write's, [notification] the number the earbuds notify the change with. */")
+        out.appendLine("public class MoondropCommand(public val id: String, public val feature: Int, public val get: Int, public val set: Int?, public val notification: Int?)")
+        out.appendLine()
+        out.appendLine("public object MoondropCommands {")
+        out.appendLine("    public val ALL: List<MoondropCommand> = listOf(")
+        for (c in commands) {
+            val f = num(features.getValue(c["feature"] as String))
+            out.appendLine("        MoondropCommand(${str(c["id"])}, $f, ${num(c["command"])}, ${c["set"]?.let { num(it).toString() } ?: "null"}, ${c["notification"]?.let { num(it).toString() } ?: "null"}),")
+        }
+        out.appendLine("    )")
+        for (c in commands) out.appendLine("    public const val ${(c["id"] as String).uppercase()}: String = ${str(c["id"])}")
+        out.appendLine("}")
+        out.appendLine()
+        @Suppress("UNCHECKED_CAST")
+        val write = curation.getValue("write") as Map<String, Any?>
+        @Suppress("UNCHECKED_CAST")
+        val read = curation.getValue("read") as Map<String, Any?>
+        out.appendLine("/** The mode and gain tables (data/moondrop/commands.json, tables). */")
+        out.appendLine("public object MoondropTables {")
+        out.appendLine("    /** The byte a write of each Audio Curation mode carries. */")
+        out.appendLine("    public val CURATION_WRITE: Map<String, Int> = mapOf(${write.entries.joinToString(", ") { "${str(it.key)} to ${num(it.value)}" }})")
+        out.appendLine("    /** The mode a read or a change notification's byte stands for. */")
+        out.appendLine("    public val CURATION_READ: Map<Int, String> = mapOf(${read.entries.joinToString(", ") { "${it.key} to ${str(it.value)}" }})")
+        @Suppress("UNCHECKED_CAST")
+        val touch = tables.getValue("touch_v2") as Map<String, Any?>
+        @Suppress("UNCHECKED_CAST")
+        val touchActions = touch.getValue("actions") as Map<String, Any?>
+        out.appendLine("    /** Touch V2's gestures, in the order of its five bytes. */")
+        out.appendLine("    public val TOUCH_V2_GESTURES: List<String> = listOf(${(touch.getValue("gestures") as List<*>).joinToString(", ") { str(it) }})")
+        out.appendLine("    /** Touch V2's action byte to action. */")
+        out.appendLine("    public val TOUCH_V2_ACTIONS: Map<Int, String> = mapOf(${touchActions.entries.joinToString(", ") { "${it.key} to ${str(it.value)}" }})")
+        @Suppress("UNCHECKED_CAST")
+        val anc = tables.getValue("anc") as Map<String, Any?>
+        @Suppress("UNCHECKED_CAST")
+        val ancModes = anc.getValue("modes") as Map<String, Any?>
+        out.appendLine("    /** ANC V2 and V3 mode byte to mode. */")
+        out.appendLine("    public val ANC_MODES: Map<Int, String> = mapOf(${ancModes.entries.joinToString(", ") { "${it.key} to ${str(it.value)}" }})")
+        out.appendLine("    /** The button's cycle orders, by their number. */")
+        out.appendLine("    public val ANC_CYCLE_ORDERS: List<String> = listOf(${(anc.getValue("cycle_orders") as List<*>).joinToString(", ") { str(it) }})")
+        for (v in listOf("touch_v3", "touch_v4")) {
+            @Suppress("UNCHECKED_CAST")
+            val tv = tables.getValue(v) as Map<String, Any?>
+            out.appendLine("    public val ${v.uppercase()}_GESTURES: List<String> = listOf(${(tv.getValue("gestures") as List<*>).joinToString(", ") { str(it) }})")
+        }
+        @Suppress("UNCHECKED_CAST")
+        val legacy = tables.getValue("legacy") as Map<String, Any?>
+        out.appendLine("    /** The legacy touch's eleven actions in the order of its array, and the ear and gesture bytes. */")
+        out.appendLine("    public val LEGACY_ACTIONS: List<String> = listOf(${(legacy.getValue("actions") as List<*>).joinToString(", ") { str(it) }})")
+        @Suppress("UNCHECKED_CAST")
+        val legacyEars = legacy.getValue("ears") as Map<String, Any?>
+        @Suppress("UNCHECKED_CAST")
+        val legacyGestures = legacy.getValue("gestures") as Map<String, Any?>
+        out.appendLine("    public val LEGACY_EARS: Map<Int, String> = mapOf(${legacyEars.entries.joinToString(", ") { "${it.key} to ${str(it.value)}" }})")
+        out.appendLine("    public val LEGACY_GESTURES: Map<Int, String> = mapOf(${legacyGestures.entries.joinToString(", ") { "${it.key} to ${str(it.value)}" }})")
+        out.appendLine("    /** The byte of a legacy action that has no gesture. */")
+        out.appendLine("    public const val LEGACY_NONE: Int = ${num(legacy.getValue("none"))}")
+        @Suppress("UNCHECKED_CAST")
+        val legacyOff = legacy.getValue("unavailable") as Map<String, List<String>>
+        out.appendLine("    /** The legacy actions the app offers no row for, by product name. */")
+        out.appendLine("    public val LEGACY_UNAVAILABLE: Map<String, List<String>> = mapOf(${legacyOff.entries.joinToString(", ") { e -> "${str(e.key)} to listOf(${e.value.joinToString(", ") { str(it) }})" }})")
+        out.appendLine("    /** DAC gain index to level, by the model's table. */")
+        out.appendLine("    public val DAC_GAIN: Map<String, Map<Int, String>> = mapOf(")
+        for ((k, v) in dac) {
+            if (k.startsWith("_")) continue
+            @Suppress("UNCHECKED_CAST")
+            val t = v as Map<String, Any?>
+            out.appendLine("        ${str(k)} to mapOf(${t.entries.joinToString(", ") { "${it.key} to ${str(it.value)}" }}),")
+        }
+        out.appendLine("    )")
+        out.appendLine("}")
+        out.appendLine()
+        @Suppress("UNCHECKED_CAST")
+        val settings = data.getValue("settings") as List<Map<String, Any?>>
+        out.appendLine("/** One setting row built the same way for every product that lists its [feature]: one byte (a switch, a choice or a whole-number level) read with [get] and written with [set]. */")
+        out.appendLine("public class MoondropSetting(")
+        out.appendLine("    public val id: String, public val feature: Int, public val get: Int, public val set: Int, public val kind: String, public val tab: String, public val group: String,")
+        out.appendLine("    public val confirm: Boolean, public val invert: Boolean, public val notification: Int?, public val min: Int, public val max: Int, public val scale: Int,")
+        out.appendLine("    public val options: Map<Int, String>, public val readAfterSet: Boolean,")
+        out.appendLine(")")
+        out.appendLine()
+        out.appendLine("public object MoondropSettings {")
+        out.appendLine("    public val ALL: List<MoondropSetting> = listOf(")
+        for (r in settings) {
+            @Suppress("UNCHECKED_CAST")
+            val opts = (r["options"] as Map<String, Any?>?)?.entries?.joinToString(", ") { "${it.key} to ${str(it.value)}" } ?: ""
+            out.appendLine("        MoondropSetting(${str(r["id"])}, ${num(features.getValue(r["feature"] as String))}, ${num(r["get"])}, ${num(r["set"])}, ${str(r["kind"])}, ${str(r["tab"])}, ${str(r["group"])}, ${r["confirm"] == true}, ${r["invert"] == true}, ${r["notification"]?.let { num(it).toString() } ?: "null"}, ${num(r["min"] ?: 0)}, ${num(r["max"] ?: 1)}, ${num(r["scale"] ?: 1)}, mapOf($opts), ${r["read_after_set"] == true}),")
+        }
+        out.appendLine("    )")
+        out.appendLine("}")
+        out.appendLine()
+        @Suppress("UNCHECKED_CAST")
+        val usb = data.getValue("usb") as Map<String, Any?>
+        @Suppress("UNCHECKED_CAST")
+        val spv = data.getValue("spv_settings") as List<Map<String, Any?>>
+        out.appendLine("/** The USB side: Moondrop's vendor id and the HID report id of the SPV and Jiu protocols (data/moondrop/commands.json, usb). */")
+        out.appendLine("public object MoondropUsb {")
+        out.appendLine("    public const val VENDOR_ID: Int = ${hex(usb["vendor"])}")
+        out.appendLine("    public const val REPORT_ID: Int = ${hex(usb["spv_report_id"])}")
+        for ((k, v) in usb) if (v is String && k != "_about" && k != "vendor" && k != "spv_report_id") out.appendLine("    public const val ${k.uppercase()}: Int = ${hex(v)}")
+        out.appendLine("}")
+        out.appendLine()
+        @Suppress("UNCHECKED_CAST")
+        val spvCommands = data.getValue("spv_commands") as List<Map<String, Any?>>
+        out.appendLine("/** The SPV commands the sessions name (data/moondrop/commands.json, spv_commands). */")
+        out.appendLine("public object MoondropSpvCommands {")
+        for (c in spvCommands) out.appendLine("    public const val ${(c["id"] as String).uppercase()}: Int = ${num(c["command"])}")
+        out.appendLine("}")
+        out.appendLine()
+        out.appendLine("/** One SPV setting row: a one-byte control read and written with the same command number. */")
+        out.appendLine("public class MoondropSpvSetting(public val id: String, public val command: Int, public val kind: String, public val tab: String, public val group: String, public val min: Int, public val max: Int, public val scale: Int)")
+        out.appendLine()
+        out.appendLine("public object MoondropSpvSettings {")
+        out.appendLine("    public val ALL: List<MoondropSpvSetting> = listOf(")
+        for (r in spv) out.appendLine("        MoondropSpvSetting(${str(r["id"])}, ${num(r["get"])}, ${str(r["kind"])}, ${str(r["tab"])}, ${str(r["group"])}, ${num(r["min"] ?: 0)}, ${num(r["max"] ?: 1)}, ${num(r["scale"] ?: 1)}),")
+        out.appendLine("    )")
+        out.appendLine("}")
+        out.appendLine()
+        out.appendLine("/** A Moondrop product PairFree knows. [curation] are the modes it offers, [dacGain] names its gain table, [ble] whether its control channel is Bluetooth LE. */")
+        out.appendLine("public class MoondropModel(public val name: String, public val names: List<String>, public val ble: Boolean, public val curation: List<String>, public val dacGain: String?, public val eqBackend: String, public val chip: String, public val usb: Boolean, public val eqBands: Int, public val eqMinDb: Int? = null, public val eqMaxDb: Int? = null)")
+        out.appendLine()
+        out.appendLine("public object MoondropModels {")
+        out.appendLine("    /** The product whose Bluetooth name is [name] (the case and surrounding space do not count), or null. */")
+        out.appendLine("    public fun fromName(name: String): MoondropModel? = ALL.firstOrNull { m -> m.names.any { it.equals(name.trim(), ignoreCase = true) } }")
+        out.appendLine()
+        out.appendLine("    /** The shared model record the screens use. */")
+        out.appendLine("    public fun model(name: String): io.github.omegadestroyer.pairfree.protocol.Model? = fromName(name)?.let { io.github.omegadestroyer.pairfree.protocol.Model(it.name, listOf(it.name), \"Moondrop\", fitKeepsAnc = true) }")
+        out.appendLine()
+        out.appendLine("    public val ALL: List<MoondropModel> = listOf(")
+        for (m in models) {
+            @Suppress("UNCHECKED_CAST")
+            val names = (m["bluetooth_names"] as List<String>).joinToString(", ", "listOf(", ")") { str(it) }
+            @Suppress("UNCHECKED_CAST")
+            val modes = (m["curation"] as List<String>).joinToString(", ", "listOf(", ")") { str(it) }
+            out.appendLine("        MoondropModel(${str(m["name"])}, $names, ${m["transport"] == "ble"}, $modes, ${m["dac_gain"]?.let { str(it) } ?: "null"}, ${str(m["eq_backend"] ?: "gaia")}, ${str(m["chip"] ?: "")}, ${m["transport"] == "usb"}, ${(m["eq_bands"] as Number?)?.toInt() ?: 0}, ${(m["eq_min_db"] as Number?)?.toInt() ?: "null"}, ${(m["eq_max_db"] as Number?)?.toInt() ?: "null"}),")
+        }
+        out.appendLine("    )")
+        out.appendLine("}")
+        val dir = outputDir.get().asFile.resolve(packageName.get().replace('.', '/'))
+        dir.mkdirs()
+        dir.resolve("MoondropTables.kt").writeText(out.toString())
     }
 }
 
-tasks.register<GenerateTechnicsModels>("generateTechnicsModels") {
-    devices = rootProject.layout.projectDirectory.file("../data/technics/devices.json")
-    outputDir = layout.buildDirectory.dir("generated/technics")
+val generateMoondropTables = tasks.register<GenerateMoondropTables>("generateMoondropTables") {
+    commandsJson = rootProject.layout.projectDirectory.file("../data/moondrop/commands.json")
+    packageName = "io.github.omegadestroyer.pairfree.protocol.moondrop"
+    outputDir = layout.buildDirectory.dir("generated/moondrop")
+}
+
+/**
+ * The command ids a brand's vendor app uses, from data/<brand>/commands.json: one constant per id (`<FAMILY>_<ID>`), so GapAuditTest can check each is sent or explained.
+ * A brand whose app has no table of its own (Dell, Fairbuds: the docs' tables, docs/ADDING_A_VENDOR.md) lists its ids there.
+ */
+abstract class GenerateCommandIds : DefaultTask() {
+    @get:InputFile @get:PathSensitive(PathSensitivity.NONE)
+    abstract val commands: RegularFileProperty
+    @get:OutputDirectory abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun generate() {
+        val data = JsonSlurper().parse(commands.get().asFile) as Map<*, *>
+        val pkg = data["package"] as String
+        val obj = data["object"] as String
+        val seen = mutableSetOf<String>()
+        val out = StringBuilder("// Generated from ${commands.get().asFile.parentFile.name}/commands.json. Do not edit.\npackage $pkg\n\ninternal object $obj {\n")
+        for (row in data["commands"] as List<*>) {
+            val c = row as Map<*, *>
+            val family = (c["family"] as String).uppercase()
+            val id = c["id"] as String
+            require(id.matches(Regex("[0-9A-Fa-f]{2,8}"))) { "id $id" }
+            val name = "${family}_${id.uppercase()}"
+            require(seen.add(name)) { "twice: $name" }
+            out.appendLine("    const val $name: Int = 0x$id")
+        }
+        out.appendLine("}")
+        val target = outputDir.get().asFile.resolve("$obj.kt")
+        target.parentFile.mkdirs()
+        target.writeText(out.toString())
+    }
+}
+
+val generateDellCommandTables = tasks.register<GenerateCommandIds>("generateDellCommandTables") {
+    commands = rootProject.layout.projectDirectory.file("../data/dell/commands.json")
+    outputDir = layout.buildDirectory.dir("generated/dellCommands")
+}
+
+val generateFairbudsCommandTables = tasks.register<GenerateCommandIds>("generateFairbudsCommandTables") {
+    commands = rootProject.layout.projectDirectory.file("../data/fairbuds/commands.json")
+    outputDir = layout.buildDirectory.dir("generated/fairbudsCommands")
+}
+
+/** Writes a brand's wire constants, features, commands and models from data/<brand>/commands.json (written by tools/new_brand.py). */
+abstract class GenerateBrandTables : DefaultTask() {
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val commandsJson: RegularFileProperty
+
+    @get:Input
+    abstract val brandClass: Property<String>
+
+    @get:Input
+    abstract val packageName: Property<String>
+
+    @get:OutputDirectory
+    abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun generate() {
+        @Suppress("UNCHECKED_CAST")
+        val data = JsonSlurper().parse(commandsJson.get().asFile) as Map<String, Any?>
+        val b = brandClass.get()
+        fun str(v: Any?) = "\"" + (v as String).replace("\\", "\\\\").replace("\"", "\\\"").replace("$", "\\$") + "\""
+        fun num(v: Any?) = (v as Number).toInt()
+        @Suppress("UNCHECKED_CAST")
+        val wire = (data["wire"] as Map<String, Any?>?) ?: emptyMap()
+        @Suppress("UNCHECKED_CAST")
+        val features = (data["features"] as Map<String, Any?>?) ?: emptyMap()
+        @Suppress("UNCHECKED_CAST")
+        val commands = (data["commands"] as List<Map<String, Any?>>?) ?: emptyList()
+        @Suppress("UNCHECKED_CAST")
+        val models = (data["models"] as List<Map<String, Any?>>?) ?: emptyList()
+        val out = StringBuilder()
+        out.appendLine("// Generated from data/${b.lowercase()}/commands.json by the generate${b}Tables task. Do not edit.")
+        out.appendLine("package ${packageName.get()}")
+        out.appendLine()
+        out.appendLine("public object ${b}Wire {")
+        for ((k, v) in wire) out.appendLine(if (v is String) "    public const val ${k.uppercase()}: String = ${str(v)}" else "    public const val ${k.uppercase()}: Int = ${num(v)}")
+        for ((k, v) in features) out.appendLine("    public const val FEATURE_${k.uppercase()}: Int = ${num(v)}")
+        out.appendLine("}")
+        out.appendLine()
+        out.appendLine("/** One command: [get] is the read's number (or the only one), [set] the write's, [notification] the number the change is notified with. */")
+        out.appendLine("public class ${b}Command(public val id: String, public val feature: Int, public val get: Int, public val set: Int?, public val notification: Int?)")
+        out.appendLine()
+        out.appendLine("public object ${b}Commands {")
+        out.appendLine("    public val ALL: List<${b}Command> = listOf(")
+        for (c in commands) {
+            val f = c["feature"]
+            val feature = if (f is String) num(features.getValue(f)) else num(f ?: 0)
+            out.appendLine("        ${b}Command(${str(c["id"])}, $feature, ${num(c["command"])}, ${c["set"]?.let { num(it).toString() } ?: "null"}, ${c["notification"]?.let { num(it).toString() } ?: "null"}),")
+        }
+        out.appendLine("    )")
+        for (c in commands) out.appendLine("    public const val ${(c["id"] as String).uppercase().replace(Regex("[^A-Z0-9]"), "_")}: String = ${str(c["id"])}")
+        out.appendLine("}")
+        out.appendLine()
+        out.appendLine("public class ${b}Model(public val name: String, public val names: List<String>, public val transport: String, public val chip: String, public val kind: String)")
+        out.appendLine()
+        out.appendLine("public object ${b}Models {")
+        out.appendLine("    public val ALL: List<${b}Model> = listOf(")
+        for (m in models) {
+            @Suppress("UNCHECKED_CAST")
+            val names = ((m["bluetooth_names"] as List<String>?) ?: listOf(m["name"] as String)).joinToString(", ", "listOf(", ")") { str(it) }
+            val transport = m["transport"].let { if (it is List<*>) it.firstOrNull() as String? else it as String? } ?: ""
+            out.appendLine("        ${b}Model(${str(m["name"])}, $names, ${str(transport)}, ${str((m["chip"] as String?) ?: "")}, ${str((m["kind"] as String?) ?: "earbuds")}),")
+        }
+        out.appendLine("    )")
+        out.appendLine()
+        out.appendLine("    /** The product whose Bluetooth name is [name] (case and surrounding space do not count), or null. */")
+        out.appendLine("    public fun fromName(name: String): ${b}Model? = ALL.firstOrNull { m -> m.names.any { it.equals(name.trim(), ignoreCase = true) } }")
+        out.appendLine("}")
+        val dir = outputDir.get().asFile.resolve(packageName.get().replace('.', '/'))
+        dir.mkdirs()
+        dir.resolve("${b}Tables.kt").writeText(out.toString())
+    }
+}
+
+val generateYandexTables = tasks.register<GenerateBrandTables>("generateYandexTables") {
+    commandsJson = rootProject.layout.projectDirectory.file("../data/yandex/commands.json")
+    brandClass = "Yandex"
+    packageName = "io.github.omegadestroyer.pairfree.protocol.yandex"
+    outputDir = layout.buildDirectory.dir("generated/yandex")
+}
+
+/** Beyerdynamic's live model IDs, controller options and EQ reference vectors. */
+abstract class GenerateBeyerdynamicTables : DefaultTask() {
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val devices: RegularFileProperty
+
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val commands: RegularFileProperty
+
+    @get:OutputDirectory
+    abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun writeTables() {
+        val json = JsonSlurper()
+        val deviceData = json.parse(devices.get().asFile) as Map<*, *>
+        val commandData = json.parse(commands.get().asFile) as Map<*, *>
+        fun quote(value: Any?) = groovy.json.JsonOutput.toJson(value)
+        fun list(values: Any?) = (values as? List<*>).orEmpty()
+        fun strings(values: Any?) = list(values).joinToString(", ", transform = ::quote)
+        fun presets(values: List<*>) = values.joinToString(", ") { entry ->
+            val preset = entry as Map<*, *>
+            val gains = list(preset["gains"]).joinToString(", ") { (it as Number).toDouble().toString() }
+            "BeyerPreset(${preset["id"]}, ${quote(preset["name"])}, listOf($gains))"
+        }
+        val result = buildString {
+            appendLine("// Generated from data/beyerdynamic by generateBeyerdynamicTables.")
+            appendLine("package io.github.omegadestroyer.pairfree.protocol.beyerdynamic")
+            appendLine()
+            appendLine("import io.github.omegadestroyer.pairfree.protocol.Form")
+            appendLine()
+            for ((objectName, key) in listOf("BeyerUuid" to "uuids", "BeyerCmd" to "commands")) {
+                appendLine("internal object $objectName {")
+                (commandData[key] as Map<*, *>).forEach { (name, value) ->
+                    appendLine("    const val $name = ${if (value is String) quote(value) else value}")
+                }
+                appendLine("}")
+                appendLine()
+            }
+            val models = list(deviceData["products"])
+            for ((index, entry) in models.withIndex()) {
+                val row = entry as Map<*, *>
+                val gates = (row["gates"] as? Map<*, *>).orEmpty().entries.joinToString(", ") { (key, value) -> "${quote(key)} to $value" }
+                appendLine("private fun product$index() = BeyerProduct(")
+                appendLine("    ${row["id"]}, ${quote(row["name"])}, BeyerRoute.${row["route"]}, Form.${row["form"]}, listOf(${strings(row["aliases"])}),")
+                appendLine("    gates = mapOf($gates), hz = listOf(${list(row["hz"]).joinToString(", ")}), step = ${(row["step"] as? Number)?.toDouble() ?: 1.0}, range = ${row["range"] ?: 6},")
+                appendLine("    eq = BeyerEqFormat.${row["eq"] ?: "BYTE"}, keys = BeyerKeys.${row["keys"] ?: "NONE"}, features = setOf(${strings(row["features"])}),")
+                appendLine("    presets = listOf(${presets(list(row["presets"]) + list(row["presetsExtra"]))}),")
+                appendLine("    presetsV3 = listOf(${presets(list(row["presetsV3"]))}),")
+                appendLine("    timers = listOf(${list(row["timers"]).joinToString(", ")}),")
+                val gestures = (row["gestureActions"] as? Map<*, *>).orEmpty().entries.joinToString(", ") { (key, values) ->
+                    "$key to listOf(${list(values).joinToString(", ")})"
+                }
+                appendLine("    gestureActions = mapOf($gestures),")
+                appendLine(")")
+            }
+            appendLine("internal val BEYER_PRODUCTS: List<BeyerProduct> = listOf(${models.indices.joinToString(", ") { "product$it()" }})")
+        }
+        val target = outputDir.get().asFile.resolve("io/github/omegadestroyer/pairfree/protocol/beyerdynamic/BeyerTables.kt")
+        target.parentFile.mkdirs()
+        target.writeText(result)
+    }
+}
+
+val generateBeyerdynamicTables = tasks.register<GenerateBeyerdynamicTables>("generateBeyerdynamicTables") {
+    devices = rootProject.layout.projectDirectory.file("../data/beyerdynamic/devices.json")
+    commands = rootProject.layout.projectDirectory.file("../data/beyerdynamic/commands.json")
+    outputDir = layout.buildDirectory.dir("generated/beyerdynamic")
+}
+
+/** Teufel's commands, wire constants and model table from data/teufel/commands.json. */
+abstract class GenerateTeufelTables : DefaultTask() {
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val commandsJson: RegularFileProperty
+
+    @get:OutputDirectory
+    abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun writeTables() {
+        val data = JsonSlurper().parse(commandsJson.get().asFile) as Map<*, *>
+        fun quote(value: Any?) = groovy.json.JsonOutput.toJson(value)
+        fun list(values: Any?) = (values as? List<*>).orEmpty()
+        fun num(value: Any?): String = when (value) {
+            is Number -> if (value.toDouble() == Math.rint(value.toDouble()) && Math.abs(value.toDouble()) < 9e15) value.toLong().toString() else value.toDouble().toString()
+            else -> "0"
+        }
+        fun float(value: Any?): String = (value as? Number)?.toFloat()?.let { if (it == it.toLong().toFloat()) "${it.toLong()}.0f" else "${it}f" } ?: "0.0f"
+        fun double(value: Any?): String = (value as? Number)?.toDouble()?.let { if (it == it.toLong().toDouble()) "${it.toLong()}.0" else it.toString() } ?: "0.0"
+        val out = StringBuilder()
+        out.appendLine("// Generated from data/teufel/commands.json by the generateTeufelTables task. Do not edit.")
+        out.appendLine("package io.github.omegadestroyer.pairfree.protocol.teufel")
+        out.appendLine()
+        out.appendLine("import io.github.omegadestroyer.pairfree.protocol.Form")
+        out.appendLine()
+        out.appendLine("public object TeufelWire {")
+        (data["wire"] as Map<*, *>).forEach { (k, v) ->
+            if (v is String) out.appendLine("    public const val $k: String = ${quote(v)}")
+            else out.appendLine("    public const val $k: Int = ${num(v)}")
+        }
+        out.appendLine("}")
+        out.appendLine()
+        out.appendLine("public object TeufelCommands {")
+        list(data["commands"]).forEach { entry ->
+            val c = entry as Map<*, *>
+            out.appendLine("    public const val ${c["const"]}: Int = ${num(c["value"])}")
+        }
+        out.appendLine("}")
+        out.appendLine()
+        out.appendLine("public data class TeufelPadPoint(public val name: String, public val x: Float, public val y: Float)")
+        out.appendLine("public data class TeufelExtraBand(public val gainDb: Double, public val hz: Int, public val q: Double)")
+        out.appendLine("public data class TeufelPadSpec(")
+        out.appendLine("    public val baseDb: Double, public val bassMin: Int, public val bassMax: Int, public val piecewiseBass: Boolean,")
+        out.appendLine("    public val midMax: Int, public val trebleMin: Int, public val trebleMax: Int,")
+        out.appendLine("    public val independent: Boolean, public val headroom: Boolean, public val negativeHeadroom: Boolean,")
+        out.appendLine("    public val extras: List<TeufelExtraBand>,")
+        out.appendLine(")")
+        out.appendLine("public data class TeufelBandTuning(public val gainDb: Double, public val q: Double, public val hz: Int)")
+        out.appendLine("public data class TeufelP2Preset(public val name: String, public val gains: List<Double>)")
+        out.appendLine("public data class TeufelModel(")
+        out.appendLine("    public val name: String,")
+        out.appendLine("    public val names: List<String>,")
+        out.appendLine("    public val family: TeufelFamily,")
+        out.appendLine("    public val form: Form,")
+        out.appendLine("    public val built: Boolean,")
+        out.appendLine("    public val features: Set<TeufelFeature>,")
+        out.appendLine("    public val colours: List<Int>,")
+        out.appendLine("    public val transport: String,")
+        out.appendLine("    public val pad: TeufelPadSpec?,")
+        out.appendLine("    public val tuning: List<TeufelBandTuning>,")
+        out.appendLine("    public val customGroup: Int,")
+        out.appendLine("    public val p2Presets: List<TeufelP2Preset>,")
+        out.appendLine("    public val batteryTable: TeufelBatteryTable,")
+        out.appendLine(")")
+        out.appendLine()
+        out.appendLine("public object TeufelTables {")
+        val tables = data["tables"] as Map<*, *>
+        val autoOff = list(tables["AUTO_OFF"]).joinToString(", ") { entry ->
+            val pair = entry as List<*>
+            "Pair(${quote(pair[0])}, ${num(pair[1])})"
+        }
+        out.appendLine("    public val AUTO_OFF: List<Pair<String, Int>> = listOf($autoOff)")
+        val points = list(tables["PAD_POINTS"]).joinToString(", ") { entry ->
+            val p = entry as List<*>
+            "TeufelPadPoint(${quote(p[0])}, ${float(p[1])}, ${float(p[2])})"
+        }
+        out.appendLine("    public val PAD_POINTS: List<TeufelPadPoint> = listOf($points)")
+        tables.forEach { (name, value) ->
+            if (name == "AUTO_OFF" || name == "PAD_POINTS") return@forEach
+            val entries = (value as Map<*, *>).entries.joinToString(", ") { (option, code) -> "${num(code)} to ${quote(option)}" }
+            out.appendLine("    public val $name: Map<Int, String> = mapOf($entries)")
+        }
+        val colours = list(data["colours"]).joinToString(", ") { entry ->
+            val c = entry as Map<*, *>
+            "${num(c["id"])} to ${quote("c" + num(c["id"]))}"
+        }
+        out.appendLine("    public val COLOUR_OPTIONS: Map<Int, String> = mapOf($colours)")
+        out.appendLine("}")
+        out.appendLine()
+        out.appendLine("public object TeufelModels {")
+        out.appendLine("    public val ALL: List<TeufelModel> = listOf(")
+        list(data["models"]).forEach { entry ->
+            val m = entry as Map<*, *>
+            val names = list(m["names"]).joinToString(", ", "listOf(", ")") { quote(it) }
+            val features = list(m["features"]).joinToString(", ", "setOf(", ")") { "TeufelFeature.$it" }
+            val cols = list(m["colours"]).joinToString(", ", "listOf(", ")") { num(it) }
+            val pad = m["pad"] as? Map<*, *>
+            val padText = if (pad == null) "null" else {
+                val extras = list(pad["extras"]).joinToString(", ", "listOf(", ")") { e ->
+                    val x = e as Map<*, *>
+                    "TeufelExtraBand(${double(x["gainDb"])}, ${num(x["hz"])}, ${double(x["q"])})"
+                }
+                "TeufelPadSpec(${double(pad["baseDb"])}, ${num(pad["bassMin"])}, ${num(pad["bassMax"])}, ${pad["piecewiseBass"]}, " +
+                    "${num(pad["midMax"])}, ${num(pad["trebleMin"])}, ${num(pad["trebleMax"])}, ${pad["independent"]}, ${pad["headroom"]}, ${pad["negativeHeadroom"]}, $extras)"
+            }
+            val tuning = list(m["tuning"]).joinToString(", ", "listOf(", ")") { e ->
+                val x = e as Map<*, *>
+                "TeufelBandTuning(${double(x["gainDb"])}, ${double(x["q"])}, ${num(x["hz"])})"
+            }
+            val presets = (m["p2Presets"] as? Map<*, *>)?.entries?.joinToString(", ", "listOf(", ")") { (name, gains) ->
+                val g = list(gains).joinToString(", ") { double(it) }
+                "TeufelP2Preset(${quote(name)}, listOf($g))"
+            } ?: "emptyList()"
+            out.appendLine("        TeufelModel(${quote(m["name"])}, $names, TeufelFamily.${(m["family"] as String).uppercase()}, Form.${m["form"]}, ${m["built"]}, $features, $cols, ${quote(m["transport"])}, $padText, $tuning, ${num(m["customGroup"] ?: 0)}, $presets, TeufelBatteryTable.${m["batteryTable"] ?: "DEFAULT"}),")
+        }
+        out.appendLine("    )")
+        out.appendLine()
+        out.appendLine("    /** The product whose Bluetooth name is [name] (case and surrounding space do not count), or null. */")
+        out.appendLine("    public fun fromName(name: String): TeufelModel? = ALL.firstOrNull { m -> m.names.any { it.equals(name.trim(), ignoreCase = true) } }")
+        out.appendLine("}")
+        val dir = outputDir.get().asFile.resolve("io/github/omegadestroyer/pairfree/protocol/teufel")
+        dir.mkdirs()
+        dir.resolve("TeufelTables.kt").writeText(out.toString())
+    }
+}
+
+val generateTeufelTables = tasks.register<GenerateTeufelTables>("generateTeufelTables") {
+    commandsJson = rootProject.layout.projectDirectory.file("../data/teufel/commands.json")
+    outputDir = layout.buildDirectory.dir("generated/teufel")
+}
+
+/** Motorola's MIPP PDU constants, features, opcodes, value tables and model table from data/motorola/commands.json. */
+abstract class GenerateMotorolaTables : DefaultTask() {
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val commandsJson: RegularFileProperty
+
+    @get:OutputDirectory
+    abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun writeTables() {
+        val data = JsonSlurper().parse(commandsJson.get().asFile) as Map<*, *>
+        fun quote(value: Any?) = groovy.json.JsonOutput.toJson(value)
+        fun list(values: Any?) = (values as? List<*>).orEmpty()
+        fun int(value: Any?): String = (value as Number).toInt().toString()
+        fun isFloat(value: Any?): Boolean = value is Double || value is Float || value is java.math.BigDecimal ||
+            (value is Number && value.toDouble() != Math.rint(value.toDouble()))
+        fun double(value: Any?): String = (value as? Number)?.toDouble()?.let { if (it == it.toLong().toDouble()) "${it.toLong()}.0" else it.toString() } ?: "0.0"
+        val out = StringBuilder()
+        out.appendLine("// Generated from data/motorola/commands.json by the generateMotorolaTables task. Do not edit.")
+        out.appendLine("package io.github.omegadestroyer.pairfree.protocol.motorola")
+        out.appendLine()
+        out.appendLine("public object MotorolaWire {")
+        (data["wire"] as Map<*, *>).forEach { (k, v) ->
+            when {
+                v is String -> out.appendLine("    public const val $k: String = ${quote(v)}")
+                isFloat(v) -> out.appendLine("    public const val $k: Double = ${double(v)}")
+                else -> out.appendLine("    public const val $k: Int = ${int(v)}")
+            }
+        }
+        out.appendLine("}")
+        out.appendLine()
+        out.appendLine("public object MotorolaFeatures {")
+        (data["features"] as Map<*, *>).forEach { (k, v) ->
+            out.appendLine("    public const val $k: Int = ${int(v)}")
+        }
+        out.appendLine("}")
+        out.appendLine()
+        out.appendLine("public object MotorolaCommands {")
+        list(data["commands"]).forEach { entry ->
+            val c = entry as Map<*, *>
+            out.appendLine("    public const val ${c["const"]}: Int = ${int(c["value"])}")
+        }
+        out.appendLine("}")
+        out.appendLine()
+        out.appendLine("public object MotorolaTables {")
+        val tables = data["tables"] as Map<*, *>
+        fun intList(values: Any?): String = list(values).joinToString(", ") { int(it) }
+        fun intMap(values: Any?): String = (values as Map<*, *>).entries.joinToString(", ") { (option, code) -> "${quote(option)} to ${int(code)}" }
+        fun stringMap(values: Any?): String = (values as Map<*, *>).entries.joinToString(", ") { (code, option) -> "${(code as String).toInt()} to ${quote(option)}" }
+        fun pairMap(values: Any?): String = (values as Map<*, *>).entries.joinToString(", ") { (name, pair) -> "${quote(name)} to listOf(${intList(pair)})" }
+        out.appendLine("    public val GESTURE_ACTIONS: Map<String, Int> = mapOf(${intMap(tables["GESTURE_ACTIONS"])})")
+        out.appendLine("    public val GESTURE_ACTION_NAMES: Map<Int, String> = mapOf(${stringMap(tables["GESTURE_ACTION_NAMES"])})")
+        out.appendLine("    public val EQ_PRESET_IDS: Map<String, Int> = mapOf(${intMap(tables["EQ_PRESET_IDS"])})")
+        out.appendLine("    public val EQ_PRESET_NAMES: Map<Int, String> = mapOf(${stringMap(tables["EQ_PRESET_NAMES"])})")
+        out.appendLine("    public val EQ_5_BAND_HZ: List<Int> = listOf(${intList(tables["EQ_5_BAND_HZ"])})")
+        out.appendLine("    public val EQ_10_BAND_HZ: List<Int> = listOf(${intList(tables["EQ_10_BAND_HZ"])})")
+        out.appendLine("    public val ANC_PAIRS: Map<String, List<Int>> = mapOf(${pairMap(tables["ANC_PAIRS"])})")
+        out.appendLine("    public val SPATIAL_PAIRS: Map<String, List<Int>> = mapOf(${pairMap(tables["SPATIAL_PAIRS"])})")
+        out.appendLine("}")
+        out.appendLine()
+        out.appendLine("public data class MotorolaModel(")
+        out.appendLine("    public val name: String,")
+        out.appendLine("    public val names: List<String>,")
+        out.appendLine("    public val productId: String,")
+        out.appendLine("    public val internalName: String,")
+        out.appendLine("    public val deviceType: Int,")
+        out.appendLine("    public val features: Set<Int>,")
+        out.appendLine("    public val gestureVariant: Int,")
+        out.appendLine("    public val gestureTypes: List<Int>,")
+        out.appendLine("    public val callControlActions: List<Int>,")
+        out.appendLine("    public val noneSupported: Boolean,")
+        out.appendLine("    public val fiveBand: Boolean,")
+        out.appendLine("    public val colourId: Int,")
+        out.appendLine("    public val transport: String,")
+        out.appendLine("    public val tested: Boolean,")
+        out.appendLine(")")
+        out.appendLine()
+        out.appendLine("public object MotorolaModels {")
+        out.appendLine("    public val ALL: List<MotorolaModel> = listOf(")
+        list(data["models"]).forEach { entry ->
+            val m = entry as Map<*, *>
+            val names = list(m["names"]).joinToString(", ", "listOf(", ")") { quote(it) }
+            val features = list(m["features"]).joinToString(", ", "setOf(", ")") { int(it) }
+            val types = list(m["gesture_types"]).joinToString(", ", "listOf(", ")") { int(it) }
+            val calls = list(m["call_control_actions"]).joinToString(", ", "listOf(", ")") { int(it) }
+            out.appendLine("        MotorolaModel(${quote(m["name"])}, $names, ${quote(m["product_id"])}, ${quote(m["internal_name"])}, ${int(m["device_type"])}, $features, ${int(m["gesture_variant"])}, $types, $calls, ${m["none_supported"]}, ${m["five_band"]}, ${int(m["colour_id"])}, ${quote(m["transport"])}, ${m["tested"]}),")
+        }
+        out.appendLine("    )")
+        out.appendLine()
+        out.appendLine("    /** The product whose Bluetooth name is [name] (case and surrounding space do not count), or null. */")
+        out.appendLine("    public fun fromName(name: String): MotorolaModel? = ALL.firstOrNull { m -> m.names.any { it.equals(name.trim(), ignoreCase = true) } }")
+        out.appendLine()
+        out.appendLine("    /** The product with product id [productId] (for example XT2645-1), or null. */")
+        out.appendLine("    public fun fromProductId(productId: String): MotorolaModel? = ALL.firstOrNull { it.productId == productId.trim() }")
+        out.appendLine("}")
+        val dir = outputDir.get().asFile.resolve("io/github/omegadestroyer/pairfree/protocol/motorola")
+        dir.mkdirs()
+        dir.resolve("MotorolaTables.kt").writeText(out.toString())
+    }
+}
+
+val generateMotorolaTables = tasks.register<GenerateMotorolaTables>("generateMotorolaTables") {
+    commandsJson = rootProject.layout.projectDirectory.file("../data/motorola/commands.json")
+    outputDir = layout.buildDirectory.dir("generated/motorola")
+}
+
+/** KZ's wire constants, the 200 commands of its two bundled protocol families (JieLi RCSP and Qualcomm GAIA), its value tables and its two models. */
+abstract class GenerateKzTables : DefaultTask() {
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val commandsJson: RegularFileProperty
+
+    @get:Input
+    abstract val packageName: Property<String>
+
+    @get:OutputDirectory
+    abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun generate() {
+        @Suppress("UNCHECKED_CAST")
+        val data = JsonSlurper().parse(commandsJson.get().asFile) as Map<String, Any?>
+        fun quote(value: Any?) = groovy.json.JsonOutput.toJson(value)
+        fun str(value: Any?) = quote(value)
+        fun num(value: Any?) = (value as Number).toInt()
+        fun intList(values: Any?) = (values as List<*>).joinToString(", ", "listOf(", ")") { num(it).toString() }
+        fun stringList(values: Any?) = (values as List<*>).joinToString(", ", "listOf(", ")") { str(it) }
+        fun intMap(values: Any?): String {
+            val entries = (values as Map<*, *>).entries.sortedBy { (it.key as String).toInt() }
+            return entries.joinToString(", ", "mapOf(", ")") { (k, v) -> "${(k as String).toInt()} to ${str(v)}" }
+        }
+        val out = StringBuilder()
+        out.appendLine("// Generated from data/kz/commands.json by the generateKzTables task. Do not edit.")
+        out.appendLine("package ${packageName.get()}")
+        out.appendLine()
+        out.appendLine("public object KzWire {")
+        @Suppress("UNCHECKED_CAST")
+        for ((k, v) in (data["wire"] as Map<String, Any?>)) {
+            when (v) {
+                is String -> out.appendLine("    public const val ${k.uppercase()}: String = ${str(v)}")
+                is Number -> {
+                    val n = v.toLong()
+                    if (n > Int.MAX_VALUE) out.appendLine("    public const val ${k.uppercase()}: Long = ${n}L")
+                    else out.appendLine("    public const val ${k.uppercase()}: Int = ${n.toInt()}")
+                }
+            }
+        }
+        out.appendLine("}")
+        out.appendLine()
+        out.appendLine("public object KzCommands {")
+        @Suppress("UNCHECKED_CAST")
+        for (c in (data["commands"] as List<Map<String, Any?>>)) {
+            out.appendLine("    public const val ${c["const"]}: Int = ${num(c["value"])}")
+        }
+        out.appendLine("}")
+        out.appendLine()
+        out.appendLine("public object KzTables {")
+        @Suppress("UNCHECKED_CAST")
+        val tables = data["tables"] as Map<String, Any?>
+        for ((k, v) in tables) {
+            when (v) {
+                is List<*> -> {
+                    if (v.isNotEmpty() && v[0] is List<*>) {
+                        out.appendLine("    public val ${k}: List<List<Int>> = listOf(${v.joinToString(", ") { intList(it) }})")
+                    } else if (v.isNotEmpty() && v[0] is String) {
+                        out.appendLine("    public val ${k}: List<String> = ${stringList(v)}")
+                    } else if (v.isNotEmpty() && v[0] is Number) {
+                        out.appendLine("    public val ${k}: List<Int> = ${intList(v)}")
+                    }
+                }
+                is Map<*, *> -> out.appendLine("    public val ${k}: Map<Int, String> = ${intMap(v)}")
+                is String -> out.appendLine("    public val ${k}: String = ${str(v)}")
+                is Number -> out.appendLine("    public val ${k}: Int = ${num(v)}")
+            }
+        }
+        out.appendLine("}")
+        out.appendLine()
+        out.appendLine("public class KzModel(")
+        out.appendLine("    public val name: String,")
+        out.appendLine("    public val names: List<String>,")
+        out.appendLine("    public val transport: List<String>,")
+        out.appendLine("    public val chip: String,")
+        out.appendLine("    public val kind: String,")
+        out.appendLine("    public val protocols: List<String>,")
+        out.appendLine("    public val tested: Boolean,")
+        out.appendLine(")")
+        out.appendLine()
+        out.appendLine("public object KzModels {")
+        out.appendLine("    public val ALL: List<KzModel> = listOf(")
+        @Suppress("UNCHECKED_CAST")
+        for (m in (data["models"] as List<Map<String, Any?>>)) {
+            out.appendLine("        KzModel(${str(m["name"])}, ${stringList(m["names"])}, ${stringList(m["transport"])}, ${str(m["chip"])}, ${str(m["kind"])}, ${stringList(m["protocols"])}, ${m["tested"]}),")
+        }
+        out.appendLine("    )")
+        out.appendLine()
+        out.appendLine("    /** The product whose Bluetooth name is [name] (case and surrounding space do not count), or null. */")
+        out.appendLine("    public fun fromName(name: String): KzModel? = ALL.firstOrNull { m -> m.names.any { it.equals(name.trim(), ignoreCase = true) } }")
+        out.appendLine("}")
+        val dir = outputDir.get().asFile.resolve(packageName.get().replace('.', '/'))
+        dir.mkdirs()
+        dir.resolve("KzTables.kt").writeText(out.toString())
+    }
+}
+
+val generateKzTables = tasks.register<GenerateKzTables>("generateKzTables") {
+    commandsJson = rootProject.layout.projectDirectory.file("../data/kz/commands.json")
+    packageName = "io.github.omegadestroyer.pairfree.protocol.kz"
+    outputDir = layout.buildDirectory.dir("generated/kz")
+}
+
+val generateXiaomiTables = tasks.register<GenerateBrandTables>("generateXiaomiTables") {
+    commandsJson = rootProject.layout.projectDirectory.file("../data/xiaomi/commands.json")
+    brandClass = "Xiaomi"
+    packageName = "io.github.omegadestroyer.pairfree.protocol.xiaomi"
+    outputDir = layout.buildDirectory.dir("generated/xiaomi")
+}
+
+/** Xiaomi's per-product function table (data/xiaomi/products.json): which functions each product has, with the gesture actions, levels, effects and scenes it offers. */
+abstract class GenerateXiaomiProductTables : DefaultTask() {
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val productsJson: RegularFileProperty
+
+    @get:Input
+    abstract val packageName: Property<String>
+
+    @get:OutputDirectory
+    abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun generate() {
+        @Suppress("UNCHECKED_CAST")
+        val data = JsonSlurper().parse(productsJson.get().asFile) as Map<String, Any?>
+        fun str(value: Any?) = "\"" + (value as String).replace("\\", "\\\\").replace("\"", "\\\"").replace("$", "\\$") + "\""
+        val out = StringBuilder()
+        out.appendLine("// Generated from data/xiaomi/products.json by the generateXiaomiProductTables task. Do not edit.")
+        out.appendLine("package ${packageName.get()}")
+        out.appendLine()
+        out.appendLine("/** One product: the ids its earbuds report (item 3 of the target info) and, per function id of the app, the lists the app's server gave for it. */")
+        out.appendLine("public class XiaomiProduct(public val name: String, public val vendor: Int, public val product: Int, public val funcs: Map<Int, Map<String, List<Int>>>)")
+        out.appendLine()
+        out.appendLine("public object XiaomiProducts {")
+        out.appendLine("    public val ALL: List<XiaomiProduct> = listOf(")
+        @Suppress("UNCHECKED_CAST")
+        for (p in (data["products"] as List<Map<String, Any?>>)) {
+            val funcs = (p["funcs"] as Map<String, Map<String, List<Number>>>).entries.joinToString(", ", "mapOf(", ")") { (id, facts) ->
+                "${id.toInt()} to " + if (facts.isEmpty()) "emptyMap()" else facts.entries.joinToString(", ", "mapOf(", ")") { (k, v) ->
+                    "${str(k)} to " + v.joinToString(", ", "listOf(", ")") { it.toInt().toString() }
+                }
+            }
+            out.appendLine("        XiaomiProduct(${str(p["name"])}, ${(p["vendor"] as Number).toInt()}, ${(p["product"] as Number).toInt()}, $funcs),")
+        }
+        out.appendLine("    )")
+        out.appendLine()
+        out.appendLine("    private fun key(name: String) = name.lowercase().filter { it.isLetterOrDigit() }")
+        out.appendLine()
+        out.appendLine("    public fun byIds(vendor: Int, product: Int): XiaomiProduct? = ALL.firstOrNull { it.vendor == vendor && it.product == product }")
+        out.appendLine()
+        out.appendLine("    public fun byName(name: String): XiaomiProduct? = ALL.firstOrNull { key(it.name) == key(name) }")
+        out.appendLine("}")
+        val dir = outputDir.get().asFile.resolve(packageName.get().replace('.', '/'))
+        dir.mkdirs()
+        dir.resolve("XiaomiProducts.kt").writeText(out.toString())
+    }
+}
+
+val generateXiaomiProductTables = tasks.register<GenerateXiaomiProductTables>("generateXiaomiProductTables") {
+    productsJson = rootProject.layout.projectDirectory.file("../data/xiaomi/products.json")
+    packageName = "io.github.omegadestroyer.pairfree.protocol.xiaomi"
+    outputDir = layout.buildDirectory.dir("generated/xiaomiProducts")
+}
+
+/** TOZO's wire constants, its command ids, value tables and the 214 marks of the app's function table. */
+abstract class GenerateTozoTables : DefaultTask() {
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val commandsJson: RegularFileProperty
+
+    @get:Input
+    abstract val packageName: Property<String>
+
+    @get:OutputDirectory
+    abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun generate() {
+        @Suppress("UNCHECKED_CAST")
+        val data = JsonSlurper().parse(commandsJson.get().asFile) as Map<String, Any?>
+        fun quote(value: Any?) = groovy.json.JsonOutput.toJson(value)
+        fun str(value: Any?) = quote(value)
+        fun num(value: Any?) = (value as Number).toInt()
+        fun intList(values: Any?) = (values as List<*>).joinToString(", ", "listOf(", ")") { num(it).toString() }
+        fun stringList(values: Any?) = (values as List<*>).joinToString(", ", "listOf(", ")") { str(it) }
+        fun intMap(values: Any?): String {
+            val entries = (values as Map<*, *>).entries.sortedBy { (it.key as String).toInt() }
+            return entries.joinToString(", ", "mapOf(", ")") { (k, v) -> "${(k as String).toInt()} to ${str(v)}" }
+        }
+        val out = StringBuilder()
+        out.appendLine("// Generated from data/tozo/commands.json by the generateTozoTables task. Do not edit.")
+        out.appendLine("package ${packageName.get()}")
+        out.appendLine()
+        out.appendLine("public object TozoWire {")
+        @Suppress("UNCHECKED_CAST")
+        for ((k, v) in (data["wire"] as Map<String, Any?>)) {
+            when (v) {
+                is String -> out.appendLine("    public const val ${k.uppercase()}: String = ${str(v)}")
+                is Number -> {
+                    val n = v.toLong()
+                    if (n > Int.MAX_VALUE) out.appendLine("    public const val ${k.uppercase()}: Long = ${n}L")
+                    else out.appendLine("    public const val ${k.uppercase()}: Int = ${n.toInt()}")
+                }
+            }
+        }
+        out.appendLine("}")
+        out.appendLine()
+        out.appendLine("public object TozoCommands {")
+        @Suppress("UNCHECKED_CAST")
+        for (c in (data["commands"] as List<Map<String, Any?>>)) {
+            out.appendLine("    public const val ${c["const"]}: Int = ${num(c["value"])}")
+        }
+        out.appendLine("}")
+        out.appendLine()
+        out.appendLine("public object TozoTables {")
+        @Suppress("UNCHECKED_CAST")
+        val tables = data["tables"] as Map<String, Any?>
+        for ((k, v) in tables) {
+            when (v) {
+                is List<*> -> {
+                    if (v.isNotEmpty() && v[0] is List<*>) {
+                        out.appendLine("    public val ${k}: List<List<Int>> = listOf(${v.joinToString(", ") { intList(it) }})")
+                    } else if (v.isNotEmpty() && v[0] is String) {
+                        out.appendLine("    public val ${k}: List<String> = ${stringList(v)}")
+                    } else if (v.isNotEmpty() && v[0] is Number) {
+                        out.appendLine("    public val ${k}: List<Int> = ${intList(v)}")
+                    }
+                }
+                is Map<*, *> -> out.appendLine("    public val ${k}: Map<Int, String> = ${intMap(v)}")
+                is String -> out.appendLine("    public val ${k}: String = ${str(v)}")
+                is Number -> out.appendLine("    public val ${k}: Int = ${num(v)}")
+            }
+        }
+        out.appendLine("}")
+        out.appendLine()
+        out.appendLine("public class TozoModel(")
+        out.appendLine("    public val mark: String,")
+        out.appendLine("    public val name: String,")
+        out.appendLine("    public val names: List<String>,")
+        out.appendLine("    public val kind: String,")
+        out.appendLine("    public val chip: String,")
+        out.appendLine("    public val stack: String,")
+        out.appendLine("    public val touch: Int,")
+        out.appendLine("    public val features: Set<String>,")
+        out.appendLine("    /** The wallpapers a charging case holds, chosen by number from 1 (the app's list of the case, or its twelve pictures); 0 for the others. */")
+        out.appendLine("    public val wallpapers: Int = 0,")
+        out.appendLine(")")
+        out.appendLine()
+        out.appendLine("public object TozoModels {")
+        out.appendLine("    public val ALL: List<TozoModel> = listOf(")
+        @Suppress("UNCHECKED_CAST")
+        for (m in (data["models"] as List<Map<String, Any?>>)) {
+            out.appendLine("        TozoModel(${str(m["mark"])}, ${str(m["name"])}, ${stringList(m["names"])}, ${str(m["kind"])}, ${str(m["chip"])}, ${str(m["stack"])}, ${num(m["touch"])}, setOf(${(m["features"] as List<*>).joinToString(", ") { str(it) }}), ${num(m["wallpapers"] ?: 0)}),")
+        }
+        out.appendLine("    )")
+        out.appendLine()
+        out.appendLine("    /** The product of the app's function table whose mark (the id its Bluetooth advert carries) is [mark], or null. */")
+        out.appendLine("    public fun fromMark(mark: String): TozoModel? = ALL.firstOrNull { it.mark.equals(mark.trim(), ignoreCase = true) }")
+        out.appendLine()
+        out.appendLine("    /** The product whose Bluetooth name is [name] (case and surrounding space do not count), or null. */")
+        out.appendLine("    public fun fromName(name: String): TozoModel? = ALL.firstOrNull { m -> m.names.any { it.equals(name.trim(), ignoreCase = true) } }")
+        out.appendLine("}")
+        val dir = outputDir.get().asFile.resolve(packageName.get().replace('.', '/'))
+        dir.mkdirs()
+        dir.resolve("TozoTables.kt").writeText(out.toString())
+    }
+}
+
+val generateTozoTables = tasks.register<GenerateTozoTables>("generateTozoTables") {
+    commandsJson = rootProject.layout.projectDirectory.file("../data/tozo/commands.json")
+    packageName = "io.github.omegadestroyer.pairfree.protocol.tozo"
+    outputDir = layout.buildDirectory.dir("generated/tozo")
+}
+
+/** Writes Walker's services, frame constants, command ids and products from data/walkers/commands.json. */
+abstract class GenerateWalkersTables : DefaultTask() {
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val commandsJson: RegularFileProperty
+
+    @get:Input
+    abstract val packageName: Property<String>
+
+    @get:OutputDirectory
+    abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun generate() {
+        @Suppress("UNCHECKED_CAST")
+        val data = JsonSlurper().parse(commandsJson.get().asFile, "UTF-8") as Map<String, Any?>
+        fun str(v: Any?) = "\"" + (v as String).replace("\\", "\\\\").replace("\"", "\\\"").replace("$", "\\$") + "\""
+        fun list(v: Any?) = ((v as List<*>?) ?: emptyList<Any?>()).joinToString(", ", "listOf(", ")") { str(it) }
+        @Suppress("UNCHECKED_CAST")
+        val wire = data.getValue("wire") as Map<String, Any?>
+        @Suppress("UNCHECKED_CAST")
+        val commands = data.getValue("commands") as List<Map<String, Any?>>
+        @Suppress("UNCHECKED_CAST")
+        val models = data.getValue("models") as List<Map<String, Any?>>
+
+        val out = StringBuilder()
+        out.appendLine("// Generated from data/walkers/commands.json by the generateWalkersTables task. Do not edit.")
+        out.appendLine("package ${packageName.get()}")
+        out.appendLine()
+        out.appendLine("/** The services and frame constants (data/walkers/commands.json). */")
+        out.appendLine("public object WalkersWire {")
+        for ((k, v) in wire) out.appendLine(if (v is String) "    public const val ${k.uppercase()}: String = ${str(v)}" else "    public const val ${k.uppercase()}: Int = ${(v as Number).toInt()}")
+        out.appendLine("}")
+        out.appendLine()
+        out.appendLine("/** Every command id of the app, per protocol family (`<FAMILY>_<ID>`). */")
+        out.appendLine("public object WalkersCommands {")
+        val seen = mutableSetOf<String>()
+        for (c in commands) {
+            val id = c["id"] as String
+            require(id.matches(Regex("[0-9A-F]{2,4}"))) { "id $id" }
+            val name = "${(c["family"] as String).uppercase()}_$id"
+            require(seen.add(name)) { "twice: $name" }
+            out.appendLine("    public const val $name: Int = 0x$id")
+        }
+        out.appendLine("}")
+        out.appendLine()
+        @Suppress("UNCHECKED_CAST")
+        val eq = data.getValue("eq") as Map<String, Any?>
+        @Suppress("UNCHECKED_CAST")
+        val presets = eq.getValue("presets") as List<Map<String, Any?>>
+        fun ints(v: Any?) = (v as List<*>).joinToString(", ", "listOf(", ")") { (it as Number).toInt().toString() }
+        out.appendLine("/** The Disrupter's equalizer as the app shows it: its ten bands, ranges and the presets of the app's bundled defaults. */")
+        out.appendLine("public object WalkersEqTable {")
+        out.appendLine("    public val BANDS_HZ: List<Int> = ${ints(eq["bands_hz"])}")
+        out.appendLine("    public const val RANGE_DB: Int = ${(eq["range_db"] as Number).toInt()}")
+        out.appendLine("    public const val PREAMP_MIN_DB: Int = ${(eq["preamp_min_db"] as Number).toInt()}")
+        out.appendLine("    public const val PREAMP_MAX_DB: Int = ${(eq["preamp_max_db"] as Number).toInt()}")
+        out.appendLine("    /** The presets by name: gains in dB per band. Each applies a preamp of 0. */")
+        out.appendLine("    public val PRESETS: Map<String, List<Int>> = mapOf(")
+        for (p in presets) out.appendLine("        ${str(p["name"])} to ${ints(p["gains"])},")
+        out.appendLine("    )")
+        out.appendLine("}")
+        out.appendLine()
+        out.appendLine("/** The protocol family a product speaks. */")
+        out.appendLine("public enum class WalkersFamily { MUFF, WALKIE, GAIA, AUDIOWISE, BLUETRUM }")
+        out.appendLine()
+        out.appendLine("/**")
+        out.appendLine(" * One product. [classicNames] and [leNames] are what the app matches; [guesses] are spellings its tutorials use. [volumeMax] is the top of the")
+        out.appendLine(" * ambient volume slider (null where the muff itself says), [balance] that the app has an Ear Balance for it, [percentBattery] that its battery is")
+        out.appendLine(" * already a percentage.")
+        out.appendLine(" */")
+        out.appendLine("public class WalkersModel(")
+        out.appendLine("    public val id: String,")
+        out.appendLine("    public val name: String,")
+        out.appendLine("    public val family: WalkersFamily,")
+        out.appendLine("    public val classicNames: List<String>,")
+        out.appendLine("    public val leNames: List<String>,")
+        out.appendLine("    public val guesses: List<String>,")
+        out.appendLine("    public val volumeMax: Int?,")
+        out.appendLine("    public val balance: Boolean,")
+        out.appendLine("    public val listeningHiddenInApp: Boolean,")
+        out.appendLine("    public val percentBattery: Boolean,")
+        out.appendLine(")")
+        out.appendLine()
+        out.appendLine("public object WalkersModels {")
+        out.appendLine("    public val ALL: List<WalkersModel> = listOf(")
+        for (m in models) {
+            val volume = (m["volume_max"] as Number?)?.toInt()?.toString() ?: "null"
+            out.appendLine(
+                "        WalkersModel(${str(m["id"])}, ${str(m["name"])}, WalkersFamily.${(m["family"] as String).uppercase()}, ${list(m["classic_names"])}, ${list(m["le_names"])}, ${list(m["guesses"])}, " +
+                    "$volume, ${m["balance"] == true}, ${m["listening_hidden_in_app"] == true}, ${m["battery"] == "percent"}),",
+            )
+        }
+        out.appendLine("    )")
+        out.appendLine()
+        out.appendLine("    /** The product of this Bluetooth name (classic, LE or a tutorial's spelling; case and surrounding space do not count), or null. */")
+        out.appendLine("    public fun fromName(name: String): WalkersModel? {")
+        out.appendLine("        val n = name.trim()")
+        out.appendLine("        return ALL.firstOrNull { m -> (m.classicNames + m.leNames).any { it.equals(n, ignoreCase = true) } }")
+        out.appendLine("            ?: ALL.firstOrNull { m -> m.guesses.any { it.equals(n, ignoreCase = true) } }")
+        out.appendLine("    }")
+        out.appendLine("}")
+        val dir = outputDir.get().asFile.resolve(packageName.get().replace('.', '/'))
+        dir.mkdirs()
+        dir.resolve("WalkersTables.kt").writeText(out.toString())
+    }
+}
+
+val generateWalkersTables = tasks.register<GenerateWalkersTables>("generateWalkersTables") {
+    commandsJson = rootProject.layout.projectDirectory.file("../data/walkers/commands.json")
+    packageName = "io.github.omegadestroyer.pairfree.protocol.walkers"
+    outputDir = layout.buildDirectory.dir("generated/walkers")
+}
+
+/**
+ * Writes EPOS' wire constants, command keys, never-send list and product table from data/epos/commands.json (read from EPOS Connect 2.5.0).
+ * A command key is module shl 24 or submodule shl 16 or command, so a session builds the header from it.
+ */
+abstract class GenerateEposTables : DefaultTask() {
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val commandsJson: RegularFileProperty
+
+    @get:Input
+    abstract val packageName: Property<String>
+
+    @get:OutputDirectory
+    abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun generate() {
+        @Suppress("UNCHECKED_CAST")
+        val data = JsonSlurper().parse(commandsJson.get().asFile, "UTF-8") as Map<String, Any?>
+        fun str(v: Any?) = "\"" + (v as String).replace("\\", "\\\\").replace("\"", "\\\"").replace("$", "\\$") + "\""
+        fun list(v: Any?) = ((v as List<*>?) ?: emptyList<Any?>()).joinToString(", ", "listOf(", ")") { str(it) }
+        @Suppress("UNCHECKED_CAST")
+        val wire = data.getValue("wire") as Map<String, Any?>
+        @Suppress("UNCHECKED_CAST")
+        val commands = data.getValue("commands") as List<Map<String, Any?>>
+        @Suppress("UNCHECKED_CAST")
+        val models = data.getValue("models") as List<Map<String, Any?>>
+
+        fun constant(name: String) = name.replace(Regex("([a-z0-9])([A-Z])"), "$1_$2").replace(Regex("([A-Z]+)([A-Z][a-z])"), "$1_$2").uppercase()
+        fun hex(v: Any?) = (v as String).toInt(16)
+        fun key(c: Map<String, Any?>): Long = (hex(c["module"]).toLong() shl 24) or ((c["submodule"]?.let { hex(it) } ?: 0).toLong() shl 16) or hex(c["command"]).toLong()
+
+        val out = StringBuilder()
+        out.appendLine("// Generated from data/epos/commands.json by the generateEposTables task. Do not edit.")
+        out.appendLine("package ${packageName.get()}")
+        out.appendLine()
+        out.appendLine("/** The serial service and framing bytes (data/epos/commands.json). */")
+        out.appendLine("public object EposWire {")
+        for ((k, v) in wire) out.appendLine(if (v is String) "    public const val ${k.uppercase()}: String = ${str(v)}" else "    public const val ${k.uppercase()}: Int = ${(v as Number).toInt()}")
+        out.appendLine("}")
+        out.appendLine()
+        out.appendLine("/** Every command the app names that PairFree may look at, as a key: module shl 24, submodule shl 16, command. */")
+        out.appendLine("public object EposCommands {")
+        for (c in commands) if (c["module"] != null && c["never_send"] != true) out.appendLine("    public const val ${constant(c["name"] as String)}: Int = ${key(c)}")
+        out.appendLine("}")
+        out.appendLine()
+        out.appendLine("/** Commands PairFree never sends: factory reset, pairing list changes, firmware update and debug writes. */")
+        out.appendLine("public object EposNeverSend {")
+        out.appendLine("    public val KEYS: Set<Int> = setOf(")
+        for (c in commands) if (c["module"] != null && c["never_send"] == true) out.appendLine("        ${key(c)}, // ${c["name"]}")
+        out.appendLine("    )")
+        out.appendLine("}")
+        out.appendLine()
+        out.appendLine("/** One product of the app's list: the names it shows up under and the features the app's lists give it. */")
+        out.appendLine("public class EposModel(")
+        out.appendLine("    public val name: String,")
+        out.appendLine("    public val identifier: String,")
+        out.appendLine("    public val names: List<String>,")
+        out.appendLine("    public val kind: String,")
+        out.appendLine("    public val features: Set<String>,")
+        out.appendLine(")")
+        out.appendLine()
+        out.appendLine("public object EposModels {")
+        out.appendLine("    public val ALL: List<EposModel> = listOf(")
+        for (m in models) out.appendLine("        EposModel(${str(m["name"])}, ${str(m["identifier"])}, ${list(m["bluetooth_names"])}, ${str(m["kind"])}, setOf(${(m["features"] as List<*>).joinToString { str(it) }})),")
+        out.appendLine("    )")
+        out.appendLine()
+        out.appendLine("    /** The product whose Bluetooth name is [name] (case and surrounding space do not count), or null. */")
+        out.appendLine("    public fun fromName(name: String): EposModel? = ALL.firstOrNull { m -> m.names.any { it.equals(name.trim(), ignoreCase = true) } }")
+        out.appendLine("}")
+        val dir = outputDir.get().asFile.resolve(packageName.get().replace('.', '/'))
+        dir.mkdirs()
+        dir.resolve("EposTables.kt").writeText(out.toString())
+    }
+}
+
+val generateEposTables = tasks.register<GenerateEposTables>("generateEposTables") {
+    commandsJson = rootProject.layout.projectDirectory.file("../data/epos/commands.json")
+    packageName = "io.github.omegadestroyer.pairfree.protocol.epos"
+    outputDir = layout.buildDirectory.dir("generated/epos")
+}
+
+/** HONOR's commands (data/honor/commands.json) and products (data/honor/devices.json, tools/import_honor_app.py). */
+abstract class GenerateHonorTables : DefaultTask() {
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val commandsJson: RegularFileProperty
+
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val devicesJson: RegularFileProperty
+
+    @get:OutputDirectory
+    abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun generate() {
+        @Suppress("UNCHECKED_CAST")
+        val sections = JsonSlurper().parse(commandsJson.get().asFile) as Map<String, Any?>
+        val text = StringBuilder("// Generated from data/honor/commands.json and devices.json by generateHonorTables; do not edit.\npackage io.github.omegadestroyer.pairfree.protocol.honor\n\n")
+        for ((section, raw) in sections.filterKeys { !it.startsWith("_") }) {
+            check(section.matches(Regex("[a-z]+")))
+            val name = "Honor" + section.replaceFirstChar { it.uppercase() }
+            text.appendLine("public object $name {")
+            @Suppress("UNCHECKED_CAST")
+            val entries = raw as Map<String, Any>
+            for ((key, value) in entries) {
+                check(key.matches(Regex("[A-Z_0-9]+")) && value is Number)
+                text.appendLine("    public const val $key: Int = $value")
+            }
+            if (section.startsWith("never")) text.appendLine("    public val ALL: Set<Int> = setOf(${entries.values.joinToString(", ")})")
+            text.appendLine("}")
+        }
+        val products = (JsonSlurper().parse(devicesJson.get().asFile) as Map<*, *>)["products"] as List<*>
+        fun quote(value: Any?): String = groovy.json.JsonOutput.toJson(value).replace("\\u0024", "$").replace("$", "\\$")
+        fun strings(value: Any?): String = (value as? List<*>).orEmpty().joinToString(", ", transform = ::quote)
+        fun words(value: Any?): String = (value as? Map<*, *>).orEmpty().entries.joinToString(", ") { (id, word) -> "${id.toString().toInt()} to ${quote(word)}" }
+        fun at(value: Any?): String = (value as String).split(".").let { "HonorProperty(${it[0]}, ${it[1]})" }
+        fun gesture(value: Map<*, *>): String = "HonorGesture(${quote(value["key"] ?: "")}, ${at(value["at"])}, mapOf(${words(value["options"])}))"
+        fun product(p: Map<*, *>): String {
+            val parts = mutableListOf(quote(p["id"]), quote(p["name"]), "listOf(${strings(p["aliases"])})",
+                "io.github.omegadestroyer.pairfree.protocol.Form.${p["form"]}", "setOf(${strings(p["features"])})")
+            (p["noise"] as? List<*>)?.let { parts.add("noiseModes = listOf(${it.joinToString(", ")})") }
+            p["levels"]?.let { parts.add("levels = mapOf(${words(it)})") }
+            (p["awareness"] as? Map<*, *>)?.let { parts.add("awareness = ${gesture(it)}") }
+            p["eq"]?.let { parts.add("eq = linkedMapOf(${words(it)})") }
+            (p["switches"] as? Map<*, *>)?.let { m -> parts.add("switches = linkedMapOf(${m.entries.joinToString(", ") { (k, v) -> "${quote(k)} to ${at(v)}" }})") }
+            (p["mutex"] as? Map<*, *>)?.let { m -> parts.add("mutex = mapOf(${m.entries.joinToString(", ") { (k, v) -> "${quote(k)} to listOf(${strings(v)})" }})") }
+            (p["gestures"] as? List<*>)?.let { list -> parts.add("gestures = listOf(${list.joinToString(", ") { gesture(it as Map<*, *>) }})") }
+            return "HonorProduct(${parts.joinToString(", ")})"
+        }
+        // A list this long in one initialiser is over the JVM's method size, so it is built in parts.
+        val chunks = products.chunked(10)
+        chunks.forEachIndexed { index, chunk ->
+            text.appendLine("private fun honorProducts$index(): List<HonorProduct> = listOf(")
+            for (raw in chunk) text.appendLine("    ${product(raw as Map<*, *>)},")
+            text.appendLine(")")
+        }
+        text.appendLine("internal val HONOR_PRODUCTS: List<HonorProduct> by lazy { ${chunks.indices.joinToString(" + ") { "honorProducts$it()" }} }")
+        val target = outputDir.get().asFile.resolve("io/github/omegadestroyer/pairfree/protocol/honor/HonorTables.kt")
+        target.parentFile.mkdirs()
+        target.writeText(text.toString())
+    }
+}
+val generateHonorTables = tasks.register<GenerateHonorTables>("generateHonorTables") {
+    commandsJson = rootProject.layout.projectDirectory.file("../data/honor/commands.json")
+    devicesJson = rootProject.layout.projectDirectory.file("../data/honor/devices.json")
+    outputDir = layout.buildDirectory.dir("generated/honor")
+}
+
+val generateBoatTables = tasks.register<GenerateBrandTables>("generateBoatTables") {
+    commandsJson = rootProject.layout.projectDirectory.file("../data/boat/commands.json")
+    brandClass = "Boat"
+    packageName = "io.github.omegadestroyer.pairfree.protocol.boat"
+    outputDir = layout.buildDirectory.dir("generated/boat")
 }

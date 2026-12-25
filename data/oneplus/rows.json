@@ -1,0 +1,262 @@
+{
+  "brand": "oneplus",
+  "class": "Oneplus",
+  "prefix": [
+    "oneplus_",
+    "op_"
+  ],
+  "complete": true,
+  "titles": {
+    "op_bass_0": "setting_op_bass_0",
+    "op_bass_1": "setting_op_bass_1",
+    "op_bass_2": "setting_op_bass_2",
+    "op_bass_3": "setting_op_bass_3",
+    "op_codec": "setting_op_codec",
+    "op_custom_eq": "setting_op_custom_eq",
+    "op_dynamic_bass": "setting_op_bass_0",
+    "op_eq_new": "setting_op_eq_new",
+    "op_eq_preset": "setting_op_eq_preset",
+    "op_head_motion": "setting_op_head_answer",
+    "op_noise_level": "setting_op_noise_level",
+    "op_noise_mode": "noise_control",
+    "op_peer_connect": "setting_op_peer_connect",
+    "op_peer_disconnect": "setting_op_peer_disconnect",
+    "op_personal_noise_result": "setting_op_pn_result",
+    "op_prompt_volume": "setting_op_prompt_volume",
+    "op_spatial": "setting_op_spatial",
+    "op_sw_11": "setting_op_sw_11",
+    "op_sw_12": "setting_op_sw_12",
+    "op_sw_17": "setting_op_sw_17",
+    "op_sw_19": "setting_op_sw_19",
+    "op_sw_24": "setting_op_sw_24",
+    "op_sw_26": "setting_op_sw_26",
+    "op_sw_27": "setting_op_sw_27",
+    "op_sw_28": "setting_op_sw_28",
+    "op_sw_29": "setting_op_sw_29",
+    "op_sw_38": "setting_op_sw_38",
+    "op_sw_4": "setting_op_sw_4",
+    "op_sw_50": "setting_op_sw_50",
+    "op_sw_53": "setting_op_sw_53",
+    "op_sw_54": "setting_op_sw_54",
+    "op_sw_55": "setting_op_sw_55",
+    "op_sw_58": "setting_op_sw_58",
+    "op_sw_59": "setting_op_sw_59",
+    "op_sw_8": "setting_op_sw_8",
+    "op_sw_9": "setting_op_sw_9",
+    "op_tap_level": "setting_op_tap_level",
+    "op_volume_enhancer": "setting_op_volume_enhancer",
+    "op_wm_sound_effect": "setting_op_wm_sound_effect",
+    "op_wm_key": "setting_op_wm_key",
+    "op_wm_key_state": "setting_op_wm_key_state"
+  },
+  "notes": {
+    "op_codec": "setting_op_codec_note",
+    "op_personal_noise_test": "setting_op_pn_note",
+    "op_wm_key": "setting_op_wm_key_note"
+  },
+  "groups": {
+    "oneplus_bass": "setting_group_op_bass",
+    "oneplus_codec": "setting_group_codec",
+    "oneplus_enhancer": "setting_group_op_enhancer",
+    "oneplus_head_motion": "setting_group_head_motion",
+    "oneplus_peers": "setting_group_peers",
+    "oneplus_personal_noise": "setting_group_op_personal_noise",
+    "oneplus_sound_switches": "setting_group_sound",
+    "oneplus_touch_both": "setting_group_op_touch_both",
+    "oneplus_wm_anc": "setting_group_op_wm_anc",
+    "oneplus_wm_fk": "setting_group_op_wm_fk",
+    "oneplus_wm_sound": "setting_group_op_wm_sound",
+    "oneplus_wm_key": "setting_group_op_wm_key"
+  },
+  "action_start": {
+    "op_eq_new": "setting_op_eq_new",
+    "op_personal_noise_apply": "setting_op_pn_apply",
+    "op_personal_noise_cancel": "setting_op_pn_cancel",
+    "op_personal_noise_test": "setting_op_pn_test",
+    "op_wm_key_remove": "setting_op_wm_key_remove"
+  },
+  "options": {
+    "t_op_codec": {
+      "sbc": "=SBC",
+      "aac": "=AAC",
+      "ldac": "=LDAC",
+      "aptx": "=aptX",
+      "aptx_hd": "=aptX HD",
+      "aptx_adaptive": "=aptX Adaptive",
+      "lhdc": "=LHDC"
+    },
+    "t_op_head_motion": {
+      "*": [
+        "op_head_shake"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "nod": [
+        "op_head_nod"
+      ]
+    },
+    "t_op_noise_level": {
+      "*": [
+        "op_level_more"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "less_noise": [
+        "op_level_less"
+      ],
+      "light": [
+        "op_level_light"
+      ],
+      "moderate": [
+        "op_level_moderate"
+      ],
+      "smart": [
+        "op_level_smart"
+      ],
+      "standard_noise": [
+        "op_level_standard"
+      ],
+      "strong": [
+        "op_level_strong"
+      ]
+    },
+    "t_op_noise_mode": {
+      "off": [
+        "action_off"
+      ],
+      "noise_cancelling": [
+        "anc_cancelling"
+      ],
+      "auto": [
+        "scene_adaptive"
+      ],
+      "transparency": [
+        "anc_transparency"
+      ],
+      "*": [
+        "{H}"
+      ]
+    },
+    "t_op_personal_noise_result": {
+      "*": [
+        "setting_op_pn_fail_still"
+      ],
+      "applied": [
+        "setting_op_pn_applied"
+      ],
+      "quiet": [
+        "setting_op_pn_fail_quiet"
+      ],
+      "fit": [
+        "setting_op_pn_fail_fit"
+      ],
+      "wind": [
+        "setting_op_pn_fail_wind"
+      ],
+      "audio": [
+        "setting_op_pn_fail_audio"
+      ]
+    },
+    "t_op_spatial": {
+      "*": [
+        "action_off"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "fixed": [
+        "op_spatial_fixed"
+      ],
+      "head_tracking": [
+        "op_spatial_head"
+      ]
+    },
+    "t_op_wm_sound_effect": {
+      "bass_boost_plus": [
+        "setting_op_wm_se_bass"
+      ],
+      "balanced": [
+        "setting_op_wm_se_balanced"
+      ],
+      "bright": [
+        "setting_op_wm_se_bright"
+      ]
+    },
+    "t_op_wm_key_state": {
+      "*": [
+        "setting_op_wm_key_needed"
+      ],
+      "needed": [
+        "setting_op_wm_key_needed"
+      ],
+      "wrong": [
+        "setting_op_wm_key_wrong"
+      ],
+      "stored": [
+        "setting_op_wm_key_stored"
+      ]
+    }
+  },
+  "confirm": {
+    "choices": {
+      "op_codec": {
+        "body": "setting_op_codec_body",
+        "confirm": "setting_op_codec_confirm"
+      }
+    }
+  },
+  "option_keys": {
+    "op_codec": "t_op_codec",
+    "op_head_motion": "t_op_head_motion",
+    "op_noise_level": "t_op_noise_level",
+    "op_noise_mode": "t_op_noise_mode",
+    "op_personal_noise_result": "t_op_personal_noise_result",
+    "op_spatial": "t_op_spatial",
+    "op_wm_sound_effect": "t_op_wm_sound_effect",
+    "op_wm_key_state": "t_op_wm_key_state"
+  },
+  "option_prefixes": {},
+  "information_words": [
+    "op_personal_noise_result",
+    "op_wm_key_state"
+  ],
+  "strings": {
+    "setting_group_op_personal_noise": "Personalized noise cancellation",
+    "setting_op_pn_result": "Last test",
+    "setting_op_pn_test": "Start the ear canal test",
+    "setting_op_pn_apply": "Use the saved profile",
+    "setting_op_pn_cancel": "Cancel the test",
+    "setting_op_pn_note": "Stop playing video or audio. Perform the test in a slightly noisy environment and stand or sit still. The earbuds make the profile; noise cancellation effects are personalized to your ear canal.",
+    "setting_op_pn_applied": "Your personalized noise cancellation profile has been applied",
+    "setting_op_pn_fail_still": "Test failed. Stand or sit still, and avoid swallowing, talking, walking, or shaking your head during the test.",
+    "setting_op_pn_fail_quiet": "Test failed. Do not perform the test in an extremely quiet place.",
+    "setting_op_pn_fail_fit": "Test failed. Adjust your earbuds so they sit more snugly in your ears or change the ear tip size and try again.",
+    "setting_op_pn_fail_wind": "Test failed. Do not perform the test in strong wind.",
+    "setting_op_pn_fail_audio": "Test failed. Do not take phone calls or play audio during the test.",
+    "setting_op_wm_sound_effect": "Sound effect",
+    "setting_group_op_wm_sound": "Sound effect",
+    "setting_group_op_wm_fk": "Multifunction button",
+    "setting_group_op_wm_anc": "ANC button",
+    "setting_op_wm_se_bass": "Bass Boost+",
+    "setting_op_wm_se_balanced": "Balanced",
+    "setting_op_wm_se_bright": "Bright",
+    "setting_group_op_wm_key": "Official app's key",
+    "setting_op_wm_key": "Enter the key",
+    "setting_op_wm_key_state": "Key",
+    "setting_op_wm_key_note": "These earbuds need the official app's HMAC key before they answer. PairFree does not ship it: type it in once. It is kept on this device only, used for every earbud of this family, and never put in a report.",
+    "setting_op_wm_key_hint": "The official app's HMAC key",
+    "setting_op_wm_key_save": "Save the key",
+    "setting_op_wm_key_remove": "Remove the stored key",
+    "setting_op_wm_key_needed": "The earbuds need the official app's HMAC key",
+    "setting_op_wm_key_wrong": "The earbuds refused the key: it looks wrong. Enter it again.",
+    "setting_op_wm_key_stored": "A key is stored on this device"
+  },
+  "text_dialogs": {
+    "op_wm_key": {
+      "hint": "setting_op_wm_key_hint",
+      "confirm": "setting_op_wm_key_save"
+    }
+  }
+}

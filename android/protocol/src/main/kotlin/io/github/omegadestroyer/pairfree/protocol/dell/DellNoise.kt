@@ -10,8 +10,9 @@ internal data class DellNoise(val mode: Int, val level: Int?, val adaptive: Bool
         const val READ = 0x0046
         val read = RacePacket.of(READ)
 
-        fun read(payload: ByteArray, product: DellProduct): DellNoise? {
-            if (payload.size < 3) return null
+        // Dell Audio ignores the first byte (status) and treats short or out-of-range fields as off/level 0.
+        fun read(payload: ByteArray, product: DellProduct): DellNoise {
+            if (payload.size < 3) return DellNoise(0, 0, false)
             val flags = payload.u8(1)
             val adaptive = product.hasAdaptiveAnc && flags and 4 != 0
             val mode = when (flags and 3) {
@@ -20,7 +21,8 @@ internal data class DellNoise(val mode: Int, val level: Int?, val adaptive: Bool
                 2 -> 2
                 else -> if (product == DellProduct.WL727) CONVERSATION_FOCUS else 0
             }
-            val level = ((payload.u8(2) shr 4) - 1).takeIf { it in 0..4 }
+            val nibble = payload.u8(2) shr 4
+            val level = if (nibble in 1..5) nibble - 1 else 0
             return DellNoise(mode, level, adaptive)
         }
 

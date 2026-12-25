@@ -1,9 +1,11 @@
 package io.github.omegadestroyer.pairfree.ui
 
+import io.github.omegadestroyer.pairfree.protocol.PickedFiles
 import io.github.omegadestroyer.pairfree.protocol.Setting
 import io.github.omegadestroyer.pairfree.protocol.SettingChange
 import io.github.omegadestroyer.pairfree.protocol.SettingGroup
 import io.github.omegadestroyer.pairfree.protocol.SettingTab
+import io.github.omegadestroyer.pairfree.rows.Rows
 import io.github.omegadestroyer.pairfree.shell.DesktopStrings
 import io.github.omegadestroyer.pairfree.shell.SettingWords
 
@@ -50,8 +52,10 @@ internal fun switchRow(key: String, title: Widget, on: Boolean, enabled: Boolean
 internal class RowCallbacks(
     val change: (SettingChange) -> Unit,
     val confirm: (title: String, body: String, confirm: String, onConfirm: () -> Unit) -> Unit,
+    val notice: (title: String, body: String) -> Unit,
     val askText: (title: String, hint: String, maxLength: Int, confirm: String, onDone: (String) -> Unit) -> Unit,
     val openUrl: (String) -> Unit,
+    val pickFile: (pattern: String) -> Pair<String, ByteArray>?,
     val changed: () -> Unit,
 )
 
@@ -68,18 +72,9 @@ internal class SettingRows(
     private val state: RowState,
     private val call: RowCallbacks,
 ) {
-    private val dellLocalizedInformation = setOf("dell_case_charging", "dell_conversation_focus", "dell_eq_custom", "dell_eq_save_status")
-    private val confirmKeys = setOf("tech_eq_save", "restart", "power_off", "sh_personalized_reset", "hw_pair_new", "baseus_alarm_delete", "baseus_tip_reset", "dell_save_eq", "dell_create_eq")
-    private val leAudioWarnings = mapOf(
-        "tech_le_audio" to "setting_tech_le_audio_clear",
-        "tech_le_audio_repair" to "setting_tech_le_audio_repair",
-    )
-    private val confirmChoices = setOf("tech_codec_priority", "sh_peer_delete", "bose_peer_delete", "sc_peer_delete", "sc_dongle_remove", "hw_eq_delete") + leAudioWarnings.keys
-    private val links = mapOf("find_hub" to "https://www.google.com/android/find", "sk_tile" to "https://www.tile.com/")
-
     fun panels(): List<Widget> {
         // Where the phone makes the find sound (Soundcore's Space A40 and others), only Android plays it for now.
-        val mine = groups.filter { it.tab == tab && it.settings.none { s -> s.key == "find_phone" } }
+        val mine = groups.filter { it.tab == tab && it.settings.none { s -> Rows.words.behaviour(s.key) == "find_tone" } }
         val out = mutableListOf<Widget>()
         var i = 0
         while (i < mine.size) {
@@ -117,17 +112,27 @@ internal class SettingRows(
         is Setting.Toggle -> Tappable(
             Split(titleWithNote(setting.key, if (setting.enabled) null else theme.secondaryText), SwitchMark(setting.on, setting.enabled), 44f),
             "row_${setting.key}", setting.enabled,
-        ) { call.change(SettingChange.Toggle(setting.key, !setting.on)) }
+        ) {
+            if (setting.blocked) {
+                val body = Rows.words.blockedNote(setting.key)?.let { words.rowText(it) } ?: s.text("needs_ldac_off")
+                call.notice(words.settingTitle(setting.key), body)
+            } else {
+                call.change(SettingChange.Toggle(setting.key, !setting.on))
+            }
+        }
         is Setting.Choice -> choice(setting)
         is Setting.Text -> Tappable(
             Split(titleWithNote(setting.key), Label(setting.value.ifEmpty { s.text("unknown") }, theme.body, theme.accent, Align.END), 140f),
             "row_${setting.key}",
         ) {
-            val alarmTime = setting.key == "baseus_alarm_time"
+            val dialog = Rows.words.textDialog(setting.key)
             val title = words.settingTitle(setting.key)
-            val hint = if (alarmTime) s.text("setting_baseus_alarm_time_hint") else title
-            val confirm = s.text(if (alarmTime) "setting_baseus_alarm_save" else "setting_sh_auracast_code_send")
+            val hint = dialog?.hint?.let { s.text(it) } ?: title
+            val confirm = s.text(dialog?.confirm ?: "setting_sh_auracast_code_send")
             call.askText(title, hint, setting.maxLength, confirm) { call.change(SettingChange.Choice(setting.key, it)) }
+        }
+        is Setting.Pick -> Tappable(titleWithNote(setting.key, if (setting.enabled) theme.accent else theme.secondaryText), "row_${setting.key}", setting.enabled) {
+            call.pickFile("*." + setting.extension)?.let { (name, bytes) -> call.change(SettingChange.Choice(setting.key, PickedFiles.hold(name, bytes))) }
         }
         is Setting.Level -> level(setting)
         is Setting.Action -> action(setting)
@@ -139,8 +144,8 @@ internal class SettingRows(
     }
 
     private fun information(setting: Setting.Information): String = when {
-        setting.key.startsWith("sh_wear") || setting.key.startsWith("sh_fit_") || setting.key == "codec_in_use" || setting.key in dellLocalizedInformation || setting.key == "tech_le_audio" || setting.key == "tech_codec_priority" || setting.key == "tech_eq_status" -> words.optionLabel(setting.key, setting.value)
-        setting.key == "sh_auracast_source" -> words.optionLabel(setting.key, setting.value.substringBefore(':')) + ": " + setting.value.substringAfter(':')
+        Rows.words.informationInWords(setting.key) -> words.optionLabel(setting.key, setting.value)
+        Rows.words.behaviour(setting.key) == "information_pair" -> words.optionLabel(setting.key, setting.value.substringBefore(':')) + ": " + setting.value.substringAfter(':')
         else -> setting.value
     }
 
@@ -148,7 +153,7 @@ internal class SettingRows(
         val current = setting.value?.let { words.optionLabel(setting.key, it) } ?: s.text("unknown")
         val names = setting.options.map { words.optionLabel(setting.key, it) }
         // A few short choices are all shown at once as one segmented control; a long list opens under its row.
-        if (setting.options.size in 2..4 && names.all { it.length <= 18 } && setting.key !in confirmChoices) {
+        if (setting.options.size in 2..4 && names.all { it.length <= 18 } && !Rows.words.confirmsChoice(setting.key)) {
             return Column(
                 listOf(
                     titleWithNote(setting.key),
@@ -162,14 +167,8 @@ internal class SettingRows(
         return choiceRow(state, setting.key, titleWithNote(setting.key), current, names, setting.options.indexOf(setting.value).takeIf { it >= 0 }, theme, call.changed) { i ->
             val option = setting.options[i]
             val send = { call.change(SettingChange.Choice(setting.key, option)) }
-            val sound = setting.key == "hw_eq_delete"
-            val leAudioWarning = leAudioWarnings[setting.key]
-            if (leAudioWarning != null) {
-                if (option != setting.value) call.confirm(words.settingTitle(setting.key), s.text(leAudioWarning), s.text("setting_tech_apply"), send)
-            } else if (setting.key == "tech_codec_priority") call.confirm(words.settingTitle(setting.key), s.text("setting_tech_codec_confirm"),
-                s.text("setting_tech_apply")) { send() }
-            else if (setting.key in confirmChoices) call.confirm(words.settingTitle(setting.key), s.text(if (sound) "setting_hw_eq_delete_body" else "setting_sh_peer_delete_body", option),
-                s.text(if (sound) "setting_hw_eq_delete_confirm" else "setting_sh_peer_delete_confirm")) { send() } else send()
+            if (Rows.words.confirmsChoice(setting.key)) call.confirm(words.settingTitle(setting.key), Rows.words.choiceConfirmBody(setting.key, option)?.let { words.rowText(it) } ?: option,
+                Rows.words.choiceConfirmLabel(setting.key)?.let { words.rowText(it) } ?: s.text("setting_sh_peer_delete_confirm")) { send() } else send()
         }
     }
 
@@ -205,26 +204,14 @@ internal class SettingRows(
 
     private fun action(setting: Setting.Action): Widget {
         val key = setting.key
-        val text = if (key.startsWith("baseus_alarm_edit_")) words.settingTitle(key)
-        else s.text(if (setting.active) words.actionStop(key) else words.actionStart(key))
+        val text = if (setting.active) words.actionStopText(key) else words.actionStartText(key)
         return Button(text, "act_$key", primary = setting.active) {
-            val link = links[key]
+            val link = Rows.words.link(key)
             when {
                 link != null -> call.openUrl(link)
-                key in confirmKeys || key.startsWith("baseus_peer_forget_") || key.startsWith("tech_peer_link_") || key in setOf("dell_find_sound", "fairbuds_find", "tech_find") && !setting.active -> {
-                    val body = if (key.startsWith("tech_peer_link_")) "setting_tech_peer_link_confirm" else if (key.startsWith("baseus_peer_forget_")) "setting_baseus_peer_forget_body" else when (key) {
-                        "power_off" -> "setting_power_off_body"
-                        "baseus_alarm_delete" -> "setting_baseus_alarm_delete_body"
-                        "sh_personalized_reset" -> "setting_sh_personalized_reset_body"
-                        "hw_pair_new" -> "setting_hw_pair_new_body"
-                        "dell_find_sound", "tech_find" -> "setting_dell_find_sound_warning"
-                        "tech_eq_save" -> "setting_dell_save_eq_warning"
-                        "fairbuds_find" -> "setting_fairbuds_find_warning"
-                        "dell_save_eq" -> "setting_dell_save_eq_warning"
-                        "dell_create_eq" -> "setting_dell_create_eq_confirm"
-                        else -> "setting_restart_body"
-                    }
-                    call.confirm(text, s.text(body), text) { call.change(SettingChange.Press(key)) }
+                Rows.words.confirmsAction(key, setting.active) -> {
+                    val body = Rows.words.actionConfirmBody(key)?.let { words.rowText(it) } ?: s.text("setting_restart_body")
+                    call.confirm(words.actionStartText(key), body, words.actionStartText(key)) { call.change(SettingChange.Press(key)) }
                 }
                 else -> call.change(SettingChange.Press(key))
             }

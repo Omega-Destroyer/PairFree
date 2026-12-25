@@ -9,6 +9,7 @@ import io.github.omegadestroyer.pairfree.protocol.EarbudState
 import io.github.omegadestroyer.pairfree.protocol.Model
 import io.github.omegadestroyer.pairfree.protocol.Wire
 import io.github.omegadestroyer.pairfree.protocol.huawei.HuaweiClock
+import io.github.omegadestroyer.pairfree.protocol.huawei.HuaweiCommand
 import io.github.omegadestroyer.pairfree.protocol.huawei.HuaweiModels
 import io.github.omegadestroyer.pairfree.protocol.huawei.HuaweiPacket
 import io.github.omegadestroyer.pairfree.protocol.huawei.HuaweiParser
@@ -17,9 +18,11 @@ import io.github.omegadestroyer.pairfree.protocol.huawei.HuaweiTalk
 import io.github.omegadestroyer.pairfree.protocol.widget.NoiseChoice
 import kotlin.time.Clock
 
-/** Huawei AI Life and the Honor models in its Smart Audio plugin. */
+/** Huawei AI Life and Audio Connect. HONOR's earbuds are a brand of their own (brands/Honor.kt). */
 object HuaweiSpec : BrandSpec(Brand.HUAWEI) {
-    override val officialApp = "HUAWEI AI Life"
+    override val officialApp = "HUAWEI AI Life"
+
+    override val rows get() = io.github.omegadestroyer.pairfree.rows.HuaweiRows.data
 
     override fun paired(address: String, name: String, uuids: List<String>): Paired? =
         (HuaweiModels.fromName(name) ?: HuaweiModels.unknown(name))?.let {
@@ -64,8 +67,11 @@ private class HuaweiDriver(host: DriverHost, private val product: HuaweiProduct)
     override fun sendEq(frames: List<ByteArray>) {
         val current = talk ?: return
         val parser = HuaweiParser()
-        val packets = frames.flatMap(parser::feed).filter(current::isEqWrite)
+        val all = frames.flatMap(parser::feed)
+        val packets = all.filter(current::isEqWrite)
         if (packets.isNotEmpty()) send(current, packets, current.eqReadBack(), EQ_WRITE)
+        // The ear tip fit test's start comes through here too (BrandDriver.startFitTest).
+        else if (all.isNotEmpty() && all.all { it.service shl 8 or it.command == HuaweiCommand.FIT_SET }) send(current, all, emptyList())
     }
 
     override fun report(info: ReportInfo): String? {

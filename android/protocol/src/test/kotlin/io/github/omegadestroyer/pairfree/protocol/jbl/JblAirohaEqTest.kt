@@ -26,6 +26,9 @@ class JblAirohaEqTest {
 
     private fun u16(b: ByteArray, at: Int) = (b[at].toInt() and 0xFF) or ((b[at + 1].toInt() and 0xFF) shl 8)
 
+    private fun i32(b: ByteArray, at: Int) =
+        (b[at].toInt() and 0xFF) or ((b[at + 1].toInt() and 0xFF) shl 8) or ((b[at + 2].toInt() and 0xFF) shl 16) or ((b[at + 3].toInt() and 0xFF) shl 24)
+
     // The AB158x family's keys: audio path E401 naming the subset at E402, which lists a preset (coefficients E410) and
     // custom slot 0 (E410 + 28 = E42C).
     private val audioPath = bytes(1, 0, 0, 0, 0x02, 0xE4)
@@ -75,6 +78,12 @@ class JblAirohaEqTest {
 
     private fun nvKey(p: RacePacket) = u16(if (p.id == JblRace.RELAY) p.payload.copyOfRange(8, p.payload.size) else p.payload, 0)
 
+    /** The data of an NV write, relayed or not: the key's two bytes come first. */
+    private fun nvData(p: RacePacket) =
+        if (p.id == JblRace.RELAY) p.payload.copyOfRange(10, p.payload.size) else p.payload.copyOfRange(2, p.payload.size)
+
+    private fun extWrites(sent: List<RacePacket>) = sent.filter { (it.id == JblRace.NV_WRITE || it.id == JblRace.RELAY) && nvKey(it) == 0xEF10 }
+
     @Test
     fun customCurveOnEarbuds() {
         val s = session("JBL Live Buds 3", "AB1577S_Earbuds")
@@ -100,9 +109,79 @@ class JblAirohaEqTest {
         val coef = sent.first { it.id == JblRace.NV_WRITE && nvKey(it) == 0xE42C }.payload
         assertEquals(4, u16(coef, 2))
         assertEquals(2 + 4 + 4 * (4 + 2 * 103), coef.size)
-        // The curve shows at once; Airoha's PEQ is not read back, so the choice stays on the phone.
+        // The curve shows at once, and the screen follows the PEQ the earbuds report (read a while after connecting).
         assertEquals(JblEqWire.CUSTOM, s.eq?.category)
-        assertFalse(s.model.eq!!.reports)
+        assertTrue(s.model.eq!!.reports)
+    }
+
+    /**
+     * Issue #4: the Live Buds 3's control class (`LiveBuds3Control.setEQSettings2`) writes through Airoha's EQSettings2
+     * entry (`gi.c.G1`), not the older EQSettings one. A curve of the user's own keeps EQSettings2.CUSTOMIZED_EQ (230,
+     * `op.i` setCategory(230)) and the payload id is the -1 the SDK's Gson copy leaves (EQSettings2 has no `index`),
+     * where PairFree used to send 103 (the older EQPayload index) and 0.
+     */
+    @Test
+    fun liveBuds3ExtraDataUsesTheEqSettings2CategoryAndNoPayloadId() {
+        val s = session("JBL Live Buds 3", "AB1577S_Earbuds")
+        val sent = run(s, s.eqWrite(null, listOf(3f, 2f, 0f, 0f, 0f, 0f, 0f, 1f, 2f, 3f))!!)
+        val ext = extWrites(sent)
+        assertEquals(2, ext.size)
+        for (w in ext) {
+            val x = nvData(w)
+            assertEquals(18, x.size)
+            assertEquals(230, i32(x, 0), "CategoryID: EQSettings2's custom category")
+            assertEquals(-1, i32(x, 4), "PayloadID: AirohaEQPayload.index as the Gson copy leaves it")
+            assertEquals(48000, i32(x, 8), "sampleRate: gi.c.G1 sets it")
+            assertEquals(10, u16(x, 12))
+            assertEquals(0, i32(x, 14))
+        }
+    }
+
+    @Test
+    fun liveBuds3PresetExtraDataKeepsThePresetCategoryAndPayloadIdMinusOne() {
+        val s = session("JBL Live Buds 3", "AB1577S_Earbuds")
+        val preset = s.model.eq!!.presets.first { it.category in 1..99 }
+        val sent = run(s, s.eqWrite(preset, emptyList())!!)
+        val ext = extWrites(sent)
+        assertEquals(2, ext.size)
+        for (w in ext) {
+            val x = nvData(w)
+            assertEquals(preset.category + 1, i32(x, 0), "CategoryID: the adapter moves JBL's preset numbers up one")
+            assertEquals(-1, i32(x, 4))
+            assertEquals(48000, i32(x, 8))
+            assertEquals(10, u16(x, 12))
+            assertEquals((preset.leftGain.toDouble() * 100.0).toInt(), i32(x, 14))
+        }
+    }
+
+    /** Models not marked `eq_settings2` keep the bytes they sent before the Live Buds 3's own extra data was fixed. */
+    @Test
+    fun otherModelsKeepTheirExtraDataBytes() {
+        for ((name, chip) in listOf("JBL Tune 770NC" to "AB1577S_Headset", "JBL Wave Beam 2" to "AB1577S_Earbuds")) {
+            val s = session(name, chip)
+            val sent = run(s, s.eqWrite(null, List(10) { 1f })!!)
+            val ext = extWrites(sent)
+            assertTrue(ext.isNotEmpty(), name)
+            for (w in ext) {
+                val x = nvData(w)
+                assertEquals(103, i32(x, 0), name)
+                assertEquals(0, i32(x, 4), name)
+                assertEquals(48000, i32(x, 8), name)
+            }
+        }
+    }
+
+    /** JBL's app takes any frame carrying the step's id as its answer (PeqStage.handleRespOrInd checks the id, not the type). */
+    @Test
+    fun anAnswerOfAnotherTypeWithTheStepsIdCompletesIt() {
+        val s = session("JBL Live Buds 3", "AB1577S_Earbuds")
+        val start = s.eqWrite(null, List(10) { 1f })!!
+        assertEquals(JblRace.PEQ_SYNC_UI, (start[0] as RacePacket).id)
+        val realtime = start[1] as RacePacket
+        assertEquals(JblRace.PEQ_REALTIME, realtime.id)
+        s.receive(RacePacket(JblRace.PEQ_REALTIME, bytes(0), JblRace.TYPE_INDICATION))
+        val next = s.takeOutbox().map { it as RacePacket }
+        assertEquals(listOf(JblRace.RELAY_DST), next.map { it.id })
     }
 
     @Test

@@ -1,0 +1,763 @@
+{
+  "identification": "The app lists its products by Bluetooth name (supported_devices.json) and opens one serial service: a paired headset that lists A2129FF3-081B-4C45-8AFE-469D9C4842EB, 1ddce62a-ecb1-4455-8153-0743c87aec9f (either byte order) or 63331358-23C1-11E5-B696-FEFF819CDC9F is connected on 1ddce62a-ecb1-4455-8153-0743c87aec9f (p053m3/e.java). Its library speaks protocol type 1 (Nautilus).",
+  "products": [
+    {
+      "name": "ADAPT E1",
+      "kind": "earbuds",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "nautilus-spp",
+      "features": [
+        "battery_units",
+        "firmware",
+        "anc_modes",
+        "anc_level",
+        "ht_level",
+        "preset_e1",
+        "sidetone",
+        "limiter",
+        "prompts_dnd",
+        "language",
+        "smart_pause",
+        "device_state"
+      ],
+      "identify": {
+        "via": "name",
+        "names": [
+          "EPOS ADAPT E1"
+        ],
+        "service": "1ddce62a-ecb1-4455-8153-0743c87aec9f"
+      },
+      "evidence": "EPOS Connect 2.5.0 (com.eposaudio.eposconnect, versionCode 216); assets/devices/supported_devices.json; A2/e.java, A2/g.java, A2/w.java (which features each product gets)",
+      "status": "read"
+    },
+    {
+      "name": "IMPACT 1060T ANC",
+      "kind": "headphones",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "nautilus-spp",
+      "features": [
+        "battery",
+        "firmware",
+        "anc_modes",
+        "anc_level",
+        "ht_level",
+        "ht_in_call",
+        "sidetone",
+        "limiter",
+        "normalizer",
+        "speech_clarity",
+        "media_mode",
+        "prompts_full",
+        "language",
+        "language_more",
+        "sounds_in_calls",
+        "talk_muted",
+        "range_warning",
+        "busy_light",
+        "call_boom",
+        "call_wear",
+        "boom_side",
+        "smart_pause",
+        "auto_off"
+      ],
+      "identify": {
+        "via": "name",
+        "names": [
+          "EPOS IMPACT 1060T ANC"
+        ],
+        "service": "1ddce62a-ecb1-4455-8153-0743c87aec9f"
+      },
+      "evidence": "EPOS Connect 2.5.0 (com.eposaudio.eposconnect, versionCode 216); assets/devices/supported_devices.json; A2/e.java, A2/g.java, A2/w.java (which features each product gets)",
+      "status": "read"
+    },
+    {
+      "name": "IMPACT 1060 ANC",
+      "kind": "headphones",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "nautilus-spp",
+      "features": [
+        "battery",
+        "firmware",
+        "anc_modes",
+        "anc_level",
+        "ht_level",
+        "ht_in_call",
+        "sidetone",
+        "limiter",
+        "normalizer",
+        "speech_clarity",
+        "media_mode",
+        "prompts_full",
+        "language",
+        "language_more",
+        "sounds_in_calls",
+        "talk_muted",
+        "range_warning",
+        "busy_light",
+        "call_boom",
+        "call_wear",
+        "boom_side",
+        "smart_pause",
+        "auto_off"
+      ],
+      "identify": {
+        "via": "name",
+        "names": [
+          "EPOS IMPACT 1060 ANC"
+        ],
+        "service": "1ddce62a-ecb1-4455-8153-0743c87aec9f"
+      },
+      "evidence": "EPOS Connect 2.5.0 (com.eposaudio.eposconnect, versionCode 216); assets/devices/supported_devices.json; A2/e.java, A2/g.java, A2/w.java (which features each product gets)",
+      "status": "read"
+    },
+    {
+      "name": "IMPACT 1060",
+      "kind": "headphones",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "nautilus-spp",
+      "features": [
+        "battery",
+        "firmware",
+        "sidetone",
+        "limiter",
+        "normalizer",
+        "speech_clarity",
+        "media_mode",
+        "prompts_full",
+        "language",
+        "language_more",
+        "sounds_in_calls",
+        "talk_muted",
+        "range_warning",
+        "busy_light",
+        "call_boom",
+        "call_wear",
+        "boom_side",
+        "smart_pause",
+        "auto_off"
+      ],
+      "identify": {
+        "via": "name",
+        "names": [
+          "EPOS IMPACT 1060"
+        ],
+        "service": "1ddce62a-ecb1-4455-8153-0743c87aec9f"
+      },
+      "evidence": "EPOS Connect 2.5.0 (com.eposaudio.eposconnect, versionCode 216); assets/devices/supported_devices.json; A2/e.java, A2/g.java, A2/w.java (which features each product gets)",
+      "status": "read"
+    },
+    {
+      "name": "IMPACT 1060T",
+      "kind": "headphones",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "nautilus-spp",
+      "features": [
+        "battery",
+        "firmware",
+        "sidetone",
+        "limiter",
+        "normalizer",
+        "speech_clarity",
+        "media_mode",
+        "prompts_full",
+        "language",
+        "language_more",
+        "sounds_in_calls",
+        "talk_muted",
+        "range_warning",
+        "busy_light",
+        "call_boom",
+        "call_wear",
+        "boom_side",
+        "smart_pause",
+        "auto_off"
+      ],
+      "identify": {
+        "via": "name",
+        "names": [
+          "EPOS IMPACT 1060T"
+        ],
+        "service": "1ddce62a-ecb1-4455-8153-0743c87aec9f"
+      },
+      "evidence": "EPOS Connect 2.5.0 (com.eposaudio.eposconnect, versionCode 216); assets/devices/supported_devices.json; A2/e.java, A2/g.java, A2/w.java (which features each product gets)",
+      "status": "read"
+    },
+    {
+      "name": "IMPACT 1030",
+      "kind": "headphones",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "nautilus-spp",
+      "features": [
+        "battery",
+        "firmware",
+        "sidetone",
+        "limiter",
+        "normalizer",
+        "speech_clarity",
+        "media_mode",
+        "prompts_full",
+        "language",
+        "language_more",
+        "sounds_in_calls",
+        "talk_muted",
+        "range_warning",
+        "busy_light",
+        "call_boom",
+        "call_wear",
+        "boom_side",
+        "smart_pause",
+        "auto_off"
+      ],
+      "identify": {
+        "via": "name",
+        "names": [
+          "EPOS IMPACT 1030"
+        ],
+        "service": "1ddce62a-ecb1-4455-8153-0743c87aec9f"
+      },
+      "evidence": "EPOS Connect 2.5.0 (com.eposaudio.eposconnect, versionCode 216); assets/devices/supported_devices.json; A2/e.java, A2/g.java, A2/w.java (which features each product gets)",
+      "status": "read"
+    },
+    {
+      "name": "IMPACT 1030T",
+      "kind": "headphones",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "nautilus-spp",
+      "features": [
+        "battery",
+        "firmware",
+        "sidetone",
+        "limiter",
+        "normalizer",
+        "speech_clarity",
+        "media_mode",
+        "prompts_full",
+        "language",
+        "language_more",
+        "sounds_in_calls",
+        "talk_muted",
+        "range_warning",
+        "busy_light",
+        "call_boom",
+        "call_wear",
+        "boom_side",
+        "smart_pause",
+        "auto_off"
+      ],
+      "identify": {
+        "via": "name",
+        "names": [
+          "EPOS IMPACT 1030T"
+        ],
+        "service": "1ddce62a-ecb1-4455-8153-0743c87aec9f"
+      },
+      "evidence": "EPOS Connect 2.5.0 (com.eposaudio.eposconnect, versionCode 216); assets/devices/supported_devices.json; A2/e.java, A2/g.java, A2/w.java (which features each product gets)",
+      "status": "read"
+    },
+    {
+      "name": "ADAPT 660 AMC",
+      "kind": "headphones",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "nautilus-spp",
+      "features": [
+        "battery",
+        "firmware",
+        "noise_state",
+        "preset",
+        "director",
+        "sidetone",
+        "call_enhancement",
+        "limiter",
+        "prompts_full",
+        "language",
+        "language_more",
+        "smart_pause",
+        "multipoint",
+        "voice_assistant"
+      ],
+      "identify": {
+        "via": "name",
+        "names": [
+          "EPOS ADAPT 660 AMC"
+        ],
+        "service": "1ddce62a-ecb1-4455-8153-0743c87aec9f"
+      },
+      "evidence": "EPOS Connect 2.5.0 (com.eposaudio.eposconnect, versionCode 216); assets/devices/supported_devices.json; A2/e.java, A2/g.java, A2/w.java (which features each product gets)",
+      "status": "read"
+    },
+    {
+      "name": "ADAPT 660",
+      "kind": "headphones",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "nautilus-spp",
+      "features": [
+        "battery",
+        "firmware",
+        "noise_state",
+        "preset",
+        "director",
+        "sidetone",
+        "call_enhancement",
+        "limiter",
+        "prompts_full",
+        "language",
+        "language_more",
+        "smart_pause",
+        "multipoint",
+        "voice_assistant"
+      ],
+      "identify": {
+        "via": "name",
+        "names": [
+          "LE-EPOS ADAPT 660",
+          "EPOS ADAPT 660",
+          "ADAPT 660",
+          "LE-ADAPT 660"
+        ],
+        "service": "1ddce62a-ecb1-4455-8153-0743c87aec9f"
+      },
+      "evidence": "EPOS Connect 2.5.0 (com.eposaudio.eposconnect, versionCode 216); assets/devices/supported_devices.json; A2/e.java, A2/g.java, A2/w.java (which features each product gets)",
+      "status": "read"
+    },
+    {
+      "name": "ADAPT 660 c",
+      "kind": "headphones",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "nautilus-spp",
+      "features": [
+        "battery",
+        "firmware",
+        "noise_state",
+        "preset",
+        "director",
+        "sidetone",
+        "call_enhancement",
+        "limiter",
+        "prompts_full",
+        "language",
+        "language_more",
+        "smart_pause",
+        "multipoint",
+        "voice_assistant"
+      ],
+      "identify": {
+        "via": "name",
+        "names": [
+          "LE-EPOS ADAPT 660 c",
+          "EPOS ADAPT 660 c",
+          "ADAPT 660 c",
+          "LE-ADAPT 660 c"
+        ],
+        "service": "1ddce62a-ecb1-4455-8153-0743c87aec9f"
+      },
+      "evidence": "EPOS Connect 2.5.0 (com.eposaudio.eposconnect, versionCode 216); assets/devices/supported_devices.json; A2/e.java, A2/g.java, A2/w.java (which features each product gets)",
+      "status": "read"
+    },
+    {
+      "name": "MB 660",
+      "kind": "headphones",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "nautilus-spp",
+      "features": [
+        "battery",
+        "firmware",
+        "noise_state",
+        "preset",
+        "director",
+        "sidetone",
+        "call_enhancement",
+        "limiter",
+        "prompts_full",
+        "language",
+        "language_more",
+        "smart_pause",
+        "multipoint",
+        "voice_assistant"
+      ],
+      "identify": {
+        "via": "name",
+        "names": [
+          "MB 660",
+          "LE MB 660"
+        ],
+        "service": "1ddce62a-ecb1-4455-8153-0743c87aec9f"
+      },
+      "evidence": "EPOS Connect 2.5.0 (com.eposaudio.eposconnect, versionCode 216); assets/devices/supported_devices.json; A2/e.java, A2/g.java, A2/w.java (which features each product gets)",
+      "status": "read"
+    },
+    {
+      "name": "MB 660 MS",
+      "kind": "headphones",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "nautilus-spp",
+      "features": [
+        "battery",
+        "firmware",
+        "noise_state",
+        "preset",
+        "director",
+        "sidetone",
+        "call_enhancement",
+        "limiter",
+        "prompts_full",
+        "language",
+        "language_more",
+        "smart_pause",
+        "multipoint",
+        "voice_assistant"
+      ],
+      "identify": {
+        "via": "name",
+        "names": [
+          "MB 660 MS",
+          "LE MB 660 MS"
+        ],
+        "service": "1ddce62a-ecb1-4455-8153-0743c87aec9f"
+      },
+      "evidence": "EPOS Connect 2.5.0 (com.eposaudio.eposconnect, versionCode 216); assets/devices/supported_devices.json; A2/e.java, A2/g.java, A2/w.java (which features each product gets)",
+      "status": "read"
+    },
+    {
+      "name": "ADAPT 230",
+      "kind": "headphones",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "nautilus-spp",
+      "features": [
+        "battery",
+        "firmware",
+        "sidetone",
+        "limiter",
+        "prompts_voice_tone",
+        "auto_off"
+      ],
+      "identify": {
+        "via": "name",
+        "names": [
+          "LE EPOS ADAPT 230",
+          "LE-EPOS ADAPT 230",
+          "EPOS ADAPT 230",
+          "ADAPT 230",
+          "LE-ADAPT 230"
+        ],
+        "service": "1ddce62a-ecb1-4455-8153-0743c87aec9f"
+      },
+      "evidence": "EPOS Connect 2.5.0 (com.eposaudio.eposconnect, versionCode 216); assets/devices/supported_devices.json; A2/e.java, A2/g.java, A2/w.java (which features each product gets)",
+      "status": "read"
+    },
+    {
+      "name": "ADAPT 260",
+      "kind": "headphones",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "nautilus-spp",
+      "features": [
+        "battery",
+        "firmware",
+        "sidetone",
+        "limiter",
+        "prompts_voice_tone",
+        "auto_off"
+      ],
+      "identify": {
+        "via": "name",
+        "names": [
+          "LE EPOS ADAPT 260",
+          "LE-EPOS ADAPT 260",
+          "EPOS ADAPT 260",
+          "ADAPT 260",
+          "LE-ADAPT 260"
+        ],
+        "service": "1ddce62a-ecb1-4455-8153-0743c87aec9f"
+      },
+      "evidence": "EPOS Connect 2.5.0 (com.eposaudio.eposconnect, versionCode 216); assets/devices/supported_devices.json; A2/e.java, A2/g.java, A2/w.java (which features each product gets)",
+      "status": "read"
+    },
+    {
+      "name": "ADAPT 360",
+      "kind": "headphones",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "nautilus-spp",
+      "features": [
+        "battery",
+        "firmware",
+        "noise_switch",
+        "sidetone",
+        "limiter",
+        "prompts_voice_tone",
+        "auto_off"
+      ],
+      "identify": {
+        "via": "name",
+        "names": [
+          "LE EPOS ADAPT 360",
+          "LE-EPOS ADAPT 360",
+          "EPOS ADAPT 360",
+          "ADAPT 360",
+          "LE-ADAPT 360"
+        ],
+        "service": "1ddce62a-ecb1-4455-8153-0743c87aec9f"
+      },
+      "evidence": "EPOS Connect 2.5.0 (com.eposaudio.eposconnect, versionCode 216); assets/devices/supported_devices.json; A2/e.java, A2/g.java, A2/w.java (which features each product gets)",
+      "status": "read"
+    },
+    {
+      "name": "ADAPT 460",
+      "kind": "headphones",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "nautilus-spp",
+      "features": [
+        "battery",
+        "firmware",
+        "noise_switch",
+        "sidetone",
+        "limiter",
+        "prompts_voice_tone",
+        "auto_off"
+      ],
+      "identify": {
+        "via": "name",
+        "names": [
+          "LE EPOS ADAPT 460",
+          "LE EPOS ADAPT 460T",
+          "LE-EPOS ADAPT 460",
+          "EPOS ADAPT 460",
+          "EPOS ADAPT 460T",
+          "ADAPT 460",
+          "LE-ADAPT 460"
+        ],
+        "service": "1ddce62a-ecb1-4455-8153-0743c87aec9f"
+      },
+      "evidence": "EPOS Connect 2.5.0 (com.eposaudio.eposconnect, versionCode 216); assets/devices/supported_devices.json; A2/e.java, A2/g.java, A2/w.java (which features each product gets)",
+      "status": "read"
+    },
+    {
+      "name": "ADAPT 560",
+      "kind": "headphones",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "nautilus-spp",
+      "features": [
+        "battery",
+        "firmware",
+        "noise_switch",
+        "sidetone",
+        "limiter",
+        "prompts_voice_tone",
+        "auto_off"
+      ],
+      "identify": {
+        "via": "name",
+        "names": [
+          "LE EPOS ADAPT 560",
+          "LE-EPOS ADAPT 560",
+          "EPOS ADAPT 560",
+          "ADAPT 560",
+          "LE-ADAPT 560"
+        ],
+        "service": "1ddce62a-ecb1-4455-8153-0743c87aec9f"
+      },
+      "evidence": "EPOS Connect 2.5.0 (com.eposaudio.eposconnect, versionCode 216); assets/devices/supported_devices.json; A2/e.java, A2/g.java, A2/w.java (which features each product gets)",
+      "status": "read"
+    },
+    {
+      "name": "C20",
+      "kind": "headphones",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "nautilus-spp",
+      "features": [
+        "battery",
+        "firmware",
+        "sidetone",
+        "limiter",
+        "prompts_voice_tone",
+        "auto_off"
+      ],
+      "identify": {
+        "via": "name",
+        "names": [
+          "EPOS C20",
+          "LE-EPOS C20",
+          "LE EPOS C20",
+          "EPOS ADAPT C20",
+          "C20",
+          "LE-C20"
+        ],
+        "service": "1ddce62a-ecb1-4455-8153-0743c87aec9f"
+      },
+      "evidence": "EPOS Connect 2.5.0 (com.eposaudio.eposconnect, versionCode 216); assets/devices/supported_devices.json; A2/e.java, A2/g.java, A2/w.java (which features each product gets)",
+      "status": "read"
+    },
+    {
+      "name": "C50",
+      "kind": "headphones",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "nautilus-spp",
+      "features": [
+        "battery",
+        "firmware",
+        "noise_switch",
+        "sidetone",
+        "limiter",
+        "prompts_voice_tone",
+        "auto_off"
+      ],
+      "identify": {
+        "via": "name",
+        "names": [
+          "LE-EPOS C50",
+          "LE EPOS C50",
+          "EPOS ADAPT C50",
+          "C50",
+          "LE-C50",
+          "EPOS C50"
+        ],
+        "service": "1ddce62a-ecb1-4455-8153-0743c87aec9f"
+      },
+      "evidence": "EPOS Connect 2.5.0 (com.eposaudio.eposconnect, versionCode 216); assets/devices/supported_devices.json; A2/e.java, A2/g.java, A2/w.java (which features each product gets)",
+      "status": "read"
+    },
+    {
+      "name": "IMPACT 500",
+      "kind": "headphones",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "nautilus-spp",
+      "features": [
+        "battery",
+        "firmware",
+        "anc_modes",
+        "ht_level",
+        "ht_in_call",
+        "sidetone",
+        "limiter",
+        "media_mode",
+        "prompts_full",
+        "language",
+        "sounds_in_calls",
+        "talk_muted",
+        "busy_light",
+        "call_boom",
+        "boom_side",
+        "auto_off"
+      ],
+      "identify": {
+        "via": "name",
+        "names": [
+          "EPOS IMPACT 560T",
+          "EPOS IMPACT 560",
+          "EPOS IMPACT 500",
+          "EPOS IMPACT 500T"
+        ],
+        "service": "1ddce62a-ecb1-4455-8153-0743c87aec9f"
+      },
+      "evidence": "EPOS Connect 2.5.0 (com.eposaudio.eposconnect, versionCode 216); assets/devices/supported_devices.json; A2/e.java, A2/g.java, A2/w.java (which features each product gets)",
+      "status": "read"
+    },
+    {
+      "name": "IMPACT 400",
+      "kind": "headphones",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "nautilus-spp",
+      "features": [
+        "battery_units",
+        "firmware",
+        "anc_modes",
+        "sidetone",
+        "limiter",
+        "language",
+        "busy_light",
+        "boom_side"
+      ],
+      "identify": {
+        "via": "name",
+        "names": [
+          "EPOS IMPACT 400"
+        ],
+        "service": "1ddce62a-ecb1-4455-8153-0743c87aec9f"
+      },
+      "evidence": "EPOS Connect 2.5.0 (com.eposaudio.eposconnect, versionCode 216); assets/devices/supported_devices.json; A2/e.java, A2/g.java, A2/w.java (which features each product gets)",
+      "status": "read"
+    },
+    {
+      "name": "IMPACT 1000",
+      "kind": "headphones",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "nautilus-spp",
+      "features": [
+        "battery",
+        "firmware",
+        "anc_modes",
+        "anc_level",
+        "ht_level",
+        "ht_in_call",
+        "sidetone",
+        "limiter",
+        "normalizer",
+        "speech_clarity",
+        "media_mode",
+        "prompts_full",
+        "language",
+        "language_more",
+        "sounds_in_calls",
+        "talk_muted",
+        "range_warning",
+        "busy_light",
+        "call_boom",
+        "call_wear",
+        "boom_side",
+        "smart_pause",
+        "auto_off"
+      ],
+      "identify": {
+        "via": "name",
+        "names": [
+          "EPOS IMPACT 1000"
+        ],
+        "service": "1ddce62a-ecb1-4455-8153-0743c87aec9f"
+      },
+      "evidence": "EPOS Connect 2.5.0 (com.eposaudio.eposconnect, versionCode 216); assets/devices/supported_devices.json; A2/e.java, A2/g.java, A2/w.java (which features each product gets)",
+      "status": "read"
+    }
+  ]
+}

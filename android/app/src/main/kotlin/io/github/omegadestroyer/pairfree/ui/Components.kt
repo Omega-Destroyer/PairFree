@@ -2,7 +2,6 @@ package io.github.omegadestroyer.pairfree.ui
 
 import io.github.omegadestroyer.pairfree.Languages
 import io.github.omegadestroyer.pairfree.look.Looks
-import androidx.compose.runtime.collectAsState
 import android.content.Intent
 import android.provider.Settings
 import androidx.compose.foundation.Canvas
@@ -11,6 +10,8 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -77,6 +78,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.omegadestroyer.pairfree.R
 import io.github.omegadestroyer.pairfree.ui.theme.Look
 import kotlin.math.abs
@@ -381,7 +383,8 @@ fun SwitchRow(
     }
 }
 
-/** A row that shows a current value and opens a choice when tapped. */
+/** A row that shows a current value and opens a choice when tapped. A value too long to sit beside the title goes under it. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ValueRow(title: String, value: String, onClick: () -> Unit, modifier: Modifier = Modifier, note: String? = null) {
     val c = Look.colors
@@ -395,11 +398,13 @@ fun ValueRow(title: String, value: String, onClick: () -> Unit, modifier: Modifi
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
-                Text(title, Modifier.weight(1f, fill = false))
-                if (note != null) InfoButton(open) { open = !open }
+            FlowRow(Modifier.weight(1f).padding(vertical = 6.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+                Row(Modifier.align(Alignment.CenterVertically).padding(end = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(title, Modifier.weight(1f, fill = false))
+                    if (note != null) InfoButton(open) { open = !open }
+                }
+                Text(value, Modifier.align(Alignment.CenterVertically), color = c.accent)
             }
-            Text(value, color = c.accent, textAlign = TextAlign.End)
             Chevron()
         }
         if (note != null && open) Text(note, style = Look.type.small, color = c.secondaryText)
@@ -584,6 +589,15 @@ fun LdacPhoneDialog(onDismiss: () -> Unit) {
     }
 }
 
+/** Tells the user why a row cannot be changed right now, with one button to close it. */
+@Composable
+fun NoticeDialog(title: String, body: String, onDismiss: () -> Unit) {
+    AppDialog(title, onDismiss) {
+        Text(body, color = Look.colors.secondaryText)
+        AppButton(stringResource(R.string.close), onDismiss, Modifier.fillMaxWidth(), primary = true)
+    }
+}
+
 /** Asks before doing something that cannot be undone from the app. */
 @Composable
 fun ConfirmDialog(
@@ -639,7 +653,9 @@ fun <T> PickerDialog(
                         .selectable(selected = on, role = Role.RadioButton) {
                             onDismiss()
                             onPick(option)
-                        },
+                        }
+                        // Options of several lines would run into each other.
+                        .padding(vertical = 6.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
@@ -757,7 +773,7 @@ fun LookButton(modifier: Modifier = Modifier) {
     if (Looks.ALL.size < 2) return
     val context = LocalContext.current
     var picking by remember { mutableStateOf(false) }
-    val chosen by Looks.flow(context).collectAsState()
+    val chosen by Looks.flow(context).collectAsStateWithLifecycle()
     AppButton(stringResource(R.string.app_look, stringResource(chosen.name)), { picking = true }, modifier)
     if (picking) {
         PickerDialog(

@@ -190,7 +190,8 @@ class SoundcoreBandEq(private val spec: SoundcoreEqSpec, private val state: () -
     override fun eqCustomFramesDb(gains: List<Double>, preampDb: Int): List<ByteArray>? = SoundcoreEqScreen.custom(spec, gains)?.let(::write)
 
     private fun write(config: SoundcoreEqConfig): List<ByteArray> =
-        SoundcoreEqualizer.write(spec, state(), config).map { SoundcorePacket.build(it.command, it.body, checksum) }
+        // Nothing goes to earbuds whose firmware is newer than the layout's recordings (issue #474).
+        if (!SoundcoreEqualizer.layoutKnown(spec.model, state())) emptyList() else SoundcoreEqualizer.write(spec, state(), config).map { SoundcorePacket.build(it.command, it.body, checksum) }
 
     /** What [state] says the earbuds hold: the preset by its name, or a custom curve, with the gains; null when it holds no EQ. */
     fun report(state: SoundcoreState): BandEqReport? {
@@ -210,11 +211,16 @@ class SoundcoreNormalizedBandEq(private val spec: SoundcoreNormalizedSpec, priva
     override val eqBandsHz: List<Int> = SoundcoreNormalizedEqualizer.CUSTOM_HZ
     override val eqBaseBands: List<EqBand> = SoundcoreNormalizedEqualizer.CUSTOM_HZ.map { EqBand(it, SoundcoreNormalizedEqualizer.CUSTOM_Q, 0.0) }
 
-    /** Every filter of the write has its own frequency and Q, as the app's presets use. */
-    override val eqTuning: EqTuning = EqTuning()
+    /**
+     * Every filter of the write has its own frequency and Q, as the app's presets use. The app's own custom curve is always the eight bands above at Q 0.7
+     * (`CmmBtCmdService.j5`), and a tone test on the Space 2 Pro (issue #276) showed those headphones keep them whatever the write says, so the Space 2 Pro stays fixed ([FIXED_BANDS]; the
+     * Pro Max is tunable until a report says otherwise, owner 2026-12-17). The earbuds were tuned freely until 0.24.2 and a Liberty 5 Pro's owner reported it working (issue #342): they are offered
+     * it again until a tone test on them says otherwise.
+     */
+    override val eqTuning: EqTuning? = if (spec.model in FIXED_BANDS) null else EqTuning()
 
     override fun eqTunedFrames(gains: List<Double>, tune: List<EqBandTune>, preampDb: Int): List<ByteArray>? =
-        wrap(SoundcoreNormalizedEqualizer.custom(gains, state(), tune))
+        if (eqTuning == null) null else wrap(SoundcoreNormalizedEqualizer.custom(gains, state(), tune))
     override val eqRangeDb: Int = SoundcoreNormalizedEqualizer.RANGE_DB
     override val eqGainStepDb: Double = 0.5
     override val eqPresetNames: List<String> = presets().map { it.name }
@@ -234,5 +240,10 @@ class SoundcoreNormalizedBandEq(private val spec: SoundcoreNormalizedSpec, priva
     fun report(state: SoundcoreState): BandEqReport? {
         val position = SoundcoreNormalizedEqualizer.position(state) ?: return null
         return presets().firstOrNull { it.command == position }?.let { BandEqReport(it.name, null) }
+    }
+
+    companion object {
+        /** The model whose firmware ignores the frequency and Q of a custom curve (tone test, issue #276). */
+        val FIXED_BANDS = setOf("D1406")
     }
 }

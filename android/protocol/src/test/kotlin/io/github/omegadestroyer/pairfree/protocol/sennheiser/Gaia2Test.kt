@@ -1,6 +1,8 @@
 package io.github.omegadestroyer.pairfree.protocol.sennheiser
 
 import io.github.omegadestroyer.pairfree.protocol.Command
+import io.github.omegadestroyer.pairfree.protocol.EqBandTune
+import io.github.omegadestroyer.pairfree.protocol.PowerActions
 import io.github.omegadestroyer.pairfree.protocol.Setting
 import io.github.omegadestroyer.pairfree.protocol.SettingChange
 import io.github.omegadestroyer.pairfree.protocol.Value
@@ -38,6 +40,26 @@ class Gaia2Test {
         val answer = Gaia2Parser().feed(response(0x0494, 0x0182, "005a")).single()
         assertTrue(answer.isResponse)
         assertEquals(Gaia2Packet.keyOf(0x0494, 0x0182), answer.key)
+    }
+
+    /** Issue #356: Smart Control's Power off tile writes Power_State 0 (POWER_OFF); the first Momentum True Wireless gets it from firmware 1.26.0 (`setPowerStateMinFwVersion`). */
+    @Test
+    fun thePowerOffTileIsOnTheModelsThatHaveItAndFromTheFirmwareThatHasIt() {
+        fun power(s: Gaia2Session) = s.groups.firstOrNull { it.key == PowerActions.GROUP }?.settings
+        val two = Gaia2Session(model("Momentum True Wireless 2"), ble = true)
+        assertEquals(listOf(Setting.Action(PowerActions.POWER_OFF)), power(two))
+        assertEquals(listOf("000a:0204:00"), words(two.change(SettingChange.Press(PowerActions.POWER_OFF))!!))
+        assertTrue(two.allowed(two.change(SettingChange.Press(PowerActions.POWER_OFF))!!.single()))
+        val one = Gaia2Session(model("Momentum True Wireless"))
+        one.start()
+        assertNull(power(one), "its firmware is not known")
+        one.feed(response(0x0494, 0x0281, "00" + "01" + "19" + "00"))
+        assertNull(power(one), "1.25.0 is older than 1.26.0")
+        val newer = Gaia2Session(model("Momentum True Wireless"))
+        newer.start()
+        newer.feed(response(0x0494, 0x0281, "00" + "01" + "1A" + "00"))
+        assertEquals(listOf(Setting.Action(PowerActions.POWER_OFF)), power(newer))
+        assertNull(power(Gaia2Session(model("HD 450BT"))))
     }
 
     @Test
@@ -113,7 +135,7 @@ class Gaia2Test {
         assertFalse(s.allowed(byteArrayOf(1, 2, 3)))
         assertTrue(Gaia2Models.ALL.filter { it.ble }.map { it.name }.containsAll(listOf("CX 400BT True Wireless", "Momentum True Wireless 2")))
         assertNotNull(Gaia2Models.fromName("hd 450bt"))
-        assertEquals(7, Gaia2Models.ALL.count { !it.ble })
+        assertEquals(8, Gaia2Models.ALL.count { !it.ble }, "seven products with a file and the IE PRO BT Module probe")
     }
 
     @Test
@@ -141,5 +163,36 @@ class Gaia2Test {
         assertEquals(17, sent.size)
         // A later curve does not set the filters up again.
         assertEquals(2, words(s.eqCurve(listOf(0.0, 0.0, 0.0, 0.0, 0.0))!!).size)
+        // The user may move a band's filter: the unmoved bands are not written again, the moved one gets its Q (2 is 8192, 2000) and frequency (3 times 300).
+        val base = s.eqBaseBands
+        assertEquals(listOf(32, 125, 500, 2000, 8000), base.map { it.hz })
+        assertEquals(2896 / 4096.0, base[0].q, 1e-9)
+        val tune = base.map { EqBandTune(it.hz, it.q) }
+        assertEquals(2, words(s.eqTunedCurve(listOf(0.0, 0.0, 0.0, 0.0, 0.0), tune)!!).size)
+        val moved = words(s.eqTunedCurve(listOf(0.0, 0.0, 0.0, 0.0, 0.0), tune.mapIndexed { i, b -> if (i == 2) EqBandTune(300, 2.0) else b })!!)
+        assertEquals(listOf("000a:021a:0130000b00", "000a:021a:0133200000", "000a:021a:0131038400"), moved.take(3))
+        assertEquals(5, moved.size)
+    }
+
+    @Test
+    fun theIeProBtModuleIsAReadOnlyProbe() {
+        // Issue #303: Smart Control has no file for it and lists it as unsupported; it offers the GAIA v2 serial service, so PairFree only asks.
+        val m = model("IE PRO BT Module")
+        assertTrue(m.probe)
+        assertEquals(m, Gaia2Models.fromName("IE PRO BT Module"))
+        assertTrue(m.props.values.none { it.set != null }, "no write")
+        val s = Gaia2Session(m)
+        val start = s.start()
+        assertTrue(start.isNotEmpty())
+        assertTrue(start.all { s.allowed(it) })
+        // It asks the battery and the version reads of the other serial products, and nothing that needs a parameter but the auto power off timer 0.
+        assertTrue("0494:0182:" in words(start), "battery: ${words(start)}")
+        assertEquals(1, words(start).count { it.startsWith("000a:0189") })
+        assertTrue(words(start).none { it.startsWith("0494:0685") }, "no knob reads")
+        // What answers is shown in the report and nothing else: no rows, no way to write.
+        s.feed(response(0x0494, 0x0182, "0055"))
+        assertEquals("85", s.replies["battery_percent"]?.joinToString("") { "%d".format(it.toInt() and 0xFF) })
+        assertTrue(s.groups.isEmpty())
+        assertNull(s.change(SettingChange.Toggle("sh_smart_pause", true)))
     }
 }

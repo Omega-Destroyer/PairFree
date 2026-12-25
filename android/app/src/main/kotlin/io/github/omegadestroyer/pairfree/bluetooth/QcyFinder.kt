@@ -31,11 +31,23 @@ class QcyFinder(private val adapter: BluetoothAdapter, private val log: ((String
         // An advert without batteries is kept only in case no other comes (QcyAdvert.hasBattery); the senders are counted for the report.
         var withoutBattery: Found? = null
         val senders = HashSet<String>()
+        // What the scan saw besides the matching adverts, for the report: a "found nothing" cannot otherwise tell no adverts at all from adverts of another address (issue #131).
+        val seenSenders = HashSet<String>()
+        val sizes = sortedSetOf<Int>()
+        val vendors = sortedSetOf<Int>()
+        var adverts = 0
+        var unreadable = 0
         val callback = object : ScanCallback() {
             override fun onScanResult(callbackType: Int, scan: ScanResult) {
                 val data = scan.scanRecord?.getManufacturerSpecificData(company) ?: return
-                val advert = QcyAdvert.parse(data) ?: return
-                if (!advert.matches(address)) return
+                val advert = QcyAdvert.parse(data)
+                synchronized(senders) {
+                    adverts++
+                    seenSenders.add(scan.device.address)
+                    sizes.add(data.size)
+                    if (advert == null) unreadable++ else vendors.add(advert.vendorId)
+                }
+                if (advert == null || !advert.matches(address)) return
                 synchronized(senders) {
                     if (senders.add(scan.device.address) && !advert.hasBattery) log?.invoke("advert without batteries (earbuds in their case?), looking for another")
                     if (advert.hasBattery) result.complete(Found(scan.device, advert)) else if (withoutBattery == null) withoutBattery = Found(scan.device, advert)
@@ -62,13 +74,17 @@ class QcyFinder(private val adapter: BluetoothAdapter, private val log: ((String
         }.also {
             val from = synchronized(senders) { senders.size }
             log?.invoke(
-                if (it == null) "scan found nothing"
+                if (it == null) synchronized(senders) {
+                    if (adverts == 0) "scan found nothing: no advert under QCY's company id at all"
+                    else "scan found nothing for this pair: $adverts adverts under QCY's company id from ${seenSenders.size} sender${if (seenSenders.size == 1) "" else "s"}, sizes $sizes, vendor ids $vendors, $unreadable unreadable, none with the paired address"
+                }
                 else "scan found vendor id ${it.advert.vendorId}, ${if (it.advert.hasBattery) "with" else "without"} batteries ($from sender${if (from == 1) "" else "s"} of its adverts)",
             )
         }
     }
 
     companion object {
-        const val SCAN_MS = 10_000L
+        /** QCY's app scans without a break and restarts its scan about every 20 s; ours ends as soon as the paired earbuds are found. */
+        const val SCAN_MS = 20_000L
     }
 }

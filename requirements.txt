@@ -1,0 +1,2 @@
+# The Python tools' one third-party dependency: the app icon and the Linux tarball.
+Pillow==13.0.0

@@ -1,0 +1,17 @@
+Soundcore Liberty 4 NC (A3947): firmware 04.88
+==============================================
+
+Date:      2026-12-03
+Firmware:  04.88 (both earbuds)
+Phone:     a user's Google Pixel 10, Android 17 (API 37)
+App:       PairFree 0.20.0
+Method:    PairFree's Copy device report, posted as GitHub issue #164, with the serial number masked by the report.
+Findings:  the first reply recorded from a Liberty 4 NC. It is 159 bytes; the table's state layout reads 158, so
+           the reply has one trailing byte (FF) that the layout does not name. Every named field decodes
+           sensibly: both earbuds at step 5 and 4 of 5, the case at 4 of 5, firmware 04.88 twice, the equalizer
+           block (preset id 10, which the type_2 set names Hip Hop, with a flat 10-band first channel and an unused second channel of FF),
+           the HearID block present, the eight button bytes, the sound mode block, and the switches.
+
+The earbuds' reply to the state request (01 01), 159 bytes, as hex:
+
+00 01 05 04 00 00 30 34 2e 38 38 30 34 2e 38 38 XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX 30 31 2e 32 39 0a 00 78 78 78 78 78 78 78 78 78 78 ff ff ff ff ff ff ff ff ff ff 01 01 79 75 74 78 89 92 93 96 3c 3c 79 75 74 78 89 92 93 96 3c 3c 65 0c 70 55 02 79 75 74 78 89 92 93 96 3c 3c 79 75 74 78 89 92 93 96 3c 3c 11 00 12 11 66 11 66 11 32 11 33 11 44 11 44 00 ff 00 ff 37 02 50 00 01 01 01 02 00 00 00 00 ff 01 04 64 01 00 00 01 00 00 01 00 00 5a 01 01 01 01 02 01 01 ff

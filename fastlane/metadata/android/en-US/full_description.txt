@@ -6,21 +6,21 @@ Why PairFree:
 • Nothing leaves your phone unless you share it. No ads, analytics or crash reports
 • The same screens for every brand
 • Few permissions: Bluetooth for paired earbuds, and notifications for the optional status notification. For some LE-only models, finding nearby devices, asked only when you open one, never used for location
-• Small and quick: about 7 MB
+• Small and quick: about 8 MB
 • Needs Android 12 or later (the PC version: Windows 10 or 11, 64-bit)
 • Open source (GPL-3.0), every protocol documented and tested
 • Translations by pull request, right-to-left included
 
 Supported brands (models; tried on):
 
-• SOUNDPEATS: 88; H3, Air5 Pro+, C30, T3 Pro, TRUEFREE Clip C10
+• SOUNDPEATS: 88; H3, Air5 Pro+, C30, T3 Pro, TRUEFREE Clip C10, Clip1, POP Clip2, Aura Nebula
 • Soundcore (Anker): 83; Space A40, AeroClip, Q20i, Sleep A20, P30i, R50i NC. With the open-source OpenSCQ30
 • Samsung Galaxy Buds: 16, from the 2019 Buds to the Buds4 Pro
 • Sony: 24, WH-1000XM2 to XM6; WF-1000XM5, WF-1000XM6
 • Bose: 22, QC35 to QC Ultra 2, without Bose's cloud
 • AirPods and Beats on Apple's chips: 30; AirPods Pro 3. AirPods need Android 17, or a Pixel on 16 QPR3, or a OnePlus, OPPO or realme phone on 16; the Beats need no particular version
 • JBL: 112; Live Buds 3
-• Nothing and CMF: 19; Nothing Ear
+• Nothing and CMF: 25; Nothing Ear, Ear (open), Headphone (a)
 • Google Pixel Buds: 5; Pro
 • QCY: 194; H3 Pro, T13 ANC2
 • 1MORE: 48
@@ -30,10 +30,22 @@ Supported brands (models; tried on):
 • Sennheiser: 28, from the Accentum, Momentum and CX ranges to the older HD, PXC and IE models, none tried yet
 • Jabra: 34, Elite and Evolve2; Elite Active 75t
 • Skullcandy: 56 earbuds and headphones, none tried yet
-• Huawei and Honor: 52, none tried yet
+• Huawei: 49, none tried yet
 • Baseus: 140, none tried yet
-• Dell: 9 headsets, earbuds and a speakerphone, none tried yet
+• Dell: 9 headsets, earbuds and a speakerphone; tried on the EB525
 • Fairphone: Fairbuds, Fairbuds 2 and XL, none tried yet
+• Moondrop: 45 earbuds and headphones, and 19 USB products on Windows, none tried yet
+• Yandex: Yandex Drops, none tried yet
+• Beyerdynamic: 22 models, none tried yet
+• Teufel: 24 models (14 earbuds and headphones, 10 speakers recorded), none tried yet
+• Motorola: 8 Moto Buds earbuds, none tried yet
+• KZ: KZ Carol and KZ Carol Pro, none tried yet
+• Xiaomi: 36 earbuds and headphones, none tried yet
+• TOZO: 189 earbuds, none tried yet
+• Walker's: 15 earmuffs and earbuds, none tried yet
+• EPOS: 22 headsets and earbuds (ADAPT, IMPACT, MB 660, C20, C50), none tried yet
+• HONOR: 91 earbuds and headphones, none tried yet
+• boAt: 79 earbuds, headphones and neckbands (Airdopes, Rockerz, Nirvana), none tried yet
 
 Each is built from the brand's own app, checked against open-source projects and device reports.
 
@@ -56,4 +68,4 @@ Close the brand's own app before using PairFree: only one app can control the ea
 
 Thanks to everyone who sent device reports: CONTRIBUTORS.md on GitHub.
 
-PairFree is an independent project. It is not affiliated with or endorsed by SOUNDPEATS, Anker, Samsung, Sony, Bose, Harman (JBL), Apple, Nothing, Google, QCY, 1MORE, EarFun, Cambridge Audio, OnePlus, OPPO, Sennheiser, Jabra, Skullcandy, Huawei, Baseus, Dell or Fairphone.
+PairFree is an independent project. It is not affiliated with or endorsed by SOUNDPEATS, Anker, Samsung, Sony, Bose, Harman (JBL), Apple, Nothing, Google, QCY, 1MORE, EarFun, Cambridge Audio, OnePlus, OPPO, Sennheiser, Jabra, Skullcandy, Huawei, HONOR, Baseus, Dell, Fairphone, Moondrop, Yandex, Beyerdynamic, Teufel, Motorola, KZ, Xiaomi, TOZO, Walker's, EPOS or boAt.

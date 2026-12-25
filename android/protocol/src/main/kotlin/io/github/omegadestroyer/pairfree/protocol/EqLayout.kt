@@ -28,7 +28,10 @@ public fun sameCurve(a: List<EqBand>, b: List<EqBand>): Boolean =
  *
  * @property command the EQ command, [Wire.EQ_COMMAND_QUALCOMM] or [Wire.EQ_COMMAND_OTHER].
  * @property masterGainDb the master gain sent with every band.
- * @property userRangeDb user gains go from minus this to plus this, in whole dB.
+ * @property userRangeDb the size of the user's gain scale: gains go from minus this to plus this unless [userMinDb] and [userMaxDb] say otherwise, in whole dB.
+ * @property userMinDb the lowest gain the vendor's app offers (minus [userRangeDb] by default).
+ * @property bandLimitsDb each band's own largest gain, up and down, where the earbuds give one per band (Jabra's feature 7); null where one range serves all.
+ * @property userMaxDb the highest gain the vendor's app offers ([userRangeDb] by default); an asymmetric range keeps [userRangeDb] as the larger of the two.
  */
 public data class EqLayout(
     val command: Int,
@@ -37,7 +40,16 @@ public data class EqLayout(
     val bands: List<EqBand>,
     val presets: List<EqPreset> = emptyList(),
     val fixedBands: List<EqBand> = emptyList(),
+    val userMinDb: Int = -userRangeDb,
+    val userMaxDb: Int = userRangeDb,
+    val bandLimitsDb: List<Double>? = null,
 ) {
+    /** The most gain band [i] takes either way: its own limit where the earbuds give one per band (Jabra), else the range's ends. */
+    public fun lowestFor(i: Int): Double = bandLimitsDb?.getOrNull(i)?.let { -it } ?: userMinDb.toDouble()
+
+    /** The most gain band [i] takes upward. */
+    public fun highestFor(i: Int): Double = bandLimitsDb?.getOrNull(i) ?: userMaxDb.toDouble()
+
     /** Every write's band count: [fixedBands], then [bands]. */
     public val bandCount: Int get() = fixedBands.size + bands.size
 

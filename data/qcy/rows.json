@@ -1,0 +1,130 @@
+{
+  "brand": "qcy",
+  "class": "Qcy",
+  "prefix": [
+    "qcy_"
+  ],
+  "complete": true,
+  "titles": {
+    "qcy_ai_anc": "setting_qcy_ai_anc",
+    "qcy_btn_adaptive": "scene_adaptive",
+    "qcy_btn_commuting": "setting_scene_commuting",
+    "qcy_btn_indoor": "scene_indoor",
+    "qcy_btn_off": "anc_off",
+    "qcy_btn_outdoor": "scene_outdoor",
+    "qcy_btn_transparency": "anc_transparency",
+    "qcy_btn_voice": "transparency_voice",
+    "qcy_btn_wind": "scene_wind",
+    "qcy_disconnect_power": "setting_qcy_disconnect_power",
+    "qcy_game_effects": "setting_qcy_game_effects",
+    "qcy_head_control": "setting_qcy_head_control",
+    "qcy_head_nod": "setting_qcy_head_nod",
+    "qcy_head_shake": "setting_qcy_head_shake",
+    "qcy_music_mode": "setting_qcy_music_mode",
+    "qcy_phone_connect": "setting_sh_peer_connect",
+    "qcy_phone_delete": "setting_sh_peer_delete",
+    "qcy_phone_disconnect": "setting_sh_peer_disconnect",
+    "qcy_phones_connected": "setting_qcy_phones_connected",
+    "qcy_phones_paired": "setting_qcy_phones_paired",
+    "qcy_spatial": "setting_op_spatial",
+    "qcy_touch_sensitivity": "setting_qcy_touch_sensitivity"
+  },
+  "groups": {
+    "ai_matrix": "setting_qcy_ai_group",
+    "phone_list": "setting_qcy_devices_group",
+    "qcy_btn_anc": "noise_cycle",
+    "qcy_game": "setting_qcy_game_group",
+    "qcy_head": "setting_group_head_motion"
+  },
+  "action_start": {
+    "qcy_pair": "setting_qcy_pair_new"
+  },
+  "action_stop": {
+    "qcy_pair": "setting_qcy_pair_stop"
+  },
+  "notes": {
+    "qcy_ai_anc": "setting_qcy_ai_anc_note",
+    "qcy_disconnect_power": "setting_qcy_disconnect_power_note",
+    "qcy_head_control": "setting_qcy_head_control_note",
+    "qcy_music_mode": "setting_qcy_music_mode_note",
+    "qcy_touch_sensitivity": "setting_qcy_touch_sensitivity_note",
+    "qcy_pair": "setting_qcy_pair_note"
+  },
+  "options": {
+    "t_qcy_music_mode": {
+      "*": [
+        "setting_qcy_mode_music"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "gaming": [
+        "action_game_mode"
+      ],
+      "movie": [
+        "setting_qcy_mode_movie"
+      ]
+    },
+    "t_qcy_touch_sensitivity": {
+      "*": [
+        "setting_qcy_sensitivity_normal"
+      ],
+      "@any": [
+        "{any}"
+      ],
+      "high": [
+        "setting_level_high"
+      ],
+      "medium": [
+        "setting_level_medium"
+      ]
+    },
+    "t_qcy_head_action": {
+      "accept": [
+        "action_answer_call"
+      ],
+      "none": [
+        "action_none"
+      ],
+      "reject": [
+        "action_decline_call"
+      ]
+    },
+    "t_qcy_spatial": {
+      "fixed": [
+        "op_spatial_fixed"
+      ],
+      "head_tracking": [
+        "op_spatial_head"
+      ],
+      "off": [
+        "action_off"
+      ]
+    }
+  },
+  "option_keys": {
+    "qcy_head_nod": "t_qcy_head_action",
+    "qcy_head_shake": "t_qcy_head_action",
+    "qcy_music_mode": "t_qcy_music_mode",
+    "qcy_spatial": "t_qcy_spatial",
+    "qcy_touch_sensitivity": "t_qcy_touch_sensitivity"
+  },
+  "option_prefixes": {},
+  "confirm": {
+    "actions": {
+      "qcy_pair": {
+        "body": "setting_qcy_pair_warning",
+        "only_when_inactive": true
+      }
+    },
+    "harmless": [
+      "qcy_pair"
+    ],
+    "choices": {
+      "qcy_phone_delete": {
+        "body": "setting_sh_peer_delete_body({o})",
+        "confirm": "setting_sh_peer_delete_confirm"
+      }
+    }
+  }
+}

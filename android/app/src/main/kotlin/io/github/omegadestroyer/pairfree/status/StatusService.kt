@@ -34,7 +34,7 @@ import io.github.omegadestroyer.pairfree.protocol.BatteryLevel
 import io.github.omegadestroyer.pairfree.protocol.Command
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
 import io.github.omegadestroyer.pairfree.protocol.blockedByLdac
-import io.github.omegadestroyer.pairfree.brands.Brands
+import io.github.omegadestroyer.pairfree.widget.WidgetOptions
 import io.github.omegadestroyer.pairfree.brands.modelOf
 import io.github.omegadestroyer.pairfree.protocol.Setting
 import io.github.omegadestroyer.pairfree.protocol.SettingChange
@@ -230,12 +230,10 @@ class StatusService : Service() {
     private fun nextNoise(earbuds: Paired) {
         val connection = hub.connection
         if (connection.status.value !is LinkStatus.Connected) return
-        val offered = try {
-            Brands[earbuds.brand].noiseOffline(earbuds)?.map { it.mode }?.distinct()?.takeIf { it.size >= 2 }
-        } catch (_: RuntimeException) {
-            null
-        }
+        // The same choices the widget and the tile cycle: the brand's table or the last connected state; null is unknown.
+        val offered = WidgetOptions.noiseChoicesOrNull(this, earbuds)?.map { it.mode }?.distinct()
         val order = (offered ?: listOf("off", "anc", "transparency")).map { numberOf(Command.ANC_MODE, it) }
+        if (order.size < 2) return
         val now = order.indexOf(connection.state.value.number(Command.ANC_MODE))
         connection.set(Command.ANC_MODE, order[(now + 1) % order.size])
     }
@@ -375,7 +373,7 @@ internal object StatusNotification {
      * elsewhere opens PairFree.
      */
     fun build(context: Context, device: Paired?, state: EarbudState, status: LinkStatus, groups: List<io.github.omegadestroyer.pairfree.protocol.SettingGroup>): Notification = with(context) {
-        val title = device?.name ?: getString(R.string.app_name)
+        val title = device?.shownName ?: getString(R.string.app_name)
         val connected = status is LinkStatus.Connected
         val line = when (status) {
             is LinkStatus.Connected -> batteryLine(state) ?: getString(R.string.status_connected)

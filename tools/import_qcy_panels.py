@@ -10,16 +10,20 @@ models that are missing; existing entries are never touched.
 
 --check  compare what this script makes of the models both lists hold with data/qcy/devices.json, and report the differences
 --write  add the missing models
+--switches  set zero_off (switches whose panel writes off as 00) and ldac_excludes_multipoint on the models that have them
+--flags     set head_control, ai_anc, spatial_audio, game_config, disconnect_power and find_tone on the models whose panel has the row
 
 Derived facts only: no picture links, no ids of QCY's server records. Raw replies stay in server_dump/.
 """
 import json
+import os
 import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DUMP = ROOT / "server_dump" / "qcy"
+# The saved panels; PAIRFREE_QCY_DUMP names another copy (a worktree has none of its own: server_dump/ is not committed).
+DUMP = Path(os.environ.get("PAIRFREE_QCY_DUMP") or ROOT / "server_dump" / "qcy")
 DEVICES = ROOT / "data" / "qcy" / "devices.json"
 
 FAMILIES = {0x10: "qualcomm", 0x40: "wuqi", 0x70: "jieli", 0x90: "zr", 0xA0: "rd", 0xC0: "realtek", 0xD0: "bes"}
@@ -88,7 +92,7 @@ STANDARD = {"none": 0, "play_pause": 1, "previous": 2, "next": 3, "voice_assista
 GESTURES = {"touch": "single", "double touch": "double", "triple touch": "triple", "long press": "hold"}
 CLICKS = (("single_click", "touch"), ("double_click", "double touch"), ("three_click", "triple touch"), ("long_press", "long press"))
 NEVER = {"1", "3", "100", "type_4"}  # firmware update, resets, pairing records
-SETTINGS = {6: "in_ear", 9: "game_mode", 16: "sleep_mode", 18: "led", 35: "ldac", 36: "multipoint", 39: "dynamic_eq", 42: "wind_detection", 45: "spatial_audio", 64: "adaptive_volume"}
+SETTINGS = {6: "in_ear", 9: "game_mode", 16: "sleep_mode", 18: "led", 35: "ldac", 36: "multipoint", 39: "dynamic_eq", 42: "wind_detection", 45: "spatial_audio", 64: "adaptive_volume", 83: "power_saving", 87: "bass_boost"}
 
 
 def freq(text):
@@ -139,12 +143,13 @@ def personal_test(layout):
     }
 
 
-def parametric_presets(layout, taken):
+def parametric_presets(layout, taken, assign_ids=False):
     """The presets of a panel whose own bands differ from the model's (each lists its frequencies, Qs, gains and filter types): QCY's app writes one as the parametric EQ
     (QCYConnectManager.setEQWtihQFG / setEQWtihQFG2) with the preset's `id` as the EQ index when it has one, the panel's `mastergain` as the master gain, and each band's
-    `iitType` (255 where the panel gives none). Presets already offered as curves on the model's own bands (`taken`) are left out, as is a second one of the same name."""
+    `iitType` (255 where the panel gives none). On a JieLi model a panel entry without an `id` gets its place in `sys_eq` from 1, as ControlpanelJSONManager.analyseEQJSON
+    puts it there. Presets already offered as curves on the model's own bands (`taken`) are left out, as is a second one of the same name."""
     out = []
-    for p in layout.get("sys_eq", []):
+    for index, p in enumerate(layout.get("sys_eq", [])):
         name = p.get("name")
         if name in taken or any(o["name"] == name for o in out) or not p.get("freq") or not p.get("q"):
             continue
@@ -163,8 +168,11 @@ def parametric_presets(layout, taken):
         # One string per preset keeps the file short: each band as hertz, gain in dB, Q and filter type, joined by "/", the bands by spaces.
         bands = " ".join("%d/%s/%s/%d" % (hz[i], gains[i], qs[i], types[i] if i < len(types) else 255) for i in range(n))
         entry_ = {"name": name, "bands": bands}
-        if int(p.get("id") or 0) > 0:
-            entry_["id"] = int(p["id"])
+        preset_id = int(p.get("id") or 0)
+        if assign_ids and preset_id <= 0 and "id" not in p:
+            preset_id = index + 1
+        if preset_id > 0:
+            entry_["id"] = preset_id
         if p.get("mastergain") is not None:
             try:
                 entry_["master"] = float(p["mastergain"])
@@ -252,7 +260,7 @@ def custom_q(layout):
     return values if len(values) == layout["count"] and all(v > 0 for v in values) else None
 
 
-def features(panel):
+def features(panel, assign_ids=False):
     out = {}
     layouts = (panel.get("data") or {}).get("controlPanel", {}).get("layouts", [])
     for l in layouts:
@@ -268,7 +276,7 @@ def features(panel):
             gains = preset_gains(l, out["eq"])
             if gains:
                 out["eq"]["preset_gains"] = gains
-            params = parametric_presets(l, [g["name"] for g in gains])
+            params = parametric_presets(l, [g["name"] for g in gains], assign_ids)
             if params:
                 out["eq"]["preset_params"] = params
             personal = personal_test(l)
@@ -321,6 +329,45 @@ def features(panel):
     return out
 
 
+def switch_facts(panel):
+    """What the panel's switch rows (type 4, `sub_items`) say beyond the item: the items whose off bytes end in 00 rather than QCY's 02 (QCY's app sends
+    the panel's bytes as they are, SingleSwitchItemView.switchChange), and whether LDAC (cmdid 35) and two devices (36) exclude each other (a note on either
+    row: LDAC turns dual or multi-device connection off, or two devices turn LDAC off)."""
+    zero, exclusive = [], False
+    for l in (panel.get("data") or {}).get("controlPanel", {}).get("layouts", []):
+        if l.get("type") != 4:
+            continue
+        for s_ in l.get("items", []):
+            cmd = s_.get("cmdid")
+            offs = [x.get("cmd", "") for x in s_.get("sub_items") or [] if x.get("boolVal") is False]
+            if isinstance(cmd, int) and offs and offs[0].upper().endswith("00") and f"{cmd:02X}" not in zero:
+                zero.append(f"{cmd:02X}")
+            note = (str(s_.get("msg", "")) + " " + str(s_.get("alert", ""))).lower()
+            if cmd == 35 and ("dual" in note or "multi-device" in note or "dual-device" in note):
+                exclusive = True
+            if cmd == 36 and "ldac" in note:
+                exclusive = True
+    return sorted(zero), exclusive
+
+
+# The panel rows of the newer 4.x app that are not switches or lists, by the item they carry (cmdid, decimal): the flag each sets in data/qcy/devices.json.
+# Item 10 (cmdid 16) is "Sleeping Mode" on every panel that lists it (96 of them, the N65's included): there is no separate touch-controls flag.
+FLAG_CMDIDS = {80: "head_control", 84: "ai_anc", 91: "spatial_audio", 74: "game_config", 31: "disconnect_power"}
+FLAG_TYPE = {3: "find_tone"}  # the "Find headset" row (type 3): QCY's app plays a looping sound on the phone and sends nothing to the earbuds
+
+
+def flags(panel):
+    """The newer rows a panel lists, as the flags the session reads: it asks for an item only on a model whose panel has the row."""
+    out = set()
+    for l in (panel.get("data") or {}).get("controlPanel", {}).get("layouts", []):
+        cmd = l.get("cmdid")
+        if isinstance(cmd, int) and cmd in FLAG_CMDIDS and l.get("type") != 4:
+            out.add(FLAG_CMDIDS[cmd])
+        if l.get("type") in FLAG_TYPE:
+            out.add(FLAG_TYPE[l["type"]])
+    return out
+
+
 def name(title):
     t = re.sub(r"[^\x20-\x7e]", " ", title).strip()
     t = re.sub(r"\s+", " ", t)
@@ -335,7 +382,7 @@ def entry(product, panel):
         if n and n.lower() not in [x.lower() for x in names]:
             names.append(n)
     d = {"vendor_id": v, "name": name(product["title"]), "names": names, "family": family(v), "protocol": protocol(v), "kind": kind(v)}
-    f = features(panel)
+    f = features(panel, protocol(v) == "jieli")
     for key in ("anc", "jieli_noise", "eq", "touch", "balance", "sleep_timer", "fit_test", "settings"):
         if key in f:
             d[key] = f[key]
@@ -436,6 +483,36 @@ def main():
                         added += 1
         DEVICES.write_text(json.dumps(data, indent=1, ensure_ascii=False) + chr(10), encoding="utf-8", newline=chr(10))
         print("preset curves added to", added, "models")
+    if "--switches" in sys.argv:
+        # Sets zero_off and ldac_excludes_multipoint from the panels' switch rows, leaving every other field as it is.
+        zeroed = excl = 0
+        for v, d in have.items():
+            if v in prods and panel(v):
+                zero, exclusive = switch_facts(panel(v))
+                mine = {x["item"] for x in d.get("settings", [])}
+                zero = [z for z in zero if z in mine]
+                if zero:
+                    d["zero_off"] = zero
+                    zeroed += 1
+                if exclusive and {"23", "24"} <= mine:
+                    d["ldac_excludes_multipoint"] = True
+                    excl += 1
+        DEVICES.write_text(json.dumps(data, indent=1, ensure_ascii=False) + chr(10), encoding="utf-8", newline=chr(10))
+        print("off as 00 on", zeroed, "models; LDAC and two devices exclusive on", excl)
+    if "--flags" in sys.argv:
+        # Sets the newer rows' flags from the panels, leaving every other field as it is; a flag the panel does not carry is removed.
+        counts = {}
+        for v, d in have.items():
+            if v in prods and panel(v):
+                made = flags(panel(v))
+                for flag in list(FLAG_CMDIDS.values()) + list(FLAG_TYPE.values()):
+                    if flag in made:
+                        d[flag] = True
+                        counts[flag] = counts.get(flag, 0) + 1
+                    else:
+                        d.pop(flag, None)
+        DEVICES.write_text(json.dumps(data, indent=1, ensure_ascii=False) + chr(10), encoding="utf-8", newline=chr(10))
+        print("flags set:", counts)
     if "--write" in sys.argv and new:
         data["devices"] = sorted(data["devices"] + new, key=lambda d: d["vendor_id"])
         about = data["_about"]

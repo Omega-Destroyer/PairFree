@@ -43,8 +43,11 @@ public data class HuaweiPacket(val service: Int, val command: Int, val fields: L
     }
 }
 
-/** Bounded Classic stream reassembly, strict CRC, control and complete-TLV validation. */
-public class HuaweiParser {
+/**
+ * Bounded Classic stream reassembly, strict CRC, control and complete-TLV validation. With [longLengths] (HONOR's app,
+ * `ProtocolUtils.parseTLV`) a TLV length with its high bit set is two bytes of seven bits each, and the tag's high bit is not part of the tag.
+ */
+public class HuaweiParser(private val longLengths: Boolean = false) {
     private var pending: ByteArray = byteArrayOf()
 
     public fun feed(bytes: ByteArray): List<HuaweiPacket> {
@@ -76,10 +79,17 @@ public class HuaweiParser {
         val out = mutableListOf<HuaweiTlv>()
         while (index < end) {
             if (index + 2 > end) return null
-            val length = frame[index + 1].u()
-            if (index + 2 + length > end) return null
-            out += HuaweiTlv(frame[index].u(), frame.copyOfRange(index + 2, index + 2 + length))
-            index += length + 2
+            var length = frame[index + 1].u()
+            var header = 2
+            if (longLengths && length and 0x80 != 0) {
+                if (index + 3 > end) return null
+                length = (length and 0x7f shl 7) + (frame[index + 2].u() and 0x7f)
+                header = 3
+            }
+            if (index + header + length > end) return null
+            val tag = if (longLengths) frame[index].u() and 0x7f else frame[index].u()
+            out += HuaweiTlv(tag, frame.copyOfRange(index + header, index + header + length))
+            index += length + header
         }
         return out
     }

@@ -1,0 +1,31 @@
+PairFree device report
+Paste this whole report into a new issue at
+https://github.com/Omega-Destroyer/PairFree/issues to help check
+this model. It holds no serial number, address or other personal data.
+
+Bluetooth name:  Nothing Headphone (1)
+Brand:           Nothing
+Model:           Nothing Headphone (1) (product B170)
+Firmware:        1.0.1.81
+App:             PairFree 0.24.0
+OS:              Android 17 (API 37)
+Captured:        2026-12-08 23:34 UTC
+
+The last answer to each read PairFree sent, and the battery and noise events
+(command: payload as hex; empty means the earbuds answered without a value):
+  C001: 31 2e 30 2e 30 0a
+  C01C: 70 b1
+  C042: 31 2e 30 2e 31 2e 38 31
+  C007: 01 06 32
+  C01E: 01 05 00 02 04 00
+  C01F: 00
+  C044: 03 00 00 00 80 01 00 00 00 00 00 00 75 44 33 33 33 3f 02 00 00 00 00 00 c0 5a 45 00 00 80 3f 00 00 00 00 00 00 00 0c 43 cd cc 4c 3f 00 00 00 00 00 00 00 00 00 11 ab 42 38 44 00 ec 54 58 20 2a 00 01 09 4d 00 44 00 50 00 81 00 4d 87 58 20 70 88 58 20 45 00 00 80 3f 01 00 00 40 40 00 40 d7 45 cd cc cc 3d 01 00 00 60 40 00 40 4e
+  C00E: 09 01 00 02 01 07 01 09 01 0a 01 0b 00 0e 01 12 01 15 01
+  C041: 02
+  C04E: 00 06
+  C04F: 00 00
+  C029: 02
+  C027: 00
+  C04C: 01
+  C04D: 00 08 00 00 e0 c0 01 00 00 20 40 00 00 20 42 00 00 80 3f 01 00 00 80 bf 00 00 0b 43 9a 99 19 3f 01 00 00 60 40 00 80 80 43 cd cc cc 3d 01 00 00 80 bf 00 80 38 44 00 00 40 40 01 00 00 40 c0 00 c0 88 44 00 00 80 3f 01 00 00 c0 3f 00 80 3b 45 00 00 80 3f 01 00 00 40 40 00 40 d7 45 cd cc cc 3d 01 00 00 60 40 00 40 4e 46 00 00 80 3f
+  C018: 03 06 01 07 16 06 0a 01 0b 06 0a 07 01

@@ -1,0 +1,176 @@
+{
+  "brand": "walkers",
+  "class": "Walkers",
+  "prefix": [
+    "walkers_"
+  ],
+  "complete": true,
+  "strings": {
+    "setting_walkers_volume": "Ambient Volume",
+    "setting_walkers_left": "Left ear",
+    "setting_walkers_right": "Right ear",
+    "setting_walkers_balance": "Ear Balance",
+    "setting_walkers_note_balance": "Adjust the ambient volume balance between left and right ears.",
+    "setting_walkers_listening": "Listening Mode",
+    "setting_walkers_note_listening": "Universal: no filter, hear all frequencies evenly. Clear Voice: boosts human voice frequencies. HF Boost: emphasizes high frequencies. Power Boost: increases all frequencies twice as loud.",
+    "setting_walkers_note_listening_raptor": "The Walker’s Link app shows no Listening Mode card for the Raptor, though its tutorial mentions one. PairFree sends the command its other GAIA earbuds take; not tried.",
+    "setting_walkers_universal": "Universal",
+    "setting_walkers_clear_voice": "Clear Voice",
+    "setting_walkers_hf_boost": "HF Boost",
+    "setting_walkers_power_boost": "Power Boost",
+    "setting_walkers_auto_off": "Auto Off",
+    "setting_walkers_note_auto_off": "The earbuds or muffs power off after the selected duration with no app activity or settings change.",
+    "setting_walkers_2h": "2Hrs",
+    "setting_walkers_4h": "4Hrs",
+    "setting_walkers_6h": "6Hrs",
+    "setting_walkers_focus": "Listening Focus",
+    "setting_walkers_note_focus": "Front Focus enhances sounds in front of you, reducing side noise: great for one-on-one conversations in noisy places. 360 Sound lets you hear sounds from all directions for better awareness of your surroundings.",
+    "setting_walkers_front_focus": "Front Focus",
+    "setting_walkers_360": "360 Sound",
+    "setting_walkers_mode": "Mode",
+    "setting_walkers_note_mode": "Choose the best mode for your Disrupter based on your environment. Max Protection has Noise Suppression for hearing protection, for shooting, hunting and other noisy places. Life Style is not suitable for loud environments.",
+    "setting_walkers_note_mode_max": "Included foam tips are required when in MAX PROTECTION mode.",
+    "setting_walkers_note_mode_life": "Noise Suppression for HEARING PROTECTION IS DISABLED. Lifestyle mode is not intended for shooting or other loud environments.",
+    "setting_walkers_max_protection": "Max Protection",
+    "setting_walkers_life_style": "Life Style",
+    "setting_walkers_confirm_life": "Are you sure you want to switch to Lifestyle mode? Noise Suppression for Hearing Protection will be disabled.",
+    "setting_walkers_confirm_max": "Are you sure you want to switch to Max Protection mode? Foam tips are required.",
+    "setting_walkers_confirm_switch": "Switch",
+    "setting_walkers_noise_cancelling": "Noise Cancelling",
+    "setting_walkers_note_noise_cancelling": "Noise Cancelling doesn’t fully protect your hearing. For loud environments, use Max Protection mode with Noise Suppression.",
+    "setting_walkers_equalizer": "Equalizer",
+    "setting_walkers_preamp": "Preamp",
+    "setting_walkers_note_preamp": "Adjust the Preamp level to fine-tune the overall signal strength for optimal audio quality.",
+    "setting_walkers_channels": "Channels",
+    "setting_walkers_note_channels": "Adjust communication channels according to your preferences.",
+    "setting_walkers_preset": "Active Preset",
+    "setting_walkers_custom": "Custom",
+    "setting_walkers_main": "Main Channel",
+    "setting_walkers_sub": "Sub Channel",
+    "setting_walkers_priority": "Priority Channel",
+    "setting_walkers_vox": "Vox",
+    "setting_walkers_note_vox": "Disable: VOX is off and does not respond to sounds. Low: responds to low-volume sounds, useful in low-noise environments. High: requires louder sounds to activate, useful with background noise.",
+    "setting_walkers_vox_disable": "Disable",
+    "setting_walkers_vox_low": "Low",
+    "setting_walkers_vox_high": "High",
+    "setting_walkers_save_preset": "Save Preset",
+    "setting_walkers_preset_hint": "Preset Name",
+    "setting_walkers_delete_preset": "Delete preset",
+    "setting_walkers_delete_preset_body": "Delete the saved preset that matches these channels?",
+    "setting_walkers_number": "%1$d"
+  },
+  "titles": {
+    "walkers_volume": "setting_walkers_volume",
+    "walkers_volume_left": "setting_walkers_left",
+    "walkers_volume_right": "setting_walkers_right",
+    "walkers_listening": "setting_walkers_listening",
+    "walkers_listening_raptor": "setting_walkers_listening",
+    "walkers_auto_off": "setting_walkers_auto_off",
+    "walkers_focus": "setting_walkers_focus",
+    "walkers_ambient_mode": "setting_walkers_mode",
+    "walkers_noise_cancelling": "setting_walkers_noise_cancelling",
+    "walkers_eq_on": "setting_walkers_equalizer",
+    "walkers_preamp": "setting_walkers_preamp",
+    "walkers_wt_preset": "setting_walkers_preset",
+    "walkers_wt_main": "setting_walkers_main",
+    "walkers_wt_sub": "setting_walkers_sub",
+    "walkers_wt_priority": "setting_walkers_priority",
+    "walkers_wt_vox": "setting_walkers_vox",
+    "walkers_wt_save": "setting_walkers_save_preset",
+    "walkers_wt_delete": "setting_walkers_delete_preset"
+  },
+  "notes": {
+    "walkers_listening": "setting_walkers_note_listening",
+    "walkers_listening_raptor": "setting_walkers_note_listening_raptor",
+    "walkers_auto_off": "setting_walkers_note_auto_off",
+    "walkers_focus": "setting_walkers_note_focus",
+    "walkers_noise_cancelling": "setting_walkers_note_noise_cancelling",
+    "walkers_preamp": "setting_walkers_note_preamp",
+    "walkers_wt_vox": "setting_walkers_note_vox"
+  },
+  "groups": {
+    "walkers_sound": "setting_ambient_sound",
+    "walkers_balance": "setting_walkers_balance",
+    "walkers_power": "setting_group_power",
+    "walkers_mode": "setting_walkers_mode",
+    "walkers_mode_max": "setting_walkers_mode",
+    "walkers_mode_life": "setting_walkers_mode",
+    "walkers_channels": "setting_walkers_channels",
+    "walkers_eq": "setting_walkers_equalizer"
+  },
+  "group_notes": {
+    "walkers_balance": "setting_walkers_note_balance",
+    "walkers_mode": "setting_walkers_note_mode",
+    "walkers_mode_max": "setting_walkers_note_mode_max",
+    "walkers_mode_life": "setting_walkers_note_mode_life",
+    "walkers_channels": "setting_walkers_note_channels"
+  },
+  "options": {
+    "t_walkers_listening": {
+      "universal": "setting_walkers_universal",
+      "clear_voice": "setting_walkers_clear_voice",
+      "hf_boost": "setting_walkers_hf_boost",
+      "power_boost": "setting_walkers_power_boost"
+    },
+    "t_walkers_auto_off": {
+      "off": "action_off",
+      "h2": "setting_walkers_2h",
+      "h4": "setting_walkers_4h",
+      "h6": "setting_walkers_6h"
+    },
+    "t_walkers_focus": {
+      "front_focus": "setting_walkers_front_focus",
+      "sound_360": "setting_walkers_360"
+    },
+    "t_walkers_mode": {
+      "max_protection": "setting_walkers_max_protection",
+      "life_style": "setting_walkers_life_style"
+    },
+    "t_walkers_vox": {
+      "disable": "setting_walkers_vox_disable",
+      "low": "setting_walkers_vox_low",
+      "high": "setting_walkers_vox_high"
+    },
+    "t_walkers_preset": {
+      "custom": "setting_walkers_custom",
+      "*": "{o}"
+    }
+  },
+  "option_keys": {
+    "walkers_listening": "t_walkers_listening",
+    "walkers_listening_raptor": "t_walkers_listening",
+    "walkers_auto_off": "t_walkers_auto_off",
+    "walkers_focus": "t_walkers_focus",
+    "walkers_ambient_mode": "t_walkers_mode",
+    "walkers_wt_vox": "t_walkers_vox",
+    "walkers_wt_preset": "t_walkers_preset"
+  },
+  "option_prefixes": {},
+  "action_start": {
+    "walkers_wt_delete": "setting_walkers_delete_preset"
+  },
+  "action_stop": {},
+  "levels": {
+    "walkers_wt_sub": {"kind": "scaled", "name": "setting_walkers_number", "zero": "action_off", "scale": 1},
+    "walkers_wt_priority": {"kind": "scaled", "name": "setting_walkers_number", "zero": "action_off", "scale": 1},
+    "walkers_preamp": {"kind": "signed", "origin": true}
+  },
+  "links": {},
+  "information_words": [],
+  "behaviours": {},
+  "text_dialogs": {
+    "walkers_wt_save": {"hint": "setting_walkers_preset_hint", "confirm": "save"}
+  },
+  "confirm": {
+    "choices": {
+      "walkers_ambient_mode": {
+        "body": "{last:style=setting_walkers_confirm_life;protection=setting_walkers_confirm_max}",
+        "confirm": "setting_walkers_confirm_switch"
+      }
+    },
+    "actions": {
+      "walkers_wt_delete": {"body": "setting_walkers_delete_preset_body"}
+    },
+    "harmless": []
+  }
+}

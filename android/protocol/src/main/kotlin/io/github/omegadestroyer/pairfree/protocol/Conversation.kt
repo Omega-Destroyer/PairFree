@@ -56,7 +56,8 @@ public class Conversation<M>(
             return
         }
         waiting.remove(replaces)?.forEach { it.dropped = true }
-        val items = messages.map { Item(it, opening = false, kind = replaces) }
+        val items = ArrayList<Item<M>>(messages.size)
+        for (m in messages) items += Item(m, opening = false, kind = replaces)
         waiting[replaces] = items.toMutableList()
         for (item in items) queue.trySend(item)
     }
@@ -92,7 +93,13 @@ public class Conversation<M>(
                     }
                     if (!answeredInTime) {
                         if (talk.unanswered(message)) changed()
+                        // What the talk wants sent instead, and a talk that gives up on a channel that stayed silent (Moondrop's).
                         send(talk.takeOutbox())
+                        if (talk.closeRequested()) {
+                            log?.invoke("closing a channel that did not answer")
+                            wire.close()
+                            break
+                        }
                         if (pacing.closeWhenUnanswered) {
                             // The two sides' sequence numbers are in doubt: the channel closes and opens again.
                             log?.invoke("no acknowledgement for ${talk.describe(message) ?: message}")
@@ -136,6 +143,10 @@ public class Conversation<M>(
                     if (result.changed) changed()
                     for (answer in result.answers) answered.trySend(answer)
                     send(talk.takeOutbox())
+                    if (talk.closeRequested()) {
+                        log?.invoke("the earbuds asked for the channel to be closed")
+                        wire.close()
+                    }
                 }
                 fed()
             }

@@ -23,7 +23,8 @@
       "variant": "Second generation",
       "protocol": "Airoha RACE",
       "controls": "Left/right/case battery, firmware, presets, custom EQ with frequency and Q over RFCOMM and BLE, noise modes and gain, wind/environment detection, Find",
-      "virtual_test": true
+      "reports": ["data/fairbuds/reports/Fairbuds2_v0.4.3.txt", "data/fairbuds/reports/Fairbuds2_v0.4.3_0.24.1.txt"],
+   "virtual_test": true
     },
     {
       "id": "FAIRBUDS_XL_V1",
@@ -37,7 +38,8 @@
       "name": "Fairbuds XL",
       "variant": "Second generation",
       "protocol": "GAIA v2 serial",
-      "controls": "Headphone battery, firmware, presets, custom EQ with frequency and Q, indicator light and voice prompts"
+      "controls": "Headphone battery, firmware, presets, custom EQ with frequency and Q, indicator light and voice prompts",
+      "reports": ["data/fairbuds/reports/FairbudsXL_208_0.24.0.txt"]
     }
   ]
 }

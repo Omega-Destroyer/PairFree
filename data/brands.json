@@ -1,0 +1,298 @@
+{
+  "soundpeats": {
+    "maker": "SOUNDPEATS",
+    "name": "SOUNDPEATS",
+    "class": "Soundpeats",
+    "page": "docs/devices/soundpeats.md",
+    "slug": "soundpeats",
+    "table": "gen_models_table",
+    "deviations": {
+      "gradle_task": "predates the check (2026-12-04); not investigated"
+    }
+  },
+  "soundcore": {
+    "maker": "SOUNDCORE",
+    "name": "Soundcore",
+    "class": "Soundcore",
+    "page": "docs/devices/soundcore.md",
+    "slug": "soundcore",
+    "table": "gen_soundcore_table"
+  },
+  "samsung": {
+    "maker": "SAMSUNG",
+    "name": "Samsung Galaxy Buds",
+    "class": "Samsung",
+    "page": "docs/devices/samsung.md",
+    "slug": "galaxy-buds",
+    "table": "gen_samsung_table",
+    "deviations": {
+      "commands_json": "predates the check (2026-12-04); not investigated"
+    }
+  },
+  "sony": {
+    "maker": "SONY",
+    "name": "Sony",
+    "class": "Sony",
+    "page": "docs/devices/sony.md",
+    "slug": "sony",
+    "table": "gen_sony_table"
+  },
+  "bose": {
+    "maker": "BOSE",
+    "name": "Bose",
+    "class": "Bose",
+    "page": "docs/devices/bose.md",
+    "slug": "bose",
+    "table": "gen_bose_table"
+  },
+  "jbl": {
+    "maker": "JBL",
+    "name": "JBL",
+    "class": "Jbl",
+    "page": "docs/devices/jbl.md",
+    "slug": "jbl",
+    "table": "gen_jbl_table"
+  },
+  "apple": {
+    "maker": "APPLE",
+    "name": "AirPods and Beats",
+    "class": "Apple",
+    "page": "docs/devices/apple.md",
+    "slug": "airpods-beats",
+    "table": "gen_apple_table",
+    "deviations": {
+      "identify_test": "predates the check (2026-12-04); not investigated"
+    }
+  },
+  "nothing": {
+    "maker": "NOTHING",
+    "name": "Nothing and CMF",
+    "class": "Nothing",
+    "page": "docs/devices/nothing.md",
+    "slug": "nothing",
+    "table": "gen_nothing_table"
+  },
+  "pixel": {
+    "maker": "PIXEL",
+    "name": "Google Pixel Buds",
+    "class": "Pixel",
+    "page": "docs/devices/pixel.md",
+    "slug": "pixel-buds",
+    "table": "gen_pixel_table"
+  },
+  "qcy": {
+    "maker": "QCY",
+    "name": "QCY",
+    "class": "Qcy",
+    "page": "docs/devices/qcy.md",
+    "slug": "qcy",
+    "table": "gen_qcy_table"
+  },
+  "1more": {
+    "maker": "ONEMORE",
+    "name": "1MORE",
+    "class": "OneMore",
+    "page": "docs/devices/1more.md",
+    "slug": "1more",
+    "table": "gen_1more_table",
+    "id": "onemore"
+  },
+  "earfun": {
+    "maker": "EARFUN",
+    "name": "EarFun",
+    "class": "Earfun",
+    "page": "docs/devices/earfun.md",
+    "slug": "earfun",
+    "table": "gen_earfun_table"
+  },
+  "cambridge": {
+    "maker": "CAMBRIDGE",
+    "name": "Cambridge Audio",
+    "class": "Cambridge",
+    "page": "docs/devices/cambridge.md",
+    "slug": "cambridge",
+    "table": "gen_cambridge_table",
+    "deviations": {
+      "registry_item": "predates the check (2026-12-04); not investigated"
+    }
+  },
+  "oneplus": {
+    "maker": "ONEPLUS",
+    "name": "OnePlus and OPPO",
+    "class": "Oneplus",
+    "page": "docs/devices/oneplus.md",
+    "slug": "oneplus",
+    "table": "gen_oneplus_table",
+    "deviations": {
+      "identify_test": "predates the check (2026-12-04); not investigated"
+    }
+  },
+  "sennheiser": {
+    "maker": "SENNHEISER",
+    "name": "Sennheiser",
+    "class": "Sennheiser",
+    "page": "docs/devices/sennheiser.md",
+    "slug": "sennheiser",
+    "table": "gen_sennheiser_table"
+  },
+  "jabra": {
+    "maker": "JABRA",
+    "name": "Jabra",
+    "class": "Jabra",
+    "page": "docs/devices/jabra.md",
+    "slug": "jabra",
+    "table": "gen_jabra_table"
+  },
+  "skullcandy": {
+    "maker": "SKULLCANDY",
+    "name": "Skullcandy",
+    "class": "Skullcandy",
+    "page": "docs/devices/skullcandy.md",
+    "slug": "skullcandy",
+    "table": "gen_skullcandy_table",
+    "deviations": {
+      "test_input": "predates the check (2026-12-04); not investigated"
+    }
+  },
+  "huawei": {
+    "maker": "HUAWEI",
+    "name": "Huawei",
+    "class": "Huawei",
+    "page": "docs/devices/huawei.md",
+    "slug": "huawei",
+    "table": "gen_huawei_table",
+    "deviations": {
+      "identify_test": "predates the check (2026-12-04); not investigated",
+      "test_input": "predates the check (2026-12-04); not investigated"
+    }
+  },
+  "baseus": {
+    "maker": "BASEUS",
+    "name": "Baseus",
+    "class": "Baseus",
+    "page": "docs/devices/baseus.md",
+    "slug": "baseus",
+    "table": "gen_baseus_table",
+    "deviations": {
+      "commands_json": "predates the check (2026-12-04); not investigated"
+    }
+  },
+  "dell": {
+    "maker": "DELL",
+    "name": "Dell Audio",
+    "class": "Dell",
+    "page": "docs/devices/dell.md",
+    "slug": "dell",
+    "table": "gen_dell_table",
+    "deviations": {
+      "identify_test": "predates the check (2026-12-04); not investigated"
+    }
+  },
+  "fairbuds": {
+    "maker": "FAIRBUDS",
+    "name": "Fairphone",
+    "class": "Fairbuds",
+    "page": "docs/devices/fairbuds.md",
+    "slug": "fairbuds",
+    "table": "gen_fairbuds_table",
+    "deviations": {
+      "gradle_task": "predates the check (2026-12-04); not investigated"
+    }
+  },
+  "moondrop": {
+    "maker": "MOONDROP",
+    "name": "Moondrop",
+    "class": "Moondrop",
+    "page": "docs/devices/moondrop.md",
+    "slug": "moondrop",
+    "table": "gen_moondrop_table"
+  },
+  "yandex": {
+    "maker": "YANDEX",
+    "name": "Yandex",
+    "class": "Yandex",
+    "page": "docs/devices/yandex.md",
+    "slug": "yandex",
+    "table": "gen_yandex_table"
+  },
+  "beyerdynamic": {
+    "maker": "BEYERDYNAMIC",
+    "name": "Beyerdynamic",
+    "class": "Beyerdynamic",
+    "page": "docs/devices/beyerdynamic.md",
+    "slug": "beyerdynamic",
+    "table": "gen_beyerdynamic_table"
+  },
+  "teufel": {
+    "maker": "TEUFEL",
+    "name": "Teufel",
+    "class": "Teufel",
+    "page": "docs/devices/teufel.md",
+    "slug": "teufel",
+    "table": "gen_teufel_table"
+  },
+  "motorola": {
+    "maker": "MOTOROLA",
+    "name": "Motorola",
+    "class": "Motorola",
+    "page": "docs/devices/motorola.md",
+    "slug": "motorola",
+    "table": "gen_motorola_table"
+  },
+  "kz": {
+    "maker": "KZ",
+    "name": "KZ",
+    "class": "Kz",
+    "page": "docs/devices/kz.md",
+    "slug": "kz",
+    "table": "gen_kz_table"
+  },
+  "xiaomi": {
+    "maker": "XIAOMI",
+    "name": "Xiaomi",
+    "class": "Xiaomi",
+    "page": "docs/devices/xiaomi.md",
+    "slug": "xiaomi",
+    "table": "gen_xiaomi_table"
+  },
+  "tozo": {
+    "maker": "TOZO",
+    "name": "TOZO",
+    "class": "Tozo",
+    "page": "docs/devices/tozo.md",
+    "slug": "tozo",
+    "table": "gen_tozo_table"
+  },
+  "walkers": {
+    "maker": "WALKERS",
+    "name": "Walker's",
+    "class": "Walkers",
+    "page": "docs/devices/walkers.md",
+    "slug": "walkers",
+    "table": "gen_walkers_table"
+  },
+  "epos": {
+    "maker": "EPOS",
+    "name": "EPOS",
+    "class": "Epos",
+    "page": "docs/devices/epos.md",
+    "slug": "epos",
+    "table": "gen_epos_table"
+  },
+  "honor": {
+    "maker": "HONOR",
+    "name": "HONOR",
+    "class": "Honor",
+    "page": "docs/devices/honor.md",
+    "slug": "honor",
+    "table": "gen_honor_table"
+  },
+  "boat": {
+    "maker": "BOAT",
+    "name": "boAt",
+    "class": "Boat",
+    "page": "docs/devices/boat.md",
+    "slug": "boat",
+    "table": "gen_boat_table"
+  }
+}

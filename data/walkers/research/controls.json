@@ -1,0 +1,691 @@
+{
+  "controls": [
+    {
+      "id": "muff_battery",
+      "screen": "Muff screen",
+      "label": "Battery",
+      "kind": "info",
+      "read": [
+        "muff:AA",
+        "muff:C7"
+      ],
+      "write": [],
+      "layout": "byte 2, percent",
+      "models": "the muffs",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): MuffViewModel.onBLEResponse"
+      ],
+      "status": "read"
+    },
+    {
+      "id": "muff_volume",
+      "screen": "Muff screen",
+      "label": "Ambient Volume",
+      "kind": "level",
+      "read": [
+        "muff:AA"
+      ],
+      "write": [
+        "muff:BB"
+      ],
+      "layout": "byte 4 is the shown value plus 1; 10-step muffs clamp the written byte to 0..10, 15-step to 0..15",
+      "models": "the muffs",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): MuffVolume, MuffDataPacket.getBytesArray, AmbientVolumeSliderKt"
+      ],
+      "status": "read",
+      "min": 0,
+      "max": 14,
+      "unit": "steps (10 on muffs that do not answer the scale read with AF)"
+    },
+    {
+      "id": "muff_volume_scale",
+      "screen": "Muff screen",
+      "label": "none shown (slider range)",
+      "kind": "info",
+      "read": [
+        "muff:FA",
+        "muff:AF"
+      ],
+      "write": [],
+      "layout": "AF reply means the 15-step scale",
+      "models": "the muffs",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): MuffViewModel.onBLEResponse"
+      ],
+      "status": "read"
+    },
+    {
+      "id": "muff_listening",
+      "screen": "Muff screen",
+      "label": "Listening Mode",
+      "kind": "choice",
+      "read": [
+        "muff:AA"
+      ],
+      "write": [
+        "muff:BB"
+      ],
+      "layout": "byte 6",
+      "models": "the muffs",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): ListeningMode, FeatureModeSheetContentKt"
+      ],
+      "status": "read",
+      "values": {
+        "1": "Universal",
+        "2": "Clear Voice",
+        "3": "HF Boost",
+        "4": "Power Boost"
+      },
+      "defaults": "an unknown value reads as Universal"
+    },
+    {
+      "id": "muff_auto_off",
+      "screen": "Muff screen",
+      "label": "Auto Off",
+      "kind": "choice",
+      "read": [
+        "muff:AA"
+      ],
+      "write": [
+        "muff:BB"
+      ],
+      "layout": "byte 5",
+      "models": "the muffs",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): SleepMode"
+      ],
+      "status": "read",
+      "values": {
+        "4": "Off",
+        "1": "2Hrs",
+        "2": "4Hrs",
+        "3": "6Hrs"
+      }
+    },
+    {
+      "id": "walkie_battery",
+      "screen": "Walkie-talkie screen",
+      "label": "Battery",
+      "kind": "info",
+      "read": [
+        "walkie:AA"
+      ],
+      "write": [],
+      "layout": "byte 2, 0..4 quarters",
+      "models": "the walkie-talkie muffs",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): WTDataPacket.getWTData"
+      ],
+      "status": "read"
+    },
+    {
+      "id": "walkie_main",
+      "screen": "Walkie-talkie screen",
+      "label": "Main Channel",
+      "kind": "level",
+      "read": [
+        "walkie:AA"
+      ],
+      "write": [
+        "walkie:BB"
+      ],
+      "layout": "byte 4, shown value minus 1",
+      "models": "the walkie-talkie muffs",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): WTMainChannel, ChannelSheetContentKt"
+      ],
+      "status": "read",
+      "min": 1,
+      "max": 22,
+      "unit": "channel"
+    },
+    {
+      "id": "walkie_sub",
+      "screen": "Walkie-talkie screen",
+      "label": "Sub Channel",
+      "kind": "level",
+      "read": [
+        "walkie:AA"
+      ],
+      "write": [
+        "walkie:BB"
+      ],
+      "layout": "byte 5, 0 = Off",
+      "models": "the walkie-talkie muffs",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): WTSubChannel"
+      ],
+      "status": "read",
+      "min": 0,
+      "max": 99,
+      "unit": "code (0 Off)"
+    },
+    {
+      "id": "walkie_priority",
+      "screen": "Walkie-talkie screen",
+      "label": "Priority Channel",
+      "kind": "level",
+      "read": [
+        "walkie:AA"
+      ],
+      "write": [
+        "walkie:BB"
+      ],
+      "layout": "byte 6, 0 = Off",
+      "models": "the walkie-talkie muffs",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): WTPriorityChannel"
+      ],
+      "status": "read",
+      "min": 0,
+      "max": 22,
+      "unit": "channel (0 Off)"
+    },
+    {
+      "id": "walkie_vox",
+      "screen": "Walkie-talkie screen",
+      "label": "Vox",
+      "kind": "choice",
+      "read": [
+        "walkie:AA"
+      ],
+      "write": [
+        "walkie:BB"
+      ],
+      "layout": "byte 7",
+      "models": "the walkie-talkie muffs",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): WTVoxMode"
+      ],
+      "status": "read",
+      "values": {
+        "0": "Disable",
+        "1": "Low",
+        "2": "High"
+      }
+    },
+    {
+      "id": "walkie_preset",
+      "screen": "Walkie-talkie screen",
+      "label": "Active Preset",
+      "kind": "list",
+      "read": [
+        "walkie:AA"
+      ],
+      "write": [
+        "walkie:BB"
+      ],
+      "layout": "a saved set of main, sub and priority channel, kept on the phone; applying it is an ordinary write; the name Custom when none matches",
+      "models": "the walkie-talkie muffs",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): WalkieTalkieViewModel, WTChannelPreset"
+      ],
+      "status": "read",
+      "actions": {
+        "save": "Save Preset",
+        "delete": "Delete preset"
+      }
+    },
+    {
+      "id": "gaia_battery",
+      "screen": "GAIA earbuds screen",
+      "label": "Battery",
+      "kind": "info",
+      "read": [
+        "gaia:0302"
+      ],
+      "write": [],
+      "layout": "two bytes; percent on the Silencer BT, millivolts otherwise, shown round((mV-3250)/950*100), at least 0",
+      "models": "the GAIA earbuds",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): GaiaViewModel.onGetBatteryLevel"
+      ],
+      "status": "read"
+    },
+    {
+      "id": "gaia_volume",
+      "screen": "GAIA earbuds screen",
+      "label": "Ambient Volume",
+      "kind": "level",
+      "read": [
+        "gaia:0287",
+        "gaia:0296"
+      ],
+      "write": [
+        "gaia:0207",
+        "gaia:0216"
+      ],
+      "layout": "one byte per ear; the app writes both",
+      "models": "the GAIA earbuds",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): GaiaViewModel.sendAmbientVolume, MainGaiaManager"
+      ],
+      "status": "read",
+      "min": 0,
+      "max": 14,
+      "unit": "steps (7 on the Silencer BT 2.0)"
+    },
+    {
+      "id": "gaia_balance",
+      "screen": "GAIA earbuds screen",
+      "label": "Ear Balance",
+      "kind": "level",
+      "read": [],
+      "write": [
+        "gaia:0207",
+        "gaia:0216"
+      ],
+      "layout": "two offsets kept on the phone, added to the ambient volume and clamped to 0..max",
+      "models": "Silencer BT, Silencer BT 2.0",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): EarBalanceSheetContentKt, DeviceViewModel.updateTempLeftVolumeBalance"
+      ],
+      "status": "read",
+      "min": -14,
+      "max": 14,
+      "unit": "steps"
+    },
+    {
+      "id": "gaia_listening",
+      "screen": "GAIA earbuds screen",
+      "label": "Listening Mode",
+      "kind": "choice",
+      "read": [
+        "gaia:02A0"
+      ],
+      "write": [
+        "gaia:0220"
+      ],
+      "layout": "one byte",
+      "models": "the GAIA earbuds (no card on the Raptor)",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): MainGaiaManager.setActivationVolumeMode"
+      ],
+      "status": "read",
+      "values": {
+        "0": "Universal",
+        "1": "Clear Voice",
+        "2": "HF Boost",
+        "3": "Power Boost"
+      }
+    },
+    {
+      "id": "gaia_auto_off",
+      "screen": "GAIA earbuds screen",
+      "label": "Auto Off",
+      "kind": "choice",
+      "read": [
+        "gaia:0295"
+      ],
+      "write": [
+        "gaia:0215"
+      ],
+      "layout": "one byte",
+      "models": "the GAIA earbuds",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): MainGaiaManager.setActivationSleep"
+      ],
+      "status": "read",
+      "values": {
+        "3": "Off",
+        "0": "2Hrs",
+        "1": "4Hrs",
+        "2": "6Hrs"
+      }
+    },
+    {
+      "id": "gaia_event",
+      "screen": "GAIA earbuds screen",
+      "label": "none shown",
+      "kind": "info",
+      "read": [
+        "gaia:4003"
+      ],
+      "write": [
+        "gaia:C003"
+      ],
+      "layout": "an event is acknowledged",
+      "models": "the GAIA earbuds",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): MainGaiaManager"
+      ],
+      "status": "read"
+    },
+    {
+      "id": "aw_status",
+      "screen": "Disrupter screen",
+      "label": "Battery (both or one earbud)",
+      "kind": "info",
+      "read": [
+        "awdev:04",
+        "awdev:05"
+      ],
+      "write": [],
+      "layout": "status bit 6 both, bit 0 right; battery L, R, case",
+      "models": "Disrupter",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): AWHAViewModel.updateConnectionStatus, onNotify"
+      ],
+      "status": "read"
+    },
+    {
+      "id": "aw_firmware",
+      "screen": "Disrupter screen",
+      "label": "Firmware version",
+      "kind": "info",
+      "read": [
+        "awdev:0D"
+      ],
+      "write": [],
+      "layout": "first three bytes a.b.c",
+      "models": "Disrupter",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): AWHAService.getFirmwareVersion"
+      ],
+      "status": "read"
+    },
+    {
+      "id": "aw_volume",
+      "screen": "Disrupter screen",
+      "label": "Ambient Volume",
+      "kind": "level",
+      "read": [
+        "awha:1D",
+        "awha:15"
+      ],
+      "write": [
+        "awha:1D",
+        "awha:15"
+      ],
+      "layout": "left, right 0..15; switch 1 when either is above 0",
+      "models": "Disrupter",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): AWHAViewModel.setAmbientVolume"
+      ],
+      "status": "read",
+      "min": 0,
+      "max": 15,
+      "unit": "steps"
+    },
+    {
+      "id": "aw_balance",
+      "screen": "Disrupter screen",
+      "label": "Ear Balance",
+      "kind": "level",
+      "read": [
+        "awha:1D"
+      ],
+      "write": [
+        "awha:1D"
+      ],
+      "layout": "two offsets kept on the phone, added to the ambient volume",
+      "models": "Disrupter",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): EarBalanceSheetContentKt"
+      ],
+      "status": "read",
+      "min": -15,
+      "max": 15,
+      "unit": "steps"
+    },
+    {
+      "id": "aw_focus",
+      "screen": "Disrupter screen",
+      "label": "Listening Focus",
+      "kind": "choice",
+      "read": [
+        "awha:05"
+      ],
+      "write": [
+        "awha:05"
+      ],
+      "layout": "the mode number is focus times 4 plus the listening mode",
+      "models": "Disrupter",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): EnvironmentMode, ListeningFocus"
+      ],
+      "status": "read",
+      "values": {
+        "0": "Front Focus (mode numbers 0 to 3)",
+        "4": "360 Sound (mode numbers 4 to 7)"
+      }
+    },
+    {
+      "id": "aw_listening",
+      "screen": "Disrupter screen",
+      "label": "Listening Mode",
+      "kind": "choice",
+      "read": [
+        "awha:05"
+      ],
+      "write": [
+        "awha:05"
+      ],
+      "layout": "mode number modulo 4",
+      "models": "Disrupter",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): EnvironmentMode"
+      ],
+      "status": "read",
+      "values": {
+        "0": "Universal",
+        "1": "Clear Voice",
+        "2": "HF Boost",
+        "3": "Power Boost"
+      }
+    },
+    {
+      "id": "aw_mode",
+      "screen": "Disrupter screen",
+      "label": "Mode",
+      "kind": "choice",
+      "read": [
+        "awha:0B"
+      ],
+      "write": [
+        "awha:0B"
+      ],
+      "layout": "v 03 v 03",
+      "models": "Disrupter",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): AmbientMode, AWHAService.setAmbientMode"
+      ],
+      "status": "read",
+      "values": {
+        "19": "Max Protection",
+        "18": "Life Style"
+      }
+    },
+    {
+      "id": "aw_nc",
+      "screen": "Disrupter screen",
+      "label": "Noise Cancelling",
+      "kind": "toggle",
+      "read": [
+        "awha:09"
+      ],
+      "write": [
+        "awha:09"
+      ],
+      "layout": "card only in Life Style; kept per mode number",
+      "models": "Disrupter",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): NoiseCancelling, AWHAService.setNoiseCancellation"
+      ],
+      "status": "read",
+      "values": {
+        "220": "On",
+        "28": "Off"
+      }
+    },
+    {
+      "id": "aw_eq_switch",
+      "screen": "Equalizer screen",
+      "label": "Equalizer",
+      "kind": "toggle",
+      "read": [
+        "awdsp:09"
+      ],
+      "write": [
+        "awdsp:09"
+      ],
+      "layout": "0 or 1; touching a band while off turns it on",
+      "models": "Disrupter",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): AWHAViewModel.toggleEQ, EqualizerScreenKt"
+      ],
+      "status": "read",
+      "values": {
+        "0": "Disabled",
+        "1": "Enabled"
+      }
+    },
+    {
+      "id": "aw_eq",
+      "screen": "Equalizer screen",
+      "label": "Equalizer bands and presets",
+      "kind": "eq",
+      "read": [
+        "awdsp:07"
+      ],
+      "write": [
+        "awdsp:07",
+        "awdsp:08"
+      ],
+      "layout": "ten fixed bands 32, 64, 125, 250, 500, 1K, 2K, 4K, 8K, 16K Hz, -12..+12 dB; presets Default, Rock, Dance, Custom",
+      "models": "Disrupter",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): EqualizerScreenKt, SoundEQGain, res/xml/remote_config_defaults.xml key SoundEqualizerPresets"
+      ],
+      "status": "read"
+    },
+    {
+      "id": "aw_preamp",
+      "screen": "Equalizer screen",
+      "label": "Preamp",
+      "kind": "level",
+      "read": [
+        "awdsp:08"
+      ],
+      "write": [
+        "awdsp:08"
+      ],
+      "layout": "signed byte twice",
+      "models": "Disrupter",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): SoundEQGain.getGlobalDataArray"
+      ],
+      "status": "read",
+      "min": -6,
+      "max": 6,
+      "unit": "dB"
+    },
+    {
+      "id": "bt_battery",
+      "screen": "Suppressor screen",
+      "label": "Battery",
+      "kind": "info",
+      "read": [
+        "bt:03"
+      ],
+      "write": [],
+      "layout": "left, right, case",
+      "models": "Suppressor",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): ABBattery"
+      ],
+      "status": "read"
+    },
+    {
+      "id": "bt_firmware",
+      "screen": "Suppressor screen",
+      "label": "Firmware version",
+      "kind": "info",
+      "read": [
+        "bt:04"
+      ],
+      "write": [],
+      "layout": "major, minor, patch",
+      "models": "Suppressor",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): AbFirmwareVersion"
+      ],
+      "status": "read"
+    },
+    {
+      "id": "bt_volume",
+      "screen": "Suppressor screen",
+      "label": "Ambient Volume",
+      "kind": "level",
+      "read": [
+        "bt:06",
+        "bt:07",
+        "bt:09"
+      ],
+      "write": [
+        "bt:06",
+        "bt:07",
+        "bt:09"
+      ],
+      "layout": "left, right; the app turns ambient (09) and volume sync (07) on when they read off",
+      "models": "Suppressor",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): ABViewModel.handleResponsePacket, setAmbientVolume"
+      ],
+      "status": "read",
+      "min": 0,
+      "max": 14,
+      "unit": "steps"
+    },
+    {
+      "id": "bt_listening",
+      "screen": "Suppressor screen",
+      "label": "Listening Mode",
+      "kind": "choice",
+      "read": [
+        "bt:08"
+      ],
+      "write": [
+        "bt:08"
+      ],
+      "layout": "two bytes, low first",
+      "models": "Suppressor",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): ABListeningMode"
+      ],
+      "status": "read",
+      "values": {
+        "0": "Universal",
+        "1": "Clear Voice",
+        "2": "HF Boost",
+        "3": "Power Boost"
+      }
+    },
+    {
+      "id": "bt_auto_off",
+      "screen": "Suppressor screen",
+      "label": "Auto Off",
+      "kind": "choice",
+      "read": [
+        "bt:02"
+      ],
+      "write": [
+        "bt:02"
+      ],
+      "layout": "one byte of minutes; the app cannot write 360 or 65535",
+      "models": "Suppressor",
+      "evidence": [
+        "Walker's Link 6.0.4 (com.gsm.walkers2): ABSleepMode"
+      ],
+      "status": "read",
+      "values": {
+        "120": "2Hrs",
+        "240": "4Hrs",
+        "360": "6Hrs",
+        "65535": "Off"
+      }
+    }
+  ]
+}

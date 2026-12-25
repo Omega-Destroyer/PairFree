@@ -93,3 +93,19 @@ public data class QcyAdvert(
         }
     }
 }
+
+/**
+ * QCY's rule for placing a renamed pair (docs/qcy/PROTOCOL.md section 2): an advert under QCY's company id that carries the paired
+ * address names the model by its vendor id, as QCY's app takes it (`Devicebind.refreshInfoFromAVData`).
+ */
+public object QcyAdvertRule : io.github.omegadestroyer.pairfree.protocol.AdvertRule {
+    override val maker: io.github.omegadestroyer.pairfree.protocol.Maker get() = io.github.omegadestroyer.pairfree.protocol.Maker.QCY
+    override val company: Int get() = QcyWire.COMPANY
+    override fun carries(data: ByteArray, address: String): Boolean = QcyAdvert.parse(data)?.matches(address) == true
+    override fun modelName(data: ByteArray, address: String): String? {
+        val advert = QcyAdvert.parse(data)?.takeIf { it.matches(address) } ?: return null
+        val model = QcyModels.of(advert.vendorId) ?: return null
+        // Only a name the brand's own matcher takes back (the N70 has two vendor ids under one name: the name still finds it, the vendor id tells them apart later).
+        return model.name.takeIf { QcyModels.fromName(it).isNotEmpty() }
+    }
+}

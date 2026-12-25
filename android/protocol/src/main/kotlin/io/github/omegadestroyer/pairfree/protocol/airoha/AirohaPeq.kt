@@ -14,11 +14,9 @@ import kotlin.math.sqrt
 
 /**
  * One PEQ band as Airoha's SDK takes it: its frequency, gain in dB and width: the bandwidth in Hz (frequency / Q) for
- * [AirohaPeq.Library.PEQ], Q itself for the other library variants.
+ * [AirohaPeq.Library.PEQ], Q itself for [AirohaPeq.Library.SERIALIZE].
  */
-public data class AirohaPeqBand(
-    val hz: Double, val gainDb: Double, val width: Double, val lowShelf: Boolean = false,
-)
+public data class AirohaPeqBand(val hz: Double, val gainDb: Double, val width: Double)
 
 /**
  * A port of Airoha's PEQ library (libnative-peq.so in JBL Headphones 5.37.10, the same in EarFun's and QCY's apps):
@@ -31,10 +29,9 @@ public object AirohaPeq {
      * Which of Airoha's two libraries: libnative-peq.so (AirohaPeqMgr, bandwidths, a comparator that sorts by whole
      * decibels) or libnative-peq-serialize.so (AirohaEQSerialize on protocol 4's models, Q, a strict comparator, and the
      * response's peak taken in single precision). With JBL's settings the two are otherwise the same, as checked against
-     * both libraries. PEQ_Q is Audio Connect's libnative-peq.so with Q input and strict gain ordering.
-     * AB153x uses PEQ's bandwidth input and whole-decibel comparison.
+     * both libraries.
      */
-    public enum class Library { PEQ, SERIALIZE, PEQ_Q }
+    public enum class Library { PEQ, SERIALIZE }
 
     private const val TWO_PI = 6.283185307179586
     private const val Q23 = 8388608.0
@@ -72,32 +69,20 @@ public object AirohaPeq {
         val resp = ArrayList<Array<DoubleArray>>(n)
         val recs = ArrayList<Pair<Int, Double>>(n)
         for ((i, band) in bands.withIndex()) {
-            val q = if (library == Library.PEQ) band.hz / band.width else band.width
+            val q = if (library == Library.SERIALIZE) band.width else band.hz / band.width
             val w0 = band.hz * TWO_PI / fs
             val a = sqrt(10.0.pow(band.gainDb / 20.0))
             val s = sin(w0)
             val c = cos(w0)
             val alpha = s / (q + q)
-            val filter = if (band.lowShelf) {
-                val minus = a - 1.0
-                val plus = a + 1.0
-                val slope = 2.0 * sqrt(a) * alpha
-                val den = plus + minus * c + slope
-                doubleArrayOf(
-                    a * (plus - minus * c + slope) / den,
-                    2.0 * a * (minus - plus * c) / den,
-                    a * (plus - minus * c - slope) / den,
-                    -2.0 * (minus + plus * c) / den,
-                    (plus + minus * c - slope) / den,
-                )
-            } else {
-                val d1 = alpha / a
-                val den = d1 + 1.0
-                val a1 = c * -2.0 / den
-                doubleArrayOf((alpha * a + 1.0) / den, a1, (1.0 - alpha * a) / den, a1, (1.0 - d1) / den)
-            }
-            if (largestPole(filter[3], filter[4]) > 1.0) return Result(-10 - i, null, null)
-            coef += filter
+            val d1 = alpha / a
+            val den = d1 + 1.0
+            val b0 = (alpha * a + 1.0) / den
+            val b2 = (1.0 - alpha * a) / den
+            val a1 = c * -2.0 / den
+            val a2 = (1.0 - d1) / den
+            if (largestPole(a1, a2) > 1.0) return Result(-10 - i, null, null)
+            coef += doubleArrayOf(b0, a1, b2, a1, a2)
             recs += i to band.gainDb
             resp += response(coef.last(), fs)
         }
@@ -235,7 +220,7 @@ public object AirohaPeq {
     /** The band order: by gain, highest first, as qsort leaves them with the library's comparator; equal gains by index. */
     private fun sortedOrder(recs: List<Pair<Int, Double>>, library: Library): List<Int> {
         val a = recs.toMutableList()
-        if (library != Library.PEQ) {
+        if (library == Library.SERIALIZE) {
             BionicSort.sort(a) { x, y -> if (x.second > y.second) -1 else if (x.second < y.second) 1 else 0 }
         } else {
             BionicSort.sort(a) { x, y -> (y.second - x.second).toInt() }

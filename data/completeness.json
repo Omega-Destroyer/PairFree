@@ -11295,8 +11295,12 @@
       "needs": "Reading and building; no user input.",
       "read": [
         {
-          "path": "com/boAt/hearables/bluetrumCase",
-          "what": "BleManager's fae0 service, CCCommand/CCProtocol and BTCaseManager were found; their frames were not ported."
+          "path": "E:/Builds/research/boat-2026-12-24/jadx/sources/com/boAt/hearables/bluetrumCase/domain/bluetooth/BleManager.java",
+          "what": "Service fae0 with fae1, fae2 and fae3; the case is its own Bluetooth LE device beside the earbuds' classic channel."
+        },
+        {
+          "path": "E:/Builds/research/boat-2026-12-24/jadx/sources/com/boAt/hearables/bluetrumCase/model/request/tocase/CCProtocol.java",
+          "what": "Frames are 51 57 58, command, type, function, length, payload, XOR: colours, haptics, lock and tap settings. Not ported: they need a second channel and a challenge exchange first."
         }
       ],
       "evidence": [
@@ -11345,8 +11349,12 @@
       "rule": "server authentication",
       "read": [
         {
-          "path": "defpackage/rya.java, defpackage/f96.java",
-          "what": "The product request (hearables) sends a signed-in user's bearer token; the requests without sign-in send a key the app embeds, which PairFree does not use. Nothing was requested."
+          "path": "E:/Builds/research/boat-2026-12-24/jadx/sources/defpackage/rya.java",
+          "what": "The product request (hearables) is one of those that carry a signed-in user's bearer token."
+        },
+        {
+          "path": "E:/Builds/research/boat-2026-12-24/jadx/sources/defpackage/f96.java",
+          "what": "Adds the bearer token, or for requests without sign-in a key the app embeds, which PairFree does not use. Nothing was requested."
         }
       ],
       "evidence": [
@@ -11374,8 +11382,8 @@
       "rule": "keys or credentials",
       "read": [
         {
-          "path": "com/boAt/hearables/ui/main/home/b.java",
-          "what": "BluetoothOption with setUseDeviceAuth(true); the handshake is libjl_bluetooth/jl auth native code with its key."
+          "path": "E:/Builds/research/boat-2026-12-24/jadx/sources/com/boAt/hearables/ui/main/home/b.java",
+          "what": "BluetoothOption with setUseDeviceAuth(true); the handshake is JieLi's native code with its key."
         }
       ],
       "evidence": [
@@ -11399,7 +11407,7 @@
       "rule": "server authentication",
       "read": [
         {
-          "path": "com/boAt/hearables/ui/mimi/MimiActivity.java, defpackage/zd4.java",
+          "path": "E:/Builds/research/boat-2026-12-24/jadx/sources/com/boAt/hearables/ui/mimi/MimiActivity.java",
           "what": "The preset written to the earbuds is what Mimi's SDK returns for a signed-in user."
         }
       ],
@@ -11424,8 +11432,8 @@
       "rule": "server authentication",
       "read": [
         {
-          "path": "com/boAt/hearables/lcd3d/a.java, defpackage/lt1.java",
-          "what": "The commands are 01 E0 FC frames; no model name in the app's code is tied to CEVA_SDK (type 6)."
+          "path": "E:/Builds/research/boat-2026-12-24/jadx/sources/com/boAt/hearables/lcd3d/a.java",
+          "what": "The commands are 01 E0 FC frames over the serial service; no model name in the app's code is tied to CEVA_SDK (type 6)."
         }
       ],
       "evidence": [
@@ -11448,8 +11456,8 @@
       "reported": "boAt integration, 2026-12-24",
       "read": [
         {
-          "path": "com/boAt/hearables/ui/main/equalizer/EqRepository.java, device/a.java",
-          "what": "No equalizer or setting branch for SDK type 5; type 9 applies the phone's own audio effect."
+          "path": "E:/Builds/research/boat-2026-12-24/jadx/sources/com/boAt/hearables/ui/main/equalizer/EqRepository.java",
+          "what": "No equalizer branch for SDK type 5; type 9 applies the phone's own audio effect."
         }
       ],
       "evidence": [
@@ -11478,8 +11486,8 @@
       "reported": "boAt integration, 2026-12-24",
       "read": [
         {
-          "path": "com/boAt/hearables/ui/utils/Constants.java",
-          "what": "STONE_LUMOS_SDK and PARTY_PAL_SDK are speakers."
+          "path": "E:/Builds/research/boat-2026-12-24/jadx/sources/com/boAt/hearables/ui/utils/Constants.java",
+          "what": "STONE_LUMOS_SDK and PARTY_PAL_SDK are the speakers' stacks."
         }
       ],
       "evidence": [

@@ -1,0 +1,150 @@
+{
+  "brand": "hoco",
+  "class": "Hoco",
+  "prefix": [
+    "hoco_"
+  ],
+  "strings": {
+    "setting_hoco_wear_detection": "Wear detection",
+    "setting_hoco_note_wear_detection": "Pause the music when an earbud leaves the ear, and resume it when worn again.",
+    "setting_hoco_sleep_mode": "Sleep mode",
+    "setting_hoco_sleep_timer": "Auto-off timer",
+    "setting_hoco_note_sleep_timer": "Minutes before the stored sound stops by itself; 0 is no timer.",
+    "setting_hoco_sleep_playing": "Play the stored sleep sound",
+    "setting_hoco_name": "Device name",
+    "setting_hoco_note_name": "Renaming may restart the earbuds on some models; use Restart earbuds below if the new name does not show.",
+    "setting_hoco_name_hint": "New name",
+    "setting_hoco_restart": "Restart earbuds",
+    "setting_hoco_charging_left": "Left earbud",
+    "setting_hoco_charging_right": "Right earbud",
+    "setting_hoco_charging_case": "Charging case",
+    "setting_hoco_key_left_single": "Left: tap once",
+    "setting_hoco_key_left_double": "Left: tap twice",
+    "setting_hoco_key_left_triple": "Left: tap three times",
+    "setting_hoco_key_left_long": "Left: press and hold",
+    "setting_hoco_key_right_single": "Right: tap once",
+    "setting_hoco_key_right_double": "Right: tap twice",
+    "setting_hoco_key_right_triple": "Right: tap three times",
+    "setting_hoco_key_right_long": "Right: press and hold",
+    "setting_hoco_o_disabled": "Nothing",
+    "setting_hoco_o_recall": "Call back the last number",
+    "setting_hoco_o_assistant": "Voice assistant",
+    "setting_hoco_o_previous": "Previous track",
+    "setting_hoco_o_next": "Next track",
+    "setting_hoco_o_play_pause": "Play or pause",
+    "setting_hoco_o_volume_up": "Volume up",
+    "setting_hoco_o_volume_down": "Volume down",
+    "setting_hoco_o_noise": "Noise control",
+    "setting_hoco_o_sleep": "Sleep mode",
+    "setting_hoco_o_game_mode": "Game mode",
+    "setting_hoco_o_sleep_off": "Off",
+    "setting_hoco_o_sleep_light": "Light sleep",
+    "setting_hoco_o_sleep_deep": "Deep sleep",
+    "setting_hoco_o_charge_charging": "Charging",
+    "setting_hoco_minutes_value": "%1$s min",
+    "setting_hoco_group_buttons": "Buttons",
+    "setting_hoco_group_sleep": "Sleep",
+    "setting_hoco_group_general": "Earbuds"
+  },
+  "titles": {
+    "hoco_wear_detection": "setting_hoco_wear_detection",
+    "hoco_sleep_mode": "setting_hoco_sleep_mode",
+    "hoco_sleep_timer": "setting_hoco_sleep_timer",
+    "hoco_sleep_playing": "setting_hoco_sleep_playing",
+    "hoco_name": "setting_hoco_name",
+    "hoco_restart": "setting_hoco_restart",
+    "hoco_charging_left": "setting_hoco_charging_left",
+    "hoco_charging_right": "setting_hoco_charging_right",
+    "hoco_charging_case": "setting_hoco_charging_case",
+    "hoco_key_left_single": "setting_hoco_key_left_single",
+    "hoco_key_left_double": "setting_hoco_key_left_double",
+    "hoco_key_left_triple": "setting_hoco_key_left_triple",
+    "hoco_key_left_long": "setting_hoco_key_left_long",
+    "hoco_key_right_single": "setting_hoco_key_right_single",
+    "hoco_key_right_double": "setting_hoco_key_right_double",
+    "hoco_key_right_triple": "setting_hoco_key_right_triple",
+    "hoco_key_right_long": "setting_hoco_key_right_long"
+  },
+  "title_prefixes": {},
+  "notes": {
+    "hoco_wear_detection": "setting_hoco_note_wear_detection",
+    "hoco_sleep_timer": "setting_hoco_note_sleep_timer",
+    "hoco_name": "setting_hoco_note_name"
+  },
+  "groups": {
+    "hoco_buttons": "setting_hoco_group_buttons",
+    "hoco_sleep": "setting_hoco_group_sleep",
+    "hoco_general": "setting_hoco_group_general"
+  },
+  "group_notes": {},
+  "options": {
+    "hoco_keys": {
+      "disabled": "setting_hoco_o_disabled",
+      "recall": "setting_hoco_o_recall",
+      "assistant": "setting_hoco_o_assistant",
+      "previous": "setting_hoco_o_previous",
+      "next": "setting_hoco_o_next",
+      "play_pause": "setting_hoco_o_play_pause",
+      "volume_up": "setting_hoco_o_volume_up",
+      "volume_down": "setting_hoco_o_volume_down",
+      "noise": "setting_hoco_o_noise",
+      "sleep": "setting_hoco_o_sleep",
+      "game_mode": "setting_hoco_o_game_mode"
+    },
+    "hoco_sleep_modes": {
+      "off": "setting_hoco_o_sleep_off",
+      "light": "setting_hoco_o_sleep_light",
+      "deep": "setting_hoco_o_sleep_deep"
+    },
+    "hoco_charging_state": {
+      "charging": "setting_hoco_o_charge_charging"
+    }
+  },
+  "option_keys": {
+    "hoco_sleep_mode": "hoco_sleep_modes"
+  },
+  "option_prefixes": {
+    "hoco_key_": "hoco_keys",
+    "hoco_charging_": "hoco_charging_state"
+  },
+  "action_start": {
+    "hoco_find": "setting_find_start",
+    "hoco_find_left": "setting_find_start",
+    "hoco_find_right": "setting_find_start",
+    "hoco_restart": "setting_restart"
+  },
+  "action_stop": {
+    "hoco_find": "setting_find_stop",
+    "hoco_find_left": "setting_find_stop",
+    "hoco_find_right": "setting_find_stop"
+  },
+  "levels": {
+    "hoco_sleep_timer": {
+      "kind": "format",
+      "name": "setting_hoco_minutes_value"
+    }
+  },
+  "links": {},
+  "information_words": [
+    "hoco_charging_left",
+    "hoco_charging_right",
+    "hoco_charging_case"
+  ],
+  "behaviours": {},
+  "text_dialogs": {
+    "hoco_name": {
+      "hint": "setting_hoco_name_hint",
+      "confirm": "save",
+      "initial_value": true
+    }
+  },
+  "confirm": {
+    "choices": {},
+    "actions": {
+      "hoco_restart": {
+        "body": "setting_restart_body"
+      }
+    },
+    "harmless": []
+  }
+}

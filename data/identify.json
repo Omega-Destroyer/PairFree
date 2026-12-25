@@ -90,7 +90,8 @@
     "HONOR": ["HONOR Earbuds", "HONOR CHOICE Earbuds", "HONOR CHOICE Headphones", "HONOR CHOICE FlyClip", "HONOR CHOICE CuBuds", "HONOR CHOICE Audio Glasses", "HONOR CHOICE MouseBuds", "HONOR CHOICE TiinLab", "HONOR Life FlyPods", "HONOR Life FlyClip", "HONOR Life FlyOpen", "HONOR FlyPods", "HONOR Magic Earbuds", "HONOR EarClip", "HONOR WIN Earbuds"],
     "BOAT": ["boAt"],
     "GOBOULT": ["GOBOULT", "BOULT"],
-    "TECHNICS": ["Technics"]
+    "TECHNICS": ["Technics"],
+    "HOCO": ["HOCO"]
   },
   "weak_brands": ["WALKERS"],
   "not_ours": [

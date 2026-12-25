@@ -167,9 +167,9 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [EPOS](docs/devices/epos.md) | 22 | — |
 | [HONOR](docs/devices/honor.md) | 91 | — |
 | [boAt](docs/devices/boat.md) | 79 | — |
-| [GOBOULT](docs/devices/goboult.md) | 2 | — |
+| [GOBOULT](docs/devices/goboult.md) | 30 | — |
 | [Technics](docs/devices/technics.md) | 9 | — |
-| **Total: 35 brands** | **1704** | **67 tried** |
+| **Total: 35 brands** | **1732** | **67 tried** |
 <!-- devices-summary:end -->
 
 ## Help add your model

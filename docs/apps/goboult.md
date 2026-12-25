@@ -28,7 +28,7 @@ PairFree for Linux is the same program, drawn with GTK 4 and a system-tray icon.
 
 ## GOBOULT models
 
-PairFree knows 2 GOBOULT models. No model of this brand has been tried on real earbuds with PairFree yet; support comes from the brand's own app and reports.
+PairFree knows 30 GOBOULT models. No model of this brand has been tried on real earbuds with PairFree yet; support comes from the brand's own app and reports.
 
 GOBOULT support is read from the Goboult Amp app. It has not been tried with PairFree on any product yet.
 
@@ -41,6 +41,34 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <tr><th>Model</th><th>Control link</th><th>Status</th></tr>
 <tr><td>Z40 Pro V2.0</td><td>Bluetrum or JieLi</td><td>Awaiting hardware test</td></tr>
 <tr><td>Z40</td><td>Bluetrum or JieLi</td><td>Awaiting hardware test</td></tr>
+<tr><td>Astra/UFO</td><td>JieLi</td><td>Awaiting hardware test</td></tr>
+<tr><td>Mustang Dyno</td><td>JieLi</td><td>Awaiting hardware test</td></tr>
+<tr><td>M80</td><td>JieLi</td><td>Awaiting hardware test</td></tr>
+<tr><td>Mustang Dash/Derby</td><td>JieLi</td><td>Awaiting hardware test</td></tr>
+<tr><td>Klarity 3</td><td>JieLi</td><td>Awaiting hardware test</td></tr>
+<tr><td>Mustang Torq</td><td>JieLi</td><td>Awaiting hardware test</td></tr>
+<tr><td>Z40 Pro V2 ANC</td><td>JieLi</td><td>Awaiting hardware test</td></tr>
+<tr><td>Tenet</td><td>JieLi</td><td>Awaiting hardware test</td></tr>
+<tr><td>M80-7106F6</td><td>JieLi</td><td>Awaiting hardware test</td></tr>
+<tr><td>M80-7103D6</td><td>JieLi</td><td>Awaiting hardware test</td></tr>
+<tr><td>M82-7103D6</td><td>JieLi</td><td>Awaiting hardware test</td></tr>
+<tr><td>M82-5726F</td><td>Bluetrum</td><td>Awaiting hardware test</td></tr>
+<tr><td>MKJT21-7103D6</td><td>JieLi</td><td>Awaiting hardware test</td></tr>
+<tr><td>Y58-7103D8</td><td>JieLi</td><td>Awaiting hardware test</td></tr>
+<tr><td>Y1 v2.0</td><td>JieLi</td><td>Awaiting hardware test</td></tr>
+<tr><td>S49-7103anc</td><td>JieLi</td><td>Awaiting hardware test</td></tr>
+<tr><td>S42-7103D-ENC</td><td>JieLi</td><td>Awaiting hardware test</td></tr>
+<tr><td>Raven</td><td>JieLi</td><td>Awaiting hardware test</td></tr>
+<tr><td>Earl</td><td>JieLi</td><td>Awaiting hardware test</td></tr>
+<tr><td>ANChor</td><td>JieLi</td><td>Awaiting hardware test</td></tr>
+<tr><td>FluidX</td><td>JieLi</td><td>Awaiting hardware test</td></tr>
+<tr><td>FluidX Pro</td><td>JieLi</td><td>Awaiting hardware test</td></tr>
+<tr><td>Q</td><td>JieLi</td><td>Awaiting hardware test</td></tr>
+<tr><td>Q Mustang</td><td>JieLi</td><td>Awaiting hardware test</td></tr>
+<tr><td>Mustang Thunder</td><td>JieLi</td><td>Awaiting hardware test</td></tr>
+<tr><td>Soniq</td><td>JieLi</td><td>Awaiting hardware test</td></tr>
+<tr><td>Flex-暂时不用</td><td>Bluetrum</td><td>Awaiting hardware test</td></tr>
+<tr><td>Mustang Sprint</td><td>JieLi</td><td>Awaiting hardware test</td></tr>
 </table>
 </div>
 

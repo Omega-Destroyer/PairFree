@@ -3,6 +3,7 @@ package io.github.omegadestroyer.pairfree.protocol.boat
 import io.github.omegadestroyer.pairfree.protocol.Command
 import io.github.omegadestroyer.pairfree.protocol.Setting
 import io.github.omegadestroyer.pairfree.protocol.SettingChange
+import io.github.omegadestroyer.pairfree.protocol.hex
 import org.junit.jupiter.api.Assertions.assertArrayEquals
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
@@ -35,7 +36,7 @@ class BoatTest {
     @Test
     fun wuqiReadsShowRowsAndEveryMessageIsAllowed() {
         val t = BoatWuqiTalk(model("Nirvana Iris"))
-        for (m in t.start()) assertTrue(t.allowed(m), t.describe(m))
+        for (m in t.start()) assertTrue(t.allowed(m), m.hex())
         t.feed(wuqiAnswer(1, 0x05, 80, 70, 60))
         t.feed(wuqiAnswer(1, 0x0C, 1))
         t.feed(wuqiAnswer(1, 0x09, 1))
@@ -76,7 +77,7 @@ class BoatTest {
     @Test
     fun bluetrumInformationMakesRows() {
         val t = BoatBluetrumTalk(model("Airdopes Plus 421 ANC"))
-        for (m in t.start()) assertTrue(t.allowed(m), t.describe(m))
+        for (m in t.start()) assertTrue(t.allowed(m), m.hex())
         val info = hex("01035A5046" + "02040100020 3".replace(" ", "") + "080101" + "0C0101" + "0503010109")
         t.feed(byteArrayOf(0, 0x27, 2, 0, info.size.toByte()) + info)
         assertEquals(90, t.state.battery(Command.BATTERY_LEFT)?.percent)
@@ -90,19 +91,19 @@ class BoatTest {
     @Test
     fun jieliNoiseAndEqualizer() {
         val t = BoatJieliTalk(model("Rockerz 551 ANC Pro"))
-        for (m in t.start()) assertTrue(t.allowed(m), t.describe(m))
+        for (m in t.start()) assertTrue(t.allowed(m), m.hex())
         // a custom command answer: status 0, sequence 1, then 17 03 01 02 01
         t.feed(hex("FEDCBA00FF0007" + "0001" + "1703010201" + "EF"))
         val frames = t.set(Command.ANC_MODE, Command.ANC_MODE.labels.entries.first { it.value == "transparency" }.key)!!
         for (m in frames) assertTrue(t.allowed(m))
         val standard = BoatJieliTalk(model("Rockerz 512 ANC"))
-        for (m in standard.start()) assertTrue(standard.allowed(m), standard.describe(m))
+        for (m in standard.start()) assertTrue(standard.allowed(m), m.hex())
     }
 
     @Test
     fun airohaOpensWithReadsOnly() {
         val t = BoatAirohaTalk(model("Nirvana 525ANC"))
-        for (m in t.start()) assertTrue(t.allowed(m), t.describe(m))
+        for (m in t.start()) assertTrue(t.allowed(m), m.hex())
     }
 
     @Test
@@ -156,7 +157,7 @@ class BoatTest {
         val t = BoatCevaTalk(model("Nirvana Eutopia"))
         val sent = t.start()
         assertArrayEquals(hex("01E0FC02DF0B"), sent.first())
-        for (m in sent) assertTrue(t.allowed(m), t.describe(m))
+        for (m in sent) assertTrue(t.allowed(m), m.hex())
         // 3950 mV is the table's seventy per cent; the frame may arrive in two reads
         t.feed(hex("01E0FC04DF"))
         t.feed(hex("0B0F6E" + "01E0FC06DF0601020304"))

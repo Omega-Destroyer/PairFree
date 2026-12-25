@@ -127,8 +127,6 @@ public class HonorTalk(private val product: HonorProduct) : SessionTalk<HonorMes
 
     override fun replyMs(message: HonorMessage): Long = if (isRead(message)) pacing.replyMs else 0
 
-    override fun describe(message: HonorMessage): String = message.toString()
-
     /* ---- incoming -------------------------------------------------------------------------------------------------------------------------- */
 
     override fun feed(bytes: ByteArray): Fed {

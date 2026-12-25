@@ -102,7 +102,6 @@ public class BoatCaseTalk : SessionTalk<ByteArray>() {
     }
 
     override fun bytes(message: ByteArray): ByteArray = message
-    override fun describe(message: ByteArray): String = message.hexLine()
     override fun answers(sent: ByteArray, got: Any): Boolean = got == (sent[3].toInt() and 0xFF)
 
     override fun feed(bytes: ByteArray): Fed {

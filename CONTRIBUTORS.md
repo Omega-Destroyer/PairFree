@@ -180,6 +180,7 @@ A language is one file ([docs/TRANSLATING.md](docs/TRANSLATING.md)). Translators
 | [@Trived7](https://github.com/Trived7) | Boult Z40 | A report with its name and services, and the name of the Goboult Amp app ([#445](https://github.com/Omega-Destroyer/PairFree/issues/445)) |
 | [@tool19912-cyber](https://github.com/tool19912-cyber) | Technics EAH-AZ100 | The first request for Technics ([#290](https://github.com/Omega-Destroyer/PairFree/issues/290)) |
 | [@MirceaMx](https://github.com/MirceaMx) | Technics EAH-AZ80 and EAH-AZ100 | The request for Technics ([#431](https://github.com/Omega-Destroyer/PairFree/issues/431)) |
+| [@Cobracrystal](https://github.com/Cobracrystal) | Soundcore Liberty 4 NC (A3947) | Two device reports on firmware 08.61, the first PairFree has seen on that firmware ([#474](https://github.com/Omega-Destroyer/PairFree/issues/474)) |
 
 ## And the projects PairFree learns from
 

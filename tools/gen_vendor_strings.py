@@ -42,10 +42,22 @@ def slug(name):
     return s or "name"
 
 
-def keys(entries):
-    """A resource key for each (kind, name), stable as long as the list is: own names first, then by name."""
-    taken, out = set(), {}
-    for kind, name in sorted(entries, key=lambda e: (e[0] != "own", e[1])):
+def keys(entries, previous=None):
+    """A resource key for each (kind, name): own names first, then by name.
+
+    A name keeps the key it has in [previous] (name to key, read from VendorNames.kt): the translations are tied to the key, so a new name that
+    reduces to the same slug as an old one ("BASS+" beside "Bass") must take a new key, not move the old name's.
+    """
+    previous = previous or {}
+    taken, out = set(previous.values()), {}
+    order = sorted(entries, key=lambda e: (e[0] != "own", e[1]))
+    for kind, name in order:
+        prefix = "preset_name_" if kind == "own" else "vendor_"
+        if previous.get(name, "").startswith(prefix):
+            out[name] = previous[name]
+    for kind, name in order:
+        if name in out:
+            continue
         base = ("preset_name_" if kind == "own" else "vendor_") + slug(name)
         key, n = base, 1
         while key in taken:
@@ -129,9 +141,18 @@ def source_paths():
     return LISTS + ([Path(extra)] if extra else [])
 
 
+def previous_keys():
+    """Name to key as VendorNames.kt has them now."""
+    if not KOTLIN.exists():
+        return {}
+    text = KOTLIN.read_bytes().decode("utf-8")
+    pairs = re.findall(r'^\s*"((?:\\.|[^"\\])*)" to R\.string\.(\w+),', text, re.M)
+    return {name.replace("\\\"", '"').replace("\\$", "$").replace("\\\\", "\\"): key for name, key in pairs}
+
+
 def render(rows):
     """The strings.xml and VendorNames.kt contents [rows] produce."""
-    key = keys([(kind, name) for kind, name, _ in rows])
+    key = keys([(kind, name) for kind, name, _ in rows], previous_keys())
     xml = STRINGS.read_bytes().decode("utf-8").replace("\r\n", "\n")
     block = section(rows, key)
     if BEGIN in xml and END in xml:

@@ -91,6 +91,17 @@ class Generator(unittest.TestCase):
         self.assertEqual("\\@name", gen_vendor_strings.xml_text("@name"))
         self.assertEqual('A \\"\\$B\\"', gen_vendor_strings.kotlin_text('A "$B"'))
 
+    def test_a_new_name_does_not_move_an_old_names_key(self):
+        self.run_tool(self.tsv)
+        self.tsv.write_text(self.tsv.read_text(encoding="utf-8") + "vendor\tVOCAL\tTechnics\n", encoding="utf-8", newline="\n")
+
+        self.run_tool(self.tsv)
+
+        kotlin = self.kotlin.read_text(encoding="utf-8")
+        self.assertIn('"Vocal" to R.string.vendor_vocal,', kotlin)
+        self.assertIn('"VOCAL" to R.string.vendor_vocal_2,', kotlin)
+        self.assertIn("Up to date", self.run_tool("--check", self.tsv))
+
     def test_reads_each_non_empty_tsv_row(self):
         self.assertEqual(
             [("own", "Bass Boost", "PairFree"), ("vendor", "Deep Bass", "Soundcore"), ("vendor", "Vocal", "Soundcore")],

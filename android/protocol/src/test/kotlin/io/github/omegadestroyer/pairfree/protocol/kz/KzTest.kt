@@ -308,7 +308,8 @@ class KzTest {
         assertFalse(talk.bandEq.available)
         talk.feed(rcspResponse(KzCommands.RCSP_CMD_3, attrs(KzCommands.RCSP_TARGET_ATTR_5 to byteArrayOf(0x12, 0x34))))
         talk.takeOutbox()
-        talk.feed(rcspResponse(KzCommands.RCSP_CMD_7, attrs(
+        // as JieLi's earbuds answer: the function byte, then the attributes
+        talk.feed(rcspResponse(KzCommands.RCSP_CMD_7, byteArrayOf(0xFF.toByte()) + attrs(
             KzCommands.RCSP_SYSINFO_ATTR_4 to byteArrayOf(6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0),
         )))
         val eq = talk.bandEq

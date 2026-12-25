@@ -253,9 +253,11 @@ public class KzJieLiTalk(model: KzModel?) : KzTalk(model) {
 
     private fun onSysInfo(data: ByteArray): Boolean {
         var changed = false
-        for (a in KzRcsp.attrs(data)) {
+        // the answer repeats the function byte before its attributes; read as a length it would hide them all
+        val body = if (data.isNotEmpty() && (data[0].toInt() and 0xFF) == KzWire.RCSP_FUNCTION_ALL) data.copyOfRange(1, data.size) else data
+        for (a in KzRcsp.attrs(body)) {
             when (a.type) {
-                KzCommands.RCSP_SYSINFO_ATTR_0 -> if (a.value.isNotEmpty()) {
+                KzCommands.RCSP_SYSINFO_ATTR_0 ->if (a.value.isNotEmpty()) {
                     val v = a.value[0].toInt() and 0xFF
                     if (v in 0..100) {
                         batterySys = v

@@ -176,6 +176,8 @@ A language is one file ([docs/TRANSLATING.md](docs/TRANSLATING.md)). Translators
 | [@anaynair-crypto](https://github.com/anaynair-crypto) | Rockerz 512 ANC | The report that showed its services ([#204](https://github.com/Omega-Destroyer/PairFree/issues/204)) |
 | [@hhharrrshhh](https://github.com/hhharrrshhh) | Nirvana Ion | The report that showed its services ([#336](https://github.com/Omega-Destroyer/PairFree/issues/336)) |
 | [@tushar2002varshney](https://github.com/tushar2002varshney) | Rockerz 551 ANC Pro | The report that showed its services ([#491](https://github.com/Omega-Destroyer/PairFree/issues/491)) |
+| [@lunnixzbw](https://github.com/lunnixzbw) | GOBOULT Z40 Pro V2.0 | The report that showed its Bluetooth name and services, the first GOBOULT reading PairFree has ([#326](https://github.com/Omega-Destroyer/PairFree/issues/326)) |
+| [@Trived7](https://github.com/Trived7) | Boult Z40 | A report with its name and services, and the name of the Goboult Amp app ([#445](https://github.com/Omega-Destroyer/PairFree/issues/445)) |
 
 ## And the projects PairFree learns from
 

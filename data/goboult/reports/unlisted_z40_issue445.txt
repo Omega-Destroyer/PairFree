@@ -1,0 +1,11 @@
+Issue #445: a paired device PairFree did not list (2026-12). The model, a Boult Z40, is from the sender's comment in discussion #425.
+
+Bluetooth name:  GOBOULT Buds
+Address:         41:42:F2:XX:XX:XX
+Android class:   audio/video (0x0404)
+Type:            classic
+Its services:    00000000-0000-0000-0000-000000000000 (repeated), 00000000-0000-1000-8000-00805f9b34fb, 00000000-0000-1000-8000-00805f9b34fb, 00001101-0000-1000-8000-00805f9b34fb, 0000110b-0000-1000-8000-00805f9b34fb, 0000110e-0000-1000-8000-00805f9b34fb, 0000111e-0000-1000-8000-00805f9b34fb
+Why not listed:  no brand recognised from its name or services
+Scan:            scanned for renamed earbuds: no advert under any brand's company id at all
+App:             PairFree 0.30.0
+Phone:           vivo I2202, Android 14 (API 34)

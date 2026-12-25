@@ -4321,3 +4321,61 @@ tasks.register<GenerateTechnicsModels>("generateTechnicsModels") {
     commandsJson = rootProject.layout.projectDirectory.file("../data/technics/commands.json")
     outputDir = layout.buildDirectory.dir("generated/technics")
 }
+
+val generateHocoTables = tasks.register<GenerateBrandTables>("generateHocoTables") {
+    commandsJson = rootProject.layout.projectDirectory.file("../data/hoco/commands.json")
+    brandClass = "Hoco"
+    packageName = "io.github.omegadestroyer.pairfree.protocol.hoco"
+    outputDir = layout.buildDirectory.dir("generated/hoco")
+}
+
+/** HOCO's product list (data/hoco/products.json): the server's pid/vid pairs and the per-model hide rules of docs/hoco/PROTOCOL.md section 7. */
+abstract class GenerateHocoProductTable : DefaultTask() {
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val productsJson: RegularFileProperty
+
+    @get:Input
+    abstract val packageName: Property<String>
+
+    @get:OutputDirectory
+    abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun generate() {
+        @Suppress("UNCHECKED_CAST")
+        val data = JsonSlurper().parse(productsJson.get().asFile) as Map<String, Any?>
+        fun str(value: Any?) = "\"" + (value as String).replace("\\", "\\\\").replace("\"", "\\\"").replace("$", "\\$") + "\""
+        val out = StringBuilder()
+        out.appendLine("// Generated from data/hoco/products.json by the generateHocoProductTables task. Do not edit.")
+        out.appendLine("package ${packageName.get()}")
+        out.appendLine()
+        out.appendLine("/** One HOCO product, by the pid and vid its server and JieLi's settings attribute 6 give (data/hoco/products.json). */")
+        out.appendLine("public class HocoProduct(public val pid: Int, public val vid: Int, public val productName: String, public val category: String, public val flags: Set<String>)")
+        out.appendLine()
+        out.appendLine("public object HocoProducts {")
+        out.appendLine("    public val ALL: List<HocoProduct> = listOf(")
+        @Suppress("UNCHECKED_CAST")
+        for (p in (data["products"] as List<Map<String, Any?>>)) {
+            @Suppress("UNCHECKED_CAST")
+            val flags = (p["flags"] as List<String>).joinToString(", ", "setOf(", ")") { str(it) }
+            val pid = (p["pid"] as String).removePrefix("0x").toInt(16)
+            val vid = (p["vid"] as String).removePrefix("0x").toInt(16)
+            out.appendLine("        HocoProduct($pid, $vid, ${str(p["name"])}, ${str(p["category"])}, $flags),")
+        }
+        out.appendLine("    )")
+        out.appendLine()
+        out.appendLine("    /** The product JieLi's settings attribute 6 (vid, uid, pid) names, or null when the server's list does not have it. */")
+        out.appendLine("    public fun byIds(vid: Int, pid: Int): HocoProduct? = ALL.firstOrNull { it.vid == vid && it.pid == pid }")
+        out.appendLine("}")
+        val dir = outputDir.get().asFile.resolve(packageName.get().replace('.', '/'))
+        dir.mkdirs()
+        dir.resolve("HocoProducts.kt").writeText(out.toString())
+    }
+}
+
+val generateHocoProductTables = tasks.register<GenerateHocoProductTable>("generateHocoProductTables") {
+    productsJson = rootProject.layout.projectDirectory.file("../data/hoco/products.json")
+    packageName = "io.github.omegadestroyer.pairfree.protocol.hoco"
+    outputDir = layout.buildDirectory.dir("generated/hocoProducts")
+}

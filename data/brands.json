@@ -310,5 +310,13 @@
     "page": "docs/devices/technics.md",
     "slug": "technics",
     "table": "gen_technics_table"
+  },
+  "hoco": {
+    "maker": "HOCO",
+    "name": "HOCO",
+    "class": "Hoco",
+    "page": "docs/devices/hoco.md",
+    "slug": "hoco",
+    "table": "gen_hoco_table"
   }
 }

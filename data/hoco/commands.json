@@ -1,0 +1,461 @@
+{
+  "_about": "HOCO's earbuds as hoco.music 1.3.32 (com.hyst.hoco) drives them (docs/hoco/PROTOCOL.md): two chip families on the standard serial service, told apart by which of two read-only probes they answer, exactly as GOBOULT's: Bluetrum's ABmate frames and JieLi's RCSP. The ids are the app's own command numbers. The app tells a product apart by its BLE advert's vendor and product id, which PairFree does not scan for; rows appear only for what the earbuds answer, and the per-product hide rules of data/hoco/products.json apply once JieLi's settings attribute 6 names the product. Nothing here was tried on a device.",
+  "wire": {
+    "spp_uuid": "00001101-0000-1000-8000-00805f9b34fb",
+    "jieli_gatt_service": "0000ae97-0000-1000-8000-00805f9b34fc",
+    "jieli_gatt_write": "0000ae98-0000-1000-8000-00805f9b34fc",
+    "jieli_gatt_notify": "0000ae99-0000-1000-8000-00805f9b34fc"
+  },
+  "features": {},
+  "families": {
+    "bluetrum": {
+      "files": [
+        "HocoBluetrum",
+        "HocoFrames"
+      ]
+    },
+    "jieli": {
+      "files": [
+        "HocoJieli",
+        "HocoFrames"
+      ]
+    }
+  },
+  "commands": [
+    {
+      "family": "bluetrum",
+      "id": "BLUETRUM_20",
+      "name": "eq",
+      "what": "equalizer: band count, mode, one signed gain per band",
+      "command": 32,
+      "source": "vendor_app"
+    },
+    {
+      "family": "bluetrum",
+      "id": "BLUETRUM_22",
+      "name": "key",
+      "what": "set one button: type, 1, function",
+      "command": 34,
+      "source": "vendor_app"
+    },
+    {
+      "family": "bluetrum",
+      "id": "BLUETRUM_24",
+      "name": "factory_reset",
+      "what": "factory reset",
+      "command": 36,
+      "source": "vendor_app"
+    },
+    {
+      "family": "bluetrum",
+      "id": "BLUETRUM_27",
+      "name": "info",
+      "what": "read information entries",
+      "command": 39,
+      "source": "vendor_app"
+    },
+    {
+      "family": "bluetrum",
+      "id": "BLUETRUM_28",
+      "name": "notify",
+      "what": "a change the earbuds report unasked",
+      "command": 40,
+      "source": "vendor_app"
+    },
+    {
+      "family": "bluetrum",
+      "id": "BLUETRUM_2A",
+      "name": "find",
+      "what": "make the earbuds ring",
+      "command": 42,
+      "source": "vendor_app"
+    },
+    {
+      "family": "bluetrum",
+      "id": "BLUETRUM_2C",
+      "name": "anc_mode",
+      "what": "noise mode: off, noise cancelling, transparency",
+      "command": 44,
+      "source": "vendor_app"
+    },
+    {
+      "family": "bluetrum",
+      "id": "BLUETRUM_2D",
+      "name": "name",
+      "what": "rename",
+      "command": 45,
+      "source": "vendor_app"
+    },
+    {
+      "family": "bluetrum",
+      "id": "BLUETRUM_2F",
+      "name": "clear_pairs",
+      "what": "forget paired devices",
+      "command": 47,
+      "source": "vendor_app"
+    },
+    {
+      "family": "jieli",
+      "id": "JIELI_03",
+      "name": "target_info",
+      "what": "firmware version and capabilities",
+      "command": 3,
+      "source": "vendor_app"
+    },
+    {
+      "family": "jieli",
+      "id": "JIELI_07",
+      "name": "get_sys_info",
+      "what": "read the equalizer and noise modes",
+      "command": 7,
+      "source": "vendor_app"
+    },
+    {
+      "family": "jieli",
+      "id": "JIELI_08",
+      "name": "set_sys_info",
+      "what": "write the equalizer and noise mode",
+      "command": 8,
+      "source": "vendor_app"
+    },
+    {
+      "family": "jieli",
+      "id": "JIELI_09",
+      "name": "update_sys_info",
+      "what": "the earbuds report a system change",
+      "command": 9,
+      "source": "vendor_app"
+    },
+    {
+      "family": "jieli",
+      "id": "JIELI_19",
+      "name": "search_device",
+      "what": "make the earbuds ring",
+      "command": 25,
+      "source": "vendor_app"
+    },
+    {
+      "family": "jieli",
+      "id": "JIELI_C0",
+      "name": "set_adv",
+      "what": "write a setting attribute (name, buttons)",
+      "command": 192,
+      "source": "vendor_app"
+    },
+    {
+      "family": "jieli",
+      "id": "JIELI_C1",
+      "name": "get_adv",
+      "what": "read setting attributes (battery, name, buttons, product id)",
+      "command": 193,
+      "source": "vendor_app"
+    },
+    {
+      "family": "jieli",
+      "id": "JIELI_C4",
+      "name": "adv_request",
+      "what": "the earbuds ask the app to read again",
+      "command": 196,
+      "source": "vendor_app"
+    },
+    {
+      "family": "jieli",
+      "id": "JIELI_E7",
+      "name": "reboot",
+      "what": "restart the earbuds (sent only from a confirmed Restart action)",
+      "command": 231,
+      "source": "vendor_app"
+    },
+    {
+      "family": "jieli",
+      "id": "JIELI_FF",
+      "name": "custom",
+      "what": "wear detection and sleep mode, timer and stored-sound play/pause",
+      "command": 255,
+      "source": "vendor_app"
+    },
+    {
+      "family": "jieli",
+      "id": "JIELI_FACTORY_RESET",
+      "name": "factory_reset",
+      "what": "factory reset (FF FD F5 01, FF F6 FA)",
+      "command": 255,
+      "source": "vendor_app"
+    }
+  ],
+  "models": [
+    {
+      "name": "EQ27",
+      "transport": "Bluetrum or JieLi",
+      "chip": "",
+      "kind": "earbuds",
+      "bluetooth_names": []
+    },
+    {
+      "name": "EQ33",
+      "transport": "Bluetrum or JieLi",
+      "chip": "",
+      "kind": "earbuds",
+      "bluetooth_names": []
+    },
+    {
+      "name": "EQ5",
+      "transport": "Bluetrum or JieLi",
+      "chip": "",
+      "kind": "earbuds",
+      "bluetooth_names": []
+    },
+    {
+      "name": "W68",
+      "transport": "Bluetrum or JieLi",
+      "chip": "",
+      "kind": "earbuds",
+      "bluetooth_names": []
+    },
+    {
+      "name": "W53 Plus",
+      "transport": "Bluetrum or JieLi",
+      "chip": "",
+      "kind": "earbuds",
+      "bluetooth_names": []
+    },
+    {
+      "name": "EQ34 Plus",
+      "transport": "Bluetrum or JieLi",
+      "chip": "",
+      "kind": "earbuds",
+      "bluetooth_names": []
+    },
+    {
+      "name": "W63",
+      "transport": "Bluetrum or JieLi",
+      "chip": "",
+      "kind": "earbuds",
+      "bluetooth_names": []
+    },
+    {
+      "name": "EQ2 Plus",
+      "transport": "Bluetrum or JieLi",
+      "chip": "",
+      "kind": "earbuds",
+      "bluetooth_names": []
+    },
+    {
+      "name": "W35 Air",
+      "transport": "Bluetrum or JieLi",
+      "chip": "",
+      "kind": "earbuds",
+      "bluetooth_names": []
+    },
+    {
+      "name": "W35 Max",
+      "transport": "Bluetrum or JieLi",
+      "chip": "",
+      "kind": "earbuds",
+      "bluetooth_names": []
+    },
+    {
+      "name": "EQ35",
+      "transport": "Bluetrum or JieLi",
+      "chip": "",
+      "kind": "earbuds",
+      "bluetooth_names": []
+    },
+    {
+      "name": "EA8",
+      "transport": "Bluetrum or JieLi",
+      "chip": "",
+      "kind": "earbuds",
+      "bluetooth_names": []
+    },
+    {
+      "name": "EQ32",
+      "transport": "Bluetrum or JieLi",
+      "chip": "",
+      "kind": "earbuds",
+      "bluetooth_names": []
+    },
+    {
+      "name": "EQ100",
+      "transport": "Bluetrum or JieLi",
+      "chip": "",
+      "kind": "earbuds",
+      "bluetooth_names": []
+    },
+    {
+      "name": "EQ36",
+      "transport": "Bluetrum or JieLi",
+      "chip": "",
+      "kind": "earbuds",
+      "bluetooth_names": []
+    },
+    {
+      "name": "W69",
+      "transport": "Bluetrum or JieLi",
+      "chip": "",
+      "kind": "earbuds",
+      "bluetooth_names": []
+    },
+    {
+      "name": "W73",
+      "transport": "Bluetrum or JieLi",
+      "chip": "",
+      "kind": "earbuds",
+      "bluetooth_names": []
+    },
+    {
+      "name": "EQ37",
+      "transport": "Bluetrum or JieLi",
+      "chip": "",
+      "kind": "earbuds",
+      "bluetooth_names": []
+    },
+    {
+      "name": "EA15",
+      "transport": "Classic Bluetooth serial (RFCOMM)",
+      "chip": "Bluetrum ABmate",
+      "kind": "earbuds",
+      "bluetooth_names": []
+    },
+    {
+      "name": "W75",
+      "transport": "Bluetrum or JieLi",
+      "chip": "",
+      "kind": "earbuds",
+      "bluetooth_names": []
+    },
+    {
+      "name": "W76",
+      "transport": "Bluetrum or JieLi",
+      "chip": "",
+      "kind": "earbuds",
+      "bluetooth_names": []
+    },
+    {
+      "name": "EQ38",
+      "transport": "Bluetrum or JieLi",
+      "chip": "",
+      "kind": "earbuds",
+      "bluetooth_names": []
+    },
+    {
+      "name": "EQ101",
+      "transport": "Bluetrum or JieLi",
+      "chip": "",
+      "kind": "earbuds",
+      "bluetooth_names": []
+    },
+    {
+      "name": "EA12",
+      "transport": "Bluetrum or JieLi",
+      "chip": "",
+      "kind": "earbuds",
+      "bluetooth_names": []
+    },
+    {
+      "name": "EQ43",
+      "transport": "Bluetrum or JieLi",
+      "chip": "",
+      "kind": "earbuds",
+      "bluetooth_names": []
+    },
+    {
+      "name": "EQ2 Plus",
+      "transport": "Bluetrum or JieLi",
+      "chip": "",
+      "kind": "earbuds",
+      "bluetooth_names": []
+    },
+    {
+      "name": "EQ30",
+      "transport": "Bluetrum or JieLi",
+      "chip": "",
+      "kind": "earbuds",
+      "bluetooth_names": []
+    },
+    {
+      "name": "W35",
+      "transport": "Bluetrum or JieLi",
+      "chip": "",
+      "kind": "earbuds",
+      "bluetooth_names": []
+    },
+    {
+      "name": "EQ44",
+      "transport": "Bluetrum or JieLi",
+      "chip": "",
+      "kind": "earbuds",
+      "bluetooth_names": []
+    },
+    {
+      "name": "EQ41",
+      "transport": "Bluetrum or JieLi",
+      "chip": "",
+      "kind": "earbuds",
+      "bluetooth_names": []
+    },
+    {
+      "name": "EA16",
+      "transport": "Bluetrum or JieLi",
+      "chip": "",
+      "kind": "earbuds",
+      "bluetooth_names": []
+    },
+    {
+      "name": "EA17",
+      "transport": "Bluetrum or JieLi",
+      "chip": "",
+      "kind": "earbuds",
+      "bluetooth_names": []
+    },
+    {
+      "name": "EA18",
+      "transport": "Bluetrum or JieLi",
+      "chip": "",
+      "kind": "earbuds",
+      "bluetooth_names": []
+    },
+    {
+      "name": "W74",
+      "transport": "Bluetrum or JieLi",
+      "chip": "",
+      "kind": "earbuds",
+      "bluetooth_names": []
+    },
+    {
+      "name": "EQ2",
+      "transport": "Bluetrum or JieLi",
+      "chip": "",
+      "kind": "earbuds",
+      "bluetooth_names": []
+    },
+    {
+      "name": "EQ42",
+      "transport": "Bluetrum or JieLi",
+      "chip": "",
+      "kind": "earbuds",
+      "bluetooth_names": []
+    },
+    {
+      "name": "W126",
+      "transport": "Bluetrum or JieLi",
+      "chip": "",
+      "kind": "earbuds",
+      "bluetooth_names": []
+    },
+    {
+      "name": "W79",
+      "transport": "Bluetrum or JieLi",
+      "chip": "",
+      "kind": "earbuds",
+      "bluetooth_names": []
+    },
+    {
+      "name": "EQ52",
+      "transport": "Bluetrum or JieLi",
+      "chip": "",
+      "kind": "earbuds",
+      "bluetooth_names": []
+    }
+  ]
+}

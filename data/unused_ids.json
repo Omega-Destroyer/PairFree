@@ -1271,5 +1271,10 @@
     "TechnicsCommand.SET_MODEL_ID": "blocked: factory provisioning of the model number (never sent); checked: AirohaMmiMgr.setModelId and its callers (none)",
     "TechnicsCommand.SET_SOUND_MODE": "blocked: the app's sound mode selects the Airoha PEQ bank (0900/0901, sent here); this command is not used for it; checked: DeviceMmiAiroha4.setSoundMode (mPeqMgr.setPeqGroupIdx), SoundModeFragmentZui",
     "TechnicsCommand.START_JUSTMYVOICE": "blocked: starts a microphone trial in which the phone records and plays back, which needs the microphone permission that PairFree does not ask for; checked: JustMyVoiceActivity, JustMyVoiceAPI33Activity, android/app/src/main/AndroidManifest.xml"
+  },
+  "hoco": {
+    "HocoCommands.BLUETRUM_24": "blocked: factory reset, never sent (CLAUDE.md hard rules, NEVER_SEND); checked: docs/hoco/PROTOCOL.md section 10, the research package section 6 (DeviceSetActivity Reset to Factory Settings)",
+    "HocoCommands.BLUETRUM_2F": "blocked: clears the phone's pairing, never sent (CLAUDE.md hard rules, NEVER_SEND); checked: docs/hoco/PROTOCOL.md section 10, the research package section 6 (u44.clearCache also calls the factory reset)",
+    "HocoCommands.JIELI_FACTORY_RESET": "blocked: factory reset (FF FD F5 01, FF F6 FA), never sent (CLAUDE.md hard rules, NEVER_SEND); checked: docs/hoco/PROTOCOL.md section 10, the research package section 4"
   }
 }

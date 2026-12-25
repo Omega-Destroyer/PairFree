@@ -429,6 +429,18 @@ BRANDS = [
         ],
         notes="Technics support is read from the Technics Audio Connect app (5.0.1), for the nine earbuds and headphones it drives. It has not been tried with PairFree on any product yet.",
     ),
+    dict(
+        slug="hoco", page="hoco", name="HOCO", app="hoco.music",
+        title="Open-source hoco.music alternative",
+        lead="PairFree is a free, open-source Android and Windows app that controls HOCO earbuds and headphones without the hoco.music app: no account, no internet access.",
+        does=[
+            "Battery for each earbud and the case, and the firmware version",
+            "Noise mode, where the earbuds have it",
+            "The equalizer with four presets and your own curve",
+            "Buttons with their labels, finding an earbud, renaming, wear detection, and on the sleep models the sleep mode, its timer and whether a sound is playing",
+        ],
+        notes="HOCO support is read from the hoco.music app. It has not been tried with PairFree on any product yet.",
+    ),
 ]
 
 QUESTIONS = [

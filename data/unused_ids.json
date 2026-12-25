@@ -1272,6 +1272,11 @@
     "TechnicsCommand.SET_SOUND_MODE": "blocked: the app's sound mode selects the Airoha PEQ bank (0900/0901, sent here); this command is not used for it; checked: DeviceMmiAiroha4.setSoundMode (mPeqMgr.setPeqGroupIdx), SoundModeFragmentZui",
     "TechnicsCommand.START_JUSTMYVOICE": "blocked: starts a microphone trial in which the phone records and plays back, which needs the microphone permission that PairFree does not ask for; checked: JustMyVoiceActivity, JustMyVoiceAPI33Activity, android/app/src/main/AndroidManifest.xml"
   },
+  "ugreen": {
+    "UgreenCommands.CMD_1B": "blocked: previewCustomEq is a live, non-persisted preview while a slider is dragged in UGREEN's own app; PairFree's EQ screen commits a change rather than streaming a drag, so it is never built; checked: data/ugreen/commands.json's own description, E:/Builds/ugreen-2026-12-25/schema/headphone-schema.json",
+    "UgreenCommands.CMD_1C": "blocked: cancelCustomEqPreview ends a previewCustomEq without saving; not sent, for the same reason as CMD_1B; checked: data/ugreen/commands.json's own description, E:/Builds/ugreen-2026-12-25/schema/headphone-schema.json",
+    "UgreenCommands.CMD_FD": "blocked: keys or credentials; mimi is Mimi Hearing Technologies' personalised-sound hearing test, whose preset is a hash Mimi's own closed algorithm computes from the test's raw results, not present in readable form in the app; checked: data/completeness.json's ugreen-mimi-personalisation entry, E:/Builds/ugreen-2026-12-25/jadx-out/sources/com/ugreen/mimi/api/DefaultMimiFeatureFacade.java"
+  },
   "hoco": {
     "HocoCommands.BLUETRUM_24": "blocked: factory reset, never sent (CLAUDE.md hard rules, NEVER_SEND); checked: docs/hoco/PROTOCOL.md section 10, the research package section 6 (DeviceSetActivity Reset to Factory Settings)",
     "HocoCommands.BLUETRUM_2F": "blocked: clears the phone's pairing, never sent (CLAUDE.md hard rules, NEVER_SEND); checked: docs/hoco/PROTOCOL.md section 10, the research package section 6 (u44.clearCache also calls the factory reset)",

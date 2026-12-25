@@ -93,7 +93,8 @@
     "TECHNICS": ["Technics"],
     "HOCO": ["HOCO"],
     "LENOVO": ["Lenovo"],
-    "SHOKZ": ["Shokz"]
+    "SHOKZ": ["Shokz"],
+    "UGREEN": ["UGREEN"]
   },
   "weak_brands": ["WALKERS"],
   "not_ours": [

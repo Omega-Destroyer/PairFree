@@ -334,5 +334,13 @@
     "page": "docs/devices/shokz.md",
     "slug": "shokz",
     "table": "gen_shokz_table"
+  },
+  "ugreen": {
+    "maker": "UGREEN",
+    "name": "UGREEN",
+    "class": "Ugreen",
+    "page": "docs/devices/ugreen.md",
+    "slug": "ugreen",
+    "table": "gen_ugreen_table"
   }
 }

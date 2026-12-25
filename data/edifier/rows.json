@@ -1,0 +1,68 @@
+{
+  "brand": "edifier",
+  "class": "Edifier",
+  "prefix": [
+    "edifier_"
+  ],
+  "strings": {
+    "setting_edifier_bluetooth_name": "Bluetooth name",
+    "setting_edifier_bluetooth_address": "Bluetooth address",
+    "setting_edifier_voice_control": "Voice prompts",
+    "setting_edifier_ldac": "LDAC",
+    "setting_edifier_lhdc": "LHDC",
+    "setting_edifier_wind_noise_reduction": "Wind noise reduction",
+    "setting_edifier_in_ear_detection": "Play and pause when worn",
+    "setting_edifier_no_audio_auto_off": "Power off automatically with no audio",
+    "setting_edifier_smart_light": "Status light",
+    "setting_edifier_auto_power_off_minutes": "Auto power-off timer",
+    "setting_edifier_auto_power_off_off": "Auto power-off timer is off",
+    "setting_edifier_auto_power_off_cancel": "Turn the timer off",
+    "setting_edifier_disconnect": "Disconnect",
+    "setting_edifier_disconnect_body": "The earbuds will disconnect from this phone. Reconnect them from the Bluetooth settings or by opening the case."
+  },
+  "titles": {
+    "edifier_bluetooth_name": "setting_edifier_bluetooth_name",
+    "edifier_bluetooth_address": "setting_edifier_bluetooth_address",
+    "edifier_voice_control": "setting_edifier_voice_control",
+    "edifier_ldac": "setting_edifier_ldac",
+    "edifier_lhdc": "setting_edifier_lhdc",
+    "edifier_wind_noise_reduction": "setting_edifier_wind_noise_reduction",
+    "edifier_hearing_protection": "setting_hearing_protection",
+    "edifier_in_ear_detection": "setting_edifier_in_ear_detection",
+    "edifier_multipoint": "setting_multipoint",
+    "edifier_no_audio_auto_off": "setting_edifier_no_audio_auto_off",
+    "edifier_smart_light": "setting_edifier_smart_light",
+    "edifier_auto_power_off_minutes": "setting_edifier_auto_power_off_minutes",
+    "edifier_auto_power_off_cancel": "setting_edifier_auto_power_off_cancel",
+    "edifier_disconnect": "setting_edifier_disconnect"
+  },
+  "title_prefixes": {},
+  "notes": {},
+  "groups": {},
+  "group_notes": {},
+  "options": {},
+  "option_keys": {},
+  "option_prefixes": {},
+  "action_start": {},
+  "action_stop": {},
+  "levels": {},
+  "links": {},
+  "information_words": [],
+  "behaviours": {},
+  "text_dialogs": {},
+  "confirm": {
+    "choices": {},
+    "actions": {
+      "edifier_auto_power_off_cancel": {
+        "body": "setting_edifier_auto_power_off_off"
+      },
+      "edifier_disconnect": {
+        "body": "setting_edifier_disconnect_body"
+      }
+    },
+    "harmless": [
+      "edifier_auto_power_off_cancel",
+      "edifier_disconnect"
+    ]
+  }
+}

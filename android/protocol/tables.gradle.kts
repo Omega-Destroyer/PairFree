@@ -4509,3 +4509,10 @@ val generateUgreenTables = tasks.register<GenerateBrandTables>("generateUgreenTa
     packageName = "io.github.omegadestroyer.pairfree.protocol.ugreen"
     outputDir = layout.buildDirectory.dir("generated/ugreen")
 }
+
+val generateEdifierTables = tasks.register<GenerateBrandTables>("generateEdifierTables") {
+    commandsJson = rootProject.layout.projectDirectory.file("../data/edifier/commands.json")
+    brandClass = "Edifier"
+    packageName = "io.github.omegadestroyer.pairfree.protocol.edifier"
+    outputDir = layout.buildDirectory.dir("generated/edifier")
+}

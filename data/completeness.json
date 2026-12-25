@@ -12965,6 +12965,465 @@
           "expect": "some"
         }
       ]
+    },
+    {
+      "id": "edifier-brand-build",
+      "brand": "edifier",
+      "models": [
+        "All Edifier earbud, headphone and neckband products"
+      ],
+      "status": "built",
+      "what": "Edifier Connect's EC frames over the one fixed classic-serial service every one of the app's 359 catalogue records shares: battery (a true wireless pair's left/right/case, or one level for a speaker, headphone or neckband), the Bluetooth name and address, voice prompts, LDAC, LHDC, wind noise reduction, hearing protection, play/pause on wear, two-device connection, powering off with no audio playing, reading and cancelling the auto power-off timer, the status light, and confirm-gated power off and disconnect, from CommandManager.java's command builders and CommandParserHelper.java's/DeviceStateStore.java's reply parsers. No research pull request; the owner supplied the APK directly.",
+      "reported": "Edifier integration, 2026-12-25",
+      "needs": "Nothing.",
+      "read": [
+        {
+          "path": "docs/edifier/PROTOCOL.md",
+          "what": "Every command, frame layout and reply shape this pass built, with its CommandManager.java/CommandParserHelper.java evidence."
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "edifier-v1-frame",
+      "brand": "edifier",
+      "models": [
+        "EdifierDevices.V1 (21 models, docs/edifier/PROTOCOL.md section 2)"
+      ],
+      "status": "open",
+      "what": "21 of PairFree's 231 listed models use the app's older, shorter bleVersion-1 frame (1-byte length, 2-byte checksum with a base constant this reading did not resolve) instead of the version 2 PairFree always frames.",
+      "reported": "Edifier integration, 2026-12-25",
+      "read": [
+        {
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/product_connect/command/CommandBean.java",
+          "what": "Both constructors (the receiving one at lines 51-80, the sending one at 215-258) show the exact byte layout difference between bleVersion 1 and 2."
+        },
+        {
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/product_connect/command/CommandManager.java",
+          "what": "addCRC (lines 1542-1558) shows the version-1 checksum adds a base constant (AudiophileProtocolBridge.V1_CRC_BASE) this reading did not open."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/edifier",
+          "glob": "EdifierDevices\\.kt$",
+          "pattern": "val V1: Set<String>",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "edifier-ble-gatt",
+      "brand": "edifier",
+      "models": [
+        "All Edifier earbud, headphone and neckband products"
+      ],
+      "status": "open",
+      "what": "Each model's own BLE GATT service (ProductServiceUuid/ProductReadUuid/ProductWriteUuid in the app's decrypted product catalogue) is not used; the classic serial service already reaches every model.",
+      "reported": "Edifier integration, 2026-12-25",
+      "read": [
+        {
+          "path": "E:/Builds/research/edifier-2026-12-25/decrypt/devices_full.json",
+          "what": "Every model's BLE service/read/write UUIDs, decrypted from the app's own assets/products_release.json (outside the repo, per CLAUDE.md's rule for an app's bundled encrypted data)."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/edifier",
+          "glob": "PROTOCOL\\.md$",
+          "pattern": "per-model BLE GATT path",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "edifier-anc-modes",
+      "brand": "edifier",
+      "models": [
+        "Edifier models with noise control"
+      ],
+      "status": "open",
+      "what": "Noise control (anc_query/anc_set 204/193, and a second model-specific scheme at balanced_noise_cancellation 127/131 and earmuff_switch 90/91) is read from the app's command builders but its live reply and per-model mode numbers were not mapped.",
+      "reported": "Edifier integration, 2026-12-25",
+      "read": [
+        {
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/product_connect/command/CommandManager.java",
+          "what": "getANCCommand/setANCCommand (lines 869-904) show the write's byte layout for both bleVersion 1 and 2."
+        },
+        {
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/lib_base/handler/CommandParserHelper.java",
+          "what": "getANCBean (from line 6921) builds a UI capability description from D8Bean's B0Bean byte for the app's own per-model ANC screens, not the live anc_query reply."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/edifier",
+          "glob": "PROTOCOL\\.md$",
+          "pattern": "Noise control",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "edifier-eq",
+      "brand": "edifier",
+      "models": [
+        "Edifier models with an equalizer"
+      ],
+      "status": "open",
+      "what": "eq_query/eq_set (213/196) write a per-model EqCalibrationBean this reading did not open, and a separate custom_eq family (67-71) plus named presets (ECCommand.java's EQIndex, 79 entries) were not mapped to bytes either.",
+      "reported": "Edifier integration, 2026-12-25",
+      "read": [
+        {
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/product_connect/command/CommandManager.java",
+          "what": "setEq (lines 138-150) takes an EqCalibrationBean whose own class was not opened in this pass."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/edifier",
+          "glob": "PROTOCOL\\.md$",
+          "pattern": "The equalizer",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "edifier-touch-control",
+      "brand": "edifier",
+      "models": [
+        "All Edifier earbud, headphone and neckband products"
+      ],
+      "status": "open",
+      "what": "Two touch-control schemes exist (tap_query/tap_set 240/241's parent/child menu, and the older tap_sensitivity_query/_set 253/254's index/value scheme); their menu numbers are model-specific and were not read.",
+      "reported": "Edifier integration, 2026-12-25",
+      "read": [
+        {
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/product_connect/command/CommandManager.java",
+          "what": "getControlSettingCommand/setControlSettingCommand (lines 426-444) and getTapSetting/setTapSetting (lines 318-339) show the write shapes, with no model-specific menu numbers in this file."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/edifier",
+          "glob": "PROTOCOL\\.md$",
+          "pattern": "Touch control",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "edifier-auto-power-off-choices",
+      "brand": "edifier",
+      "models": [
+        "All Edifier earbud, headphone and neckband products"
+      ],
+      "status": "open",
+      "what": "Reading the auto power-off timer and turning it off are built; choosing a new number of minutes is not, since the app's own menu of offered values was not read.",
+      "reported": "Edifier integration, 2026-12-25",
+      "read": [
+        {
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/product_connect/command/CommandManager.java",
+          "what": "setTimedShutdown (lines 597-599) takes any big-endian minute count, with no UI menu in this file."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/edifier",
+          "glob": "EdifierSession\\.kt$",
+          "pattern": "AUTO_POWER_OFF_CANCEL",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "edifier-microphone",
+      "brand": "edifier",
+      "models": [
+        "All Edifier earbud, headphone and neckband products"
+      ],
+      "status": "open",
+      "what": "Mic sensitivity (ED 4/5) and the mic switch (microphone_switch_query/_set, 179/180) were not read.",
+      "reported": "Edifier integration, 2026-12-25",
+      "read": [
+        {
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/product_connect/command/CommandManager.java",
+          "what": "queryMicSensitivity/setMicSensitivity (lines 1534-1540) and queryMic (line 521) show the command numbers only."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/edifier",
+          "glob": "PROTOCOL\\.md$",
+          "pattern": "Mic sensitivity and the mic switch",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "edifier-input-and-codec",
+      "brand": "edifier",
+      "models": [
+        "All Edifier earbud, headphone and neckband products"
+      ],
+      "status": "open",
+      "what": "Input source (97/98), volume (102/103) and the HD audio codec (query_hd_audio_codec/set_hd_audio_codec 145/146) were not read.",
+      "reported": "Edifier integration, 2026-12-25",
+      "read": [
+        {
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/product_connect/command/CommandManager.java",
+          "what": "setInputSource (lines 313-316), querySpeakerVolume/setSpeakerVolume (lines 231-237) and queryHDAudioCodecMode (line 836) show the command numbers only."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/edifier",
+          "glob": "PROTOCOL\\.md$",
+          "pattern": "Input source, volume and the HD audio codec",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "edifier-bass-volume",
+      "brand": "edifier",
+      "models": [
+        "All Edifier earbud, headphone and neckband products"
+      ],
+      "status": "open",
+      "what": "bass_volume_query/_set (190/191) was not read: the write takes one int with no range given in the app's own command builder.",
+      "reported": "Edifier integration, 2026-12-25",
+      "read": [
+        {
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/product_connect/command/CommandManager.java",
+          "what": "setBassSoundLevel (lines 1188-1190) takes one int with no range check."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/edifier",
+          "glob": "PROTOCOL\\.md$",
+          "pattern": "Bass volume",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "edifier-power-on-volume",
+      "brand": "edifier",
+      "models": [
+        "All Edifier earbud, headphone and neckband products"
+      ],
+      "status": "open",
+      "what": "power_on_volume_memory_query/_set (27/28) was not read.",
+      "reported": "Edifier integration, 2026-12-25",
+      "read": [
+        {
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/product_connect/command/CommandManager.java",
+          "what": "getPowerOnVolMemory (line 1420) and setPowerOnVolMemory (lines 1428-1431) show the command numbers only."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/edifier",
+          "glob": "PROTOCOL\\.md$",
+          "pattern": "Power-on volume memory",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "edifier-lighting",
+      "brand": "edifier",
+      "models": [
+        "Edifier models with ambient or custom lighting"
+      ],
+      "status": "open",
+      "what": "Ambient/RGB lighting (ambient_light_query/_set 106/107, its timer 105/112, custom light effects 120-123) and the separate legacy LED pair (led_state_query/_set 247/248) were not read; only the plain on/off smart_light_state switch (132/133) is built.",
+      "reported": "Edifier integration, 2026-12-25",
+      "read": [
+        {
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/product_connect/command/CommandManager.java",
+          "what": "setAmbientLight and its NewX/PickUp variants (lines 681-726) take an RGB array, brightness and sometimes a speed byte this reading did not map per model."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/edifier",
+          "glob": "PROTOCOL\\.md$",
+          "pattern": "Ambient and status lighting",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "edifier-health-sensors",
+      "brand": "edifier",
+      "models": [
+        "Edifier models with sport or health sensors"
+      ],
+      "status": "open",
+      "what": "Heart rate (246/245, plus a warning threshold 60/61), blood oxygen (226/225), step count (244) and vital signs (ED 21-23) were not read.",
+      "reported": "Edifier integration, 2026-12-25",
+      "read": [
+        {
+          "path": "E:/Builds/research/edifier-2026-12-25/decrypt/devices_full.json",
+          "what": "isSupportSport/isSupportHealth/isSupportHeartRate/isSupportBloodOxygen flag which models carry these sensors, without their reply layout."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/edifier",
+          "glob": "PROTOCOL\\.md$",
+          "pattern": "Sport and health sensors",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "edifier-fm-radio",
+      "brand": "edifier",
+      "models": [
+        "Edifier models with FM radio"
+      ],
+      "status": "open",
+      "what": "fm_state_query, fm_control and the search cache/favourites (160-164) were not read.",
+      "reported": "Edifier integration, 2026-12-25",
+      "read": [
+        {
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/product_connect/command/CommandManager.java",
+          "what": "queryFmStatus/setFmStatus (lines 915 onward) show the command numbers only."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/edifier",
+          "glob": "PROTOCOL\\.md$",
+          "pattern": "FM radio",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "edifier-ai-assistant",
+      "brand": "edifier",
+      "models": [
+        "Edifier models with an AI assistant or intercom"
+      ],
+      "status": "open",
+      "what": "The AI assistant, intercom and chat features (phone_record_ai_intercom/ai_intercom 24/26, and the ED ai_agent_query/_set/ai_chat 13-15) were not read.",
+      "reported": "Edifier integration, 2026-12-25",
+      "read": [
+        {
+          "path": "E:/Builds/research/edifier-2026-12-25/decrypt/commands_resolved.json",
+          "what": "Lists the command numbers (PhoneRecordAiIntercom, AiIntercom, AiAgentQuery/Set, AiChat) with no reply layout read."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/edifier",
+          "glob": "PROTOCOL\\.md$",
+          "pattern": "AI assistant, intercom",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "edifier-meeting-recording",
+      "brand": "edifier",
+      "models": [
+        "Edifier models with meeting recording"
+      ],
+      "status": "open",
+      "what": "meeting_recording_control/_wakeup (117/118) was not read.",
+      "reported": "Edifier integration, 2026-12-25",
+      "read": [
+        {
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/product_connect/command/CommandManager.java",
+          "what": "The command numbers appear in CommandIndex.java; no builder for them was read in CommandManager.java's two files read in this pass."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/edifier",
+          "glob": "PROTOCOL\\.md$",
+          "pattern": "Meeting recording",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "edifier-firmware-update",
+      "brand": "edifier",
+      "models": [
+        "All Edifier earbud, headphone and neckband products"
+      ],
+      "status": "blocked",
+      "rule": "firmware",
+      "what": "The app has OTA download, staging and apply commands (mljOtaUpgrade, commonOtaUpdate, setOtaReady/setOtaStart and others); PairFree never sends firmware traffic.",
+      "reported": "Edifier integration, 2026-12-25",
+      "read": [
+        {
+          "path": "docs/edifier/PROTOCOL.md",
+          "what": "Never sent (section 6) excludes every command not in data/edifier/commands.json, which has no OTA command."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "data/edifier",
+          "glob": "commands\\.json$",
+          "pattern": "ota",
+          "expect": "none"
+        }
+      ]
+    },
+    {
+      "id": "edifier-other-features",
+      "brand": "edifier",
+      "models": [
+        "Edifier models with the relevant feature"
+      ],
+      "status": "open",
+      "what": "Multi-device pairing records, the charging case's own settings, TF-card playback, Dolby, bass output, equal loudness, the dot-matrix pixel screen, wallpaper, hot news, Wi-Fi provisioning and AirPlay naming, and the healthy-usage reminder each have their own command pair in the app but were not read for this pass.",
+      "reported": "Edifier integration, 2026-12-25",
+      "read": [
+        {
+          "path": "E:/Builds/research/edifier-2026-12-25/decrypt/commands_resolved.json",
+          "what": "Lists every resolved command number for these features, with no reply layout read for any of them."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/edifier",
+          "glob": "PROTOCOL\\.md$",
+          "pattern": "Multi-device pairing records",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "edifier-unresolved-command-ids",
+      "brand": "edifier",
+      "models": [
+        "Edifier models with the relevant feature"
+      ],
+      "status": "open",
+      "what": "Eight CommandIndex names (AppInfoActiveQuery, DeviceDataReport, NearbyWifiQuery, WifiProvisioning, AirPlayNameQuery, AirPlayNameSet, TwsSeriesSet, HostDataInteraction) had their numeric value rendered by jadx through an unrelated named constant from another class; their real wire numbers were not resolved, and PairFree sends none of them.",
+      "reported": "Edifier integration, 2026-12-25",
+      "read": [
+        {
+          "path": "E:/Builds/research/edifier-2026-12-25/decrypt/build_commands.py",
+          "what": "Flags these eight as unresolved after cross-referencing both copies of CommandIndex.java."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/edifier",
+          "glob": "PROTOCOL\\.md$",
+          "pattern": "CommandIndex.*names",
+          "expect": "some"
+        }
+      ]
     }
   ]
 }

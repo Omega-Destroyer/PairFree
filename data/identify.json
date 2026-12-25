@@ -95,7 +95,8 @@
     "LENOVO": ["Lenovo"],
     "SHOKZ": ["Shokz"],
     "PHILIPS": ["Philips"],
-    "UGREEN": ["UGREEN"]
+    "UGREEN": ["UGREEN"],
+    "EDIFIER": ["Edifier"]
   },
   "weak_brands": ["WALKERS"],
   "not_ours": [

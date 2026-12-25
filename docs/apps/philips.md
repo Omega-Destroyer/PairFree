@@ -191,6 +191,7 @@ PairFree controls earbuds of other brands too:
 - [Lenovo](https://omega-destroyer.github.io/PairFree/open-source-lenovo-app/)
 - [Shokz](https://omega-destroyer.github.io/PairFree/open-source-shokz-app/)
 - [UGREEN](https://omega-destroyer.github.io/PairFree/open-source-ugreen-app/)
+- [Edifier](https://omega-destroyer.github.io/PairFree/open-source-edifier-app/)
 
 ---
 

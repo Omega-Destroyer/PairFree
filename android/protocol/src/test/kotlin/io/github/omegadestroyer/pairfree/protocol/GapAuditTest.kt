@@ -63,6 +63,7 @@ class GapAuditTest {
         Brand("philips", "philips", listOf("PhilipsCommands"), "philips", listOf("Philips"), hexLiterals = true),
         // UGREEN's app has no SDK command table of its own id numbers (data/ugreen/commands.json), so an id is used when the hex literal of its byte value appears.
         Brand("ugreen", "ugreen", listOf("UgreenCommands"), "ugreen", listOf("Ugreen"), hexLiterals = true),
+        Brand("edifier", "edifier", listOf("EdifierCommands"), "edifier", listOf("Edifier")),
         Brand("huawei", "huawei", listOf("HuaweiCommand"), "huawei", listOf("Huawei")),
         // Jabra's settings are data (settings.json), every one drawn by the generic rows; the table's constants are its wire values.
         Brand("jabra", "jabra", listOf("JabraWire"), "jabra", listOf("Jabra")),

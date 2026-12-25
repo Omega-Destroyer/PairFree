@@ -565,6 +565,7 @@ object Brands {
             ShokzSpec,
             PhilipsSpec,
             UgreenSpec,
+            EdifierSpec,
         )
     }
 

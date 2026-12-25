@@ -334,5 +334,13 @@
     "page": "docs/devices/shokz.md",
     "slug": "shokz",
     "table": "gen_shokz_table"
+  },
+  "edifier": {
+    "maker": "EDIFIER",
+    "name": "Edifier",
+    "class": "Edifier",
+    "page": "docs/devices/edifier.md",
+    "slug": "edifier",
+    "table": "gen_edifier_table"
   }
 }

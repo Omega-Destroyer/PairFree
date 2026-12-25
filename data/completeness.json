@@ -8630,6 +8630,16 @@
       "reported": "research pull request #293"
     },
     {
+      "id": "kz-jieli-sysinfo-function-byte",
+      "brand": "kz",
+      "models": [
+        "All KZ products over JieLi"
+      ],
+      "status": "built",
+      "what": "The system info answer starts with the function byte (FF) before its attributes; KzJieLiTalk.onSysInfo read it as a length and found none, so the battery, volume, equalizer and noise mode in those answers were lost.",
+      "reported": "found while building GOBOULT, 2026-12-24"
+    },
+    {
       "id": "kz-hardware-confirmation",
       "brand": "kz",
       "models": [

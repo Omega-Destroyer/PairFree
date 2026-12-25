@@ -105,6 +105,43 @@ class BoatTest {
     }
 
     @Test
+    fun buttonChoicesFollowTheAppsListsPerProduct() {
+        assertEquals(listOf("assistant", "crest_ai"), BoatButtons.options("wuqi", "Nirvana Ion", "left", "long"))
+        // headphones have single and double press only
+        assertTrue(BoatButtons.options("wuqi", "Rockerz Trinity Grande", "left", "triple") == null)
+        assertEquals(listOf("quick_switch"), BoatButtons.options("bluetrum", "Rockerz 351 ANC", "left", "double"))
+        assertEquals(listOf("assistant", "disabled"), BoatButtons.options("bes", "Nirvana Space 2", "left", "long"))
+        assertTrue("noise" in BoatButtons.options("airoha", "Nirvana 525ANC", "left", "single")!!)
+        assertTrue("play_pause" !in BoatButtons.options("airoha", "Nirvana Lucid", "left", "single")!!)
+        // a product the app does not name gets the common list
+        assertTrue(BoatButtons.options("bes", null, "left", "single")!!.isNotEmpty())
+    }
+
+    @Test
+    fun caseFramesAdvertAndRows() {
+        // CRC-8/MAXIM's check value over "123456789"
+        assertEquals(0xA1.toByte(), BoatCaseTalk.crc("123456789".encodeToByteArray(), 9))
+        assertEquals("11:22:33:44:55:66", BoatCaseAdvert.earbuds(0x0642, hex("010000" + "BB8899EEFFCC" + "00")))
+        assertTrue(BoatCaseAdvert.earbuds(0x0643, hex("010000BB8899EEFFCC00")) == null)
+        val t = BoatCaseTalk()
+        for (m in t.start()) assertTrue(t.allowed(m))
+        assertTrue(t.groups.isEmpty())
+        val answer = BoatCaseTalk.frame(6, 0, 17, 1, 1)
+        answer[4] = 2
+        answer[answer.size - 1] = BoatCaseTalk.crc(answer, answer.size - 1)
+        t.feed(answer)
+        assertTrue(t.answering)
+        val unlock = t.change(SettingChange.Toggle(BoatCaseTalk.LOCK, false))!!
+        assertTrue(t.allowed(unlock.single()))
+        val colour = t.change(SettingChange.Choice("boat_case_colour_call", "orange"))!!
+        assertArrayEquals(BoatCaseTalk.frame(1, 3, 0xF4, 0x72, 0x16), colour.single())
+        val tap = t.change(SettingChange.Choice(BoatCaseTalk.SINGLE, "next"))!!
+        assertTrue(t.allowed(tap.single()))
+        // the case's factory reset is never let through
+        assertFalse(t.allowed(BoatCaseTalk.frame(7, 0, 0)))
+    }
+
+    @Test
     fun everyModelHasAFamilyAndOneName() {
         assertEquals(BoatModels.ALL.size, BoatModels.ALL.map { it.name.lowercase() }.toSet().size)
         for (m in BoatModels.ALL) assertTrue(m.transport in listOf("wuqi", "bes", "jieli", "airoha", "bluetrum"), m.name)

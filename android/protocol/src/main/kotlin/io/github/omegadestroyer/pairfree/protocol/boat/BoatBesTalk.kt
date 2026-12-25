@@ -60,6 +60,16 @@ public class BoatBesTalk(model: BoatModel?, random: Random = Random.Default) : B
     private val ivy = model?.name == "Nirvana Ivy Pro"
     private val zenith = model?.name == "Nirvana Zenith Pro"
 
+    /** The product's own model string (command `11`): the app offers other button choices to the Gemini firmwares of the Ivy Pro and Zenith Pro. */
+    public var productString: String? = null
+        private set
+
+    private val listName: String?
+        get() {
+            val gemini = ivy && productString.equals("IH6PRO GEMINI", ignoreCase = true) || zenith && productString.equals("NirvanaZPro Gemini", ignoreCase = true)
+            return if (gemini) "${model?.name} (Gemini)" else model?.name
+        }
+
     override val eqBandsHz: List<Int> = BoatEq.SEVEN_HZ
     private val presets: List<BoatEq.Indexed> = BoatEq.besPresets(model?.name)
     override val eqPresetNames: List<String> get() = presets.map { it.name }
@@ -68,7 +78,7 @@ public class BoatBesTalk(model: BoatModel?, random: Random = Random.Default) : B
 
     /** The reads that follow the handshake, only what the product's flags ask for. */
     private fun opening(): List<ByteArray> = buildList {
-        add(BoatBesFrame.of(FIRMWARE))
+        add(BoatBesFrame.of(MODEL_STRING))
         add(BoatBesFrame.of(CODEC, 1))
         add(BoatBesFrame.of(BATTERY, 1))
         if (!single) {
@@ -103,7 +113,7 @@ public class BoatBesTalk(model: BoatModel?, random: Random = Random.Default) : B
         if (!secured || p.size < 5 || p[0].toInt() != 0x08 || p[1].toInt() != 0x63 || u8(p, 2) != p.size - 4 || u8(p, 3) != 0) return false
         val a = (5 until p.size).map { u8(p, it) }
         return when (u8(p, 4)) {
-            FIRMWARE, BUTTON_MAP -> a.isEmpty()
+            MODEL_STRING, BUTTON_MAP -> a.isEmpty()
             BATTERY -> a.size == 1 && a[0] in 1..3
             CODEC -> a == listOf(1)
             ANC -> a == listOf(1) || a.size == 2 && a[0] == 2 && a[1] in listOf(1, 2, 3, 4, 5, 6, 7)
@@ -184,7 +194,7 @@ public class BoatBesTalk(model: BoatModel?, random: Random = Random.Default) : B
                     else -> false
                 }
             }
-            FIRMWARE -> takeFirmware(d)
+            MODEL_STRING -> takeModelString(d)
             CODEC -> d.size >= 2 && codec(u8(d, 1))
             ANC -> takeNoise(first)
             EQ -> takeEq(d)
@@ -213,12 +223,14 @@ public class BoatBesTalk(model: BoatModel?, random: Random = Random.Default) : B
     }
 
     /** A two-byte length and the text. */
-    private fun takeFirmware(d: ByteArray): Boolean {
+    private fun takeModelString(d: ByteArray): Boolean {
         if (d.size < 3) return false
         val n = u8(d, 0) or (u8(d, 1) shl 8)
         if (n < 1 || 2 + n > d.size) return false
         val text = d.copyOfRange(2, 2 + n).decodeToString().trim { it <= ' ' || it == '\u0000' }
-        return text.isNotEmpty() && text.all { it in ' '..'~' } && firmware(text)
+        if (text.isEmpty() || !text.all { it in ' '..'~' }) return false
+        productString = text
+        return false
     }
 
     private fun takeNoise(byte: Int): Boolean {
@@ -228,7 +240,7 @@ public class BoatBesTalk(model: BoatModel?, random: Random = Random.Default) : B
             else -> "off"
         }
         var changed = noise(name)
-        if (ivy && byte in 5..7) changed = choice(BoatRowsKeys.ANC_STRENGTH, STRENGTHS[byte - 5], STRENGTHS) || changed
+        if ((ivy || zenith) && byte in 5..7) changed = choice(BoatRowsKeys.ANC_STRENGTH, STRENGTHS[byte - 5], STRENGTHS) || changed
         return changed
     }
 
@@ -263,7 +275,8 @@ public class BoatBesTalk(model: BoatModel?, random: Random = Random.Default) : B
             val press = SLOT_PRESSES[(slot - 1) / 2]
             val side = BoatRowsKeys.SIDES[(slot - 1) % 2]
             val name = if (code == disabled) "disabled" else functions.entries.firstOrNull { it.value == code }?.key ?: continue
-            changed = choice(BoatRowsKeys.key(side, press), name, options()) || changed
+            val options = buttonOptions("bes", side, press, listName) ?: continue
+            changed = choice(BoatRowsKeys.key(side, press), name, options) || changed
         }
         return changed
     }
@@ -276,17 +289,6 @@ public class BoatBesTalk(model: BoatModel?, random: Random = Random.Default) : B
             "previous" to 1, "next" to 2, "noise" to 3, "call_back" to 4, "volume_up" to 5, "volume_down" to 6, "play" to 7, "stop" to 8, "assistant" to 9, "play_pause" to 10,
             "game_mode" to 11, "dolby" to 12, "crest_ai" to 16, "disabled" to disabled,
         )
-
-    /** The functions the app offers: the noise, Dolby and Crest AI ones only where the product has them. */
-    private fun options(): List<String> = functions.keys.filter { f ->
-        when (f) {
-            "noise" -> has("anc")
-            "dolby" -> has("dolby") || has("spatial")
-            "crest_ai" -> has("ai")
-            "call_back", "play", "stop" -> false
-            else -> true
-        }
-    }
 
     override fun noiseFrames(name: String): List<ByteArray>? {
         val mode = when (name) { "anc" -> 1; "transparency" -> 2; "off" -> if (zenith) 3 else 4; else -> return null }
@@ -355,7 +357,7 @@ public class BoatBesTalk(model: BoatModel?, random: Random = Random.Default) : B
         const val BATTERY = 0x04
         const val IN_EAR = 0x07
         const val BUTTON_MAP = 0x10
-        const val FIRMWARE = 0x11
+        const val MODEL_STRING = 0x11
         const val ANC = 0x12
         const val EQ = 0x13
         const val DOLBY = 0x14

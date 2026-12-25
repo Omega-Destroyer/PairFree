@@ -1,0 +1,5336 @@
+{
+ "_about": "The choices boAt Hearables 1.8.4 lists for each button, per product (keys are side_press; '*' is a product the app's code does not name). BES: m70.f(), evaluated from the app's instructions for every name; Bluetrum: BluetrumKeyMapper.loadAllDefaultFunctions(), likewise; WuQi: xad.e4() and g4(); Airoha: bad.L3(). tools/gen_boat_buttons.py makes the Kotlin.",
+ "bluetrum_recall_is_spatial": [
+  "Airdopes Plus 221",
+  "Airdopes Plus 222",
+  "Airdopes Plus 223",
+  "Airdopes Plus 224",
+  "Airdopes Plus Aura",
+  "Airdopes Plus Neo",
+  "Airdopes Plus Wave",
+  "Airdopes Plus 421 ANC",
+  "Airdopes Plus 422 ANC",
+  "Airdopes Plus Spark ANC",
+  "Rockerz 351 ANC",
+  "Airdopes 423 ANC"
+ ],
+ "bes": {
+  "Nirvana Ivy": {
+   "left_single": [
+    "previous",
+    "next",
+    "noise",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "dolby"
+   ],
+   "right_single": [
+    "previous",
+    "next",
+    "noise",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "dolby"
+   ],
+   "left_double": [
+    "previous",
+    "next",
+    "noise",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "dolby"
+   ],
+   "right_double": [
+    "previous",
+    "next",
+    "noise",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "dolby"
+   ],
+   "left_triple": [
+    "previous",
+    "next",
+    "noise",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "dolby"
+   ],
+   "right_triple": [
+    "previous",
+    "next",
+    "noise",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "dolby"
+   ],
+   "left_long": [
+    "previous",
+    "next",
+    "noise",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "dolby"
+   ],
+   "right_long": [
+    "previous",
+    "next",
+    "noise",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "dolby"
+   ],
+   "left_down": [
+    "previous",
+    "next",
+    "noise",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "dolby"
+   ],
+   "right_down": [
+    "previous",
+    "next",
+    "noise",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "dolby"
+   ],
+   "left_up": [
+    "previous",
+    "next",
+    "noise",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "dolby"
+   ],
+   "right_up": [
+    "previous",
+    "next",
+    "noise",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "dolby"
+   ]
+  },
+  "Nirvana Ivy Pro": {
+   "left_single": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "disabled"
+   ],
+   "right_single": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "disabled"
+   ],
+   "left_double": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "disabled"
+   ],
+   "right_double": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "disabled"
+   ],
+   "left_triple": [
+    "previous",
+    "next",
+    "noise",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "dolby"
+   ],
+   "right_triple": [
+    "previous",
+    "next",
+    "noise",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "dolby"
+   ],
+   "left_long": [
+    "previous",
+    "next",
+    "noise",
+    "assistant",
+    "play_pause",
+    "dolby",
+    "disabled"
+   ],
+   "right_long": [
+    "previous",
+    "next",
+    "noise",
+    "assistant",
+    "play_pause",
+    "dolby",
+    "disabled"
+   ],
+   "left_down": [
+    "previous",
+    "next",
+    "noise",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "dolby"
+   ],
+   "right_down": [
+    "previous",
+    "next",
+    "noise",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "dolby"
+   ],
+   "left_up": [
+    "previous",
+    "next",
+    "noise",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "dolby"
+   ],
+   "right_up": [
+    "previous",
+    "next",
+    "noise",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "dolby"
+   ]
+  },
+  "Nirvana Zenith Pro": {
+   "left_single": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "right_single": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "left_double": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "right_double": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "left_triple": [
+    "previous",
+    "next",
+    "noise",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "dolby"
+   ],
+   "right_triple": [
+    "previous",
+    "next",
+    "noise",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "dolby"
+   ],
+   "left_long": [
+    "previous",
+    "next",
+    "noise",
+    "assistant",
+    "play_pause",
+    "dolby"
+   ],
+   "right_long": [
+    "previous",
+    "next",
+    "noise",
+    "assistant",
+    "play_pause",
+    "dolby"
+   ],
+   "left_down": [
+    "previous",
+    "next",
+    "noise",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "dolby"
+   ],
+   "right_down": [
+    "previous",
+    "next",
+    "noise",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "dolby"
+   ],
+   "left_up": [
+    "previous",
+    "next",
+    "noise",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "dolby"
+   ],
+   "right_up": [
+    "previous",
+    "next",
+    "noise",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "dolby"
+   ]
+  },
+  "Nirvana X TWS": {
+   "left_single": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "right_single": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "left_double": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "right_double": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "left_triple": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "right_triple": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "left_long": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "right_long": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "left_down": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "right_down": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "left_up": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "right_up": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ]
+  },
+  "Nirvana Space 2": {
+   "left_single": [
+    "previous",
+    "next",
+    "volume_down",
+    "play_pause",
+    "game_mode",
+    "disabled"
+   ],
+   "right_single": [
+    "previous",
+    "next",
+    "volume_down",
+    "play_pause",
+    "game_mode",
+    "disabled"
+   ],
+   "left_double": [
+    "previous",
+    "next",
+    "noise",
+    "volume_up",
+    "play_pause",
+    "game_mode",
+    "dolby",
+    "disabled"
+   ],
+   "right_double": [
+    "previous",
+    "next",
+    "noise",
+    "volume_up",
+    "play_pause",
+    "game_mode",
+    "dolby",
+    "disabled"
+   ],
+   "left_triple": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "right_triple": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "left_long": [
+    "assistant",
+    "disabled"
+   ],
+   "right_long": [
+    "assistant",
+    "disabled"
+   ],
+   "left_down": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "right_down": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "left_up": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "right_up": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ]
+  },
+  "Airdopes Ultra Pro": {
+   "left_single": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "right_single": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "left_double": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "right_double": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "left_triple": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "right_triple": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "left_long": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "right_long": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "left_down": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "right_down": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "left_up": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "right_up": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ]
+  },
+  "Airdopes 800": {
+   "left_single": [
+    "previous",
+    "next",
+    "volume_down",
+    "play_pause",
+    "game_mode",
+    "dolby",
+    "disabled"
+   ],
+   "right_single": [
+    "previous",
+    "next",
+    "volume_down",
+    "play_pause",
+    "game_mode",
+    "dolby",
+    "disabled"
+   ],
+   "left_double": [
+    "previous",
+    "next",
+    "noise",
+    "volume_up",
+    "play_pause",
+    "game_mode",
+    "dolby",
+    "disabled"
+   ],
+   "right_double": [
+    "previous",
+    "next",
+    "noise",
+    "volume_up",
+    "play_pause",
+    "game_mode",
+    "dolby",
+    "disabled"
+   ],
+   "left_triple": [
+    "assistant",
+    "disabled",
+    "crest_ai"
+   ],
+   "right_triple": [
+    "assistant",
+    "disabled",
+    "crest_ai"
+   ],
+   "left_long": [
+    "assistant",
+    "disabled",
+    "crest_ai"
+   ],
+   "right_long": [
+    "assistant",
+    "disabled",
+    "crest_ai"
+   ],
+   "left_down": [
+    "assistant",
+    "disabled",
+    "crest_ai"
+   ],
+   "right_down": [
+    "assistant",
+    "disabled",
+    "crest_ai"
+   ],
+   "left_up": [
+    "assistant",
+    "disabled",
+    "crest_ai"
+   ],
+   "right_up": [
+    "assistant",
+    "disabled",
+    "crest_ai"
+   ]
+  },
+  "Airdopes 300": {
+   "left_single": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "right_single": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "left_double": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "right_double": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "left_triple": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "right_triple": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "left_long": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "right_long": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "left_down": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "right_down": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "left_up": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "right_up": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ]
+  },
+  "Airdopes Prime 300": {
+   "left_single": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "play_pause",
+    "game_mode",
+    "dolby",
+    "disabled"
+   ],
+   "right_single": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "play_pause",
+    "game_mode",
+    "dolby",
+    "disabled"
+   ],
+   "left_double": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "play_pause",
+    "game_mode",
+    "dolby",
+    "disabled"
+   ],
+   "right_double": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "play_pause",
+    "game_mode",
+    "dolby",
+    "disabled"
+   ],
+   "left_triple": [
+    "previous"
+   ],
+   "right_triple": [
+    "next"
+   ],
+   "left_long": [
+    "assistant",
+    "disabled"
+   ],
+   "right_long": [
+    "assistant",
+    "disabled"
+   ],
+   "left_down": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "dolby",
+    "crest_ai"
+   ],
+   "right_down": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "dolby",
+    "crest_ai"
+   ],
+   "left_up": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "dolby",
+    "crest_ai"
+   ],
+   "right_up": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "dolby",
+    "crest_ai"
+   ]
+  },
+  "Airdopes Prime 412": {
+   "left_single": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "right_single": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "left_double": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "right_double": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "left_triple": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "right_triple": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "left_long": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "right_long": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "left_down": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "right_down": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "left_up": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "right_up": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ]
+  },
+  "Airdopes Prime 413": {
+   "left_single": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "disabled"
+   ],
+   "right_single": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "disabled"
+   ],
+   "left_double": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "disabled"
+   ],
+   "right_double": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "disabled"
+   ],
+   "left_triple": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "right_triple": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "left_long": [
+    "assistant",
+    "game_mode",
+    "disabled"
+   ],
+   "right_long": [
+    "assistant",
+    "game_mode",
+    "disabled"
+   ],
+   "left_down": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "right_down": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "left_up": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "right_up": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ]
+  },
+  "Airdopes Prime 511": {
+   "left_single": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "disabled"
+   ],
+   "right_single": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "disabled"
+   ],
+   "left_double": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "disabled"
+   ],
+   "right_double": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "disabled"
+   ],
+   "left_triple": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "right_triple": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "left_long": [
+    "assistant",
+    "game_mode",
+    "disabled"
+   ],
+   "right_long": [
+    "assistant",
+    "game_mode",
+    "disabled"
+   ],
+   "left_down": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "disabled"
+   ],
+   "right_down": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "disabled"
+   ],
+   "left_up": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "disabled"
+   ],
+   "right_up": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "disabled"
+   ]
+  },
+  "Airdopes Prime 512": {
+   "left_single": [
+    "previous",
+    "next",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "disabled"
+   ],
+   "right_single": [
+    "previous",
+    "next",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "disabled"
+   ],
+   "left_double": [
+    "previous",
+    "next",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "disabled"
+   ],
+   "right_double": [
+    "previous",
+    "next",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "disabled"
+   ],
+   "left_triple": [
+    "previous",
+    "next",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "disabled"
+   ],
+   "right_triple": [
+    "previous",
+    "next",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "disabled"
+   ],
+   "left_long": [
+    "previous",
+    "next",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "disabled"
+   ],
+   "right_long": [
+    "previous",
+    "next",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "disabled"
+   ],
+   "left_down": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "disabled"
+   ],
+   "right_down": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "disabled"
+   ],
+   "left_up": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "disabled"
+   ],
+   "right_up": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "disabled"
+   ]
+  },
+  "Airdopes Prime 701 ANC": {
+   "left_single": [
+    "previous",
+    "next",
+    "volume_down",
+    "play_pause",
+    "game_mode",
+    "disabled"
+   ],
+   "right_single": [
+    "previous",
+    "next",
+    "volume_down",
+    "play_pause",
+    "game_mode",
+    "disabled"
+   ],
+   "left_double": [
+    "previous",
+    "next",
+    "noise",
+    "volume_up",
+    "play_pause",
+    "game_mode",
+    "dolby",
+    "disabled"
+   ],
+   "right_double": [
+    "previous",
+    "next",
+    "noise",
+    "volume_up",
+    "play_pause",
+    "game_mode",
+    "dolby",
+    "disabled"
+   ],
+   "left_triple": [
+    "assistant",
+    "disabled",
+    "crest_ai"
+   ],
+   "right_triple": [
+    "assistant",
+    "disabled",
+    "crest_ai"
+   ],
+   "left_long": [
+    "assistant",
+    "disabled",
+    "crest_ai"
+   ],
+   "right_long": [
+    "assistant",
+    "disabled",
+    "crest_ai"
+   ],
+   "left_down": [
+    "assistant",
+    "disabled",
+    "crest_ai"
+   ],
+   "right_down": [
+    "assistant",
+    "disabled",
+    "crest_ai"
+   ],
+   "left_up": [
+    "assistant",
+    "disabled",
+    "crest_ai"
+   ],
+   "right_up": [
+    "assistant",
+    "disabled",
+    "crest_ai"
+   ]
+  },
+  "Airdopes Prime 800D": {
+   "left_single": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "play_pause",
+    "game_mode",
+    "dolby",
+    "disabled"
+   ],
+   "right_single": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "play_pause",
+    "game_mode",
+    "dolby",
+    "disabled"
+   ],
+   "left_double": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "play_pause",
+    "game_mode",
+    "dolby",
+    "disabled"
+   ],
+   "right_double": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "play_pause",
+    "game_mode",
+    "dolby",
+    "disabled"
+   ],
+   "left_triple": [
+    "previous"
+   ],
+   "right_triple": [
+    "next"
+   ],
+   "left_long": [
+    "assistant",
+    "disabled"
+   ],
+   "right_long": [
+    "assistant",
+    "disabled"
+   ],
+   "left_down": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "dolby",
+    "crest_ai"
+   ],
+   "right_down": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "dolby",
+    "crest_ai"
+   ],
+   "left_up": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "dolby",
+    "crest_ai"
+   ],
+   "right_up": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "dolby",
+    "crest_ai"
+   ]
+  },
+  "Airdopes Prime Raga": {
+   "left_single": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "play_pause",
+    "game_mode",
+    "dolby",
+    "disabled"
+   ],
+   "right_single": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "play_pause",
+    "game_mode",
+    "dolby",
+    "disabled"
+   ],
+   "left_double": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "play_pause",
+    "game_mode",
+    "dolby",
+    "disabled"
+   ],
+   "right_double": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "play_pause",
+    "game_mode",
+    "dolby",
+    "disabled"
+   ],
+   "left_triple": [
+    "previous"
+   ],
+   "right_triple": [
+    "next"
+   ],
+   "left_long": [
+    "assistant",
+    "disabled"
+   ],
+   "right_long": [
+    "assistant",
+    "disabled"
+   ],
+   "left_down": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "dolby",
+    "crest_ai"
+   ],
+   "right_down": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "dolby",
+    "crest_ai"
+   ],
+   "left_up": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "dolby",
+    "crest_ai"
+   ],
+   "right_up": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "dolby",
+    "crest_ai"
+   ]
+  },
+  "Airdopes Prime Supreme": {
+   "left_single": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "play_pause",
+    "game_mode",
+    "dolby",
+    "disabled"
+   ],
+   "right_single": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "play_pause",
+    "game_mode",
+    "dolby",
+    "disabled"
+   ],
+   "left_double": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "play_pause",
+    "game_mode",
+    "dolby",
+    "disabled"
+   ],
+   "right_double": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "play_pause",
+    "game_mode",
+    "dolby",
+    "disabled"
+   ],
+   "left_triple": [
+    "previous"
+   ],
+   "right_triple": [
+    "next"
+   ],
+   "left_long": [
+    "assistant",
+    "disabled"
+   ],
+   "right_long": [
+    "assistant",
+    "disabled"
+   ],
+   "left_down": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "dolby",
+    "crest_ai"
+   ],
+   "right_down": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "dolby",
+    "crest_ai"
+   ],
+   "left_up": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "dolby",
+    "crest_ai"
+   ],
+   "right_up": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "dolby",
+    "crest_ai"
+   ]
+  },
+  "Rockerz Prime 415": {
+   "left_single": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "right_single": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "left_double": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "right_double": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "left_triple": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "right_triple": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "left_long": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "right_long": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "left_down": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "right_down": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "left_up": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "right_up": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ]
+  },
+  "Rockerz 210 ANC": {
+   "left_single": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "right_single": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "left_double": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "right_double": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "left_triple": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "right_triple": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "left_long": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "right_long": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "left_down": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "right_down": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "left_up": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "right_up": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ]
+  },
+  "Rockerz 650 Pro": {
+   "left_single": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "dolby"
+   ],
+   "right_single": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "dolby"
+   ],
+   "left_double": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "dolby"
+   ],
+   "right_double": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "dolby"
+   ],
+   "left_triple": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "dolby"
+   ],
+   "right_triple": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "dolby"
+   ],
+   "left_long": [
+    "assistant",
+    "disabled",
+    "crest_ai"
+   ],
+   "right_long": [
+    "assistant",
+    "disabled",
+    "crest_ai"
+   ],
+   "left_down": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "dolby"
+   ],
+   "right_down": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "dolby"
+   ],
+   "left_up": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "dolby"
+   ],
+   "right_up": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "dolby"
+   ]
+  },
+  "*": {
+   "left_single": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "right_single": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "left_double": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "right_double": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "left_triple": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "right_triple": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "left_long": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "right_long": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "left_down": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "right_down": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "left_up": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "right_up": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ]
+  },
+  "Nirvana Ivy Pro (Gemini)": {
+   "left_single": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "disabled"
+   ],
+   "right_single": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "disabled"
+   ],
+   "left_double": [
+    "noise",
+    "play_pause",
+    "dolby",
+    "disabled"
+   ],
+   "right_double": [
+    "noise",
+    "play_pause",
+    "dolby",
+    "disabled"
+   ],
+   "left_triple": [
+    "previous",
+    "next",
+    "noise",
+    "play_pause",
+    "dolby",
+    "disabled"
+   ],
+   "right_triple": [
+    "previous",
+    "next",
+    "noise",
+    "play_pause",
+    "dolby",
+    "disabled"
+   ],
+   "left_long": [
+    "previous",
+    "next",
+    "noise",
+    "assistant",
+    "play_pause",
+    "dolby",
+    "disabled"
+   ],
+   "right_long": [
+    "previous",
+    "next",
+    "noise",
+    "assistant",
+    "play_pause",
+    "dolby",
+    "disabled"
+   ],
+   "left_down": [
+    "previous",
+    "next",
+    "noise",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "dolby"
+   ],
+   "right_down": [
+    "previous",
+    "next",
+    "noise",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "dolby"
+   ],
+   "left_up": [
+    "previous",
+    "next",
+    "noise",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "dolby"
+   ],
+   "right_up": [
+    "previous",
+    "next",
+    "noise",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "dolby"
+   ]
+  },
+  "Nirvana Zenith Pro (Gemini)": {
+   "left_single": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "right_single": [
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode"
+   ],
+   "left_double": [
+    "noise",
+    "play_pause",
+    "dolby",
+    "disabled"
+   ],
+   "right_double": [
+    "noise",
+    "play_pause",
+    "dolby",
+    "disabled"
+   ],
+   "left_triple": [
+    "previous",
+    "next",
+    "noise",
+    "play_pause",
+    "dolby",
+    "disabled"
+   ],
+   "right_triple": [
+    "previous",
+    "next",
+    "noise",
+    "play_pause",
+    "dolby",
+    "disabled"
+   ],
+   "left_long": [
+    "previous",
+    "next",
+    "noise",
+    "assistant",
+    "play_pause",
+    "dolby"
+   ],
+   "right_long": [
+    "previous",
+    "next",
+    "noise",
+    "assistant",
+    "play_pause",
+    "dolby"
+   ],
+   "left_down": [
+    "previous",
+    "next",
+    "noise",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "dolby"
+   ],
+   "right_down": [
+    "previous",
+    "next",
+    "noise",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "dolby"
+   ],
+   "left_up": [
+    "previous",
+    "next",
+    "noise",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "dolby"
+   ],
+   "right_up": [
+    "previous",
+    "next",
+    "noise",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "play_pause",
+    "game_mode",
+    "dolby"
+   ]
+  }
+ },
+ "bluetrum": {
+  "Nirvana Crown": {
+   "left_single": [
+    "play_pause",
+    "previous",
+    "next",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "right_single": [
+    "play_pause",
+    "previous",
+    "next",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "left_double": [
+    "play_pause",
+    "previous",
+    "next",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "right_double": [
+    "play_pause",
+    "previous",
+    "next",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "left_triple": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "noise",
+    "spatial",
+    "disabled"
+   ],
+   "right_triple": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "noise",
+    "spatial",
+    "disabled"
+   ],
+   "left_long": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "noise",
+    "spatial",
+    "disabled"
+   ],
+   "right_long": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "noise",
+    "spatial",
+    "disabled"
+   ]
+  },
+  "Nirvana Eutopia": {
+   "left_single": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "spatial",
+    "disabled"
+   ],
+   "right_single": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "spatial",
+    "disabled"
+   ],
+   "left_double": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "spatial",
+    "disabled"
+   ],
+   "right_double": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "spatial",
+    "disabled"
+   ],
+   "left_triple": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "spatial",
+    "disabled"
+   ],
+   "right_triple": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "spatial",
+    "disabled"
+   ],
+   "left_long": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "spatial",
+    "disabled"
+   ],
+   "right_long": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "spatial",
+    "disabled"
+   ]
+  },
+  "Nirvana Eutopia 2 ANC": {
+   "left_single": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down"
+   ],
+   "right_single": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down"
+   ],
+   "left_double": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode"
+   ],
+   "right_double": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode"
+   ],
+   "left_triple": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "noise",
+    "spatial",
+    "disabled"
+   ],
+   "right_triple": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "noise",
+    "spatial",
+    "disabled"
+   ],
+   "left_long": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "noise",
+    "spatial",
+    "disabled"
+   ],
+   "right_long": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "noise",
+    "spatial",
+    "disabled"
+   ]
+  },
+  "Airdopes 341ANC": {
+   "left_single": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "noise",
+    "disabled"
+   ],
+   "right_single": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "noise",
+    "disabled"
+   ],
+   "left_double": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "noise",
+    "disabled"
+   ],
+   "right_double": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "noise",
+    "disabled"
+   ],
+   "left_triple": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "noise",
+    "disabled"
+   ],
+   "right_triple": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "noise",
+    "disabled"
+   ],
+   "left_long": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "noise",
+    "disabled"
+   ],
+   "right_long": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "noise",
+    "disabled"
+   ]
+  },
+  "Airdopes 393ANC": {
+   "left_single": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "noise",
+    "disabled"
+   ],
+   "right_single": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "noise",
+    "disabled"
+   ],
+   "left_double": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "noise",
+    "disabled"
+   ],
+   "right_double": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "noise",
+    "disabled"
+   ],
+   "left_triple": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "noise",
+    "disabled"
+   ],
+   "right_triple": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "noise",
+    "disabled"
+   ],
+   "left_long": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "noise",
+    "disabled"
+   ],
+   "right_long": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "noise",
+    "disabled"
+   ]
+  },
+  "Airdopes 423 ANC": {
+   "left_single": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "spatial",
+    "disabled"
+   ],
+   "right_single": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "spatial",
+    "disabled"
+   ],
+   "left_double": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "spatial",
+    "disabled"
+   ],
+   "right_double": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "spatial",
+    "disabled"
+   ],
+   "left_triple": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "spatial",
+    "disabled"
+   ],
+   "right_triple": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "spatial",
+    "disabled"
+   ],
+   "left_long": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "spatial",
+    "disabled"
+   ],
+   "right_long": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "spatial",
+    "disabled"
+   ]
+  },
+  "Airdopes 441": {
+   "left_single": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "spatial",
+    "disabled"
+   ],
+   "right_single": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "spatial",
+    "disabled"
+   ],
+   "left_double": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "spatial",
+    "disabled"
+   ],
+   "right_double": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "spatial",
+    "disabled"
+   ],
+   "left_triple": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "spatial",
+    "disabled"
+   ],
+   "right_triple": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "spatial",
+    "disabled"
+   ],
+   "left_long": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "spatial",
+    "disabled"
+   ],
+   "right_long": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "spatial",
+    "disabled"
+   ]
+  },
+  "Airdopes Clip": {
+   "left_single": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "disabled"
+   ],
+   "right_single": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "disabled"
+   ],
+   "left_double": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "disabled"
+   ],
+   "right_double": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "disabled"
+   ],
+   "left_triple": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "right_triple": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "left_long": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "dual_eq",
+    "disabled"
+   ],
+   "right_long": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ]
+  },
+  "Airdopes Plus 221": {
+   "left_single": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "right_single": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "left_double": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "right_double": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "left_triple": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "right_triple": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "left_long": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "spatial",
+    "disabled"
+   ],
+   "right_long": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "spatial",
+    "disabled"
+   ]
+  },
+  "Airdopes Plus 222": {
+   "left_single": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "right_single": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "left_double": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "right_double": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "left_triple": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "right_triple": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "left_long": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "spatial",
+    "disabled"
+   ],
+   "right_long": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "spatial",
+    "disabled"
+   ]
+  },
+  "Airdopes Plus 223": {
+   "left_single": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "right_single": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "left_double": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "right_double": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "left_triple": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "right_triple": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "left_long": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "spatial",
+    "disabled"
+   ],
+   "right_long": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "spatial",
+    "disabled"
+   ]
+  },
+  "Airdopes Plus 224": {
+   "left_single": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "right_single": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "left_double": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "right_double": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "left_triple": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "right_triple": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "left_long": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "spatial",
+    "disabled"
+   ],
+   "right_long": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "spatial",
+    "disabled"
+   ]
+  },
+  "Airdopes Plus 421 ANC": {
+   "left_single": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "disabled"
+   ],
+   "right_single": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "disabled"
+   ],
+   "left_double": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "disabled"
+   ],
+   "right_double": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "disabled"
+   ],
+   "left_triple": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "right_triple": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "left_long": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "noise",
+    "disabled"
+   ],
+   "right_long": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "spatial",
+    "disabled"
+   ]
+  },
+  "Airdopes Plus 422 ANC": {
+   "left_single": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "disabled"
+   ],
+   "right_single": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "disabled"
+   ],
+   "left_double": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "disabled"
+   ],
+   "right_double": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "disabled"
+   ],
+   "left_triple": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "right_triple": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "left_long": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "noise",
+    "disabled"
+   ],
+   "right_long": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "spatial",
+    "disabled"
+   ]
+  },
+  "Airdopes Plus Aura": {
+   "left_single": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "right_single": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "left_double": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "right_double": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "left_triple": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "right_triple": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "left_long": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "spatial",
+    "disabled"
+   ],
+   "right_long": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "spatial",
+    "disabled"
+   ]
+  },
+  "Airdopes Plus Neo": {
+   "left_single": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "right_single": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "left_double": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "right_double": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "left_triple": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "right_triple": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "left_long": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "spatial",
+    "disabled"
+   ],
+   "right_long": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "spatial",
+    "disabled"
+   ]
+  },
+  "Airdopes Plus Wave": {
+   "left_single": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "right_single": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "left_double": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "right_double": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "left_triple": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "right_triple": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "left_long": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "spatial",
+    "disabled"
+   ],
+   "right_long": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "spatial",
+    "disabled"
+   ]
+  },
+  "Airdopes Plus Spark ANC": {
+   "left_single": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "disabled"
+   ],
+   "right_single": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "disabled"
+   ],
+   "left_double": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "disabled"
+   ],
+   "right_double": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "disabled"
+   ],
+   "left_triple": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "right_triple": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "left_long": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "noise",
+    "disabled"
+   ],
+   "right_long": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "spatial",
+    "disabled"
+   ]
+  },
+  "Airdopes Prime 513 ANC": {
+   "left_single": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "right_single": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "left_double": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "right_double": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "left_triple": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "noise",
+    "spatial",
+    "disabled"
+   ],
+   "right_triple": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "noise",
+    "spatial",
+    "disabled"
+   ],
+   "left_long": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "noise",
+    "spatial",
+    "disabled"
+   ],
+   "right_long": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "noise",
+    "spatial",
+    "disabled"
+   ]
+  },
+  "Airdopes Prime 700 ANC": {
+   "left_single": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "right_single": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "left_double": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "right_double": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "left_triple": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "noise",
+    "spatial",
+    "disabled"
+   ],
+   "right_triple": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "noise",
+    "spatial",
+    "disabled"
+   ],
+   "left_long": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "noise",
+    "spatial",
+    "disabled"
+   ],
+   "right_long": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "noise",
+    "spatial",
+    "disabled"
+   ]
+  },
+  "Airdopes Prime 702 ANC": {
+   "left_single": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "right_single": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "left_double": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "right_double": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "disabled"
+   ],
+   "left_triple": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "noise",
+    "spatial",
+    "disabled"
+   ],
+   "right_triple": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "noise",
+    "spatial",
+    "disabled"
+   ],
+   "left_long": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "noise",
+    "spatial",
+    "disabled"
+   ],
+   "right_long": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "noise",
+    "spatial",
+    "disabled"
+   ]
+  },
+  "Rockerz 351 ANC": {
+   "left_single": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "disabled"
+   ],
+   "right_single": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "disabled"
+   ],
+   "left_double": [
+    "quick_switch"
+   ],
+   "right_double": [
+    "quick_switch"
+   ],
+   "left_triple": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "disabled"
+   ],
+   "right_triple": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "assistant",
+    "disabled"
+   ],
+   "left_long": [
+    "game_mode"
+   ],
+   "right_long": [
+    "game_mode"
+   ]
+  },
+  "Rockerz Plus 450 ANC": {
+   "left_single": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down"
+   ],
+   "right_single": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down"
+   ],
+   "left_double": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode"
+   ],
+   "right_double": [
+    "play_pause",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode"
+   ],
+   "left_triple": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "noise",
+    "spatial",
+    "disabled"
+   ],
+   "right_triple": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "noise",
+    "spatial",
+    "disabled"
+   ],
+   "left_long": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "noise",
+    "spatial",
+    "disabled"
+   ],
+   "right_long": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "noise",
+    "spatial",
+    "disabled"
+   ]
+  },
+  "*": {
+   "left_single": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "spatial",
+    "disabled"
+   ],
+   "right_single": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "spatial",
+    "disabled"
+   ],
+   "left_double": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "spatial",
+    "disabled"
+   ],
+   "right_double": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "spatial",
+    "disabled"
+   ],
+   "left_triple": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "spatial",
+    "disabled"
+   ],
+   "right_triple": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "spatial",
+    "disabled"
+   ],
+   "left_long": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "spatial",
+    "disabled"
+   ],
+   "right_long": [
+    "play_pause",
+    "recall",
+    "previous",
+    "next",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "assistant",
+    "spatial",
+    "disabled"
+   ]
+  }
+ },
+ "wuqi": {
+  "Rockerz Trinity Gen 2": {
+   "left_single": [
+    "volume_up",
+    "volume_down",
+    "previous",
+    "next",
+    "play_pause",
+    "game_mode",
+    "assistant"
+   ],
+   "left_double": [
+    "volume_up",
+    "volume_down",
+    "previous",
+    "next",
+    "play_pause",
+    "dual_eq",
+    "game_mode",
+    "assistant"
+   ],
+   "right_single": [
+    "volume_up",
+    "volume_down",
+    "previous",
+    "next",
+    "play_pause",
+    "game_mode",
+    "assistant"
+   ],
+   "right_double": [
+    "volume_up",
+    "volume_down",
+    "previous",
+    "next",
+    "play_pause",
+    "dual_eq",
+    "game_mode",
+    "assistant"
+   ]
+  },
+  "Rockerz Trinity Grande": {
+   "left_single": [
+    "volume_up",
+    "volume_down",
+    "previous",
+    "next",
+    "play_pause",
+    "game_mode",
+    "assistant"
+   ],
+   "left_double": [
+    "volume_up",
+    "volume_down",
+    "previous",
+    "next",
+    "play_pause",
+    "dual_eq",
+    "game_mode",
+    "assistant"
+   ],
+   "right_single": [
+    "volume_up",
+    "volume_down",
+    "previous",
+    "next",
+    "play_pause",
+    "game_mode",
+    "assistant"
+   ],
+   "right_double": [
+    "volume_up",
+    "volume_down",
+    "previous",
+    "next",
+    "play_pause",
+    "dual_eq",
+    "game_mode",
+    "assistant"
+   ]
+  },
+  "Rockerz 150 Pro": {
+   "left_single": [
+    "volume_up",
+    "volume_down",
+    "previous",
+    "next",
+    "play_pause",
+    "game_mode",
+    "assistant"
+   ],
+   "left_double": [
+    "volume_up",
+    "volume_down",
+    "previous",
+    "next",
+    "play_pause",
+    "default",
+    "eq_switch",
+    "game_mode",
+    "assistant"
+   ],
+   "right_single": [
+    "volume_up",
+    "volume_down",
+    "previous",
+    "next",
+    "play_pause",
+    "game_mode",
+    "assistant"
+   ],
+   "right_double": [
+    "volume_up",
+    "volume_down",
+    "previous",
+    "next",
+    "play_pause",
+    "default",
+    "eq_switch",
+    "game_mode",
+    "assistant"
+   ]
+  },
+  "Rockerz 255 ANC": {
+   "left_single": [
+    "volume_up",
+    "volume_down",
+    "previous",
+    "next",
+    "play_pause",
+    "game_mode",
+    "assistant"
+   ],
+   "left_double": [
+    "volume_up",
+    "volume_down",
+    "previous",
+    "next",
+    "play_pause",
+    "default",
+    "game_mode",
+    "assistant"
+   ],
+   "right_single": [
+    "volume_up",
+    "volume_down",
+    "previous",
+    "next",
+    "play_pause",
+    "game_mode",
+    "assistant"
+   ],
+   "right_double": [
+    "volume_up",
+    "volume_down",
+    "previous",
+    "next",
+    "play_pause",
+    "default",
+    "game_mode",
+    "assistant"
+   ]
+  },
+  "Nirvana Ion": {
+   "left_single": [
+    "volume_up",
+    "volume_down",
+    "previous",
+    "next",
+    "play_pause",
+    "eq_switch",
+    "game_mode",
+    "assistant"
+   ],
+   "left_double": [
+    "volume_up",
+    "volume_down",
+    "previous",
+    "next",
+    "play_pause",
+    "eq_switch",
+    "game_mode",
+    "assistant"
+   ],
+   "left_triple": [
+    "volume_up",
+    "volume_down",
+    "previous",
+    "next",
+    "play_pause",
+    "default",
+    "eq_switch",
+    "game_mode",
+    "assistant"
+   ],
+   "right_single": [
+    "volume_up",
+    "volume_down",
+    "previous",
+    "next",
+    "play_pause",
+    "default",
+    "eq_switch",
+    "game_mode",
+    "assistant"
+   ],
+   "right_double": [
+    "volume_up",
+    "volume_down",
+    "previous",
+    "next",
+    "play_pause",
+    "default",
+    "eq_switch",
+    "game_mode",
+    "assistant"
+   ],
+   "right_triple": [
+    "volume_up",
+    "volume_down",
+    "previous",
+    "next",
+    "play_pause",
+    "default",
+    "eq_switch",
+    "game_mode",
+    "assistant"
+   ],
+   "left_long": [
+    "assistant",
+    "crest_ai"
+   ],
+   "right_long": [
+    "assistant",
+    "crest_ai"
+   ]
+  },
+  "Nirvana Ion ANC": {
+   "left_single": [
+    "volume_up",
+    "volume_down",
+    "previous",
+    "next",
+    "play_pause",
+    "eq_switch",
+    "game_mode",
+    "assistant"
+   ],
+   "left_double": [
+    "volume_up",
+    "volume_down",
+    "previous",
+    "next",
+    "play_pause",
+    "eq_switch",
+    "game_mode",
+    "assistant"
+   ],
+   "left_triple": [
+    "volume_up",
+    "volume_down",
+    "previous",
+    "next",
+    "play_pause",
+    "default",
+    "eq_switch",
+    "game_mode",
+    "assistant"
+   ],
+   "right_single": [
+    "volume_up",
+    "volume_down",
+    "previous",
+    "next",
+    "play_pause",
+    "default",
+    "eq_switch",
+    "game_mode",
+    "assistant"
+   ],
+   "right_double": [
+    "volume_up",
+    "volume_down",
+    "previous",
+    "next",
+    "play_pause",
+    "default",
+    "eq_switch",
+    "game_mode",
+    "assistant"
+   ],
+   "right_triple": [
+    "volume_up",
+    "volume_down",
+    "previous",
+    "next",
+    "play_pause",
+    "default",
+    "eq_switch",
+    "game_mode",
+    "assistant"
+   ],
+   "left_long": [
+    "assistant",
+    "crest_ai"
+   ],
+   "right_long": [
+    "assistant",
+    "crest_ai"
+   ]
+  },
+  "Nirvana Ion ANC Pro": {
+   "left_single": [
+    "volume_up",
+    "volume_down",
+    "previous",
+    "next",
+    "play_pause",
+    "eq_switch",
+    "game_mode",
+    "assistant"
+   ],
+   "left_double": [
+    "volume_up",
+    "volume_down",
+    "previous",
+    "next",
+    "play_pause",
+    "eq_switch",
+    "game_mode",
+    "assistant"
+   ],
+   "left_triple": [
+    "volume_up",
+    "volume_down",
+    "previous",
+    "next",
+    "play_pause",
+    "default",
+    "eq_switch",
+    "game_mode",
+    "assistant"
+   ],
+   "right_single": [
+    "volume_up",
+    "volume_down",
+    "previous",
+    "next",
+    "play_pause",
+    "default",
+    "eq_switch",
+    "game_mode",
+    "assistant"
+   ],
+   "right_double": [
+    "volume_up",
+    "volume_down",
+    "previous",
+    "next",
+    "play_pause",
+    "default",
+    "eq_switch",
+    "game_mode",
+    "assistant"
+   ],
+   "right_triple": [
+    "volume_up",
+    "volume_down",
+    "previous",
+    "next",
+    "play_pause",
+    "default",
+    "eq_switch",
+    "game_mode",
+    "assistant"
+   ],
+   "left_long": [
+    "assistant",
+    "crest_ai"
+   ],
+   "right_long": [
+    "assistant",
+    "crest_ai"
+   ]
+  },
+  "Nirvana Iris": {
+   "left_single": [
+    "volume_up",
+    "volume_down",
+    "previous",
+    "next",
+    "play_pause",
+    "default",
+    "eq_switch",
+    "game_mode",
+    "assistant"
+   ],
+   "left_double": [
+    "volume_up",
+    "volume_down",
+    "previous",
+    "next",
+    "play_pause",
+    "default",
+    "eq_switch",
+    "game_mode",
+    "assistant"
+   ],
+   "left_triple": [
+    "volume_up",
+    "volume_down",
+    "previous",
+    "next",
+    "play_pause",
+    "default",
+    "eq_switch",
+    "game_mode",
+    "assistant"
+   ],
+   "right_single": [
+    "volume_up",
+    "volume_down",
+    "previous",
+    "next",
+    "play_pause",
+    "default",
+    "eq_switch",
+    "game_mode",
+    "assistant"
+   ],
+   "right_double": [
+    "volume_up",
+    "volume_down",
+    "previous",
+    "next",
+    "play_pause",
+    "default",
+    "eq_switch",
+    "game_mode",
+    "assistant"
+   ],
+   "right_triple": [
+    "volume_up",
+    "volume_down",
+    "previous",
+    "next",
+    "play_pause",
+    "default",
+    "eq_switch",
+    "game_mode",
+    "assistant"
+   ],
+   "left_long": [
+    "assistant",
+    "crest_ai"
+   ],
+   "right_long": [
+    "assistant",
+    "crest_ai"
+   ]
+  },
+  "Nirvana Crystl": {
+   "left_single": [
+    "volume_up",
+    "volume_down",
+    "previous",
+    "next",
+    "play_pause",
+    "default",
+    "game_mode",
+    "assistant"
+   ],
+   "left_double": [
+    "volume_up",
+    "volume_down",
+    "previous",
+    "next",
+    "play_pause",
+    "default",
+    "game_mode",
+    "assistant"
+   ],
+   "left_triple": [
+    "volume_up",
+    "volume_down",
+    "previous",
+    "next",
+    "play_pause",
+    "default",
+    "game_mode",
+    "assistant"
+   ],
+   "right_single": [
+    "volume_up",
+    "volume_down",
+    "previous",
+    "next",
+    "play_pause",
+    "default",
+    "game_mode",
+    "assistant"
+   ],
+   "right_double": [
+    "volume_up",
+    "volume_down",
+    "previous",
+    "next",
+    "play_pause",
+    "default",
+    "game_mode",
+    "assistant"
+   ],
+   "right_triple": [
+    "volume_up",
+    "volume_down",
+    "previous",
+    "next",
+    "play_pause",
+    "default",
+    "game_mode",
+    "assistant"
+   ],
+   "left_long": [
+    "assistant",
+    "crest_ai"
+   ],
+   "right_long": [
+    "assistant",
+    "crest_ai"
+   ]
+  },
+  "*": {
+   "left_single": [
+    "volume_up",
+    "volume_down",
+    "previous",
+    "next",
+    "play_pause",
+    "eq_switch",
+    "game_mode",
+    "assistant"
+   ],
+   "left_double": [
+    "volume_up",
+    "volume_down",
+    "previous",
+    "next",
+    "play_pause",
+    "eq_switch",
+    "game_mode",
+    "assistant"
+   ],
+   "left_triple": [
+    "volume_up",
+    "volume_down",
+    "previous",
+    "next",
+    "play_pause",
+    "default",
+    "eq_switch",
+    "game_mode",
+    "assistant"
+   ],
+   "right_single": [
+    "volume_up",
+    "volume_down",
+    "previous",
+    "next",
+    "play_pause",
+    "default",
+    "eq_switch",
+    "game_mode",
+    "assistant"
+   ],
+   "right_double": [
+    "volume_up",
+    "volume_down",
+    "previous",
+    "next",
+    "play_pause",
+    "default",
+    "eq_switch",
+    "game_mode",
+    "assistant"
+   ],
+   "right_triple": [
+    "volume_up",
+    "volume_down",
+    "previous",
+    "next",
+    "play_pause",
+    "default",
+    "eq_switch",
+    "game_mode",
+    "assistant"
+   ],
+   "left_long": [
+    "assistant",
+    "crest_ai"
+   ],
+   "right_long": [
+    "assistant",
+    "crest_ai"
+   ]
+  }
+ },
+ "airoha": {
+  "Airdopes Flex 454 ANC": {
+   "left_single": [
+    "disabled",
+    "play_pause",
+    "next",
+    "previous",
+    "volume_up",
+    "volume_down",
+    "default"
+   ],
+   "left_double": [
+    "disabled",
+    "play_pause",
+    "next",
+    "previous",
+    "volume_up",
+    "volume_down",
+    "default"
+   ],
+   "right_single": [
+    "disabled",
+    "play_pause",
+    "next",
+    "previous",
+    "volume_up",
+    "volume_down",
+    "default"
+   ],
+   "right_double": [
+    "disabled",
+    "play_pause",
+    "next",
+    "previous",
+    "volume_up",
+    "volume_down",
+    "default"
+   ]
+  },
+  "Nirvana Space": {
+   "left_single": [
+    "disabled",
+    "play_pause",
+    "next",
+    "previous",
+    "volume_up",
+    "volume_down",
+    "default"
+   ],
+   "left_double": [
+    "disabled",
+    "play_pause",
+    "next",
+    "previous",
+    "volume_up",
+    "volume_down",
+    "default"
+   ],
+   "right_single": [
+    "disabled",
+    "play_pause",
+    "next",
+    "previous",
+    "volume_up",
+    "volume_down",
+    "default"
+   ],
+   "right_double": [
+    "disabled",
+    "play_pause",
+    "next",
+    "previous",
+    "volume_up",
+    "volume_down",
+    "default"
+   ]
+  },
+  "Nirvana Lucid": {
+   "left_single": [
+    "disabled",
+    "next",
+    "previous",
+    "volume_up",
+    "volume_down",
+    "default"
+   ],
+   "right_single": [
+    "disabled",
+    "next",
+    "previous",
+    "volume_up",
+    "volume_down",
+    "default"
+   ],
+   "left_double": [
+    "disabled",
+    "next",
+    "volume_up",
+    "volume_down",
+    "default"
+   ],
+   "right_double": [
+    "disabled",
+    "previous",
+    "volume_up",
+    "volume_down",
+    "default"
+   ]
+  },
+  "Nirvana 525ANC": {
+   "left_single": [
+    "disabled",
+    "play_pause",
+    "next",
+    "previous",
+    "volume_up",
+    "volume_down",
+    "default",
+    "noise"
+   ],
+   "left_double": [
+    "disabled",
+    "play_pause",
+    "next",
+    "previous",
+    "volume_up",
+    "volume_down",
+    "default",
+    "noise"
+   ],
+   "right_single": [
+    "disabled",
+    "play_pause",
+    "next",
+    "previous",
+    "volume_up",
+    "volume_down",
+    "default",
+    "noise"
+   ],
+   "right_double": [
+    "disabled",
+    "play_pause",
+    "next",
+    "previous",
+    "volume_up",
+    "volume_down",
+    "default",
+    "noise"
+   ]
+  },
+  "*": {
+   "left_single": [
+    "disabled",
+    "play_pause",
+    "next",
+    "previous",
+    "volume_up",
+    "volume_down",
+    "default"
+   ],
+   "left_double": [
+    "disabled",
+    "play_pause",
+    "next",
+    "previous",
+    "volume_up",
+    "volume_down",
+    "default"
+   ],
+   "right_single": [
+    "disabled",
+    "play_pause",
+    "next",
+    "previous",
+    "volume_up",
+    "volume_down",
+    "default"
+   ],
+   "right_double": [
+    "disabled",
+    "play_pause",
+    "next",
+    "previous",
+    "volume_up",
+    "volume_down",
+    "default"
+   ]
+  }
+ }
+}

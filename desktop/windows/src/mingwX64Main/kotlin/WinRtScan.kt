@@ -5,6 +5,7 @@ package io.github.omegadestroyer.pairfree.windows
 import io.github.omegadestroyer.pairfree.brands.TozoSighting
 import io.github.omegadestroyer.pairfree.brands.LeTarget
 import io.github.omegadestroyer.pairfree.brands.QcyFound
+import io.github.omegadestroyer.pairfree.protocol.boat.BoatCaseAdvert
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblAdvert
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblModel
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblScan
@@ -222,6 +223,22 @@ internal object LeScan {
             false
         }
         log(if (found == null) "scan heard no charging case of id $id" else "scan found a charging case of id $id")
+        return found?.let { WinLeTarget(it) }
+    }
+
+    /** The charging case that names the earbuds at [address] (docs/boat/PROTOCOL.md section 10). */
+    suspend fun findBoatCase(address: String, log: (String) -> Unit): LeTarget? {
+        var found: String? = null
+        scan(SCAN_MS, log) { a ->
+            for ((company, data) in a.manufacturer) {
+                if (BoatCaseAdvert.earbuds(company, data).equals(address, ignoreCase = true)) {
+                    found = a.address
+                    return@scan true
+                }
+            }
+            false
+        }
+        log(if (found == null) "scan heard no charging case of these earbuds" else "scan found the charging case")
         return found?.let { WinLeTarget(it) }
     }
 

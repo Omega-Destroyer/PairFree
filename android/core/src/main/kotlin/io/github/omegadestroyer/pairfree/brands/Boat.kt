@@ -6,11 +6,17 @@ import io.github.omegadestroyer.pairfree.bluetooth.Paired
 import io.github.omegadestroyer.pairfree.eq.BandEqTarget
 import io.github.omegadestroyer.pairfree.eq.EqSource
 import io.github.omegadestroyer.pairfree.protocol.Command
+import io.github.omegadestroyer.pairfree.protocol.ConnectionReport
+import io.github.omegadestroyer.pairfree.protocol.Conversation
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
 import io.github.omegadestroyer.pairfree.protocol.Form
 import io.github.omegadestroyer.pairfree.protocol.Model
+import io.github.omegadestroyer.pairfree.protocol.SettingChange
+import io.github.omegadestroyer.pairfree.protocol.TalkWire
 import io.github.omegadestroyer.pairfree.protocol.boat.BoatAirohaTalk
 import io.github.omegadestroyer.pairfree.protocol.boat.BoatBesTalk
+import io.github.omegadestroyer.pairfree.protocol.boat.BoatCaseAdvert
+import io.github.omegadestroyer.pairfree.protocol.boat.BoatCaseTalk
 import io.github.omegadestroyer.pairfree.protocol.boat.BoatBluetrumTalk
 import io.github.omegadestroyer.pairfree.protocol.boat.BoatJieliTalk
 import io.github.omegadestroyer.pairfree.protocol.boat.BoatModel
@@ -18,8 +24,13 @@ import io.github.omegadestroyer.pairfree.protocol.boat.BoatModels
 import io.github.omegadestroyer.pairfree.protocol.boat.BoatTalk
 import io.github.omegadestroyer.pairfree.protocol.boat.BoatWire
 import io.github.omegadestroyer.pairfree.protocol.boat.BoatWuqiTalk
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.launch
 import kotlinx.io.IOException
 
 /**
@@ -36,6 +47,9 @@ object BoatSpec : BrandSpec(Brand.BOAT) {
     override val offersRecording: Boolean get() = false
 
     override fun mayHaveEq(device: Paired): Boolean = true
+
+    /** Only the Nirvana Crown has anything to scan for: its case advertises on its own. */
+    override fun needsScan(device: Paired): Boolean = product(device)?.name == CROWN
 
     internal fun product(device: Paired): BoatModel? = BoatModels.ALL.firstOrNull { it.name == device.model } ?: BoatModels.fromName(device.name)
 
@@ -84,7 +98,10 @@ object BoatSpec : BrandSpec(Brand.BOAT) {
             BoatWire.BES_UUID -> "bes"
             else -> if (product?.transport == "jieli") "jieli" else "bluetrum"
         }
-        (driver as? BoatDriver)?.family = family
+        (driver as? BoatDriver)?.let { boat ->
+            boat.family = family
+            boat.caseOpener = if (product?.name == CROWN) ({ openCase(env, device) }) else null
+        }
         suspend fun serial(uuid: String): ControlLink {
             env.note("boAt $family serial service $uuid")
             val link = env.hold(transport.serial(device.address, uuid, env.linkLog))
@@ -101,14 +118,115 @@ object BoatSpec : BrandSpec(Brand.BOAT) {
             serial(BoatWire.BLUETRUM_UUID)
         }
     }
+
+    /** The charging case's own LE link, or null where none is found; the earbuds' channel never depends on it. */
+    private suspend fun openCase(env: OpenEnv, device: Paired): ControlLink? {
+        val transport = env.transport
+        if (!transport.hasLe || !transport.mayScan) return null
+        val found = transport.findBoatCase(device.address, env.linkLog) ?: return null
+        val link = transport.gatt(found, caseSpec, env.linkLog)
+        try {
+            link.connect()
+        } catch (e: IOException) {
+            link.close()
+            env.log?.invoke("the charging case's link did not open: ${ConnectionReport.describe(e)}")
+            return null
+        }
+        return link
+    }
+
+    private val caseSpec = GattSpec(GattUuids(BoatCaseAdvert.SERVICE, BoatCaseAdvert.NOTIFY, BoatCaseAdvert.WRITE, CASE_MTU))
+
+    private const val CROWN = "Nirvana Crown"
+    private const val CASE_MTU = 517
 }
 
 /** One boAt product: the [BoatTalk] of its chip family over the serial channel [BoatSpec.open] opened. */
 private class BoatDriver(host: DriverHost, private val product: BoatModel?) : TalkDriver<ByteArray, BoatTalk>(host) {
+    private companion object {
+        const val CASE_RETRY_MS = 120_000L
+    }
+
     /** The family of the channel now or last open. */
     var family: String? = null
 
-    override fun talk(opened: ControlLink): BoatTalk? = when (family ?: product?.transport) {
+    /** Opens the charging case's link, for the product that has one. */
+    var caseOpener: (suspend () -> ControlLink?)? = null
+    private var caseTalk: BoatCaseTalk? = null
+    private var caseConversation: Conversation<ByteArray>? = null
+    private var caseJob: Job? = null
+
+    override fun talk(opened: ControlLink): BoatTalk? {
+        caseJob?.cancel()
+        caseJob = caseOpener?.let { open -> host.launch { keepCase(open) } }
+        return earbuds()
+    }
+
+    private suspend fun keepCase(open: suspend () -> ControlLink?) {
+        while (true) {
+            val link = try {
+                open()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                host.log?.invoke("the charging case: ${e.message}")
+                null
+            }
+            if (link != null) {
+                val case = BoatCaseTalk()
+                val wire = object : TalkWire {
+                    override suspend fun send(frame: ByteArray) = link.send(frame)
+                    override fun reads(): Flow<ByteArray> = link.reads()
+                    override fun close() = link.close()
+                }
+                val running = Conversation(case, wire, host.log, changed = { showCase() })
+                caseTalk = case
+                caseConversation = running
+                try {
+                    running.run()
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    host.log?.invoke("the charging case's link ended: ${e.message}")
+                } finally {
+                    link.close()
+                    caseConversation = null
+                    caseTalk = null
+                    showCase()
+                }
+            }
+            delay(CASE_RETRY_MS)
+        }
+    }
+
+    private fun showCase() {
+        val current = talk ?: return
+        host.settings.value = current.groups + caseTalk?.groups.orEmpty()
+    }
+
+    override fun publish(talk: BoatTalk) {
+        super.publish(talk)
+        showCase()
+    }
+
+    override fun changeSetting(change: SettingChange) {
+        val case = caseTalk
+        if (case != null && change.key.startsWith("boat_case_")) {
+            val out = case.change(change) ?: return
+            val running = caseConversation ?: return
+            running.send(out)
+            val reads = case.takeReadBacks()
+            host.launch {
+                delay(io.github.omegadestroyer.pairfree.bluetooth.EarbudsConnection.READ_BACK_MS)
+                running.send(reads)
+            }
+            showCase()
+            return
+        }
+        super.changeSetting(change)
+    }
+
+    private fun earbuds(): BoatTalk? = when (family ?: product?.transport) {
         "wuqi" -> BoatWuqiTalk(product)
         "bes" -> BoatBesTalk(product)
         "airoha" -> BoatAirohaTalk(product)
@@ -144,6 +262,7 @@ private class BoatDriver(host: DriverHost, private val product: BoatModel?) : Ta
                     "${current.state.battery(Command.BATTERY_CASE)?.percent ?: "-"}",
             )
             appendLine("Settings read:   ${current.groups.flatMap { it.settings }.joinToString { it.key }}")
+            appendLine("Charging case:   ${caseTalk?.let { c -> "linked, ${c.received} bytes received, ${if (c.answering) "answering" else "silent"}" } ?: if (caseOpener == null) "none" else "not linked"}")
             appendLine("Bytes received:  ${current.received}")
             reportTraffic()
             appendLine()

@@ -187,25 +187,15 @@ public class BoatWuqiTalk(model: BoatModel?) : BoatTalk(model) {
         for ((side, pairs) in sides.withIndex()) {
             for (i in 0 until minOf(pairs.size / 2, READ_PRESSES.size)) {
                 val enabled = u8(pairs, i * 2) != 0
-                val name = FUNCTIONS.entries.firstOrNull { it.value == u8(pairs, i * 2 + 1) }?.key
+                val name = FUNCTIONS.entries.firstOrNull { it.value == u8(pairs, i * 2 + 1) && (it.key != "eq_switch" || !trinity) }?.key
                 val shown = if (!enabled) null else name
                 val press = READ_PRESSES[i]
-                val options = options(press)
+                val options = buttonOptions("wuqi", BoatRowsKeys.SIDES[side], press) ?: continue
                 if (name == null && enabled) continue
                 changed = choice(BoatRowsKeys.key(BoatRowsKeys.SIDES[side], press), shown, options) || changed
             }
         }
         return changed
-    }
-
-    /** The choices the app lists for each press. */
-    private fun options(press: String): List<String> = when {
-        press == "long" -> listOf("assistant", "crest_ai")
-        trinity -> listOf("volume_up", "volume_down", "previous", "next", "play_pause", "dual_eq", "game_mode", "assistant")
-        model?.name == "Nirvana Crystl" -> listOf("volume_up", "volume_down", "previous", "next", "play_pause", "default", "game_mode", "assistant")
-        model?.name == "Nirvana Ion" || model?.name == "Nirvana Ion ANC" || model?.name == "Nirvana Ion ANC Pro" || model?.name == "Nirvana Iris" || signature ->
-            listOf("volume_up", "volume_down", "previous", "next", "play_pause", "default", "eq_switch", "game_mode", "assistant")
-        else -> listOf("volume_up", "volume_down", "previous", "next", "play_pause", "default", "game_mode", "assistant")
     }
 
     override fun noiseFrames(name: String): List<ByteArray>? {

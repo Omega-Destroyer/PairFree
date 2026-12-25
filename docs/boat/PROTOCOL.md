@@ -40,7 +40,7 @@ The channel is BES's TOTA: the same handshake, key agreement and AES-128-CBC lay
 | `04` battery | `1` left, `2` right, `3` case | | `which percent` |
 | `07` in-ear | `00` | `00 on` | `00 a v1 b v2`; on when `v1` and `v2` are 1 |
 | `10` button map | (none) | | pairs `slot function`; slots 1 to 12 are single, double, triple, long, up, down, left then right |
-| `11` firmware | (none) | | `length(2) text` |
+| `11` model string | (none) | | `length(2) text`, the product's own model name (the Ivy Pro's and Zenith Pro's Gemini firmwares are told by it) |
 | `12` noise | `01` | `02 mode` (1 ANC, 2 ambient, 4 off (3 on Zenith), 5/6/7 low/mid/high) | `mode` |
 | `13` equalizer | `05` | `02 1/2` on/off, `03 preset`, `04 g1..g7` | `on preset g1..g7` |
 | `14` Dolby | `01` | `02 1/2`, `03 1 natural/2 movie` | `state type` |
@@ -51,6 +51,8 @@ The channel is BES's TOTA: the same handshake, key agreement and AES-128-CBC lay
 | `20`/`21` head tracking off/on, `27` re-centre, `63` read | | | `state` |
 | `80` codec | `01` | | `? code` (1 AAC, 2 SBC, 4 LDAC) |
 | `81` Beast Mode | `FF` | `0/1` | `state` |
+
+The app reads BES firmware versions only over its update protocol (`10 63`), so PairFree shows none.
 
 Button functions: 0 nothing (15 on Ivy Pro and Zenith Pro), 1 previous, 2 next, 3 noise, 4 call back, 5 volume up, 6 volume down, 7 play, 8 stop, 9 assistant, 10 play/pause, 11 Beast Mode, 12 Dolby or spatial, 16 Crest AI.
 
@@ -86,4 +88,29 @@ The app's own frames: Mimi read `0101 01`, write `0100 01 on` (relayed to the ot
 
 Everything. In particular: which service each model really opens; the reply layouts of BES (the four bytes before `08 63`), WuQi's button map and Bluetrum's information entries; whether JieLi models answer without authentication; the SDK's noise filter numbers on each Airoha chip.
 
-Nirvana Crown's charging case (its own Bluetooth LE service `fae0`: case taps, lights, haptics, wallpaper) is open work: registry `boat-crown-case`; checked: `bluetrumCase` was found and its frames are still to be ported.
+## 10. The Nirvana Crown's charging case (`bluetrumCase`)
+
+The case is a Bluetooth LE device of its own. It advertises manufacturer data under company `0x0642`, ten bytes: type, two bytes, the earbuds' address with every byte XOR `0xAA`, one byte. PairFree scans for the advert naming the connected earbuds and opens service `fae0` (write `fae2`, notify `fae3`) as a second link beside the earbuds' serial channel.
+
+Frames: `51 57 58 <command> <type: 1 request, 2 response, 3 notify> <function> <length> <payload> <crc>`, the CRC-8 reflected with polynomial `0x8C` over every byte before it.
+
+| Command | Function | Payload |
+|---|---|---|
+| `01` light | 1 volume, 2 tap, 3 incoming call, 7 charging, 8 lock, 9 long press | `r g b` (the app's nine colours) |
+| `01` light | 11 on/off | `0/1` |
+| `02` motor | 1 strength, 2 on/off | `1 low, 2 mid, 3 high` / `0/1` |
+| `03` taps | 1 single, 2 double | `action call`: 0 nothing, 1 play/pause, 3 next, 4 previous, 5 game mode, 6 assistant (2 is the phone's camera, which only boAt's app can use); call 1 mutes (single) or declines (double) |
+| `03` taps | 4 long press | `0 nothing, 2 assistant, 3 noise control` |
+| `06` device information | 0 | read `tag`; answer `tag length value`; tag 17 is the screen lock |
+| `08` lock | 0 | `1 lock, 0 unlock` |
+| `07` | | factory reset, never sent |
+
+Only the lock is read back (the app reads nothing else from the case), so the other rows show a value once chosen.
+
+The app first trades a challenge with the case over Bluetrum frames (`CCCommManager`, `ExampleAuthenticator`): it checks the case's answer to its own challenge and then answers the case's. Answering takes a constant the app holds: blocked: keys or credentials; checked: `ExampleAuthenticator.generateDevAuthResponseData`. PairFree sends its frames without it; a case that insists stays silent and shows no rows. The case takes firmware and resources only over the update protocol, which is never built.
+
+## 11. Per-product choices
+
+The button choices are the app's own lists, per product: BES `m70.f()` and Bluetrum `BluetrumKeyMapper.loadAllDefaultFunctions()` evaluated from the app's instructions for every name, WuQi `xad.e4()`/`g4()`, Airoha `bad.L3()` (`data/boat/buttons.json`, `tools/gen_boat_buttons.py`). On the Plus 22x, Plus 42x, Spark, Aura, Neo, Wave, 423 ANC and Rockerz 351 ANC the app writes the "recall" number for spatial audio.
+
+Noise modes by name: low, mid and high on the Ivy Pro and Zenith Pro (BES) and the Prime 700 and 702 ANC (Bluetrum). Which other products show the Adaptive, Commute, Noisy and Indoor profiles is part of the server's feature list (`ANC Modes`): blocked: server authentication; checked: `device/a.java` builds the screen from the server's features. PairFree shows the profiles where the earbuds report one, on the Eutopia 2 ANC and on the JieLi 551 ANC Pro.

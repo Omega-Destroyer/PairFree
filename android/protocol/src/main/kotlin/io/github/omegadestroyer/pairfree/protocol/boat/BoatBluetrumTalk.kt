@@ -164,9 +164,16 @@ public class BoatBluetrumTalk(model: BoatModel?) : BoatTalk(model) {
         return holdEq(null, gains?.takeIf { list -> list.all { it in -6..6 } })
     }
 
+    /** The app's screen shows profiles by what its server says a product has; PairFree shows them where the code names one, or where the earbuds report a profile. */
+    private var profiles = model?.name == "Nirvana Eutopia 2 ANC"
+
+    /** The app shows its three strengths for these two products only. */
+    private val strengths = model == null || model.name == "Airdopes Prime 700 ANC" || model.name == "Airdopes Prime 702 ANC"
+
     private fun takeAnc(mode: Int): Boolean {
         var changed = noise(when (mode) { 0 -> "off"; 2 -> "transparency"; else -> "anc" })
-        if (has("profile") && (mode == 1 || mode in 3..5)) {
+        if (mode in 3..5 && !strengths) profiles = true
+        if (profiles && (mode == 1 || mode in 3..5)) {
             changed = choice(BoatRowsKeys.ANC_PROFILE, PROFILE_OF[mode], PROFILES.keys.toList()) || changed
         }
         return changed
@@ -174,26 +181,25 @@ public class BoatBluetrumTalk(model: BoatModel?) : BoatTalk(model) {
 
     private fun takeLevel(value: Int): Boolean {
         val name = LEVELS.entries.firstOrNull { it.value == value }?.key ?: return false
-        return has("anc") && choice(BoatRowsKeys.ANC_STRENGTH, name, LEVELS.keys.toList())
+        return strengths && has("anc") && choice(BoatRowsKeys.ANC_STRENGTH, name, LEVELS.keys.toList())
     }
 
     private fun takeKeys(v: ByteArray): Boolean {
         var changed = false
         for ((type, value) in BoatBluetrumFrame.entries(v)) {
             if (type !in 1..8 || value.size != 1) continue
-            val name = FUNCTIONS.entries.firstOrNull { it.value == u8(value, 0) }?.key ?: continue
             val (press, side) = KEY_TYPES[type - 1]
-            changed = choice(BoatRowsKeys.key(side, press), name, options()) || changed
+            val options = buttonOptions("bluetrum", side, press) ?: continue
+            val code = u8(value, 0)
+            val spatialIsRecall = code == FUNCTIONS.getValue("recall") && "spatial" in options && model?.name in BoatButtons.RECALL_IS_SPATIAL
+            val name = when {
+                spatialIsRecall -> "spatial"
+                code == FUNCTIONS.getValue("spatial") && "dual_eq" in options -> "dual_eq"
+                else -> FUNCTIONS.entries.firstOrNull { it.value == code }?.key ?: continue
+            }
+            changed = choice(BoatRowsKeys.key(side, press), name, options) || changed
         }
         return changed
-    }
-
-    private fun options(): List<String> = FUNCTIONS.keys.filter { f ->
-        when (f) {
-            "noise" -> has("anc")
-            "spatial" -> has("spatial")
-            else -> true
-        }
     }
 
     override fun noiseFrames(name: String): List<ByteArray>? {
@@ -219,7 +225,8 @@ public class BoatBluetrumTalk(model: BoatModel?) : BoatTalk(model) {
             BoatRowsKeys.MULTIPOINT -> listOf(message(MULTIPOINT, 1, 1, on)).also { back(TAG_MULTIPOINT) }
             BoatRowsKeys.SPATIAL -> listOf(message(SPATIAL, on)).also { back(TAG_SPATIAL) }
             else -> {
-                val code = (value as? String)?.let { FUNCTIONS[it] } ?: return null
+                val option = value as? String ?: return null
+                val code = if (option == "spatial" && model?.name in BoatButtons.RECALL_IS_SPATIAL) FUNCTIONS.getValue("recall") else FUNCTIONS[option] ?: return null
                 val type = KEY_TYPES.indices.firstOrNull { BoatRowsKeys.key(KEY_TYPES[it].second, KEY_TYPES[it].first) == key } ?: return null
                 listOf(message(KEY, type + 1, 1, code)).also { back(TAG_KEYS) }
             }
@@ -265,7 +272,7 @@ public class BoatBluetrumTalk(model: BoatModel?) : BoatTalk(model) {
 
         val FUNCTIONS = mapOf(
             "disabled" to 0, "recall" to 1, "assistant" to 2, "previous" to 3, "next" to 4, "volume_up" to 5, "volume_down" to 6, "play_pause" to 7,
-            "game_mode" to 8, "noise" to 9, "spatial" to 10, "quick_switch" to 11,
+            "game_mode" to 8, "noise" to 9, "spatial" to 10, "dual_eq" to 10, "quick_switch" to 11,
         )
 
         /** The key types 1 to 8 as (press, side). */

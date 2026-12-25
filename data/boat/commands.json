@@ -5,7 +5,8 @@
     "bes_uuid": "66666666-6666-6666-6666-666666666666",
     "airoha_uuid": "00000000-0000-0000-0099-aabbccddeeff",
     "spp_uuid": "00001101-0000-1000-8000-00805f9b34fb",
-    "bluetrum_uuid": "b6632277-0642-458b-a7a0-23fb1dc92c93"
+    "bluetrum_uuid": "b6632277-0642-458b-a7a0-23fb1dc92c93",
+    "case_service": "0000fae0-0000-1000-8000-00805f9b34fb"
   },
   "families": {
     "wuqiget": {
@@ -51,6 +52,11 @@
     "airoha": {
       "files": [
         "BoatAiroha"
+      ]
+    },
+    "case": {
+      "files": [
+        "BoatCase"
       ]
     }
   },
@@ -315,8 +321,8 @@
     {
       "family": "bes",
       "id": "BES_11",
-      "name": "firmware",
-      "what": "read the firmware version",
+      "name": "model_string",
+      "what": "read the product's model string",
       "command": 17,
       "source": "vendor_app"
     },
@@ -783,6 +789,70 @@
       "what": "read Dolby",
       "command": 273,
       "source": "vendor_app"
+    },
+    {
+      "family": "case",
+      "id": "CASE_01",
+      "name": "light",
+      "what": "case light and colours",
+      "command": 1,
+      "source": "vendor_app"
+    },
+    {
+      "family": "case",
+      "id": "CASE_02",
+      "name": "motor",
+      "what": "case haptics",
+      "command": 2,
+      "source": "vendor_app"
+    },
+    {
+      "family": "case",
+      "id": "CASE_03",
+      "name": "button",
+      "what": "case taps",
+      "command": 3,
+      "source": "vendor_app"
+    },
+    {
+      "family": "case",
+      "id": "CASE_04",
+      "name": "battery_notify",
+      "what": "case battery notification",
+      "command": 4,
+      "source": "vendor_app"
+    },
+    {
+      "family": "case",
+      "id": "CASE_05",
+      "name": "version",
+      "what": "case version",
+      "command": 5,
+      "source": "vendor_app"
+    },
+    {
+      "family": "case",
+      "id": "CASE_06",
+      "name": "info",
+      "what": "read the case's settings",
+      "command": 6,
+      "source": "vendor_app"
+    },
+    {
+      "family": "case",
+      "id": "CASE_07",
+      "name": "factory_reset",
+      "what": "case factory reset",
+      "command": 7,
+      "source": "vendor_app"
+    },
+    {
+      "family": "case",
+      "id": "CASE_08",
+      "name": "lock",
+      "what": "lock the case screen",
+      "command": 8,
+      "source": "vendor_app"
     }
   ],
   "never_send": [
@@ -809,6 +879,10 @@
     {
       "id": "firmware update",
       "what": "every family's update traffic, and WuQi's Beken commands 01 E0 FC"
+    },
+    {
+      "id": "CASE_07",
+      "what": "factory reset of the Nirvana Crown's case"
     }
   ],
   "models": [

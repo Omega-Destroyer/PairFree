@@ -56,6 +56,9 @@ public abstract class BoatTalk(public val model: BoatModel?) : SessionTalk<ByteA
     /** True when the table gives this product [flag], or when the product is not in the table. */
     protected fun has(flag: String): Boolean = model == null || flag in model.chip.split(',')
 
+    /** The app's choices for one button of this product, or null when the app has none there. */
+    protected fun buttonOptions(family: String, side: String, press: String, name: String? = model?.name): List<String>? = BoatButtons.options(family, name, side, press)
+
     /** True for headphones and neckbands, which report one battery. */
     protected val single: Boolean get() = model?.kind == "headphones" || model?.kind == "neckband"
 

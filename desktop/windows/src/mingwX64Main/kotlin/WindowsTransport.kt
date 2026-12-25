@@ -96,6 +96,8 @@ class WindowsTransport : Transport {
 
     override suspend fun findTozoCase(id: String, log: (String) -> Unit): LeTarget? = LeScan.findTozoCase(id, log)
 
+    override suspend fun findBoatCase(address: String, log: (String) -> Unit): LeTarget? = LeScan.findBoatCase(address, log)
+
     companion object {
         /** What the connection and the reports say about this computer. */
         val platform = PlatformInfo(

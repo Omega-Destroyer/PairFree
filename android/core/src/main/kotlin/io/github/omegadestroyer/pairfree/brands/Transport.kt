@@ -227,4 +227,10 @@ interface Transport {
      * heard loudest, or null when none was heard or the system cannot scan. Only that advert is read and nothing is kept. The desktop systems have none yet.
      */
     suspend fun findTozoCase(id: String, log: (String) -> Unit): LeTarget? = null
+
+    /**
+     * Scans for the advert of the Nirvana Crown's charging case that names the earbuds paired at [address] (docs/boat/PROTOCOL.md section 10), or null when none was heard or the
+     * system cannot scan. Only that advert is read and nothing is kept.
+     */
+    suspend fun findBoatCase(address: String, log: (String) -> Unit): LeTarget? = null
 }

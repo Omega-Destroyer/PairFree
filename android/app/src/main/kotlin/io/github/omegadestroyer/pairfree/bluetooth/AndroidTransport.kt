@@ -220,4 +220,7 @@ class AndroidTransport(private val context: Context?, private val adapter: Bluet
 
     override suspend fun findTozoCase(id: String, log: (String) -> Unit): LeTarget? =
         adapter?.let { TozoFinder(it, log).findCase(id) }?.let(::target)
+
+    override suspend fun findBoatCase(address: String, log: (String) -> Unit): LeTarget? =
+        adapter?.let { BoatCaseFinder(it, log).find(address) }?.let(::target)
 }

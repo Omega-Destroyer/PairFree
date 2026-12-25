@@ -206,14 +206,16 @@ public class BoatAirohaTalk(model: BoatModel?) : BoatTalk(model) {
             val action = gestures[id] ?: continue
             // the app shows an action it does not list as its default
             val name = ACTIONS.entries.firstOrNull { it.value == action }?.key ?: if (action == ANC_READ) "noise" else "default"
-            changed = choice(BoatRowsKeys.key(where.first, where.second), name, options()) || changed
+            val options = options(where.first, where.second) ?: continue
+            changed = choice(BoatRowsKeys.key(where.first, where.second), name, options) || changed
         }
         return changed
     }
 
-    private fun options(): List<String> = ACTIONS.keys.filter { a ->
+    /** The app's choices for this button, less what the chip's gesture table cannot write. */
+    private fun options(side: String, press: String): List<String>? = buttonOptions("airoha", side, press)?.filter { a ->
         val id = ACTIONS.getValue(a)
-        (a != "noise" || has("anc")) && (id == 0 || id == DEFAULT_ACTION || SKULLCANDY_AIROHA_GESTURE_VARIANTS[gestureVariant]?.write?.containsKey(id) == true)
+        id == 0 || id == DEFAULT_ACTION || SKULLCANDY_AIROHA_GESTURE_VARIANTS[gestureVariant]?.write?.containsKey(id) == true
     }
 
     override fun noiseFrames(name: String): List<ByteArray>? {

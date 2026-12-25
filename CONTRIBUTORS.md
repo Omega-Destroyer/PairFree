@@ -186,3 +186,4 @@ A language is one file ([docs/TRANSLATING.md](docs/TRANSLATING.md)). Translators
 Open-source projects whose code or facts PairFree uses are credited where they are used, and listed in
 [docs/UPSTREAM.md](docs/UPSTREAM.md) and the [README](README.md#credits).
 | @buddy4944, pull request #300, the research |
+| Lenovo's research (no pull request): a PairFree research agent's decompile of Smart Wearable+ 1.2.6 and Smart Wearable 1.2.0, 2026-12-24 |

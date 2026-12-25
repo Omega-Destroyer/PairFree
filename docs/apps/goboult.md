@@ -96,6 +96,7 @@ PairFree controls earbuds of other brands too:
 - [HONOR](https://omega-destroyer.github.io/PairFree/open-source-honor-app/)
 - [boAt](https://omega-destroyer.github.io/PairFree/open-source-boat-app/)
 - [Technics](https://omega-destroyer.github.io/PairFree/open-source-technics-app/)
+- [Lenovo](https://omega-destroyer.github.io/PairFree/open-source-lenovo-app/)
 
 ---
 

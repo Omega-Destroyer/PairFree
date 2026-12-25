@@ -12028,6 +12028,160 @@
           "expect": "some"
         }
       ]
+    },
+    {
+      "id": "hoco-brand-build",
+      "brand": "hoco",
+      "models": [
+        "All HOCO products"
+      ],
+      "status": "built",
+      "what": "HOCO: both chip stacks read from hoco.music 1.3.32, over classic serial (00001101). JieLi RCSP (noise mode, 4 EQ presets plus custom -5..5, the button table, find, rename, wear detection, sleep mode/timer/playing, the server's per-product hide rules by vid/uid/pid) and Bluetrum ABmate (the same EQ curves, the button table, find, rename), both ported from GOBOULT's stack code adapted to HOCO's own opcodes and tables (data/hoco/commands.json, data/hoco/products.json, docs/hoco/PROTOCOL.md). Detection also tries any paired device named HOCO with the brand's own read-only probes even when it is not one of the 35 server-listed products, so an unlisted variant that answers is still built; one that does not stays unrecognised, with no harm done.",
+      "reported": "HOCO integration, 2026-12-25; research findings E:/Builds/research/hoco-2026-12-24/findings.md",
+      "needs": "Nothing.",
+      "read": [
+        {
+          "path": "docs/hoco/PROTOCOL.md",
+          "what": "Every frame, table and hide rule, from the app's own code and the server's 35 answered product records."
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "hoco-bluetrum-product-id",
+      "brand": "hoco",
+      "models": [
+        "All Bluetrum HOCO products"
+      ],
+      "status": "blocked",
+      "rule": "permission the owner has not allowed",
+      "what": "The app tells HOCO's 44 products apart by the BLE advert's vendor and product id (0x6801/0x80C0/0x5728 plus pid), read before the classic link opens. Bluetrum's own serial frames carry no product id (unlike JieLi's settings attribute 6), so PairFree cannot gate Bluetrum's per-model hide rules (no_transparent, no_long_press_bluetrum) without a BLE scan, which needs BLUETOOTH_SCAN and is not requested for HOCO this pass.",
+      "reported": "HOCO integration, 2026-12-25",
+      "read": [
+        {
+          "path": "E:/Builds/research/hoco-2026-12-24/findings.md",
+          "what": "Section 2.1 (BLE advert vendor/product id matching) and section 5 (per-model rules with no wire-level id for Bluetrum)."
+        },
+        {
+          "path": "docs/hoco/PROTOCOL.md",
+          "what": "Section 5 notes the Bluetrum hide rules are carried in data/hoco/products.json as documentation only, not applied in code."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/core/src/main/kotlin/io/github/omegadestroyer/pairfree/brands",
+          "glob": "Hoco\\.kt$",
+          "pattern": "needsScan",
+          "expect": "none"
+        }
+      ]
+    },
+    {
+      "id": "hoco-jieli-volume-sync",
+      "brand": "hoco",
+      "models": [
+        "All JieLi HOCO products"
+      ],
+      "status": "blocked",
+      "rule": "decision the owner has reserved",
+      "what": "The app shows a phone-side volume slider that stays in step with the earbuds' own hardware volume only when DeviceInfo.isSupportVolumeSync() is set from a target-info bit the findings and the decompile do not identify; showing it unconditionally risks a model whose volume the phone already controls through the normal Bluetooth path. Left out until the bit is known.",
+      "reported": "HOCO integration, 2026-12-25",
+      "read": [
+        {
+          "path": "E:/Builds/research/hoco-2026-12-24/jadx/sources/defpackage/v98.java",
+          "what": "initVolume, handleDeviceConnected and setVolumeByRotate all gate on isSupportVolumeSync() before sending 08 FF 02 01 volume."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/hoco",
+          "glob": "HocoJieli\\.kt$",
+          "pattern": "VolumeSync|volumeSync",
+          "expect": "none"
+        }
+      ]
+    },
+    {
+      "id": "hoco-sleep-sound-choice",
+      "brand": "hoco",
+      "models": [
+        "HOCO EQ37",
+        "HOCO EA16"
+      ],
+      "status": "blocked",
+      "rule": "decision the owner has reserved",
+      "what": "Choosing which stored sleep sound plays (vendor FF F6 F0/F1) needs the sound files the app carries or fetches to be copied onto the earbuds first; PairFree copies no vendor media. Sleep mode, timer and the playing toggle are built; the sound choice is not.",
+      "reported": "HOCO integration, 2026-12-25",
+      "read": [
+        {
+          "path": "E:/Builds/research/hoco-2026-12-24/findings.md",
+          "what": "Section 4, the sleep vendor sub-protocol and the app's SleepActivity sound picker."
+        },
+        {
+          "path": "E:/Builds/research/hoco-2026-12-24/jadx/sources/defpackage/jw0.java",
+          "what": "The sound list and its upload to the earbuds before a sound can be chosen."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/hoco",
+          "glob": "HocoJieli\\.kt$",
+          "pattern": "F6 F0|F6 F1|SLEEP_SOUND",
+          "expect": "none"
+        }
+      ]
+    },
+    {
+      "id": "hoco-unconfirmed-models",
+      "brand": "hoco",
+      "models": [
+        "HOCO EQ10 Plus",
+        "HOCO EQ22 ANC",
+        "Borofone BW93"
+      ],
+      "status": "needs-report",
+      "what": "The models requested in issues #268, #273 and #274 are not in hoco.music's code or its 35-product server list; the base EQ10 Harmony's own product page names a plain JieLi chip with no app at all, so the Plus is an unconfirmed, different model. PairFree still tries any paired device named HOCO with its read-only probes regardless of this list, so a Plus, ANC or BW93 that answers either stack is already built; only the question of whether it answers is open.",
+      "reported": "issues #268, #273, #274; owner (2026-12-24), hocotech.com product page",
+      "needs": "A device report (or the connection report if it does not connect) from an owner of the EQ10 Plus, EQ22 ANC or BW93, naming which rows showed and which settings changed the earbuds.",
+      "read": [
+        {
+          "path": "E:/Builds/research/hoco-2026-12-24/findings.md",
+          "what": "Section 11, confirming none of the three appear in the app's code or the server's answered records."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/core/src/main/kotlin/io/github/omegadestroyer/pairfree/brands",
+          "glob": "Hoco\\.kt$",
+          "pattern": "contains\\(\"HOCO\"",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "hoco-jieli-authentication",
+      "brand": "hoco",
+      "models": [
+        "All JieLi HOCO products"
+      ],
+      "status": "blocked",
+      "rule": "keys or credentials",
+      "what": "The app's JieLi library authenticates with a key in its native code before RCSP talks (the same position as GOBOULT, boAt and KZ); PairFree sends the frames without it, and a model that insists on the handshake will not answer.",
+      "reported": "HOCO integration, 2026-12-25",
+      "read": [
+        {
+          "path": "E:/Builds/research/hoco-2026-12-24/findings.md",
+          "what": "RcspAuth and BluetoothOperationImpl.isUseDeviceAuth call into libjl_bluetooth.so before any RCSP frame is sent."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/hoco",
+          "glob": "HocoJieli\\.kt$",
+          "pattern": "auth|Auth",
+          "expect": "none"
+        }
+      ]
     }
   ]
 }

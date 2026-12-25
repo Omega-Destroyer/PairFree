@@ -334,5 +334,13 @@
     "page": "docs/devices/shokz.md",
     "slug": "shokz",
     "table": "gen_shokz_table"
+  },
+  "vivo": {
+    "maker": "VIVO",
+    "name": "Vivo",
+    "class": "Vivo",
+    "page": "docs/devices/vivo.md",
+    "slug": "vivo",
+    "table": "gen_vivo_table"
   }
 }

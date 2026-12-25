@@ -4495,3 +4495,10 @@ val generateShokzTables = tasks.register<GenerateBrandTables>("generateShokzTabl
     packageName = "io.github.omegadestroyer.pairfree.protocol.shokz"
     outputDir = layout.buildDirectory.dir("generated/shokz")
 }
+
+val generateVivoTables = tasks.register<GenerateBrandTables>("generateVivoTables") {
+    commandsJson = rootProject.layout.projectDirectory.file("../data/vivo/commands.json")
+    brandClass = "Vivo"
+    packageName = "io.github.omegadestroyer.pairfree.protocol.vivo"
+    outputDir = layout.buildDirectory.dir("generated/vivo")
+}

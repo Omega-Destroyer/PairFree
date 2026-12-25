@@ -93,7 +93,8 @@
     "TECHNICS": ["Technics"],
     "HOCO": ["HOCO"],
     "LENOVO": ["Lenovo"],
-    "SHOKZ": ["Shokz"]
+    "SHOKZ": ["Shokz"],
+    "VIVO": ["vivo", "iQOO", "JOVI Buds", "JOVI Headphones"]
   },
   "weak_brands": ["WALKERS"],
   "not_ours": [

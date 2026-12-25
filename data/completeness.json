@@ -12524,6 +12524,133 @@
           "expect": "some"
         }
       ]
+    },
+    {
+      "id": "vivo-brand-build",
+      "brand": "vivo",
+      "models": [
+        "All Vivo products"
+      ],
+      "status": "built",
+      "what": "vivo and iQOO's GAIA session (VivoSession.kt), read from com.vivo.vivotws 2.2.41.9 with no research pull request: fourteen commands (noise control mode and its depth, hearing protection, low latency gaming, wear detection, drop alert, automatic left/right detection, adaptive volume, wind noise reduction, single-earbud noise cancelling, conversation awareness and its second switch, quick voice assistant wake, spatial audio), every id EarbudSettingsFetcher's own and cross-checked by the GET-is-SET-plus-256 pattern (docs/vivo/PROTOCOL.md). 21 catalogued models from tws_config.json.",
+      "reported": "vivo/iQOO integration, 2026-12-25 (owner supplied the APK directly)",
+      "read": [
+        {
+          "path": "docs/vivo/PROTOCOL.md",
+          "what": "Every command id, the frame layout and its evidence, and what was left out this pass."
+        }
+      ]
+    },
+    {
+      "id": "vivo-envelope",
+      "brand": "vivo",
+      "models": [
+        "All Vivo products"
+      ],
+      "status": "needs-report",
+      "what": "V5.b (\"V1V2Packet\") builds vendor+command(+ack bit)+payload byte for byte, but the outer serial envelope wrapping it on the classic channel (a start byte, version, flags and length) sits behind R8-obfuscated glue (p325y8.b's send helpers) this pass could not resolve further; VivoPacket.kt uses the plain GAIA v1/v2 envelope every other GAIA-over-RFCOMM brand here uses on the same service UUID, as an inference, not a read byte.",
+      "reported": "vivo/iQOO integration, 2026-12-25",
+      "needs": "A device report or a recording of the vivo TWS app's RFCOMM traffic on any model, to confirm the envelope's exact bytes.",
+      "read": [
+        {
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/vivo/VivoPacket.kt",
+          "what": "The inner vendor+command+payload layout V5.b builds, and the inferred outer envelope with its reasoning."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/vivo",
+          "glob": "VivoPacket\\.kt$",
+          "pattern": "class VivoPacket",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "vivo-negotiation",
+      "brand": "vivo",
+      "models": [
+        "All Vivo products"
+      ],
+      "status": "needs-report",
+      "what": "VivoDataHandlerHelper.b(int) also sends a small negotiation over vendor 0x000A (Qualcomm's own) before the vendor-27 reads; whether those reads answer without it is unconfirmed, since the negotiation's own payload sits behind call targets this pass could not resolve. PairFree sends the vendor-27 reads alone rather than guess the negotiation's bytes.",
+      "reported": "vivo/iQOO integration, 2026-12-25",
+      "needs": "A device report or a recording showing whether vivo's vendor-27 GETs answer on their own, or only after a vendor-10 negotiation.",
+      "read": [
+        {
+          "path": "docs/vivo/PROTOCOL.md",
+          "what": "Section 3: VivoDataHandlerHelper.b(int)'s indices 1 to 3 (vendor 10, commands 768 to 770) and why their call targets could not be resolved further."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/vivo",
+          "glob": "VivoSession\\.kt$",
+          "pattern": "VivoWire\\.VENDOR",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "vivo-battery",
+      "brand": "vivo",
+      "models": [
+        "All Vivo products"
+      ],
+      "status": "needs-report",
+      "what": "vivo's own app reads battery from a vivo/OriginOS Android system broadcast its modified Bluetooth HAL sends, not from any GAIA command: VivoDataHandlerHelper.b(int)'s whole connect-time read list carries no battery entry, and ud/k.java and p288v9/d.java (saveBatteryStatus) take the levels from that broadcast's extras instead.",
+      "reported": "vivo/iQOO integration, 2026-12-25",
+      "needs": "A device report or a recording showing whether the earbuds answer any GAIA battery command at all (one PairFree could send from a non-vivo phone), or confirming there is none.",
+      "read": [
+        {
+          "path": "docs/vivo/PROTOCOL.md",
+          "what": "Section 6, the battery item: ud/k.java, p288v9/d.java and VivoDataHandlerHelper.b(int)'s read list."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/vivo",
+          "glob": "VivoCommands|VivoWire",
+          "pattern": "battery",
+          "expect": "none"
+        },
+        {
+          "root": "docs/vivo",
+          "glob": "PROTOCOL\\.md$",
+          "pattern": "left_battery",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "vivo-audio-effect",
+      "brand": "vivo",
+      "models": [
+        "All Vivo products"
+      ],
+      "status": "open",
+      "what": "set_audio_effect / set_audio_effect_with_customized_sound (280/536) are confirmed command ids, but no readable Kotlin/Java builds their payload; it is suspected to live in the bundled native library libnative-vafx.so (present for arm64-v8a and armeabi-v7a), which this pass identified (listed its exported symbols) but did not disassemble, so the equalizer and audio-effect presets are not built.",
+      "reported": "vivo/iQOO integration, 2026-12-25"
+    },
+    {
+      "id": "vivo-touch-actions",
+      "brand": "vivo",
+      "models": [
+        "All Vivo products"
+      ],
+      "status": "open",
+      "what": "EarbudSettingsFetcher special-cases set_long_press, set_triple_press, set_headwear_list_press and set_touch_operation_button (command 305/336) with byte layouts for the gesture slots, so the slots clearly exist, but the numeric action table (which integer means play/pause, next track, voice assistant and so on) was not found in strings.xml or any resolvable adapter class this pass reached, so touch gestures are not built.",
+      "reported": "vivo/iQOO integration, 2026-12-25"
+    },
+    {
+      "id": "vivo-dual-connection",
+      "brand": "vivo",
+      "models": [
+        "All Vivo products"
+      ],
+      "status": "open",
+      "what": "Dual connection / multipoint, hq_codec_index and volume_adjust style settings are named in EarbudSettingsManager's telemetry map but were not resolved to a GAIA command id in the time this pass had, so they are not built.",
+      "reported": "vivo/iQOO integration, 2026-12-25"
     }
   ]
 }

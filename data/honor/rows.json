@@ -265,8 +265,8 @@
     ]
   },
   "action_start": {
-    "hn_ring_left": "setting_find_start",
-    "hn_ring_right": "setting_find_start"
+    "hn_ring_left": "setting_hw_ring_left",
+    "hn_ring_right": "setting_hw_ring_right"
   },
   "action_stop": {
     "hn_ring_left": "setting_find_stop",

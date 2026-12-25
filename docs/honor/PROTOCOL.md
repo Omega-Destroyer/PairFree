@@ -44,7 +44,7 @@ TLVs (tag, length, value); a length of 128 or more takes two bytes of seven bits
 | Preferred device | `2B 30` / `2B 31` | read tag 1 = automatic, 2 = identifier; write `01 01 01`, or `01 01 00` and the identifier in tag 2 |
 | Switch between HONOR devices | `2B 6B` / `2B 6C` | tag 1 |
 | Find the earbuds | `2B 73`; state `2B 76`, pushed `2B 77` | write tag 1 the side (1 left, 2 right), tag 2 ring or stop; the reply has a tag for each |
-| Fit test | `2B 26` start `01 00` and end `03 00`; results `2B 27` | 0 and 1 left good or not, 2 and 3 right, 4 too noisy |
+| Fit test | `2B 26` start `01 00` and end `03 00`; results `2B 27` | 0 and 1 left good or not, 2 and 3 right, 4 too noisy. The Earbuds 3 Pro also answer 4 while the phone plays a sound (issue #513) |
 | Properties | `01 3A` read, `01 39` write, `01 3B` notice | section 4 |
 
 Left out on purpose: the app's clock sync (`01 05`), its first-use guide flag (`2B 4A`), the case firmware update, and the

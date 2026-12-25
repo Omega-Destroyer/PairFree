@@ -47,6 +47,7 @@ Supported brands (models; tried on):
 • HONOR: 91 earbuds and headphones, none tried yet
 • boAt: 79 earbuds, headphones and neckbands (Airdopes, Rockerz, Nirvana), none tried yet
 • GOBOULT (Boult): earbuds with GOBOULT or Boult in the name, none tried yet
+• Technics: 9, the AZ and A series earbuds and headphones, none tried yet
 
 Each is built from the brand's own app, checked against open-source projects and device reports.
 
@@ -69,4 +70,4 @@ Close the brand's own app before using PairFree: only one app can control the ea
 
 Thanks to everyone who sent device reports: CONTRIBUTORS.md on GitHub.
 
-PairFree is an independent project. It is not affiliated with or endorsed by SOUNDPEATS, Anker, Samsung, Sony, Bose, Harman (JBL), Apple, Nothing, Google, QCY, 1MORE, EarFun, Cambridge Audio, OnePlus, OPPO, Sennheiser, Jabra, Skullcandy, Huawei, HONOR, Baseus, Dell, Fairphone, Moondrop, Yandex, Beyerdynamic, Teufel, Motorola, KZ, Xiaomi, TOZO, Walker's, EPOS, boAt or GOBOULT.
+PairFree is an independent project. It is not affiliated with or endorsed by SOUNDPEATS, Anker, Samsung, Sony, Bose, Harman (JBL), Apple, Nothing, Google, QCY, 1MORE, EarFun, Cambridge Audio, OnePlus, OPPO, Sennheiser, Jabra, Skullcandy, Huawei, HONOR, Baseus, Dell, Fairphone, Moondrop, Yandex, Beyerdynamic, Teufel, Motorola, KZ, Xiaomi, TOZO, Walker's, EPOS, boAt, GOBOULT or Technics.

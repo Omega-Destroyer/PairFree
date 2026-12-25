@@ -1,10 +1,10 @@
-package io.github.omegadestroyer.pairfree.protocol.dell
+package io.github.omegadestroyer.pairfree.protocol.airoha
 
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblRace
 import io.github.omegadestroyer.pairfree.protocol.jbl.RacePacket
 
-/** A chain of acknowledged messages around Dell's stored settings: each goes out once the one before it was accepted, on the agent or relayed to its peer. */
-internal open class DellNvJob(private val paired: Boolean) {
+/** Runs an acknowledged NV transaction on the agent and, when requested, its relay peer. */
+internal open class AirohaNvJob(private val paired: Boolean) {
     private class Step(val command: () -> RacePacket, val peer: Boolean, val verify: (RacePacket) -> Boolean)
 
     private val steps = ArrayDeque<Step>()
@@ -80,6 +80,12 @@ internal open class DellNvJob(private val paired: Boolean) {
         add(RacePacket.of(NV_RESERVE, length and 255, length shr 8), peer) { it.status > 0 }
     }
 
+    protected fun writeNv(key: Int, data: ByteArray, peer: Boolean = false) {
+        reserve(data.size, peer)
+        val header = byteArrayOf(key.toByte(), (key shr 8).toByte())
+        add(RacePacket(JblRace.NV_WRITE, header + data), peer) { it.status == 0 }
+    }
+
     /** Reserves room and writes [size] bytes of [data] to [key], on the peer first as the SDK does; [data] may depend on an earlier step's reply. */
     protected fun saveNv(key: Int, size: Int, peerReserveSize: Int = size, data: () -> ByteArray) {
         val command = { RacePacket(JblRace.NV_WRITE, byteArrayOf(key.toByte(), (key shr 8).toByte()) + data()) }
@@ -94,6 +100,8 @@ internal open class DellNvJob(private val paired: Boolean) {
     companion object {
         const val NV_RESERVE = 0x0a03
         private val MMI = setOf(JblRace.MMI_GET, JblRace.MMI_SET)
+        private fun ByteArray.u8(offset: Int): Int = getOrNull(offset)?.toInt()?.and(255) ?: -1
+        private fun ByteArray.u16(offset: Int): Int = u8(offset) or (u8(offset + 1) shl 8)
 
         private fun matches(command: RacePacket, reply: RacePacket): Boolean =
             command.id == reply.id && reply.type == JblRace.TYPE_RESPONSE &&

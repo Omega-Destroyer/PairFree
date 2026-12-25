@@ -178,6 +178,8 @@ A language is one file ([docs/TRANSLATING.md](docs/TRANSLATING.md)). Translators
 | [@tushar2002varshney](https://github.com/tushar2002varshney) | Rockerz 551 ANC Pro | The report that showed its services ([#491](https://github.com/Omega-Destroyer/PairFree/issues/491)) |
 | [@lunnixzbw](https://github.com/lunnixzbw) | GOBOULT Z40 Pro V2.0 | The report that showed its Bluetooth name and services, the first GOBOULT reading PairFree has ([#326](https://github.com/Omega-Destroyer/PairFree/issues/326)) |
 | [@Trived7](https://github.com/Trived7) | Boult Z40 | A report with its name and services, and the name of the Goboult Amp app ([#445](https://github.com/Omega-Destroyer/PairFree/issues/445)) |
+| [@tool19912-cyber](https://github.com/tool19912-cyber) | Technics EAH-AZ100 | The first request for Technics ([#290](https://github.com/Omega-Destroyer/PairFree/issues/290)) |
+| [@MirceaMx](https://github.com/MirceaMx) | Technics EAH-AZ80 and EAH-AZ100 | The request for Technics ([#431](https://github.com/Omega-Destroyer/PairFree/issues/431)) |
 
 ## And the projects PairFree learns from
 

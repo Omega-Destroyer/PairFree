@@ -302,5 +302,13 @@
     "page": "docs/devices/goboult.md",
     "slug": "goboult",
     "table": "gen_goboult_table"
+  },
+  "technics": {
+    "maker": "TECHNICS",
+    "name": "Technics",
+    "class": "Technics",
+    "page": "docs/devices/technics.md",
+    "slug": "technics",
+    "table": "gen_technics_table"
   }
 }

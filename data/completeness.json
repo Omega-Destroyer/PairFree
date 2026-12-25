@@ -11820,6 +11820,214 @@
           "expect": "some"
         }
       ]
+    },
+    {
+      "id": "technics-brand-build",
+      "brand": "technics",
+      "models": [
+        "All Technics products"
+      ],
+      "status": "built",
+      "what": "Technics Audio Connect 5.0.1 is built: nine models, the settings, custom EQ and device save, fit test, ANC optimization, gestures, wake word, recommended settings, Auracast, on Android, Windows and Linux. Not tried on a device (issues #290, #431).",
+      "reported": "Issues #290, #431",
+      "read": [],
+      "evidence": []
+    },
+    {
+      "id": "technics-fit-recommendation",
+      "brand": "technics",
+      "models": [
+        "EAH-AZ80",
+        "EAH-AZ60M2",
+        "EAH-AZ100"
+      ],
+      "status": "built",
+      "what": "The app's longer fit wizard compares several measurements and recommends a tip size. PairFree shows each measurement's two scores, so tips can be compared by running the test again.",
+      "reported": "Technics integration, 2026-12-24",
+      "read": [],
+      "evidence": []
+    },
+    {
+      "id": "technics-language-packages",
+      "brand": "technics",
+      "models": [
+        "All Technics products"
+      ],
+      "status": "blocked",
+      "what": "From the second generation the voice guidance language, and the Alexa wake word language, are changed by transferring a package as firmware. PairFree reads the language and offers the wake word switch, never the transfer.",
+      "reported": "Technics integration, 2026-12-24",
+      "rule": "firmware",
+      "read": [
+        {
+          "path": "E:/Builds/research/technics-2026-12-01/jadx/sources/com/panasonic/audioconnect/airoha/zui/view/settings/VoiceLanguageFragmentZui.java",
+          "what": "VERSION2 and later start a FotaManager download and transfer; only VERSION1 writes command 5."
+        },
+        {
+          "path": "E:/Builds/research/technics-2026-12-01/jadx/sources/com/panasonic/audioconnect/airoha/zui/view/settings/StartAlexaByVoiceSettingFragmentZui.java",
+          "what": "A new wake word language starts a voice trigger transfer through FotaManager."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/technics-2026-12-01/jadx/sources/com/panasonic/audioconnect",
+          "glob": ".java",
+          "pattern": "startVpBinaryDownload",
+          "expect": "some"
+        },
+        {
+          "root": "E:/Builds/research/technics-2026-12-01/jadx/sources/com/panasonic/audioconnect",
+          "glob": ".java",
+          "pattern": "TransferType\\.VOICE_TRIGGER",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "technics-firmware-and-reset",
+      "brand": "technics",
+      "models": [
+        "All Technics products"
+      ],
+      "status": "blocked",
+      "what": "The app updates firmware and initializes the headphones (command 65). Neither is ever sent.",
+      "reported": "Technics integration, 2026-12-24",
+      "rule": "factory reset",
+      "read": [
+        {
+          "path": "E:/Builds/research/technics-2026-12-01/jadx/sources/com/panasonic/audioconnect/airoha/zui/view/settings/DeviceInfoFragmentZui.java",
+          "what": "requestInitializeToLib and the firmware update dialogs."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/technics-2026-12-01/jadx/sources/com/panasonic/audioconnect",
+          "glob": ".java",
+          "pattern": "requestInitializeToLib",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "technics-justmyvoice-trial",
+      "brand": "technics",
+      "models": [
+        "EAH-A800",
+        "EAH-AZ60",
+        "EAH-AZ40",
+        "EAH-AZ80",
+        "EAH-AZ60M2",
+        "EAH-AZ100"
+      ],
+      "status": "blocked",
+      "what": "The Just My Voice trial records the phone's microphone and plays it back.",
+      "reported": "Technics integration, 2026-12-24",
+      "rule": "permission the owner has not allowed",
+      "read": [
+        {
+          "path": "E:/Builds/research/technics-2026-12-01/jadx/sources/com/panasonic/audioconnect/ui/view/trial/JustMyVoiceActivity.java",
+          "what": "Records with AudioRecord after command 47."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/technics-2026-12-01/jadx/sources/com/panasonic/audioconnect/ui/view/trial",
+          "glob": ".java",
+          "pattern": "AudioRecord",
+          "expect": "some"
+        },
+        {
+          "root": "android/app/src/main",
+          "glob": "AndroidManifest.xml",
+          "pattern": "RECORD_AUDIO",
+          "expect": "none"
+        }
+      ]
+    },
+    {
+      "id": "technics-eq-qr-share",
+      "brand": "technics",
+      "models": [
+        "EAH-A1000"
+      ],
+      "status": "not-applicable",
+      "what": "The A1000's QR code is the app's own way to pass a curve between phones, not a control of the headphones; PairFree shares curves as equalizer profiles.",
+      "reported": "Technics integration, 2026-12-24",
+      "read": [
+        {
+          "path": "E:/Builds/research/technics-2026-12-01/jadx/sources/com/panasonic/audioconnect/airoha/zui/view/CustomShareMakeQRcodeFragment.java",
+          "what": "Encodes the curve as a QR image."
+        },
+        {
+          "path": "E:/Builds/research/technics-2026-12-01/jadx/sources/com/panasonic/audioconnect/airoha/zui/view/CustomShareScanQRcodeFragment.java",
+          "what": "Scans one with the camera and opens it in the editor."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/technics-2026-12-01/jadx/sources/com/panasonic/audioconnect",
+          "glob": ".java",
+          "pattern": "MakeQRcode",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "technics-app-only-features",
+      "brand": "technics",
+      "models": [
+        "All Technics products"
+      ],
+      "status": "not-applicable",
+      "what": "Home screen tiles, the earbuds' nickname, the body colour chosen for the pictures, cleaning and maintenance reminders, usage uploads and store demonstration mode are the app's own.",
+      "reported": "Technics integration, 2026-12-24",
+      "read": [
+        {
+          "path": "E:/Builds/research/technics-2026-12-01/jadx/sources/com/panasonic/audioconnect/manager/HomeKeyCustomizeManager.java",
+          "what": "Stores the order of the home tiles in the app."
+        },
+        {
+          "path": "E:/Builds/research/technics-2026-12-01/jadx/sources/com/panasonic/audioconnect/airoha/zui/view/settings/DeviceNameFragmentZui.java",
+          "what": "Keeps a nickname in the app settings."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/technics-2026-12-01/jadx/sources/com/panasonic/audioconnect",
+          "glob": ".java",
+          "pattern": "setNickname",
+          "expect": "some"
+        },
+        {
+          "root": "E:/Builds/research/technics-2026-12-01/jadx/sources/com/panasonic/audioconnect",
+          "glob": ".java",
+          "pattern": "HomeKeyCustomize",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "technics-leakage-prevention",
+      "brand": "technics",
+      "models": [
+        "All Technics products"
+      ],
+      "status": "not-applicable",
+      "what": "Polite mode (leakage prevention) is in the app but switched off for every model.",
+      "reported": "Technics integration, 2026-12-24",
+      "read": [
+        {
+          "path": "E:/Builds/research/technics-2026-12-01/jadx/sources/com/panasonic/audioconnect/data/Constants.java",
+          "what": "hasLeakagePrevention returns false."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/technics-2026-12-01/jadx/sources/com/panasonic/audioconnect/data",
+          "glob": ".java",
+          "pattern": "hasLeakagePrevention",
+          "expect": "some"
+        }
+      ]
     }
   ]
 }

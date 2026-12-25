@@ -1,0 +1,20 @@
+# Open items and scope
+
+- Factory touch/button defaults and firmware-captured availability matrix. blocked: model firmware supplies the factory table and runtime capability bits; checked: KeyCustomizeManager initialization and examples, KeyCustomizeActivityZui, StageGetKeymap and StageInitKeymap. A user can record the current per-side map on a new or already-defaulted unit and its command 0 response. This does not require issuing a reset.
+- Real LE and Classic switching. blocked: the production model's reconnection, bond retention and media handoff need real firmware; checked: DeviceManager profile selection, DeviceMmiAiroha3–5 link builders, LeAudioSettingFragmentZui and the existing PairFree GATT fixtures. Use an ordinary user-requested device mode change and observe the link and readback. AZ100 and A1000 have different vendor pairing dialogs.
+- Auracast physical acceptance. blocked: the real broadcast state transitions, RF behavior and status responses depend on the headphone firmware and a broadcast source; checked: AuracastFragmentZui and MmiStageLeaudio* request/confirmation/indication flow. Record discovery and selection of a test broadcaster, eventual receive state, and stopping it on each supported family. Include encrypted-path status only, without the entered code or broadcaster identity.
+- Head Gesture Control. blocked: no exposed consumer or packet is tied to the English resources in the supplied APK, so the availability and any firmware operation need evidence from a device/App build that surfaces the setting; checked: id_03143–id_03156 names and public resource index, navigation layout, SettingsPreferenceFragmentZui, KeyCustomizeManager, and Panasonic command table. Dolby Head Tracking is a distinct, active control at 99/100.
+- Firmware and voice bundles. blocked: needs server data: the model-scoped HTTPS GET /pinfo/{model}/ used by AsyncHttpRequest and AsyncHttpRequestVp for firmware and voice-package metadata, which are excluded from ordinary controls; checked: the FOTA classes, language revision stages and bundled binary asset directory. No catalogue or feature mapping in this package depends on their server data.
+- SDK-only entries without an end-user path retain their names and reason in commands.json. In particular, Polite mode is gated off by Constants.hasLeakagePrevention, and NC button counts are diagnostic. No hidden write is required to use the corresponding retail audio or gesture settings.
+
+- EQ preset coefficient tables. blocked: the Sound Enhancement screen selects device DSP banks and the preset coefficients are held in firmware; checked: SoundModeFragmentZui.sendMode, AirohaPeqMgr, PeqUiDataStru and both custom PEQ libraries. The app exposes the preset names, bank IDs and custom coefficient calculation. A bank selection does not require a reconstructed preset curve.
+
+## Never send
+
+- Panasonic 1 provisioning model ID, 27 restoring firmware keymap defaults, 41 diagnostic log erase, 65 factory initialization and 66 immediate power-off.
+- Airoha reboot/reset, assert, flash/storage erasure, and FOTA preparation/start/write/commit/stop/cancel operations. Named SDK IDs are tagged in commands.json. Firmware-update-specific low-numbered operations belong to the updater context and can overlap Panasonic setting numbers. Exclude the updater path as a whole.
+- The RACE BIS session clear is a broadcast-session operation, isolated from full-device reset. LE Audio changes require the model's vendor confirmation because a change can affect pairing.
+
+## Differences from other projects
+
+No third-party implementation supplied the new control layouts. The old PairFree Technics branch can exercise an A1000 button-map fixture. That proves the fixture and client path. The vendor retail settings suppress the customization entry for ALWAYS_ON_NOKEY, so the fixture does not establish a retail A1000 feature. PairFree's GATT fallback and relaxed name matching are also broader than the vendor's exact DeviceModel name matching and active-profile selection.

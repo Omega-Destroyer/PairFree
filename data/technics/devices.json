@@ -1,0 +1,169 @@
+{
+  "_about": "The nine products of Technics Audio Connect 5.0.1 (Constants, DeviceMmiConstants) with the regional model IDs command 0 returns. One Airoha RACE protocol in five generations; what each model offers is in TechnicsProduct. None tried with PairFree.",
+  "products": [
+    {
+      "name": "EAH-AZ70W",
+      "generation": 1,
+      "form": "EARBUDS",
+      "ids": [
+        16,
+        19,
+        20
+      ],
+      "anc": true,
+      "legacy": true,
+      "hardware_test": false,
+      "aliases": [
+        "EAH-AZ70WE",
+        "EAH-AZ70WPP"
+      ]
+    },
+    {
+      "name": "EAH-A800",
+      "generation": 2,
+      "form": "HEADPHONES",
+      "ids": [
+        65,
+        66
+      ],
+      "anc": true,
+      "legacy": false,
+      "hardware_test": false,
+      "aliases": [
+        "EAH-A800E",
+        "EAH-A800G"
+      ]
+    },
+    {
+      "name": "EAH-AZ60",
+      "generation": 2,
+      "form": "EARBUDS",
+      "ids": [
+        80,
+        81,
+        82,
+        83
+      ],
+      "anc": true,
+      "legacy": false,
+      "hardware_test": false,
+      "aliases": [
+        "EAH-AZ60E",
+        "EAH-AZ60G",
+        "EAH-AZ60P"
+      ]
+    },
+    {
+      "name": "EAH-AZ40",
+      "generation": 2,
+      "form": "EARBUDS",
+      "ids": [
+        96,
+        97,
+        98,
+        99
+      ],
+      "anc": false,
+      "legacy": false,
+      "hardware_test": false,
+      "aliases": [
+        "EAH-AZ40E",
+        "EAH-AZ40G",
+        "EAH-AZ40P"
+      ]
+    },
+    {
+      "name": "EAH-AZ80",
+      "generation": 3,
+      "form": "EARBUDS",
+      "ids": [
+        112,
+        113,
+        114,
+        115
+      ],
+      "anc": true,
+      "legacy": false,
+      "hardware_test": false,
+      "aliases": [
+        "EAH-AZ80E",
+        "EAH-AZ80G",
+        "EAH-AZ80P"
+      ]
+    },
+    {
+      "name": "EAH-AZ60M2",
+      "generation": 3,
+      "form": "EARBUDS",
+      "ids": [
+        128,
+        129,
+        130,
+        131
+      ],
+      "anc": true,
+      "legacy": false,
+      "hardware_test": false,
+      "aliases": [
+        "EAH-AZ60M2E",
+        "EAH-AZ60M2G",
+        "EAH-AZ60M2P"
+      ]
+    },
+    {
+      "name": "EAH-AZ40M2",
+      "generation": 3,
+      "form": "EARBUDS",
+      "ids": [
+        144,
+        145,
+        146,
+        147
+      ],
+      "anc": true,
+      "legacy": false,
+      "hardware_test": false,
+      "aliases": [
+        "EAH-AZ40M2E",
+        "EAH-AZ40M2G",
+        "EAH-AZ40M2P"
+      ]
+    },
+    {
+      "name": "EAH-AZ100",
+      "generation": 4,
+      "form": "EARBUDS",
+      "ids": [
+        160,
+        161,
+        162,
+        163
+      ],
+      "anc": true,
+      "legacy": false,
+      "hardware_test": false,
+      "aliases": [
+        "EAH-AZ100E",
+        "EAH-AZ100G",
+        "EAH-AZ100P"
+      ]
+    },
+    {
+      "name": "EAH-A1000",
+      "generation": 5,
+      "form": "HEADPHONES",
+      "ids": [
+        192,
+        193,
+        194
+      ],
+      "anc": true,
+      "legacy": false,
+      "hardware_test": false,
+      "aliases": [
+        "EAH-A1000E",
+        "EAH-A1000G"
+      ]
+    }
+  ]
+}

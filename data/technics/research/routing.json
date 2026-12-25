@@ -1,0 +1,576 @@
+{
+  "identification": "The vendor matches the selected Android Bluetooth name to Constants.DeviceModel and instantiates the model-dependent MMI. Regional enum IDs can share a Bluetooth name. Confirm the returned u16le product ID using command 0. DeviceManager passes the live LE Audio profile result to generations 3–5, which select the Airoha GATT link for an active LE Audio connection and the Airoha SPP link otherwise. The stored setting is a separate value. The AZ70W has legacy LE advertising aliases; its RACE control path uses Classic. The A1000 USB and analog entries are audio input states. Some IDs have an MMI family decode but no separate Android name row.",
+  "services": {
+    "classic_sdp": "00000000-0000-0000-0099-aabbccddeeff",
+    "ble_service": "5052494D-2DAB-0341-6972-6F6861424C45",
+    "ble_write": "43484152-2DAB-3241-6972-6F6861424C45",
+    "ble_notify": "43484152-2DAB-3141-6972-6F6861424C45",
+    "ble_cccd": "00002902-0000-1000-8000-00805F9B34FB",
+    "evidence": "UuidTable and GattLinkParam"
+  },
+  "products": [
+    {
+      "name": "EAH-AZ70W",
+      "kind": "earbuds",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "Airoha RACE / Panasonic MMI gen 1",
+      "features": [
+        "battery",
+        "firmware_version",
+        "eq_preset",
+        "custom_eq",
+        "ambient_sound",
+        "voice_language",
+        "auto_power_off",
+        "noise_cancelling",
+        "find_headphones",
+        "touch_assignments_if_advertised"
+      ],
+      "eq_route": {
+        "bank_read": "0x0901",
+        "bank_write": "0x0900",
+        "module": 0,
+        "custom_ui_keys": [
+          "EF00"
+        ],
+        "coefficient_keys": [
+          62076
+        ],
+        "preview": "0x0E03",
+        "writer": "AB153x"
+      },
+      "identify": {
+        "via": "name",
+        "names": [
+          "EAH-AZ70W"
+        ],
+        "le_advertising_names": [
+          "LE-EAH-AZ70W",
+          "LE-EAH-AZ70WE",
+          "LE-EAH-AZ70WPP"
+        ],
+        "confirm_command": "0x0000",
+        "product_ids": [
+          16,
+          19,
+          20
+        ]
+      },
+      "evidence": [
+        "Constants.DeviceModel, getUnitVersion, model helpers",
+        "DeviceMmiConstants MODEL_NAME fields and DeviceManager.createDeviceMmi",
+        "SettingsPreferenceFragmentZui.refreshZui",
+        "DeviceMmiAiroha through DeviceMmiAiroha5 link creation and PEQ methods"
+      ],
+      "status": "read"
+    },
+    {
+      "name": "EAH-A800",
+      "kind": "headphones",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "Airoha RACE / Panasonic MMI gen 2",
+      "features": [
+        "battery",
+        "firmware_version",
+        "eq_preset",
+        "custom_eq",
+        "ambient_sound",
+        "voice_language",
+        "auto_power_off",
+        "noise_cancelling",
+        "multipoint",
+        "ambient_style",
+        "audio_delay_if_advertised",
+        "wear_detection",
+        "nc_button_assignments_if_advertised",
+        "anc_optimization_if_advertised"
+      ],
+      "eq_route": {
+        "bank_read": "0x0901",
+        "bank_write": "0x0900",
+        "module": 0,
+        "custom_ui_keys": [
+          "EF00"
+        ],
+        "coefficient_keys": [
+          62076
+        ],
+        "preview": "0x0E03",
+        "writer": "NativePeq"
+      },
+      "identify": {
+        "via": "name",
+        "names": [
+          "EAH-A800"
+        ],
+        "le_advertising_names": [],
+        "confirm_command": "0x0000",
+        "product_ids": [
+          65,
+          66
+        ]
+      },
+      "evidence": [
+        "Constants.DeviceModel, getUnitVersion, model helpers",
+        "DeviceMmiConstants MODEL_NAME fields and DeviceManager.createDeviceMmi",
+        "SettingsPreferenceFragmentZui.refreshZui",
+        "DeviceMmiAiroha through DeviceMmiAiroha5 link creation and PEQ methods"
+      ],
+      "status": "read"
+    },
+    {
+      "name": "EAH-AZ60",
+      "kind": "earbuds",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "Airoha RACE / Panasonic MMI gen 2",
+      "features": [
+        "battery",
+        "firmware_version",
+        "eq_preset",
+        "custom_eq",
+        "ambient_sound",
+        "voice_language",
+        "auto_power_off",
+        "noise_cancelling",
+        "find_headphones",
+        "touch_assignments_if_advertised",
+        "multipoint",
+        "ambient_style",
+        "audio_delay_if_advertised",
+        "anc_optimization_if_advertised"
+      ],
+      "eq_route": {
+        "bank_read": "0x0901",
+        "bank_write": "0x0900",
+        "module": 0,
+        "custom_ui_keys": [
+          "EF00"
+        ],
+        "coefficient_keys": [
+          62076
+        ],
+        "preview": "0x0E03",
+        "writer": "NativePeq"
+      },
+      "identify": {
+        "via": "name",
+        "names": [
+          "EAH-AZ60"
+        ],
+        "le_advertising_names": [],
+        "confirm_command": "0x0000",
+        "product_ids": [
+          80,
+          81,
+          82,
+          83
+        ]
+      },
+      "evidence": [
+        "Constants.DeviceModel, getUnitVersion, model helpers",
+        "DeviceMmiConstants MODEL_NAME fields and DeviceManager.createDeviceMmi",
+        "SettingsPreferenceFragmentZui.refreshZui",
+        "DeviceMmiAiroha through DeviceMmiAiroha5 link creation and PEQ methods"
+      ],
+      "status": "read"
+    },
+    {
+      "name": "EAH-AZ40",
+      "kind": "earbuds",
+      "transport": [
+        "classic"
+      ],
+      "protocol": "Airoha RACE / Panasonic MMI gen 2",
+      "features": [
+        "battery",
+        "firmware_version",
+        "eq_preset",
+        "custom_eq",
+        "ambient_sound",
+        "voice_language",
+        "auto_power_off",
+        "find_headphones",
+        "touch_assignments_if_advertised",
+        "multipoint",
+        "ambient_style",
+        "audio_delay_if_advertised"
+      ],
+      "eq_route": {
+        "bank_read": "0x0901",
+        "bank_write": "0x0900",
+        "module": 0,
+        "custom_ui_keys": [
+          "EF00"
+        ],
+        "coefficient_keys": [
+          62076
+        ],
+        "preview": "0x0E03",
+        "writer": "NativePeq"
+      },
+      "identify": {
+        "via": "name",
+        "names": [
+          "EAH-AZ40"
+        ],
+        "le_advertising_names": [],
+        "confirm_command": "0x0000",
+        "product_ids": [
+          96,
+          97,
+          98,
+          99
+        ]
+      },
+      "evidence": [
+        "Constants.DeviceModel, getUnitVersion, model helpers",
+        "DeviceMmiConstants MODEL_NAME fields and DeviceManager.createDeviceMmi",
+        "SettingsPreferenceFragmentZui.refreshZui",
+        "DeviceMmiAiroha through DeviceMmiAiroha5 link creation and PEQ methods"
+      ],
+      "status": "read"
+    },
+    {
+      "name": "EAH-AZ80",
+      "kind": "earbuds",
+      "transport": [
+        "classic",
+        "ble"
+      ],
+      "protocol": "Airoha RACE / Panasonic MMI gen 3",
+      "features": [
+        "battery",
+        "firmware_version",
+        "eq_preset",
+        "custom_eq",
+        "ambient_sound",
+        "voice_language",
+        "auto_power_off",
+        "noise_cancelling",
+        "find_headphones",
+        "touch_assignments_if_advertised",
+        "multipoint",
+        "ambient_style",
+        "audio_delay_if_advertised",
+        "wear_detection",
+        "eartip_fit",
+        "anc_optimization_if_advertised",
+        "three_device_multipoint",
+        "voice_guidance_customization",
+        "le_audio_if_advertised"
+      ],
+      "eq_route": {
+        "bank_read": "0x0901",
+        "bank_write": "0x0900",
+        "module": 0,
+        "custom_ui_keys": [
+          "EF00"
+        ],
+        "coefficient_keys": [
+          62076
+        ],
+        "preview": "0x0E03",
+        "writer": "NativePeq"
+      },
+      "identify": {
+        "via": "name",
+        "names": [
+          "Technics EAH-AZ80"
+        ],
+        "le_advertising_names": [],
+        "confirm_command": "0x0000",
+        "product_ids": [
+          112,
+          113,
+          114,
+          115
+        ]
+      },
+      "evidence": [
+        "Constants.DeviceModel, getUnitVersion, model helpers",
+        "DeviceMmiConstants MODEL_NAME fields and DeviceManager.createDeviceMmi",
+        "SettingsPreferenceFragmentZui.refreshZui",
+        "DeviceMmiAiroha through DeviceMmiAiroha5 link creation and PEQ methods"
+      ],
+      "status": "read"
+    },
+    {
+      "name": "EAH-AZ60M2",
+      "kind": "earbuds",
+      "transport": [
+        "classic",
+        "ble"
+      ],
+      "protocol": "Airoha RACE / Panasonic MMI gen 3",
+      "features": [
+        "battery",
+        "firmware_version",
+        "eq_preset",
+        "custom_eq",
+        "ambient_sound",
+        "voice_language",
+        "auto_power_off",
+        "noise_cancelling",
+        "find_headphones",
+        "touch_assignments_if_advertised",
+        "multipoint",
+        "ambient_style",
+        "audio_delay_if_advertised",
+        "wear_detection",
+        "eartip_fit",
+        "anc_optimization_if_advertised",
+        "three_device_multipoint",
+        "voice_guidance_customization",
+        "le_audio_if_advertised"
+      ],
+      "eq_route": {
+        "bank_read": "0x0901",
+        "bank_write": "0x0900",
+        "module": 0,
+        "custom_ui_keys": [
+          "EF00"
+        ],
+        "coefficient_keys": [
+          62076
+        ],
+        "preview": "0x0E03",
+        "writer": "NativePeq"
+      },
+      "identify": {
+        "via": "name",
+        "names": [
+          "Technics EAH-AZ60M2"
+        ],
+        "le_advertising_names": [],
+        "confirm_command": "0x0000",
+        "product_ids": [
+          128,
+          129,
+          130,
+          131
+        ]
+      },
+      "evidence": [
+        "Constants.DeviceModel, getUnitVersion, model helpers",
+        "DeviceMmiConstants MODEL_NAME fields and DeviceManager.createDeviceMmi",
+        "SettingsPreferenceFragmentZui.refreshZui",
+        "DeviceMmiAiroha through DeviceMmiAiroha5 link creation and PEQ methods"
+      ],
+      "status": "read"
+    },
+    {
+      "name": "EAH-AZ40M2",
+      "kind": "earbuds",
+      "transport": [
+        "classic",
+        "ble"
+      ],
+      "protocol": "Airoha RACE / Panasonic MMI gen 3",
+      "features": [
+        "battery",
+        "firmware_version",
+        "eq_preset",
+        "custom_eq",
+        "ambient_sound",
+        "voice_language",
+        "auto_power_off",
+        "noise_cancelling",
+        "find_headphones",
+        "touch_assignments_if_advertised",
+        "multipoint",
+        "ambient_style",
+        "audio_delay_if_advertised",
+        "three_device_multipoint",
+        "voice_guidance_customization",
+        "le_audio_if_advertised"
+      ],
+      "eq_route": {
+        "bank_read": "0x0901",
+        "bank_write": "0x0900",
+        "module": 0,
+        "custom_ui_keys": [
+          "EF00"
+        ],
+        "coefficient_keys": [
+          62076
+        ],
+        "preview": "0x0E03",
+        "writer": "NativePeq"
+      },
+      "identify": {
+        "via": "name",
+        "names": [
+          "Technics EAH-AZ40M2"
+        ],
+        "le_advertising_names": [],
+        "confirm_command": "0x0000",
+        "product_ids": [
+          144,
+          145,
+          146,
+          147
+        ]
+      },
+      "evidence": [
+        "Constants.DeviceModel, getUnitVersion, model helpers",
+        "DeviceMmiConstants MODEL_NAME fields and DeviceManager.createDeviceMmi",
+        "SettingsPreferenceFragmentZui.refreshZui",
+        "DeviceMmiAiroha through DeviceMmiAiroha5 link creation and PEQ methods"
+      ],
+      "status": "read"
+    },
+    {
+      "name": "EAH-AZ100",
+      "kind": "earbuds",
+      "transport": [
+        "classic",
+        "ble"
+      ],
+      "protocol": "Airoha RACE / Panasonic MMI gen 4",
+      "features": [
+        "battery",
+        "firmware_version",
+        "eq_preset",
+        "custom_eq",
+        "ambient_sound",
+        "voice_language",
+        "auto_power_off",
+        "noise_cancelling",
+        "find_headphones",
+        "touch_assignments_if_advertised",
+        "multipoint",
+        "ambient_style",
+        "audio_delay_if_advertised",
+        "wear_detection",
+        "eartip_fit",
+        "anc_optimization_if_advertised",
+        "three_device_multipoint",
+        "voice_guidance_customization",
+        "le_audio_if_advertised",
+        "auracast_when_le_enabled",
+        "adaptive_anc",
+        "spatial_audio",
+        "dolby_head_tracking",
+        "voice_focus_ai",
+        "one_touch_conversation"
+      ],
+      "eq_route": {
+        "bank_read": "0x0901",
+        "bank_write": "0x0900",
+        "module": 0,
+        "custom_ui_keys": [
+          "EF00",
+          "EF01",
+          "EF02"
+        ],
+        "coefficient_keys": [
+          58412,
+          58413,
+          58414
+        ],
+        "preview": "0x0E03",
+        "writer": "NativePeq"
+      },
+      "identify": {
+        "via": "name",
+        "names": [
+          "Technics EAH-AZ100"
+        ],
+        "le_advertising_names": [],
+        "confirm_command": "0x0000",
+        "product_ids": [
+          160,
+          161,
+          162,
+          163
+        ]
+      },
+      "evidence": [
+        "Constants.DeviceModel, getUnitVersion, model helpers",
+        "DeviceMmiConstants MODEL_NAME fields and DeviceManager.createDeviceMmi",
+        "SettingsPreferenceFragmentZui.refreshZui",
+        "DeviceMmiAiroha through DeviceMmiAiroha5 link creation and PEQ methods"
+      ],
+      "status": "read"
+    },
+    {
+      "name": "EAH-A1000",
+      "kind": "headphones",
+      "transport": [
+        "classic",
+        "ble"
+      ],
+      "protocol": "Airoha RACE / Panasonic MMI gen 5",
+      "features": [
+        "battery",
+        "firmware_version",
+        "eq_preset",
+        "custom_eq",
+        "ambient_sound",
+        "voice_language",
+        "auto_power_off",
+        "noise_cancelling",
+        "multipoint",
+        "ambient_style",
+        "audio_delay_if_advertised",
+        "wear_detection",
+        "three_device_multipoint",
+        "voice_guidance_customization",
+        "le_audio_if_advertised",
+        "auracast_when_le_enabled",
+        "adaptive_anc",
+        "spatial_audio",
+        "dolby_head_tracking",
+        "volume_balance",
+        "registered_devices",
+        "battery_low_announcement",
+        "usb_audio_input",
+        "analog_audio_input",
+        "anc_optimization_if_advertised"
+      ],
+      "eq_route": {
+        "bank_read": "0x0901",
+        "bank_write": "0x0900",
+        "module": 0,
+        "custom_ui_keys": [
+          "EF00",
+          "EF01",
+          "EF02"
+        ],
+        "coefficient_keys": [
+          58412,
+          58413,
+          58414
+        ],
+        "preview": "0x0E03",
+        "writer": "NativePeq"
+      },
+      "identify": {
+        "via": "name",
+        "names": [
+          "Technics EAH-A1000"
+        ],
+        "le_advertising_names": [],
+        "confirm_command": "0x0000",
+        "product_ids": [
+          192,
+          193,
+          194
+        ]
+      },
+      "evidence": [
+        "Constants.DeviceModel, getUnitVersion, model helpers",
+        "DeviceMmiConstants MODEL_NAME fields and DeviceManager.createDeviceMmi",
+        "SettingsPreferenceFragmentZui.refreshZui",
+        "DeviceMmiAiroha through DeviceMmiAiroha5 link creation and PEQ methods"
+      ],
+      "status": "read"
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "vectors": [
+    {
+      "name": "Model query",
+      "input": {
+        "command": "0x0000"
+      },
+      "bytes": "05 5A 02 00 00 00",
+      "evidence": "RaceCmdGetModelId and StageGetModelId",
+      "status": "read"
+    },
+    {
+      "name": "Outside sound ANC 100 and Ambient 50",
+      "input": {
+        "command": "0x000B",
+        "mode": 1,
+        "anc": 100,
+        "ambient": 50
+      },
+      "bytes": "05 5A 05 00 0B 00 01 64 32",
+      "evidence": "StageSetOutsideCtrl; StageGetOutsideCtrl",
+      "status": "read"
+    },
+    {
+      "name": "Get right touch table",
+      "input": {
+        "command": "0x0019",
+        "side": 1,
+        "sensor": 0
+      },
+      "bytes": "05 5A 04 00 19 00 01 00",
+      "evidence": "StageGetKeymap",
+      "status": "read"
+    },
+    {
+      "name": "LE option enabled",
+      "input": {
+        "command": "0x005A",
+        "mode": 1
+      },
+      "bytes": "05 5A 03 00 5A 00 01",
+      "evidence": "StageSetLeAudioSetting; StageGetLeAudioSetting",
+      "status": "read"
+    },
+    {
+      "name": "One-touch Conversation preset",
+      "input": {
+        "command": "0x0062",
+        "guide": 0
+      },
+      "bytes": "05 5A 03 00 62 00 00",
+      "evidence": "UsageGuideRecommendFragmentZui; StageSetUsageGuide",
+      "status": "read"
+    },
+    {
+      "name": "Auracast current receive state",
+      "input": {
+        "command": "0x2208"
+      },
+      "bytes": "05 5A 02 00 08 22",
+      "evidence": "MmiStageLeaudioGetBisState; AuracastFragmentZui.eventReceiveBisStateCfm",
+      "status": "read"
+    },
+    {
+      "name": "Auracast scan start",
+      "input": {
+        "command": "0x2200",
+        "mode": 3
+      },
+      "bytes": "05 5A 03 00 00 22 03",
+      "evidence": "MmiStageLeaudioScanSource; AuracastFragmentZui.eventClickScanStart",
+      "status": "read"
+    },
+    {
+      "name": "Auracast receiver active reply",
+      "input": {
+        "command": "0x2208",
+        "status": 0,
+        "state": 3
+      },
+      "bytes": "05 5B 04 00 08 22 00 03",
+      "evidence": "AuracastFragmentZui.eventReceiveBisStateCfm, constructed parser input",
+      "status": "read"
+    },
+    {
+      "name": "Request A1000 balance and low-battery announcement",
+      "input": {
+        "command": "0x00F0",
+        "items": [
+          "0x006E",
+          "0x0069"
+        ]
+      },
+      "bytes": "05 5A 07 00 F0 00 02 6E 00 69 00",
+      "evidence": "StageGetAllData.genRacePackets",
+      "status": "read"
+    },
+    {
+      "name": "Request Custom 2 UI record",
+      "input": {
+        "command": "0x0A00",
+        "key": "0xEF01",
+        "limit": 4096
+      },
+      "bytes": "05 5A 06 00 00 0A 01 EF 00 10",
+      "evidence": "AirohaPeqMgr and NV read stage",
+      "status": "read"
+    },
+    {
+      "name": "Fit test start EAH-AZ80",
+      "input": {
+        "command": "0x004F",
+        "model": "EAH-AZ80",
+        "generation": 3,
+        "parameters": [
+          8,
+          1,
+          146800640,
+          104857600,
+          3,
+          150,
+          7,
+          15
+        ],
+        "crc": 32687
+      },
+      "bytes": "05 5A 24 00 4F 00 08 00 00 00 01 00 00 00 00 00 C0 08 00 00 40 06 03 00 00 00 96 00 00 00 07 00 00 00 0F 00 00 00 AF 7F",
+      "evidence": "StageStartWearingTest.genRacePackets (read from the bytecode: the layout with 5000000 is model type 4, the AZ100; DeviceMmiAiroha3.startWearingTest passes 3) and DeviceMmiAiroha3/4.startWearingTest",
+      "status": "read"
+    },
+    {
+      "name": "Fit test start EAH-AZ60M2",
+      "input": {
+        "command": "0x004F",
+        "model": "EAH-AZ60M2",
+        "generation": 3,
+        "parameters": [
+          8,
+          1,
+          138412032,
+          104857600,
+          3,
+          150,
+          7,
+          15
+        ],
+        "crc": 51636
+      },
+      "bytes": "05 5A 24 00 4F 00 08 00 00 00 01 00 00 00 00 00 40 08 00 00 40 06 03 00 00 00 96 00 00 00 07 00 00 00 0F 00 00 00 B4 C9",
+      "evidence": "StageStartWearingTest.genRacePackets (read from the bytecode: the layout with 5000000 is model type 4, the AZ100; DeviceMmiAiroha3.startWearingTest passes 3) and DeviceMmiAiroha3/4.startWearingTest",
+      "status": "read"
+    },
+    {
+      "name": "Fit test start EAH-AZ100",
+      "input": {
+        "command": "0x004F",
+        "model": "EAH-AZ100",
+        "generation": 4,
+        "parameters": [
+          5,
+          5000000,
+          40000,
+          13000,
+          8500000,
+          150000,
+          0,
+          0
+        ],
+        "crc": 15730
+      },
+      "bytes": "05 5A 24 00 4F 00 05 00 00 00 40 4B 4C 00 40 9C 00 00 C8 32 00 00 20 B3 81 00 F0 49 02 00 00 00 00 00 00 00 00 00 72 3D",
+      "evidence": "StageStartWearingTest.genRacePackets (read from the bytecode: the layout with 5000000 is model type 4, the AZ100; DeviceMmiAiroha3.startWearingTest passes 3) and DeviceMmiAiroha3/4.startWearingTest",
+      "status": "read"
+    },
+    {
+      "name": "Native eight-band coefficient block 88200",
+      "input": {
+        "fixture": 2,
+        "rate_hz": 88200,
+        "gains_db": [
+          10,
+          -10,
+          2,
+          3,
+          -4,
+          0,
+          2,
+          -3
+        ],
+        "master_db": -7.5
+      },
+      "bytes": "09 00 90 6B 00 22 00 95 00 7B 71 6A 00 E4 60 80 00 8F 40 7F 00 03 FF 7F 00 FF 19 82 00 88 70 7C 00 D8 96 81 00 21 78 7D 00 52 FF 7F 00 FF ED 80 00 6C 4E 7E 00 74 C1 80 00 19 A7 7E 00 27 FF 7F 00 FF CE 9C 00 F7 9F 6B 00 5C 28 9B 00 54 8B 6F 00 4F FF 7F 00 FF E7 89 00 76 1D 76 00 C5 E7 89 00 76 1D 76 00 C5 FF 7F 00 FF F9 B2 00 A8 B6 6A 00 E0 87 B5 00 97 EE 62 00 2B FF 7F 00 FF 81 84 00 D3 F4 7A 00 83 EA 85 00 10 18 78 00 73 FF 7F 00 FF 11 80 00 87 DD 7F 00 02 1F 80 00 22 C1 7F 00 CD FF 7F 00 FF 3B 80 00 CA 92 7F 00 CC B1 80 00 37 A7 7E 00 E9 F5 01 00 31",
+      "evidence": "libnative-peq.so NativePeq JNI output, prior shelf_exact.log CPU emulation",
+      "status": "emulated"
+    },
+    {
+      "name": "Native eight-band coefficient block 96000",
+      "input": {
+        "fixture": 3,
+        "rate_hz": 96000,
+        "gains_db": [
+          10,
+          -10,
+          2,
+          3,
+          -4,
+          0,
+          2,
+          -3
+        ],
+        "master_db": -7.5
+      },
+      "bytes": "09 00 90 6B 00 22 F4 94 00 AD 89 6A 00 0A 58 80 00 B1 4F 7F 00 91 FF 7F 00 FF E8 81 00 5A B9 7C 00 D2 6F 81 00 54 AC 7D 00 64 FF 7F 00 FF D8 80 00 B6 71 7E 00 74 AF 80 00 F2 C3 7E 00 07 FF 7F 00 FF 5F 99 00 A8 01 6D 00 62 C8 97 00 84 AD 70 00 A1 FF 7F 00 FF C5 88 00 1A DF 76 00 43 C5 88 00 1A DF 76 00 43 FF 7F 00 FF 94 AC 00 9A F2 6B 00 31 31 AF 00 20 8F 64 00 51 FF 7F 00 FF 00 84 00 71 5A 7B 00 94 4D 85 00 DE B6 78 00 B1 FF 7F 00 FF 10 80 00 1A DF 7F 00 DA 1C 80 00 9A C6 7F 00 DA FF 7F 00 FF 36 80 00 8D 9B 7F 00 A8 A2 80 00 80 C3 7E 00 BB F5 01 00 E4",
+      "evidence": "libnative-peq.so NativePeq JNI output, prior shelf_exact.log CPU emulation",
+      "status": "emulated"
+    }
+  ]
+}

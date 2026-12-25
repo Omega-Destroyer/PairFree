@@ -4,7 +4,10 @@ import io.github.omegadestroyer.pairfree.bluetooth.Brand
 import io.github.omegadestroyer.pairfree.bluetooth.ControlLink
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblModel
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblRace
+import io.github.omegadestroyer.pairfree.protocol.jbl.RacePacket
 import io.github.omegadestroyer.pairfree.protocol.qcy.QcyAdvert
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.io.IOException
 
 /**
@@ -109,6 +112,21 @@ class GattSpec(
 interface GattChannel : ControlLink {
     /** The MTU both sides agreed on; 23 (the least) until they do. */
     val mtu: Int
+}
+
+/** Airoha RACE frames are a byte stream even when the physical link is GATT. */
+internal class RaceGattChannel(private val link: GattChannel) : GattChannel by link {
+    private val writer = Mutex()
+
+    override suspend fun send(frame: ByteArray): Unit = writer.withLock {
+        try {
+            for (chunk in RacePacket.gattWrites(frame, mtu)) link.send(chunk)
+        } catch (failure: Exception) {
+            // A partial command cannot be followed by another frame on this stream.
+            link.close()
+            throw failure
+        }
+    }
 }
 
 /** A GATT property channel across services, with caller-supplied aliases for full characteristic UUIDs. */

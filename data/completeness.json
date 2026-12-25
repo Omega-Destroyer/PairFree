@@ -11542,6 +11542,274 @@
           "expect": "some"
         }
       ]
+    },
+    {
+      "id": "goboult-brand-build",
+      "brand": "goboult",
+      "models": [
+        "All GOBOULT products"
+      ],
+      "status": "built",
+      "what": "GOBOULT from Goboult Amp 3.4.0: the Bluetrum (ABmate) and JieLi (RCSP) sessions, told apart by a read-only probe of each, with every control the earbuds themselves answer for.",
+      "reported": "discussion #118, issues #326 #445, discussion #425"
+    },
+    {
+      "id": "goboult-hardware-confirmation",
+      "brand": "goboult",
+      "models": [
+        "All GOBOULT products"
+      ],
+      "status": "needs-report",
+      "what": "No GOBOULT product has been tried with PairFree: which family each answers, whether the replies are laid out as the app parses them and whether each setting changes the earbuds.",
+      "reported": "issues #326 #445",
+      "needs": "A device report (or the connection report if it does not connect) from a GOBOULT owner, naming the model and which settings changed the earbuds; most wanted: Z40 Pro V2.0 and Z40.",
+      "read": [
+        {
+          "path": "docs/goboult/PROTOCOL.md",
+          "what": "Every frame is from the app's code; the last section lists what rests on the code alone."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/goboult-2026-12-24/jadx/sources/com/dinghefeng",
+          "glob": ".java",
+          "pattern": "BoultDeviceBeacon",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "goboult-server-product-list",
+      "brand": "goboult",
+      "models": [
+        "All GOBOULT products"
+      ],
+      "status": "blocked",
+      "what": "The app's product list and each product's feature table (which controls, which button choices, which product has a screen case) are on its maker's server, which answers only with the app's own key in every request and a sign-in. PairFree offers what the earbuds answer and matches the brand word.",
+      "reported": "GOBOULT integration, 2026-12-24",
+      "rule": "server authentication",
+      "read": [
+        {
+          "path": "E:/Builds/research/goboult-2026-12-24/jadx/sources/com/dinghefeng/baselibrary/utils/interceptor/TokenInterceptor.java",
+          "what": "Every request carries the app's own appKey header; a session token for all but sign-in calls."
+        },
+        {
+          "path": "E:/Builds/research/goboult-2026-12-24/jadx/sources/com/dinghefeng/earbuds/ui/welcome/WelcomeViewModel.java",
+          "what": "Without a session token the app goes to its sign-in screen: there is no guest use."
+        },
+        {
+          "path": "E:/Builds/research/goboult-2026-12-24/jadx/sources/com/dinghefeng/earbuds/ui/login/LoginFromBoultActivity.java",
+          "what": "Sign-in is by phone or e-mail code or Google; there is no skip."
+        },
+        {
+          "path": "server_dump/goboult",
+          "what": "Unsigned requests (no key, no account) to getDeviceByType, getScreenDevice and getDeviceSetting answered status 500."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/goboult-2026-12-24/jadx/sources/com/dinghefeng",
+          "glob": ".java",
+          "pattern": "FIELD_APPKEY",
+          "expect": "some"
+        },
+        {
+          "root": "E:/Builds/research/goboult-2026-12-24/jadx/sources/com/dinghefeng",
+          "glob": ".java",
+          "pattern": "LoginFromBoultActivity",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "goboult-jieli-authentication",
+      "brand": "goboult",
+      "models": [
+        "All GOBOULT products"
+      ],
+      "status": "blocked",
+      "what": "The app's JieLi library authenticates with a key in its native code before it talks; PairFree sends the frames without it, and a model that insists will not answer.",
+      "reported": "GOBOULT integration, 2026-12-24",
+      "rule": "keys or credentials",
+      "read": [
+        {
+          "path": "E:/Builds/research/goboult-2026-12-24/jadx/sources/com/dinghefeng/baselibrary/app/AppApplication.java",
+          "what": "BluetoothOption with setUseDeviceAuth(true); the handshake is JieLi's native library with its key."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/goboult-2026-12-24/jadx/sources/com/dinghefeng",
+          "glob": ".java",
+          "pattern": "setUseDeviceAuth\\(true\\)",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "goboult-screen-case",
+      "brand": "goboult",
+      "models": [
+        "All GOBOULT products"
+      ],
+      "status": "needs-report",
+      "what": "The app also drives earbuds with a screen charging case and a neckband with a screen (its own frames relayed between the case and the earbuds, wallpaper and screensaver uploads, weather, music and caller name on the case, the case's own name). Which GOBOULT product, if any, has one is only in the server's screen-device list, so PairFree builds none of it.",
+      "reported": "GOBOULT integration, 2026-12-24",
+      "needs": "Ask for the name of any GOBOULT product with a screen on its charging case that the Goboult Amp app drives, or the owner's sign-in (E:/Builds/research/goboult-emulator/sign-in.ps1) to read the app's Supported Devices and screen-device lists.",
+      "read": [
+        {
+          "path": "E:/Builds/research/goboult-2026-12-24/jadx/sources/com/dinghefeng/earbuds/utils/bluetooth/D12Manager.java",
+          "what": "The screen case is found by the server's screen-device list and relays noise mode, equalizer, game mode and find between case and earbuds."
+        },
+        {
+          "path": "E:/Builds/research/goboult-2026-12-24/jadx/sources/com/dinghefeng/earbuds/cmd/CustomCmdHelper.java",
+          "what": "The custom frames (AA .. 55) of the case, among them the case and earbud factory resets, which are never sent."
+        },
+        {
+          "path": "E:/Builds/research/goboult-2026-12-24/jadx/sources/com/dinghefeng/earbuds/ui/earphone/d12/screen/ScreenProtectionPresenter.java",
+          "what": "Screensaver pictures come from and go to the server and the case's file system."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/goboult-2026-12-24/jadx/sources/com/dinghefeng",
+          "glob": ".java",
+          "pattern": "getHeadphonesWithDevices",
+          "expect": "some"
+        },
+        {
+          "root": "E:/Builds/research/goboult-2026-12-24/jadx/sources/com/dinghefeng",
+          "glob": ".java",
+          "pattern": "isHeadphonesWithScreenDevice",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "goboult-factory-reset-and-firmware",
+      "brand": "goboult",
+      "models": [
+        "All GOBOULT products"
+      ],
+      "status": "blocked",
+      "what": "Factory reset (Bluetrum command 24, the JieLi custom frames) and firmware updates are in the app and never built; clearing the paired devices and the power-off timer are not built either.",
+      "reported": "GOBOULT integration, 2026-12-24",
+      "rule": "factory reset",
+      "read": [
+        {
+          "path": "E:/Builds/research/goboult-2026-12-24/jadx/sources/com/dinghefeng/earbuds/ui/earphone/lxearbuds/function/LxEarbudsSettingFragment.java",
+          "what": "The app confirms then sends FactoryResetRequest and ClearPairRecordRequest."
+        },
+        {
+          "path": "E:/Builds/research/goboult-2026-12-24/jadx/sources/com/dinghefeng/earbuds/ui/earphone/setting/OtherSettingFragment.java",
+          "what": "The JieLi reset is the custom frame of assembleEarbudsReset."
+        },
+        {
+          "path": "E:/Builds/research/goboult-2026-12-24/jadx/sources/com/dinghefeng/earbuds/ui/earphone/lxearbuds/devicemanager/cmd/request/AutoShutdownRequest.java",
+          "what": "The power-off timer; its value 0 powers off at once and no information entry reports it."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/goboult-2026-12-24/jadx/sources/com/dinghefeng",
+          "glob": ".java",
+          "pattern": "assembleEarbudsReset",
+          "expect": "some"
+        },
+        {
+          "root": "E:/Builds/research/goboult-2026-12-24/jadx/sources/com/dinghefeng",
+          "glob": ".java",
+          "pattern": "FactoryResetRequest",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "goboult-eq-bands-and-limits",
+      "brand": "goboult",
+      "models": [
+        "All GOBOULT products"
+      ],
+      "status": "needs-report",
+      "what": "The Bluetrum equalizer's slider labels (8, 31, 62, 125, 250, 500, 1k, 2k, 4k, 16k, as the app shows them), the gain ranges and the mode numbers of the JieLi presets (the app's two screens disagree on 3 and 5) rest on the app's code alone.",
+      "reported": "GOBOULT integration, 2026-12-24",
+      "needs": "From an owner: a device report with the equalizer set to a preset and to a custom curve in Goboult Amp, or a recording of it.",
+      "read": [
+        {
+          "path": "E:/Builds/research/goboult-2026-12-24/jadx/sources/com/dinghefeng/earbuds/ui/earphone/lxearbuds/eq/LxEarbudsEqFragment.java",
+          "what": "Ten sliders labelled 8 to 16000 over 0..24, sent as -12..+12."
+        },
+        {
+          "path": "E:/Builds/research/goboult-2026-12-24/jadx/sources/com/dinghefeng/earbuds/ui/earphone/eq/NewEqFragment.java",
+          "what": "JieLi presets Default 0, Rock 1, Pop 2, Jazz 4, Classical 5 and custom 6; its arrays.xml order would give Classical 3 and Jazz 4, Country 5."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/goboult-2026-12-24/jadx/sources/com/dinghefeng",
+          "glob": ".java",
+          "pattern": "add\\(8\\)",
+          "expect": "some"
+        },
+        {
+          "root": "E:/Builds/research/goboult-2026-12-24/jadx/sources/com/dinghefeng",
+          "glob": ".java",
+          "pattern": "new EqBean\\(\\\"Classical\\\", 5",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "goboult-jieli-sdk-only-features",
+      "brand": "goboult",
+      "models": [
+        "All GOBOULT products"
+      ],
+      "status": "not-applicable",
+      "what": "The JieLi library also has adaptive noise cancelling, hearing assist, two-device connection, in-ear and language writes; no screen of Goboult Amp offers them.",
+      "reported": "GOBOULT integration, 2026-12-24",
+      "read": [
+        {
+          "path": "E:/Builds/research/goboult-2026-12-24/jadx/sources/com/dinghefeng/earbuds/ui/earphone/setting/DevSettingsDetailsFragment.java",
+          "what": "The settings screens write only key, light, microphone and work mode attributes (the in-ear attribute has no menu entry)."
+        },
+        {
+          "path": "E:/Builds/research/goboult-2026-12-24/jadx/sources/com/dinghefeng/earbuds/ui/earphone/setting/OtherSettingFragment.java",
+          "what": "The menu entries are name, work mode, microphone, light, colour, update and reset."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/goboult-2026-12-24/jadx/sources/com/dinghefeng",
+          "glob": ".java",
+          "pattern": "setAdaptiveData|setHearingAssist|setDoubleConnection|setType\\(8\\)",
+          "expect": "none"
+        }
+      ]
+    },
+    {
+      "id": "goboult-phone-features",
+      "brand": "goboult",
+      "models": [
+        "All GOBOULT products"
+      ],
+      "status": "not-applicable",
+      "what": "The app's AI assistant, translation and recording, pop-up pictures, find-on-map, product colour binding and file music player are services of the phone and the maker's cloud, not settings of the earbuds.",
+      "reported": "GOBOULT integration, 2026-12-24",
+      "read": [
+        {
+          "path": "E:/Builds/research/goboult-2026-12-24/jadx/sources/com/dinghefeng/earbuds/data/source/http/service/CommonApiService.java",
+          "what": "These features are server calls (aiChat, translat, windows, color/bindColor)."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/goboult-2026-12-24/jadx/sources/com/dinghefeng",
+          "glob": ".java",
+          "pattern": "userapi/aiChat/saveAiMessages",
+          "expect": "some"
+        }
+      ]
     }
   ]
 }

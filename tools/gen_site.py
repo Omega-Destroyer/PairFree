@@ -464,6 +464,17 @@ BRANDS = [
         notes="Shokz support is read from the Shokz app. It has not been tried with PairFree on any product yet.",
     ),
     dict(
+        slug="philips", page="philips", name="Philips", app="Philips Headphones",
+        title="Open-source Philips Headphones alternative",
+        lead="PairFree is a free, open-source Android and Windows app that controls Philips earbuds and headphones without the Philips Headphones app: no account, no internet access.",
+        does=[
+            "Battery for each earbud and the case (or one reading on headphones), firmware and chipset, noise control (off, high, low, adaptive, wind, Awareness) and a six-band equalizer on the models whose chip is not Airoha's.",
+            "Touch lock, side tone, low latency mode, multipoint, LDAC, dynamic bass, spatial audio, the bone-conduction microphone, automatic ear detection, auto power off and the voice assistant switch, where the model has them.",
+            "No account and no server: every setting is read from and written to the earbuds themselves over Bluetooth.",
+        ],
+        notes="Philips support is read from the Philips Headphones app. It has not been tried with PairFree on any product yet.",
+    ),
+    dict(
         slug="edifier", page="edifier", name="Edifier", app="Edifier Connect",
         title="Open-source Edifier Connect alternative",
         lead="PairFree is a free, open-source Android and Windows app that controls Edifier earbuds and headphones without the Edifier Connect app: no account, no internet access.",

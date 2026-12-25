@@ -12526,6 +12526,246 @@
       ]
     },
     {
+      "id": "philips-brand-build",
+      "brand": "philips",
+      "models": [
+        "All Philips products"
+      ],
+      "status": "built",
+      "what": "Philips, from the app com.tpvison.headphone 1.3.18 (no research pull request; read directly from the decompiled app): the \"Philips API Command\" frame, battery, firmware, chipset vendor, noise control (off/high/low/adaptive/wind/Awareness), enhance-nearby-voices, touch lock, side tone, low latency, multipoint, LDAC, dynamic bass, spatial audio, the bone-conduction microphone, automatic ear detection, auto power off, the voice assistant switch, and the generic six-band equalizer on non-Airoha models, for all 93 catalogue models (docs/philips/PROTOCOL.md).",
+      "reported": "Philips integration, 2026-12-25 (no pull request; decompiled directly from the owner's reference APK)",
+      "needs": "Nothing further to build from the app alone for the settings above.",
+      "read": [
+        {
+          "path": "docs/philips/PROTOCOL.md",
+          "what": "Sections 1-3: the frame, the SPP/BLE transports and every GET/SET id PairFree reads or writes, read from com.tpvison.headphone.blesdk.SdkApi.java and HeadPhoneSdkController.java."
+        },
+        {
+          "path": "data/philips/commands.json",
+          "what": "Every command id and all 93 catalogue models, read from SdkApi.java's constants and Utils.java's named arrays."
+        },
+        {
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/philips/PhilipsSession.kt",
+          "what": "The frame codec, the per-feature GET/SET pairs and the ANC mode table, cross-checked against choice/NoiseControlDlg.java and four other call sites."
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "philips-ble-only-models",
+      "brand": "philips",
+      "models": [
+        "Philips Fidelio L3",
+        "Philips TAJT60",
+        "Philips TAT8505",
+        "Philips TAT5505",
+        "Philips TAE4205",
+        "Philips TAH9505",
+        "Philips TAH5205",
+        "Philips TAA4205",
+        "Philips TAT3216",
+        "Philips TAK4206",
+        "Philips TAN7506",
+        "Philips TAA7306",
+        "Philips TAA6606",
+        "Philips TAT5506",
+        "Philips TAH8506",
+        "Philips TAT5556",
+        "Philips TAH8856"
+      ],
+      "status": "open",
+      "what": "About 17 catalogue models speak the same Philips API Command frame over Bluetooth LE GATT instead of classic SPP (tool/Define.java's uuid1 service 80727376-7380-8372-6965-688072797869, uuid2 characteristic 80727376-7380-8365-8665-667669658073); PairFree's BrandSpec only opens the default classic serial link so far.",
+      "reported": "Philips integration, 2026-12-25",
+      "needs": "A BrandSpec.open override opening the BLE service above and wiring it to the same PhilipsSession/PhilipsFrameReader; no user input needed, reading and building settle it.",
+      "read": [
+        {
+          "path": "docs/philips/PROTOCOL.md",
+          "what": "Section 2: the BLE service and characteristic Philips' own BLE path uses (tool/Define.java's uuid1/uuid2), and that PairFree does not open it yet."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/core/src/main/kotlin/io/github/omegadestroyer/pairfree/brands",
+          "glob": "Philips\\.kt$",
+          "pattern": "override.*fun open\\(",
+          "expect": "none"
+        }
+      ]
+    },
+    {
+      "id": "philips-airoha-eq",
+      "brand": "philips",
+      "models": [
+        "Philips Fidelio L4",
+        "Philips Fidelio T1",
+        "Philips Fidelio T2",
+        "Philips TAT8505",
+        "Philips TAT5505",
+        "Philips TAH5205",
+        "Philips TAA4205",
+        "Philips TAH8856",
+        "Philips TAT5506",
+        "Philips TAT8506",
+        "Philips TAA7507"
+      ],
+      "status": "open",
+      "what": "Airoha-chip models run their equalizer through the chip's own NV-key path (blesdk/EQDeviceFactory.getEQDevice returns Airoha156xEQDevice, 461 lines) instead of the generic customisation-EQ commands; only the class's existence and size were read this pass, not its NV-key layout.",
+      "reported": "Philips integration, 2026-12-25",
+      "needs": "Reading Airoha156xEQDevice.java in full and porting its NV-key writes, as CLAUDE.md's Airoha PEQ rule already allows (JBL's and Skullcandy's PEQ); no user input needed.",
+      "read": [
+        {
+          "path": "docs/philips/PROTOCOL.md",
+          "what": "Section 5, 'Airoha-chip models': EQDeviceFactory.getEQDevice returns Airoha156xEQDevice for the name155x/name156x lists; only the class's existence and size (461 lines) were read, not its NV-key layout."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/philips",
+          "glob": "PhilipsSession\\.kt$",
+          "pattern": "isAirohaEq",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "philips-psap-mode",
+      "brand": "philips",
+      "models": [
+        "Models whose GET_ANC_SUPPORT_LIST answers with the PSAP bit"
+      ],
+      "status": "open",
+      "what": "AMB_STATUS value 7 (PSAP, a hearing-aid preset mode) and its own preset/band commands (NOTIFICATION_PSAP_PRESET_CHANGE 0x81e5, NOTIFICATION_PSAP_SET_RTK_COMMAND_RESULT 0x81f0, the RtkPsapSupport feature bit) were found but not read in enough depth to build a screen for this pass.",
+      "reported": "Philips integration, 2026-12-25",
+      "needs": "Reading the PSAP preset/band GET and SET ids and the screen that uses them; no user input needed.",
+      "read": [
+        {
+          "path": "docs/philips/PROTOCOL.md",
+          "what": "Section 4: AMB_STATUS value 7 is PSAP; NOTIFICATION_PSAP_PRESET_CHANGE and NOTIFICATION_PSAP_SET_RTK_COMMAND_RESULT were found in SdkApi.java but their GET/SET pair and payload were not traced."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/philips",
+          "glob": "PhilipsSession\\.kt$",
+          "pattern": "psap|PSAP",
+          "expect": "none"
+        }
+      ]
+    },
+    {
+      "id": "philips-custom-eq-plus",
+      "brand": "philips",
+      "models": [
+        "Models whose GET_CUSTOMIZATION_EQ_SUPPORT_LIST reports CustomEqPlusSupport"
+      ],
+      "status": "open",
+      "what": "A nine-band 'Custom Plus' curve (CustomEqPlusSupport, CustomEqPlusBandNumberSupport, SET CUSTOMIZATION_PLUS_EQ_BAND_VALUE) exists on some models alongside the built six-band curve; not built this pass.",
+      "reported": "Philips integration, 2026-12-25",
+      "needs": "Reading CUSTOMIZATION_PLUS_EQ_BAND_VALUE's GET/SET ids and wiring a second BandEq slot or an equivalent (a shared architecture question, not Philips-specific); no user input needed.",
+      "read": [
+        {
+          "path": "docs/philips/PROTOCOL.md",
+          "what": "Section 5: CustomizationEqSupport.java's CustomEqPlusSupport/CustomEqPlusBandNumberSupport fields and MyHome.java's nine-byte sign-magnitude Custom Plus write, not wired into PairFree's BandEq."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/philips",
+          "glob": "PhilipsSession\\.kt$",
+          "pattern": "CustomEqPlus|CUSTOMIZATION_PLUS",
+          "expect": "none"
+        }
+      ]
+    },
+    {
+      "id": "philips-named-eq-presets",
+      "brand": "philips",
+      "models": [
+        "Models whose GET_EQUALIZER_SUPPORT_LIST answers"
+      ],
+      "status": "open",
+      "what": "GET_EQUALIZER_STATUS/SET_EQUALIZER_STATUS_VALUE (0x8091/0x8092): the wire byte for each named preset is each model's own screen's own index (MyHome.java), not a table shared across the catalogue; EqualizerSupport.java's bit order does not match it. Not sent (data/unused_ids.json: PhilipsCommands.GET_8091, .SET_8092).",
+      "reported": "Philips integration, 2026-12-25",
+      "needs": "Reading each model's own screen class (there is no shared one) to find its preset-index-to-name mapping; no user input needed, just more reading per model.",
+      "read": [
+        {
+          "path": "docs/philips/PROTOCOL.md",
+          "what": "Section 5: MyHome.java sends soundType.index per the model's own screen, not a shared id-to-name table; EqualizerSupport.java's bit order does not match it."
+        },
+        {
+          "path": "data/unused_ids.json",
+          "what": "The philips section's GET_8091/SET_8092 entries explaining why they are not sent."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/philips",
+          "glob": "PhilipsSession\\.kt$",
+          "pattern": "GET_8091|SET_8092",
+          "expect": "none"
+        }
+      ]
+    },
+    {
+      "id": "philips-model-kind-guesses",
+      "brand": "philips",
+      "models": [
+        "Philips TAQ2000",
+        "Philips TAQ5030",
+        "Philips TAQ3000",
+        "Philips TAQ2050",
+        "Philips TAQ4000",
+        "Philips TAL9000",
+        "Philips TAL8000",
+        "Philips TAL7500",
+        "Philips TAN7506",
+        "Philips TAJT60"
+      ],
+      "status": "needs-report",
+      "what": "Utils.java names these models but their earbuds-vs-headphones kind was guessed from the catalogue's dominant TA*T/TA*A prefix pattern (earbuds), since Utils.java itself carries no per-model form flag; a wrong guess only affects the battery label and device art, not any command.",
+      "reported": "Philips integration, 2026-12-25",
+      "needs": "A device report or a product photo for any of these confirming earbuds or headphones.",
+      "read": [
+        {
+          "path": "data/philips/commands.json",
+          "what": "The TAQ/TAL/TAN/TAJ-prefixed models' kind field was set by the catalogue's dominant naming pattern, not a per-model flag Utils.java carries."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "data/philips",
+          "glob": "commands\\.json$",
+          "pattern": "TAQ2000",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "philips-battery-charge-status",
+      "brand": "philips",
+      "models": [
+        "All Philips products"
+      ],
+      "status": "open",
+      "what": "GET_BATTERY_CHARGE_STATUS (0x80E0, a 3-bit charging-state flag) is read by the app but not wired into any PairFree row this pass; not even listed in data/philips/commands.json yet, so the gap audit does not see it.",
+      "reported": "Philips integration, 2026-12-25",
+      "needs": "Adding the id to data/philips/commands.json and a PairFree row (an Information row, most likely); no user input needed.",
+      "read": [
+        {
+          "path": "docs/philips/PROTOCOL.md",
+          "what": "Section 7: GET_BATTERY_CHARGE_STATUS (0x80E0) is read by the app but not yet listed in data/philips/commands.json or wired into a row."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "data/philips",
+          "glob": "commands\\.json$",
+          "pattern": "80E0",
+          "expect": "none"
+        }
+      ]
+    },
+    {
       "id": "edifier-brand-build",
       "brand": "edifier",
       "models": [

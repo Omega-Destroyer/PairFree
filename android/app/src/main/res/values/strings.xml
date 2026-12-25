@@ -3834,6 +3834,17 @@
     <string name="setting_op_wm_se_bass">Bass Boost+</string>
     <string name="setting_op_wm_se_bright">Bright</string>
     <string name="setting_op_wm_sound_effect">Sound effect</string>
+    <string name="setting_philips_bone_mic">Bone conduction microphone</string>
+    <string name="setting_philips_enhance_voice">Enhance nearby voices</string>
+    <string name="setting_philips_enhance_voice_note">Brings up nearby voices while Awareness mode plays through.</string>
+    <string name="setting_philips_low_latency">Low latency mode</string>
+    <string name="setting_philips_low_latency_note">Lowers the delay between picture and sound for games and video.</string>
+    <string name="setting_philips_noise_adaptive">Adaptive noise cancelling</string>
+    <string name="setting_philips_noise_awareness">Awareness</string>
+    <string name="setting_philips_noise_custom">Custom</string>
+    <string name="setting_philips_noise_high">Noise cancelling (high)</string>
+    <string name="setting_philips_noise_low">Noise cancelling (low)</string>
+    <string name="setting_philips_noise_wind">Wind noise reduction</string>
     <string name="setting_sc_alarm_tune">Wake-up tune</string>
     <string name="setting_sc_alarm_tune_bloom">Bloom</string>
     <string name="setting_sc_alarm_tune_explore">Explore</string>

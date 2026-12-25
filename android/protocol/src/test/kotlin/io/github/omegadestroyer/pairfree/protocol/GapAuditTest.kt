@@ -59,6 +59,8 @@ class GapAuditTest {
         Brand("hoco", "hoco", listOf("HocoCommands"), "hoco", listOf("Hoco"), hexLiterals = true),
         Brand("lenovo", "lenovo", listOf("LenovoCommands"), "lenovo", listOf("Lenovo")),
         Brand("shokz", "shokz", listOf("ShokzCommands"), "shokz", listOf("Shokz")),
+        // Philips' ids are the app's own GET_*/SET_* hex (data/philips/commands.json); a hex literal in PhilipsTalk counts as using it.
+        Brand("philips", "philips", listOf("PhilipsCommands"), "philips", listOf("Philips"), hexLiterals = true),
         Brand("edifier", "edifier", listOf("EdifierCommands"), "edifier", listOf("Edifier")),
         Brand("huawei", "huawei", listOf("HuaweiCommand"), "huawei", listOf("Huawei")),
         // Jabra's settings are data (settings.json), every one drawn by the generic rows; the table's constants are its wire values.

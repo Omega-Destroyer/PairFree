@@ -94,6 +94,7 @@
     "HOCO": ["HOCO"],
     "LENOVO": ["Lenovo"],
     "SHOKZ": ["Shokz"],
+    "PHILIPS": ["Philips"],
     "EDIFIER": ["Edifier"]
   },
   "weak_brands": ["WALKERS"],
@@ -1223,6 +1224,10 @@
       "name": "GOBOULT Buds",
       "brand": "GOBOULT",
       "note": "reported in issues #326 (Z40 Pro V2.0) and #445 (a Z40, by the sender's later comment)"
-    }
+    },
+    {"name": "Fidelio L4 SE", "brand": "PHILIPS", "model": "Fidelio L4 SE"},
+    {"name": "Fidelio L5", "brand": "PHILIPS", "model": "Fidelio L5"},
+    {"name": "The Ringo Duo", "brand": "PHILIPS", "model": "The Ringo Duo"},
+    {"name": "The Buds", "brand": "PHILIPS", "model": "The Buds"}
   ]
 }

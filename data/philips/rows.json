@@ -1,0 +1,54 @@
+{
+  "brand": "philips",
+  "class": "Philips",
+  "prefix": [
+    "philips_"
+  ],
+  "strings": {
+    "setting_philips_low_latency": "Low latency mode",
+    "setting_philips_low_latency_note": "Lowers the delay between picture and sound for games and video.",
+    "setting_philips_bone_mic": "Bone conduction microphone",
+    "setting_philips_enhance_voice": "Enhance nearby voices",
+    "setting_philips_enhance_voice_note": "Brings up nearby voices while Awareness mode plays through.",
+    "setting_philips_noise_high": "Noise cancelling (high)",
+    "setting_philips_noise_low": "Noise cancelling (low)",
+    "setting_philips_noise_adaptive": "Adaptive noise cancelling",
+    "setting_philips_noise_wind": "Wind noise reduction",
+    "setting_philips_noise_awareness": "Awareness",
+    "setting_philips_noise_custom": "Custom"
+  },
+  "titles": {
+    "philips_side_tone": "setting_sidetone",
+    "philips_low_latency": "setting_philips_low_latency",
+    "philips_dynamic_bass": "setting_dynamic_bass",
+    "philips_spatial_audio": "setting_spatial_audio",
+    "philips_bone_mic": "setting_philips_bone_mic",
+    "philips_auto_power_off": "auto_shutdown",
+    "philips_voice_assistant": "action_voice_assistant",
+    "philips_ear_detection": "setting_ear_detection",
+    "philips_enhance_voice": "setting_philips_enhance_voice",
+    "philips_noise_control": "noise_control"
+  },
+  "notes": {
+    "philips_low_latency": "setting_philips_low_latency_note",
+    "philips_enhance_voice": "setting_philips_enhance_voice_note"
+  },
+  "groups": {
+    "philips_sound": "setting_group_sound",
+    "philips_device": "connection"
+  },
+  "options": {
+    "t_philips_noise_control": {
+      "off": ["action_off"],
+      "high": ["setting_philips_noise_high"],
+      "low": ["setting_philips_noise_low"],
+      "adaptive": ["setting_philips_noise_adaptive"],
+      "wind": ["setting_philips_noise_wind"],
+      "awareness": ["setting_philips_noise_awareness"],
+      "custom": ["setting_philips_noise_custom"]
+    }
+  },
+  "option_keys": {
+    "philips_noise_control": "t_philips_noise_control"
+  }
+}

@@ -1316,5 +1316,9 @@
     "ShokzCommands.B_DISCONNECT_DEVICE": "blocked: same per-item list gap as ShokzCommands.CONNECT_DEVICE, on the OpenRun Pro's GAIA dialect; checked: FINDINGS.md section 1",
     "ShokzCommands.B_PLAYING_STATE": "blocked: same AVRCP duplicate as ShokzCommands.MEDIA_PLAY, on the OpenRun Pro's GAIA dialect; checked: FINDINGS.md section 1",
     "ShokzCommands.B_MEDIA_KEY": "blocked: same AVRCP duplicate as ShokzCommands.MEDIA_PLAY, on the OpenRun Pro's GAIA dialect; checked: FINDINGS.md section 1"
+  },
+  "philips": {
+    "PhilipsCommands.GET_8091": "blocked: the active named preset's wire value is each model's own screen's own index (MyHome.java sends soundType.index 1/2/3/4 for the first four presets it shows, 0xFF for Custom, 0x4F for Custom Plus), not a fixed id-to-byte table shared across the catalogue; EqualizerSupport.java's bit order (Classical, Bass Booster, Jazz...) does not match the byte MyHome.java actually sends, so building this needs each of the 93 models' own screen read, not done this pass; checked: ui/home/MyHome.java's preset send call sites, model/support/EqualizerSupport.java, blesdk/SdkApi.java (no shared preset table)",
+    "PhilipsCommands.SET_8092": "blocked: same per-model preset-to-byte mapping gap as PhilipsCommands.GET_8091; checked: ui/home/MyHome.java's preset send call sites"
   }
 }

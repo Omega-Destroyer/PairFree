@@ -116,7 +116,7 @@ The app first trades a challenge with the case over Bluetrum frames (`CCCommMana
 
 ## 11. Per-product choices
 
-The button choices are the app's own lists, per product: BES `m70.f()` (1.8.4) and `v70.l()` (1.9.1), offered together since each choice is in one version of the app; Bluetrum `BluetrumKeyMapper.loadAllDefaultFunctions()`; both evaluated from the app's instructions for every name; WuQi `xad.e4()`/`g4()`, Airoha `bad.L3()` (`data/boat/buttons.json`, `tools/gen_boat_buttons.py`). On the Plus 22x, Plus 42x, Spark, Aura, Neo, Wave, 423 ANC and Rockerz 351 ANC the app writes the "recall" number for spatial audio.
+The button choices are the app's own lists, per product: BES `m70.f()` (1.8.4) and `v70.l()` (1.9.1), offered together since each choice is in one version of the app; Bluetrum `BluetrumKeyMapper.loadAllDefaultFunctions()`; both evaluated from the app's instructions for every name; WuQi `xad.e4()`/`g4()`, Airoha `bad.L3()` (`data/boat/buttons.json`, `tools/gen_boat_buttons.py`). Airdopes Plus Nova and Harry Potter are different: the server's list carries their button mapping (`mapped_feature_functionalities` per press and side), and the app offers that in place of its own list (`BluetrumKeyMapper`). Names it has no function for, "Siri" among them, are dropped. No other product's entry has one. On the Plus 22x, Plus 42x, Spark, Aura, Neo, Wave, 423 ANC and Rockerz 351 ANC the app writes the "recall" number for spatial audio.
 
 Noise modes by name: low, mid and high on the Ivy Pro and Zenith Pro (BES) and the Prime 700 and 702 ANC (Bluetrum). PairFree shows the Adaptive, Commute, Noisy and Indoor profiles where the earbuds report one, on the Eutopia 2 ANC and on the JieLi 551 ANC Pro. The server's list does not say which other products have them (its "ANC Modes" entries say at most "normal").
 
@@ -124,12 +124,12 @@ Noise modes by name: low, mid and high on the Ivy Pro and Zenith Pro (BES) and t
 
 ## 12. boAt's product list
 
-The app keeps the server's list in its database (table `ProductsInfo`: name, category, SDK type, feature names). It was read on 2026-12-24 in an emulator after the owner signed in: 172 products, 89 of them NON_SDK and 29 speakers. Only that table was read; no request was made by anything but the app. The raw rows are vendor data and stay out of the repository; `data/boat/commands.json` holds the names, families and feature flags. Products the code names but the list lacks (Airdopes 441, Plus 422 ANC, Plus Aura) are kept. The list calls the Rockerz 150 Pro NON_SDK while the app's code has a WuQi branch for it; PairFree keeps the branch.
+The app keeps the server's list in its database (table `ProductsInfo`: name, category, SDK type, feature names). It was read on 2026-12-24 in an emulator after the owner signed in, and again with 1.9.1: 172 products, 89 of them NON_SDK and 29 speakers. Only that table was read; no request was made by anything but the app. The raw rows are vendor data and stay out of the repository; `data/boat/commands.json` holds the names, families and feature flags. Products the code names but the list lacks (Airdopes 441, Plus 422 ANC, Plus Aura) are kept. The list calls the Rockerz 150 Pro NON_SDK while the app's code has a WuQi branch for it; PairFree keeps the branch.
 
 ## 13. What 1.9.1 changes
 
 - New names: Airdopes 148 (a picture choice against the older 141; neither has controls), Nirvana Ion ANC 2 (already on the server's list) and new Stone speakers (held).
-- Narrower BES button lists, and server-driven ones for "new keymap" products. Those come with the server's feature list, which 1.9.1 fetches only after new terms are accepted: blocked: server authentication; checked: `v70.h()` and `v70.l()`, and the list 1.8.4 fetched holds no mappings.
+- Narrower BES button lists, and server-driven ones for "new keymap" products (section 11). After the owner accepted 1.9.1's new terms it fetched the list again: the same 172 products and features, now with mappings for two Bluetrum products.
 - A new Bluetooth LE service `fff0` (`ffa1`, `ffa2`) in the BLE library's class `vl0`, which no class of the app's own refers to.
 
 ## 14. CEVA: the Nirvana Eutopia (`lt1`, `exa`, `a96`, `lcd3d`)

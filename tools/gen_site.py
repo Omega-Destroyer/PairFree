@@ -339,16 +339,20 @@ BRANDS = [
     dict(
         slug="xiaomi", page="xiaomi", name="Xiaomi", app="Xiaomi Earbuds",
         title="Open-source Xiaomi Earbuds alternative",
-        lead="PairFree is a free, open-source Android and Windows app that controls Xiaomi earbuds and headphones without the Xiaomi Earbuds app: no account, no internet access.",
+        lead="PairFree is a free, open-source Android, Windows and Linux app that controls Xiaomi earbuds and headphones without the Xiaomi Earbuds app: no account, no internet access.",
         does=[
-            "SCAFFOLD: what PairFree controls for Xiaomi.",
+            "Battery of each earbud and the case, the firmware version, and noise control (off, noise cancelling, transparency) with its level.",
+            "The equalizer modes the app names, and a custom equalizer on the bands the earbuds report.",
+            "Touch controls for each side (single, double, triple, long press and slide) and the modes a long press cycles through.",
+            "Spatial audio with head tracking, two devices at once, in-ear detection, voice detection, low latency, adaptive sound and volume.",
+            "Find my earbuds (after a warning) and the ear tip fit test.",
         ],
         notes="Xiaomi support is read from the Xiaomi Earbuds app. It has not been tried with PairFree on any product yet.",
     ),
     dict(
         slug="tozo", page="tozo", name="TOZO", app="TOZO Tech",
         title="Open-source TOZO Tech alternative",
-        lead="PairFree is a free, open-source Android and Windows app that controls TOZO earbuds and headphones without the TOZO Tech app: no account, no internet access.",
+        lead="PairFree is a free, open-source Android, Windows and Linux app that controls TOZO earbuds and headphones without the TOZO Tech app: no account, no internet access.",
         does=[
             "Battery of each earbud and the noise control (off, noise cancelling, transparency, adaptive, wind, leisure and custom pattern with its level), with the modes of the product's own list.",
             "The ten-band equalizer with the app's 32 presets, the senior parametric curve and Airoha's equalizer coefficients where the product has them.",

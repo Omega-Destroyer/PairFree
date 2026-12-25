@@ -1,11 +1,11 @@
 ---
 layout: page
 title: "Open-source TOZO Tech alternative"
-description: "PairFree is a free, open-source Android and Windows app that controls TOZO earbuds and headphones without the TOZO Tech app: no account, no internet access."
+description: "PairFree is a free, open-source Android, Windows and Linux app that controls TOZO earbuds and headphones without the TOZO Tech app: no account, no internet access."
 permalink: /open-source-tozo-app/
 ---
 
-PairFree is a free, open-source Android and Windows app that controls TOZO earbuds and headphones without the TOZO Tech app: no account, no internet access.
+PairFree is a free, open-source Android, Windows and Linux app that controls TOZO earbuds and headphones without the TOZO Tech app: no account, no internet access.
 
 PairFree does not need TOZO Tech to run, but only one app can hold the control connection to the earbuds at a time, so close TOZO Tech first.
 

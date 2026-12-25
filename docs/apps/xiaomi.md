@@ -1,11 +1,11 @@
 ---
 layout: page
 title: "Open-source Xiaomi Earbuds alternative"
-description: "PairFree is a free, open-source Android and Windows app that controls Xiaomi earbuds and headphones without the Xiaomi Earbuds app: no account, no internet access."
+description: "PairFree is a free, open-source Android, Windows and Linux app that controls Xiaomi earbuds and headphones without the Xiaomi Earbuds app: no account, no internet access."
 permalink: /open-source-xiaomi-app/
 ---
 
-PairFree is a free, open-source Android and Windows app that controls Xiaomi earbuds and headphones without the Xiaomi Earbuds app: no account, no internet access.
+PairFree is a free, open-source Android, Windows and Linux app that controls Xiaomi earbuds and headphones without the Xiaomi Earbuds app: no account, no internet access.
 
 PairFree does not need Xiaomi Earbuds to run, but only one app can hold the control connection to the earbuds at a time, so close Xiaomi Earbuds first.
 
@@ -13,7 +13,11 @@ PairFree does not need Xiaomi Earbuds to run, but only one app can hold the cont
 
 Each model shows only the settings it has:
 
-- SCAFFOLD: what PairFree controls for Xiaomi.
+- Battery of each earbud and the case, the firmware version, and noise control (off, noise cancelling, transparency) with its level.
+- The equalizer modes the app names, and a custom equalizer on the bands the earbuds report.
+- Touch controls for each side (single, double, triple, long press and slide) and the modes a long press cycles through.
+- Spatial audio with head tracking, two devices at once, in-ear detection, voice detection, low latency, adaptive sound and volume.
+- Find my earbuds (after a warning) and the ear tip fit test.
 
 ## On Windows and Linux too
 

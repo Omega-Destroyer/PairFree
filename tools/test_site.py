@@ -13,6 +13,10 @@ class Site(unittest.TestCase):
         for rel, text in gen_site.build().items():
             self.assertEqual((ROOT / rel).read_text(encoding="utf-8").replace("\r\n", "\n"), text, f"{rel} is out of date: run tools/gen_site.py")
 
+    def test_no_page_keeps_a_new_brand_placeholder(self):
+        for rel, text in gen_site.build().items():
+            self.assertNotIn("SCAFFOLD", text, f"{rel}: write the brand's own text in tools/gen_site.py")
+
     def test_each_page_has_a_title_a_description_and_its_own_address(self):
         seen = set()
         for rel, text in gen_site.build().items():

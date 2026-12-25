@@ -4321,3 +4321,10 @@ tasks.register<GenerateTechnicsModels>("generateTechnicsModels") {
     commandsJson = rootProject.layout.projectDirectory.file("../data/technics/commands.json")
     outputDir = layout.buildDirectory.dir("generated/technics")
 }
+
+val generateShokzTables = tasks.register<GenerateBrandTables>("generateShokzTables") {
+    commandsJson = rootProject.layout.projectDirectory.file("../data/shokz/commands.json")
+    brandClass = "Shokz"
+    packageName = "io.github.omegadestroyer.pairfree.protocol.shokz"
+    outputDir = layout.buildDirectory.dir("generated/shokz")
+}

@@ -1,0 +1,990 @@
+{
+  "_about": "Shokz's earbuds as Shokz 6.3.0 (cn.com.aftershokz.app) drives them (docs/shokz/PROTOCOL.md; findings in data/shokz/research/FINDINGS.md, a research agent's reading of the packed app, 2026-12-24): classic RFCOMM only, two frame families (Shokz' own TLV, family A, on almost every model; a small Qualcomm GAIA dialect, family B, on the OpenRun Pro alone). 'command' holds the GET id (or, for a write-only id, the SET id again); 'set' the SET id; 'notification' the id the earbuds use when they report the same thing unasked (CMD.getCmdRespType), which is its own numbering, not the GET id. Ids on the vendor's NEVER_SEND list (factory reset, firmware, Wi-Fi OTA, the encrypted update handshake, reconnect, format, GAIA power off) are listed so none is unread, and never sent: see data/unused_ids.json and docs/shokz/PROTOCOL.md 'Never send'. Recording and AI storage, music file transfer, swim training and body data, and the factory/debug ids (FINDINGS.md sections 8 and 9) are out of scope and are not in this table; docs/shokz/PROTOCOL.md names them.",
+  "wire": {
+    "fef0": "0000fef0-0000-1000-8000-00805f9b34fb",
+    "fc4a": "0000fc4a-0000-1000-8000-00805f9b34fb",
+    "spp": "00001101-0000-1000-8000-00805f9b34fb",
+    "ota": "66666666-6666-6666-6666-666666666666"
+  },
+  "features": {},
+  "commands": [
+    {
+      "family": "A",
+      "id": "BATTERY",
+      "command": 3,
+      "notification": 3,
+      "source": "vendor_app",
+      "what": "earbud battery, left and right"
+    },
+    {
+      "family": "A",
+      "id": "CASE_BATTERY",
+      "command": 11,
+      "notification": 7,
+      "source": "vendor_app",
+      "what": "charging case battery"
+    },
+    {
+      "family": "A",
+      "id": "FIRMWARE",
+      "command": 2,
+      "source": "vendor_app",
+      "what": "firmware version text"
+    },
+    {
+      "family": "A",
+      "id": "CONNECTED",
+      "command": 13,
+      "notification": 4,
+      "source": "vendor_app",
+      "what": "whether both earbuds are connected to the phone"
+    },
+    {
+      "family": "A",
+      "id": "MULTIPOINT",
+      "command": 16,
+      "set": 17,
+      "source": "vendor_app",
+      "what": "two-device switch; off (set 16 with the phone's MAC) is handled in code"
+    },
+    {
+      "family": "A",
+      "id": "PAIRED_LIST",
+      "command": 4,
+      "notification": 10,
+      "source": "vendor_app",
+      "what": "the earbuds' remembered devices"
+    },
+    {
+      "family": "A",
+      "id": "CONNECT_DEVICE",
+      "command": 11,
+      "set": 11,
+      "source": "vendor_app",
+      "what": "connect a remembered device by its MAC"
+    },
+    {
+      "family": "A",
+      "id": "DISCONNECT_DEVICE",
+      "command": 12,
+      "set": 12,
+      "source": "vendor_app",
+      "what": "disconnect a remembered device by its MAC"
+    },
+    {
+      "family": "A",
+      "id": "DELETE_PAIRED_DEVICE",
+      "command": 9,
+      "set": 9,
+      "source": "vendor_app",
+      "what": "forget a remembered device"
+    },
+    {
+      "family": "A",
+      "id": "START_PAIRING",
+      "command": 29,
+      "set": 29,
+      "source": "vendor_app",
+      "what": "open pairing mode for a second device"
+    },
+    {
+      "family": "A",
+      "id": "STOP_PAIRING",
+      "command": 35,
+      "set": 35,
+      "source": "vendor_app",
+      "what": "close pairing mode"
+    },
+    {
+      "family": "A",
+      "id": "COMPUTER_PRIORITY",
+      "command": 22,
+      "set": 26,
+      "source": "vendor_app",
+      "what": "prefer a connected computer's audio"
+    },
+    {
+      "family": "A",
+      "id": "PROMPT_LANGUAGE",
+      "command": 6,
+      "set": 2,
+      "source": "vendor_app",
+      "what": "spoken prompt language"
+    },
+    {
+      "family": "A",
+      "id": "PROMPT_VOLUME",
+      "command": 17,
+      "set": 21,
+      "source": "vendor_app",
+      "what": "spoken prompt volume"
+    },
+    {
+      "family": "A",
+      "id": "PROMPT_TYPE",
+      "command": 24,
+      "set": 28,
+      "source": "vendor_app",
+      "what": "prompt as voice, tone or none (OpenMeet)"
+    },
+    {
+      "family": "A",
+      "id": "BUTTON_SOUNDS",
+      "command": 18,
+      "set": 22,
+      "source": "vendor_app",
+      "what": "a tone on every button press"
+    },
+    {
+      "family": "A",
+      "id": "DOLBY",
+      "command": 43,
+      "set": 43,
+      "notification": 23,
+      "source": "vendor_app",
+      "what": "Dolby Audio switch"
+    },
+    {
+      "family": "A",
+      "id": "DOLBY_MODE",
+      "command": 59,
+      "set": 61,
+      "source": "vendor_app",
+      "what": "Dolby Music or Movie mode (OpenFit Pro)"
+    },
+    {
+      "family": "A",
+      "id": "HEAD_TRACKING",
+      "command": 58,
+      "set": 60,
+      "notification": 24,
+      "source": "vendor_app",
+      "what": "Dolby head tracking (OpenFit Pro)"
+    },
+    {
+      "family": "A",
+      "id": "NOISE_REDUCTION",
+      "command": 60,
+      "set": 62,
+      "notification": 23,
+      "source": "vendor_app",
+      "what": "noise reduction with both earbuds worn (OpenFit Pro)"
+    },
+    {
+      "family": "A",
+      "id": "NOISE_REDUCTION_DEPTH",
+      "command": 61,
+      "set": 63,
+      "source": "vendor_app",
+      "what": "noise reduction strength (OpenFit Pro)"
+    },
+    {
+      "family": "A",
+      "id": "LATENCY_MODE",
+      "command": 62,
+      "set": 96,
+      "source": "vendor_app",
+      "what": "standard, low latency or high stability"
+    },
+    {
+      "family": "A",
+      "id": "WEAR_DETECTION",
+      "command": 34,
+      "set": 31,
+      "notification": 14,
+      "source": "vendor_app",
+      "what": "pause when taken off"
+    },
+    {
+      "family": "A",
+      "id": "INTERCHANGEABLE_LR",
+      "command": 35,
+      "set": 32,
+      "source": "vendor_app",
+      "what": "either earbud may be worn on either side"
+    },
+    {
+      "family": "A",
+      "id": "DROP_ALERT",
+      "command": 71,
+      "set": 104,
+      "source": "vendor_app",
+      "what": "alert when an earbud is dropped"
+    },
+    {
+      "family": "A",
+      "id": "SINGLE_EAR_STEREO",
+      "command": 155,
+      "set": 265,
+      "source": "vendor_app",
+      "what": "hear both channels from one earbud"
+    },
+    {
+      "family": "A",
+      "id": "CALL_MIC_NOISE_REDUCTION",
+      "command": 52,
+      "set": 56,
+      "source": "vendor_app",
+      "what": "microphone noise reduction on calls"
+    },
+    {
+      "family": "A",
+      "id": "TOUCH_SENSITIVITY",
+      "command": 53,
+      "set": 57,
+      "source": "vendor_app",
+      "what": "tap or pinch sensitivity, two steps (OpenDots)"
+    },
+    {
+      "family": "A",
+      "id": "PRESS_SENSITIVITY",
+      "command": 144,
+      "set": 105,
+      "source": "vendor_app",
+      "what": "press sensitivity, left and right, 0 to 6"
+    },
+    {
+      "family": "A",
+      "id": "LARGE_TOUCH_AREA",
+      "command": 44,
+      "set": 44,
+      "source": "vendor_app",
+      "what": "widen the touch area (OpenDots ONE)"
+    },
+    {
+      "family": "A",
+      "id": "MISTOUCH_PREVENTION",
+      "command": 54,
+      "set": 58,
+      "source": "vendor_app",
+      "what": "ignore touches while adjusting the earbud (OpenFit Air)"
+    },
+    {
+      "family": "A",
+      "id": "CONTINUOUS_VOLUME",
+      "command": 39,
+      "set": 40,
+      "source": "vendor_app",
+      "what": "hold to keep adjusting volume (OpenFit Air); 0 means on"
+    },
+    {
+      "family": "A",
+      "id": "CLASSIC_BUTTON",
+      "command": 32,
+      "set": 39,
+      "source": "vendor_app",
+      "what": "a button switches to Classic EQ mode (OpenRun Pro 2)"
+    },
+    {
+      "family": "A",
+      "id": "BUSY_LIGHT",
+      "command": 20,
+      "set": 24,
+      "source": "vendor_app",
+      "what": "busy light (OpenMeet)"
+    },
+    {
+      "family": "A",
+      "id": "FOCUS_MODE",
+      "command": 19,
+      "set": 23,
+      "source": "vendor_app",
+      "what": "refuse calls (OpenMeet)"
+    },
+    {
+      "family": "A",
+      "id": "MUTE_REMINDER",
+      "command": 21,
+      "set": 25,
+      "source": "vendor_app",
+      "what": "reminder while the mic is muted (OpenMeet)"
+    },
+    {
+      "family": "A",
+      "id": "MUTE_REMINDER_NEW",
+      "command": 113,
+      "set": 81,
+      "source": "vendor_app",
+      "what": "the same reminder (OpenMeet2)"
+    },
+    {
+      "family": "A",
+      "id": "LIFT_TO_MUTE",
+      "command": 116,
+      "set": 84,
+      "source": "vendor_app",
+      "what": "mute by lifting the mic arm (OpenMeet2)"
+    },
+    {
+      "family": "A",
+      "id": "MIC_NOISE_REDUCTION_MODE",
+      "command": 119,
+      "set": 88,
+      "source": "vendor_app",
+      "what": "call mic noise reduction level (OpenMeet2)"
+    },
+    {
+      "family": "A",
+      "id": "RING_TYPE",
+      "command": 117,
+      "set": 85,
+      "source": "vendor_app",
+      "what": "ringtone (OpenMeet2)"
+    },
+    {
+      "family": "A",
+      "id": "RING_VOLUME",
+      "command": 118,
+      "set": 86,
+      "source": "vendor_app",
+      "what": "ringtone volume (OpenMeet2)"
+    },
+    {
+      "family": "A",
+      "id": "RING_PREVIEW",
+      "command": 87,
+      "set": 87,
+      "source": "vendor_app",
+      "what": "play the ringtone once (OpenMeet2)"
+    },
+    {
+      "family": "A",
+      "id": "VOLUME_DIAL_DIRECTION",
+      "command": 120,
+      "set": 89,
+      "source": "vendor_app",
+      "what": "which way the volume dial turns up (OpenMeet2)"
+    },
+    {
+      "family": "A",
+      "id": "AUTO_POWER_OFF",
+      "command": 23,
+      "set": 27,
+      "source": "vendor_app",
+      "what": "power off after no use"
+    },
+    {
+      "family": "A",
+      "id": "PTT_COMPANY",
+      "command": 47,
+      "set": 51,
+      "source": "vendor_app",
+      "what": "push-to-talk app compatibility (OpenComm2)"
+    },
+    {
+      "family": "A",
+      "id": "INSTANT_PAIRING",
+      "command": 49,
+      "set": 53,
+      "source": "vendor_app",
+      "what": "instant pairing mode (OpenComm2)"
+    },
+    {
+      "family": "A",
+      "id": "FIND_EARBUD",
+      "command": 38,
+      "set": 33,
+      "source": "vendor_app",
+      "what": "make an earbud ring"
+    },
+    {
+      "family": "A",
+      "id": "METRONOME_ON",
+      "command": 73,
+      "set": 108,
+      "source": "vendor_app",
+      "what": "metronome on or off"
+    },
+    {
+      "family": "A",
+      "id": "METRONOME_SPEED",
+      "command": 74,
+      "set": 109,
+      "source": "vendor_app",
+      "what": "metronome speed"
+    },
+    {
+      "family": "A",
+      "id": "METRONOME_VOLUME",
+      "command": 75,
+      "set": 110,
+      "source": "vendor_app",
+      "what": "metronome volume"
+    },
+    {
+      "family": "A",
+      "id": "SOURCE_MODE",
+      "command": 28,
+      "set": 37,
+      "source": "vendor_app",
+      "what": "Bluetooth or local MP3 source (OpenSwim)"
+    },
+    {
+      "family": "A",
+      "id": "PLAYBACK_ORDER",
+      "command": 29,
+      "set": 38,
+      "source": "vendor_app",
+      "what": "in order, shuffle or repeat (OpenSwim)"
+    },
+    {
+      "family": "A",
+      "id": "SWIM_KEY_MODE",
+      "command": 27,
+      "set": 36,
+      "source": "vendor_app",
+      "what": "the two button shortcuts (OpenSwim)"
+    },
+    {
+      "family": "A",
+      "id": "DIVING_MODE",
+      "command": 91,
+      "set": 131,
+      "source": "vendor_app",
+      "what": "diving mode (OpenSwim Pro 2)"
+    },
+    {
+      "family": "A",
+      "id": "SMART_ALGORITHM",
+      "command": 96,
+      "set": 139,
+      "source": "vendor_app",
+      "what": "smart swim algorithm (OpenSwim Pro 2)"
+    },
+    {
+      "family": "A",
+      "id": "VOLUME",
+      "command": 7,
+      "set": 10,
+      "source": "vendor_app",
+      "what": "earbud volume"
+    },
+    {
+      "family": "A",
+      "id": "RENAME",
+      "command": 68,
+      "set": 100,
+      "source": "vendor_app",
+      "what": "the earbuds' own name"
+    },
+    {
+      "family": "A",
+      "id": "KEY_CUSTOM",
+      "command": 12,
+      "set": 19,
+      "notification": 8,
+      "source": "vendor_app",
+      "what": "a button or gesture's action"
+    },
+    {
+      "family": "A",
+      "id": "EQ",
+      "command": 8,
+      "set": 14,
+      "notification": 9,
+      "source": "vendor_app",
+      "what": "equalizer mode and gains"
+    },
+    {
+      "family": "A",
+      "id": "EQ_CUSTOM",
+      "command": 67,
+      "set": 99,
+      "source": "vendor_app",
+      "what": "custom equalizer, 5 or 10 bands, two slots"
+    },
+    {
+      "family": "A",
+      "id": "CALLING_EQ",
+      "command": 114,
+      "set": 82,
+      "source": "vendor_app",
+      "what": "the call equalizer (OpenMeet2)"
+    },
+    {
+      "family": "A",
+      "id": "CALLING_CUSTOM_EQ",
+      "command": 115,
+      "set": 83,
+      "source": "vendor_app",
+      "what": "the custom call equalizer (OpenMeet2)"
+    },
+    {
+      "family": "A",
+      "id": "MEDIA_PLAY",
+      "command": 5,
+      "set": 3,
+      "source": "vendor_app",
+      "what": "media play"
+    },
+    {
+      "family": "A",
+      "id": "MEDIA_PAUSE",
+      "command": 5,
+      "set": 4,
+      "source": "vendor_app",
+      "what": "media pause"
+    },
+    {
+      "family": "A",
+      "id": "MEDIA_PREVIOUS",
+      "command": 5,
+      "set": 7,
+      "source": "vendor_app",
+      "what": "previous track"
+    },
+    {
+      "family": "A",
+      "id": "MEDIA_NEXT",
+      "command": 5,
+      "set": 8,
+      "source": "vendor_app",
+      "what": "next track"
+    },
+    {
+      "family": "A",
+      "id": "RECONNECT_DEVICE",
+      "set": 34,
+      "command": 34,
+      "source": "vendor_app",
+      "what": "blocked: treated as a reboot around a firmware update (NEVER_SEND)"
+    },
+    {
+      "family": "A",
+      "id": "RESET_EARBUDS",
+      "set": 18,
+      "command": 18,
+      "source": "vendor_app",
+      "what": "blocked: factory reset (NEVER_SEND, hard rule)"
+    },
+    {
+      "family": "A",
+      "id": "EXIT_OTA_MODE",
+      "set": 20,
+      "command": 20,
+      "source": "vendor_app",
+      "what": "blocked: firmware update traffic (NEVER_SEND, hard rule)"
+    },
+    {
+      "family": "A",
+      "id": "ERASE_STORAGE",
+      "set": 144,
+      "command": 144,
+      "source": "vendor_app",
+      "what": "blocked: erases the device (NEVER_SEND, hard rule)"
+    },
+    {
+      "family": "A",
+      "id": "WIFI_OTA_CRC",
+      "set": 160,
+      "command": 160,
+      "source": "vendor_app",
+      "what": "blocked: Wi-Fi firmware traffic (NEVER_SEND, hard rule)"
+    },
+    {
+      "family": "A",
+      "id": "WIFI_OTA_URL",
+      "set": 161,
+      "command": 161,
+      "source": "vendor_app",
+      "what": "blocked: Wi-Fi firmware traffic (NEVER_SEND, hard rule)"
+    },
+    {
+      "family": "A",
+      "id": "ENCRYPT_HANDSHAKE",
+      "set": 47,
+      "command": 47,
+      "source": "vendor_app",
+      "what": "blocked: the firmware updater's encrypted handshake (NEVER_SEND, hard rule)"
+    },
+    {
+      "family": "A",
+      "id": "GET_TIMESTAMP",
+      "set": 48,
+      "command": 48,
+      "source": "vendor_app",
+      "what": "blocked: part of the firmware updater's handshake (NEVER_SEND, hard rule)"
+    },
+    {
+      "family": "B",
+      "id": "B_DEVICE_TYPE",
+      "command": 28673,
+      "source": "vendor_app",
+      "what": "OpenRun Pro: device type"
+    },
+    {
+      "family": "B",
+      "id": "B_FIRMWARE",
+      "command": 28678,
+      "source": "vendor_app",
+      "what": "OpenRun Pro: firmware version"
+    },
+    {
+      "family": "B",
+      "id": "B_BATTERY",
+      "command": 770,
+      "source": "vendor_app",
+      "what": "OpenRun Pro: battery, millivolts to percent"
+    },
+    {
+      "family": "B",
+      "id": "B_EQ",
+      "command": 28681,
+      "set": 28682,
+      "source": "vendor_app",
+      "what": "OpenRun Pro: EQ mode (0 Standard, 1 Vocal, 2 Earplug)"
+    },
+    {
+      "family": "B",
+      "id": "B_VOLUME",
+      "command": 28688,
+      "set": 28689,
+      "source": "vendor_app",
+      "what": "OpenRun Pro: volume"
+    },
+    {
+      "family": "B",
+      "id": "B_PROMPT_LANGUAGE",
+      "command": 28679,
+      "set": 28680,
+      "source": "vendor_app",
+      "what": "OpenRun Pro: prompt language"
+    },
+    {
+      "family": "B",
+      "id": "B_MULTIPOINT",
+      "command": 28685,
+      "set": 28686,
+      "source": "vendor_app",
+      "what": "OpenRun Pro: two-device switch"
+    },
+    {
+      "family": "B",
+      "id": "B_MULTIPOINT_CONNECT_MODE",
+      "command": 28677,
+      "set": 28677,
+      "source": "vendor_app",
+      "what": "OpenRun Pro: multipoint connect mode"
+    },
+    {
+      "family": "B",
+      "id": "B_PAIRED_DEVICES",
+      "command": 28676,
+      "source": "vendor_app",
+      "what": "OpenRun Pro: remembered devices"
+    },
+    {
+      "family": "B",
+      "id": "B_CONNECT_DEVICE",
+      "set": 28674,
+      "command": 28674,
+      "source": "vendor_app",
+      "what": "OpenRun Pro: connect a remembered device"
+    },
+    {
+      "family": "B",
+      "id": "B_DISCONNECT_DEVICE",
+      "set": 28675,
+      "command": 28675,
+      "source": "vendor_app",
+      "what": "OpenRun Pro: disconnect/delete a remembered device"
+    },
+    {
+      "family": "B",
+      "id": "B_PLAYING_STATE",
+      "command": 28690,
+      "source": "vendor_app",
+      "what": "OpenRun Pro: playing state"
+    },
+    {
+      "family": "B",
+      "id": "B_MEDIA_KEY",
+      "set": 543,
+      "command": 543,
+      "source": "vendor_app",
+      "what": "OpenRun Pro: media key (volume, play, previous, next)"
+    },
+    {
+      "family": "B",
+      "id": "B_START_PAIRING",
+      "set": 541,
+      "command": 541,
+      "source": "vendor_app",
+      "what": "OpenRun Pro: open pairing mode"
+    },
+    {
+      "family": "B",
+      "id": "B_POWER_OFF",
+      "set": 516,
+      "command": 516,
+      "source": "vendor_app",
+      "what": "blocked: GAIA power off (NEVER_SEND, hard rule)"
+    }
+  ],
+  "models": [
+    {
+      "name": "OpenRun Pro",
+      "bluetooth_names": [
+        "OpenRun Pro by Shokz"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "Qualcomm GAIA",
+      "kind": "earbuds"
+    },
+    {
+      "name": "OpenFit",
+      "bluetooth_names": [
+        "OpenFit by Shokz",
+        "cws by shokz"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "OpenFit Air",
+      "bluetooth_names": [
+        "OpenFit Air by Shokz",
+        "cct by shokz",
+        "cct"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "OpenRun Pro 2",
+      "bluetooth_names": [
+        "OpenRun Pro 2 by Shokz",
+        "OpenRun Pro2 by Shokz",
+        "bos",
+        "bos by shokz",
+        "OpenRun Pro 2 JOJO by Shokz"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "OpenMeet",
+      "bluetooth_names": [
+        "OpenMeet by Shokz",
+        "OpenMeet",
+        "va",
+        "va by shokz"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "OpenSwim Pro",
+      "bluetooth_names": [
+        "OpenSwim Pro by Shokz",
+        "sl",
+        "seal",
+        "sl by shokz",
+        "seal by shokz"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "OpenComm2 2025 Upgrade",
+      "bluetooth_names": [
+        "OpenComm2 by Shokz_II",
+        "OpenComm 3 by Shokz",
+        "OpenComm2 2025 Upgrade"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "OpenComm2 (TOKYO MER edition)",
+      "bluetooth_names": [
+        "OpenComm2 by Shokz_MER"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "OpenFit 2",
+      "bluetooth_names": [
+        "OpenFit 2 by Shokz",
+        "OpenFit 2",
+        "ucs",
+        "ucs by shokz"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "OpenDots ONE",
+      "bluetooth_names": [
+        "OpenDots ONE by Shokz",
+        "OpenDots by Shokz",
+        "OpenDots One",
+        "Thinking",
+        "Thinking By Shokz",
+        "thk",
+        "think"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "OpenFit Air SE",
+      "bluetooth_names": [
+        "OpenFit Air SE by Shokz"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "OpenFit 2+",
+      "bluetooth_names": [
+        "OpenFit 2+ by Shokz",
+        "OpenFit 2+",
+        "ucs+",
+        "ucs plus by shokz"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "OpenFit SE",
+      "bluetooth_names": [
+        "OpenFit SE by Shokz"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "OpenFit Pro",
+      "bluetooth_names": [
+        "OpenFit Pro by Shokz",
+        "NT By Shokz"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "OpenSwim Pro 2",
+      "bluetooth_names": [
+        "OpenSwim Pro 2 by Shokz",
+        "ORCA by Shokz"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "OpenDots Air",
+      "bluetooth_names": [
+        "OpenDots Air by Shokz",
+        "Looking By Shokz"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "OpenDots ONE SE",
+      "bluetooth_names": [
+        "OpenDots ONE SE by Shokz"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "OpenDots 2",
+      "bluetooth_names": [
+        "OpenDots 2 by Shokz",
+        "Being by Shokz",
+        "OpenDots 2 Dio by Shokz"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "OpenFit 2 SE",
+      "bluetooth_names": [
+        "OpenFit 2 SE by Shokz"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "OpenMeet2",
+      "bluetooth_names": [
+        "OpenMeet2 by Shokz",
+        "IWE by Shokz"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "OpenFit Air 2",
+      "bluetooth_names": [
+        "OpenFit Air 2 by Shokz",
+        "XS by Shokz"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "OpenRun Air 2",
+      "bluetooth_names": [
+        "OpenRun Air 2 by Shokz",
+        "NCE by Shokz"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "OpenFit 2 AI",
+      "bluetooth_names": [
+        "OpenFit 2 AI by Shokz",
+        "UAS by Shokz",
+        "UAS"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "OpenRun Pro 2s",
+      "bluetooth_names": [
+        "OpenRun Pro 2s by Shokz",
+        "BOS+"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    },
+    {
+      "name": "OpenTri",
+      "bluetooth_names": [
+        "OpenTri by Shokz"
+      ],
+      "transport": "Classic RFCOMM",
+      "chip": "",
+      "kind": "earbuds"
+    }
+  ]
+}

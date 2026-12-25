@@ -310,5 +310,13 @@
     "page": "docs/devices/technics.md",
     "slug": "technics",
     "table": "gen_technics_table"
+  },
+  "shokz": {
+    "maker": "SHOKZ",
+    "name": "Shokz",
+    "class": "Shokz",
+    "page": "docs/devices/shokz.md",
+    "slug": "shokz",
+    "table": "gen_shokz_table"
   }
 }

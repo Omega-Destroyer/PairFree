@@ -169,7 +169,7 @@ public class GoboultJieli : GoboultStack() {
         val (type, v) = entries[0]
         return when (type) {
             ADV_NAME -> v.size in 1..NAME_BYTES
-            ADV_KEYS -> v.size == 3 && u8(v, 0) in 1..2 && u8(v, 1) in 1..2
+            ADV_KEYS -> v.size == 3 && u8(v, 0) in 1..2 && u8(v, 1) in 1..4
             ADV_LED -> v.size == 2 && u8(v, 0) in 1..3 && u8(v, 1) <= 6
             ADV_MIC -> v.size == 1 && u8(v, 0) in 1..3
             ADV_WORK_MODE -> v.size == 1 && u8(v, 0) in 1..2
@@ -619,8 +619,9 @@ public class GoboultJieli : GoboultStack() {
         private val MODE_TOGGLES = linkedMapOf(GoboultKeys.NOISE_CLOSE to 0, GoboultKeys.NOISE_ANC to 1, GoboultKeys.NOISE_TRANSPARENCY to 2)
         private val TUNES = linkedMapOf(GoboultKeys.TUNE_BASS to GoboultQuickTune.BASS, GoboultKeys.TUNE_VOCAL to GoboultQuickTune.VOCAL, GoboultKeys.TUNE_TREBLE to GoboultQuickTune.TREBLE)
 
-        /** The presses the bundled tables name: 1 a single tap, 2 a double tap. */
-        private val ACTIONS = listOf("single", "double")
+        /** The presses by their number: the bundled tables name 1 and 2 (single, double tap); the maker's per-product settings tables (fetched 2026-12-24, 16 of the 17 products whose own
+         * table names both agree) add 3 a long press and 4 a triple tap, which PairFree now exposes too. One product's own table (M82-5726F) has the two reversed; PairFree keeps the majority's numbering. */
+        private val ACTIONS = listOf("single", "double", "long", "triple")
         private val MICS = listOf("auto", "left", "right")
 
         /** The light effects by their number (the app's bundled tables). */

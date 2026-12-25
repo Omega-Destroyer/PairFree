@@ -12524,6 +12524,164 @@
           "expect": "some"
         }
       ]
+    },
+    {
+      "id": "ugreen-brand-build",
+      "brand": "ugreen",
+      "models": [
+        "UGREEN HiTune T8", "UGREEN HiTune X8", "UGREEN ClipBuds Pro2", "UGREEN HiTune S3 Air", "UGREEN EchoBuds Plus",
+        "UGREEN HiTune Max5s", "UGREEN Studio Max5s", "UGREEN EchoBuds T9", "UGREEN EchoBuds Pro", "UGREEN HiTune S3 Plus",
+        "UGREEN Studio Max8", "UGREEN Studio Ultra", "UGREEN EchoBuds P3 Air", "UGREEN EchoBuds P3 Plus"
+      ],
+      "status": "built",
+      "what": "UGREEN's current-generation ('UG3 standard') schema-driven headphones, read from the app's own bundled protocol-schema JSON (docs/ugreen/PROTOCOL.md): batteries, firmware, noise control and depth, game mode, spatial audio, dual connection, high-resolution audio, audio sharing, wear detection, prompts, AI switches, reminders, find-my-earbud, 13 EQ presets, and the 16 physical-key and 8 touch-key rows, each gated by the model's own queryFeatureConfiguration flags; confirmed factory reset.",
+      "reported": "UGREEN integration, 2026-12-25; no research pull request",
+      "needs": "Nothing further the schema alone can give; a device report would confirm the sixteen commands the schema itself calls unverified (docs/ugreen/PROTOCOL.md section 5).",
+      "read": [
+        {
+          "path": "E:/Builds/ugreen-2026-12-25/schema/headphone-schema.json",
+          "what": "The full frame format, all 29 commands and 19 notifies, 46 enums, the capability struct and the battery transform."
+        },
+        {
+          "path": "E:/Builds/ugreen-2026-12-25/jadx-out/sources/com/ugreen/transport/head/HeadFrameCodec.java",
+          "what": "The CRC16/CCITT-FALSE algorithm and scope, and exactly how a tlv_write/tlv_query/fixed request's payload is built from the schema."
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "ugreen-legacy-chip-models",
+      "brand": "ugreen",
+      "models": [
+        "HiTune T6", "HiTune T6s", "HiTune H5", "HiTune P3", "HiTune T3 Pro", "HiTune S5", "HiTune S3 Pro", "HiTune G3 Air",
+        "ClipBuds", "HiTune A3", "Dots", "HiTune Max2", "HiTune Max5", "HiTune Max5c", "HiTune Max6", "Studio Pro",
+        "Studio Max2", "Retro3", "Studio Plus", "H6 Pro", "H6 Pro+", "LightBuds Pro", "H6 Magic", "LightBuds Magic", "S8",
+        "ClipBuds Pro", "HiTune S7", "HiTune S7 Air", "FitBuds", "T6 Magic", "EchoBuds Magic", "S6 Magic", "S6 Pro",
+        "ClipBuds2", "ClipBuds Magic", "H5 Pro", "LightBuds"
+      ],
+      "status": "open",
+      "what": "About 37 older UGREEN earbuds use two chip SDKs the app also bundles (JieLi's com.jieli.bluetooth_connect/libjl_*.so, Realtek's com.realsil.sdk.bbpro), neither of which speaks the schema-driven protocol docs/ugreen/PROTOCOL.md describes; assets/link-policy/unsupported-devices.json names which of these ~37 models uses which chip. Reading each SDK's own frame format and control flow would be a second integration of a size similar to this one, which this session's time did not allow.",
+      "reported": "UGREEN integration, 2026-12-25",
+      "needs": "Reading the JieLi and Realtek SDKs' own frame formats and the app's control-flow classes for each (jadx on the same APK already has this); no user report is required to start.",
+      "read": [
+        {
+          "path": "E:/Builds/ugreen-2026-12-25/more-assets/unsupported-devices.json",
+          "what": "The per-model chip-family table ('jieli', 'abMate', 'ugreenStandard') and its own note that only 'ugreenStandard' devices use the new scheme."
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "ugreen-red-security-mode",
+      "brand": "ugreen",
+      "models": [
+        "All 14 current-generation UGREEN headphone models"
+      ],
+      "status": "needs-report",
+      "what": "com.ugreen.device.host.protocol.ProtocolHandshake defines PLAINTEXT, LEGACY and RED security modes with AES-256 algorithms, and the app reads a device's 'RED capability' before talking to it (unsupported-devices.json's own note); headphone-schema.json carries no key material and PairFree only ever sends plaintext frames. Whether a real earbud accepts that, or refuses until an encrypted session is negotiated, is not settled by the schema alone.",
+      "reported": "UGREEN integration, 2026-12-25",
+      "needs": "A connection report (or a failure) from a real current-generation UGREEN headphone, to see whether a plaintext request answers.",
+      "read": [
+        {
+          "path": "E:/Builds/ugreen-2026-12-25/jadx-out/sources/com/ugreen/device/host/protocol/ProtocolHandshake.java",
+          "what": "The SecurityMode (PLAINTEXT, LEGACY, RED) and RedAlgorithm (AES_256_GCM, AES_256_CBC_HMAC_SHA256) enums."
+        },
+        {
+          "path": "E:/Builds/ugreen-2026-12-25/jadx-out/sources/com/ugreen/device/host/protocol/SchemeProtocolChannel.java",
+          "what": "The RED-capability check before the scheme channel is used, ahead of the UG3_ project-name check."
+        },
+        {
+          "path": "E:/Builds/ugreen-2026-12-25/schema/headphone-schema.json",
+          "what": "No cryptoConfig section and no key material anywhere in the file."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/ugreen",
+          "glob": "UgreenFrame\\.kt$",
+          "pattern": "isEncrypted",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "ugreen-custom-eq-default-bands",
+      "brand": "ugreen",
+      "models": [
+        "All 14 current-generation UGREEN headphone models with customEqSupported"
+      ],
+      "status": "open",
+      "what": "saveCustomEq lets the user pick each band's own centre frequency (2-byte Hz) and gain (1 byte, up to 10 bands): a parametric equalizer, not a fixed grid. The schema gives no default band positions the app's own Custom EQ screen starts from, and the owner's equalizer rule is that a default must be the vendor app's own flat curve, never invented. Decompiling the React Native bundle's control flow (past the string table this pass read) past the UI code that initialises the Custom EQ screen would likely find it.",
+      "reported": "UGREEN integration, 2026-12-25",
+      "needs": "Decompiling assets/headphones.bundle's control flow for the Custom EQ screen's initial state (hermes-dec's hbc_decompiler.py, not only the string table); no user report is required to start.",
+      "read": [
+        {
+          "path": "E:/Builds/ugreen-2026-12-25/schema/headphone-schema.json",
+          "what": "saveCustomEq (0x15)'s itemSchema (2-byte big-endian centerFrequencyHz, 1-byte customEqGainEnum), note 'FC 2 字节大端 + Gain 1 字节', minItems 1, maxItems 10; no default array."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/ugreen",
+          "glob": "UgreenSession\\.kt$",
+          "pattern": "eqBaseBands: List<io\\.github\\.omegadestroyer\\.pairfree\\.protocol\\.EqBand> get\\(\\) = emptyList\\(\\)",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "ugreen-mimi-personalisation",
+      "brand": "ugreen",
+      "models": [
+        "UGREEN models offering soundPersonalizationSupported"
+      ],
+      "status": "blocked",
+      "rule": "keys or credentials",
+      "what": "Command 0xFD (mimi) runs Mimi Hearing Technologies' personalised-sound hearing test: prepareMimiPreset, startMimiHearingTest/endMimiHearingTest, mimiPresetHash, commitMimiPresetHash. The preset is a hash Mimi's own closed algorithm computes from the test's raw results; nothing in this app bundles that algorithm in readable form.",
+      "reported": "UGREEN integration, 2026-12-25",
+      "read": [
+        {
+          "path": "E:/Builds/ugreen-2026-12-25/jadx-out/sources/com/ugreen/mimi/api/DefaultMimiFeatureFacade.java",
+          "what": "A thin wrapper around the mimi command's TLV fields; no local computation of a preset from raw test data is present."
+        },
+        {
+          "path": "E:/Builds/ugreen-2026-12-25/schema/headphone-schema.json",
+          "what": "mimiPresetHash and commitMimiPresetHash are opaque values the command passes through, not computed from a documented formula."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/ugreen",
+          "glob": "\\.kt$",
+          "pattern": "(?i)mimi",
+          "expect": "none"
+        }
+      ]
+    },
+    {
+      "id": "ugreen-touch-sensitivity-levels",
+      "brand": "ugreen",
+      "models": [
+        "UGREEN models offering touchSensitivitySupported"
+      ],
+      "status": "needs-report",
+      "what": "setTouchSensitivity (0x17) writes one raw byte with no enum and no documented range in the schema. The real app's screen almost certainly offers a few named steps (low/medium/high) rather than the full 0-255; which bytes those are is not given.",
+      "reported": "UGREEN integration, 2026-12-25",
+      "needs": "A capture of the touch sensitivity screen in UGREEN's own app (the values its low/medium/high options send), or a device report trying a few raw values.",
+      "read": [
+        {
+          "path": "E:/Builds/ugreen-2026-12-25/schema/headphone-schema.json",
+          "what": "setTouchSensitivity (0x17): type uint8, length 1, readWrite RW, no enumRef and no value table."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "data/ugreen",
+          "glob": "commands\\.json$",
+          "pattern": "setTouchSensitivity: a raw byte",
+          "expect": "some"
+        }
+      ]
     }
   ]
 }

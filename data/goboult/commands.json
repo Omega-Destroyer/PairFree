@@ -1,0 +1,54 @@
+{
+  "_about": "GOBOULT's earbuds as Goboult Amp 3.4.0 (com.HeylinkAudio.boult) drives them (docs/goboult/PROTOCOL.md): two chip families on the standard serial service, told apart by which of two read-only probes they answer: Bluetrum's ABmate frames and JieLi's RCSP. The ids are the app's own command numbers. The app takes its product list and each product's feature table from its maker's server, which answers only with the app's own key and a sign-in, so PairFree holds neither: rows appear only for what the earbuds answer. The models listed are the two that users reported, both under the shared Bluetooth name GOBOULT Buds, so no name of theirs identifies a model. Nothing here was tried on a device.",
+  "wire": {
+    "spp_uuid": "00001101-0000-1000-8000-00805f9b34fb",
+    "jieli_service": "0000ae00-0000-1000-8000-00805f9b34fb",
+    "jieli_write": "0000ae01-0000-1000-8000-00805f9b34fb",
+    "jieli_notify": "0000ae02-0000-1000-8000-00805f9b34fb"
+  },
+  "families": {
+    "bluetrum": {
+      "files": ["GoboultBluetrum", "GoboultFrames"]
+    },
+    "jieli": {
+      "files": ["GoboultJieli", "GoboultFrames"]
+    }
+  },
+  "features": {},
+  "commands": [
+    {"family": "bluetrum", "id": "BLUETRUM_20", "name": "eq", "what": "equalizer: band count, mode, one signed gain per band", "command": 32, "source": "vendor_app"},
+    {"family": "bluetrum", "id": "BLUETRUM_21", "name": "music", "what": "player control and volume", "command": 33, "source": "vendor_app"},
+    {"family": "bluetrum", "id": "BLUETRUM_22", "name": "key", "what": "set one button: type, 1, function", "command": 34, "source": "vendor_app"},
+    {"family": "bluetrum", "id": "BLUETRUM_23", "name": "auto_shutdown", "what": "power off timer", "command": 35, "source": "vendor_app"},
+    {"family": "bluetrum", "id": "BLUETRUM_24", "name": "factory_reset", "what": "factory reset", "command": 36, "source": "vendor_app"},
+    {"family": "bluetrum", "id": "BLUETRUM_25", "name": "work_mode", "what": "game mode", "command": 37, "source": "vendor_app"},
+    {"family": "bluetrum", "id": "BLUETRUM_26", "name": "in_ear", "what": "in-ear detection", "command": 38, "source": "vendor_app"},
+    {"family": "bluetrum", "id": "BLUETRUM_27", "name": "info", "what": "read information entries", "command": 39, "source": "vendor_app"},
+    {"family": "bluetrum", "id": "BLUETRUM_28", "name": "notify", "what": "a change the earbuds report unasked", "command": 40, "source": "vendor_app"},
+    {"family": "bluetrum", "id": "BLUETRUM_29", "name": "language", "what": "voice prompt language", "command": 41, "source": "vendor_app"},
+    {"family": "bluetrum", "id": "BLUETRUM_2A", "name": "find", "what": "make the earbuds ring", "command": 42, "source": "vendor_app"},
+    {"family": "bluetrum", "id": "BLUETRUM_2B", "name": "auto_answer", "what": "answer calls on wearing", "command": 43, "source": "vendor_app"},
+    {"family": "bluetrum", "id": "BLUETRUM_2C", "name": "anc_mode", "what": "noise mode: off, noise cancelling, transparency", "command": 44, "source": "vendor_app"},
+    {"family": "bluetrum", "id": "BLUETRUM_2D", "name": "name", "what": "rename", "command": 45, "source": "vendor_app"},
+    {"family": "bluetrum", "id": "BLUETRUM_2E", "name": "led", "what": "indicator light", "command": 46, "source": "vendor_app"},
+    {"family": "bluetrum", "id": "BLUETRUM_2F", "name": "clear_pairs", "what": "forget paired devices", "command": 47, "source": "vendor_app"},
+    {"family": "bluetrum", "id": "BLUETRUM_30", "name": "anc_level", "what": "noise cancelling strength", "command": 48, "source": "vendor_app"},
+    {"family": "bluetrum", "id": "BLUETRUM_31", "name": "transparency_level", "what": "transparency strength", "command": 49, "source": "vendor_app"},
+    {"family": "bluetrum", "id": "BLUETRUM_32", "name": "sound_effect_3d", "what": "3D sound", "command": 50, "source": "vendor_app"},
+
+    {"family": "jieli", "id": "JIELI_03", "name": "target_info", "what": "firmware version and capabilities", "command": 3, "source": "vendor_app"},
+    {"family": "jieli", "id": "JIELI_07", "name": "get_sys_info", "what": "read battery, volume, equalizer, voice modes", "command": 7, "source": "vendor_app"},
+    {"family": "jieli", "id": "JIELI_08", "name": "set_sys_info", "what": "write volume, equalizer, high and bass, voice mode", "command": 8, "source": "vendor_app"},
+    {"family": "jieli", "id": "JIELI_09", "name": "update_sys_info", "what": "the earbuds report a system change", "command": 9, "source": "vendor_app"},
+    {"family": "jieli", "id": "JIELI_19", "name": "search_device", "what": "make the earbuds ring", "command": 25, "source": "vendor_app"},
+    {"family": "jieli", "id": "JIELI_C0", "name": "set_adv", "what": "write a setting attribute", "command": 192, "source": "vendor_app"},
+    {"family": "jieli", "id": "JIELI_C1", "name": "get_adv", "what": "read setting attributes", "command": 193, "source": "vendor_app"},
+    {"family": "jieli", "id": "JIELI_C4", "name": "adv_request", "what": "the earbuds ask the app to read again", "command": 196, "source": "vendor_app"},
+    {"family": "jieli", "id": "JIELI_E7", "name": "reboot", "what": "restart the earbuds", "command": 231, "source": "vendor_app"},
+    {"family": "jieli", "id": "JIELI_FF", "name": "custom", "what": "the app's own frames for the screen-case earbuds", "command": 255, "source": "vendor_app"}
+  ],
+  "models": [
+    {"name": "Z40 Pro V2.0", "transport": "Bluetrum or JieLi", "chip": "", "kind": "earbuds", "bluetooth_names": [], "reports": ["reports/unlisted_z40_pro_v2_issue326.txt"]},
+    {"name": "Z40", "transport": "Bluetrum or JieLi", "chip": "", "kind": "earbuds", "bluetooth_names": [], "reports": ["reports/unlisted_z40_issue445.txt"]}
+  ]
+}

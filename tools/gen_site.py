@@ -407,6 +407,18 @@ BRANDS = [
         notes="boAt support is read from the boAt Hearables app. It has not been tried with PairFree on any product yet.",
     ),
     dict(
+        slug="goboult", page="goboult", name="GOBOULT", app="Goboult Amp",
+        title="Open-source Goboult Amp alternative",
+        lead="PairFree is a free, open-source Android and Windows app that controls GOBOULT earbuds and headphones without the Goboult Amp app: no account, no internet access.",
+        does=[
+            "Battery for each earbud and the case, and the firmware version",
+            "Noise cancelling, transparency and their strength, where the earbuds have them",
+            "The equalizer with the app's presets and your own curve, and bass, vocal and treble quick tune",
+            "Buttons, in-ear detection, game mode, the indicator light and finding an earbud by sound",
+        ],
+        notes="GOBOULT support is read from the Goboult Amp app. It has not been tried with PairFree on any product yet.",
+    ),
+    dict(
         slug="technics", page="technics", name="Technics", app="Technics Audio Connect",
         title="Open-source Technics Audio Connect alternative",
         lead="PairFree is a free, open-source Android and Windows app that controls Technics earbuds and headphones without the Technics Audio Connect app: no account, no internet access.",

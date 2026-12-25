@@ -295,6 +295,14 @@
     "slug": "boat",
     "table": "gen_boat_table"
   },
+  "goboult": {
+    "maker": "GOBOULT",
+    "name": "GOBOULT",
+    "class": "Goboult",
+    "page": "docs/devices/goboult.md",
+    "slug": "goboult",
+    "table": "gen_goboult_table"
+  },
   "technics": {
     "maker": "TECHNICS",
     "name": "Technics",

@@ -130,8 +130,8 @@
     {
       "id": "mivi-hoco-acwo-onn-generic",
       "brand": "all",
-      "what": "Mivi DuoPods D3, HOCO ES78, EQ10 Plus and EQ22 ANC, Borofone BW93, REMAX TWS-28, ACwO DwOTS 717 Pro and Muze, onn. True Wireless ENC, QS-T41, BW-CXR: not brands PairFree has; most show only the standard audio services (the HOCO EQ22 ANC and Borofone BW93 add the service fe010000-1234-5678-abcd-00805f9b34fb), so probably no vendor app or protocol to read. N35 (TWSN35, issue #339) and GOBOULT Buds Z40 Pro V2.0 (issue #326) list only standard audio services; Pthyrin J6PRO (issue #340) lists the standard ones and fe010000-1234-5678-abcd-00805f9b34fb.",
-      "reported": "issues #117 #119 #129 #136 #137 #141 #143; issue #268 (HOCO EQ10 Plus); issues #273 (HOCO EQ22 ANC), #274 (Borofone BW93), #306 (REMAX TWS-28); issues #326 #339 #340; discussion #118 (GOBOULT, 2026-12-15)"
+      "what": "Mivi DuoPods D3, HOCO ES78, EQ10 Plus and EQ22 ANC, Borofone BW93, REMAX TWS-28, ACwO DwOTS 717 Pro and Muze, onn. True Wireless ENC, QS-T41, BW-CXR: not brands PairFree has; most show only the standard audio services (the HOCO EQ22 ANC and Borofone BW93 add the service fe010000-1234-5678-abcd-00805f9b34fb), so probably no vendor app or protocol to read. N35 (TWSN35, issue #339) lists only standard audio services; Pthyrin J6PRO (issue #340) lists the standard ones and fe010000-1234-5678-abcd-00805f9b34fb.",
+      "reported": "issues #117 #119 #129 #136 #137 #141 #143; issue #268 (HOCO EQ10 Plus); issues #273 (HOCO EQ22 ANC), #274 (Borofone BW93), #306 (REMAX TWS-28); issues #339 #340"
     },
     {
       "id": "denon-perl-pro",

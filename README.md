@@ -3,7 +3,7 @@
 PairFree is a free, open-source app that controls wireless earbuds and headphones of many brands from one place, on **Android, Windows and Linux**. It
 is an alternative to the Soundcore, Bose Music, JBL Headphones, Sony | Sound Connect, Galaxy Wearable, Nothing X, PeatsAudio (SOUNDPEATS), QCY,
 1MORE, EarFun, Melomania (Cambridge Audio), Sennheiser Smart Control, Jabra Sound+, Skullcandy, HUAWEI AI Life, HONOR AI Space, HeyMelody (OnePlus and OPPO), Baseus,
-Dell Audio, Fairbuds, Walker's Link, EPOS Connect and boAt Hearables apps, and a way to change AirPods and Pixel Buds settings on Android: noise cancelling, the equalizer, touch controls and more,
+Dell Audio, Fairbuds, Walker's Link, EPOS Connect, boAt Hearables and Goboult Amp apps, and a way to change AirPods and Pixel Buds settings on Android: noise cancelling, the equalizer, touch controls and more,
 with no account and no internet.
 
 ## Why this project exists
@@ -33,7 +33,7 @@ does what the Android app does for the same earbuds, in a window made for a mous
 | **Windows** 10 or 11, 64-bit | `PairFree.exe` from the [GitHub releases](https://github.com/Omega-Destroyer/PairFree/releases/latest). Put it anywhere and run it. |
 | **Linux**, 64-bit, with GTK 4 and BlueZ | `PairFree-<version>-linux-<x86_64 or aarch64>.AppImage` (no installation, its own GTK 4 and BlueZ) or `PairFree-<version>-linux-x86_64.tar.gz` (uses the system's libraries and has `install.sh`) from the [GitHub releases](https://github.com/Omega-Destroyer/PairFree/releases/latest). See [PairFree for Linux](docs/LINUX.md). |
 
-Latest release: v0.36.0. Your earbuds must be paired in the phone's or computer's Bluetooth settings first. A few brands need a newer Android:
+Latest release: v0.37.0. Your earbuds must be paired in the phone's or computer's Bluetooth settings first. A few brands need a newer Android:
 AirPods need Android 17, or one of the few phones on Android 16 that already open their settings channel
 ([AirPods and Beats](docs/devices/apple.md)); they are not on Windows or Linux.
 
@@ -103,7 +103,7 @@ installer from this repository and, with it, that release's tarball and its sign
 release key:
 
 ```
-curl -fsSL https://raw.githubusercontent.com/Omega-Destroyer/PairFree/v0.36.0/tools/install_linux.sh | sh
+curl -fsSL https://raw.githubusercontent.com/Omega-Destroyer/PairFree/v0.37.0/tools/install_linux.sh | sh
 ```
 
 The tarball needs GTK 4 and BlueZ, which every mainstream desktop has; the AppImage brings both with it. The earbuds must be paired in the system's Bluetooth settings.
@@ -167,8 +167,9 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [EPOS](docs/devices/epos.md) | 22 | — |
 | [HONOR](docs/devices/honor.md) | 91 | — |
 | [boAt](docs/devices/boat.md) | 79 | — |
+| [GOBOULT](docs/devices/goboult.md) | 2 | — |
 | [Technics](docs/devices/technics.md) | 9 | — |
-| **Total: 34 brands** | **1702** | **67 tried** |
+| **Total: 35 brands** | **1704** | **67 tried** |
 <!-- devices-summary:end -->
 
 ## Help add your model
@@ -241,6 +242,7 @@ Each brand also has a page on the [web site](https://omega-destroyer.github.io/P
 - [Open-source EPOS Connect alternative](https://omega-destroyer.github.io/PairFree/open-source-epos-app/)
 - [Open-source HONOR AI Space alternative](https://omega-destroyer.github.io/PairFree/open-source-honor-app/)
 - [Open-source boAt Hearables alternative](https://omega-destroyer.github.io/PairFree/open-source-boat-app/)
+- [Open-source Goboult Amp alternative](https://omega-destroyer.github.io/PairFree/open-source-goboult-app/)
 - [Open-source Technics Audio Connect alternative](https://omega-destroyer.github.io/PairFree/open-source-technics-app/)
 <!-- site-links:end -->
 
@@ -268,7 +270,7 @@ be read promptly and anything that is your protected material will be removed. A
 PairFree will use it and credit you.
 
 PairFree is an independent project. It is not affiliated with or endorsed by SOUNDPEATS, Anker, Samsung, Sony, Bose, Harman (JBL), Apple, Nothing (and its
-CMF brand), Google, QCY, 1MORE, EarFun, Cambridge Audio, Sennheiser, Jabra, Skullcandy, Huawei, Honor, OnePlus, OPPO, Baseus, Dell, Fairphone, Moondrop, Yandex, Beyerdynamic, Teufel, Motorola, KZ, Xiaomi, TOZO, Walker's, EPOS, boAt or Technics.
+CMF brand), Google, QCY, 1MORE, EarFun, Cambridge Audio, Sennheiser, Jabra, Skullcandy, Huawei, Honor, OnePlus, OPPO, Baseus, Dell, Fairphone, Moondrop, Yandex, Beyerdynamic, Teufel, Motorola, KZ, Xiaomi, TOZO, Walker's, EPOS, boAt, GOBOULT or Technics.
 
 ## Credits
 

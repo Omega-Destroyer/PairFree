@@ -1,0 +1,240 @@
+{
+  "brand": "goboult",
+  "class": "Goboult",
+  "prefix": [
+    "goboult_"
+  ],
+  "strings": {
+    "setting_goboult_anc_level": "Noise cancelling strength",
+    "setting_goboult_transparency_level": "Transparency strength",
+    "setting_goboult_noise_close": "Held button cycles to: noise off",
+    "setting_goboult_noise_anc": "Held button cycles to: noise cancelling",
+    "setting_goboult_noise_transparency": "Held button cycles to: transparency",
+    "setting_goboult_in_ear": "In-ear detection",
+    "setting_goboult_auto_answer": "Answer calls automatically",
+    "setting_goboult_led": "Indicator light",
+    "setting_goboult_spatial": "3D sound",
+    "setting_goboult_language": "Voice prompt language",
+    "setting_goboult_mic": "Microphone",
+    "setting_goboult_name": "Device name",
+    "setting_goboult_volume": "Earbud volume",
+    "setting_goboult_high": "Treble",
+    "setting_goboult_low": "Bass",
+    "setting_goboult_tune_bass": "Quick tune: bass",
+    "setting_goboult_tune_vocal": "Quick tune: vocal",
+    "setting_goboult_tune_treble": "Quick tune: treble",
+    "setting_goboult_find": "Find both earbuds",
+    "setting_goboult_find_left": "Find the left earbud",
+    "setting_goboult_find_right": "Find the right earbud",
+    "setting_goboult_restart": "Restart earbuds",
+    "setting_goboult_charging_left": "Left earbud",
+    "setting_goboult_charging_right": "Right earbud",
+    "setting_goboult_charging_case": "Charging case",
+    "setting_goboult_light_unpaired": "Light while not paired",
+    "setting_goboult_light_disconnected": "Light while disconnected",
+    "setting_goboult_light_connected": "Light while connected",
+    "setting_goboult_key_left_single": "Left: tap once",
+    "setting_goboult_key_left_double": "Left: tap twice",
+    "setting_goboult_key_left_triple": "Left: tap three times",
+    "setting_goboult_key_left_long": "Left: press and hold",
+    "setting_goboult_key_right_single": "Right: tap once",
+    "setting_goboult_key_right_double": "Right: tap twice",
+    "setting_goboult_key_right_triple": "Right: tap three times",
+    "setting_goboult_key_right_long": "Right: press and hold",
+    "setting_goboult_o_disabled": "Nothing",
+    "setting_goboult_o_recall": "Call back the last number",
+    "setting_goboult_o_assistant": "Voice assistant",
+    "setting_goboult_o_previous": "Previous track",
+    "setting_goboult_o_next": "Next track",
+    "setting_goboult_o_volume_up": "Volume up",
+    "setting_goboult_o_volume_down": "Volume down",
+    "setting_goboult_o_play_pause": "Play or pause",
+    "setting_goboult_o_game_mode": "Game mode",
+    "setting_goboult_o_noise": "Noise control",
+    "setting_goboult_o_answer": "Answer call",
+    "setting_goboult_o_hang_up": "Hang up",
+    "setting_goboult_o_call_back": "Call back",
+    "setting_goboult_o_photo": "Take a photo",
+    "setting_goboult_o_lang_english": "English",
+    "setting_goboult_o_lang_chinese": "Chinese",
+    "setting_goboult_o_mic_auto": "Automatic",
+    "setting_goboult_o_mic_left": "Always the left earbud",
+    "setting_goboult_o_mic_right": "Always the right earbud",
+    "setting_goboult_o_light_all_off": "All off",
+    "setting_goboult_o_light_red": "Red",
+    "setting_goboult_o_light_blue": "Blue",
+    "setting_goboult_o_light_red_flash": "Red, flashing",
+    "setting_goboult_o_light_blue_flash": "Blue, flashing",
+    "setting_goboult_o_light_fast_flash": "Red and blue, flashing quickly",
+    "setting_goboult_o_light_slow_flash": "Red and blue, flashing slowly",
+    "setting_goboult_o_charge_charging": "Charging",
+    "setting_goboult_note_name": "The new name takes effect after the earbuds restart.",
+    "setting_goboult_note_find": "The earbuds make a sound. Take them out of your ears first.",
+    "setting_goboult_note_language": "The language of the spoken prompts.",
+    "setting_goboult_note_volume": "The volume the earbuds keep, apart from the phone's.",
+    "setting_goboult_group_noise": "Noise cancelling",
+    "setting_goboult_group_sound": "Sound",
+    "setting_goboult_group_buttons": "Buttons",
+    "setting_goboult_group_general": "Earbuds",
+    "setting_goboult_group_lights": "Indicator light",
+    "setting_goboult_beep": "Beep",
+    "setting_goboult_name_hint": "New name"
+  },
+  "titles": {
+    "goboult_anc_level": "setting_goboult_anc_level",
+    "goboult_transparency_level": "setting_goboult_transparency_level",
+    "goboult_noise_close": "setting_goboult_noise_close",
+    "goboult_noise_anc": "setting_goboult_noise_anc",
+    "goboult_noise_transparency": "setting_goboult_noise_transparency",
+    "goboult_in_ear": "setting_goboult_in_ear",
+    "goboult_auto_answer": "setting_goboult_auto_answer",
+    "goboult_led": "setting_goboult_led",
+    "goboult_spatial": "setting_goboult_spatial",
+    "goboult_language": "setting_goboult_language",
+    "goboult_mic": "setting_goboult_mic",
+    "goboult_name": "setting_goboult_name",
+    "goboult_volume": "setting_goboult_volume",
+    "goboult_high": "setting_goboult_high",
+    "goboult_low": "setting_goboult_low",
+    "goboult_tune_bass": "setting_goboult_tune_bass",
+    "goboult_tune_vocal": "setting_goboult_tune_vocal",
+    "goboult_tune_treble": "setting_goboult_tune_treble",
+    "goboult_find": "setting_goboult_find",
+    "goboult_find_left": "setting_goboult_find_left",
+    "goboult_find_right": "setting_goboult_find_right",
+    "goboult_restart": "setting_goboult_restart",
+    "goboult_charging_left": "setting_goboult_charging_left",
+    "goboult_charging_right": "setting_goboult_charging_right",
+    "goboult_charging_case": "setting_goboult_charging_case",
+    "goboult_light_unpaired": "setting_goboult_light_unpaired",
+    "goboult_light_disconnected": "setting_goboult_light_disconnected",
+    "goboult_light_connected": "setting_goboult_light_connected",
+    "goboult_key_left_single": "setting_goboult_key_left_single",
+    "goboult_key_left_double": "setting_goboult_key_left_double",
+    "goboult_key_left_triple": "setting_goboult_key_left_triple",
+    "goboult_key_left_long": "setting_goboult_key_left_long",
+    "goboult_key_right_single": "setting_goboult_key_right_single",
+    "goboult_key_right_double": "setting_goboult_key_right_double",
+    "goboult_key_right_triple": "setting_goboult_key_right_triple",
+    "goboult_key_right_long": "setting_goboult_key_right_long"
+  },
+  "title_prefixes": {},
+  "notes": {
+    "goboult_name": "setting_goboult_note_name",
+    "goboult_find": "setting_goboult_note_find",
+    "goboult_language": "setting_goboult_note_language",
+    "goboult_volume": "setting_goboult_note_volume"
+  },
+  "groups": {
+    "goboult_noise": "setting_goboult_group_noise",
+    "goboult_sound": "setting_goboult_group_sound",
+    "goboult_buttons": "setting_goboult_group_buttons",
+    "goboult_general": "setting_goboult_group_general",
+    "goboult_lights": "setting_goboult_group_lights"
+  },
+  "group_notes": {},
+  "options": {
+    "goboult_keys": {
+      "disabled": "setting_goboult_o_disabled",
+      "recall": "setting_goboult_o_recall",
+      "assistant": "setting_goboult_o_assistant",
+      "previous": "setting_goboult_o_previous",
+      "next": "setting_goboult_o_next",
+      "volume_up": "setting_goboult_o_volume_up",
+      "volume_down": "setting_goboult_o_volume_down",
+      "play_pause": "setting_goboult_o_play_pause",
+      "game_mode": "setting_goboult_o_game_mode",
+      "noise": "setting_goboult_o_noise",
+      "answer": "setting_goboult_o_answer",
+      "hang_up": "setting_goboult_o_hang_up",
+      "call_back": "setting_goboult_o_call_back",
+      "photo": "setting_goboult_o_photo"
+    },
+    "goboult_languages": {
+      "english": "setting_goboult_o_lang_english",
+      "chinese": "setting_goboult_o_lang_chinese"
+    },
+    "goboult_mics": {
+      "auto": "setting_goboult_o_mic_auto",
+      "left": "setting_goboult_o_mic_left",
+      "right": "setting_goboult_o_mic_right"
+    },
+    "goboult_effects": {
+      "all_off": "setting_goboult_o_light_all_off",
+      "red": "setting_goboult_o_light_red",
+      "blue": "setting_goboult_o_light_blue",
+      "red_flash": "setting_goboult_o_light_red_flash",
+      "blue_flash": "setting_goboult_o_light_blue_flash",
+      "fast_flash": "setting_goboult_o_light_fast_flash",
+      "slow_flash": "setting_goboult_o_light_slow_flash"
+    },
+    "goboult_charging_state": {
+      "charging": "setting_goboult_o_charge_charging"
+    }
+  },
+  "option_keys": {
+    "goboult_language": "goboult_languages",
+    "goboult_mic": "goboult_mics"
+  },
+  "option_prefixes": {
+    "goboult_key_": "goboult_keys",
+    "goboult_light_": "goboult_effects",
+    "goboult_charging_": "goboult_charging_state"
+  },
+  "action_start": {
+    "goboult_find": "setting_goboult_beep",
+    "goboult_find_left": "setting_goboult_beep",
+    "goboult_find_right": "setting_goboult_beep",
+    "goboult_restart": "setting_restart"
+  },
+  "action_stop": {
+    "goboult_find": "setting_find_stop",
+    "goboult_find_left": "setting_find_stop",
+    "goboult_find_right": "setting_find_stop"
+  },
+  "levels": {
+    "goboult_high": {
+      "kind": "signed",
+      "origin": true
+    },
+    "goboult_low": {
+      "kind": "signed",
+      "origin": true
+    },
+    "goboult_tune_bass": {
+      "kind": "signed",
+      "origin": true
+    },
+    "goboult_tune_vocal": {
+      "kind": "signed",
+      "origin": true
+    },
+    "goboult_tune_treble": {
+      "kind": "signed",
+      "origin": true
+    }
+  },
+  "links": {},
+  "information_words": [
+    "goboult_charging_left",
+    "goboult_charging_right",
+    "goboult_charging_case"
+  ],
+  "behaviours": {},
+  "text_dialogs": {
+    "goboult_name": {
+      "hint": "setting_goboult_name_hint",
+      "confirm": "save",
+      "initial_value": true
+    }
+  },
+  "confirm": {
+    "choices": {},
+    "actions": {
+      "goboult_restart": {
+        "body": "setting_restart_body"
+      }
+    },
+    "harmless": []
+  }
+}

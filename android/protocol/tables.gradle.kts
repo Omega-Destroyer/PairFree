@@ -4247,6 +4247,13 @@ val generateBoatTables = tasks.register<GenerateBrandTables>("generateBoatTables
     outputDir = layout.buildDirectory.dir("generated/boat")
 }
 
+val generateGoboultTables = tasks.register<GenerateBrandTables>("generateGoboultTables") {
+    commandsJson = rootProject.layout.projectDirectory.file("../data/goboult/commands.json")
+    brandClass = "Goboult"
+    packageName = "io.github.omegadestroyer.pairfree.protocol.goboult"
+    outputDir = layout.buildDirectory.dir("generated/goboult")
+}
+
 /** Writes Technics' model IDs (data/technics/devices.json, shared with the device page) and command numbers (data/technics/commands.json). */
 abstract class GenerateTechnicsModels : DefaultTask() {
     @get:InputFile

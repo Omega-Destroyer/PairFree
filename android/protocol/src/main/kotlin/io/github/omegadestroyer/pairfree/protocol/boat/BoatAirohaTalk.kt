@@ -16,8 +16,8 @@ import kotlin.math.roundToInt
 
 /**
  * boAt's Airoha models (the app's `AIROHA_SDK`, the default: Airoha's own SDK over RACE): batteries, noise mode, the seven-band equalizer written as Airoha's SDK writes a PEQ curve,
- * the tap buttons through Airoha's gesture key map, and the app's own Dolby and Mimi switches. Factory reset, firmware update and every other NV write are never built. Not tried on any
- * device.
+ * the tap buttons through Airoha's gesture key map, and the app's own commands: Dolby, Mimi, and the switches of class `lia` (in-ear detection and its voice prompt, two devices,
+ * speak-through). Factory reset, firmware update and every other NV write are never built. Not tried on any device.
  */
 public class BoatAirohaTalk(model: BoatModel?) : BoatTalk(model) {
     override val pacing: Pacing = Pacing(replyMs = 1500, gapMs = 100, startGapMs = 100, resends = 1)
@@ -55,6 +55,28 @@ public class BoatAirohaTalk(model: BoatModel?) : BoatTalk(model) {
 
     private fun dolbyRead(sub: Int): RacePacket = RacePacket(DOLBY_GET_ID, byteArrayOf(sub.toByte()))
 
+    private fun switchRead(index: Int): RacePacket = RacePacket(SWITCH_GET_ID, byteArrayOf(index.toByte()))
+
+    private fun switchWrite(index: Int, on: Boolean): List<ByteArray> = listOf(own(RacePacket(SWITCH_SET_ID, byteArrayOf(index.toByte(), if (on) 1 else 0))))
+
+    /** `index, value`: what the app's switches answer. */
+    private fun takeSwitch(raw: ByteArray): Boolean {
+        if (raw.size < 2) return false
+        val index = u8(raw, raw.size - 2)
+        val value = u8(raw, raw.size - 1)
+        if (value > 1) return false
+        return when (index) {
+            SWITCH_IN_EAR -> {
+                // speak-through has no read in the app: its row appears unset beside the switches that answered
+                val offered = has("speakthru") && row(BoatRowsKeys.SPEAKTHRU) == null && choice(BoatRowsKeys.SPEAKTHRU, null, ON_OFF)
+                toggle(BoatRowsKeys.IN_EAR, value == 1) || offered
+            }
+            SWITCH_MULTIPOINT -> toggle(BoatRowsKeys.MULTIPOINT, value == 1)
+            SWITCH_PROMPT -> toggle(BoatRowsKeys.IN_EAR_PROMPT, value == 1)
+            else -> false
+        }
+    }
+
     private fun batteries(): List<ByteArray> = buildList {
         add(own(RacePacket.of(JblRace.BATTERY, 0)))
         if (earbuds) add(own(RacePacket.of(JblRace.CASE_BATTERY)))
@@ -67,6 +89,11 @@ public class BoatAirohaTalk(model: BoatModel?) : BoatTalk(model) {
         if (has("anc")) add(own(noiseRead()))
         add(own(chipRead()))
         if (earbuds) add(own(RacePacket(JblRace.RELAY_DST)))
+        if (has("inear")) {
+            add(own(switchRead(SWITCH_IN_EAR)))
+            add(own(switchRead(SWITCH_PROMPT)))
+        }
+        if (has("multipoint")) add(own(switchRead(SWITCH_MULTIPOINT)))
         if (has("mimi")) add(own(mimiRead()))
         if (has("dolby")) {
             add(own(dolbyRead(1)))
@@ -131,6 +158,7 @@ public class BoatAirohaTalk(model: BoatModel?) : BoatTalk(model) {
             }
             MIMI_GET_ID -> raw.size >= 2 && u8(raw, raw.size - 2) == 1 && toggle(BoatRowsKeys.MIMI, u8(raw, raw.size - 1) == 1)
             DOLBY_GET_ID -> takeDolby(raw)
+            SWITCH_GET_ID -> takeSwitch(raw)
             else -> false
         }
     }
@@ -238,6 +266,10 @@ public class BoatAirohaTalk(model: BoatModel?) : BoatTalk(model) {
     override fun write(key: String, value: Any?): List<ByteArray>? {
         val on: Byte = if (value == true) 1 else 0
         return when (key) {
+            BoatRowsKeys.IN_EAR -> switchWrite(SWITCH_IN_EAR, value == true).also { readBack(own(switchRead(SWITCH_IN_EAR))) }
+            BoatRowsKeys.MULTIPOINT -> switchWrite(SWITCH_MULTIPOINT, value == true).also { readBack(own(switchRead(SWITCH_MULTIPOINT))) }
+            BoatRowsKeys.IN_EAR_PROMPT -> switchWrite(SWITCH_PROMPT, value == true).also { readBack(own(switchRead(SWITCH_PROMPT))) }
+            BoatRowsKeys.SPEAKTHRU -> switchWrite(SWITCH_SPEAKTHRU, value == "on")
             BoatRowsKeys.MIMI -> both(RacePacket(MIMI_SET_ID, byteArrayOf(1, on))).also { readBack(own(mimiRead())) }
             BoatRowsKeys.DOLBY -> listOf(own(RacePacket(DOLBY_SET_ID, byteArrayOf(1, on)))).also { readBack(own(dolbyRead(1))) }
             BoatRowsKeys.DOLBY_PROFILE -> {
@@ -293,6 +325,16 @@ public class BoatAirohaTalk(model: BoatModel?) : BoatTalk(model) {
         const val MIMI_GET_ID = 0x0101
         const val DOLBY_SET_ID = 0x0110
         const val DOLBY_GET_ID = 0x0111
+        const val SWITCH_SET_ID = 0x0320
+        const val SWITCH_GET_ID = 0x0321
+
+        // The indexes of the app's switches (its class `lia`).
+        const val SWITCH_IN_EAR = 0
+        const val SWITCH_MULTIPOINT = 1
+        const val SWITCH_SPEAKTHRU = 3
+        const val SWITCH_PROMPT = 6
+
+        val ON_OFF = listOf("on", "off")
 
         const val DEFAULT_ACTION = 209
         const val ANC_READ = 5

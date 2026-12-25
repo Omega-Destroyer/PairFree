@@ -3014,6 +3014,7 @@
     <string name="setting_boat_group_sound">Sound</string>
     <string name="setting_boat_head">Head tracking</string>
     <string name="setting_boat_in_ear">In-ear detection</string>
+    <string name="setting_boat_in_ear_prompt">Voice prompt for in-ear detection</string>
     <string name="setting_boat_key_left_double">Left: tap twice</string>
     <string name="setting_boat_key_left_down">Left: swipe down</string>
     <string name="setting_boat_key_left_long">Left: press and hold</string>
@@ -3075,6 +3076,7 @@
     <string name="setting_boat_recenter">Re-centre head tracking</string>
     <string name="setting_boat_spatial">Spatial audio</string>
     <string name="setting_boat_spatial_mode">Spatial mode</string>
+    <string name="setting_boat_speakthru">Speak-through</string>
     <string name="setting_bose_mode_auto">Automatic noise cancelling</string>
     <string name="setting_bose_mode_auto_note">Lets the headphones choose the noise cancelling level in this mode.</string>
     <string name="setting_bose_mode_delete">Clear a mode</string>

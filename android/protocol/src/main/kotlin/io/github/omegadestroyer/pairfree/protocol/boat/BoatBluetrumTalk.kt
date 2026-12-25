@@ -3,6 +3,7 @@ package io.github.omegadestroyer.pairfree.protocol.boat
 import io.github.omegadestroyer.pairfree.protocol.Command
 import io.github.omegadestroyer.pairfree.protocol.Fed
 import io.github.omegadestroyer.pairfree.protocol.Pacing
+import kotlin.math.roundToInt
 
 /** Bluetrum's ABmate frames as boAt's app builds them: `sequence, command, type, fragment, length, payload` (docs/boat/PROTOCOL.md section 5). */
 public object BoatBluetrumFrame {
@@ -77,7 +78,10 @@ public class BoatBluetrumTalk(model: BoatModel?) : BoatTalk(model) {
 
     override val eqBandsHz: List<Int> = BoatEq.BLUETRUM_HZ
     override val eqRangeDb: Int = 6
-    private val presets = BoatEq.BLUETRUM
+    private val presets = BoatEq.bluetrumPresets(model?.name)
+
+    /** Airdopes Clip and ProClip hold a user's curve in steps of -2 to 2, three of the screen's to one of theirs. */
+    private val narrow = model?.name in BoatEq.BLUETRUM_CLIPS
     override val eqPresetNames: List<String> get() = presets.map { it.name }
     override val eqPresetGains: Map<String, List<Double>> get() = presets.associate { p -> p.name to p.gains.map { it.toDouble() } }
 
@@ -161,7 +165,8 @@ public class BoatBluetrumTalk(model: BoatModel?) : BoatTalk(model) {
         val mode = u8(v, 1)
         val gains = if (v.size >= 12) (2 until 12).map { v[it].toInt() } else null
         if (mode < presets.size) return holdEq(presets[mode].name, presets[mode].gains)
-        return holdEq(null, gains?.takeIf { list -> list.all { it in -6..6 } })
+        val shown = if (narrow) gains?.map { (it * NARROW_STEP).coerceIn(-6, 6) } else gains
+        return holdEq(null, shown?.takeIf { list -> list.all { it in -6..6 } })
     }
 
     /** The app's screen shows profiles by what its server says a product has; PairFree shows them where the code names one, or where the earbuds report a profile. */
@@ -242,11 +247,13 @@ public class BoatBluetrumTalk(model: BoatModel?) : BoatTalk(model) {
 
     override fun customFrames(gains: List<Int>): List<ByteArray> {
         readBack(message(DEVICE_INFO, TAG_EQ, 0))
-        return listOf(message(EQ, 10, CUSTOM, *gains.toIntArray()))
+        val wire = if (narrow) gains.map { (it / NARROW_STEP.toDouble()).roundToInt().coerceIn(-2, 2) } else gains
+        return listOf(message(EQ, 10, CUSTOM, *wire.toIntArray()))
     }
 
     private companion object {
         const val EQ = 0x20
+        const val NARROW_STEP = 3
         const val KEY = 0x22
         const val WORK_MODE = 0x25
         const val IN_EAR = 0x26

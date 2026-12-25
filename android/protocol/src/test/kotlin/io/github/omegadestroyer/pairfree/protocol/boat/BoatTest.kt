@@ -1,6 +1,7 @@
 package io.github.omegadestroyer.pairfree.protocol.boat
 
 import io.github.omegadestroyer.pairfree.protocol.Command
+import io.github.omegadestroyer.pairfree.protocol.Setting
 import io.github.omegadestroyer.pairfree.protocol.SettingChange
 import org.junit.jupiter.api.Assertions.assertArrayEquals
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -110,7 +111,7 @@ class BoatTest {
         // headphones have single and double press only
         assertTrue(BoatButtons.options("wuqi", "Rockerz Trinity Grande", "left", "triple") == null)
         assertEquals(listOf("quick_switch"), BoatButtons.options("bluetrum", "Rockerz 351 ANC", "left", "double"))
-        assertEquals(listOf("assistant", "disabled"), BoatButtons.options("bes", "Nirvana Space 2", "left", "long"))
+        assertEquals(listOf("noise", "assistant", "dolby", "disabled"), BoatButtons.options("bes", "Nirvana Space 2", "left", "long"))
         assertTrue("noise" in BoatButtons.options("airoha", "Nirvana 525ANC", "left", "single")!!)
         assertTrue("play_pause" !in BoatButtons.options("airoha", "Nirvana Lucid", "left", "single")!!)
         // a product the app does not name gets the common list
@@ -142,8 +143,73 @@ class BoatTest {
     }
 
     @Test
+    fun cevaReadsBatteryAndVersionAndOnlyCalibrates() {
+        val t = BoatCevaTalk(model("Nirvana Eutopia"))
+        val sent = t.start()
+        assertArrayEquals(hex("01E0FC02DF0B"), sent.first())
+        for (m in sent) assertTrue(t.allowed(m), t.describe(m))
+        // 3950 mV is the table's seventy per cent; the frame may arrive in two reads
+        t.feed(hex("01E0FC04DF"))
+        t.feed(hex("0B0F6E" + "01E0FC06DF0601020304"))
+        assertEquals(70, t.state.battery(Command.BATTERY_LEFT)?.percent)
+        assertEquals("1.2.3.4", t.state.firmware?.text)
+        assertEquals(0, BoatCevaTalk.percentOf(3400))
+        assertEquals(100, BoatCevaTalk.percentOf(4300))
+        val calibrate = t.change(SettingChange.Press(BoatRowsKeys.RECENTER))!!
+        assertArrayEquals(hex("01E0FC03DF0820"), calibrate.single())
+        assertTrue(t.allowed(calibrate.single()))
+        // Beken's update commands share the opening and are never let through
+        assertFalse(t.allowed(hex("01E0FC02DF0E")))
+        assertFalse(t.allowed(hex("01E0FC02F800")))
+    }
+
+    @Test
+    fun airohaSwitchesAreTheAppsRawFrames() {
+        val t = BoatAirohaTalk(model("Nirvana Lucid"))
+        val sent = t.start()
+        assertTrue(sent.any { it.contentEquals(hex("055A0300210300")) })
+        assertTrue(sent.any { it.contentEquals(hex("055A0300210301")) })
+        t.feed(hex("055B040021030001"))
+        t.feed(hex("055B040021030100"))
+        val rows = t.groups.flatMap { it.settings }.associateBy { it.key }
+        assertEquals(true, (rows[BoatRowsKeys.IN_EAR] as Setting.Toggle).on)
+        assertEquals(false, (rows[BoatRowsKeys.MULTIPOINT] as Setting.Toggle).on)
+        assertTrue((rows[BoatRowsKeys.SPEAKTHRU] as Setting.Choice).value == null)
+        val on = t.change(SettingChange.Toggle(BoatRowsKeys.MULTIPOINT, true))!!
+        assertArrayEquals(hex("055A040020030101"), on.single())
+        val speak = t.change(SettingChange.Choice(BoatRowsKeys.SPEAKTHRU, "on"))!!
+        assertArrayEquals(hex("055A040020030301"), speak.single())
+    }
+
+    @Test
+    fun bluetrumPresetsFollowTheProduct() {
+        assertEquals(listOf("Default", "Balanced", "Pop", "Rock", "Jazz", "Club"), BoatEq.bluetrumPresets("Airdopes Plus 221").map { it.name })
+        assertEquals(listOf("Default", "Private Mode", "Bass Boost"), BoatEq.bluetrumPresets("Airdopes ProClip").map { it.name })
+        assertEquals(listOf("Default", "Balanced", "Pop", "Rock", "Jazz"), BoatEq.bluetrumPresets("Airdopes Prime 513 ANC").map { it.name })
+        assertEquals(listOf("Default", "Balanced", "Pop", "Jazz", "Club"), BoatEq.bluetrumPresets("Airdopes Harry Potter").map { it.name })
+    }
+
+    @Test
+    fun findToneIsPlayedByThePhoneAndSendsNothing() {
+        val t = BoatBluetrumTalk(model("Airdopes Plus 221"))
+        t.start()
+        val info = byteArrayOf(1, 3, 90, 90, 50)
+        t.feed(byteArrayOf(0, 0x27, 2, 0, info.size.toByte()) + info)
+        assertTrue(t.groups.flatMap { it.settings }.any { it.key == BoatRowsKeys.FIND })
+        assertTrue(t.change(SettingChange.Press(BoatRowsKeys.FIND))!!.isEmpty())
+        assertTrue(t.change(SettingChange.Toggle(BoatRowsKeys.FIND_MUTE_LEFT, true))!!.isEmpty())
+        assertTrue(t.change(SettingChange.Press(BoatRowsKeys.FIND))!!.isEmpty())
+        assertTrue(t.groups.flatMap { it.settings }.none { it.key == BoatRowsKeys.FIND_MUTE_LEFT })
+    }
+
+    @Test
+    fun boatsNameInFrontStillFindsTheProduct() {
+        assertEquals("Airdopes 800", BoatModels.fromName("boAt Airdopes 800")?.name)
+    }
+
+    @Test
     fun everyModelHasAFamilyAndOneName() {
         assertEquals(BoatModels.ALL.size, BoatModels.ALL.map { it.name.lowercase() }.toSet().size)
-        for (m in BoatModels.ALL) assertTrue(m.transport in listOf("wuqi", "bes", "jieli", "airoha", "bluetrum"), m.name)
+        for (m in BoatModels.ALL) assertTrue(m.transport in listOf("wuqi", "bes", "jieli", "airoha", "bluetrum", "ceva"), m.name)
     }
 }

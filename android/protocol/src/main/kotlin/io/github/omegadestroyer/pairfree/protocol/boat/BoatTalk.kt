@@ -28,6 +28,13 @@ public object BoatRowsKeys {
     public const val HEAD_TRACKING: String = "boat_head_tracking"
     public const val RECENTER: String = "boat_recenter"
     public const val CODEC: String = "boat_codec"
+    public const val IN_EAR_PROMPT: String = "boat_in_ear_prompt"
+    public const val SPEAKTHRU: String = "boat_speakthru"
+
+    /** The find tone's row and its two mutes: the phone plays the sound, as boAt's Ring My Buds does, so nothing is sent. */
+    public const val FIND: String = "find_phone"
+    public const val FIND_MUTE_LEFT: String = "find_mute_left"
+    public const val FIND_MUTE_RIGHT: String = "find_mute_right"
 
     /** A button's row: the side and the press. */
     public fun key(side: String, press: String): String = "boat_key_${side}_$press"
@@ -76,7 +83,39 @@ public abstract class BoatTalk(public val model: BoatModel?) : SessionTalk<ByteA
         val next = current.values + (command to Value.Number(percent))
         val changed = next != current.values
         current = current.copy(values = next)
-        return changed
+        return offerFind() || changed
+    }
+
+    private var finding = false
+    private var mutedLeft = false
+    private var mutedRight = false
+
+    /** The find tone's row, once the earbuds have answered at all, for the products boAt's list gives Ring My Buds. */
+    private fun offerFind(): Boolean {
+        if (model == null || !has("find") || BoatRowsKeys.FIND in rows) return false
+        return action(BoatRowsKeys.FIND)
+    }
+
+    private fun findChange(change: SettingChange): Boolean {
+        if (BoatRowsKeys.FIND !in rows) return false
+        when {
+            change.key == BoatRowsKeys.FIND && change is SettingChange.Press -> finding = !finding
+            change.key == BoatRowsKeys.FIND_MUTE_LEFT && change is SettingChange.Toggle && finding -> mutedLeft = change.on
+            change.key == BoatRowsKeys.FIND_MUTE_RIGHT && change is SettingChange.Toggle && finding -> mutedRight = change.on
+            else -> return false
+        }
+        put(Setting.Action(BoatRowsKeys.FIND, finding))
+        // headphones have one sound, so no side to leave silent
+        if (finding && !single) {
+            toggle(BoatRowsKeys.FIND_MUTE_LEFT, mutedLeft)
+            toggle(BoatRowsKeys.FIND_MUTE_RIGHT, mutedRight)
+        } else {
+            mutedLeft = false
+            mutedRight = false
+            rows.remove(BoatRowsKeys.FIND_MUTE_LEFT)
+            rows.remove(BoatRowsKeys.FIND_MUTE_RIGHT)
+        }
+        return true
     }
 
     protected fun firmware(text: String): Boolean {
@@ -128,7 +167,10 @@ public abstract class BoatTalk(public val model: BoatModel?) : SessionTalk<ByteA
             group("boat_buttons", SettingTab.CONTROLS, BoatRowsKeys.PRESSES.flatMap { p -> BoatRowsKeys.SIDES.map { BoatRowsKeys.key(it, p) } })
             group(
                 "boat_general", SettingTab.DEVICE,
-                listOf(BoatRowsKeys.GAME, BoatRowsKeys.IN_EAR, BoatRowsKeys.MULTIPOINT, BoatRowsKeys.HEAD_TRACKING, BoatRowsKeys.RECENTER),
+                listOf(
+                    BoatRowsKeys.GAME, BoatRowsKeys.IN_EAR, BoatRowsKeys.IN_EAR_PROMPT, BoatRowsKeys.MULTIPOINT, BoatRowsKeys.SPEAKTHRU, BoatRowsKeys.HEAD_TRACKING, BoatRowsKeys.RECENTER,
+                    BoatRowsKeys.FIND, BoatRowsKeys.FIND_MUTE_LEFT, BoatRowsKeys.FIND_MUTE_RIGHT,
+                ),
             )
             return out
         }
@@ -148,6 +190,7 @@ public abstract class BoatTalk(public val model: BoatModel?) : SessionTalk<ByteA
     }
 
     override fun change(change: SettingChange): List<ByteArray>? {
+        if (findChange(change)) return emptyList()
         val held = rows[change.key] ?: return null
         return when (change) {
             is SettingChange.Toggle -> {

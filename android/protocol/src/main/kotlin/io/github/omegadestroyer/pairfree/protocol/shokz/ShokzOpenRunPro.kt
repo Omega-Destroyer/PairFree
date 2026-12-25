@@ -64,8 +64,6 @@ public class ShokzOpenRunProSession : SessionTalk<ByteArray>(), BandEq {
 
     override fun bytes(message: ByteArray): ByteArray = message
 
-    override fun describe(message: ByteArray): String = message.hexLine()
-
     override fun allowed(message: ByteArray): Boolean {
         val p = ShokzGaiaFrame.parse(message) ?: return false
         return !p.isReply && p.command != CMD_POWER_OFF

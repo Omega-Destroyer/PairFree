@@ -186,8 +186,6 @@ public class ShokzSession(public val model: ShokzModel?) : SessionTalk<ByteArray
 
     override fun bytes(message: ByteArray): ByteArray = message
 
-    override fun describe(message: ByteArray): String = message.hexLine()
-
     override val groups: List<SettingGroup>
         get() {
             val out = ArrayList<SettingGroup>()

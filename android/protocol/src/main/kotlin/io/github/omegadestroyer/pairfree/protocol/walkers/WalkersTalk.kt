@@ -37,8 +37,6 @@ public abstract class WalkersTalk : SessionTalk<ByteArray>() {
 
     override fun bytes(message: ByteArray): ByteArray = message
 
-    override fun describe(message: ByteArray): String = message.hexLine()
-
     protected fun number(command: Command, value: Int) {
         current = current.copy(values = current.values + (command to Value.Number(value)))
     }

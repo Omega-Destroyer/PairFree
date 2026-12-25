@@ -76,7 +76,6 @@ public abstract class BoatTalk(public val model: BoatModel?) : SessionTalk<ByteA
     override fun takeReadBacks(): List<ByteArray> = reads.toList().also { reads.clear() }
     override fun takeOutbox(): List<ByteArray> = outbox.toList().also { outbox.clear() }
     override fun bytes(message: ByteArray): ByteArray = message
-    override fun describe(message: ByteArray): String = message.hexLine()
 
     protected fun battery(command: Command, percent: Int): Boolean {
         if (percent !in 0..100) return false

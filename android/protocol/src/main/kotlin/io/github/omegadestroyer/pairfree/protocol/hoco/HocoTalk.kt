@@ -55,8 +55,6 @@ public class HocoTalk : SessionTalk<ByteArray>(), BandEq {
 
     override fun bytes(message: ByteArray): ByteArray = message
 
-    override fun describe(message: ByteArray): String = message.hexLine()
-
     /** A fragment that is not the last of its request has no answer of its own. */
     override fun replyMs(message: ByteArray): Long {
         if (isJieli(message)) return pacing.replyMs

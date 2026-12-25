@@ -463,6 +463,17 @@ BRANDS = [
         ],
         notes="Shokz support is read from the Shokz app. It has not been tried with PairFree on any product yet.",
     ),
+    dict(
+        slug="edifier", page="edifier", name="Edifier", app="Edifier Connect",
+        title="Open-source Edifier Connect alternative",
+        lead="PairFree is a free, open-source Android and Windows app that controls Edifier earbuds and headphones without the Edifier Connect app: no account, no internet access.",
+        does=[
+            "Battery for a true wireless pair or a single headphone, the Bluetooth name and address, LDAC and LHDC, hearing protection and play/pause when worn.",
+            "Voice prompts, wind noise reduction, two-device connection, powering off with no audio, the status light, and an auto power-off timer you can read and cancel, where the model has them.",
+            "Powering off and disconnecting, each behind an on-screen confirmation.",
+        ],
+        notes="Edifier support is read from the Edifier Connect app. It has not been tried with PairFree on any product yet.",
+    ),
 ]
 
 QUESTIONS = [

@@ -184,6 +184,7 @@ PairFree controls earbuds of other brands too:
 - [boAt](https://omega-destroyer.github.io/PairFree/open-source-boat-app/)
 - [GOBOULT](https://omega-destroyer.github.io/PairFree/open-source-goboult-app/)
 - [Technics](https://omega-destroyer.github.io/PairFree/open-source-technics-app/)
+- [Shokz](https://omega-destroyer.github.io/PairFree/open-source-shokz-app/)
 
 ---
 

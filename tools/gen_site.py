@@ -429,6 +429,17 @@ BRANDS = [
         ],
         notes="Technics support is read from the Technics Audio Connect app (5.0.1), for the nine earbuds and headphones it drives. It has not been tried with PairFree on any product yet.",
     ),
+    dict(
+        slug="shokz", page="shokz", name="Shokz", app="Shokz",
+        title="Open-source Shokz alternative",
+        lead="PairFree is a free, open-source Android and Windows app that controls Shokz earbuds and headphones without the Shokz app: no account, no internet access.",
+        does=[
+            "Battery for each earbud and the case, firmware, a two-device switch and pairing mode, and the equalizer with the app's presets and your own curve.",
+            "Noise reduction, head tracking, Dolby, prompts, auto power-off, push-to-talk app compatibility, the metronome and renaming the earbuds, where the model has them.",
+            "Buttons and gestures, press and touch sensitivity, and OpenSwim's swim key shortcuts, where the model has them.",
+        ],
+        notes="Shokz support is read from the Shokz app. It has not been tried with PairFree on any product yet.",
+    ),
 ]
 
 QUESTIONS = [

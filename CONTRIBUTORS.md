@@ -176,6 +176,8 @@ A language is one file ([docs/TRANSLATING.md](docs/TRANSLATING.md)). Translators
 | [@anaynair-crypto](https://github.com/anaynair-crypto) | Rockerz 512 ANC | The report that showed its services ([#204](https://github.com/Omega-Destroyer/PairFree/issues/204)) |
 | [@hhharrrshhh](https://github.com/hhharrrshhh) | Nirvana Ion | The report that showed its services ([#336](https://github.com/Omega-Destroyer/PairFree/issues/336)) |
 | [@tushar2002varshney](https://github.com/tushar2002varshney) | Rockerz 551 ANC Pro | The report that showed its services ([#491](https://github.com/Omega-Destroyer/PairFree/issues/491)) |
+| [@tool19912-cyber](https://github.com/tool19912-cyber) | Technics EAH-AZ100 | The first request for Technics ([#290](https://github.com/Omega-Destroyer/PairFree/issues/290)) |
+| [@MirceaMx](https://github.com/MirceaMx) | Technics EAH-AZ80 and EAH-AZ100 | The request for Technics ([#431](https://github.com/Omega-Destroyer/PairFree/issues/431)) |
 
 ## And the projects PairFree learns from
 

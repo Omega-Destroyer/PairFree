@@ -406,6 +406,17 @@ BRANDS = [
         ],
         notes="boAt support is read from the boAt Hearables app. It has not been tried with PairFree on any product yet.",
     ),
+    dict(
+        slug="technics", page="technics", name="Technics", app="Technics Audio Connect",
+        title="Open-source Technics Audio Connect alternative",
+        lead="PairFree is a free, open-source Android and Windows app that controls Technics earbuds and headphones without the Technics Audio Connect app: no account, no internet access.",
+        does=[
+            "Battery for each earbud and the case, firmware, noise cancelling and ambient sound with their levels, adaptive noise cancelling and the cancelling optimization.",
+            "The equalizer with the app's presets, your own curve and saving it to a custom slot, with five or eight bands by model.",
+            "Touch and button assignments, wearing detection, multipoint, LDAC, LE Audio, spatial audio, voice guidance, the ear tip fit test and Auracast, where the model has them.",
+        ],
+        notes="Technics support is read from the Technics Audio Connect app (5.0.1), for the nine earbuds and headphones it drives. It has not been tried with PairFree on any product yet.",
+    ),
 ]
 
 QUESTIONS = [

@@ -167,7 +167,8 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [EPOS](docs/devices/epos.md) | 22 | — |
 | [HONOR](docs/devices/honor.md) | 91 | — |
 | [boAt](docs/devices/boat.md) | 79 | — |
-| **Total: 33 brands** | **1693** | **67 tried** |
+| [Technics](docs/devices/technics.md) | 9 | — |
+| **Total: 34 brands** | **1702** | **67 tried** |
 <!-- devices-summary:end -->
 
 ## Help add your model
@@ -240,6 +241,7 @@ Each brand also has a page on the [web site](https://omega-destroyer.github.io/P
 - [Open-source EPOS Connect alternative](https://omega-destroyer.github.io/PairFree/open-source-epos-app/)
 - [Open-source HONOR AI Space alternative](https://omega-destroyer.github.io/PairFree/open-source-honor-app/)
 - [Open-source boAt Hearables alternative](https://omega-destroyer.github.io/PairFree/open-source-boat-app/)
+- [Open-source Technics Audio Connect alternative](https://omega-destroyer.github.io/PairFree/open-source-technics-app/)
 <!-- site-links:end -->
 
 ## Is this allowed?
@@ -266,7 +268,7 @@ be read promptly and anything that is your protected material will be removed. A
 PairFree will use it and credit you.
 
 PairFree is an independent project. It is not affiliated with or endorsed by SOUNDPEATS, Anker, Samsung, Sony, Bose, Harman (JBL), Apple, Nothing (and its
-CMF brand), Google, QCY, 1MORE, EarFun, Cambridge Audio, Sennheiser, Jabra, Skullcandy, Huawei, Honor, OnePlus, OPPO, Baseus, Dell, Fairphone, Moondrop, Yandex, Beyerdynamic, Teufel, Motorola, KZ, Xiaomi, TOZO, Walker's, EPOS or boAt.
+CMF brand), Google, QCY, 1MORE, EarFun, Cambridge Audio, Sennheiser, Jabra, Skullcandy, Huawei, Honor, OnePlus, OPPO, Baseus, Dell, Fairphone, Moondrop, Yandex, Beyerdynamic, Teufel, Motorola, KZ, Xiaomi, TOZO, Walker's, EPOS, boAt or Technics.
 
 ## Credits
 

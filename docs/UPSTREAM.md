@@ -293,3 +293,9 @@ Checked 2026-12-22 against `CmmBtCmdService.j5` and the models' `CmdService` cla
 | Touch lock on the Liberty 4 NC (`04 86`) | Not a touch lock: it is `enableWearBtnRelate`, with no screen. | A touch lock. | Not offered. |
 
 A3944, A3949 (A3948 services) and A3959 (A3958) agree: `02 83` with preset, curve and corrected curve. Not yet compared: A3035 (`o6`) and each model's state offsets (registry `soundcore-openscq30-layouts-vs-app`). Not reported to the project.
+
+## Technics: benk7557/technics-az100-windows-app and TechnicsPods against Audio Connect 5.0.1
+
+Checked 2026-12-24 against `benk7557/technics-az100-windows-app` (`docs/PROTOCOL.md` at fe4ce85, MIT), which records captures and tests on a real AZ100E, firmware JNZ1ZE 1.040. Its framing, services, outside sound, ambient style, adaptive noise cancelling, codec, LE Audio and battery messages agree with the app. It adds facts from hardware that PairFree uses: model reply `a1 00 00 fa f9 01` (the capability bytes of that unit), a `68` (adaptive) reply takes about 0.9 s, and keymap, charging, firmware and battery reads answer with a status and then an indication. No difference from the app was found; the project's own list of what it will not send is its own choice. Not reported to the project.
+
+Credit: [benk7557/technics-az100-windows-app](https://github.com/benk7557/technics-az100-windows-app) and [TechnicsPods](https://github.com/MartinKayJr/TechincsPods).

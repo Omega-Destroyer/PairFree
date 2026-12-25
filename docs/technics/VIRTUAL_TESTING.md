@@ -1,5 +1,7 @@
 # Technics virtual testing
 
+These runs were made on 2026-12-01 with the first version of the Technics code, before it was brought up to PairFree's current main and reworked. The reworked code is covered by the JVM protocol tests (`TechnicsTest`), not by a new emulator run. Nothing here says a real product was tried.
+
 PairFree's Android dev build ran on an Android 17 emulator with Bumble Bluetooth peers and scripted RACE fixtures. The virtual peers supply model IDs, capabilities and explicit responses. The qualified model, battery display and write packets below came from PairFree running normally through Android pairing and its own control link.
 
 | Profile | Verified in the emulator |

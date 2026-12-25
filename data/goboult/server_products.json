@@ -1,0 +1,1014 @@
+{
+  "_about": "GOBOULT's whole product catalogue from Goboult Amp 3.4.0's maker server, fetched 2026-12-24 (E:/Builds/research/goboult-tools/fetch_all_settings.py; raw replies in server_dump/goboult/, git-ignored). api/device/getDeviceByType needs only the app's own appkey header (a fixed string compiled into every copy, not a credential) and answers with GOBOULT's full 28-product list for deviceType 1 (earbuds); the other device types it offers (0, 2-5) are empty for GOBOULT. Each product's own api/device/getDeviceSetting (the same header) returns a URL to a public, unauthenticated Aliyun OSS file naming exactly which controls, button taps and noise modes that product's screen shows; no sign-in was ever needed for any of this. The app still ties a paired device's MAC address to one of these pid/vid pairs only after the user picks the product on screen (BindDeviceRequest, brandId/brandModelId over the account's own session), never from a byte the earbuds themselves send, so PairFree still cannot tell which of these 28 a connected pair is: the rows a user sees stay gated by what the earbuds answer (GoboultStack), not by this table. family_guess is inferred, not read from any field the server names: GoboultBluetrum's own button-function table stops at 9 and starts 'recall'/'assistant' at 1 and 2, codes GoboultJieli's table does not use; GoboultJieli's goes past 9 into 10, 11, 13 and 255, codes Bluetrum's table does not reach. Of the 28, 26 use only JieLi-range codes and 2 (M82-5726F, Flex) use only Bluetrum-range codes; none use both, so none is left unguessed, but this is still an inference, not a confirmed fact (docs/goboult/PROTOCOL.md section 8 says so too). screen_case compares each pid/vid against api/device/getScreenDevice's list (also public and unauthenticated, and not specific to GOBOULT): none of the 28 appear in it.",
+  "products": [
+    {
+      "pid": 18,
+      "vid": 89,
+      "name": "Astra/UFO",
+      "family_guess": "jieli",
+      "features": {
+        "battery_percent": true,
+        "find": true,
+        "bass_treble_sliders": false,
+        "equalizer": true,
+        "ear_detection": true,
+        "factory_reset": true,
+        "firmware_update": false,
+        "clear_paired_devices": true,
+        "rename": true,
+        "noise_modes": false,
+        "game_mode": true,
+        "screen_case": false
+      },
+      "button_taps": [
+        "double"
+      ],
+      "button_function_codes": [
+        0,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "pid": 18,
+      "vid": 90,
+      "name": "Mustang Dyno",
+      "family_guess": "jieli",
+      "features": {
+        "battery_percent": true,
+        "find": true,
+        "bass_treble_sliders": false,
+        "equalizer": true,
+        "ear_detection": true,
+        "factory_reset": true,
+        "firmware_update": false,
+        "clear_paired_devices": true,
+        "rename": true,
+        "noise_modes": false,
+        "game_mode": true,
+        "screen_case": false
+      },
+      "button_taps": [
+        "double",
+        "long",
+        "triple"
+      ],
+      "button_function_codes": [
+        0,
+        3,
+        4,
+        5,
+        9,
+        10,
+        12
+      ]
+    },
+    {
+      "pid": 18,
+      "vid": 111,
+      "name": "M80",
+      "family_guess": "jieli",
+      "features": {
+        "battery_percent": true,
+        "find": true,
+        "bass_treble_sliders": false,
+        "equalizer": true,
+        "ear_detection": true,
+        "factory_reset": true,
+        "firmware_update": false,
+        "clear_paired_devices": true,
+        "rename": true,
+        "noise_modes": false,
+        "game_mode": true,
+        "screen_case": false
+      },
+      "button_taps": [
+        "double"
+      ],
+      "button_function_codes": [
+        0,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "pid": 18,
+      "vid": 140,
+      "name": "Mustang Dash/Derby",
+      "family_guess": "jieli",
+      "features": {
+        "battery_percent": true,
+        "find": true,
+        "bass_treble_sliders": false,
+        "equalizer": true,
+        "ear_detection": true,
+        "factory_reset": true,
+        "firmware_update": false,
+        "clear_paired_devices": true,
+        "rename": true,
+        "noise_modes": false,
+        "game_mode": true,
+        "screen_case": false
+      },
+      "button_taps": [
+        "double",
+        "long",
+        "triple"
+      ],
+      "button_function_codes": [
+        0,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13
+      ]
+    },
+    {
+      "pid": 18,
+      "vid": 195,
+      "name": "Klarity 3",
+      "family_guess": "jieli",
+      "features": {
+        "battery_percent": true,
+        "find": true,
+        "bass_treble_sliders": false,
+        "equalizer": true,
+        "ear_detection": true,
+        "factory_reset": true,
+        "firmware_update": false,
+        "clear_paired_devices": true,
+        "rename": true,
+        "noise_modes": true,
+        "game_mode": true,
+        "screen_case": false
+      },
+      "button_taps": [
+        "double",
+        "long",
+        "triple"
+      ],
+      "button_function_codes": [
+        0,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13
+      ]
+    },
+    {
+      "pid": 18,
+      "vid": 200,
+      "name": "Mustang Torq",
+      "family_guess": "jieli",
+      "features": {
+        "battery_percent": true,
+        "find": true,
+        "bass_treble_sliders": true,
+        "equalizer": true,
+        "ear_detection": false,
+        "factory_reset": true,
+        "firmware_update": false,
+        "clear_paired_devices": true,
+        "rename": true,
+        "noise_modes": false,
+        "game_mode": true,
+        "screen_case": false
+      },
+      "button_taps": [
+        "single",
+        "double",
+        "long",
+        "triple"
+      ],
+      "button_function_codes": [
+        0,
+        3,
+        4,
+        5,
+        9,
+        10,
+        12
+      ]
+    },
+    {
+      "pid": 18,
+      "vid": 268,
+      "name": "Z40 Pro V2 ANC",
+      "family_guess": "jieli",
+      "features": {
+        "battery_percent": true,
+        "find": true,
+        "bass_treble_sliders": false,
+        "equalizer": true,
+        "ear_detection": false,
+        "factory_reset": false,
+        "firmware_update": false,
+        "clear_paired_devices": false,
+        "rename": true,
+        "noise_modes": true,
+        "game_mode": true,
+        "screen_case": false
+      },
+      "button_taps": [
+        "double",
+        "long",
+        "triple"
+      ],
+      "button_function_codes": [
+        3,
+        4,
+        5,
+        9,
+        10,
+        12,
+        13,
+        255
+      ]
+    },
+    {
+      "pid": 18,
+      "vid": 275,
+      "name": "Tenet",
+      "family_guess": "jieli",
+      "features": {
+        "battery_percent": true,
+        "find": true,
+        "bass_treble_sliders": false,
+        "equalizer": true,
+        "ear_detection": false,
+        "factory_reset": false,
+        "firmware_update": false,
+        "clear_paired_devices": false,
+        "rename": true,
+        "noise_modes": false,
+        "game_mode": true,
+        "screen_case": false
+      },
+      "button_taps": [
+        "double",
+        "long",
+        "triple"
+      ],
+      "button_function_codes": [
+        3,
+        4,
+        5,
+        9,
+        10,
+        12,
+        13
+      ]
+    },
+    {
+      "pid": 18,
+      "vid": 468,
+      "name": "M80-7106F6",
+      "family_guess": "jieli",
+      "features": {
+        "battery_percent": true,
+        "find": true,
+        "bass_treble_sliders": false,
+        "equalizer": true,
+        "ear_detection": true,
+        "factory_reset": true,
+        "firmware_update": false,
+        "clear_paired_devices": true,
+        "rename": true,
+        "noise_modes": true,
+        "game_mode": true,
+        "screen_case": false
+      },
+      "button_taps": [
+        "double",
+        "long",
+        "triple"
+      ],
+      "button_function_codes": [
+        3,
+        4,
+        5,
+        9,
+        10,
+        12,
+        13,
+        255
+      ]
+    },
+    {
+      "pid": 18,
+      "vid": 469,
+      "name": "M80-7103D6",
+      "family_guess": "jieli",
+      "features": {
+        "battery_percent": true,
+        "find": true,
+        "bass_treble_sliders": false,
+        "equalizer": true,
+        "ear_detection": true,
+        "factory_reset": true,
+        "firmware_update": false,
+        "clear_paired_devices": true,
+        "rename": true,
+        "noise_modes": false,
+        "game_mode": true,
+        "screen_case": false
+      },
+      "button_taps": [
+        "double",
+        "long",
+        "triple"
+      ],
+      "button_function_codes": [
+        3,
+        4,
+        5,
+        9,
+        10,
+        12,
+        13
+      ]
+    },
+    {
+      "pid": 18,
+      "vid": 481,
+      "name": "M82-7103D6",
+      "family_guess": "jieli",
+      "features": {
+        "battery_percent": true,
+        "find": true,
+        "bass_treble_sliders": false,
+        "equalizer": true,
+        "ear_detection": true,
+        "factory_reset": true,
+        "firmware_update": false,
+        "clear_paired_devices": true,
+        "rename": true,
+        "noise_modes": true,
+        "game_mode": true,
+        "screen_case": false
+      },
+      "button_taps": [
+        "double",
+        "long",
+        "triple"
+      ],
+      "button_function_codes": [
+        0,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13,
+        255
+      ]
+    },
+    {
+      "pid": 18,
+      "vid": 482,
+      "name": "M82-5726F",
+      "family_guess": "bluetrum",
+      "features": {
+        "battery_percent": true,
+        "find": true,
+        "bass_treble_sliders": false,
+        "equalizer": true,
+        "ear_detection": false,
+        "factory_reset": false,
+        "firmware_update": false,
+        "clear_paired_devices": false,
+        "rename": true,
+        "noise_modes": true,
+        "game_mode": true,
+        "screen_case": false
+      },
+      "button_taps": [
+        "single",
+        "double",
+        "long",
+        "triple"
+      ],
+      "button_function_codes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "pid": 18,
+      "vid": 506,
+      "name": "MKJT21-7103D6",
+      "family_guess": "jieli",
+      "features": {
+        "battery_percent": true,
+        "find": true,
+        "bass_treble_sliders": false,
+        "equalizer": true,
+        "ear_detection": true,
+        "factory_reset": true,
+        "firmware_update": false,
+        "clear_paired_devices": true,
+        "rename": true,
+        "noise_modes": true,
+        "game_mode": true,
+        "screen_case": false
+      },
+      "button_taps": [
+        "double",
+        "long",
+        "triple"
+      ],
+      "button_function_codes": [
+        0,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13,
+        255
+      ]
+    },
+    {
+      "pid": 18,
+      "vid": 532,
+      "name": "Y58-7103D8",
+      "family_guess": "jieli",
+      "features": {
+        "battery_percent": true,
+        "find": true,
+        "bass_treble_sliders": true,
+        "equalizer": true,
+        "ear_detection": false,
+        "factory_reset": true,
+        "firmware_update": false,
+        "clear_paired_devices": true,
+        "rename": true,
+        "noise_modes": false,
+        "game_mode": true,
+        "screen_case": false
+      },
+      "button_taps": [
+        "single",
+        "double",
+        "long",
+        "triple"
+      ],
+      "button_function_codes": [
+        0,
+        3,
+        4,
+        5,
+        9,
+        10,
+        12
+      ]
+    },
+    {
+      "pid": 26,
+      "vid": 394,
+      "name": "Y1 v2.0",
+      "family_guess": "jieli",
+      "features": {
+        "battery_percent": true,
+        "find": true,
+        "bass_treble_sliders": false,
+        "equalizer": true,
+        "ear_detection": false,
+        "factory_reset": false,
+        "firmware_update": false,
+        "clear_paired_devices": false,
+        "rename": true,
+        "noise_modes": true,
+        "game_mode": true,
+        "screen_case": false
+      },
+      "button_taps": [
+        "single",
+        "double",
+        "long",
+        "triple"
+      ],
+      "button_function_codes": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13
+      ]
+    },
+    {
+      "pid": 26,
+      "vid": 454,
+      "name": "S49-7103anc",
+      "family_guess": "jieli",
+      "features": {
+        "battery_percent": true,
+        "find": true,
+        "bass_treble_sliders": false,
+        "equalizer": true,
+        "ear_detection": false,
+        "factory_reset": false,
+        "firmware_update": false,
+        "clear_paired_devices": false,
+        "rename": true,
+        "noise_modes": true,
+        "game_mode": true,
+        "screen_case": false
+      },
+      "button_taps": [
+        "single",
+        "double",
+        "long",
+        "triple"
+      ],
+      "button_function_codes": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13,
+        255
+      ]
+    },
+    {
+      "pid": 26,
+      "vid": 459,
+      "name": "S42-7103D-ENC",
+      "family_guess": "jieli",
+      "features": {
+        "battery_percent": true,
+        "find": true,
+        "bass_treble_sliders": false,
+        "equalizer": true,
+        "ear_detection": false,
+        "factory_reset": false,
+        "firmware_update": false,
+        "clear_paired_devices": false,
+        "rename": true,
+        "noise_modes": false,
+        "game_mode": true,
+        "screen_case": false
+      },
+      "button_taps": [
+        "single",
+        "double",
+        "long",
+        "triple"
+      ],
+      "button_function_codes": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13
+      ]
+    },
+    {
+      "pid": 39,
+      "vid": 136,
+      "name": "Raven",
+      "family_guess": "jieli",
+      "features": {
+        "battery_percent": false,
+        "find": true,
+        "bass_treble_sliders": false,
+        "equalizer": true,
+        "ear_detection": true,
+        "factory_reset": true,
+        "firmware_update": false,
+        "clear_paired_devices": true,
+        "rename": true,
+        "noise_modes": false,
+        "game_mode": true,
+        "screen_case": false
+      },
+      "button_taps": [
+        "double",
+        "long",
+        "triple"
+      ],
+      "button_function_codes": [
+        0,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13
+      ]
+    },
+    {
+      "pid": 68,
+      "vid": 356,
+      "name": "Earl",
+      "family_guess": "jieli",
+      "features": {
+        "battery_percent": true,
+        "find": true,
+        "bass_treble_sliders": true,
+        "equalizer": true,
+        "ear_detection": true,
+        "factory_reset": true,
+        "firmware_update": false,
+        "clear_paired_devices": true,
+        "rename": true,
+        "noise_modes": true,
+        "game_mode": true,
+        "screen_case": false
+      },
+      "button_taps": [
+        "double",
+        "long",
+        "triple"
+      ],
+      "button_function_codes": [
+        0,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13,
+        255
+      ]
+    },
+    {
+      "pid": 68,
+      "vid": 366,
+      "name": "ANChor",
+      "family_guess": "jieli",
+      "features": {
+        "battery_percent": true,
+        "find": false,
+        "bass_treble_sliders": false,
+        "equalizer": true,
+        "ear_detection": true,
+        "factory_reset": true,
+        "firmware_update": false,
+        "clear_paired_devices": true,
+        "rename": true,
+        "noise_modes": true,
+        "game_mode": true,
+        "screen_case": false
+      },
+      "button_taps": [
+        "single",
+        "double"
+      ],
+      "button_function_codes": [
+        0,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "pid": 68,
+      "vid": 367,
+      "name": "FluidX",
+      "family_guess": "jieli",
+      "features": {
+        "battery_percent": true,
+        "find": false,
+        "bass_treble_sliders": false,
+        "equalizer": true,
+        "ear_detection": true,
+        "factory_reset": true,
+        "firmware_update": false,
+        "clear_paired_devices": true,
+        "rename": true,
+        "noise_modes": false,
+        "game_mode": true,
+        "screen_case": false
+      },
+      "button_taps": [
+        "single",
+        "double"
+      ],
+      "button_function_codes": [
+        0,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "pid": 68,
+      "vid": 368,
+      "name": "FluidX Pro",
+      "family_guess": "jieli",
+      "features": {
+        "battery_percent": true,
+        "find": false,
+        "bass_treble_sliders": false,
+        "equalizer": true,
+        "ear_detection": true,
+        "factory_reset": true,
+        "firmware_update": false,
+        "clear_paired_devices": true,
+        "rename": true,
+        "noise_modes": true,
+        "game_mode": true,
+        "screen_case": false
+      },
+      "button_taps": [
+        "single",
+        "double"
+      ],
+      "button_function_codes": [
+        0,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "pid": 68,
+      "vid": 369,
+      "name": "Q",
+      "family_guess": "jieli",
+      "features": {
+        "battery_percent": true,
+        "find": true,
+        "bass_treble_sliders": false,
+        "equalizer": true,
+        "ear_detection": true,
+        "factory_reset": true,
+        "firmware_update": false,
+        "clear_paired_devices": true,
+        "rename": true,
+        "noise_modes": true,
+        "game_mode": true,
+        "screen_case": false
+      },
+      "button_taps": [
+        "single",
+        "double"
+      ],
+      "button_function_codes": [
+        0,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "pid": 68,
+      "vid": 370,
+      "name": "Q Mustang",
+      "family_guess": "jieli",
+      "features": {
+        "battery_percent": true,
+        "find": false,
+        "bass_treble_sliders": false,
+        "equalizer": true,
+        "ear_detection": true,
+        "factory_reset": true,
+        "firmware_update": false,
+        "clear_paired_devices": true,
+        "rename": true,
+        "noise_modes": false,
+        "game_mode": true,
+        "screen_case": false
+      },
+      "button_taps": [
+        "single",
+        "double"
+      ],
+      "button_function_codes": [
+        0,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "pid": 68,
+      "vid": 371,
+      "name": "Mustang Thunder",
+      "family_guess": "jieli",
+      "features": {
+        "battery_percent": false,
+        "find": true,
+        "bass_treble_sliders": false,
+        "equalizer": true,
+        "ear_detection": true,
+        "factory_reset": true,
+        "firmware_update": false,
+        "clear_paired_devices": true,
+        "rename": true,
+        "noise_modes": true,
+        "game_mode": true,
+        "screen_case": false
+      },
+      "button_taps": [
+        "single",
+        "double"
+      ],
+      "button_function_codes": [
+        0,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "pid": 68,
+      "vid": 372,
+      "name": "Soniq",
+      "family_guess": "jieli",
+      "features": {
+        "battery_percent": true,
+        "find": true,
+        "bass_treble_sliders": false,
+        "equalizer": true,
+        "ear_detection": true,
+        "factory_reset": true,
+        "firmware_update": false,
+        "clear_paired_devices": true,
+        "rename": true,
+        "noise_modes": true,
+        "game_mode": true,
+        "screen_case": false
+      },
+      "button_taps": [
+        "single",
+        "double"
+      ],
+      "button_function_codes": [
+        0,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "pid": 68,
+      "vid": 373,
+      "name": "Flex-暂时不用",
+      "family_guess": "bluetrum",
+      "features": {
+        "battery_percent": true,
+        "find": true,
+        "bass_treble_sliders": false,
+        "equalizer": true,
+        "ear_detection": true,
+        "factory_reset": true,
+        "firmware_update": false,
+        "clear_paired_devices": true,
+        "rename": true,
+        "noise_modes": false,
+        "game_mode": true,
+        "screen_case": false
+      },
+      "button_taps": [
+        "single",
+        "double",
+        "long"
+      ],
+      "button_function_codes": [
+        0,
+        1,
+        2,
+        7,
+        8
+      ]
+    },
+    {
+      "pid": 68,
+      "vid": 378,
+      "name": "Mustang Sprint",
+      "family_guess": "jieli",
+      "features": {
+        "battery_percent": true,
+        "find": true,
+        "bass_treble_sliders": false,
+        "equalizer": true,
+        "ear_detection": false,
+        "factory_reset": false,
+        "firmware_update": false,
+        "clear_paired_devices": false,
+        "rename": true,
+        "noise_modes": true,
+        "game_mode": true,
+        "screen_case": false
+      },
+      "button_taps": [
+        "single",
+        "double",
+        "long"
+      ],
+      "button_function_codes": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        13,
+        255
+      ]
+    }
+  ]
+}

@@ -176,12 +176,6 @@
       "reported": "issue #253"
     },
     {
-      "id": "shokz-openrun-pro-2",
-      "brand": "shokz",
-      "what": "Shokz OpenRun Pro 2 (service 66666666-6666-6666-6666-666666666666): Shokz app not read.",
-      "reported": "issue #217"
-    },
-    {
       "id": "edifier-wh700nb-pro",
       "brand": "edifier",
       "what": "Edifier WH700NB Pro headphones (service edf00000-edfe-dfed-fedf-edfedfedfedf, Edifier Connect): app not read. Edifier W820NB headphones (issue #329, 2026-12-10) list the same service edf00000-edfe-dfed-fedf-edfedfedfedf.",

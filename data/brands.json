@@ -326,5 +326,13 @@
     "page": "docs/devices/lenovo.md",
     "slug": "lenovo",
     "table": "gen_lenovo_table"
+  },
+  "shokz": {
+    "maker": "SHOKZ",
+    "name": "Shokz",
+    "class": "Shokz",
+    "page": "docs/devices/shokz.md",
+    "slug": "shokz",
+    "table": "gen_shokz_table"
   }
 }

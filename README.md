@@ -171,7 +171,8 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [Technics](docs/devices/technics.md) | 9 | — |
 | [HOCO](docs/devices/hoco.md) | 39 | — |
 | [Lenovo](docs/devices/lenovo.md) | 16 | — |
-| **Total: 37 brands** | **1787** | **67 tried** |
+| [Shokz](docs/devices/shokz.md) | 25 | — |
+| **Total: 38 brands** | **1812** | **67 tried** |
 <!-- devices-summary:end -->
 
 ## Help add your model
@@ -248,6 +249,7 @@ Each brand also has a page on the [web site](https://omega-destroyer.github.io/P
 - [Open-source Technics Audio Connect alternative](https://omega-destroyer.github.io/PairFree/open-source-technics-app/)
 - [Open-source hoco.music alternative](https://omega-destroyer.github.io/PairFree/open-source-hoco-app/)
 - [Open-source Smart Wearable+ or Smart Wearable alternative](https://omega-destroyer.github.io/PairFree/open-source-lenovo-app/)
+- [Open-source Shokz alternative](https://omega-destroyer.github.io/PairFree/open-source-shokz-app/)
 <!-- site-links:end -->
 
 ## Is this allowed?
@@ -274,7 +276,7 @@ be read promptly and anything that is your protected material will be removed. A
 PairFree will use it and credit you.
 
 PairFree is an independent project. It is not affiliated with or endorsed by SOUNDPEATS, Anker, Samsung, Sony, Bose, Harman (JBL), Apple, Nothing (and its
-CMF brand), Google, QCY, 1MORE, EarFun, Cambridge Audio, Sennheiser, Jabra, Skullcandy, Huawei, Honor, OnePlus, OPPO, Baseus, Dell, Fairphone, Moondrop, Yandex, Beyerdynamic, Teufel, Motorola, KZ, Xiaomi, TOZO, Walker's, EPOS, boAt, GOBOULT, Technics or HOCO.
+CMF brand), Google, QCY, 1MORE, EarFun, Cambridge Audio, Sennheiser, Jabra, Skullcandy, Huawei, Honor, OnePlus, OPPO, Baseus, Dell, Fairphone, Moondrop, Yandex, Beyerdynamic, Teufel, Motorola, KZ, Xiaomi, TOZO, Walker's, EPOS, boAt, GOBOULT, Technics, HOCO, Lenovo or Shokz.
 
 ## Credits
 

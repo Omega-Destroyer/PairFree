@@ -62,6 +62,7 @@ class IdentifyTest {
                     Maker.TECHNICS -> assertEquals(model, io.github.omegadestroyer.pairfree.protocol.technics.TechnicsModels.fromName(name)?.name, name)
                     Maker.HOCO -> assertEquals(model, io.github.omegadestroyer.pairfree.protocol.hoco.HocoModels.fromName(name)?.name, name)
                     Maker.LENOVO -> assertEquals(model, io.github.omegadestroyer.pairfree.protocol.lenovo.LenovoModels.fromName(name)?.name, name)
+                    Maker.SHOKZ -> assertEquals(model, io.github.omegadestroyer.pairfree.protocol.shokz.ShokzModels.fromName(name)?.name, name)
                     else -> error("no model check for $want")
                 }
             }

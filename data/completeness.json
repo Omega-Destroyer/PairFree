@@ -12044,6 +12044,28 @@
       "evidence": []
     },
     {
+      "id": "shokz-brand-build",
+      "brand": "shokz",
+      "models": [
+        "All Shokz products"
+      ],
+      "status": "built",
+      "what": "Shokz, from the app cn.com.aftershokz.app 6.3.0: both frame families (the TLV family on 24 models, the OpenRun Pro's small GAIA dialect), batteries, firmware, the two-device switch and pairing mode, named EQ presets and one custom curve per model that has one, and every setting and button/gesture layout data/shokz/commands.json and ShokzCatalog carry per model (docs/shokz/PROTOCOL.md).",
+      "reported": "Shokz integration, 2026-12-25; research findings data/shokz/research/FINDINGS.md (no pull request, a prior in-house research pass)",
+      "needs": "Nothing further to build from the app alone.",
+      "read": [
+        {
+          "path": "data/shokz/research/FINDINGS.md",
+          "what": "The app's decompiled code, sections 1-15."
+        },
+        {
+          "path": "android/protocol/.../shokz/ShokzSession.kt, ShokzOpenRunPro.kt, ShokzCatalog.kt, ShokzFrame.kt",
+          "what": "Both frame families' build and parse, the EQ and button tables, and the OpenRun Pro's battery lookup."
+        }
+      ],
+      "evidence": []
+    },
+    {
       "id": "hoco-bluetrum-product-id",
       "brand": "hoco",
       "models": [
@@ -12303,6 +12325,203 @@
           "glob": ".txt",
           "pattern": "thinkplus",
           "expect": "none"
+        }
+      ]
+    },
+    {
+      "id": "shokz-openrunpro2-service",
+      "brand": "shokz",
+      "models": [
+        "OpenRun Pro 2"
+      ],
+      "status": "needs-report",
+      "what": "Issues #217 and #488 agree the OpenRun Pro 2's SDP list shows only the firmware-update service (66666666-...), not the FEF0 service the app still opens for this model; PairFree follows the app (FEF0) until a report says which one actually answers for control.",
+      "reported": "issues #217, #488",
+      "needs": "A report from an OpenRun Pro 2 owner: does PairFree connect over FEF0, and if not, which service answers?",
+      "read": [
+        {
+          "path": "data/shokz/research/FINDINGS.md",
+          "what": "Section 13: the app opens FEF0 for the OpenRun Pro 2 regardless of what the two reports' SDP dumps show."
+        },
+        {
+          "path": "data/wishlist.json",
+          "what": "shokz-openrun-pro-2's note (removed once this registry item was added)."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/shokz",
+          "glob": "ShokzCatalog\\.kt$",
+          "pattern": "FEF0",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "shokz-eq-band-frequencies",
+      "brand": "shokz",
+      "models": [
+        "All models with a custom equalizer"
+      ],
+      "status": "needs-report",
+      "what": "The custom equalizer's band frequencies in Hz: CustomEQUtil passes a band count and gains to the earbuds, never a frequency; FINDINGS.md section 4 could not find them labelled anywhere in the app's code. ShokzSession.FIVE_BAND_HZ/TEN_BAND_HZ are standard graphic-EQ frequencies, not read from the app.",
+      "reported": "Shokz integration, 2026-12-25",
+      "needs": "A screenshot of the app's custom EQ screen (it may print Hz under each slider) or a report of the real values.",
+      "read": [
+        {
+          "path": "data/shokz/research/FINDINGS.md",
+          "what": "Section 4: CustomEQUtil's methods carry a band count and gains only, no frequency."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/shokz",
+          "glob": "ShokzSession\\.kt$",
+          "pattern": "FIVE_BAND_HZ|TEN_BAND_HZ",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "shokz-eq-preset-order",
+      "brand": "shokz",
+      "models": [
+        "OpenRun Pro",
+        "OpenRun Pro 2"
+      ],
+      "status": "needs-report",
+      "what": "The OpenRun Pro's GAIA EQ (three presets) and the OpenRun Pro 2's TLV EQ (seven presets) are built in the mode order FINDINGS.md infers from AppConstant's list, not a confirmed label-to-mode mapping; a report could show a preset applying the wrong curve.",
+      "reported": "Shokz integration, 2026-12-25",
+      "needs": "A report naming which preset word the app shows for each mode number on either model.",
+      "read": [
+        {
+          "path": "data/shokz/research/FINDINGS.md",
+          "what": "Section 4: AppConstant's preset-name list, inferred to match the mode numbers in the order it lists them."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/shokz",
+          "glob": "ShokzOpenRunPro\\.kt$",
+          "pattern": "eqPresetNames",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "shokz-paired-device-management",
+      "brand": "shokz",
+      "models": [
+        "All Shokz products"
+      ],
+      "status": "blocked",
+      "rule": "decision the owner has reserved",
+      "what": "Connecting, disconnecting or deleting one specific paired device by its own address (and, on the OpenRun Pro, the GAIA connect-mode setting): the app reads a live list of bonded devices and offers a tap per item. PairFree's shared Setting kinds (Toggle, Choice, Level, Action, Text, Information, Pick; android/protocol/.../Settings.kt) hold no per-item list with its own actions, so only a read-only paired-device count is shown.",
+      "reported": "Shokz integration, 2026-12-25",
+      "needs": "A new Setting kind for a list with per-item actions, shared by every brand that has one (not Shokz-specific).",
+      "read": [
+        {
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/Settings.kt",
+          "what": "The sealed Setting kinds: Toggle, Choice, Level, Action, Text, Information, Pick; none holds a per-item list of its own."
+        },
+        {
+          "path": "data/shokz/research/FINDINGS.md",
+          "what": "Section 12: CONNECT_DEVICE, DISCONNECT_DEVICE and DELETE_PAIRED_DEVICE each act on one bonded device of a live list the app reads."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol",
+          "glob": "Settings\\.kt$",
+          "pattern": "sealed interface Setting",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "shokz-calling-eq",
+      "brand": "shokz",
+      "models": [
+        "OpenMeet2"
+      ],
+      "status": "blocked",
+      "rule": "decision the owner has reserved",
+      "what": "The OpenMeet2's separate equalizer for calls (CustomEQUtil's calling-EQ methods, SET 0x52/0x53): PairFree's shared BandEq (android/protocol/.../BandEq.kt) offers one equalizer per session for the Sound tab, not a second one for calls.",
+      "reported": "Shokz integration, 2026-12-25",
+      "needs": "A second BandEq slot (or an equivalent) in the shared equalizer code, shared by every brand that has a separate calling EQ (not Shokz-specific).",
+      "read": [
+        {
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/BandEq.kt",
+          "what": "One curve per session; no second slot for a separate calling equalizer."
+        },
+        {
+          "path": "data/shokz/research/FINDINGS.md",
+          "what": "Section 4: OpenMeet2's calling-EQ SETs are separate from the main EQ's SET 0x0E."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol",
+          "glob": "BandEq\\.kt$",
+          "pattern": "interface BandEq",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "shokz-eq-custom-2",
+      "brand": "shokz",
+      "models": [
+        "All models with two custom EQ slots"
+      ],
+      "status": "blocked",
+      "rule": "decision the owner has reserved",
+      "what": "The app's second custom-curve slot ('Custom 2'): the same single-curve limit as shokz-calling-eq. Only 'Custom 1' is wired to PairFree's one BandEq curve.",
+      "reported": "Shokz integration, 2026-12-25",
+      "needs": "The same shared second-curve support as shokz-calling-eq.",
+      "read": [
+        {
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/BandEq.kt",
+          "what": "One curve per session; no second slot for a second custom curve."
+        },
+        {
+          "path": "data/shokz/research/FINDINGS.md",
+          "what": "Section 4: MODE_CUSTOM_2 is a distinct mode number from MODE_CUSTOM (Custom 1)."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/shokz",
+          "glob": "ShokzCatalog\\.kt$",
+          "pattern": "MODE_CUSTOM_2",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "shokz-openfit-button-defaults",
+      "brand": "shokz",
+      "models": [
+        "OpenFit",
+        "OpenFit SE",
+        "OpenFit 2"
+      ],
+      "status": "needs-report",
+      "what": "OpenFit's and OpenFit SE's default button assignment, and which index of OpenFit 2's per-ear table (GET 0x0C) is the right ear, were not marked in the app's code FINDINGS.md read; PairFree takes the table's first entry as a starting guess.",
+      "reported": "Shokz integration, 2026-12-25",
+      "needs": "A report of each slot's default action, and which physical ear OpenFit 2's per-ear index answers for.",
+      "read": [
+        {
+          "path": "data/shokz/research/FINDINGS.md",
+          "what": "Section 6: the per-ear and paired-slot button tables, with no default marked for OpenFit/OpenFit SE or a left/right label for OpenFit 2's index."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/shokz",
+          "glob": "ShokzSession\\.kt$",
+          "pattern": "PAIR_INDEX",
+          "expect": "some"
         }
       ]
     }

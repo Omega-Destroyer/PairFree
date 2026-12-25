@@ -562,6 +562,7 @@ object Brands {
             TechnicsSpec,
             HocoSpec,
             LenovoSpec,
+            ShokzSpec,
         )
     }
 

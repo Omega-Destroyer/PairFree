@@ -4488,3 +4488,10 @@ val generateLenovoTables = tasks.register<GenerateLenovoTables>("generateLenovoT
     packageName = "io.github.omegadestroyer.pairfree.protocol.lenovo"
     outputDir = layout.buildDirectory.dir("generated/lenovo")
 }
+
+val generateShokzTables = tasks.register<GenerateBrandTables>("generateShokzTables") {
+    commandsJson = rootProject.layout.projectDirectory.file("../data/shokz/commands.json")
+    brandClass = "Shokz"
+    packageName = "io.github.omegadestroyer.pairfree.protocol.shokz"
+    outputDir = layout.buildDirectory.dir("generated/shokz")
+}

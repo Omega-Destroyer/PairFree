@@ -58,6 +58,7 @@ class GapAuditTest {
         Brand("technics", "technics", listOf("TechnicsCommand"), "technics", listOf("Technics")),
         Brand("hoco", "hoco", listOf("HocoCommands"), "hoco", listOf("Hoco"), hexLiterals = true),
         Brand("lenovo", "lenovo", listOf("LenovoCommands"), "lenovo", listOf("Lenovo")),
+        Brand("shokz", "shokz", listOf("ShokzCommands"), "shokz", listOf("Shokz")),
         Brand("huawei", "huawei", listOf("HuaweiCommand"), "huawei", listOf("Huawei")),
         // Jabra's settings are data (settings.json), every one drawn by the generic rows; the table's constants are its wire values.
         Brand("jabra", "jabra", listOf("JabraWire"), "jabra", listOf("Jabra")),

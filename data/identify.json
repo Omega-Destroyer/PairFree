@@ -92,7 +92,8 @@
     "GOBOULT": ["GOBOULT", "BOULT"],
     "TECHNICS": ["Technics"],
     "HOCO": ["HOCO"],
-    "LENOVO": ["Lenovo"]
+    "LENOVO": ["Lenovo"],
+    "SHOKZ": ["Shokz"]
   },
   "weak_brands": ["WALKERS"],
   "not_ours": [

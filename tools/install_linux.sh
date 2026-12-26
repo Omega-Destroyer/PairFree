@@ -12,7 +12,7 @@
 #   ./install.sh --yes        do not ask before installing the missing libraries
 #   ./install.sh --help       this text
 #
-#   curl -fsSL https://raw.githubusercontent.com/Omega-Destroyer/PairFree/v0.44.2/tools/install_linux.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/Omega-Destroyer/PairFree/v0.44.7/tools/install_linux.sh | sh
 #
 # The same installer, fetched from the upstream repository at the tag of a release: with no PairFree
 # next to it (piped from curl, or the installer on its own) it downloads that release's tarball and
@@ -116,7 +116,7 @@ Without PairFree beside it, the installer downloads that release's PairFree-<ver
 and its .sig from GitHub's release files and installs nothing unless the signature verifies against
 PairFree's release key. The one-liner, pinned to a release:
 
-  curl -fsSL https://raw.githubusercontent.com/Omega-Destroyer/PairFree/v0.44.2/tools/install_linux.sh | sh
+  curl -fsSL https://raw.githubusercontent.com/Omega-Destroyer/PairFree/v0.44.7/tools/install_linux.sh | sh
 EOF
 }
 

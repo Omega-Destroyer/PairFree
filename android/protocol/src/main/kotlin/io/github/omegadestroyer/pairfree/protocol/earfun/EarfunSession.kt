@@ -565,6 +565,7 @@ public class EarfunSession(public val model: EarfunModel) {
                 POWER_OFF_KEY -> listOf(if (qualcomm) qcc(EarfunQcc.SET_CONTROL_PLAY, POWER_OFF) else ef(EarfunCommand.SET_CONTROL_PLAY, POWER_OFF))
                 else -> return null
             }
+            is SettingChange.Remove, is SettingChange.Preset -> return null
         }
         refresh()
         return out

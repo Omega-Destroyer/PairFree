@@ -622,6 +622,7 @@ internal class JblExtras(private val model: JblModel, clock: () -> JblWallClock?
             else -> null
         }
         is SettingChange.Press -> if (change.key == FIND_KEY) find(!finding) else null
+        is SettingChange.Remove, is SettingChange.Preset -> null
     }
 
     /** The reads that confirm a change to [key]: the one [readBack] names, or on the older gesture variant the four it reads. */

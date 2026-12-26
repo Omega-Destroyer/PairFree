@@ -724,6 +724,7 @@ public class SonySession(tableSet: Int, public val model: SonyModel? = null) : S
                 else SonyOut.table1(S2.POWER_SET_STATUS, S2_POWER_OFF, USER_POWER_OFF)
                 else -> return null
             }
+            is SettingChange.Remove, is SettingChange.Preset -> return null
         }
         refresh()
         return listOf(out)

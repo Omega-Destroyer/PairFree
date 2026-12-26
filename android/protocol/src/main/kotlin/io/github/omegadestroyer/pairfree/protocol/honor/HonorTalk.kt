@@ -395,6 +395,7 @@ public class HonorTalk(private val product: HonorProduct) : SessionTalk<HonorMes
             is SettingChange.Toggle -> toggleChange(key, change.on, row as? Setting.Toggle ?: return null)
             is SettingChange.Choice -> choose(key, change.option, row as? Setting.Choice ?: return null)
             is SettingChange.Level -> null
+            is SettingChange.Remove, is SettingChange.Preset -> null
         }
     }
 

@@ -16,7 +16,10 @@ public class VivoPacket(public val vendor: Int, public val command: Int, public 
 
     public fun bytes(): ByteArray {
         val body = byteArrayOf((vendor shr 8).toByte(), vendor.toByte(), (command shr 8).toByte(), command.toByte()) + payload
-        return byteArrayOf(START.toByte(), VERSION.toByte(), 0, body.size.toByte()) + body
+        // The length byte is the payload alone, matching [HEAD] (which already counts the vendor and command bytes) and the Sennheiser Gaia3Packet
+        // precedent this class's own doc follows: this pass found it written as body.size (double-counting vendor+command), which left every encoded
+        // frame 4 bytes short of what VivoParser.feed expected and so unparseable on its own output; fixed here, no round-trip test existed to catch it.
+        return byteArrayOf(START.toByte(), VERSION.toByte(), 0, payload.size.toByte()) + body
     }
 
     override fun equals(other: Any?): Boolean = other is VivoPacket && vendor == other.vendor && command == other.command && payload.contentEquals(other.payload)

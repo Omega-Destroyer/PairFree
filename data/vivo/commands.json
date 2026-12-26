@@ -122,6 +122,70 @@
       "set": 313,
       "notification": null,
       "what": "Spatial/3D audio on or off (EarphoneSettingProcess key spatial_audio -> getSpatialAudio; S8.c SpatialInsertHandler; feature spatial_audio_3d). The scene and head-tracking sub-modes S8.c and SettingsHelper.c build alongside this are not sent: their exact value table was not found this pass."
+    },
+    {
+      "id": "long_press",
+      "feature": "settings",
+      "command": 561,
+      "set": 305,
+      "notification": null,
+      "what": "Left/right long-press action. EarbudSettingsFetcher.fetchLongPress sends read index 24, which VivoDataHandlerHelper.b(24) turns into vendor-27 command 561 with a one-byte payload [5] (p325y8.b.b, case 24/33/47 share the handler, keyed by that sub-type byte); the earbuds answer at 561 with [status,5,left,right] (receiveLongPressACK, sub-type 5). set_long_press writes [5,left,right] on command 305 (also 305's own write-ack decodes through receiveLongPressACK). Values from res/xml/touch_operation_new_layout.xml's long_press_entries_values_left/right (identical for both ears): 8 toggle Noise Cancelling, 9 toggle Transparency, 10 switch Noise Cancelling/Transparency, 11 switch Noise Cancelling/Off/Transparency, 255 none."
+    },
+    {
+      "id": "triple_press",
+      "feature": "settings",
+      "command": 561,
+      "set": 305,
+      "notification": null,
+      "what": "Left/right triple-press action, the same 561/305 pair as long_press with sub-type byte 6 (fetchTriplePress -> VivoDataHandlerHelper.b(33) -> [6] on 561; set_triple_press writes [6,left,right] on 305; receiveLongPressACK sub-type 6). Values from triple_click_press_values and com.bumptech.glide.d.R() (getTripleClickPress), identical for both ears: 1 turn up volume (only on models where the call's feature bit allows it), 2 turn down volume (same gate), 3 wake voice assistant, 5 open translation mode (only on the trans-capable variant), 6 previous song, 7 next song, 255 none. The with_quick_cmd variant's value 13 (bind a Jovi shortcut) is left out: it needs the app's own quick-command editor, which PairFree does not have."
+    },
+    {
+      "id": "headwear_press",
+      "feature": "settings",
+      "command": 561,
+      "set": 305,
+      "notification": null,
+      "what": "The four physical-button slots of vivo's over-ear headphones (Headphones Studio / JOVI Headphones Studio), the same 561/305 pair with sub-type byte 7 (fetchLongPress's sibling at index 47 -> [7] on 561; set_headwear_list_press writes [7,pwrDouble,pwrTriple,ancClick,ancDouble] on 305; receiveLongPressACK sub-type 7 reads them back from Mc.f/HeadWearClickListController's four preference keys double_click_without_calling_1/triple_click_without_calling_2/click_noise_button_3/double_click_noise_button_4). Values: pwrDouble/pwrTriple from head_wear_power_click_press_values (1 play/pause, 2 previous song, 3 next song, 4 wake voice assistant, 255 none); ancClick from head_wear_anc_click_press_values/noise_button_click_entries (1 toggle Noise Cancelling, 2 toggle Transparency, 3 switch Noise Cancelling/Transparency, 4 switch Noise Cancelling/Off/Transparency, 255 none); ancDouble from head_wear_anc_double_click_press_values/noise_button_double_click_entries (1 toggle steady light, 2 toggle breathing light, 3 switch steady/breathing light, 4 switch steady/off/breathing light, 255 none)."
+    },
+    {
+      "id": "double_click",
+      "feature": "settings",
+      "command": 514,
+      "set": 258,
+      "notification": null,
+      "what": "Left/right double-click action. fetchDoubleClick sends read index 5 (VivoDataHandlerHelper.b(5) -> plain empty-payload vendor-27 command 514); the earbuds answer with both sides at once (receiveDoubleClickStartACK: payload[1]=left, payload[2]=right). set_double_click writes a single byte per side on command 258 (the generic single-int dispatch; EarbudSettingsFetcher case -182575017). Left-ear values, from double_click_entries_values_left*: 0 wake voice assistant, 1 play/pause, 2 previous song, 3 next song, 5 open translation mode (trans-capable variant only), 6 none. Right-ear values are the same actions offset by 16 (double_click_entries_values_right*: 16, 17, 18, 19, 21, 22)."
+    },
+    {
+      "id": "touch_button",
+      "feature": "settings",
+      "command": 592,
+      "set": 336,
+      "notification": null,
+      "what": "The touch quick-action switches (media play/pause, call answer/reject/record, photo capture) as one bitmask. fetchEarbudSettings reads index 30 (VivoDataHandlerHelper.b(30) -> plain empty-payload vendor-27 command 592); receiveQuickTouchButtonACK stores payload[1] as a group id and payload[2] as the bitmask. set_touch_operation_button writes [groupId,bitmask] on command 336 (Mc.a, ButtonPreferencesController; the group id is read back and sent unchanged). Bits, from ButtonPreferencesController's onPreferenceChange: 1 reject incoming calls by touch, 2 answer/hang up calls by touch, 4 play/pause by touch, 8 record calls by touch (triple-press), 32 take a photo by touch (double-click)."
+    },
+    {
+      "id": "volume_adjust",
+      "feature": "settings",
+      "command": 518,
+      "set": 262,
+      "notification": null,
+      "what": "The earbud stem's swipe-to-adjust-volume gesture: none (0), swipe left (1), swipe right (2), or either (3) (res/values/arrays.xml's volume_adjustment_entries/_values; strings vivo_swipe_left/_right/_left_right, vivo_none). set_volume_adjust writes the single byte on command 262 (EarbudSettingsFetcher's generic single-int dispatch, case -374327497); the earbuds answer unasked on 262 itself (receiveVolumeAdjustACK, payload[1]); there is no dedicated fetch for it, like touch_button above."
+    },
+    {
+      "id": "hq_codec_index",
+      "feature": "settings",
+      "command": 599,
+      "set": 343,
+      "notification": null,
+      "what": "The preferred hi-res Bluetooth codec, as an index into vivo_bluetooth_a2dp_codec_names: Off (0), aptX Adaptive (1), aptX Lossless (2), LDAC (3), AAC (4), LHDC 5.0 (5). fetchHqCodecIndex sends read index 37 (VivoDataHandlerHelper.b(37) -> plain empty-payload vendor-27 command 599; receiveHqCodecIndex, payload[1]); set_hq_codec_index writes the single byte on command 343 (EarbudSettingsFetcher's generic single-int dispatch, case 401210032); the SET's own ack also arrives on 343 (same handler). A sibling field, hq_codec_config (command 598/600, HQ_CODEC_INDEX not a SET target found this pass), appears to be a capability bitmask rather than a user choice and is left out."
+    },
+    {
+      "id": "audio_effect",
+      "feature": "settings",
+      "command": 536,
+      "set": 280,
+      "notification": null,
+      "what": "The built-in audio-effect preset, the four values every per-model res/values/arrays.xml variant shares (tws_audio_effect_click_entries_values/_modified): Standard (0), Clear voice (1), Mega bass (2), Crisp high pitch (3). set_audio_effect writes the single preset byte on command 280; the ack (also seen on 536, SET+256) is EarbudSettingsFetcher.receiveAudioEffectAck, which reads payload[1] as the preset id unless it is 16 with a payload of 20+ bytes, which instead means the 10-band custom \"DeepX\" sound effect (data/completeness.json vivo-custom-sound-effect) is active; PairFree's picker only offers the four common values, leaving the richer per-model presets (gaming/monster sound, cinema, signature audio) and the custom slots for later."
     }
   ],
   "models": [

@@ -65,9 +65,17 @@ below was found independently, and confirmed, by one pattern repeated for every 
 | Speech detection | 622 | 366 | A second conversation-awareness switch the app keeps apart from the one above (`getSelfSpeechRecognitionOpen`); no screen of its own was found, so PairFree shows it alongside. |
 | Quick voice assistant | 581 | 325 | Wakes vivo's Jovi assistant from the earbuds (feature `jovi_voice`). |
 | Spatial audio | 569 | 313 | On or off (`S8.c`, `SpatialInsertHandler`; feature `spatial_audio_3d`). |
+| Stem volume gesture | 518 | 262 | Swipe the earbud stem to change volume: none (0), swipe left (1), swipe right (2), or either (3) (`res/values/arrays.xml`'s `volume_adjustment_entries`/`_values`; `EarbudSettingsFetcher.receiveVolumeAdjustACK`). |
+| Preferred hi-res codec | 599 | 343 | Index into `vivo_bluetooth_a2dp_codec_names`: Off (0), aptX Adaptive (1), aptX Lossless (2), LDAC (3), AAC (4), LHDC 5.0 (5) (`receiveHqCodecIndex`; `fetchHqCodecIndex` sends the GET on connect, index 37 of `VivoDataHandlerHelper.b`). |
+| Audio effect preset | 536 | 280 | One of four shared presets: Standard (0), Clear voice (1), Mega bass (2), Crisp high pitch (3) (`res/values/arrays.xml`'s `tws_audio_effect_click_entries_values`/`_modified`, the prefix every per-model variant array shares; `EarbudSettingsFetcher.receiveAudioEffectAck`). Higher, model-specific values (gaming/"monster sound", cinema, signature audio, and the `16` "customized sound" value below) are left for a later pass; PairFree's picker only offers the four common ones. |
 
-Every write here sends a single byte (the raw value above); every read sends an empty payload and takes the first payload byte of the reply. This matches the
-simpler, single-scalar dispatch `EarbudSettingsFetcher` itself uses. A second, fuller path exists in the app (`SettingsHelper.k.a`/`k.c`, reached only from the
+Every write here sends a single byte with no header (`p325y8.b.d`'s final, default case: `new byte[]{(byte) (value & 0xFF)}`); every read sends an empty
+payload. **The reply is two bytes, not one**: `EarbudSettingsFetcher`'s `receiveXxxACK` methods all read the value at `bArr[1]`, never `bArr[0]`
+(`receiveAncStateACK`, `receiveHearingProtectionSwitch`, `receiveVolumeAdjustACK`, `receiveHqCodecIndex`, `receiveAudioEffectAck`, and the composite commands'
+own sub-type byte at `payload[1]`); `V5.b`'s incoming-frame constructor (`public b(byte[] bArr)`) shows `bArr` is exactly the payload PairFree parses, with no
+extra byte removed first, so the leading byte genuinely is on the wire — standard GAIA ACK framing (`[status, ...params]`) that the SET side never carries.
+PairFree reads `payload[1]`, not `payload[0]` (`VivoSession.feed`); this was wrong (read `payload[0]`) until this pass found the evidence above, which would
+have shown every one of this table's rows as their lowest value regardless of what the earbuds actually held. A second, fuller path exists in the app (`SettingsHelper.k.a`/`k.c`, reached only from the
 `ContentProvider` other vivo system apps use, `EarphoneSettingProcess`) that builds a longer, comma-joined parameter string for the noise mode (mode, its model
 config, an enhancement level and per-side volumes) and for spatial audio (mode plus a scene sub-mode once `spatial_audio_3d >= 2`); PairFree uses the simpler
 path instead, since it is both the better-evidenced route (the direct command dispatcher) and the one actually fired by `VivoDataHandlerHelper`'s own
@@ -87,20 +95,35 @@ reached; none is sent.
   `ud/k.java` and `p288v9/d.java` (`saveBatteryStatus`), and `VivoDataHandlerHelper.b(int)`'s whole connect-time read list, which carries no battery entry.
   `needs-report` (`vivo-battery`): only a recording or a report from a vivo phone, or a GAIA command a future firmware answers, would settle whether PairFree
   can read it another way.
-- **Equalizer and audio effects.** `set_audio_effect` / `set_audio_effect_with_customized_sound` (280/536) are confirmed command ids, but no readable
-  Kotlin/Java builds their payload; it is suspected to live in the bundled native library `libnative-vafx.so` (present for both `arm64-v8a` and
-  `armeabi-v7a`). Open, not blocked (`vivo-audio-effect`); checked: the library's presence and its exported symbol names were listed, but it was not
-  disassembled this pass.
-- **Touch gestures.** `EarbudSettingsFetcher` special-cases `set_long_press` (byte `5`, left, right), `set_triple_press` (byte `6`, left, right),
-  `set_headwear_list_press` (byte `7`, four action bytes) and `set_touch_operation_button` (left, right) at command 305/336, so the gesture slots clearly
-  exist, but the numeric action table (which integer means play/pause, next track, voice assistant, and so on) was not found in `strings.xml` or any
-  resolvable adapter class this pass reached. `needs-report` (`vivo-touch-actions`).
-- **Dual connection / multipoint**, `hq_codec_index`, `volume_adjust` style commands referenced in `EarbudSettingsManager`'s telemetry map but not resolved to
-  a GAIA command id in the time available. `needs-report` (`vivo-dual-connection`).
+- **The custom 10-band sound effect ("DeepX").** `libnative-vafx.so` (`arm64-v8a` and `armeabi-v7a`, exported symbols listed with pyelftools: every one is
+  `Java_com_vivo_audiofx_earadaptor_utils_{EAParamsCalc,SineGenUtil,RMSUtil}_*`, plus FIR/FFT/RMS helpers) is vivo's **EarAdaptor hearing-test** library — the
+  sine-tone generator and scorer behind `HumanEarTestActivity`'s personal-sound calibration — and has nothing to do with `set_audio_effect`'s payload; the
+  completeness item's earlier guess was wrong, corrected this pass. The real builder is `p126ie.a.p(SoundEffect)` ("getBytesBySoundEffect"): id (the
+  trimmed hex of a `long`, 4 bytes in practice since the id is a Unix second-count) + state (1 byte) + operationType (1 byte) + ten param bytes (0-100 each,
+  one per band) + nameLength (1 byte) + the UTF-8 name. `SettingsServer`'s `case 20` (`SET_AUDIO_EFFECT_WITH_CUSTOMIZED_SOUND`) shows exactly how it is sent:
+  command **362** gets the full serialized bytes whenever the slot is created, renamed or edited (`operationType != 0`); command **280** additionally gets
+  `[16]` (the "customized" cmd byte) followed by the same bytes when a slot is selected as active (`state == 1`); the read-back (`getCustomizedSoundEffect`,
+  GAIA **617**, `VivoDataHandlerHelper.b`'s index 45) returns up to three saved slots in the fixed layout `p126ie.a.A` decodes (id 4 bytes, state 1, operationType
+  1, ten params, nameLength 1, name). This is fully evidenced and buildable, but needs its own named-multi-slot editor (up to three profiles, each ten 0-100
+  sliders, with create/rename/delete), which is a new screen this pass did not build. Open, not blocked (`vivo-custom-sound-effect`); checked: `SoundEffect.java`,
+  `CustomizedSoundEffectActivity.java`, `p126ie/a.java`'s `p`/`A`/`l` methods, `SettingsServer.java` case 20, and `Cb/n.java`'s delete-confirmation path, none of
+  which leave the byte layout or command ids in doubt — the remaining work is screen-side, not research.
+- **Touch gestures.** Built. `set_long_press`/`set_triple_press`/`set_headwear_list_press` share GAIA 561 (read) / 305 (write) with a sub-type byte (5/6/7,
+  `p325y8.b.b`'s indices 24/33/47); double-click is its own command (514/258); and a fifth, previously unknown command — the touch quick-action bitmask
+  (592/336: reject calls, answer/hang up, play/pause, call recording, photo, `Mc/a.java`'s `ButtonPreferencesController`) — was found and built in this pass
+  too. The action tables came from `res/xml/touch_operation_new_layout.xml` and `res/values/arrays.xml` (`long_press_entries_values_*`,
+  `triple_click_press_values`, `double_click_entries_values_*`, `head_wear_*_click_press_values`), with labels from `strings.xml`.
+- **Dual connection (multipoint).** `set_dual_connection_enable` is GAIA **332**, a 7-byte write: 6 bytes of the phone's own Bluetooth MAC address (vivo's app
+  cannot read it directly either — as a non-system "third app" it falls back to asking the earbuds for it over GAIA **608**, `getLocalMacAddress`, empty
+  payload, cached in `p149k9.a`) then 1 byte to enable (1) or disable (0) a specific other paired phone chosen from `get_dual_connection_devices`'s JSON list
+  (`DualConnectionData`, `Ra/m.java`'s `DualConnectionFragment`). The device-list enumeration, pairing-device picker and removal flow
+  (`set_dual_connection_device_change`, `remove_dual_connection_device`, `delete_dual_connection_device`) are a second-device-picker screen PairFree has
+  nothing like yet for this brand; not built this pass. Open, not blocked (`vivo-dual-connection`); checked: `Ra/m.java`, `SettingsServer.java` (the
+  `set_dual_connection_enable` handler building the 7-byte frame and the `case` labels for the device-list IPC strings) and `p149k9/a.java`'s local-MAC
+  fallback; `hq_codec_index` and `volume_adjust`, named alongside this in the earlier pass, are resolved and built (section 4's table) and no longer belong here.
 - vivo's ear-temperature sensor (seen in other vivo wearables' code) is **not applicable**: no model in `tws_config.json`'s 44-row feature table lists it.
 
 ## 7. What rests on the code alone
 
 The outer serial envelope (section 3); whether the vendor-10 negotiation is required before vendor-27 reads answer (section 3); every Bluetooth name per
-model, since the app identifies by Fast Pair model id rather than by name (section 1); whether a GET's reply payload is always exactly one byte, as every SET's
-is. A device report settles all of these at once.
+model, since the app identifies by Fast Pair model id rather than by name (section 1). A device report settles all of these at once.

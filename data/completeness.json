@@ -13528,9 +13528,41 @@
       "models": [
         "All Vivo products"
       ],
-      "status": "open",
-      "what": "set_audio_effect / set_audio_effect_with_customized_sound (280/536) are confirmed command ids, but no readable Kotlin/Java builds their payload; it is suspected to live in the bundled native library libnative-vafx.so (present for arm64-v8a and armeabi-v7a), which this pass identified (listed its exported symbols) but did not disassemble, so the equalizer and audio-effect presets are not built.",
+      "status": "built",
+      "what": "set_audio_effect (GET=536, SET=280) picks one of the four shared built-in presets (Standard, Clear voice, Mega bass, Crisp high pitch; res/values/arrays.xml's tws_audio_effect_click_entries_values/_modified, the common prefix of every per-model variant array; EarbudSettingsFetcher.receiveAudioEffectAck). libnative-vafx.so, which the earlier pass suspected built this payload, was disassembled (pyelftools symbol listing) and is vivo's unrelated EarAdaptor hearing-test library (FIR/FFT/RMS tone generation and scoring for HumanEarTestActivity); the actual builder for the 10-band custom \"DeepX\" sound effect (cmd=16 on the same 280/536 pair, plus command 362 to save a slot) is p126ie.a.p(SoundEffect)/SettingsServer's case 20, now tracked on its own as vivo-custom-sound-effect since it needs a new multi-slot editor screen.",
       "reported": "vivo/iQOO integration, 2026-12-25"
+    },
+    {
+      "id": "vivo-custom-sound-effect",
+      "brand": "vivo",
+      "models": [
+        "All Vivo products"
+      ],
+      "status": "open",
+      "what": "The 10-band, 0-100-per-band \"DeepX\" custom sound effect (up to three named slots) is fully evidenced but not wired to a screen: save/update a slot is GAIA 362 with payload id(4B)+state(1B)+operationType(1B)+10 param bytes+nameLength(1B)+name (p126ie.a.p(SoundEffect), SettingsServer case 20); selecting a slot as active additionally sends [16]+the same bytes on command 280; reading the saved slots back is GAIA 617 (getCustomizedSoundEffect, VivoDataHandlerHelper.b index 45), decoded by p126ie.a.A with a fixed id(4B)/state(1B)/operationType(1B)/param(10B)/nameLength(1B)/name layout. What is missing is a named multi-slot 10-slider editor (create, rename, delete), which no existing PairFree screen offers yet for any brand in this exact shape.",
+      "reported": "vivo/iQOO integration, 2026-12-25",
+      "read": [
+        {
+          "path": "com/vivo/commonbase/deepx/SoundEffect.java",
+          "what": "The 10-value param array plus id/state/operationType/name fields sent over VIPC as JSON."
+        },
+        {
+          "path": "com/vivo/vipc/SettingsServer.java",
+          "what": "case 20 builds the exact GAIA 362 and 280 payloads from a SoundEffect, and dispatches by its cmd/state/operationType fields."
+        },
+        {
+          "path": "p126ie/a.java",
+          "what": "p(SoundEffect) serializes to bytes for writing; A(byte[]) deserializes a saved slot for reading; l(int) builds the default flat (50,50,...) slot."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/vivo",
+          "glob": "PROTOCOL\\.md$",
+          "pattern": "vivo-custom-sound-effect",
+          "expect": "some"
+        }
+      ]
     },
     {
       "id": "vivo-touch-actions",
@@ -13538,8 +13570,8 @@
       "models": [
         "All Vivo products"
       ],
-      "status": "open",
-      "what": "EarbudSettingsFetcher special-cases set_long_press, set_triple_press, set_headwear_list_press and set_touch_operation_button (command 305/336) with byte layouts for the gesture slots, so the slots clearly exist, but the numeric action table (which integer means play/pause, next track, voice assistant and so on) was not found in strings.xml or any resolvable adapter class this pass reached, so touch gestures are not built.",
+      "status": "built",
+      "what": "Long-press, triple-press, double-click and the headwear 4-button slots are GET=561/SET=305 (long/triple/headwear, disambiguated by a sub-type byte: 5/6/7, found in p325y8/b.java's command dispatcher at indices 24/33/47) and GET=514/SET=258 (double-click, both ears in one reply, EarbudSettingsFetcher.receiveDoubleClickStartACK). The action-number tables came from the app's static res/xml/touch_operation_new_layout.xml ListPreferences and res/values/arrays.xml (long_press_entries_values_left/right, triple_click_press_values, double_click_entries_values_left/right*, head_wear_power_click_press_values, head_wear_anc_click_press_values, head_wear_anc_double_click_press_values), with labels from res/values/strings.xml. A fifth command, the touch quick-action bitmask (GET=592/SET=336, EarbudSettingsFetcher.receiveQuickTouchButtonACK plus Mc/a.java ButtonPreferencesController's bit arithmetic: bit1 reject calls, bit2 answer/hangup, bit4 play/pause, bit8 call recording, bit32 photo), was found during this pass and built as five toggles; the write echoes the group id unchanged as the app does. All ten controls are wired in VivoSession.kt with rows and generated strings.",
       "reported": "vivo/iQOO integration, 2026-12-25"
     },
     {
@@ -13549,7 +13581,7 @@
         "All Vivo products"
       ],
       "status": "open",
-      "what": "Dual connection / multipoint, hq_codec_index and volume_adjust style settings are named in EarbudSettingsManager's telemetry map but were not resolved to a GAIA command id in the time this pass had, so they are not built.",
+      "what": "Dual connection (multipoint to a second phone) is fully resolved to GAIA ids and byte layouts: set_dual_connection_enable is command 332, a 7-byte write of the phone's own Bluetooth MAC (vivo's own app cannot read it directly either, so it asks the earbuds for it over GAIA 608, getLocalMacAddress) plus a 1-byte enable flag, for one device chosen from get_dual_connection_devices' JSON device list (Ra/m.java's DualConnectionFragment, SettingsServer.java). What is missing is a second-paired-device picker screen, which no brand in PairFree has yet in this shape. hq_codec_index (GET=599/SET=343, a six-way codec index) and volume_adjust (GET=518/SET=262, a four-way stem-swipe gesture), named alongside this in the earlier pass, are now resolved and built (docs/vivo/PROTOCOL.md section 4) and no longer belong to this item.",
       "reported": "vivo/iQOO integration, 2026-12-25"
     }
   ]

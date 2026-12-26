@@ -1,30 +1,235 @@
 package io.github.omegadestroyer.pairfree.protocol.denon
 
-import io.github.omegadestroyer.pairfree.protocol.sennheiser.Gaia3Packet
+import io.github.omegadestroyer.pairfree.protocol.Setting
+import io.github.omegadestroyer.pairfree.protocol.SettingChange
+import io.github.omegadestroyer.pairfree.protocol.SettingTab
+import io.github.omegadestroyer.pairfree.protocol.hexBytes
+import io.github.omegadestroyer.pairfree.protocol.str
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
+import org.junit.jupiter.api.Assertions.assertArrayEquals
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertNull
+import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
+/** Constructed GAIA exchanges. The fixed transcripts use an independent AES/CTR and GHASH implementation. */
 class DenonPerlSessionTest {
-    @Test
-    fun handshakeAnswersTheChallengeAtOnce() {
-        val s = DenonPerlSession(ByteArray(16) { 1 }, pro = true)
-        s.feed(gaia(0x8001, byteArrayOf(0, 1, 2, 3, 4, 5, 6, 7, 8)))
-        val fed = s.feed(gaia(0x8002, byteArrayOf(0) + ByteArray(16) { 9 }))
-        assertTrue(fed.now.isNotEmpty())
-        assertEquals(0, s.takeOutbox().size)
+    private val steps = vectors.getValue("pro_eq").jsonArray.map { it.jsonObject }
+    private val key = ByteArray(16) { it.toByte() }
+    private val nonce = key.copyOf(12)
+    private val s = DenonSession { nonce }
+    private val enable = SettingChange.Toggle("denon_eq", true)
+    private val forget = SettingChange.Press("denon_key_remove")
+    private val edited = listOf(-6.0, 0.1, 1.5, -2.5, 6.0)
+    private val original = (
+        "011000001800000001000000020000000500f0ff000000000d0019000000e8ff00000001000000000d003e00008000000000cc01cdcc" +
+            "00000d008900008000000000cc01cdcc00000d00380100800000000099019a9900000b001302004028000000b400f4fd"
+        ).hexBytes()
+
+    private fun enter(value: String = key.toHexString()) = SettingChange.Choice("denon_key", value)
+    private fun row(name: String) = s.groups.single { it.tab == SettingTab.SOUND }.settings.singleOrNull { it.key == "denon_$name" }
+    private fun info(name: String) = (row(name) as Setting.Information).value
+    private fun rx(i: Int) = steps[i].str("rx").hexBytes()
+
+    private fun connect() {
+        s.feed("ff0300096872800100042c1d800006dea7".hexBytes())
+        assertEquals(listOf("extended_info", "features"), s.takeOutbox())
+        assertEquals("locked", info("eq_status"))
+    }
+
+    private fun send(i: Int, outgoing: List<String> = s.takeOutbox()): String {
+        val id = outgoing.single()
+        assertTrue(s.allowed(id))
+        assertArrayEquals(steps[i].str("tx").hexBytes(), s.bytes(id), steps[i].str("id"))
+        assertFalse(s.allowed(id))
+        assertFalse(s.describe(id).contains(key.toHexString()))
+        return id
+    }
+
+    private fun receive(id: String, frame: ByteArray) {
+        val answers = frame.flatMap { s.feed(byteArrayOf(it)).answers }
+        assertTrue(s.answers(id, answers.single()))
+    }
+
+    private fun start(last: Int = 4) {
+        connect()
+        receive(send(0, s.change(enter())!!), rx(0))
+        for (i in 1..last) receive(send(i), rx(i))
+    }
+
+    /** Alternative valid device replies, including mode changes and errors. */
+    private fun reply(counter: Int, data: ByteArray, status: Byte = 0): ByteArray {
+        val j0 = nonce + byteArrayOf(0x80.toByte(), 0, 0, counter.toByte())
+        val (ct, tag) = DenonPerlGcm.seal(key, j0, byteArrayOf(), byteArrayOf(status) + data)
+        return "ff0300006872800a00".hexBytes().apply { this[3] = (17 + ct.size).toByte() } + tag + ct
     }
 
     @Test
-    fun theSendListIsClosedBeforeTheHandshake() {
-        val s = DenonPerlSession(ByteArray(16) { 1 }, pro = true)
-        for (word in listOf(0x0049, 0x007F, 0x0101)) assertFalse(s.allowed(Gaia3Packet(0x6872, word)))
-        assertTrue(s.allowed(s.start().single()))
+    fun keyEntryRequiresVerifiedProFirmwareAndExplicitInput() {
+        for (identity in listOf("", "ff030009687280010001c9c3800003d090", "ff0300096872800100042c1d800006de9a")) {
+            val other = DenonSession()
+            other.feed(identity.hexBytes() + rx(0))
+            assertNull(other.change(enter()))
+            assertTrue(other.groups.none { it.tab == SettingTab.SOUND })
+        }
+        s.feed("ff0300096872800100042c1d800006de9b".hexBytes())
+        s.takeOutbox()
+        assertTrue((row("key") as Setting.Text).secret)
+        for (id in listOf("challenge", "validate", "encrypted", "encrypted_reply", "personalised", "current_profile", "pro_eq", "pro_eq:1")) {
+            assertFalse(s.allowed(id))
+        }
+        assertNull(s.change(enable))
+        assertTrue(s.feed(rx(0) + rx(1) + rx(4)).answers.isEmpty())
+        assertTrue(s.takeOutbox().isEmpty())
+        for (invalid in listOf("", "not a key", "0".repeat(31), "f".repeat(33), "z".repeat(32), "!".repeat(24), "0".repeat(24))) {
+            assertTrue(s.change(enter(invalid))!!.isEmpty())
+            assertEquals("invalid", info("eq_status"))
+            assertEquals("", (row("key") as Setting.Text).value)
+        }
+        val pending = s.change(enter(" AAECAwQFBgcICQoLDA0ODw== "))!!
+        assertNull(s.change(enter()))
+        assertTrue(s.feed(rx(0)).answers.isEmpty())
+        receive(send(0, pending), rx(0))
+        receive(send(1), rx(1))
+        assertEquals("loading", info("eq_status"))
+        assertNull(s.bandEq)
     }
 
-    private fun gaia(word: Int, payload: ByteArray): ByteArray {
-        val head = byteArrayOf(0xFF.toByte(), 3, 0, payload.size.toByte())
-        return head + byteArrayOf(0x68.toByte(), 0x72.toByte(), (word shr 8).toByte(), word.toByte()) + payload
+    @Test
+    fun editsAndSwitchMergeAndOnlyTheReadbackConfirmsTheSave() {
+        start()
+        assertEquals("profile_2", info("eq_profile"))
+        assertEquals(Setting.Toggle("denon_eq", false), row("eq"))
+        assertTrue(s.takeOutbox().isEmpty())
+        val eq = s.bandEq!!
+        assertEquals(listOf(400, 1000, 2200, 5000, 10000), eq.eqBandsHz)
+        assertEquals(listOf(-1.5, 0.0, 0.0, 0.0, 2.5), eq.eqReport!!.gainsDb)
+        assertFalse(eq.eqRestoresOnConnect)
+        assertNull(eq.eqCustomFramesDb(edited, -1))
+        assertNull(eq.eqCustomFramesDb(edited.drop(1), 0))
+        assertNull(eq.eqCustomFramesDb(List(5) { Double.NaN }, 0))
+        assertNull(eq.eqCustomFrames(List(5) { 7 }))
+        assertNull(s.eqMessages(listOf(byteArrayOf(0, 0, 0, 0, 0))))
+        val first = s.eqMessages(eq.eqCustomFrames(List(5) { 1 })!!)!!
+        assertTrue(s.change(enable)!!.isEmpty())
+        receive(send(5, first), rx(5))
+        receive(send(6), rx(6))
+        val queuedSave = s.takeOutbox()
+        val latest = eq.eqCustomFramesDb(edited, 0)!!
+        assertTrue(s.eqMessages(latest)!!.isEmpty())
+        assertNull(s.eqMessages(latest))
+        receive(send(7, queuedSave), rx(7))
+        assertEquals("saving", info("eq_status"))
+        assertEquals(-1.5, eq.eqReport!!.gainsDb!!.first())
+        receive(send(8), rx(8))
+        assertSame(eq, s.bandEq)
+        assertEquals(edited, eq.eqReport!!.gainsDb)
+        assertEquals("ready", info("eq_status"))
+        assertTrue(s.eqMessages(eq.eqCustomFramesDb(edited, 0)!!)!!.isEmpty())
+        assertTrue(s.takeOutbox().isEmpty())
+    }
+
+    @Test
+    fun rejectedProofTimeoutForgetAndEndDiscardPendingCommands() {
+        start(0)
+        val validate = send(1)
+        receive(validate, rx(1).apply { this[lastIndex]++ })
+        assertEquals("rejected", info("eq_status"))
+        assertTrue(s.takeOutbox().isEmpty())
+        val pending = send(0, s.change(enter())!!)
+        assertTrue(s.unanswered(pending))
+        assertEquals("timeout", info("eq_status"))
+        assertFalse(s.unanswered(pending))
+        assertTrue(s.feed(rx(0)).answers.isEmpty())
+        receive(send(0, s.change(enter())!!), rx(0))
+        val queued = s.takeOutbox().single()
+        assertTrue(s.change(forget)!!.isEmpty())
+        assertFalse(s.allowed(queued))
+        assertEquals("locked", info("eq_status"))
+        val next = s.change(enter())!!.single()
+        assertFalse(s.allowed(queued))
+        s.end()
+        assertFalse(s.allowed(next))
+        assertNull(s.change(enter()))
+        assertNull(s.bandEq)
+    }
+
+    @Test
+    fun unexpectedOrUnauthenticatedRepliesCannotEnableWrites() {
+        start(1)
+        val mode = send(2)
+        assertTrue(s.feed(rx(2).apply { this[7] = 6 }).answers.isEmpty())
+        assertTrue(s.feed(rx(2).apply { this[6] = 0 }).answers.isEmpty())
+        receive(mode, rx(2).apply { this[10]++ })
+        assertEquals("failed", info("eq_status"))
+        assertNull(s.change(enable))
+        assertNull(s.bandEq)
+        assertTrue(s.takeOutbox().isEmpty())
+    }
+
+    @Test
+    fun profileChangeCancelsAnUnsentSaveAndReadsNeutralSlot() {
+        start()
+        val old = s.bandEq!!
+        receive(send(5, s.change(enable)!!), rx(5))
+        receive(send(6), rx(6))
+        val save = s.takeOutbox().single()
+        s.feed("ff0300036872000e000001".hexBytes())
+        assertFalse(s.allowed(save))
+        assertNull(s.bandEq)
+        val mode = s.takeOutbox().single()
+        s.bytes(mode)
+        receive(mode, reply(13, byteArrayOf(1)))
+        val fetch = s.takeOutbox().single()
+        val frame = s.bytes(fetch)
+        val j0 = nonce + byteArrayOf(0, 0, 0, 8)
+        assertArrayEquals("018103".hexBytes(), DenonPerlGcm.open(key, j0, byteArrayOf(), frame.copyOfRange(24, frame.size), frame.copyOfRange(8, 24)))
+        receive(fetch, reply(14, original))
+        assertEquals("neutral", info("eq_profile"))
+        assertNull(s.eqMessages(old.eqCustomFramesDb(edited, 0)!!))
+        assertTrue(s.takeOutbox().isEmpty())
+    }
+
+    @Test
+    fun profileEventDuringAnOutstandingReadDiscardsItsCurve() {
+        start(3)
+        val fetch = send(4)
+        s.feed("ff0300036872000e000302".hexBytes())
+        assertTrue(s.takeOutbox().isEmpty())
+        receive(fetch, rx(4))
+        assertNull(s.bandEq)
+        receive(send(5), rx(5))
+        receive(send(6), reply(12, byteArrayOf(-1)))
+        assertEquals("failed", info("eq_status"))
+        assertTrue(s.takeOutbox().isEmpty())
+    }
+
+    @Test
+    fun aSuccessfulAckWithAnUnchangedCurveFailsClosed() {
+        start()
+        receive(send(5, s.change(enable)!!), rx(5))
+        receive(send(6), rx(6))
+        val save = s.takeOutbox().single()
+        s.bytes(save)
+        receive(save, rx(7))
+        receive(send(8), reply(14, original))
+        assertNull(s.bandEq)
+        assertEquals("failed", info("eq_status"))
+        assertTrue(s.takeOutbox().isEmpty())
+    }
+
+    @Test
+    fun rejectUnknownLayoutsAndKeepUntouchedFieldsByteForByte() {
+        assertNull(DenonProEq.parse(original.dropLast(1).toByteArray()))
+        for (offset in listOf(0, 2, 4, 6, 10, 16, 22, 23, 26, 30, 31)) {
+            assertNull(DenonProEq.parse(original.copyOf().apply { this[offset] = 0x7f }), "offset $offset")
+        }
+        val fine = original.copyOf().apply { this[32] = 5 } // unrounded gain on the first band
+        val eq = DenonProEq.parse(fine)!!
+        val expected = fine.copyOf().apply { this[8] = 0 }
+        assertArrayEquals(expected, eq.psKey(eq.initial.copy(enabled = true)))
     }
 }

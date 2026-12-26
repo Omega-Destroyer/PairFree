@@ -1,11 +1,13 @@
 package io.github.omegadestroyer.pairfree.protocol.denon
 
+import io.github.omegadestroyer.pairfree.protocol.BandEq
 import io.github.omegadestroyer.pairfree.protocol.Command
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
 import io.github.omegadestroyer.pairfree.protocol.Fed
 import io.github.omegadestroyer.pairfree.protocol.Pacing
 import io.github.omegadestroyer.pairfree.protocol.SessionTalk
 import io.github.omegadestroyer.pairfree.protocol.Setting
+import io.github.omegadestroyer.pairfree.protocol.SettingChange
 import io.github.omegadestroyer.pairfree.protocol.SettingGroup
 import io.github.omegadestroyer.pairfree.protocol.SettingTab
 import io.github.omegadestroyer.pairfree.protocol.Value
@@ -16,11 +18,14 @@ import io.github.omegadestroyer.pairfree.protocol.u16
 /**
  * PerL and PerL Pro. The same SPP stream carries two distinct conventions: Nura's information
  * replies have the high bit and a status, Qualcomm's feature replies have a type and no status.
- * Only named reads can leave this session. See docs/denon/PROTOCOL.md.
+ * PerL Pro adds an optional keyed session on this same stream. See docs/denon/PROTOCOL.md.
  */
-public class DenonSession : SessionTalk<String>() {
+public class DenonSession internal constructor(private val newNonce: () -> ByteArray) : SessionTalk<String>() {
+    public constructor() : this({ DenonPerlSession.freshNonce() })
+
     private val reader = Gaia3Parser(setOf(DenonWire.NURA, DenonWire.QCC), acceptV1 = true)
     private var product: DenonModel? = null
+    private var perl: DenonPerlSession? = null
     private var current = EarbudState()
     private var connection = emptyList<SettingGroup>()
     private val outbox = linkedSetOf<String>()
@@ -33,10 +38,20 @@ public class DenonSession : SessionTalk<String>() {
         private set
 
     override val state: EarbudState get() = current
-    override val groups: List<SettingGroup> get() = connection
+    override val groups: List<SettingGroup> get() = connection + listOfNotNull(perl?.group)
+    public val bandEq: BandEq? get() = perl?.eq
+    override val eq: Any? get() = bandEq?.let { it to it.eqReport }
+    public fun eqMessages(frames: List<ByteArray>): List<String>? = perl?.eqMessages(frames)
+    override fun change(change: SettingChange): List<String>? = perl?.change(change)
+    override fun unanswered(sent: String): Boolean = perl?.unanswered(sent) == true
+    public fun end() {
+        perl?.clear()
+        perl = null
+    }
+
     override val pacing: Pacing = Pacing(replyMs = 10_000L)
     override fun start(): List<String> = listOf(DenonCommands.DEVICE_INFO)
-    override fun takeOutbox(): List<String> = outbox.toList().also { outbox.clear() }
+    override fun takeOutbox(): List<String> = outbox.toList().also { outbox.clear() } + perl?.takeOutbox().orEmpty()
     override fun poll(): List<String> = buildList {
         if (connection.isNotEmpty()) add(DenonCommands.EXTENDED_INFO)
         if (components.isNotEmpty()) add(DenonCommands.BATTERY_LEVELS)
@@ -48,7 +63,7 @@ public class DenonSession : SessionTalk<String>() {
         DenonCommands.NEXT_FEATURES -> more
         DenonCommands.BATTERY_COMPONENTS -> DenonWire.FEATURE_BATTERY in features
         DenonCommands.BATTERY_LEVELS -> components.isNotEmpty()
-        else -> false
+        else -> perl?.allowed(message) == true
     }
 
     override fun describe(message: String): String = message
@@ -56,11 +71,18 @@ public class DenonSession : SessionTalk<String>() {
 
     override fun bytes(message: String): ByteArray {
         require(allowed(message))
+        val packet = perl?.takeIf { it.allowed(message) }?.packet(message)
+        if (packet != null) return frame(packet.vendor, packet.word, packet.payload)
         val cmd = denonCommand(message)
         val info = message == DenonCommands.DEVICE_INFO || message == DenonCommands.EXTENDED_INFO
         val vendor = if (info) DenonWire.NURA else DenonWire.QCC
         val word = if (info) cmd.get else (cmd.feature shl 9) or cmd.get
         val body = if (message == DenonCommands.BATTERY_LEVELS) components else byteArrayOf()
+        return frame(vendor, word, body)
+    }
+
+    private fun frame(vendor: Int, word: Int, body: ByteArray): ByteArray {
+        val info = vendor == DenonWire.NURA
         val version = if (info) DenonWire.INFO_VERSION else DenonWire.QCC_VERSION
         // NuraBluetoothPlugin.command.raw uses a two-byte length on the Pro, even for an empty body.
         val extended = !info && product?.chip == "NuraPro"
@@ -74,6 +96,7 @@ public class DenonSession : SessionTalk<String>() {
         received += bytes.size
         val before = state
         val rows = groups
+        val beforeEq = eq
         val answers = mutableListOf<String>()
         for (packet in reader.feed(bytes)) {
             val answer = when (packet.vendor) {
@@ -83,22 +106,25 @@ public class DenonSession : SessionTalk<String>() {
             }
             if (answer != null) answers += answer
         }
-        return Fed(before != state || rows != groups, answers)
+        return Fed(before != state || rows != groups || beforeEq != eq, answers)
     }
 
     private fun nura(word: Int, p: ByteArray): String? {
-        if (p.isEmpty()) return null
         if (word == denonCommand(DenonCommands.HEADSET_INDICATION).get) {
-            if (product != null && p.size == 3 && p[0].toInt() == 0 && p[1].toInt() == DenonWire.PEER_STATUS) {
-                outbox += DenonCommands.EXTENDED_INFO
+            if (product != null && p.size == 3 && p[0].toInt() == 0) {
+                when (p[1].toInt()) {
+                    DenonWire.PEER_STATUS -> outbox += DenonCommands.EXTENDED_INFO
+                    DenonWire.MODE_CHANGED, DenonWire.PROFILE_CHANGED -> perl?.profileChanged()
+                }
             }
             return null
         }
         val id = when (word) {
             DenonWire.ACK or denonCommand(DenonCommands.DEVICE_INFO).get -> DenonCommands.DEVICE_INFO
             DenonWire.ACK or denonCommand(DenonCommands.EXTENDED_INFO).get -> DenonCommands.EXTENDED_INFO
-            else -> return null
+            else -> return perl?.reply(word, p)
         }
+        if (p.isEmpty()) return null
         if (p[0].toInt() != 0) return id
         val basic = id == DenonCommands.DEVICE_INFO
         if (p.size != (if (basic) 9 else 21)) return null
@@ -109,6 +135,7 @@ public class DenonSession : SessionTalk<String>() {
         if (basic) {
             if (product == null) {
                 product = model
+                if (model.chip == "NuraPro" && firmware >= DenonWire.PRO_EQ_SINCE) perl = DenonPerlSession(newNonce)
                 // The shared artwork lookup uses firmware.code when the Bluetooth name includes a pairing number.
                 val version = Value.Text("${model.name}_$firmware")
                 current = current.copy(modelName = model.name, values = mapOf(Command.FIRMWARE_VERSION to version))

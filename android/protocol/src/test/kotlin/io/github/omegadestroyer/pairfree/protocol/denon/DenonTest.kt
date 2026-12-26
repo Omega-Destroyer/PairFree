@@ -41,7 +41,7 @@ class DenonTest {
         assertEquals(75, s.state.batteryLeft)
         assertEquals(70, s.state.batteryRight)
         assertNull(s.state.batteryCase)
-        assertEquals(listOf("right", "connected", "-76"), s.groups.single().settings.map { (it as Setting.Information).value })
+        assertEquals(listOf("right", "connected", "-76"), s.groups.single { it.key == "denon_connection" }.settings.map { (it as Setting.Information).value })
         assertEquals(listOf("extended_info", "battery_levels"), s.poll())
         assertNull(s.set(Command.ANC_MODE, 1))
         assertFalse(s.allowed("headset_indication"))
@@ -105,7 +105,7 @@ class DenonTest {
             this[lastIndex] = 0
         }
         s.feed(byteArrayOf(0, 1, 2) + reply(0) + leftAlone)
-        assertEquals(listOf("left", "disconnected"), s.groups.single().settings.map { (it as Setting.Information).value })
+        assertEquals(listOf("left", "disconnected"), s.groups.single { it.key == "denon_connection" }.settings.map { (it as Setting.Information).value })
         s.takeOutbox()
         val event = s.feed("ff0300036872000e000a03".hexBytes())
         assertTrue(event.answers.isEmpty())

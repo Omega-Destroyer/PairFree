@@ -56,8 +56,11 @@ internal object DenonPerlGcm {
     }
 
     fun open(key: ByteArray, j0: ByteArray, aad: ByteArray, ciphertext: ByteArray, tag: ByteArray): ByteArray? {
+        if (tag.size != 16) return null
         val expect = finish(key, j0, aad, ciphertext)
-        if (!expect.contentEquals(tag)) return null
+        var difference = 0
+        for (i in expect.indices) difference = difference or (expect[i].toInt() xor tag[i].toInt())
+        if (difference != 0) return null
         return ctr(key, incr(j0), ciphertext)
     }
 

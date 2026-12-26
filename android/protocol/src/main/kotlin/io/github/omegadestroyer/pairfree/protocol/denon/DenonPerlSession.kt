@@ -1,195 +1,292 @@
 package io.github.omegadestroyer.pairfree.protocol.denon
 
-import io.github.omegadestroyer.pairfree.protocol.Command
-import io.github.omegadestroyer.pairfree.protocol.EarbudState
-import io.github.omegadestroyer.pairfree.protocol.Fed
-import io.github.omegadestroyer.pairfree.protocol.Pacing
-import io.github.omegadestroyer.pairfree.protocol.SessionTalk
+import io.github.omegadestroyer.pairfree.protocol.Setting
 import io.github.omegadestroyer.pairfree.protocol.SettingChange
 import io.github.omegadestroyer.pairfree.protocol.SettingGroup
-import io.github.omegadestroyer.pairfree.protocol.Value
+import io.github.omegadestroyer.pairfree.protocol.SettingTab
 import io.github.omegadestroyer.pairfree.protocol.sennheiser.Gaia3Packet
-import io.github.omegadestroyer.pairfree.protocol.sennheiser.Gaia3Parser
-import kotlin.random.Random
+import kotlin.io.encoding.Base64
+import kotlin.uuid.Uuid
 
-/**
- * The PerL and PerL Pro settings session: the same GAIA stream, first the unencrypted
- * handshake with the per-device key the owner recovered, then AES-GCM encrypted commands.
- * See docs/denon/PERL.md. Nothing leaves unless this session built it.
- */
-public class DenonPerlSession(private val key: ByteArray, private val pro: Boolean) : SessionTalk<Gaia3Packet>() {
-    private companion object {
-        const val CMD_DEVICE_INFO = 0x0001
-        const val CMD_CRYPTO_CHALLENGE = 0x0002
-        const val CMD_CRYPTO_VALIDATE = 0x0003
-        const val CMD_ENCRYPTED_COMMAND = 0x0006
-        const val CMD_ENCRYPTED_RESPONSE = 0x000A
-        const val CMD_GET_CURRENT_PROFILE = 0x0041
-        const val CMD_GET_ANC_STATE = 0x0049
-        const val CMD_GET_ANC_LEVEL = 0x004A
-        const val CMD_GET_BATTERY = 0x007F
-        val KYLING = "Kyle is awesome!".encodeToByteArray()
+/** Optional authenticated part of [DenonSession]. One request at a time: encrypted replies carry no inner command ID. */
+internal class DenonPerlSession(private val newNonce: () -> ByteArray) {
+    private enum class Step { CHALLENGE, VALIDATE, MODE, PROFILE, READ, SAVE }
+    private enum class Status { LOCKED, INVALID, CHECKING, REJECTED, LOADING, READY, SAVING, FAILED, TIMEOUT }
+
+    private class Request(val step: Step, val id: String) {
+        var sent = false
+        val command = when (step) {
+            Step.CHALLENGE -> DenonCommands.CHALLENGE
+            Step.VALIDATE -> DenonCommands.VALIDATE
+            else -> DenonCommands.ENCRYPTED
+        }
+        fun matches(word: Int): Boolean {
+            val reply = if (command == DenonCommands.ENCRYPTED) DenonCommands.ENCRYPTED_REPLY else command
+            val ack = DenonWire.ACK or denonCommand(reply).get
+            // Firmware 450215 sets bit 13 on the authenticated save acknowledgement.
+            return sent && (word == ack || (step == Step.SAVE && word == (ack or DenonWire.SAVE_ACK_FLAG)))
+        }
     }
 
-    private val reader = Gaia3Parser(setOf(DenonWire.NURA), acceptV1 = true)
-    private var current = EarbudState()
-    private val outbox = linkedSetOf<Gaia3Packet>()
-    private val readBacks = linkedSetOf<Gaia3Packet>()
-    private var nonce = ByteArray(12)
+    private var status = Status.LOCKED
+    private var key = byteArrayOf()
+    private var nonce = byteArrayOf()
+    private var challenge = byteArrayOf()
     private var encCtr = 2L
     private var decCtr = 2L
-    private var handshaken = false
-    private var challenge: ByteArray? = null
-    private var pending: Int? = null
+    private var sequence = 0L
+    private var request: Request? = null
+    private var outbox: String? = null
+    private var refresh = false
+    private var slot = -1
+    private var desired: DenonProEq.Curve? = null
+    private var writing: DenonProEq.Curve? = null
+    var eq: DenonProEq? = null
+        private set
 
-    override val state: EarbudState get() = current
-    override val groups: List<SettingGroup> get() = emptyList()
-    override val pacing: Pacing = Pacing(replyMs = 10_000L)
+    val group: SettingGroup
+        get() = SettingGroup("denon_pro_eq", SettingTab.SOUND, buildList {
+            add(Setting.Information("denon_eq_status", status.name.lowercase()))
+            if (key.isEmpty()) {
+                add(Setting.Text("denon_key", "", 64, secret = true))
+            } else {
+                desired?.let { curve ->
+                    add(Setting.Information("denon_eq_profile", if (slot == DenonWire.PRO_EQ_GENERIC) "neutral" else "profile_${slot + 1}"))
+                    add(Setting.Toggle("denon_eq", curve.enabled))
+                }
+                add(Setting.Action("denon_key_remove"))
+            }
+        }, eqSetup = true)
 
-    override fun start(): List<Gaia3Packet> = listOf(command(CMD_DEVICE_INFO))
-
-    override fun takeOutbox(): List<Gaia3Packet> = outbox.toList().also { outbox.clear() }
-    override fun takeReadBacks(): List<Gaia3Packet> = readBacks.toList().also { readBacks.clear() }
-
-    override fun allowed(message: Gaia3Packet): Boolean =
-        message.vendor == DenonWire.NURA && known(message.word and 0x7FFF)
-
-    private fun known(word: Int): Boolean = word == CMD_DEVICE_INFO || word == CMD_CRYPTO_CHALLENGE || word == CMD_CRYPTO_VALIDATE ||
-        (handshaken && word == CMD_ENCRYPTED_COMMAND) ||
-        (handshaken && word in listOf(CMD_GET_CURRENT_PROFILE, CMD_GET_ANC_STATE, CMD_GET_ANC_LEVEL, CMD_GET_BATTERY))
-
-    override fun bytes(message: Gaia3Packet): ByteArray {
-        require(allowed(message))
-        val payload = message.payload
-        val extended = payload.size > 255
-        val head = if (extended) byteArrayOf(DenonWire.SOF.toByte(), 1, 2, (payload.size shr 8).toByte(), payload.size.toByte()) else
-            byteArrayOf(DenonWire.SOF.toByte(), 1, 0, payload.size.toByte())
-        return head + byteArrayOf((DenonWire.NURA shr 8).toByte(), DenonWire.NURA.toByte(), (message.word shr 8).toByte(), message.word.toByte()) + payload
+    fun change(change: SettingChange): List<String>? = when {
+        change is SettingChange.Choice && change.key == "denon_key" && key.isEmpty() -> {
+            val input = parseKey(change.option.trim())
+            if (input == null) {
+                status = Status.INVALID
+            } else {
+                key = input
+                status = Status.CHECKING
+                schedule(Step.CHALLENGE)
+            }
+            takeOutbox()
+        }
+        change is SettingChange.Press && change.key == "denon_key_remove" && key.isNotEmpty() -> {
+            clear()
+            emptyList()
+        }
+        change is SettingChange.Toggle && change.key == "denon_eq" -> desired?.let { edit(it.copy(enabled = change.on)) }
+        else -> null
     }
 
-    override fun describe(message: Gaia3Packet): String = "GAIA ${message.word.toString(16)} ${message.payload.size}b"
-
-    override fun answers(sent: Gaia3Packet, got: Any): Boolean {
-        val reply = got as? Gaia3Packet ?: return false
-        if (reply.vendor != DenonWire.NURA) return false
-        if (reply.word and 0x7FFF != sent.word) return false
-        return reply.word and DenonWire.ACK != 0
+    fun eqMessages(frames: List<ByteArray>): List<String>? {
+        val gains = eq?.takeGains(frames) ?: return null
+        return edit((desired ?: return null).copy(gains = gains))
     }
 
-    override fun feed(bytes: ByteArray): Fed {
-        val before = current
-        val answers = mutableListOf<Gaia3Packet>()
-        val now = mutableListOf<ByteArray>()
-        for (packet in reader.feed(bytes)) {
-            if (packet.vendor != DenonWire.NURA) continue
-            val word = packet.word and 0x7FFF
-            if (packet.word and DenonWire.ACK == 0) continue
-            val payload = packet.payload
-            when (word) {
-                CMD_DEVICE_INFO -> if (payload.isNotEmpty() && payload[0].toInt() == 0) answers += packet
-                CMD_CRYPTO_CHALLENGE -> {
-                    if (payload.size < 17 || payload[0].toInt() != 0) continue
-                    challenge = payload.copyOfRange(1, 17)
-                    answers += packet
-                    now += handshakeStep2()
-                }
-                CMD_CRYPTO_VALIDATE -> {
-                    if (payload.size < 17 || payload[0].toInt() != 0) continue
-                    answers += packet
-                    val dev = payload.copyOfRange(1, 17)
-                    val j0 = nonce + byteArrayOf(0x80.toByte(), 0, 0, 1)
-                    if (DenonPerlGcm.open(key, j0, KYLING, ByteArray(0), dev) == null) continue
-                    handshaken = true
-                    encCtr = 2
-                    decCtr = 2
-                    startup()
-                }
-                CMD_ENCRYPTED_RESPONSE -> {
-                    if (!handshaken || payload.isEmpty() || payload[0].toInt() != 0) continue
-                    val body = payload.copyOfRange(1, payload.size)
-                    val raw = decrypt(body) ?: continue
-                    answers += packet
-                    handleEncrypted(raw)
-                }
+    private fun edit(curve: DenonProEq.Curve): List<String> {
+        desired = curve
+        // Coalesce drags and switch changes even while an earlier save is being checked.
+        val pending = request
+        if (pending == null && curve != eq?.confirmed) {
+            status = Status.SAVING
+            schedule(Step.MODE)
+        } else if (pending?.step == Step.SAVE && !pending.sent && curve == eq?.confirmed) {
+            request = null
+            outbox = null
+            status = Status.READY
+        }
+        return takeOutbox()
+    }
+
+    private fun schedule(step: Step) {
+        val id = "pro_eq:${++sequence}"
+        request = Request(step, id)
+        outbox = id
+    }
+
+    fun takeOutbox(): List<String> = listOfNotNull(outbox).also { outbox = null }
+    fun allowed(id: String): Boolean = request?.let { it.id == id && !it.sent } == true
+
+    /** Called only at transmission. Dropping or replacing a queued edit must never consume a counter. */
+    fun packet(id: String): Gaia3Packet {
+        require(allowed(id))
+        val active = checkNotNull(request)
+        active.sent = true
+        val payload = when (active.step) {
+            Step.CHALLENGE -> byteArrayOf()
+            Step.VALIDATE -> {
+                val (_, tag) = DenonPerlGcm.seal(key, j0(1, false), challenge, byteArrayOf())
+                nonce + tag
+            }
+            Step.MODE -> seal(denonCommand(DenonCommands.PERSONALISED).get)
+            Step.PROFILE -> seal(denonCommand(DenonCommands.CURRENT_PROFILE).get)
+            Step.READ -> seal(proEq.get, byteArrayOf(slot.toByte()))
+            Step.SAVE -> {
+                val curve = checkNotNull(desired)
+                writing = curve
+                seal(checkNotNull(proEq.set), byteArrayOf(slot.toByte()) + checkNotNull(eq).psKey(curve))
             }
         }
-        return Fed(before != current, answers, now)
+        return Gaia3Packet(DenonWire.NURA, denonCommand(active.command).get, payload)
     }
 
-    private fun command(word: Int, payload: ByteArray = ByteArray(0)) = Gaia3Packet(DenonWire.NURA, word, payload)
+    fun unanswered(id: String): Boolean {
+        if (request?.id != id || request?.sent != true) return false
+        clear(Status.TIMEOUT)
+        return true
+    }
 
-    private fun handshakeStep2(): ByteArray {
-        nonce = ByteArray(12) { Random.nextInt(256).toByte() }
-        val challenge = challenge ?: return ByteArray(0)
-        val j0 = nonce + byteArrayOf(0, 0, 0, 1)
-        val (_, tag) = DenonPerlGcm.seal(key, j0, challenge, ByteArray(0))
-        val validate = command(CMD_CRYPTO_VALIDATE, nonce + tag)
-        return bytes(validate)
+    fun reply(word: Int, payload: ByteArray): String? {
+        val active = request?.takeIf { it.matches(word) } ?: return null
+        request = null
+        val ok = payload.firstOrNull() == 0.toByte() && when (active.step) {
+            Step.CHALLENGE -> {
+                if (payload.size == 17) {
+                    challenge = payload.copyOfRange(1, 17)
+                    nonce = newNonce()
+                    schedule(Step.VALIDATE)
+                }
+                payload.size == 17
+            }
+            Step.VALIDATE -> {
+                val valid = payload.size == 17 && DenonPerlGcm.open(
+                    key, j0(1, true), DEVICE_PROOF, byteArrayOf(), payload.copyOfRange(1, 17),
+                ) != null
+                if (valid) {
+                    status = Status.LOADING
+                    schedule(Step.MODE)
+                }
+                valid
+            }
+            else -> encryptedReply(active.step, payload)
+        }
+        if (!ok) clear(if (status == Status.CHECKING) Status.REJECTED else Status.FAILED)
+        return active.id
+    }
+
+    private fun encryptedReply(step: Step, payload: ByteArray): Boolean {
+        if (payload.size !in 18..(18 + DenonProEq.SIZE)) return false
+        val plain = DenonPerlGcm.open(
+            key, j0(decCtr, true), byteArrayOf(), payload.copyOfRange(17, payload.size), payload.copyOfRange(1, 17),
+        ) ?: return false
+        decCtr += 1 + plain.size / 16
+        if (plain[0].toInt() != 0 || decCtr >= COUNTER_LIMIT || encCtr >= COUNTER_LIMIT) return false
+        if (refresh) {
+            refresh = false
+            schedule(Step.MODE)
+            return true
+        }
+        val data = plain.copyOfRange(1, plain.size)
+        when (step) {
+            Step.MODE -> when (data.singleOrNull()?.toInt()) {
+                0 -> schedule(Step.PROFILE)
+                1 -> select(DenonWire.PRO_EQ_GENERIC)
+                else -> return false
+            }
+            Step.PROFILE -> {
+                val profile = data.singleOrNull()?.toInt() ?: return false
+                if (profile !in 0 until DenonWire.PRO_EQ_GENERIC) return false
+                select(profile)
+            }
+            Step.READ -> {
+                val previous = eq
+                if (previous == null) {
+                    val read = DenonProEq.parse(data) ?: return false
+                    eq = read
+                    desired = read.initial
+                } else {
+                    // Check the complete PS key, including the filter definitions we left untouched.
+                    val written = writing ?: return false
+                    if (!data.contentEquals(previous.psKey(written))) return false
+                    previous.confirmed = written
+                    writing = null
+                }
+                if (desired == eq?.confirmed) status = Status.READY else schedule(Step.MODE)
+            }
+            Step.SAVE -> {
+                if (data.isNotEmpty()) return false
+                schedule(Step.READ)
+            }
+            else -> return false
+        }
+        return true
+    }
+
+    /** Recheck the active slot before saving. A change of profile cancels edits to the old one. */
+    private fun select(profile: Int) {
+        if (slot != profile) {
+            forgetCurve()
+            slot = profile
+        }
+        when {
+            eq == null -> schedule(Step.READ)
+            desired != eq?.confirmed -> schedule(Step.SAVE)
+            else -> status = Status.READY
+        }
+    }
+
+    fun profileChanged() {
+        if (status != Status.LOADING && status != Status.READY && status != Status.SAVING) return
+        forgetCurve()
+        // Authenticate an outstanding reply to stay in step, then discard its old profile data.
+        if (request?.sent == true) refresh = true else schedule(Step.MODE)
+    }
+
+    private fun forgetCurve() {
+        status = Status.LOADING
+        slot = -1
+        eq = null
+        writing = null
+        desired = null
+    }
+
+    fun clear() = clear(Status.LOCKED)
+
+    private fun clear(reason: Status) {
+        forgetCurve()
+        key.fill(0)
+        key = byteArrayOf()
+        nonce = byteArrayOf()
+        challenge = byteArrayOf()
+        encCtr = 2L
+        decCtr = 2L
+        outbox = null
+        request = null
+        refresh = false
+        status = reason
     }
 
     private fun j0(counter: Long, deviceToApp: Boolean): ByteArray {
-        val c = (counter and 0x7FFFFFFF) or if (deviceToApp) 0x80000000L else 0L
+        val c = counter or if (deviceToApp) 0x80000000L else 0L
         return nonce + byteArrayOf((c shr 24).toByte(), (c shr 16).toByte(), (c shr 8).toByte(), c.toByte())
     }
 
-    private fun advance(counter: Long, plainLen: Int): Long = counter + 1 + plainLen / 16
-
-    private fun seal(plain: ByteArray): ByteArray {
-        val j = j0(encCtr, false)
-        val (ct, tag) = DenonPerlGcm.seal(key, j, ByteArray(0), plain)
-        encCtr = advance(encCtr, plain.size)
+    private fun seal(opcode: Int, params: ByteArray = byteArrayOf()): ByteArray {
+        val plain = byteArrayOf((opcode shr 8).toByte(), opcode.toByte()) + params
+        val (ct, tag) = DenonPerlGcm.seal(key, j0(encCtr, false), byteArrayOf(), plain)
+        encCtr += 1 + plain.size / 16
         return tag + ct
     }
 
-    private fun decrypt(body: ByteArray): ByteArray? {
-        if (body.size < 16) return null
-        val tag = body.copyOfRange(0, 16)
-        val ct = body.copyOfRange(16, body.size)
-        val j = j0(decCtr, true)
-        val pt = DenonPerlGcm.open(key, j, ByteArray(0), ct, tag) ?: return null
-        decCtr = advance(decCtr, pt.size)
-        return pt
-    }
+    companion object {
+        private val proEq = denonCommand(DenonCommands.PRO_EQ)
+        private val DEVICE_PROOF = "Kyle is awesome!".encodeToByteArray()
+        private const val COUNTER_LIMIT = 0x7fffff00L
 
-    private fun enc(opcode: Int, params: ByteArray = ByteArray(0)) {
-        val plain = byteArrayOf((opcode shr 8).toByte(), opcode.toByte()) + params
-        outbox += command(CMD_ENCRYPTED_COMMAND, seal(plain))
-        pending = opcode
-    }
+        /** Uuid.random uses the system secure random source on JVM and Native. Omit the version and variant bytes. */
+        fun freshNonce(): ByteArray {
+            val bytes = Uuid.random().toByteArray()
+            return bytes.copyOfRange(0, 6) + bytes.copyOfRange(9, 15)
+        }
 
-    private fun handleEncrypted(raw: ByteArray) {
-        val pt = if (raw.size > 1) raw.copyOfRange(1, raw.size) else ByteArray(0)
-        val opcode = pending ?: return
-        pending = null
-        when (opcode) {
-            CMD_GET_CURRENT_PROFILE -> Unit
-            CMD_GET_ANC_STATE -> {
-                if (pt.size < 2) return
-                put(Command.ANC_MODE, when {
-                    pt[0].toInt() != 0 -> 1
-                    pt[1].toInt() != 0 -> 2
-                    else -> 0
-                })
+        private fun parseKey(text: String): ByteArray? = try {
+            when (text.length) {
+                32 -> text.hexToByteArray()
+                24 -> Base64.decode(text).takeIf { it.size == 16 && Base64.encode(it) == text }
+                else -> null
             }
-            CMD_GET_ANC_LEVEL -> if (pt.isNotEmpty()) put(Command.ANC_LEVEL, pt[0].toInt() and 0xFF)
-            CMD_GET_BATTERY -> if (pt.size > 3) {
-                val percent = pt[3].toInt() and 0xFF
-                if (percent <= 100) put(Command.BATTERY_LEFT, percent)
-            }
+        } catch (_: IllegalArgumentException) {
+            null
         }
     }
-
-    private fun put(command: Command, value: Int) {
-        current = current.copy(values = current.values + (command to Value.Number(value)))
-    }
-
-    private fun startup() {
-        enc(CMD_GET_CURRENT_PROFILE)
-        enc(CMD_GET_ANC_STATE, byteArrayOf(0))
-        enc(CMD_GET_ANC_LEVEL)
-        enc(CMD_GET_BATTERY)
-    }
-
-    override fun set(command: Command, value: Int): List<Gaia3Packet>? = null
-    override fun change(change: SettingChange): List<Gaia3Packet>? = null
 }

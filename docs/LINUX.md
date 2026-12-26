@@ -21,13 +21,13 @@ so nothing is a surprise.
 
 Download `PairFree-<version>-linux-x86_64.tar.gz` from the [releases page](https://github.com/Omega-Destroyer/PairFree/releases/latest), unpack it and run
 `./PairFree` in the folder. `./install.sh` checks the libraries the program needs and offers to install the missing ones with the distribution's own
-package manager (`apt-get` on Debian and Ubuntu, `dnf` or `yum` on Fedora and RHEL, `pacman` on Arch; any other distribution is told what is missing
+package manager (`apt-get` on Debian and Ubuntu, `dnf` or `yum` on Fedora and RHEL, `zypper` on openSUSE, `pacman` on Arch; any other distribution is told what is missing
 and left to install it itself), then copies PairFree to `~/.local` with an icon and a menu entry (no root needed). `./install.sh --check` only reports,
 `--system` installs into `/usr/local` instead (it uses `sudo` for the files only when the folders are not yours to write), `--uninstall` removes it again
 (the installer leaves a copy of itself as `pairfree-uninstall` beside the program, so `~/.local/bin/pairfree-uninstall --uninstall` works whatever the prefix).
 
 **The package step runs `sudo`.** When libraries are missing, the installer names the packages and asks first; if you say yes (or pass `--yes`) it runs
-`sudo apt-get install -y ...` (Debian, Ubuntu), `sudo dnf install -y ...` (or `yum`) or `sudo pacman -S --noconfirm --needed ...`, as root. Say no, or
+`sudo apt-get install -y ...` (Debian, Ubuntu), `sudo dnf install -y ...` (or `yum`), `sudo zypper --non-interactive install ...` or `sudo pacman -S --noconfirm --needed ...`, as root. Say no, or
 use `--no-deps`, and no package is touched; the command is printed so you can run it yourself.
 
 **The AppImage needs nothing installed.** `PairFree-<version>-linux-x86_64.AppImage` from the [releases page](https://github.com/Omega-Destroyer/PairFree/releases/latest)
@@ -53,7 +53,7 @@ curl -fsSL https://raw.githubusercontent.com/Omega-Destroyer/PairFree/v0.40.0/to
 
 The address names a release's tag, not `main`: the installer you run is the one that release was made with (change the version in it to install another
 release). With no `PairFree` beside it, it downloads that release's `PairFree-<version>-linux-x86_64.tar.gz` and its `.sig` from the GitHub release files
-(it needs `curl` or `wget`, `tar` and `openssl`; `openssl` is needed only for this download, almost every desktop has it, and when it is missing the installer offers to install its package with apt-get, dnf, yum or pacman, after your yes or with `--yes`, and otherwise prints the command and stops: the check is never skipped), **checks the signature against PairFree's release key before it unpacks or installs anything**, and
+(it needs `curl` or `wget`, `tar` and `openssl`; `openssl` is needed only for this download, almost every desktop has it, and when it is missing the installer offers to install its package with apt-get, dnf, yum, zypper or pacman, after your yes or with `--yes`, and otherwise prints the command and stops: the check is never skipped), **checks the signature against PairFree's release key before it unpacks or installs anything**, and
 refuses, with a message, when the signature is missing, is not 64 bytes or does not match. It is the same key and the same signature file as the Windows
 program's update check (ECDSA with P-256 and SHA-256, 64 bytes, r then s), so every release now publishes the tarball's signature too, next to the EXE's
 `PairFree.exe.sig`. Then it does the same checks and the same installation. Options go after `sh -s --`, so `... | sh -s -- --check` reports on an unpacked release only

@@ -497,6 +497,17 @@ BRANDS = [
         ],
         notes="Edifier support is read from the Edifier Connect app. It has not been tried with PairFree on any product yet.",
     ),
+    dict(
+        slug="vivo", page="vivo", name="Vivo", app="vivo TWS",
+        title="Open-source vivo TWS alternative",
+        lead="PairFree is a free, open-source Android and Windows app that controls Vivo earbuds and headphones without the vivo TWS app: no account, no internet access.",
+        does=[
+            "Noise control mode (off, cancelling, transparency, adaptive) and its cancelling depth, and single-earbud noise cancelling, where the model has them.",
+            "Hearing protection, low latency gaming mode, wear detection, drop alert, automatic left/right detection, adaptive volume and wind noise reduction.",
+            "Conversation awareness, speech detection, quick voice assistant wake and spatial audio, where the model has them.",
+        ],
+        notes="Vivo support is read from the vivo TWS app. It has not been tried with PairFree on any product yet.",
+    ),
 ]
 
 QUESTIONS = [

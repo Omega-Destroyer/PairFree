@@ -175,7 +175,8 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [Philips](docs/devices/philips.md) | 93 | — |
 | [UGREEN](docs/devices/ugreen.md) | 14 | — |
 | [Edifier](docs/devices/edifier.md) | 231 | — |
-| **Total: 41 brands** | **2150** | **67 tried** |
+| [Vivo](docs/devices/vivo.md) | 21 | — |
+| **Total: 42 brands** | **2171** | **67 tried** |
 <!-- devices-summary:end -->
 
 ## Help add your model
@@ -256,6 +257,7 @@ Each brand also has a page on the [web site](https://omega-destroyer.github.io/P
 - [Open-source Philips Headphones alternative](https://omega-destroyer.github.io/PairFree/open-source-philips-app/)
 - [Open-source UGREEN alternative](https://omega-destroyer.github.io/PairFree/open-source-ugreen-app/)
 - [Open-source Edifier Connect alternative](https://omega-destroyer.github.io/PairFree/open-source-edifier-app/)
+- [Open-source vivo TWS alternative](https://omega-destroyer.github.io/PairFree/open-source-vivo-app/)
 <!-- site-links:end -->
 
 ## Is this allowed?

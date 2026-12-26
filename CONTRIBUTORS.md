@@ -188,3 +188,4 @@ Open-source projects whose code or facts PairFree uses are credited where they a
 | @buddy4944, pull request #300, the research |
 | Lenovo's research (no pull request): a PairFree research agent's decompile of Smart Wearable+ 1.2.6 and Smart Wearable 1.2.0, 2026-12-24 |
 | Philips' research (no pull request): a PairFree research agent's decompile of Philips Headphones 1.3.18, 2026-12-25 |
+| Vivo and iQOO's research (no pull request): the owner supplied com.vivo.vivotws 2.2.41.9 directly, decompiled by a PairFree research agent, 2026-12-25 |

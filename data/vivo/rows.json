@@ -1,0 +1,101 @@
+{
+  "brand": "vivo",
+  "class": "Vivo",
+  "prefix": [
+    "vivo_"
+  ],
+  "strings": {
+    "setting_vivo_anc_mode": "Noise Control",
+    "setting_vivo_note_anc_mode": "Off, Noise Cancelling, Transparency or Adaptive, as the earphone_monitor screen of vivo's own app names them.",
+    "setting_vivo_anc": "Noise Cancelling",
+    "setting_vivo_transparency": "Transparency",
+    "setting_vivo_adaptive": "Adaptive",
+    "setting_vivo_anc_level": "Noise Cancelling Depth",
+    "setting_vivo_note_anc_level": "How deep Noise Cancelling goes, while it is on: Mild, Standard, Balanced or Deep.",
+    "setting_vivo_mild": "Mild",
+    "setting_vivo_standard": "Standard",
+    "setting_vivo_balanced": "Balanced",
+    "setting_vivo_deep": "Deep",
+    "setting_vivo_hearing_protection": "Hearing Protection",
+    "setting_vivo_note_hearing_protection": "Lowers the volume automatically after long listening.",
+    "setting_vivo_low_latency_gaming": "Low Latency Gaming Mode",
+    "setting_vivo_note_low_latency_gaming": "Shortens the audio delay for games; may lower the audio quality.",
+    "setting_vivo_wear_monitor": "Wear Detection",
+    "setting_vivo_note_wear_monitor": "Pauses playback when an earbud is taken out, and resumes it when it goes back in.",
+    "setting_vivo_drop_reminder": "Drop Alert",
+    "setting_vivo_note_drop_reminder": "Warns the phone when an earbud is dropped.",
+    "setting_vivo_left_right_auto_adapt": "Automatic Left/Right Detection",
+    "setting_vivo_note_left_right_auto_adapt": "Either earbud works on either side: vivo's app tells which is which on its own.",
+    "setting_vivo_noise_anti_wind": "Wind Noise Reduction",
+    "setting_vivo_note_noise_anti_wind": "Weakens Noise Cancelling and Transparency in windy conditions, so wind does not sound like noise.",
+    "setting_vivo_talkback_recognition": "Conversation Awareness",
+    "setting_vivo_note_talkback_recognition": "Lowers the music and opens Transparency when the wearer speaks.",
+    "setting_vivo_self_speech_recognition": "Speech Detection",
+    "setting_vivo_note_self_speech_recognition": "A second conversation-awareness switch vivo's app keeps apart from Conversation Awareness; its own screen was not found, so PairFree shows it alongside.",
+    "setting_vivo_quick_voice": "Quick Voice Assistant",
+    "setting_vivo_note_quick_voice": "Wakes vivo's Jovi voice assistant from the earbuds without a wake phrase."
+  },
+  "titles": {
+    "vivo_anc_mode": "setting_vivo_anc_mode",
+    "vivo_anc_level": "setting_vivo_anc_level",
+    "vivo_hearing_protection": "setting_vivo_hearing_protection",
+    "vivo_low_latency_gaming": "setting_vivo_low_latency_gaming",
+    "vivo_wear_monitor": "setting_vivo_wear_monitor",
+    "vivo_drop_reminder": "setting_vivo_drop_reminder",
+    "vivo_left_right_auto_adapt": "setting_vivo_left_right_auto_adapt",
+    "vivo_volume_auto_adapt": "setting_adaptive_volume",
+    "vivo_noise_anti_wind": "setting_vivo_noise_anti_wind",
+    "vivo_single_ear_anc": "setting_noise_one_earbud",
+    "vivo_talkback_recognition": "setting_vivo_talkback_recognition",
+    "vivo_self_speech_recognition": "setting_vivo_self_speech_recognition",
+    "vivo_quick_voice": "setting_vivo_quick_voice"
+  },
+  "title_prefixes": {},
+  "notes": {
+    "vivo_anc_mode": "setting_vivo_note_anc_mode",
+    "vivo_anc_level": "setting_vivo_note_anc_level",
+    "vivo_hearing_protection": "setting_vivo_note_hearing_protection",
+    "vivo_low_latency_gaming": "setting_vivo_note_low_latency_gaming",
+    "vivo_wear_monitor": "setting_vivo_note_wear_monitor",
+    "vivo_drop_reminder": "setting_vivo_note_drop_reminder",
+    "vivo_left_right_auto_adapt": "setting_vivo_note_left_right_auto_adapt",
+    "vivo_noise_anti_wind": "setting_vivo_note_noise_anti_wind",
+    "vivo_single_ear_anc": "setting_noise_one_earbud_note",
+    "vivo_talkback_recognition": "setting_vivo_note_talkback_recognition",
+    "vivo_self_speech_recognition": "setting_vivo_note_self_speech_recognition",
+    "vivo_quick_voice": "setting_vivo_note_quick_voice"
+  },
+  "groups": {},
+  "group_notes": {},
+  "options": {
+    "t_vivo_anc_mode": {
+      "off": "action_off",
+      "anc": "setting_vivo_anc",
+      "transparency": "setting_vivo_transparency",
+      "adaptive": "setting_vivo_adaptive"
+    },
+    "t_vivo_anc_level": {
+      "mild": "setting_vivo_mild",
+      "standard": "setting_vivo_standard",
+      "balanced": "setting_vivo_balanced",
+      "deep": "setting_vivo_deep"
+    }
+  },
+  "option_keys": {
+    "vivo_anc_mode": "t_vivo_anc_mode",
+    "vivo_anc_level": "t_vivo_anc_level"
+  },
+  "option_prefixes": {},
+  "action_start": {},
+  "action_stop": {},
+  "levels": {},
+  "links": {},
+  "information_words": [],
+  "behaviours": {},
+  "text_dialogs": {},
+  "confirm": {
+    "choices": {},
+    "actions": {},
+    "harmless": []
+  }
+}

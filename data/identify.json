@@ -96,7 +96,8 @@
     "SHOKZ": ["Shokz"],
     "PHILIPS": ["Philips"],
     "UGREEN": ["UGREEN"],
-    "EDIFIER": ["Edifier"]
+    "EDIFIER": ["Edifier"],
+    "VIVO": ["vivo", "iQOO", "JOVI Buds", "JOVI Headphones"]
   },
   "weak_brands": ["WALKERS"],
   "not_ours": [

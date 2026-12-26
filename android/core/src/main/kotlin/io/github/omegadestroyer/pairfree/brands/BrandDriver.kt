@@ -566,6 +566,7 @@ object Brands {
             PhilipsSpec,
             UgreenSpec,
             EdifierSpec,
+            VivoSpec,
         )
     }
 

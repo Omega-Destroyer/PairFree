@@ -4516,3 +4516,10 @@ val generateEdifierTables = tasks.register<GenerateBrandTables>("generateEdifier
     packageName = "io.github.omegadestroyer.pairfree.protocol.edifier"
     outputDir = layout.buildDirectory.dir("generated/edifier")
 }
+
+val generateVivoTables = tasks.register<GenerateBrandTables>("generateVivoTables") {
+    commandsJson = rootProject.layout.projectDirectory.file("../data/vivo/commands.json")
+    brandClass = "Vivo"
+    packageName = "io.github.omegadestroyer.pairfree.protocol.vivo"
+    outputDir = layout.buildDirectory.dir("generated/vivo")
+}

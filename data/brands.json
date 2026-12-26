@@ -358,5 +358,13 @@
     "page": "docs/devices/edifier.md",
     "slug": "edifier",
     "table": "gen_edifier_table"
+  },
+  "vivo": {
+    "maker": "VIVO",
+    "name": "Vivo",
+    "class": "Vivo",
+    "page": "docs/devices/vivo.md",
+    "slug": "vivo",
+    "table": "gen_vivo_table"
   }
 }

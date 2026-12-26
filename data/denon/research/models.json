@@ -1,0 +1,27 @@
+{
+  "_about": "Denon Headphones 2.3.4. Bluetooth names other than the masked PerL Pro are catalogue names, unconfirmed at pairing. Features include app-only controls; availability is in docs/denon/settings.md.",
+  "models": [
+    {
+      "name":"Denon PerL", "kind":"earbuds", "bluetooth_names":["Denon PerL"], "product_ids":["NuraTrue"],
+      "product_id_source":"Serial in [30000000,50000000), firmware >=250000", "chip":"Qualcomm GAIA with Nura extensions",
+      "features":["firmware","battery","peer","fit test","hearing profiles","Immersion","noise control","touch assignments","auto-pause","voice language"],
+      "evidence":"GetDeviceInfoResponse.getDeviceType, NuraBluetoothManager.handleConnected, NuraTrueDevice, Denon en.json nuratrue", "status":"read"
+    },
+    {
+      "name":"Denon PerL Pro", "kind":"earbuds", "bluetooth_names":["Denon PerL Pro"], "observed_suffix":"space plus three decimal digits",
+      "product_ids":["NuraPro"], "product_id_source":"Serial in [70000000,90000000), firmware >=450000", "chip":"Qualcomm GAIA with Nura extensions",
+      "features":["firmware","battery","peer","fit test","hearing profiles","Immersion","noise control","touch assignments","auto-pause","voice language","spatial audio"],
+      "evidence":"GetDeviceInfoResponse.getDeviceType, NuraBluetoothManager.handleConnected, NuraProDevice, Denon en.json nurapro; direct Windows SPP 450215", "status":"read"
+    },
+    {
+      "name":"Denon AH-C500W", "kind":"earbuds", "bluetooth_names":["Denon AH-C500W"], "product_ids":["C500"], "chip":"Airoha, runtime chip query",
+      "features":["battery","firmware","codec","touch switch","tap assignments","equaliser","Multi-point","Music Takeover from 3.0.6","LE Audio","discoverable mode","name","auto-pause"],
+      "evidence":"C500Device, NuraBluetoothManager.handleConnected and isMusicTakeoverSupported, BluetoothCommunicator.airohaCommonBlock, Denon en.json c500w", "status":"read"
+    },
+    {
+      "name":"Denon AH-C840NCW", "kind":"earbuds", "bluetooth_names":["Denon AH-C840NCW"], "product_ids":["C840"], "chip":"Airoha, runtime chip query",
+      "features":["battery","firmware","codec","noise control","touch switch","tap assignments","equaliser","Multi-point","Music Takeover from 3.0.61","LE Audio","discoverable mode","name","auto-pause"],
+      "evidence":"C840Device, NuraBluetoothManager.handleConnected and isMusicTakeoverSupported, BluetoothCommunicator.setGestureInfo, Denon en.json c840ncw", "status":"read"
+    }
+  ]
+}

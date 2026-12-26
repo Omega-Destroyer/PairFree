@@ -13692,6 +13692,92 @@
       "status": "built",
       "what": "Dual connection (multipoint to a second phone) is wired in VivoSession.kt with a new brand-neutral row type, Setting.DeviceList (protocol/Settings.kt), and its Android and desktop screens (ui/SettingRows.kt, desktop/ui/Rows.kt's deviceList()): a toggle registers or drops this phone (changeDualConnectionEnable sends GAIA 332, a 7-byte write of this phone's own Bluetooth MAC plus a 1-byte enable flag; the MAC itself is read once from the earbuds over GAIA 608, getLocalMacAddress, since vivo's own app cannot read it directly either), and a device-list row (read from GAIA 585, getDualConnectionAllDevices, p149k9.a.handleEarbudResponse's status+count+[mac(6)+cod(3)+connectState(1)+nameLen(1)+name] layout) shows the other registered device with a way to forget it (changeRemoveDualDevice sends GAIA 333, targetMac(6)+localMac(6), p149k9.a's remove_dual_connection_device case). Built: register/unregister this phone, list the other device, forget it. Left out of this pass, as UI/UX chrome beyond the registry item's ask: GAIA 330 (set_devices_state, a full list resync), the unsolicited 587/589 connect-result notifications and the app's 12-second connect-timeout/retry state machine (p149k9/a.java's m(String,String)/handleMessage) — none of them is needed to register, list or forget a device. hq_codec_index (GET=599/SET=343) and volume_adjust (GET=518/SET=262), named alongside this in the earlier pass, were already resolved and built (docs/vivo/PROTOCOL.md section 4) and do not belong to this item.",
       "reported": "vivo/iQOO integration, 2026-12-25; resolved 2026-12-26"
+    },
+    {
+      "id": "denon-perl-information",
+      "brand": "denon",
+      "models": ["PerL", "PerL Pro"],
+      "status": "built",
+      "what": "GAIA over SPP: identify by firmware and device family; show firmware, primary earbud, peer link, signal and available battery levels. PerL Pro 450215 tried on Windows. Masked report and vectors in data/denon/.",
+      "reported": "issue #142; Denon Headphones 2.3.4 and local hardware, 2026-12-26"
+    },
+    {
+      "id": "denon-perl-authenticated-settings",
+      "brand": "denon",
+      "models": ["PerL", "PerL Pro"],
+      "status": "blocked",
+      "rule": "keys or credentials",
+      "what": "Hearing profiles, fit test, noise control, Immersion, spatial audio, equaliser, button and device settings need the per-device authenticated AES-GCM session. The owner's full split bundle does carry the native crypto library and the Dart AOT runtime (libnura-crypto.so, libapp.so in config.arm64_v8a.apk), confirming the protocol, but the per-device key and nonce are supplied by the tree-shaken Dart layer, and the app bundles Firebase Remote Config, Messaging, Analytics and Crashlytics, consistent with that key coming from an authenticated backend. No supported credential source or vendor-independent local session is supplied; PairFree calls no maker's servers and holds no account.",
+      "reported": "Denon Headphones 2.3.4 (base split and full .xapk), 2026-12-26",
+      "read": [
+        {"path":"docs/denon/PROTOCOL.md","what":"NuraBluetoothPlugin.manager.connect.proceed supplies a key and nonce to NuraBluetoothDevice.proceedWithConnection. NativeWrapper handles the authenticated device session."},
+        {"path":"docs/denon/OPEN.md","what":"Addendum: libnura-crypto.so's exported cryptoInit/cryptoGenerateChallengeResponse/cryptoValidateResponse/aes_gcm_* symbols match NativeWrapper's calls exactly; the key and nonce source is the stripped Dart layer, and the app bundles Firebase packages consistent with a backend-issued key."},
+        {"path":"data/denon/research/commands.json","what":"GAIACommandID and EntryAppEncrypted separate the public Nura information commands from protected settings envelopes."}
+      ],
+      "evidence": [
+        {"root":"data/denon/research","glob":"commands\\.json$","pattern":"NuraBluetoothDevice\\.proceedWithConnection","expect":"some"},
+        {"root":"docs/denon","glob":"PROTOCOL\\.md$","pattern":"NativeWrapper","expect":"some"},
+        {"root":"docs/denon","glob":"OPEN\\.md$","pattern":"libnura-crypto\\.so","expect":"some"}
+      ]
+    },
+    {
+      "id": "denon-airoha-race",
+      "brand": "denon",
+      "models": ["AH-C500W", "AH-C840NCW"],
+      "status": "built",
+      "what": "RACE over serial and GATT. Model and role checks, battery, firmware, codec, Multi-point, Music Takeover, LE Audio, touch and EQ switches, capability-gated noise control, discoverability, two-earbud rename, reading tap assignments and saved gains. Tested with constructed frames only.",
+      "reported": "Denon Headphones 2.3.4, 2026-12-26"
+    },
+    {
+      "id": "denon-airoha-flutter",
+      "brand": "denon",
+      "models": ["AH-C500W", "AH-C840NCW"],
+      "status": "needs-report",
+      "what": "Auto-pause byte labels, per-gesture action menus, connected-device list layout and Auracast states and scan choices are passed to Dart. The owner's full split bundle does carry libapp.so (Dart AOT), but this release build is tree-shaken: its own method names and string literals are stripped, leaving only third-party package paths readable, so the per-choice bindings are not recoverable by reading the strings alone.",
+      "reported": "Denon Headphones 2.3.4 (base split and full .xapk), 2026-12-26",
+      "needs": "Matching 2.3.4 code split or labelled redacted examples for each auto-pause choice, both sides' gesture menus, host record fields and broadcast states. Include model and firmware; omit identifiers and broadcast codes.",
+      "read": [
+        {"path":"docs/denon/settings.md","what":"The Denon English resources supply the three pause labels, while the Java bridge passes integers; gesture restore defaults do not specify the choices for each slot."},
+        {"path":"data/denon/research/commands.json","what":"NuraBluetoothPlugin forwards host records to Dart, and command_race.xml establishes fields but only one Auracast state is interpreted by the Java bridge."},
+        {"path":"docs/denon/OPEN.md","what":"Addendum: config.arm64_v8a.apk's libapp.so is a release Dart AOT snapshot; its readable strings are limited to third-party package paths, not the app's own identifiers, so a Blutter-level disassembly pass beyond this session's time would be needed to recover the bindings."}
+      ],
+      "evidence": [
+        {"root":"data/denon/research","glob":"controls\\.json$","pattern":"KeyActionUtility\\.getGeneralKeyStruct","expect":"some"},
+        {"root":"data/denon/research","glob":"commands\\.json$","pattern":"changeAutoPauseBehaviour","expect":"some"}
+      ]
+    },
+    {
+      "id": "denon-airoha-peq",
+      "brand": "denon",
+      "models": ["AH-C500W", "AH-C840NCW"],
+      "status": "needs-report",
+      "what": "Five-band EQ preview and save: the owner's full split bundle carries libnative-peq.so (the same Airoha PEQ coefficient library JBL's, Dell's and Skullcandy's apps carry, already ported and tested in PairFree as protocol/airoha/AirohaPeq.kt), and EquilizerAiroha.setEqSettings confirms the five fixed bands, their Q and type, category 101 and a working SDK write entry point (AirohaPEQControl.setEQSetting). What reading the Java bridge alone does not establish is the AH-C500W/AH-C840NCW build's own NVDM group and key scheme and save acknowledgement, which sit in the SDK's native and Dart layers; PairFree reads and shows the earbuds' saved gains but does not yet write a curve, to avoid sending a plausible but unconfirmed frame.",
+      "reported": "Denon Headphones 2.3.4 (base split and full .xapk), 2026-12-26",
+      "needs": "A masked PairFree report or a disassembly pass confirming the NVDM group/key identifiers and save acknowledgement AirohaPEQControl.setEQSetting actually uses on these two chips, so a write path can be built and tested against it.",
+      "read": [
+        {"path":"data/denon/research/controls.json","what":"EquilizerAiroha sets five frequencies and Q values and a high shelf. NativePeq is called by the SDK for the per-rate output."},
+        {"path":"docs/denon/OPEN.md","what":"Addendum: libnative-peq.so's exported symbols (NativePeq.generateCofe, changeRescaleCofe, getCofeParam, generateFreqResp) match protocol/airoha/AirohaPeq.kt exactly; EquilizerAiroha.setEqSettings calls AirohaSDK's getAirohaEQControl().setEQSetting, the standard SDK write entry point, confirming a write path exists in the app even though its NVDM sequence for these two chips was not read."},
+        {"path":"android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/airoha/AirohaPeq.kt","what":"The shared Airoha PEQ coefficient port PairFree already has, usable once the NV write sequence is confirmed."}
+      ],
+      "evidence": [
+        {"root":"data/denon/research","glob":"commands\\.json$","pattern":"NativePeq, PeqStageRealTimeUpdate","expect":"some"},
+        {"root":"docs/denon","glob":"OPEN\\.md$","pattern":"libnative-peq\\.so","expect":"some"}
+      ]
+    },
+    {
+      "id": "denon-untried-models",
+      "brand": "denon",
+      "models": ["PerL", "AH-C500W", "AH-C840NCW"],
+      "status": "needs-report",
+      "what": "The non-Pro GAIA route and both RACE models have no physical checks yet.",
+      "reported": "Denon integration, 2026-12-26",
+      "needs": "Masked PairFree report with model, connection type, firmware, battery sides and available controls on each model. Compare saved gains and gesture assignments to Denon Headphones where shown.",
+      "read": [
+        {"path":"data/denon/research/routing.json","what":"The app identifies PerL by device information and the two AH models by C500 or C840 in model information. Exact Bluetooth names on these three models have no hardware confirmation."}
+      ],
+      "evidence": [
+        {"root":"data/denon","glob":"commands\\.json$","pattern":"\"tested\":false","expect":"some"}
+      ]
     }
   ]
 }

@@ -134,12 +134,6 @@
       "reported": "issues #117 #119 #129 #136 #137 #141 #143; issue #268 (HOCO EQ10 Plus); issues #273 (HOCO EQ22 ANC), #274 (Borofone BW93), #306 (REMAX TWS-28); issues #339 #340"
     },
     {
-      "id": "denon-perl-pro",
-      "brand": "all",
-      "what": "Denon PerL Pro: not a brand PairFree has; its services look like Qualcomm's.",
-      "reported": "issue #142"
-    },
-    {
       "id": "phonak-hearing-aid",
       "brand": "all",
       "what": "Phonak hearing aid (R-Phonak): not earbuds; not a brand PairFree has.",

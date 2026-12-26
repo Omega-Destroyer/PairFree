@@ -567,6 +567,7 @@ object Brands {
             UgreenSpec,
             EdifierSpec,
             VivoSpec,
+            DenonSpec,
         )
     }
 

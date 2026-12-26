@@ -112,6 +112,11 @@ class HonorTest {
         assertEquals(opening.distinct(), opening)
     }
 
+    @Test fun theLinkAloneLogsASentMessage() {
+        val buds = talk("HONOR Earbuds 3 Pro")
+        assertEquals(null, buds.describe(buds.start().first()))
+    }
+
     @Test fun propertiesAreReadAndWrittenByServiceAndIndex() {
         val buds = talk("HONOR Earbuds X10 Lite")
         val read = buds.start().first { it.op == HonorCommand.PROPERTY_READ }

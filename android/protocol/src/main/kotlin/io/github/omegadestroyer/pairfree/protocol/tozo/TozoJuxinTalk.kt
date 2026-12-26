@@ -52,8 +52,6 @@ public class TozoJuxinTalk private constructor(private val model: TozoModel?, pr
 
     override fun bytes(message: ByteArray): ByteArray = message
 
-    override fun describe(message: ByteArray): String = message.hex()
-
     /** A reply carries its request's opcode. */
     override fun answers(sent: ByteArray, got: Any): Boolean = sent.size >= 2 && got == (sent[1].toInt() and 0xFF)
 

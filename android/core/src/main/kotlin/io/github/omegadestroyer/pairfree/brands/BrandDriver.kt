@@ -247,8 +247,12 @@ abstract class TalkDriver<M, T : Talk<M>>(host: DriverHost) : BrandDriver(host) 
             running.run()
         } finally {
             if (conversation === running) conversation = null
+            ended(talk)
         }
     }
+
+    /** Release connection-only data even when the talk stays available for a device report. */
+    protected open fun ended(talk: T) = Unit
 
     /**
      * True when the open Sound tab follows every EQ report the earbuds send, as the brand's own app does: for earbuds

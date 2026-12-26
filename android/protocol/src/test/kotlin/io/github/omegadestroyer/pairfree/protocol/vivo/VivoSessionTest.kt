@@ -190,4 +190,9 @@ class VivoSessionTest {
         assertTrue(presets.slots.isEmpty())
         assertNull(presets.activeId)
     }
+
+    @Test fun theLinkAloneLogsASentMessage() {
+        val session = VivoSession(null)
+        assertNull(session.describe(session.start().first()))
+    }
 }

@@ -382,4 +382,9 @@ class TeufelTest {
         assertNotNull(p2.state.values[Command.FIRMWARE_VERSION])
         assertEquals("ab0c", (p2.state.values[Command.FIRMWARE_VERSION] as Value.Text).text)
     }
+
+    @Test fun theLinkAloneLogsASentMessage() {
+        val talk = TeufelGaia3Talk(model("AIRY TWS PRO"))
+        assertNull(talk.describe(talk.start().first()))
+    }
 }

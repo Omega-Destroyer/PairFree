@@ -278,8 +278,6 @@ public abstract class TeufelTalk(public val model: TeufelModel) : SessionTalk<By
 
     override fun bytes(message: ByteArray): ByteArray = message
 
-    override fun describe(message: ByteArray): String? = "Teufel " + message.hexLine()
-
     override fun set(command: Command, value: Int): List<ByteArray>? = when (command) {
         Command.ANC_MODE -> setNoise(value)
         Command.MULTIPOINT -> setMultipoint(value != 0)

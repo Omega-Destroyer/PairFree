@@ -169,8 +169,6 @@ public class VivoSession(public val model: VivoModel?) : SessionTalk<ByteArray>(
 
     override fun bytes(message: ByteArray): ByteArray = message
 
-    override fun describe(message: ByteArray): String = message.hexLine()
-
     override fun allowed(message: ByteArray): Boolean {
         val packets = VivoParser().feed(message)
         if (packets.size != 1) return false

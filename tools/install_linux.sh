@@ -32,7 +32,7 @@ PROG=PairFree
 UPSTREAM=Omega-Destroyer/PairFree
 # The release this installer downloads when PairFree is not next to it (tools/test_package_linux.py
 # keeps it equal to the app's version and to the tag in the one-liners of the README and docs/LINUX.md).
-RELEASE_VERSION=0.44.4
+RELEASE_VERSION=0.44.5
 # The release key's public half (UpdateKeyData.kt in desktop/shell carries the same two numbers; a test
 # keeps them equal). PAIRFREE_TEST_KEY_X and PAIRFREE_TEST_KEY_Y replace it: for the tests' own key
 # pair only, never set them to install anything.

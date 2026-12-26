@@ -1,5 +1,7 @@
 package io.github.omegadestroyer.pairfree.protocol
 
+import io.github.omegadestroyer.pairfree.protocol.denon.DenonCatalog
+
 /**
  * What a report posted in a public GitHub issue may say about the user's devices. The Bluetooth name stays,
  * since it shows how PairFree found the earbuds (docs/DESIGN.md, Finding the earbuds), but not the owner's
@@ -12,9 +14,12 @@ public object ReportPrivacy {
      * A name the owner typed in full ("Tyler Buds") cannot be told from a model name and stays.
      */
     public fun name(name: String): String {
+        // PairFree's Denon rename dialog preserves this prefix. Everything after it may be private.
+        if (name.trim().startsWith("Denon ", true) && DenonCatalog.fromName(name) == null) return "Denon xxx"
         var out = scrub(addresses(name))
         out = OWNER_FIRST.replace(out) { "XXX${it.groupValues[1]}s " }
         out = OWNER_LAST.replace(out) { " ${it.groupValues[1]} XXX" }
+        out = DENON_DIGITS.replace(out) { "${it.groupValues[1]} xxx" }
         return SAMSUNG_DIGITS.replace(out, "(xxxx)")
     }
 
@@ -38,5 +43,6 @@ public object ReportPrivacy {
     private val OWNER_FIRST = Regex("""^.+?(['’`])s\s+""")
     private val OWNER_LAST = Regex("""\s+(de|von|van|di|da|do|du)\s+.+$""", RegexOption.IGNORE_CASE)
     private val SAMSUNG_DIGITS = Regex("""\([0-9A-Fa-f]{4}\)""")
+    private val DENON_DIGITS = Regex("""\b(Denon PerL(?: Pro)?) [0-9]{3}\b""", RegexOption.IGNORE_CASE)
     private val ADDRESS = Regex("""\b[0-9A-Fa-f]{2}([:-])[0-9A-Fa-f]{2}(?:\1[0-9A-Fa-f]{2}){4}\b""")
 }

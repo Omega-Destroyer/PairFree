@@ -112,6 +112,7 @@ PairFree controls earbuds of other brands too:
 - [Technics](https://omega-destroyer.github.io/PairFree/open-source-technics-app/)
 - [HOCO](https://omega-destroyer.github.io/PairFree/open-source-hoco-app/)
 - [Shokz](https://omega-destroyer.github.io/PairFree/open-source-shokz-app/)
+- [Denon](https://omega-destroyer.github.io/PairFree/open-source-denon-app/)
 
 ---
 

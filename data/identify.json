@@ -93,7 +93,8 @@
     "TECHNICS": ["Technics"],
     "HOCO": ["HOCO"],
     "LENOVO": ["Lenovo"],
-    "SHOKZ": ["Shokz"]
+    "SHOKZ": ["Shokz"],
+    "DENON": ["Denon"]
   },
   "weak_brands": ["WALKERS"],
   "not_ours": [
@@ -141,6 +142,10 @@
     "Pixel Fold"
   ],
   "names": [
+    {"name": "Denon PerL Pro 123", "brand": "DENON", "model": "Denon PerL Pro"},
+    {"name": "Denon PerL", "brand": "DENON", "model": "Denon PerL"},
+    {"name": "Denon AH-C500W", "brand": "DENON", "model": "Denon AH-C500W"},
+    {"name": "Denon AH-C840NCW", "brand": "DENON", "model": "Denon AH-C840NCW"},
     {"name": "EAH-AZ70W", "brand": "TECHNICS", "model": "EAH-AZ70W"},
     {"name": "LE-EAH-AZ70W", "brand": "TECHNICS", "model": "EAH-AZ70W"},
     {"name": "EAH-A800", "brand": "TECHNICS", "model": "EAH-A800"},

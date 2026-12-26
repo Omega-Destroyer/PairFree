@@ -563,6 +563,7 @@ object Brands {
             HocoSpec,
             LenovoSpec,
             ShokzSpec,
+            DenonSpec,
         )
     }
 

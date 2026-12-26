@@ -334,5 +334,13 @@
     "page": "docs/devices/shokz.md",
     "slug": "shokz",
     "table": "gen_shokz_table"
+  },
+  "denon": {
+    "maker": "DENON",
+    "name": "Denon",
+    "class": "Denon",
+    "page": "docs/devices/denon.md",
+    "slug": "denon",
+    "table": "gen_denon_table"
   }
 }

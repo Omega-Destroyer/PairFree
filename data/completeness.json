@@ -12524,6 +12524,87 @@
           "expect": "some"
         }
       ]
+    },
+    {
+      "id": "denon-perl-information",
+      "brand": "denon",
+      "models": ["PerL", "PerL Pro"],
+      "status": "built",
+      "what": "GAIA over SPP: identify by firmware and device family; show firmware, primary earbud, peer link, signal and available battery levels. PerL Pro 450215 tried on Windows. Masked report and vectors in data/denon/.",
+      "reported": "issue #142; Denon Headphones 2.3.4 and local hardware, 2026-12-26"
+    },
+    {
+      "id": "denon-perl-authenticated-settings",
+      "brand": "denon",
+      "models": ["PerL", "PerL Pro"],
+      "status": "blocked",
+      "rule": "keys or credentials",
+      "what": "Hearing profiles, fit test, noise control, Immersion, spatial audio, equaliser, button and device settings need the per-device authenticated session. No supported credential source or vendor-independent local session is supplied.",
+      "reported": "Denon Headphones 2.3.4, 2026-12-26",
+      "read": [
+        {"path":"docs/denon/PROTOCOL.md","what":"NuraBluetoothPlugin.manager.connect.proceed supplies a key and nonce to NuraBluetoothDevice.proceedWithConnection. NativeWrapper handles the authenticated device session."},
+        {"path":"data/denon/research/commands.json","what":"GAIACommandID and EntryAppEncrypted separate the public Nura information commands from protected settings envelopes."}
+      ],
+      "evidence": [
+        {"root":"data/denon/research","glob":"commands\\.json$","pattern":"NuraBluetoothDevice\\.proceedWithConnection","expect":"some"},
+        {"root":"docs/denon","glob":"PROTOCOL\\.md$","pattern":"NativeWrapper","expect":"some"}
+      ]
+    },
+    {
+      "id": "denon-airoha-race",
+      "brand": "denon",
+      "models": ["AH-C500W", "AH-C840NCW"],
+      "status": "built",
+      "what": "RACE over serial and GATT. Model and role checks, battery, firmware, codec, Multi-point, Music Takeover, LE Audio, touch and EQ switches, capability-gated noise control, discoverability, two-earbud rename, reading tap assignments and saved gains. Tested with constructed frames only.",
+      "reported": "Denon Headphones 2.3.4, 2026-12-26"
+    },
+    {
+      "id": "denon-airoha-flutter",
+      "brand": "denon",
+      "models": ["AH-C500W", "AH-C840NCW"],
+      "status": "needs-report",
+      "what": "Auto-pause byte labels, per-gesture action menus, connected-device list layout and Auracast states and scan choices are passed to Dart. The supplied APK has no Dart AOT library.",
+      "reported": "Denon Headphones 2.3.4, 2026-12-26",
+      "needs": "Matching 2.3.4 code split or labelled redacted examples for each auto-pause choice, both sides' gesture menus, host record fields and broadcast states. Include model and firmware; omit identifiers and broadcast codes.",
+      "read": [
+        {"path":"docs/denon/settings.md","what":"The Denon English resources supply the three pause labels, while the Java bridge passes integers; gesture restore defaults do not specify the choices for each slot."},
+        {"path":"data/denon/research/commands.json","what":"NuraBluetoothPlugin forwards host records to Dart, and command_race.xml establishes fields but only one Auracast state is interpreted by the Java bridge."}
+      ],
+      "evidence": [
+        {"root":"data/denon/research","glob":"controls\\.json$","pattern":"KeyActionUtility\\.getGeneralKeyStruct","expect":"some"},
+        {"root":"data/denon/research","glob":"commands\\.json$","pattern":"changeAutoPauseBehaviour","expect":"some"}
+      ]
+    },
+    {
+      "id": "denon-airoha-peq",
+      "brand": "denon",
+      "models": ["AH-C500W", "AH-C840NCW"],
+      "status": "needs-report",
+      "what": "Five-band EQ preview and save require native coefficients and peak calculation for all four rates. The supplied base APK has no native library or gain slider code.",
+      "reported": "Denon Headphones 2.3.4, 2026-12-26",
+      "needs": "A matching ABI split or reference PEQ vectors for all four rates, with slider limits, step, input gains, output coefficients and peak.",
+      "read": [
+        {"path":"data/denon/research/controls.json","what":"EquilizerAiroha sets five frequencies and Q values and a high shelf. NativePeq is called by the SDK for the per-rate output."},
+        {"path":"docs/denon/OPEN.md","what":"The APK inventory lacks the native implementation that would establish the coefficient variant and scaling for this SDK build."}
+      ],
+      "evidence": [
+        {"root":"data/denon/research","glob":"commands\\.json$","pattern":"NativePeq, PeqStageRealTimeUpdate","expect":"some"}
+      ]
+    },
+    {
+      "id": "denon-untried-models",
+      "brand": "denon",
+      "models": ["PerL", "AH-C500W", "AH-C840NCW"],
+      "status": "needs-report",
+      "what": "The non-Pro GAIA route and both RACE models have no physical checks yet.",
+      "reported": "Denon integration, 2026-12-26",
+      "needs": "Masked PairFree report with model, connection type, firmware, battery sides and available controls on each model. Compare saved gains and gesture assignments to Denon Headphones where shown.",
+      "read": [
+        {"path":"data/denon/research/routing.json","what":"The app identifies PerL by device information and the two AH models by C500 or C840 in model information. Exact Bluetooth names on these three models have no hardware confirmation."}
+      ],
+      "evidence": [
+        {"root":"data/denon","glob":"commands\\.json$","pattern":"\"tested\":false","expect":"some"}
+      ]
     }
   ]
 }

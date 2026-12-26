@@ -1,0 +1,18 @@
+{
+  "_about":"Constructed messages, with direct device checks explicitly noted. The complete masked exchanges used by Kotlin are in data/denon/test_vectors.json. No native coefficient outputs were present.",
+  "vectors":[
+    {"name":"PerL device information","input":{"vendor":"6872","word":"0001","length":0},"bytes":"ff01000068720001","evidence":"GAIACommand, GetDeviceInfo; confirmed on PerL Pro 450215","status":"read"},
+    {"name":"Extended information","input":{"vendor":"6872","word":"0162"},"bytes":"ff01000068720162","evidence":"GetExtendedDeviceInfo; confirmed on PerL Pro 450215","status":"read"},
+    {"name":"PerL Pro features","input":{"vendor":"001D","version":4,"extended":true,"operation":1},"bytes":"ff04020000001d0001","evidence":"NuraBluetoothPlugin command.raw framing and direct PerL Pro 450215 feature response","status":"inferred"},
+    {"name":"PerL Pro battery read","input":{"feature":"0D","operation":1,"components":[1,2,3]},"bytes":"ff04020003001d1a01010203","evidence":"Direct SPP exchange on firmware 450215, component list 010203","status":"inferred"},
+    {"name":"PerL Pro battery response","input":{"left":75,"right":70,"case":null},"bytes":"ff030006001d1b01014b024603ff","evidence":"Direct SPP probe, data/denon/reports/perl_pro_450215.txt","status":"inferred"},
+    {"name":"Airoha role","input":{"transport":"GATT"},"bytes":"055a0200c40c","evidence":"CommonStageGetDeviceRole","status":"read"},
+    {"name":"Model","input":{"selector":"0020"},"bytes":"055a0400832c2000","evidence":"NuraBluetoothManager.getModelName","status":"read"},
+    {"name":"Disable touch","input":{"enabled":false},"bytes":"055a0500822c1f0001","evidence":"BluetoothCommunicator.touchButtonSwitch","status":"read"},
+    {"name":"Music Takeover","input":{"enabled":true},"bytes":"055a0500822c1c0001","evidence":"BluetoothCommunicator.musicTakeoverSwitch","status":"read"},
+    {"name":"Noise cancellation","input":{"filter":1,"mode":0,"sync":2},"bytes":"055a0700060e000a010002","evidence":"MmiStageAncOn and AB158xDeviceControl.doSetAncSettings","status":"read"},
+    {"name":"Transparency","input":{"filter":5,"mode":6,"sync":2},"bytes":"055a0700060e000a050602","evidence":"BluetoothCommunicator.setAncModeAiroha and MmiStageAncOn","status":"read"},
+    {"name":"Peer map read","input":{"destination":[5,0],"key":"F2D6","maximum":100},"bytes":"055a0e00010d0500055a0600000ad6f26400","evidence":"MmiStageGetKeyMapRelay and RaceCmdRelayPass","status":"read"},
+    {"name":"Saved curve read","input":{"category":101,"key":"EF00","maximum":1000},"bytes":"055a0600000a00efe803","evidence":"PeqStageLoadUiData and AirohaPeqMgr","status":"read"}
+  ]
+}

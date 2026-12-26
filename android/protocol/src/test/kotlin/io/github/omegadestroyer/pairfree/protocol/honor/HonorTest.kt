@@ -158,6 +158,23 @@ class HonorTest {
         assertTrue(x3.allowed(write))
     }
 
+    /** Issue #513: the Earbuds 3 Pro end the test as too noisy when the phone plays a sound, and the app leaves noise control on. */
+    @Test fun theFitTestPlaysNothingOnThePhoneAndKeepsNoiseControl() {
+        val buds = talk("HONOR Earbuds 3 Pro")
+        assertTrue(buds.state.hasFitTest)
+        assertFalse(buds.state.fitSound)
+        assertTrue(HonorModels.fromName("HONOR Earbuds 3 Pro")!!.model.fitKeepsAnc)
+    }
+
+    /** Issue #513: the Earbuds 3 Pro answer `01 26` with 09 and FF, and the app shows no triple tap for them. */
+    @Test fun aTapWithNothingToChooseIsNotShown() {
+        val buds = talk("HONOR Earbuds 3 Pro")
+        buds.receive(message(HonorCommand.TRIPLE_TAP_READ, 1 to b(0xff), 2 to b(0xff), 3 to b(9, 0xff)))
+        assertFalse("hn_tap3" in rows(buds))
+        buds.receive(message(HonorCommand.TRIPLE_TAP_READ, 1 to b(0xff), 2 to b(0xff), 3 to b(2, 0xff)))
+        assertEquals(listOf("hn_opt_next", "hn_opt_none"), choice(buds, "hn_tap3").options)
+    }
+
     @Test fun findAndFitFollowTheApp() {
         val buds = talk("HONOR Earbuds 3 Pro")
         buds.receive(message(HonorCommand.FIND_EVENT, 1 to b(0), 2 to b(0)))

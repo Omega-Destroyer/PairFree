@@ -115,6 +115,7 @@ PairFree controls earbuds of other brands too:
 - [Philips](https://omega-destroyer.github.io/PairFree/open-source-philips-app/)
 - [Edifier](https://omega-destroyer.github.io/PairFree/open-source-edifier-app/)
 - [Vivo](https://omega-destroyer.github.io/PairFree/open-source-vivo-app/)
+- [Denon](https://omega-destroyer.github.io/PairFree/open-source-denon-app/)
 
 ---
 

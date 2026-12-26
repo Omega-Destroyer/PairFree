@@ -22,3 +22,38 @@
 OpenNura confirms the PerL authentication boundary. PairFree stops at the information and battery reads.
 The shared RACE helpers implement the Airoha envelope, but other brands' presets, DSP settings and PEQ library
 variants do not establish Denon's values. See the Denon entry in `docs/UPSTREAM.md`.
+
+## Addendum: the owner's full split bundle (2026-12-26)
+
+PR #519's analysis above worked from a base APK alone. The owner's reference package is the full `.xapk`
+(`com.denon.headphones.android.apk` plus `config.arm64_v8a.apk` and `config.xhdpi.apk`), which changes two of
+the findings above:
+
+- **The app is Flutter, and the split does carry Dart AOT and native code.** `config.arm64_v8a.apk` holds
+  `libapp.so` (the compiled Dart, tree-shaken for release: its own method and string literals are stripped,
+  leaving only third-party package paths readable as plain text) and `libflutter.so`, plus Airoha's
+  `libnative-peq.so`, `libnative-anc*.so`, `libnative-ha.so` and Nura's `libnura-crypto.so`. The base-APK-only
+  finding that these are missing no longer holds; what remains missing is the Dart source itself, since this
+  release build does not keep readable identifiers for the app's own logic.
+- **`libnura-crypto.so` confirms the AES-GCM session (`aes_gcm_ae`, `aes_gcm_ad`, `cryptoGenerateChallengeResponse`,
+  `cryptoValidateResponse`, `cryptoInit`, `cryptoLoadNonceAndCounters`), matching `NuraBluetoothDevice.startAppCryptoNegotiation`'s
+  calls into `NativeWrapper` (`com.nuraphone.android.crypto.NativeWrapper`, same Kotlin class named in PROTOCOL.md) exactly.**
+  That confirms the protocol, but not a way to use it: `NuraBluetoothDevice.proceedWithConnection(key, nonce)` receives both
+  from Flutter, and the Dart code that supplies them is the stripped part of `libapp.so` above. The app also bundles Firebase
+  Remote Config, Messaging, Analytics, Crashlytics and In-App Messaging (visible as `package:firebase_*` paths in the same
+  tree-shaken strings), consistent with per-device key material coming from an authenticated backend rather than anything
+  local; PairFree does not call a maker's servers or hold an account, so this item's status stays blocked under the keys-or-credentials rule either way.
+  No working AES-GCM session was built from this: an earlier pass in this integration ported the generic GCM maths and wrote an
+  unwired `DenonPerlSession` around a placeholder key for its own unit test only; that code never had a real key to use and has
+  been removed rather than kept as unused scaffolding.
+- **The Airoha PEQ coefficient library the AH models' SDK calls (`libnative-peq.so`) is the same one JBL's, Dell's and
+  Skullcandy's apps carry, and PairFree already has it ported and tested: `protocol/airoha/AirohaPeq.kt`.** The app's own
+  `EquilizerAiroha.setEqSettings` (`com.nuraphone.android.flutter.EquilizerAiroha`) confirms the five fixed bands (400, 1000,
+  2200, 5000, 10000 Hz; Q 1, 1.8, 1.8, 1.6, 0.707; band-pass on the first four, high-shelf on the last; category 101) and calls
+  `AirohaSDK.getInst().getAirohaEQControl().setEQSetting(...)`, the standard SDK write entry point, confirming a write path
+  exists in the app. What this reading does not establish is the Denon build's own NVDM read/write sequence (which category and
+  group identifiers `AirohaPEQControl`'s dispatch actually uses on these two chips, and the save acknowledgement it waits for),
+  since that dispatch sits inside the SDK's own native and Dart layers rather than the readable Java bridge. Building a write path
+  without confirming that sequence risks sending a plausible-looking frame the device does not recognise, so PairFree still only
+  shows the earbuds' saved gains; this is `needs-report`, not `blocked`, since the missing piece is a confirmed NV sequence a
+  report or a further disassembly pass could supply.

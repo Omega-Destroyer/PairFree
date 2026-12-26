@@ -329,3 +329,7 @@ The Android bridge exposes raw Qualcomm GAIA transport but this base APK lacks t
 the Basic feature list and Battery operations directly over SPP. These replies use a GAIA response type without the extra status
 that precedes a Nura information reply. The [masked hardware results](../data/denon/reports/perl_pro_450215.txt) distinguish the
 two from the constructed RACE examples. We found no conflict with OpenNura on the information reads.
+
+The ARM64 split in the 2.3.4 XAPK supplied the Flutter caller and native session library for static inspection.
+[PerL Pro EQ](denon/PERL.md) uses an owner-supplied key. We verified the authenticated gain write and restoration
+over SPP on 450215. No provisioning service or credentials are bundled.

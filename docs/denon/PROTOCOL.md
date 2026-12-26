@@ -41,13 +41,13 @@ tested Pro answered both with GAIA 3. The shared `Gaia3Parser` accepts version 1
    Keep unique IDs `01` left, `02` right, `03` case. `FF 04 02 00 03 00 1D 1A 01 01 02 03` →
    `FF 03 00 06 00 1D 1B 01 01 4B 02 46 03 FF`: 75%, 70%, case unavailable. Accept only advertised
    components and levels 0–100; the `FF` sentinel clears a stale reading. Merge partial level events.
-5. Refresh extended information and battery levels every 30 seconds where discovery succeeded. There is no
-   background write, subscription, authentication attempt or raw packet entry point.
+5. Refresh extended information and battery levels every 30 seconds where discovery succeeded. Opening and
+   polling never authenticate, write settings or subscribe to events.
 
-`NuraBluetoothPlugin.manager.connect.proceed` normally passes device-specific credentials to
-`NuraBluetoothDevice.proceedWithConnection`. The app hands its settings session to `NativeWrapper`.
-Only the public reads above are implemented. The raw transport in the base APK does not contain the Flutter
-caller's Qualcomm operation table; the feature and battery layouts were checked against the physical device.
+On a verified Pro with firmware ≥450203, entering an externally provisioned key in Sound starts the
+[authenticated Pro EQ session](PERL.md) on this same channel. Only a user edit can initiate a save.
+Encrypted reads answer with `800A`; firmware 450215 answered a save with `A00A`. The latter requires
+an outstanding save, a valid tag, both success statuses and a separate read-back.
 
 ## AH-C500W and AH-C840NCW: RACE
 
@@ -130,4 +130,4 @@ AB1565/1568 or remaining MT use `1001` byte 0 > 1 to select it. An unknown branc
 ## Never send
 
 See [OPEN.md](OPEN.md) for the exclusions. Both sessions check a closed set of requests at serialization time.
-Device reports omit the Bluetooth name, pair number, serials, raw replies, user names and connected hosts.
+Device reports omit the Bluetooth name, pair number, serials, raw replies, keys, authentication data, user names and connected hosts.

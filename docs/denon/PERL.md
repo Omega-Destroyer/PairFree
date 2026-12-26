@@ -1,0 +1,70 @@
+# PerL Pro equaliser over SPP
+
+The [public GAIA reads](PROTOCOL.md) identify the earbuds first. Only `NuraPro` with Denon firmware ≥450203
+gets the Sound tab key prompt. `saveProEq` in Denon Headphones 2.3.4 also accepts some earlier **Nura**
+firmware outside the Denon range. PerL and the two Airoha products do not use this editor.
+
+## Authentication
+
+In the official app `manager.connect.proceed` receives a key and nonce from Flutter. PairFree takes an
+externally provisioned 16-byte key from a masked field and generates a fresh 12-byte nonce locally. It
+never contacts a provisioning service. The key stays out of settings, preferences, reports and frame logs.
+Forgetting the key, closing the link, a timeout or a failed verification clears the session and its queue.
+Only the public reads continue. The user may enter the key again.
+
+Commands below are hexadecimal. The outer requests use short GAIA 1 frames, flags zero, vendor `6872`.
+Byte counts are decimal. Acknowledgements start with a one-byte status, zero for success.
+
+| Request | Body | Reply after status |
+|---|---|---|
+| `0002` | Empty | `8002`: 16-byte challenge |
+| `0003` | Nonce then 16-byte app proof | `8003`: 16-byte device proof |
+| `0006` | 16-byte tag then ciphertext | `800A` (reads), `A00A` observed on save: 16-byte tag then ciphertext |
+
+`NuraBluetoothDevice`, `EntryAppEncrypted` and `libnura-crypto.so` establish the framing and AES-128-GCM
+convention. `J0` is the nonce followed by a big-endian 32-bit counter, with bit 31 set for device-to-app.
+Each direction starts at 1. The proofs authenticate empty plaintext with the challenge (app) or the literal
+`Kyle is awesome!` (device) as additional data. Verify the device proof before sending any settings command.
+After the proofs, start each direction at 2, use empty additional data, and advance by `1 + floor(length / 16)`
+for that direction's plaintext length. Seal only when the conversation sends the request. No automatic retries.
+
+## Active profile and curve
+
+Request plaintext starts with a big-endian u16 opcode. Reply plaintext starts with another status byte,
+then the result, without an echoed opcode. Only one authenticated request may be in flight.
+
+| Opcode | Parameters | Successful result |
+|---|---|---|
+| `0042` | Empty | Mode byte: 0 personalised, 1 neutral |
+| `0041` | Empty | Current personalised slot 0–2; `FF` has no usable profile |
+| `0181` | Slot byte | Stored Pro EQ PS key, 102 bytes |
+| `0182` | Slot byte then PS key | Empty; read `0181` again and compare all 102 bytes |
+
+Neutral mode uses slot 3. Recheck the active slot before writing. Headset indication `000E` with identifier
+`00` or `03` invalidates the editor and pending edits. If a request was already sent, authenticate its reply
+before reading the new profile. Edits during a save are combined, then checked against the last confirmed
+curve. PairFree uses the full save operation. It does not send the separate live parameter command `0183`.
+
+The PS key is an EQ record, separate from the device credential. Its header is three little-endian u16s:
+`1001`, `0000`, `0018` (24 words). Each 32-bit word stores the high 16 bits first, with each half
+little-endian. Word 0 is bypass (0 on, 1 off), word 1 the processing mode, word 2 the band count.
+Keep word 3 verbatim. The app's `toData` writes a fixed-point value there; `fromData` reads word 2
+for that value. Both words held 5 on the tested device.
+
+Starting at word 4 each band takes four words: filter type, signed frequency × 2¹², signed gain in dB × 2²⁰,
+and signed Q × 2²⁴. Only word 0 and the gain words `6 + 4 × band` can change. The tested filters were
+four peaking bands (type 13 at 400, 1000, 2200 and 5000 Hz) and a second-order high shelf
+(type 11 at 8500 Hz, labelled 10000 Hz by `fcToDisplay`). The editor uses −6…+6 dB in 0.1 dB steps.
+
+## Evidence
+
+The ARM64 split of the supplied 2.3.4 XAPK contains the Dart AOT library. Relevant offsets in `libapp.so`:
+`runAppEncryptedCommand` `6D97B0`, `GetPersonalisedModeCommand` `700DE8`, `GetCurrentProfileIDCommand`
+`700860`, `GetProEqCommand` `6FCCAC`, `saveProEq` `AB4EA4`, `SetProEqCommand` `AB5134`,
+`toPsKey` `AB5268`, `ProEq.fromPskey` `9A836C`, `ProEq.fromData` `9A8484`, `toData` `6FBA60`,
+`ProEqBand.fromData` `9A8910`, band `toData` `6FC178`, `enableProEq` `AB7B80` and `fcToDisplay` `B0578C`.
+
+The [Windows hardware check](../../data/denon/reports/perl_pro_eq_450215.txt) verified the personalised
+path through a full save. `pro_eq` in [test_vectors.json](../../data/denon/test_vectors.json) is a
+constructed transcript using an independent AES/CTR and GHASH implementation with synthetic inputs.
+It contains no owner key, authentication exchange or curve from the device.

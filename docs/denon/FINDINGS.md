@@ -1,17 +1,23 @@
 # Denon Headphones 2.3.4
 
-This analysis targets the supplied `Denon+Headphones_2.3.4.apk`, `com.denon.headphones.android`, version code 2242. SHA-256:
+The initial analysis used `Denon+Headphones_2.3.4.apk`, `com.denon.headphones.android`, version code 2242. SHA-256:
 `533d905b0126b6fc90206fbed15885505ffe1a11014f2f614d1d36b027f6ac05`.
 It contains six DEX files, the manifest, Flutter assets including `assets/l10n/denon/en.json` and compiled
 `res/xml/command_race.xml`. There is no `lib/` directory, Dart AOT library or native audio library. JADX reported
 errors in the overall decompilation; the results here come from the specific readable callers, parsers and resources
 identified below, with the PerL Pro exchanges checked independently on hardware.
 
+The supplied `Denon+Headphones_2.3.4.xapk` (SHA-256
+`cd3816ba2f5246c1a9f64c6289a1ab0eae572c8f214d0e9b99fcbc892177c263`) adds the ARM64 split.
+REA package inventory `ev_270afacc2ad41234070359c1ee30ff11bdcb9eef17db34432e4109be0bae07a8`
+identified the packaged APKs. Local JADX and static ARM64 analysis of `libapp.so` and `libnura-crypto.so`
+supplied the [authenticated EQ details](PERL.md). No vendor code was run for this analysis.
+
 ## What the build covers
 
 | Denon products | App path | PairFree |
 |---|---|---|
-| PerL, PerL Pro | `NuraBluetoothManager` → `NuraTrueDevice` or `NuraProDevice` → `BluetoothCommunicator` over SPP | Read-only identification, firmware, battery levels, primary side and peer link. The PerL Pro was tried on Windows. |
+| PerL, PerL Pro | `NuraBluetoothManager` → `NuraTrueDevice` or `NuraProDevice` → `BluetoothCommunicator` over SPP | Identification, firmware, battery levels, primary side and peer link. PerL Pro ≥450203 adds optional keyed Pro EQ. Gain editing was checked on Windows. |
 | AH-C500W, AH-C840NCW | `C500Device` or `C840Device` → `AirohaTWSDevice` → Airoha SDK or custom RACE | Model-checked serial and GATT paths, battery, firmware, codec, switches, noise control, pairing, name, saved gains and gesture display. Constructed examples only. |
 
 `NuraBluetoothPlugin` returns the two Denon flags and the C500W/C840NCW types to Flutter. The build also contains
@@ -31,6 +37,8 @@ control route was found in the Denon device dispatch. These findings apply to th
   direct device reads from a recording made by the official app. No such recording was used.
 - `data/denon/commands.json` feeds the table generator. `data/denon/test_vectors.json` contains the complete
   test exchanges. `data/denon/reports/perl_pro_450215.txt` records the Windows SPP test of the compiled session,
-  including a second pass through its poll list. All identity fields in the examples are synthetic.
+  including a second pass through its poll list. `perl_pro_eq_450215.txt` records a reversible gain change.
+  All identity fields and authentication inputs in the examples are synthetic.
 
-No account, server call, extracted credentials, vendor library or firmware is required by PairFree.
+PairFree requires no account, server call, vendor library or firmware file. The optional Pro EQ editor
+requires the user to supply a device key provisioned outside PairFree.

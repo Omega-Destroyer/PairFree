@@ -466,13 +466,14 @@ BRANDS = [
     dict(
         slug="denon", page="denon", name="Denon", app="Denon Headphones",
         title="Open-source Denon Headphones alternative",
-        lead="PairFree is a free, open-source app for Android, Windows and Linux. It shows Denon PerL and PerL Pro battery and connection information and supports settings on the AH-C500W and AH-C840NCW.",
+        lead="PairFree is a free, open-source app for Android, Windows and Linux. It supports Denon PerL Pro equaliser adjustments, PerL battery readings and settings on the AH-C500W and AH-C840NCW.",
         does=[
             "PerL and PerL Pro: check firmware, battery levels, the primary earbud and the connection between the earbuds.",
+            "PerL Pro firmware 450203 or later: enter your externally provisioned device key on the Sound tab to switch the equaliser on or off and adjust five bands for the active listening profile. PairFree works offline and forgets the key on disconnect.",
             "AH-C500W and AH-C840NCW: check the codec, tap assignments and saved equaliser gains, and switch touch controls, the equaliser, Multi-point, Music Takeover and LE Audio on or off where supported.",
             "On the AH models, change noise control when the earbuds report it, enter discoverable mode or rename the pair.",
         ],
-        notes="The shared driver was tested on PerL Pro firmware 450215 over Windows Bluetooth. PerL and PerL Pro are read-only: changing their settings requires authentication through Denon Headphones. The AH models have not been tested on hardware yet.",
+        notes="We verified a PerL Pro equaliser gain change and restored the original curve on firmware 450215 over Windows Bluetooth. The standard PerL is read-only. The AH models have not been tested on hardware yet.",
     ),
 ]
 

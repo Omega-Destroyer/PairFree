@@ -10,6 +10,8 @@ follow PairFree. The APK's Flutter bridge passes values between Dart and the And
 | Device | Firmware | `6872:0001`, `0162` | Decimal firmware number |
 | Device | Primary earbud, Other earbud, Signal between earbuds | `6872:0162`, event `000E` identifier `0A` | Left or right, connected or disconnected, RSSI in dBm when available |
 | Home | Battery | `001D:1A00`, `1A01` | Left, right and case percentages as available |
+| Sound | PerL Pro equaliser | `6872:0002`, `0003`, `0006` | PerL Pro ≥450203. User-supplied device key; active slot from `0042` and `0041`. [Read `0181`, save `0182`](PERL.md). |
+| Sound | Equaliser, band gains | Active slot PS key | Bypass word 0: 0 on, 1 off. Five gains from −6 to +6 dB in 0.1 dB steps. |
 
 For both products, the `nuratrue` and `nurapro` resources describe a fit test, personal hearing profiles,
 Immersion, noise cancellation, Transparency, touch button assignments, auto-pause, voice language, pairing
@@ -17,8 +19,8 @@ and a paired-device list. Spatial Audio, a sound profile and codec settings also
 These screens depend on Dart and the authenticated device path. `IndicationFromHeadset.Identifier` lists
 changes for generic mode, cable, audio prompt, profile, Immersion, button press, ANC parameters and level,
 touch dial, Immersion level, peer, spatial audio, focus, remote devices and codec (IDs 0 through 14 in order).
-Only the peer status values have a matching Android `PeerStatus` enum. PairFree refreshes the peer information
-on that event and leaves all settings to Denon Headphones.
+PairFree refreshes peer information on a peer event and reloads an unlocked Pro EQ on a mode or profile event.
+It does not change the user's hearing profile or listening mode.
 
 The shared English resources also name High-gain mode, Gaming Mode (reduced latency), Low Power, Voice prompt
 volume and Enable EU volume limiter. `button_*` includes track and call controls, volume, mute, voice assistant,
@@ -68,7 +70,7 @@ does not identify a user selection.
 `EquilizerAiroha.setEqSettings` builds category 101 with five bands: 400, 1000, 2200, 5000 and 10000 Hz.
 Q values are 1, 1.8, 1.8, 1.6 and 0.707. The first four use band-pass type `02`, the last high-shelf `04`.
 Sample rates are 44100, 48000, 88200 and 96000 Hz (mask `66`). `PEQControl.UserInputConstraint` bounds
-gains to ±12 dB in the SDK. The Dart slider step and limits are absent. PairFree reads saved gains only.
+gains to ±12 dB in the SDK. The AH slider step and limits remain unverified. PairFree reads saved AH gains only.
 
 ### Other app screens
 

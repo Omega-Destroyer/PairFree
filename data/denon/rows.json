@@ -1,0 +1,104 @@
+{
+  "brand": "denon",
+  "class": "Denon",
+  "prefix": [
+    "denon_"
+  ],
+  "strings": {
+    "setting_denon_connection": "Earbud connection",
+    "setting_denon_primary": "Primary earbud",
+    "setting_denon_peer": "Other earbud",
+    "setting_denon_signal": "Signal between earbuds (dBm)",
+    "setting_denon_perl_note": "Use Denon Headphones to change PerL settings.",
+    "setting_denon_sound": "Sound",
+    "setting_denon_bluetooth": "Bluetooth",
+    "setting_denon_touch": "Touch controls",
+    "setting_denon_eq": "Equaliser",
+    "setting_denon_multipoint": "Multi-point",
+    "setting_denon_takeover": "Music Takeover",
+    "setting_denon_takeover_note": "Start playing on a second device to switch audio without pausing the first one.",
+    "setting_denon_le_audio": "LE Audio",
+    "setting_denon_pair": "Enter discoverable mode",
+    "setting_denon_curve": "Saved equaliser",
+    "setting_denon_gains": "Band gains",
+    "setting_denon_name": "Bluetooth name",
+    "setting_denon_rename": "Device name",
+    "setting_denon_name_hint": "Denon followed by a name",
+    "setting_denon_name_note": "Start the name with Denon and a space so PairFree can still find the earbuds. The limit is 30 UTF-8 bytes. Keep both earbuds connected while saving, then restart them for the change to take effect.",
+    "setting_denon_save": "Save on both earbuds",
+    "setting_denon_apply": "Apply",
+    "setting_denon_le_confirm": "Changing LE Audio disconnects the earbuds. You may need to forget them in Bluetooth settings and pair them again.",
+    "setting_denon_multipoint_confirm": "Turning off Multi-point disconnects all devices, including this one. Reconnect in Bluetooth settings.",
+    "setting_denon_pair_confirm": "Other devices can find the earbuds for two minutes. Connecting a new device may disconnect this one."
+  },
+  "titles": {
+    "denon_primary": "setting_denon_primary",
+    "denon_peer": "setting_denon_peer",
+    "denon_signal": "setting_denon_signal",
+    "denon_touch": "setting_denon_touch",
+    "denon_eq": "setting_denon_eq",
+    "denon_multipoint": "setting_denon_multipoint",
+    "denon_takeover": "setting_denon_takeover",
+    "denon_le_audio": "setting_denon_le_audio",
+    "denon_pair": "setting_denon_pair",
+    "denon_gains": "setting_denon_gains",
+    "denon_rename": "setting_denon_rename",
+    "denon_left_tap": "gesture_tap",
+    "denon_left_double": "gesture_double",
+    "denon_left_triple": "gesture_triple",
+    "denon_left_hold": "gesture_hold",
+    "denon_right_tap": "gesture_tap",
+    "denon_right_double": "gesture_double",
+    "denon_right_triple": "gesture_triple",
+    "denon_right_hold": "gesture_hold"
+  },
+  "title_prefixes": {},
+  "notes": {"denon_takeover":"setting_denon_takeover_note", "denon_rename":"setting_denon_name_note"},
+  "groups": {
+    "denon_connection": "setting_denon_connection",
+    "denon_sound": "setting_denon_sound",
+    "denon_bluetooth": "setting_denon_bluetooth",
+    "denon_controls": "setting_denon_touch",
+    "denon_curve": "setting_denon_curve",
+    "denon_name": "setting_denon_name",
+    "denon_left": "left",
+    "denon_right": "right"
+  },
+  "group_notes": {"denon_connection": "setting_denon_perl_note"},
+  "options": {
+    "denon_sides": {"left":"left", "right":"right"},
+    "denon_link": {"connected":"connected", "disconnected":"disconnected"},
+    "denon_switch": {"off":"off", "on":"on"},
+    "denon_gestures": {
+      "none":"action_none", "play_pause":"action_play_pause", "next":"action_next", "previous":"action_previous",
+      "up":"action_volume_up", "down":"action_volume_down", "anc":"action_noise_cancelling", "transparency":"anc_transparency",
+      "cycle":"action_anc_cycle", "assistant":"action_voice_assistant"
+    }
+  },
+  "option_keys": {
+    "denon_primary":"denon_sides", "denon_peer":"denon_link",
+    "denon_multipoint":"denon_switch", "denon_le_audio":"denon_switch"
+  },
+  "option_prefixes": {"denon_left_":"denon_gestures", "denon_right_":"denon_gestures"},
+  "action_start": {"denon_pair":"setting_action_start"},
+  "action_stop": {},
+  "levels": {},
+  "links": {},
+  "information_words": [
+    "denon_primary", "denon_peer",
+    "denon_left_tap", "denon_left_double", "denon_left_triple", "denon_left_hold",
+    "denon_right_tap", "denon_right_double", "denon_right_triple", "denon_right_hold"
+  ],
+  "behaviours": {},
+  "text_dialogs": {
+    "denon_rename": {"hint":"setting_denon_name_hint", "confirm":"setting_denon_save", "initial_value":true}
+  },
+  "confirm": {
+    "choices": {
+      "denon_multipoint": {"body":"setting_denon_multipoint_confirm", "confirm":"setting_denon_apply"},
+      "denon_le_audio": {"body":"setting_denon_le_confirm", "confirm":"setting_denon_apply"}
+    },
+    "actions": {"denon_pair":{"body":"setting_denon_pair_confirm"}},
+    "harmless": []
+  }
+}

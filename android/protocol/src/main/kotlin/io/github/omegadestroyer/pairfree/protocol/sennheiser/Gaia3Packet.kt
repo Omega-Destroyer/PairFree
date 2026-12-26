@@ -47,9 +47,10 @@ public class Gaia3Packet(public val vendor: Int, public val word: Int, public va
 
 /**
  * Cuts what the channel gives into [Gaia3Packet]s of the two vendors Smart Control accepts (the app drops anything else, as it drops versions other than 3 and 4
- * and flags other than the checksum and length bits). Fragmented and joined frames, a checksum when the flag says so, and resynchronising after bad data.
+ * and flags other than the checksum and length bits). Denon's mixed stream also carries short GAIA 1 information replies
+ * when [acceptV1] is set. Fragmented and joined frames, a checksum when the flag says so, and resynchronising after bad data.
  */
-public class Gaia3Parser(private val vendors: Set<Int> = setOf(0x0495, 0x001D)) {
+public class Gaia3Parser(private val vendors: Set<Int> = setOf(0x0495, 0x001D), private val acceptV1: Boolean = false) {
     private var pending = ByteArray(0)
 
     public fun feed(bytes: ByteArray): List<Gaia3Packet> {
@@ -63,7 +64,8 @@ public class Gaia3Parser(private val vendors: Set<Int> = setOf(0x0495, 0x001D)) 
             if (pending.size < 4) break
             val version = pending[1].toInt() and 0xFF
             val flags = pending[2].toInt() and 0xFF
-            if ((version != 3 && version != 4) || flags and 0xFC != 0) {
+            val validVersion = version == 3 || version == 4 || (acceptV1 && version == 1 && flags <= 1)
+            if (!validVersion || flags and 0xFC != 0) {
                 skip(1)
                 continue
             }

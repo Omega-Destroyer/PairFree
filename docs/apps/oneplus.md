@@ -215,6 +215,7 @@ PairFree controls earbuds of other brands too:
 - [HOCO](https://omega-destroyer.github.io/PairFree/open-source-hoco-app/)
 - [Lenovo](https://omega-destroyer.github.io/PairFree/open-source-lenovo-app/)
 - [Shokz](https://omega-destroyer.github.io/PairFree/open-source-shokz-app/)
+- [Denon](https://omega-destroyer.github.io/PairFree/open-source-denon-app/)
 
 ---
 

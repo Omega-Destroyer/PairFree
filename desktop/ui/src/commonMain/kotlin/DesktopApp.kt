@@ -264,6 +264,10 @@ class DesktopApp(
         changed = { invalidate() },
     )
 
+    /** A snapshot of [RowState.presetEdit]: its [PresetEdit.values] is mutated in place by a slider drag, so [RowsKey]
+     * needs a copy taken fresh each time, not the live, same-identity list, to notice a drag changed it. */
+    private data class PresetEditKey(val key: String, val id: String?, val values: List<Int>)
+
     private data class RowsKey(
         val tab: SettingTab,
         val groups: List<SettingGroup>,
@@ -271,6 +275,7 @@ class DesktopApp(
         val strings: DesktopStrings,
         val expanded: String?,
         val pending: Map<String, Int>,
+        val presetEdit: PresetEditKey?,
     )
 
     private var rowsCache: List<Widget>? = null
@@ -279,7 +284,8 @@ class DesktopApp(
     /** The brand's own settings for [tab], as panels, rebuilt only when what they show changes. */
     private fun rows(tab: SettingTab, theme: Theme): List<Widget> {
         val groups = connection.settings.value
-        val key = RowsKey(tab, groups, theme, strings, rowState.expanded, rowState.pending.toMap())
+        val presetEdit = rowState.presetEdit?.let { PresetEditKey(it.key, it.id, it.values.toList()) }
+        val key = RowsKey(tab, groups, theme, strings, rowState.expanded, rowState.pending.toMap(), presetEdit)
         val cached = rowsCache
         if (cached != null && key == rowsKey) return cached
         return SettingRows(groups, tab, SettingWords(strings), strings, theme, rowState, rowCallbacks).panels().also {
@@ -309,7 +315,7 @@ class DesktopApp(
         override fun previewDb(gains: List<Double>, tune: List<io.github.omegadestroyer.pairfree.protocol.EqBandTune>?) = onConnection { equalizer.previewDb(gains, tune) }
         override fun delete(profile: EqProfile) = onConnection { equalizer.delete(profile) }
         override fun exportJson(): String = equalizer.exportJson()
-        override fun importJson(text: String): Boolean = false
+        override fun importJson(text: String): Boolean = equalizer.importJson(text)
     }
 
     /** Strings follow the settings. */
@@ -376,6 +382,7 @@ class DesktopApp(
             measuredAtScale = canvas.scale
             sidebarCache = null
             rowsCache = null
+            contentCache = null
         }
         val theme = theme()
         val ctx = Ctx(canvas, theme, hover, pressed)

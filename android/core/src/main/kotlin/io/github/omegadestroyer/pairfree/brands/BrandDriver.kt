@@ -233,7 +233,7 @@ abstract class TalkDriver<M, T : Talk<M>>(host: DriverHost) : BrandDriver(host) 
     protected abstract fun talk(opened: ControlLink): T?
 
     final override suspend fun serve(opened: ControlLink) {
-        val talk = talk(opened) ?: return
+        val talk = talk(opened) ?: throw NotTalkable()
         this.talk = talk
         link = opened
         val wire = object : TalkWire {
@@ -330,6 +330,9 @@ class NotFound : IOException("not found")
 
 /** AirPods on a phone whose Bluetooth stack LibrePods' list does not include. */
 class NeedsNewerAndroid : IOException("needs Android 17")
+
+/** A [TalkDriver] whose model or firmware this channel has nothing to talk: not a channel that opened and closed. */
+class NotTalkable : RuntimeException("no talk for this model")
 
 /**
  * Everything the app knows about one brand apart from talking to its earbuds: how to tell its earbuds among the paired

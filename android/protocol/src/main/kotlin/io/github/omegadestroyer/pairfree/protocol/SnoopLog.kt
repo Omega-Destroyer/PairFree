@@ -191,9 +191,11 @@ public class SnoopScanner {
         val key = (handle shl 1) or (if (fromEarbuds) 1 else 0)
         val bodyAt = start + 4
         val assembly = when (boundary) {
-            0, 2 -> Assembly(ByteArray(maxOf(length, 64)), 0).also { l2cap[key] = it }
+            // 3 (a complete L2CAP PDU in one HCI packet, some controllers' own use) starts fresh exactly as 0 and 2
+            // do; the completion check below fires in this same call once its one fragment is all there is.
+            0, 2, 3 -> Assembly(ByteArray(maxOf(length, 64)), 0).also { l2cap[key] = it }
             1 -> l2cap[key] ?: return
-            else -> return
+            else -> return // boundary is 2 bits: never reached
         }
         if (assembly.size + length > MAX_L2CAP) {
             l2cap.remove(key)

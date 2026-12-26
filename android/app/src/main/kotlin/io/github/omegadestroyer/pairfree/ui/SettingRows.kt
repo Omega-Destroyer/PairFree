@@ -18,6 +18,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -46,7 +47,10 @@ import io.github.omegadestroyer.pairfree.protocol.SettingTab
 import io.github.omegadestroyer.pairfree.rows.Rows
 import io.github.omegadestroyer.pairfree.rows.Word
 import io.github.omegadestroyer.pairfree.ui.theme.Look
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /** What the file chooser offers for a [Setting.Pick]'s pattern: pictures (GIF where the pattern names it), else MP3. */
 private fun chooserTypes(pattern: String): Array<String> = when {
@@ -77,18 +81,24 @@ internal fun SettingGroups(groups: List<SettingGroup>, tab: SettingTab, onChange
     var presetDraft by remember { mutableStateOf<PresetDraft?>(null) }
     var deletingPreset by remember { mutableStateOf<Pair<String, String>?>(null) }
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     // The row that opened the file chooser; the file is read here and handed to the session through [PickedFiles] (no file is larger than a transfer to earbuds could take).
     var choosing by remember { mutableStateOf<String?>(null) }
     val chooser = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         val key = choosing
         choosing = null
         if (uri != null && key != null) {
-            try {
-                val name = context.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { if (it.moveToFirst()) it.getString(0) else null }
-                val bytes = context.contentResolver.openInputStream(uri)?.use { it.readBytes() }
-                if (name != null && bytes != null) onChange(SettingChange.Choice(key, PickedFiles.hold(name, bytes)))
-            } catch (_: IOException) {
-                // an unreadable file sends nothing
+            scope.launch {
+                try {
+                    val (name, bytes) = withContext(Dispatchers.IO) {
+                        val name = context.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { if (it.moveToFirst()) it.getString(0) else null }
+                        val bytes = context.contentResolver.openInputStream(uri)?.use { it.readBytes() }
+                        name to bytes
+                    }
+                    if (name != null && bytes != null) onChange(SettingChange.Choice(key, PickedFiles.hold(name, bytes)))
+                } catch (_: IOException) {
+                    // an unreadable file sends nothing
+                }
             }
         }
     }
@@ -439,7 +449,7 @@ private fun FindTone(active: Boolean, group: SettingGroup) {
             else -> null
         }
         if (active && side != null) player.playOnSide(FIND_TONE_HZ, FIND_TONE_DB, 1, side, loop = true) else player.stop()
-        onDispose { }
+        onDispose {} // stopping happens above on every change, and the effect above this one calls player.end() on leave
     }
 }
 

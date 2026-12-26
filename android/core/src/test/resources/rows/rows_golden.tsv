@@ -4137,40 +4137,40 @@ OD	ef_voice_language	language_en
 O	ef_voice_language	chinese	language_zh
 O	ef_voice_language	german	language_de
 O	ef_voice_language	japanese	language_ja
-T	eq_0	0 Hz
-T	eq_1	1 Hz
-T	eq_10	10 Hz
-T	eq_100	100 Hz
-T	eq_1000	1 kHz
-T	eq_11	11 Hz
-T	eq_12000	12 kHz
-T	eq_125	125 Hz
-T	eq_160	160 Hz
-T	eq_1600	1 kHz
-T	eq_16000	16 kHz
-T	eq_2	2 Hz
-T	eq_200	200 Hz
-T	eq_2000	2 kHz
-T	eq_250	250 Hz
-T	eq_3	3 Hz
-T	eq_31	31 Hz
-T	eq_3150	3 kHz
-T	eq_4	4 Hz
-T	eq_400	400 Hz
-T	eq_4000	4 kHz
-T	eq_5	5 Hz
-T	eq_500	500 Hz
-T	eq_6	6 Hz
-T	eq_62	62 Hz
-T	eq_63	63 Hz
-T	eq_6300	6 kHz
-T	eq_64	64 Hz
-T	eq_7	7 Hz
-T	eq_8	8 Hz
-T	eq_80	80 Hz
-T	eq_800	800 Hz
-T	eq_8000	8 kHz
-T	eq_9	9 Hz
+T	eq_0	hz(0)
+T	eq_1	hz(1)
+T	eq_10	hz(10)
+T	eq_100	hz(100)
+T	eq_1000	khz(1)
+T	eq_11	hz(11)
+T	eq_12000	khz(12)
+T	eq_125	hz(125)
+T	eq_160	hz(160)
+T	eq_1600	khz(1)
+T	eq_16000	khz(16)
+T	eq_2	hz(2)
+T	eq_200	hz(200)
+T	eq_2000	khz(2)
+T	eq_250	hz(250)
+T	eq_3	hz(3)
+T	eq_31	hz(31)
+T	eq_3150	khz(3)
+T	eq_4	hz(4)
+T	eq_400	hz(400)
+T	eq_4000	khz(4)
+T	eq_5	hz(5)
+T	eq_500	hz(500)
+T	eq_6	hz(6)
+T	eq_62	hz(62)
+T	eq_63	hz(63)
+T	eq_6300	khz(6)
+T	eq_64	hz(64)
+T	eq_7	hz(7)
+T	eq_8	hz(8)
+T	eq_80	hz(80)
+T	eq_800	hz(800)
+T	eq_8000	khz(8)
+T	eq_9	hz(9)
 T	eq_bass	setting_eq_bass
 L	eq_bass	1/1	+1
 L	eq_bass	2/1	+2

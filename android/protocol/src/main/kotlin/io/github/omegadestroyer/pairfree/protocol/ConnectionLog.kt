@@ -46,7 +46,7 @@ public class ConnectionLog private constructor(private val entries: List<Entry>,
         /** The kind of [line] and the text a report may show of it. */
         internal fun clean(line: String): Pair<Kind, String> {
             MESSAGE.find(line)?.let { return Kind.MESSAGE to "${it.groupValues[1].lowercase()} (contents not recorded)" }
-            if (MISSING.containsMatchIn(line)) return Kind.MESSAGE to "${MISSING.find(line)!!.groupValues[1].lowercase()} (contents not recorded)"
+            MISSING.find(line)?.let { return Kind.MESSAGE to "${it.groupValues[1].lowercase()} (contents not recorded)" }
             val masked = LONG_HEX.replace(ReportPrivacy.addresses(line.trim()), "(hex withheld)")
             return Kind.STEP to masked
         }

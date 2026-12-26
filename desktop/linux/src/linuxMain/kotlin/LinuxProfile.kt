@@ -68,6 +68,7 @@ import kotlinx.cinterop.staticCFunction
 import kotlinx.cinterop.toKString
 import kotlinx.cinterop.value
 import kotlin.concurrent.AtomicReference
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -130,8 +131,21 @@ internal object LinuxProfile {
         val deferred = CompletableDeferred<Int>()
         addPending(devicePath, deferred)
         try {
-            withContext(Dispatchers.IO) { onBus { connectProfile(it, devicePath, canonical) } }
-            return withTimeout(CONNECT_TIMEOUT_MS) { deferred.await() }
+            try {
+                withContext(Dispatchers.IO) { onBus { connectProfile(it, devicePath, canonical) } }
+                return withTimeout(CONNECT_TIMEOUT_MS) { deferred.await() }
+            } catch (e: CancellationException) {
+                // withTimeout (or an outer cancellation) can give up on deferred's await in the same instant BlueZ's
+                // NewConnection has already completed it with a descriptor; nobody else will ever see that one, so
+                // it must not leak (it never reaches handleNewConnection's own close: pending still held it then).
+                if (deferred.isCompleted && !deferred.isCancelled) {
+                    try {
+                        platform.posix.close(deferred.getCompleted())
+                    } catch (_: Throwable) {
+                    }
+                }
+                throw e
+            }
         } finally {
             removePending(devicePath)
         }
@@ -378,9 +392,12 @@ internal object LinuxProfile {
         }
     }
 
+    /** Fails fast rather than clobbering an older, still-waiting connect for the same device: BlueZ's `NewConnection`
+     * would otherwise be free to hand the new descriptor to whichever deferred [path] maps to last, stranding the other. */
     private fun addPending(path: String, deferred: CompletableDeferred<Int>) {
         while (true) {
             val current = pending.value
+            if (path in current) throw IOException("already connecting to $path")
             if (pending.compareAndSet(current, current + (path to deferred))) return
         }
     }

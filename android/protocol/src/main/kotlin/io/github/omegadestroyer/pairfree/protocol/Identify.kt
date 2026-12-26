@@ -78,7 +78,8 @@ public object Identify {
         val n = name.trim()
         val words = words(n)
         if (IdentifyTables.NOT_OURS.any { phrase -> containsPhrase(words, words(phrase)) }) return null
-        val byService = Maker.entries.filter { hasOwnService(it, uuids) }
+        val lowerUuids = uuids.map { it.lowercase() }
+        val byService = Maker.entries.filter { hasOwnService(it, lowerUuids) }
         // Two brands' services on one device (a user's "Nothing Ear" listed Nothing's and another brand's, issue #30) are told apart by the name, never guessed.
         val only = byService.singleOrNull()
         // EPOS' headsets open the same serial service as Sennheiser's Nautilus headphones (EPOS was Sennheiser's headset line), so a name of EPOS' decides over it.
@@ -91,7 +92,7 @@ public object Identify {
 
     /** Steps 3 to 5 over [candidates]: a brand word of the name, else the name as a model name, else a word that is also a person's name; null when none says. */
     private fun byName(all: List<Maker>, name: String, words: List<String>): Claim? {
-        fun byWord(m: Maker) = IdentifyTables.BRAND_WORDS.getValue(m.name).any { w -> containsPhrase(words, words(w)) }
+        fun byWord(m: Maker) = brandWordLists.getValue(m.name).any { phrase -> containsPhrase(words, phrase) }
         // HONOR's FlyPods hold Huawei's word; a name HONOR's own words claim is HONOR's.
         val candidates = if (Maker.HONOR in all && byWord(Maker.HONOR)) all - Maker.HUAWEI else all
         return single(candidates.filter { it.name !in IdentifyTables.WEAK_BRANDS && byWord(it) })
@@ -108,8 +109,8 @@ public object Identify {
 
     private class Claim(val value: Maker?)
 
-    private fun hasOwnService(m: Maker, uuids: List<String>): Boolean {
-        val list = uuids.map { it.lowercase() }
+    /** [list] is already lowercase (the caller lowercases the device's UUIDs once for every brand). */
+    private fun hasOwnService(m: Maker, list: List<String>): Boolean {
         return when (m) {
             Maker.SOUNDCORE -> list.any(SoundcoreModels::isVendorService)
             Maker.SAMSUNG -> SamsungModels.hasOwnService(list)
@@ -179,8 +180,15 @@ public object Identify {
         Maker.SAMSUNG, Maker.BOSE -> false
     }
 
+    private val WORD_SPLIT = Regex("[^A-Z0-9+\u0400-\u04FF]+")
+
     /** The name's words, upper case: letters (Latin and Cyrillic), digits and +, split at anything else. */
-    private fun words(s: String): List<String> = s.uppercase().split(Regex("[^A-Z0-9+\u0400-\u04FF]+")).filter { it.isNotEmpty() }
+    private fun words(s: String): List<String> = s.uppercase().split(WORD_SPLIT).filter { it.isNotEmpty() }
+
+    /** Every brand's own words, pre-split, so a scan's repeated [maker] calls don't re-split the same phrases. */
+    private val brandWordLists: Map<String, List<List<String>>> by lazy {
+        Maker.entries.associate { it.name to IdentifyTables.BRAND_WORDS.getValue(it.name).map { phrase -> words(phrase) } }
+    }
 
     private fun containsPhrase(words: List<String>, phrase: List<String>): Boolean =
         phrase.isNotEmpty() && (0..words.size - phrase.size).any { i -> phrase.indices.all { words[i + it] == phrase[it] } }

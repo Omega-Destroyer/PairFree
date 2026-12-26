@@ -45,8 +45,24 @@ internal class LinuxRfcommLink(
     private val log: ((String) -> Unit)?,
 ) : ControlLink {
     private val descriptor = AtomicInt(UNOPENED)
+    // How many send/recv syscalls are between their fd check and actually running: close() waits for this to reach
+    // zero before freeing the fd number, so a close()+reopen elsewhere can never have a stale syscall land on its
+    // new, same-numbered socket (a closed fd is free for the kernel to hand straight back out).
+    private val inFlight = AtomicInt(0)
     private val writeLock = Mutex()
     private var lastWrite: TimeMark? = null
+
+    /** True once registered as using [fd]; a close() already past its own check wins, so a late caller gets false. */
+    private fun beginIo(fd: Int): Boolean {
+        inFlight.fetchAndAdd(1)
+        if (descriptor.load() == fd) return true
+        inFlight.fetchAndAdd(-1)
+        return false
+    }
+
+    private fun endIo() {
+        inFlight.fetchAndAdd(-1)
+    }
 
     override suspend fun connect() {
         if (descriptor.load() != UNOPENED) throw IOException("link is already closed or connected")
@@ -65,9 +81,13 @@ internal class LinuxRfcommLink(
             if (fd < 0) throw IOException("not connected")
             var sent = 0
             while (sent < frame.size) {
-                if (descriptor.load() != fd) throw IOException("RFCOMM channel closed")
-                val count = frame.usePinned {
-                    send(fd, it.addressOf(sent), (frame.size - sent).toULong(), MSG_NOSIGNAL)
+                if (!beginIo(fd)) throw IOException("RFCOMM channel closed")
+                val count = try {
+                    frame.usePinned {
+                        send(fd, it.addressOf(sent), (frame.size - sent).toULong(), MSG_NOSIGNAL)
+                    }
+                } finally {
+                    endIo()
                 }
                 if (count <= 0L) throw IOException("RFCOMM send failed (errno $errno)")
                 sent += count.toInt()
@@ -89,7 +109,12 @@ internal class LinuxRfcommLink(
         while (true) {
             val fd = descriptor.load()
             if (fd < 0) throw IOException("RFCOMM channel closed")
-            val count = buffer.usePinned { recv(fd, it.addressOf(0), buffer.size.toULong(), 0) }
+            if (!beginIo(fd)) throw IOException("RFCOMM channel closed")
+            val count = try {
+                buffer.usePinned { recv(fd, it.addressOf(0), buffer.size.toULong(), 0) }
+            } finally {
+                endIo()
+            }
             if (count <= 0L) throw IOException("RFCOMM channel closed (errno $errno)")
             emit(buffer.copyOf(count.toInt()))
         }
@@ -101,7 +126,13 @@ internal class LinuxRfcommLink(
             if (fd == CLOSED) return
             if (descriptor.compareAndSet(fd, CLOSED)) {
                 if (fd >= 0) {
+                    // Wakes a blocked recv() (returns 0) and a blocked send() (fails) at once, without yet freeing
+                    // the fd number for the kernel to reuse.
                     shutdown(fd, SHUT_RDWR)
+                    // Every send()/reads() syscall checks descriptor against its own fd before running one; this
+                    // waits for whichever are already past that check (and so still own a use of this fd) to finish,
+                    // which shutdown() above makes prompt, before the fd number is actually freed by closeSocket.
+                    while (inFlight.load() > 0) Unit
                     closeSocket(fd)
                 }
                 return

@@ -1,0 +1,49 @@
+PairFree device report
+Paste this whole report into a new issue at
+https://github.com/Omega-Destroyer/PairFree/issues to help check
+this model. It holds no serial number, address or other personal data.
+
+Model:           HONOR Earbuds 3 Pro (IRO-T10)
+Firmware:        6.0.0.178(T82)
+App:             PairFree 0.40.0
+OS:              Android 16 (API 36), Samsung Galaxy S22+ (SM-S906B)
+Captured:        2026-12-25
+
+The first HONOR product tried on real hardware (issue #513). Settings confirmed working by
+the reporter, who changed each at least once and watched the earbuds answer:
+
+- battery of both earbuds and the case, firmware, connecting on its own
+- noise control and all four strengths; the strength is kept after Off and Transparency, and
+  "Strength now" follows Intelligent
+- AI awareness and its time; speaking switched to Transparency and back after stopping
+- double tap on each side, press and hold, and the noise modes to cycle
+- wear detection, two devices at once, and the switch between HONOR devices
+- the paired devices list with seven devices, connecting and disconnecting a second phone, the
+  preferred device, and automatic connection per device
+- the beep on each earbud, start and stop
+- "Use for sound on this phone"
+
+Found wrong or missing by the report (see data/completeness.json for each item's status):
+
+- the fit test always ends with "No result": the earbuds answer "too noisy" as soon as PairFree
+  plays its test sound, which HONOR AI Space does not play (honor-earbuds-3-pro-fit-test-sound)
+- noise strength starts at Cozy (0) after reconnecting with noise control off, instead of the
+  level that was last chosen (honor-earbuds-3-pro-strength-after-reconnect)
+- both find buttons show the action label ("Make the earbuds beep") instead of their titles, so
+  they cannot be told apart (honor-earbuds-3-pro-find-button-labels)
+- "Triple tap" shows with "No action" as its only choice; HONOR AI Space has no triple tap for
+  this model (honor-earbuds-3-pro-no-triple-tap)
+- the Sound tab's "no equalizer" text names PeatsAudio, which is the SOUNDPEATS app, not HONOR's
+  (honor-earbuds-3-pro-eq-unavailable-wrong-app-name)
+- "Game mode" is preselected as the second notification button, though this model has none
+  (honor-earbuds-3-pro-game-mode-notification-default)
+- the connection log in the report lists each message twice (general gap, see #516)
+
+Facts from the recording, not yet in docs/honor/PROTOCOL.md:
+- 0108 and 0127 tag 03 is charging, in order left, right, case
+- 2b03 tag 08 is the left earbud and tag 09 the right, 01 in, 00 out
+- 2b25 01= 02= reads whether each earbud is worn
+- 2b27 can come in either order, left first or right first
+- 2b36 is answered with 7f=000186a0, then the earbuds push 2b37 and 2b35
+- 2b66 (voice wake-up) and 2b61 (ear health) get no answer from this model
+- the Bluetooth name is exactly the store name

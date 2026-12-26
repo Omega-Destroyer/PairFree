@@ -1,0 +1,24 @@
+PairFree device report
+Paste this whole report into a new issue at
+https://github.com/Omega-Destroyer/PairFree/issues to help check
+this model. It holds no serial number, address or other personal data.
+
+Bluetooth name:  Airdopes 800
+Brand:           boAt
+Model:           Airdopes 800
+Protocol family: bes
+Firmware:        unknown
+Battery:         100/90/13
+Settings read:   boat_dolby, boat_mimi, boat_key_left_single, boat_key_right_single,
+                 boat_key_left_double, boat_key_right_double, boat_key_left_triple,
+                 boat_key_right_triple, boat_key_left_long, boat_key_right_long,
+                 boat_in_ear, multipoint
+Charging case:   none
+Bytes received:  3433
+Channel:         2985 bytes sent, 3433 received
+App:             PairFree 0.40.0
+OS:              Android 15 (API 35)
+Captured:        2026-12-26
+
+The first boAt product tried on real hardware (issue #521). The reporter did not say which
+settings, if any, failed to change the earbuds; this is the raw report only.

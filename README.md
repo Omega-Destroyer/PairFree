@@ -136,7 +136,7 @@ comes from the brands' own apps, other open-source projects and the reports of p
 |-------|--------|-----------------------|
 | [SOUNDPEATS](docs/devices/soundpeats.md) | 88 | Air4 Pro, Air5 Pro+, Aura Nebula, C30, Clip1, H3, POP Clip2, T3 Pro, TRUEFREE Clip C10 |
 | [Soundcore (Anker)](docs/devices/soundcore.md) | 83 | AeroClip, Liberty 4 NC, Life Note 3i, Note 3i, Life Tune, Tune, Life Tune XR, Motion+, P30i, R50i NC, Q20I, Sleep A20, Space A40, soundcore H30i, soundcore P42i |
-| [Samsung Galaxy Buds](docs/devices/samsung.md) | 16 | Buds3 Pro |
+| [Samsung Galaxy Buds](docs/devices/samsung.md) | 16 | Buds FE, Buds3 Pro |
 | [Sony](docs/devices/sony.md) | 24 | WF-1000XM5, WF-1000XM6, WF-C500, WH-1000XM4 |
 | [Bose](docs/devices/bose.md) | 22 | QC Ultra 2 HP, QuietComfort Headphones |
 | [JBL](docs/devices/jbl.md) | 112 | Endurance Peak 4, Live Buds 3, TUNE BUDS, Tour Pro 3, Wave Beam 2, Wave Buds 2 |
@@ -165,8 +165,8 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [TOZO](docs/devices/tozo.md) | 189 | — |
 | [Walker's](docs/devices/walkers.md) | 15 | — |
 | [EPOS](docs/devices/epos.md) | 22 | — |
-| [HONOR](docs/devices/honor.md) | 91 | — |
-| [boAt](docs/devices/boat.md) | 79 | — |
+| [HONOR](docs/devices/honor.md) | 91 | HONOR Earbuds 3 Pro |
+| [boAt](docs/devices/boat.md) | 79 | Airdopes 800 |
 | [GOBOULT](docs/devices/goboult.md) | 30 | — |
 | [Technics](docs/devices/technics.md) | 9 | — |
 | [HOCO](docs/devices/hoco.md) | 39 | — |
@@ -176,7 +176,7 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [UGREEN](docs/devices/ugreen.md) | 14 | — |
 | [Edifier](docs/devices/edifier.md) | 231 | — |
 | [Vivo](docs/devices/vivo.md) | 21 | — |
-| **Total: 42 brands** | **2171** | **67 tried** |
+| **Total: 42 brands** | **2171** | **70 tried** |
 <!-- devices-summary:end -->
 
 ## Help add your model

@@ -4534,6 +4534,31 @@
       ]
     },
     {
+      "id": "samsung-buds-fe-outside-double-tap-not-in-app",
+      "brand": "samsung",
+      "models": [
+        "Galaxy Buds FE (SM-R400N)"
+      ],
+      "status": "open",
+      "what": "Issue #528: PairFree shows 'Double tap the edge for volume' (outside_double_tap) for the Buds FE, and the earbuds answer it (outside_double_tap = false in the state message), but the reporter says Samsung Wearable doesn't have this control for this model. SamsungStatus decodes the field whenever the state message carries it, with no per-model gate, so a field the earbuds report but the model's own app never shows is still offered.",
+      "reported": "issue #528, 2026-12-26",
+      "read": [
+        {
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/samsung/SamsungStatus.kt",
+          "what": "outside_double_tap is read from the state message by revision alone (u8(14), u8(31) or u8(32) depending on revision), with no check against which models Samsung Wearable actually shows the row for."
+        }
+      ],
+      "needs": "Confirmation from another Buds FE owner, or from Samsung Wearable's own resources, of which models the row belongs to, so SamsungSession can gate it by model rather than by the state message alone.",
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/samsung",
+          "glob": "SamsungStatus\\.kt$",
+          "pattern": "outside_double_tap",
+          "expect": "some"
+        }
+      ]
+    },
+    {
       "id": "samsung-buds3-pro-home-crash",
       "brand": "samsung",
       "models": [
@@ -8640,6 +8665,30 @@
       "reported": "found while building GOBOULT, 2026-12-24"
     },
     {
+      "id": "kz-an01-no-control-channel",
+      "brand": "kz",
+      "models": [
+        "KZ AN01"
+      ],
+      "status": "not-applicable",
+      "what": "Issue #511: the AN01 is one of the classic-only adapters named in issues #105 and #373 (docs/kz/OPEN.md, 'Products named in issues #105 and #373'): SPP 1101, Audio Sink 110b, AVRCP 110c/110e, A2DP 110d, Handsfree 111e and PnP 1200 only, PnP vendor 0x05D6 (JieLi) product 0x000A. KZ Audio's own app only scans and connects over JieLi's BLE advert and GATT service (ae00/ae01/ae02); it has no route to a classic-only adapter like this one. The reporter confirmed this on real hardware: JieLi RCSP and GAIA both over serial and LE got no answer at all (not even a JieLi RcspAuth challenge reply), on a patched build that listed the AN01 as KZ.",
+      "reported": "issue #511, 2026-12-26",
+      "read": [
+        {
+          "path": "docs/kz/OPEN.md",
+          "what": "'Products named in issues #105 and #373': the APK's BluetoothOption, DeviceConnectState and ParseDataUtil only scan and connect over JieLi's BLE advert and GATT service; a classic-only adapter has no app route."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "docs/kz",
+          "glob": "OPEN\\.md$",
+          "pattern": "Products named in issues #105 and #373",
+          "expect": "some"
+        }
+      ]
+    },
+    {
       "id": "kz-hardware-confirmation",
       "brand": "kz",
       "models": [
@@ -11262,21 +11311,103 @@
       "models": [
         "All HONOR products"
       ],
-      "status": "needs-report",
-      "what": "Nothing has been tried on a HONOR earbud or headphone; the Bluetooth names are from the app's lists and may differ.",
-      "reported": "HONOR AI Space read, 2026-12-24",
-      "needs": "A device report from any HONOR model (Device tab, Copy device report), and the connection report if it does not connect.",
+      "status": "built",
+      "what": "Issue #513 (2026-12-25) tried the HONOR Earbuds 3 Pro on real hardware (firmware 6.0.0.178, Galaxy S22+, HCI snoop log): battery, firmware, noise control and all four strengths, AI awareness, double tap, press and hold, noise-mode cycling, wear detection, two devices at once, the paired devices list, find earbuds and 'Use for sound on this phone' all work as HONOR AI Space has them. A handful of gaps the report found are their own items (honor-earbuds-3-pro-fit-test-sound, honor-earbuds-3-pro-strength-after-reconnect). The rest of the HONOR catalogue is still untried.",
+      "reported": "issue #513, 2026-12-25",
       "read": [
         {
           "path": "data/honor/devices.json",
-          "what": "the products generated from HONOR AI Space and its server files, none marked as tried"
+          "what": "the Earbuds 3 Pro's reports field now carries data/honor/reports/IRO-T10_6.0.0.178_issue513.txt"
         }
       ],
       "evidence": [
         {
           "root": "data/honor",
           "glob": "devices\\.json$",
-          "pattern": "HONOR Earbuds",
+          "pattern": "issue513",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "honor-earbuds-3-pro-fit-test-sound",
+      "brand": "honor",
+      "models": [
+        "HONOR Earbuds 3 Pro (IRO-T10)"
+      ],
+      "status": "open",
+      "what": "Issue #513: the fit test always ends with 'No result'. PairFree plays a test sound on the phone (HonorTalk.fitSound = hasFit); about 0.3 s later the earbuds push 'too noisy' twice, because HONOR AI Space's own fit test plays nothing on the phone. The screen also wrongly says noise control turns off for the test (it looks the model up in the SOUNDPEATS table only, so fitKeepsAnc had no effect for any other brand). A pull request (#514, by the reporter) turns the phone sound off for HONOR and has the fit screen use modelOf instead of a SOUNDPEATS-only lookup; not yet merged.",
+      "reported": "issue #513, 2026-12-25; fix proposed in pull request #514",
+      "read": [
+        {
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/honor/HonorTalk.kt",
+          "what": "EarbudState.fitSound = hasFit with no per-brand override, so HONOR plays the phone's test sound like SOUNDPEATS, which the earbuds answer as too noisy."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/honor",
+          "glob": "HonorTalk\\.kt$",
+          "pattern": "fitSound",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "honor-earbuds-3-pro-strength-after-reconnect",
+      "brand": "honor",
+      "models": [
+        "HONOR Earbuds 3 Pro (IRO-T10)"
+      ],
+      "status": "open",
+      "what": "Issue #513: with Ultra chosen, turning noise control off and reconnecting makes the strength shown start at Cozy (the earbuds answer 2b2a 01=0000, so level becomes 0), and the first switch back to Cancelling then writes 2b04 01=0100 (Cozy) instead of the level last chosen. Not read beyond the report's own trace.",
+      "reported": "issue #513, 2026-12-25",
+      "needs": "A device report after the same steps (choose a strength, turn noise control off, reconnect, turn it back on) to confirm 2b2a always reports 0 there, or whether a different read (2b63, which answers once after reconnect with the last-used value in other sequences) should be preferred."
+    },
+    {
+      "id": "honor-earbuds-3-pro-labels",
+      "brand": "honor",
+      "models": [
+        "HONOR Earbuds 3 Pro (IRO-T10)"
+      ],
+      "status": "open",
+      "what": "Issue #513, three label problems: both find buttons show the action label ('Make the earbuds beep') instead of their titles, so Ring left and Ring right cannot be told apart; the triple-tap row shows with 'No action' as its only choice, because 0126 answers 03=09ff and action 09 has no word in COMMAND_WORDS, while HONOR AI Space has no triple tap for this model; and the notification's second button is preselected to Game mode though this model has none (Status.kt: 'By default the first steps the noise mode, the second turns game mode on or off', with no per-model check). A pull request (#514, by the reporter) renames the find labels and hides a tap row when 'No action' is its only choice; the notification default is not covered by that pull request.",
+      "reported": "issue #513, 2026-12-25; two of three fixes proposed in pull request #514",
+      "read": [
+        {
+          "path": "android/app/src/main/kotlin/io/github/omegadestroyer/pairfree/status/Status.kt",
+          "what": "line 88: 'By default the first steps the noise mode, the second turns game mode on or off', with no check for whether the model has a game mode."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/app/src/main/kotlin/io/github/omegadestroyer/pairfree/status",
+          "glob": "Status\\.kt$",
+          "pattern": "the second turns game mode",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "app-eq-unavailable-text-names-peatsaudio",
+      "brand": "soundpeats",
+      "models": [
+        "Every model of every brand with no equalizer built"
+      ],
+      "status": "open",
+      "what": "Issue #513: HONOR AI Space has no equalizer for the Earbuds 3 Pro, and the Sound tab's 'no equalizer' text (eq_unavailable in strings.xml) names 'the official PeatsAudio app', which is SOUNDPEATS' app, on every brand, not only HONOR's. The string is shared app-wide with no brand placeholder.",
+      "reported": "issue #513, 2026-12-25",
+      "read": [
+        {
+          "path": "android/app/src/main/res/values/strings.xml",
+          "what": "eq_unavailable: 'It takes a few minutes with the official PeatsAudio app.' with no %1$s for the brand's own app name."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/app/src/main/res/values",
+          "glob": "strings\\.xml$",
+          "pattern": "eq_unavailable",
           "expect": "some"
         }
       ]
@@ -11570,9 +11701,9 @@
         "All GOBOULT products"
       ],
       "status": "needs-report",
-      "what": "No GOBOULT product has been tried with PairFree: which family each answers, whether the replies are laid out as the app parses them and whether each setting changes the earbuds.",
-      "reported": "issues #326 #445",
-      "needs": "A device report (or the connection report if it does not connect) from a GOBOULT owner, naming the model and which settings changed the earbuds. The maker's server names the real catalogue now (data/goboult/server_products.json, 28 products): most wanted are the two already reported, Z40 Pro V2.0 and Z40, and any of the server's named products (Astra/UFO, Mustang Dyno, M80, Mustang Dash/Derby, Klarity 3, Mustang Torq, Z40 Pro V2 ANC, Tenet, Y1, S49, S42, Raven, Earl, ANChor, FluidX, FluidX Pro, Q, Q Mustang, Mustang Thunder, Soniq, Mustang Sprint).",
+      "what": "No GOBOULT product has been tried with PairFree: which family each answers, whether the replies are laid out as the app parses them and whether each setting changes the earbuds. Issue #512 (2026-12-25, PairFree 0.40.0) is the first real try, on the Z40 Pro V2.0: 'Protocol family: neither probe was answered' after 210 bytes sent and 17 received over nine minutes of retries, so this unit answers neither the JieLi nor the Bluetrum route PairFree tries for it.",
+      "reported": "issues #326 #445 #512",
+      "needs": "A debug build's Logcat (adb logcat -s PairFree) of a GOBOULT connection, or a Bluetooth HCI snoop log taken with the Goboult Amp app, to see what the 17 bytes the Z40 Pro V2.0 did send were, and whether a different serial channel or BLE route answers. The maker's server names the real catalogue now (data/goboult/server_products.json, 28 products): most wanted are the two already reported, Z40 Pro V2.0 and Z40, and any of the server's named products (Astra/UFO, Mustang Dyno, M80, Mustang Dash/Derby, Klarity 3, Mustang Torq, Z40 Pro V2 ANC, Tenet, Y1, S49, S42, Raven, Earl, ANChor, FluidX, FluidX Pro, Q, Q Mustang, Mustang Thunder, Soniq, Mustang Sprint).",
       "read": [
         {
           "path": "docs/goboult/PROTOCOL.md",
@@ -12335,8 +12466,8 @@
         "OpenRun Pro 2"
       ],
       "status": "needs-report",
-      "what": "Issues #217 and #488 agree the OpenRun Pro 2's SDP list shows only the firmware-update service (66666666-...), not the FEF0 service the app still opens for this model; PairFree follows the app (FEF0) until a report says which one actually answers for control.",
-      "reported": "issues #217, #488",
+      "what": "Issues #217 and #488 agree the OpenRun Pro 2's SDP list shows only the firmware-update service (66666666-...), not the FEF0 service the app still opens for this model; PairFree follows the app (FEF0) until a report says which one actually answers for control. Issue #518 (2026-12-26, PairFree 0.30.0, before Shokz was a brand) shows the same SDP list a third time: 110b, 110e, 111e and 66666666-..., still no FEF0.",
+      "reported": "issues #217, #488, #518",
       "needs": "A report from an OpenRun Pro 2 owner: does PairFree connect over FEF0, and if not, which service answers?",
       "read": [
         {

@@ -349,6 +349,7 @@
       "names": [
         "Galaxy Buds FE"
       ],
+      "reports": ["data/samsung/reports/SM-R400N_R400NXXU0AYF1_issue528.txt"],
       "galaxybudsclient": {
         "device": "BudsFe",
         "generation": 7,

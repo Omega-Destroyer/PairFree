@@ -1,5 +1,5 @@
 {
- "_about": "boAt's earbuds, headphones and neckbands as boAt Hearables holds them (docs/boat/PROTOCOL.md): the service of each chip family, the commands each family's classes build (1.8.4, checked against 1.9.1 for what changed) and the products of the app's own list, read from the app after the owner signed in, with those its code names besides (transport = family, chip = the flags of what their rows may show). Nothing here was tried on a device.",
+ "_about": "boAt's earbuds, headphones and neckbands as boAt Hearables holds them (docs/boat/PROTOCOL.md): the service of each chip family, the commands each family's classes build (1.8.4, checked against 1.9.1 for what changed) and the products of the app's own list, read from the app after the owner signed in, with those its code names besides (transport = family, chip = the flags of what their rows may show). The Airdopes 800 was tried on real hardware in issue #521 (2026-12-26); the rest are not tried yet.",
  "wire": {
   "wuqi_uuid": "00007034-0000-1000-8000-00805f9b34fb",
   "bes_uuid": "66666666-6666-6666-6666-666666666666",
@@ -1047,6 +1047,10 @@
    "bluetooth_names": [
     "Airdopes 800",
     "boAt Airdopes 800"
+   ],
+   "tested": true,
+   "reports": [
+    "data/boat/reports/airdopes_800_issue521.txt"
    ]
   },
   {

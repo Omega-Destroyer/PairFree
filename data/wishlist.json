@@ -154,8 +154,14 @@
     {
       "id": "linux-appimage-flatpak",
       "brand": "all",
-      "what": "Other Linux packages: an AppImage and a Flatpak on Flathub, besides the release tarball.",
-      "reported": "issue #111"
+      "what": "Other Linux packages besides the release tarball: the AppImage shipped in PairFree 0.32.0 (issue #111, closed). A Flatpak on Flathub is still open, tracked in issue #523, and blocked on Bluetooth permissions inside Flatpak's sandbox; a package manager install script (openSUSE's zypper, pull request #529) and other Linux packaging pull requests (#524 perf, #526 CI) are also pending.",
+      "reported": "issue #111, #523"
+    },
+    {
+      "id": "widget-battery-levels",
+      "brand": "all",
+      "what": "The home screen widget shows only the control buttons; a request to add battery levels for left, right and the case (and a 'Disconnected' state showing the last known levels) to the widget itself, alongside or instead of a button.",
+      "reported": "issue #527"
     },
     {
       "id": "philips-tat5000",
@@ -262,7 +268,7 @@
     {
       "id": "apple-try-anyway-unlisted-phones",
       "brand": "apple",
-      "what": "AirPods on a phone whose Bluetooth stack is not on LibrePods' list (Android 15 and earlier, other makers): PairFree does not try the L2CAP channel and says it needs Android 17 (owner's choice, 2026-10-15). Two users on Android 14 and 15 (a Samsung A72 and a Xiaomi Mi 8 Pro on an AOSP build) ask for it, one saying the CAPod app works; CAPod's way of reading the AirPods has not been read, so that does not show the channel would open. An option to try anyway is for the owner to decide.",
+      "what": "AirPods on a phone whose Bluetooth stack is not on LibrePods' list (Android 15 and earlier, other makers): PairFree does not try the L2CAP channel and says it needs Android 17 (owner's choice, 2026-10-15). Two users on Android 14 and 15 (a Samsung A72 and a Xiaomi Mi 8 Pro on an AOSP build) ask for it, one saying the CAPod app works; CAPod's way of reading the AirPods has not been read, so that does not show the channel would open. A later comment (#304, 2026-12-26) asks specifically for a settings option the user can turn on themselves, rather than widening the phone list. An option to try anyway is for the owner to decide.",
       "reported": "issues #281 #304; issue #372 (a pair named Breaking Air 3, listing Apple's service, on a HONOR phone with Android 16)"
     },
     {

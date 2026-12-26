@@ -101,6 +101,7 @@
   },
   "weak_brands": ["WALKERS"],
   "not_ours": [
+    "Tribit",
     "EPOS EXPAND",
     "Pixel Watch",
     "OnePlus Watch",
@@ -150,6 +151,7 @@
     {"name": "EAH-A800", "brand": "TECHNICS", "model": "EAH-A800"},
     {"name": "Technics EAH-AZ100", "brand": "TECHNICS", "model": "EAH-AZ100"},
     {"name": "Technics EAH-A1000", "brand": "TECHNICS", "model": "EAH-A1000"},
+    {"name": "Tribit StormBox Micro 2", "brand": null, "uuids": ["0cf12d31-fac3-4553-bd80-d6832e7c3119"], "note": "issue #517: the same service Soundcore's A3119 lists, on a Tribit speaker that answers different frames"},
     {"name": "Technics SC-C70MK2", "brand": null},
     {"name": "Technics CD Player", "brand": null},
     {"name": "Digital Razor BT 2.0", "brand": "WALKERS", "model": "Razor", "note": "Walker's Link 6.0.4: the classic name the app matches"},

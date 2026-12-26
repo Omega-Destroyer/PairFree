@@ -141,9 +141,11 @@ class StatusService : Service() {
     }
 
     /**
-     * While the channel is not open, checks every few seconds that the earbuds are still connected to the
-     * phone for sound, and ends the notification once they are not: a missed disconnect broadcast otherwise
-     * left it on Connecting while PairFree kept trying earbuds that were in their case.
+     * While the channel is not open, checks every few seconds (backing off as it keeps finding the earbuds still
+     * connected, up to [MAX_LINK_CHECK_MS]) that they are still connected to the phone for sound, and ends the
+     * notification once they are not: a missed disconnect broadcast otherwise left it on Connecting while PairFree
+     * kept trying earbuds that were in their case. While the channel is open there is nothing to notice quickly, so
+     * this still wakes rarely (every [IDLE_LINK_CHECK_MS]) as the fallback for a disconnect broadcast that never came.
      */
     private suspend fun watchLink() {
         var wait = LINK_CHECK_MS

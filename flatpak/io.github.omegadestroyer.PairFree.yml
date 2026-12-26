@@ -40,18 +40,35 @@
 #   - BLE GATT (LinuxGatt.kt: AcquireNotify/AcquireWrite over org.bluez's D-Bus calls, the kernel socket handed
 #     over as a Unix fd) needs only --system-talk-name=org.bluez, the same as any other D-Bus method call; no
 #     raw socket is opened in the sandboxed process for this path, so there is nothing else to block it.
-#   - Classic serial (RFCOMM+SDP: LinuxRfcommLink.kt's socket(AF_BLUETOOTH, SOCK_STREAM, BTPROTO_RFCOMM) and
-#     LinuxSdp.kt's BlueZ SDP client, which opens its own AF_BLUETOOTH/L2CAP socket) does NOT work inside Flatpak's
-#     sandbox, with any finish-args: a direct test built and run in this same sandbox got
-#     `errno=97 (Address family not supported by protocol)` from socket(AF_BLUETOOTH, ...), unchanged by adding
-#     --device=all. This is bubblewrap's seccomp filter, not a D-Bus permission, and no finish-args token lifts
-#     it. Most brands PairFree supports use this classic channel, so as shipped today, this Flatpak can open only
-#     the BLE GATT brands' Linux channel (JBL's gatt models, Sennheiser's and Baseus' LE-only products, Skullcandy's
-#     Qualcomm models over LE) inside the sandbox; the rest show PairFree's own "could not open" failure, same as
-#     a real connection failure, not a crash. The fix is a real code change, not a manifest one: port
-#     LinuxRfcommLink/LinuxSdp to register as an org.bluez.Profile1 (RegisterProfile), so BlueZ opens the RFCOMM
-#     channel itself and hands the already-connected socket to the app as a Unix fd over D-Bus (NewConnection),
-#     the same pattern LinuxGatt.kt already uses for GATT. That port was not done in this pass.
+#   - Classic serial (RFCOMM+SDP) used to open a raw socket(AF_BLUETOOTH, SOCK_STREAM, BTPROTO_RFCOMM) directly
+#     (LinuxRfcommLink.kt) and its own SDP client (LinuxSdp.kt, over a second AF_BLUETOOTH/L2CAP socket), and that
+#     does NOT work inside Flatpak's sandbox, with any finish-args: a direct test built and run in this same
+#     sandbox got `errno=97 (Address family not supported by protocol)` from socket(AF_BLUETOOTH, ...), unchanged
+#     by adding --device=all. This is bubblewrap's seccomp filter, not a D-Bus permission, and no finish-args
+#     token lifts it. Fixed (this pass, not the one that wrote the rest of this manifest): LinuxRfcommLink.kt now
+#     opens the channel through LinuxProfile.kt, which registers PairFree as an org.bluez.Profile1 and calls
+#     Device1.ConnectProfile; BlueZ does the SDP search itself and hands the already-connected socket over as a
+#     Unix fd via NewConnection, the same D-Bus-handed-descriptor pattern LinuxGatt.kt already used for GATT. No
+#     raw AF_BLUETOOTH socket is opened by the sandboxed process on this path any more, and no new permission is
+#     needed for it: it is the same --system-talk-name=org.bluez as every other BlueZ call. LinuxSdp.kt's own raw
+#     SDP socket stays only for pairfree-linux-diag's standalone "channel" check, which is not part of any brand's
+#     connect path and is not expected to work inside this sandbox (not fixed, and not needed to be: see docs/LINUX.md).
+#     Verified (this pass, 2026-12-26): rebuilt this manifest's binary and reran `flatpak-builder --run builddir
+#     flatpak/io.github.omegadestroyer.PairFree.yml gdbus call --system --dest org.bluez --object-path /org/bluez
+#     --method org.bluez.ProfileManager1.RegisterProfile /io/.../profile/test '<uuid>' '{}'` inside the sandbox
+#     (a Fedora 44 container with a real system `dbus-daemon` running, since the bare container this was tried in
+#     has no bluetoothd or desktop session of its own). The call reached the real system bus and came back
+#     `GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.bluez was not provided by any .service
+#     files` -- a bus-level answer (there is no bluetoothd in this container to own that name), not a sandbox- or
+#     seccomp-level refusal (no `errno=97`, no "Could not connect", no AccessDenied from the D-Bus proxy) -- the
+#     same style of signal this manifest's earlier GATT check used to call that path verified. The first attempt
+#     at this needed two unrelated container fixes first, neither specific to PairFree: `flatpak-builder` needs
+#     `/dev/fuse` or `--disable-rofiles-fuse`, and bubblewrap needs a real or privileged user namespace (the
+#     original container had neither). With those fixed, building and running the sandboxed call worked without
+#     any manifest change: --system-talk-name=org.bluez (already present, below) is all this path needs. Real
+#     hardware (an actual bluetoothd owning org.bluez and a paired device) was not available in this pass; see
+#     docs/LINUX.md and data/wishlist.json's linux-appimage-flatpak entry for the exact wording of what remains
+#     open.
 #
 # External helper programs (Processes.kt's g_spawn_* with G_SPAWN_SEARCH_PATH, FileDialogs.kt): zenity/kdialog
 # (equalizer import/export), paplay/pw-play/aplay and pactl (the hearing, seal and fit tests' tones and volume),

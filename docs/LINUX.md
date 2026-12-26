@@ -48,7 +48,7 @@ checked route.
 The same installer runs from the upstream repository without unpacking anything first:
 
 ```
-curl -fsSL https://raw.githubusercontent.com/Omega-Destroyer/PairFree/v0.45.1/tools/install_linux.sh | sh
+curl -fsSL https://raw.githubusercontent.com/Omega-Destroyer/PairFree/v0.45.2/tools/install_linux.sh | sh
 ```
 
 The address names a release's tag, not `main`: the installer you run is the one that release was made with (change the version in it to install another
@@ -83,10 +83,20 @@ account to actually submit, which has not been done.
 **What works inside the sandbox and what does not**, checked with `flatpak-builder --run` and a small test program:
 Bluetooth LE command services (GATT: JBL's gatt models, Sennheiser's and Baseus' LE-only products, Skullcandy's Qualcomm models) reach BlueZ
 over `--system-talk-name=org.bluez` alone, the same D-Bus-handed file descriptor the Linux build already uses for them
-(`LinuxGatt.kt`). Classic serial Bluetooth (RFCOMM and its SDP lookup, `LinuxRfcommLink.kt` and `LinuxSdp.kt`), which most brands use, opens a
-raw `AF_BLUETOOTH` socket, and Flatpak's sandbox refuses that outright (`errno 97`, unaffected by `--device=all`; there is no permission for
-it) — so most brands cannot open inside this Flatpak yet. Fixing that needs those two files ported to register as a BlueZ `Profile1`, so BlueZ
-opens the channel and hands over the already-connected socket the same way GATT's does; not done. Helper programs the Linux build shells out
+(`LinuxGatt.kt`). Classic serial Bluetooth (RFCOMM, which most brands use) used to open a raw `AF_BLUETOOTH` socket directly
+(`LinuxRfcommLink.kt`) plus its own SDP lookup over a second such socket (`LinuxSdp.kt`), and Flatpak's sandbox refused that outright
+(`errno 97`, unaffected by `--device=all`; there is no permission for it). Fixed (2026-12-26): `LinuxRfcommLink.kt` now opens the channel by
+registering PairFree as a BlueZ `Profile1` and calling `Device1.ConnectProfile` (`LinuxProfile.kt`); BlueZ does the SDP search itself and
+hands over the already-connected socket as a Unix file descriptor over D-Bus, the same mechanism `LinuxGatt.kt` already used for GATT. No raw
+`AF_BLUETOOTH` socket is opened on this path any more, and no new Flatpak permission is needed — the same `--system-talk-name=org.bluez` as
+every other BlueZ call. This was checked three ways: the existing `:linuxX64Test` suite still passes; a private D-Bus bus with a Python stub
+standing in for BlueZ's `ProfileManager1`/`Device1`/`ObjectManager` (including real Unix-fd passing) exercised the whole
+`RegisterProfile → ConnectProfile → NewConnection` round trip outside any sandbox and it worked end to end; and inside an actual
+`flatpak-builder --run` sandbox, calling `RegisterProfile` on `org.bluez` reached the real system bus and came back a bus-level
+`ServiceUnknown` (there is no real bluetoothd in the container this was tried in) rather than any sandbox- or seccomp-level refusal — the
+same signal the GATT check above used. None of this was tried against real earbuds or a real `bluetoothd`; `LinuxSdp.kt`'s own raw SDP socket
+stays only for `pairfree-linux-diag`'s standalone `channel` check, which is not on any brand's connect path and is not expected to work
+inside this Flatpak (by design, not a gap). Helper programs the Linux build shells out
 to (`zenity`/`kdialog` for the equalizer's import and export, `paplay`/`pactl` for the hearing, seal and fit tests, `xdg-open` for links, the
 desktop's own Bluetooth settings panel) are not on the sandbox's `$PATH` and so do not start yet either; a later change to run them through
 `flatpak-spawn --host`, or for links through the portal GIO already supports, is noted in the manifest but not made. The update check and

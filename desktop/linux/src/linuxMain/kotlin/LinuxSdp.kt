@@ -33,6 +33,15 @@ import kotlinx.cinterop.usePinned
 import kotlinx.cinterop.value
 import kotlinx.io.IOException
 
+/**
+ * [rfcommChannel] below does its own SDP lookup over a raw socket; [LinuxRfcommLink]'s connect path no longer calls it,
+ * since [LinuxProfile] asks BlueZ to do that same SDP search itself when `ConnectProfile` is called with the service's
+ * UUID. [serviceUuidBytes] and [normalizeBluetoothAddress] stay in general use ([LinuxProfile] canonicalizes a brand's
+ * UUID with the former). [rfcommChannel] itself stays only for `pairfree-linux-diag channel` (`Diag.kt`), a standalone
+ * check of what BlueZ's SDP server answers for a service, independent of opening the channel; it is a diagnostic, not
+ * part of any brand's connect path, so it keeps its own raw `AF_BLUETOOTH`/L2CAP socket (BlueZ's `sdp_connect`) and does
+ * not need to work inside Flatpak's sandbox the way the connect path does.
+ */
 internal fun serviceUuidBytes(service: String): ByteArray {
     val compact = service.replace("-", "")
     val canonical = service.length == 36 && service[8] == '-' && service[13] == '-' && service[18] == '-' && service[23] == '-'

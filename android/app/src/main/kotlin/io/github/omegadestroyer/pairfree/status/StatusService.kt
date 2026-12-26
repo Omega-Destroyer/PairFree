@@ -146,12 +146,20 @@ class StatusService : Service() {
      * left it on Connecting while PairFree kept trying earbuds that were in their case.
      */
     private suspend fun watchLink() {
+        var wait = LINK_CHECK_MS
         while (true) {
-            delay(LINK_CHECK_MS)
+            // The disconnect broadcast is the fast path; this poll is the fallback for a broadcast that never came. While the
+            // channel is open there is nothing to notice quickly, so it checks rarely instead of waking every two seconds.
+            val connected = hub.connection.status.value is LinkStatus.Connected
+            delay(if (connected) IDLE_LINK_CHECK_MS else wait)
             val current = device ?: return
-            if (hub.connection.status.value is LinkStatus.Connected) continue
+            if (hub.connection.status.value is LinkStatus.Connected) {
+                wait = LINK_CHECK_MS
+                continue
+            }
             if (SystemClock.elapsedRealtime() - since < LINK_GRACE_MS) continue
             if (hub.audio.connected(current.address) == false) return stop()
+            wait = (wait * 2).coerceAtMost(MAX_LINK_CHECK_MS)
         }
     }
 
@@ -298,6 +306,8 @@ class StatusService : Service() {
 
         /** How often the earbuds' sound connection is checked while the channel is not open, and how long after the start it is not. */
         private const val LINK_CHECK_MS = 2_000L
+        private const val MAX_LINK_CHECK_MS = 30_000L
+        private const val IDLE_LINK_CHECK_MS = 30_000L
         private const val LINK_GRACE_MS = 10_000L
 
         fun createChannel(context: Context) {

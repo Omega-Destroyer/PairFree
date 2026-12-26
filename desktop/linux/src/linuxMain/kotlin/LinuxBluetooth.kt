@@ -6,11 +6,19 @@ import io.github.omegadestroyer.pairfree.bluetooth.Paired
 import io.github.omegadestroyer.pairfree.brands.Brands
 import io.github.omegadestroyer.pairfree.linux.gio.G_BUS_TYPE_SYSTEM
 import io.github.omegadestroyer.pairfree.linux.gio.G_DBUS_CALL_FLAGS_NONE
+import io.github.omegadestroyer.pairfree.linux.gio.G_DBUS_SIGNAL_FLAGS_NONE
+import io.github.omegadestroyer.pairfree.linux.gio.GDBusConnection
 import io.github.omegadestroyer.pairfree.linux.gio.GError
+import io.github.omegadestroyer.pairfree.linux.gio.GMainLoop
 import io.github.omegadestroyer.pairfree.linux.gio.GVariant
 import io.github.omegadestroyer.pairfree.linux.gio.g_bus_get_sync
 import io.github.omegadestroyer.pairfree.linux.gio.g_dbus_connection_call_sync
+import io.github.omegadestroyer.pairfree.linux.gio.g_dbus_connection_signal_subscribe
+import io.github.omegadestroyer.pairfree.linux.gio.g_dbus_connection_signal_unsubscribe
 import io.github.omegadestroyer.pairfree.linux.gio.g_error_free
+import io.github.omegadestroyer.pairfree.linux.gio.g_main_loop_new
+import io.github.omegadestroyer.pairfree.linux.gio.g_main_loop_run
+import io.github.omegadestroyer.pairfree.linux.gio.g_main_loop_unref
 import io.github.omegadestroyer.pairfree.linux.gio.g_object_unref
 import io.github.omegadestroyer.pairfree.linux.gio.g_variant_get_boolean
 import io.github.omegadestroyer.pairfree.linux.gio.g_variant_get_child_value
@@ -23,13 +31,18 @@ import io.github.omegadestroyer.pairfree.linux.gio.g_variant_new
 import io.github.omegadestroyer.pairfree.linux.gio.g_variant_n_children
 import io.github.omegadestroyer.pairfree.linux.gio.g_variant_unref
 import io.github.omegadestroyer.pairfree.protocol.Identify
+import kotlinx.cinterop.ByteVar
+import kotlinx.cinterop.COpaquePointer
 import kotlinx.cinterop.CPointer
 import kotlinx.cinterop.CPointerVar
+import kotlinx.cinterop.StableRef
 import kotlinx.cinterop.alloc
+import kotlinx.cinterop.asStableRef
 import kotlinx.cinterop.cstr
 import kotlinx.cinterop.memScoped
 import kotlinx.cinterop.pointed
 import kotlinx.cinterop.ptr
+import kotlinx.cinterop.staticCFunction
 import kotlinx.cinterop.toKString
 import kotlinx.cinterop.value
 import kotlinx.io.IOException
@@ -55,6 +68,57 @@ internal fun BluezDeviceRecord.toPaired(): Paired? {
 
 class LinuxBluetooth {
     fun pairedEarbuds(): List<Paired> = readBluez().devices.mapNotNull(BluezDeviceRecord::toPaired).sortedBy { it.name }
+
+    /**
+     * Calls [onChange] whenever BlueZ adds, removes or changes an object. Blocks the calling thread in GLib's main loop until
+     * the process exits; run it on its own IO thread. The signal carries no device data, so the caller re-reads the snapshot.
+     */
+    fun watch(onChange: () -> Unit) {
+        val ref = StableRef.create(onChange)
+        try {
+            memScoped {
+                val error = alloc<CPointerVar<GError>>()
+                error.value = null
+                val connection = g_bus_get_sync(G_BUS_TYPE_SYSTEM, null, error.ptr)
+                    ?: throw dbusFailure(error.value, "could not connect to the system D-Bus")
+                val loop = g_main_loop_new(null, 0)
+                    ?: throw IOException("could not create a GLib main loop")
+                val subscription = g_dbus_connection_signal_subscribe(
+                    connection,
+                    "org.bluez".cstr,
+                    null,
+                    null,
+                    null,
+                    null,
+                    G_DBUS_SIGNAL_FLAGS_NONE,
+                    staticCFunction(::onBluezSignal),
+                    ref.asCPointer(),
+                    null,
+                )
+                try {
+                    g_main_loop_run(loop)
+                } finally {
+                    g_dbus_connection_signal_unsubscribe(connection, subscription)
+                    g_main_loop_unref(loop)
+                    g_object_unref(connection)
+                }
+            }
+        } finally {
+            ref.dispose()
+        }
+    }
+}
+
+private fun onBluezSignal(
+    _connection: CPointer<GDBusConnection>?,
+    _sender: CPointer<ByteVar>?,
+    _path: CPointer<ByteVar>?,
+    _interface: CPointer<ByteVar>?,
+    _signal: CPointer<ByteVar>?,
+    _parameters: CPointer<GVariant>?,
+    userData: COpaquePointer?,
+) {
+    userData?.asStableRef<() -> Unit>()?.get()?.invoke()
 }
 
 private val audioServiceUuids = setOf(

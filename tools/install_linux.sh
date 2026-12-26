@@ -22,9 +22,9 @@
 # It checks with openssl and refuses when the signature is missing or does not match. Without
 # openssl it offers to install the package (same prompt and --yes as for libraries); it never skips the check.
 #
-# Packages are installed with apt-get (Debian, Ubuntu), dnf or yum (Fedora, RHEL) or pacman (Arch),
-# through sudo after a prompt (or with --yes); any other distribution is told which libraries are
-# missing and left to install them itself.
+# Packages are installed with apt-get (Debian, Ubuntu), dnf or yum (Fedora, RHEL), zypper (openSUSE)
+# or pacman (Arch), through sudo after a prompt (or with --yes); any other distribution is told which
+# libraries are missing and left to install them itself.
 #
 # Everything runs in main, at the end of the file, so a script cut short in a pipe runs nothing.
 
@@ -107,10 +107,10 @@ PairFree's installer for Linux.
   ./install.sh --print-packages LIST   print the packages these library names map to (for tests)
   ./install.sh --verify FILE           check FILE against FILE.sig and the release key (for tests)
 
-Missing libraries are installed with apt-get (Debian, Ubuntu), dnf or yum (Fedora, RHEL) or pacman
-(Arch), run through sudo after you say yes (or at once with --yes). Other distributions are told what
-is missing. The files go to bin/, share/applications and share/icons under the prefix; sudo is used
-for them only when the folders are not yours to write.
+Missing libraries are installed with apt-get (Debian, Ubuntu), dnf or yum (Fedora, RHEL), zypper
+(openSUSE) or pacman (Arch), run through sudo after you say yes (or at once with --yes). Other
+distributions are told what is missing. The files go to bin/, share/applications and share/icons
+under the prefix; sudo is used for them only when the folders are not yours to write.
 
 Without PairFree beside it, the installer downloads that release's PairFree-<version>-linux-x86_64.tar.gz
 and its .sig from GitHub's release files and installs nothing unless the signature verifies against
@@ -148,9 +148,10 @@ detect_pm() {
     case $_ids in
         *" debian "* | *" ubuntu "*) _candidates=apt-get ;;
         *" fedora "* | *" rhel "* | *" centos "* | *" rocky "* | *" almalinux "*) _candidates="dnf yum" ;;
+        *" opensuse "* | *" suse "*) _candidates=zypper ;;
         *" arch "*) _candidates=pacman ;;
     esac
-    for _pm in $_candidates apt-get dnf yum pacman; do
+    for _pm in $_candidates apt-get dnf yum zypper pacman; do
         if command -v "$_pm" >/dev/null 2>&1; then
             printf '%s\n' "$_pm"
             return 0
@@ -207,6 +208,20 @@ package_for() {
                 libgcc) echo libgcc ;;
             esac
             ;;
+        zypper)
+            case $1 in
+                bluez) echo libbluetooth3 ;;
+                glib) echo libgio-2_0-0 ;;
+                gtk4) echo libgtk-4-1 ;;
+                pango) echo libpango-1_0-0 ;;
+                cairo) echo libcairo2 ;;
+                gstreamer) echo libgstreamer-1_0-0 ;;
+                gst-base) echo libgstvideo-1_0-0 ;;
+                vulkan) echo libvulkan1 ;;
+                libstdc++) echo libstdc++6 ;;
+                libgcc) echo libgcc_s1 ;;
+            esac
+            ;;
         pacman)
             case $1 in
                 bluez) echo bluez-libs ;;
@@ -228,6 +243,7 @@ pkg_available() {
     # Whether the package manager knows the package, so a wrong name never aborts the whole install.
     case $PM in
         apt-get) apt-cache show --no-all-versions "$1" >/dev/null 2>&1 ;;
+        zypper) zypper --non-interactive search --match-exact "$1" >/dev/null 2>&1 ;;
         pacman) pacman -Si "$1" >/dev/null 2>&1 ;;
         *) return 0 ;;
     esac
@@ -270,6 +286,7 @@ pm_command() {
     case $PM in
         apt-get) printf 'apt-get install -y %s' "$1" ;;
         dnf | yum) printf '%s install -y %s' "$PM" "$1" ;;
+        zypper) printf 'zypper --non-interactive install %s' "$1" ;;
         pacman) printf 'pacman -S --noconfirm --needed %s' "$1" ;;
         *) return 1 ;;
     esac
@@ -372,6 +389,10 @@ opt_hint() {
         dnf:pactl | yum:pactl) printf ' [sudo %s install pulseaudio-utils]' "$PM" ;;
         dnf:dialog | yum:dialog) printf ' [sudo %s install zenity]' "$PM" ;;
         dnf:bluez | yum:bluez) printf ' [sudo %s install bluez]' "$PM" ;;
+        zypper:tone) printf ' [sudo zypper install pulseaudio-utils]' ;;
+        zypper:pactl) printf ' [sudo zypper install pulseaudio-utils]' ;;
+        zypper:dialog) printf ' [sudo zypper install zenity]' ;;
+        zypper:bluez) printf ' [sudo zypper install bluez]' ;;
         pacman:tone) printf ' [sudo pacman -S libpulse]' ;;
         pacman:pactl) printf ' [sudo pacman -S libpulse]' ;;
         pacman:dialog) printf ' [sudo pacman -S zenity]' ;;
@@ -829,13 +850,16 @@ main() {
         if [ -z "$PKGS" ]; then
             warn "install the packages that provide these libraries yourself: $MISSING_LIBS"
         elif confirm "Install the missing packages with $PM ($PKGS)? This runs sudo $(pm_command "$PKGS")"; then
-            if ! install_missing_packages; then
+            _installed=yes
+            install_missing_packages || _installed=no
+            check_libraries
+            # zypper exits with 106 after a successful install when it skipped a repository.
+            if [ "$_installed" = no ] && [ -n "$MISSING_LIBS" ]; then
                 warn "the packages could not be installed."
                 if [ "$PM" = apt-get ]; then
                     warn "if the names were not found, try first: sudo apt-get update"
                 fi
             fi
-            check_libraries
             if [ -n "$MISSING_LIBS" ]; then
                 warn "still missing after the install: $MISSING_LIBS"
             fi

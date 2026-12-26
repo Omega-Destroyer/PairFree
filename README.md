@@ -97,7 +97,7 @@ New in 0.23.0, contributed by [@YoannDev90](https://github.com/YoannDev90) ([pul
 screens and the same earbuds' settings, drawn with GTK 4, on X11 and Wayland, with a tray icon on desktops that show one and the settings in one readable file
 under `~/.config/pairfree/`. Download `PairFree-<version>-linux-x86_64.AppImage` from the releases, make it executable and run it: it carries its own
 GTK 4, BlueZ and Cairo, so there is nothing to install. Or download `PairFree-<version>-linux-x86_64.tar.gz`, unpack it and run `./PairFree`, or run
-`./install.sh`, which checks the libraries it needs (apt, dnf and pacman are known; missing ones are installed through `sudo` after asking) and installs
+`./install.sh`, which checks the libraries it needs (apt, dnf, zypper and pacman are known; missing ones are installed through `sudo` after asking) and installs
 PairFree to `~/.local` with a menu entry (no root needed for the files). Or, in a terminal, the one-liner, pinned to a release's tag, which fetches that
 installer from this repository and, with it, that release's tarball and its signature, and installs only when the signature verifies against PairFree's
 release key:

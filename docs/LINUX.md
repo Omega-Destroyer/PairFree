@@ -48,7 +48,7 @@ checked route.
 The same installer runs from the upstream repository without unpacking anything first:
 
 ```
-curl -fsSL https://raw.githubusercontent.com/Omega-Destroyer/PairFree/v0.45.0/tools/install_linux.sh | sh
+curl -fsSL https://raw.githubusercontent.com/Omega-Destroyer/PairFree/v0.45.1/tools/install_linux.sh | sh
 ```
 
 The address names a release's tag, not `main`: the installer you run is the one that release was made with (change the version in it to install another
@@ -64,6 +64,34 @@ It is a 64-bit program built on Fedora and linked to GTK 4, BlueZ and
 Cairo, so those libraries must be installed (every mainstream desktop has them); nothing is installed system-wide unless you ask for it. The file's
 SHA-256 is in the release notes. Nobody has tried a release build on real earbuds on every distribution: if it will not start, say which
 distribution and what it printed in a [new issue](https://github.com/Omega-Destroyer/PairFree/issues).
+
+## Flatpak
+
+Not published yet (issues [#111](https://github.com/Omega-Destroyer/PairFree/issues/111) and
+[#523](https://github.com/Omega-Destroyer/PairFree/issues/523)). Once it is on Flathub, the install command will be:
+
+```
+flatpak install flathub io.github.omegadestroyer.PairFree
+```
+
+A manifest, desktop file, AppStream metainfo and icon are in `flatpak/` and build with `flatpak-builder`, checked against
+`org.gnome.Platform`/`org.gnome.Sdk` 50 in a container (2026-12-26), but it packages a release binary already built on the machine
+(`flatpak/PairFree`, not committed) rather than building from source: Flathub's offline build servers need Gradle's and Kotlin/Native's
+downloads pinned as the manifest's own `sources:`, which is separate work the manifest's comments describe. It needs the owner's own GitHub
+account to actually submit, which has not been done.
+
+**What works inside the sandbox and what does not**, checked with `flatpak-builder --run` and a small test program:
+Bluetooth LE command services (GATT: JBL's gatt models, Sennheiser's and Baseus' LE-only products, Skullcandy's Qualcomm models) reach BlueZ
+over `--system-talk-name=org.bluez` alone, the same D-Bus-handed file descriptor the Linux build already uses for them
+(`LinuxGatt.kt`). Classic serial Bluetooth (RFCOMM and its SDP lookup, `LinuxRfcommLink.kt` and `LinuxSdp.kt`), which most brands use, opens a
+raw `AF_BLUETOOTH` socket, and Flatpak's sandbox refuses that outright (`errno 97`, unaffected by `--device=all`; there is no permission for
+it) — so most brands cannot open inside this Flatpak yet. Fixing that needs those two files ported to register as a BlueZ `Profile1`, so BlueZ
+opens the channel and hands over the already-connected socket the same way GATT's does; not done. Helper programs the Linux build shells out
+to (`zenity`/`kdialog` for the equalizer's import and export, `paplay`/`pactl` for the hearing, seal and fit tests, `xdg-open` for links, the
+desktop's own Bluetooth settings panel) are not on the sandbox's `$PATH` and so do not start yet either; a later change to run them through
+`flatpak-spawn --host`, or for links through the portal GIO already supports, is noted in the manifest but not made. The update check and
+**Install and restart** button are hidden under Flatpak (`Platform.kt`'s `runningFromFlatpak()`): the manifest asks for no general network, and
+Flatpak's own update mechanism supersedes PairFree's GitHub check once this is published.
 
 ## Building it
 

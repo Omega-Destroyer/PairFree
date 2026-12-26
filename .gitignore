@@ -70,3 +70,10 @@ Sync.txt
 
 # Logs of tools/verify_all.py
 build-logs/
+
+# flatpak-builder's own build state, and the locally-built binary staged for the Flatpak manifest's "file"
+# source (flatpak/io.github.omegadestroyer.PairFree.yml): never a committed binary.
+.flatpak-builder/
+flatpak/builddir/
+flatpak/repo/
+flatpak/PairFree

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=PairFree
+Comment=Settings for earbuds and headphones of many brands
+Exec=PairFree
+Icon=io.github.omegadestroyer.PairFree
+Terminal=false
+Categories=AudioVideo;Audio;Settings;
+Keywords=earbuds;headphones;bluetooth;equalizer;noise cancelling;
+StartupWMClass=PairFree

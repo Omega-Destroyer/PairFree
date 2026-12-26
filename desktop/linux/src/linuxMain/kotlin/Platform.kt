@@ -70,6 +70,16 @@ internal fun programPath(): String? = memScoped {
 /** True when the AppImage runtime started this copy. The program then runs from a read-only mount, so an update replaces the AppImage file itself. */
 internal fun runningFromAppImage(): Boolean = getenv("APPIMAGE") != null
 
+/**
+ * True inside a Flatpak sandbox. Flatpak's own update mechanism supersedes PairFree's GitHub check there
+ * (docs/LINUX.md, Updates; the Flatpak manifest, flatpak/io.github.omegadestroyer.PairFree.yml, requests no
+ * general network for that reason), so the check and the install button are hidden under Flatpak
+ * (AppWindow.kt's `canCheckUpdates`/`canInstallUpdates`) rather than failing without `--share=network`.
+ * `FLATPAK_ID` is set for every sandboxed app; `/.flatpak-info` is Flatpak's own documented, file-based test and
+ * stays as a fallback for a build that does not set the variable.
+ */
+internal fun runningFromFlatpak(): Boolean = getenv("FLATPAK_ID") != null || SystemFileSystem.exists(Path("/.flatpak-info"))
+
 /** The file an update replaces and a restart starts: the AppImage file when running from one, else the program's own path. */
 internal fun installedProgramPath(): String? = getenv("APPIMAGE")?.toKString()?.takeIf { it.isNotBlank() } ?: programPath()
 

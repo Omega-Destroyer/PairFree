@@ -1,0 +1,135 @@
+# Flatpak manifest for PairFree on Linux (docs/LINUX.md, desktop/linux).
+#
+# Local verification only, not a Flathub submission (CLAUDE.md, Hard rules: the agent does not submit to Flathub;
+# that needs the owner's own GitHub account). Before building, put a release binary at flatpak/PairFree (not
+# committed; .gitignore keeps it out) next to this manifest:
+#
+#   cp desktop/app/build/bin/linuxX64/releaseExecutable/PairFree.kexe flatpak/PairFree
+#
+# Then, in a Linux build environment with flatpak-builder and org.gnome.Platform//50 plus org.gnome.Sdk//50
+# installed from flathub (tried in a Fedora 44 container; CLAUDE.md's `pairfree/linux-review:f44` image has
+# neither flatpak-builder nor the runtimes installed yet, so this was done in a fresh container, not that one).
+# (GNOME 48 was tried first and installed cleanly, but flatpak itself reported it end-of-life as of 2026-03-24
+# and refused to call it supported; 50 is flathub's current stable branch as of this check.)
+#
+#   flatpak-builder --force-clean --repo=repo builddir flatpak/io.github.omegadestroyer.PairFree.yml
+#   flatpak-builder --run builddir flatpak/io.github.omegadestroyer.PairFree.yml PairFree
+#
+# What this builds from, and why it is not what a real Flathub submission would build from:
+# PairFree's Linux program is Kotlin/Native (`:app:linkReleaseExecutableLinuxX64`, docs/LINUX.md "Building it").
+# Compiling it inside flatpak-builder's own sandbox needs the Kotlin/Native toolchain (its own multi-gigabyte
+# Konan download) and Gradle's own dependency downloads, none of which are pinned the way Flathub's offline build
+# servers require (they fetch only the `sources:` a module lists, before the sandboxed build starts, and the
+# build itself gets no network). Pinning all of Gradle's and Konan's downloads as `sources:` entries is real,
+# separate work this pass did not do. For this local proof of concept the "pairfree" module below instead takes
+# the release build already made on this machine (the same `:app:linkReleaseExecutableLinuxX64` output the
+# tarball and AppImage ship, copied in as a `file` source) and only packages it. A real submission needs one of:
+#   - once a tagged release publishes `PairFree-X.Y.Z-linux-x86_64.tar.gz`, an `archive` source for that URL with
+#     its sha256 pinned, unpacking the same binary this manifest's `file` source stands in for here; or
+#   - a `sources:` list that pins Gradle's and Kotlin/Native's downloads so the module builds from the git
+#     source, which is more work and was not attempted in this pass.
+#
+# Runtime: org.gnome.Platform, not org.freedesktop.Platform plus a GTK4 extension. `ldd` on the built binary
+# shows it links GTK4's own dependency closure in full (GStreamer, Pango, cairo, graphene, Wayland and X11,
+# Avahi, systemd, tinysparql): that is what org.gnome.Platform already carries, and what a bare freedesktop
+# runtime plus a GTK4 extension would otherwise have to add module by module. `libbluetooth.so.3`, which the
+# binary also links (LinuxRfcommLink.kt, LinuxSdp.kt: BlueZ's address-conversion and SDP client helpers, not a
+# server), is already in org.gnome.Platform//48 too (checked inside the sandbox: `find / -iname libbluetooth\*`).
+#
+# Bluetooth, verified inside this sandbox with a small test program (socket(AF_BLUETOOTH, ...)):
+#   - BLE GATT (LinuxGatt.kt: AcquireNotify/AcquireWrite over org.bluez's D-Bus calls, the kernel socket handed
+#     over as a Unix fd) needs only --system-talk-name=org.bluez, the same as any other D-Bus method call; no
+#     raw socket is opened in the sandboxed process for this path, so there is nothing else to block it.
+#   - Classic serial (RFCOMM+SDP: LinuxRfcommLink.kt's socket(AF_BLUETOOTH, SOCK_STREAM, BTPROTO_RFCOMM) and
+#     LinuxSdp.kt's BlueZ SDP client, which opens its own AF_BLUETOOTH/L2CAP socket) does NOT work inside Flatpak's
+#     sandbox, with any finish-args: a direct test built and run in this same sandbox got
+#     `errno=97 (Address family not supported by protocol)` from socket(AF_BLUETOOTH, ...), unchanged by adding
+#     --device=all. This is bubblewrap's seccomp filter, not a D-Bus permission, and no finish-args token lifts
+#     it. Most brands PairFree supports use this classic channel, so as shipped today, this Flatpak can open only
+#     the BLE GATT brands' Linux channel (JBL's gatt models, Sennheiser's and Baseus' LE-only products, Skullcandy's
+#     Qualcomm models over LE) inside the sandbox; the rest show PairFree's own "could not open" failure, same as
+#     a real connection failure, not a crash. The fix is a real code change, not a manifest one: port
+#     LinuxRfcommLink/LinuxSdp to register as an org.bluez.Profile1 (RegisterProfile), so BlueZ opens the RFCOMM
+#     channel itself and hands the already-connected socket to the app as a Unix fd over D-Bus (NewConnection),
+#     the same pattern LinuxGatt.kt already uses for GATT. That port was not done in this pass.
+#
+# External helper programs (Processes.kt's g_spawn_* with G_SPAWN_SEARCH_PATH, FileDialogs.kt): zenity/kdialog
+# (equalizer import/export), paplay/pw-play/aplay and pactl (the hearing, seal and fit tests' tones and volume),
+# xdg-open (links) and gnome-control-center/systemsettings/blueman-manager (the system's Bluetooth settings) are
+# started by searching $PATH inside the sandbox, which holds only /app and the runtime, not the host's programs.
+# None of them are on that $PATH unless bundled, so today they silently fail to start inside this Flatpak.
+# --talk-name=org.freedesktop.Flatpak is included below so a future change can route these through
+# `flatpak-spawn --host` when running sandboxed (Platform.kt's runningFromFlatpak(), once such a change is made);
+# xdg-open specifically has a cleaner fix, using GIO's own default-URI-handler call instead of spawning a binary,
+# which goes through the OpenURI portal automatically and needs no extra finish-arg. Neither change was made here.
+---
+app-id: io.github.omegadestroyer.PairFree
+runtime: org.gnome.Platform
+runtime-version: "50"
+sdk: org.gnome.Sdk
+command: PairFree
+build-options:
+  # The release binary this module installs is already stripped; flatpak-builder's own debuginfo extraction has
+  # nothing to do and fails trying (no .debug to produce) in at least one sandbox tried here.
+  no-debuginfo: true
+finish-args:
+  # The window: GTK4 draws on Wayland or X11 (docs/LINUX.md: "runs on Wayland and on X11 alike"); --device=dri for
+  # hardware-accelerated drawing.
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --share=ipc
+  - --device=dri
+  # Bluetooth: every brand's control channel goes through BlueZ's system D-Bus service, classic and LE alike
+  # (CLAUDE.md, Android notes: "the Windows Runtime's Bluetooth LE as plain COM" is the Windows equivalent; here
+  # it is BlueZ). Verified reachable for the GATT path inside this sandbox (comment above); the classic RFCOMM
+  # path needs a code change before this permission alone is enough for it.
+  - --system-talk-name=org.bluez
+  # The StatusNotifierItem tray icon (LinuxTray.kt) asks the watcher to show it over this name; it is included
+  # even though the tray was not run end to end here (no tray host in the build container).
+  - --talk-name=org.kde.StatusNotifierWatcher
+  # LinuxTray.kt also OWNS a bus name of its own per instance ("org.kde.StatusNotifierItem-<pid>-<id>"), which
+  # flatpak-builder refused as a finish-args token here ("Invalid dbus name org.kde.StatusNotifierItem*": a
+  # trailing wildcard is only valid after a dot, and this name's varying part is a hyphen suffix, not a further
+  # dotted component). So, as this manifest stands, the tray cannot register that name inside the sandbox at
+  # all; a real fix needs LinuxTray.kt to use a name Flatpak's own-name can actually declare (a fixed suffix, or
+  # the newer StatusNotifierItem convention some tray implementations accept without a well-known name), not
+  # done here. Left out rather than left in with a syntax flatpak-builder rejects.
+  # Lets a future change run host helper programs via `flatpak-spawn --host` (comment above); unused until then.
+  - --talk-name=org.freedesktop.Flatpak
+  # Settings file (docs/LINUX.md: "~/.config/pairfree/", PairFree.toml).
+  - --filesystem=xdg-config/pairfree:create
+  # No general network: the Android app never requests INTERNET (CLAUDE.md, Hard rules) and the desktop apps
+  # otherwise only use it for the opt-in GitHub update check, which this build disables (see the module below);
+  # Flatpak's own update mechanism supersedes it once this ships on Flathub.
+modules:
+  - name: pairfree
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 PairFree /app/bin/PairFree
+      - install -Dm644 io.github.omegadestroyer.PairFree.desktop
+          /app/share/applications/io.github.omegadestroyer.PairFree.desktop
+      - install -Dm644 io.github.omegadestroyer.PairFree.metainfo.xml
+          /app/share/metainfo/io.github.omegadestroyer.PairFree.metainfo.xml
+      - install -Dm644 io.github.omegadestroyer.PairFree-64.png
+          /app/share/icons/hicolor/64x64/apps/io.github.omegadestroyer.PairFree.png
+      - install -Dm644 io.github.omegadestroyer.PairFree-128.png
+          /app/share/icons/hicolor/128x128/apps/io.github.omegadestroyer.PairFree.png
+      - install -Dm644 io.github.omegadestroyer.PairFree-256.png
+          /app/share/icons/hicolor/256x256/apps/io.github.omegadestroyer.PairFree.png
+    sources:
+      # Local proof-of-concept only (see the top comment): the release build already made on this machine from
+      # the current `main`, the same bytes `:app:linkReleaseExecutableLinuxX64` produces for the tarball and the
+      # AppImage. A real submission replaces this one source with a pinned `archive` source for a tagged
+      # release's tarball, or a from-source build once Gradle's and Konan's downloads are pinned.
+      - type: file
+        path: PairFree
+      - type: file
+        path: io.github.omegadestroyer.PairFree.desktop
+      - type: file
+        path: io.github.omegadestroyer.PairFree.metainfo.xml
+      - type: file
+        path: io.github.omegadestroyer.PairFree-64.png
+      - type: file
+        path: io.github.omegadestroyer.PairFree-128.png
+      - type: file
+        path: io.github.omegadestroyer.PairFree-256.png

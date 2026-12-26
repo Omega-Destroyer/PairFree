@@ -18,9 +18,9 @@ description = "Run the Python tool and data tests (tools/test_*.py)"
 run = "python -m unittest discover -s tools -v"
 
 [tasks."test:android"]
-description = "Run the Android protocol and app tests and lint (the checks CI runs)"
+description = "Run the Android protocol, core and app tests and lint (the checks CI runs)"
 dir = "{{ config_root }}/android"
-run = "./gradlew :protocol:test :app:testDebugUnitTest :app:lintDebug"
+run = "./gradlew :protocol:test :core:test :app:testDebugUnitTest :app:lintDebug"
 
 [tasks."android:apk"]
 description = "Build the Android debug APK"

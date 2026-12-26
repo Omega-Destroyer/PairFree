@@ -34,11 +34,12 @@ class RowsTest {
     private val theme = Theme(DesktopLook.byId("studio"), true, SystemTones(0xFF0078D4.toInt()))
     private val changes = mutableListOf<SettingChange>()
     private val notices = mutableListOf<Pair<String, String>>()
+    private var masked = false
     private val call = RowCallbacks(
         change = { changes += it },
         confirm = { _, _, _, run -> run() },
         notice = { title, body -> notices += title to body },
-        askText = { _, _, _, _, done -> done("code") },
+        askText = { _, _, _, _, secret, done -> masked = secret; done("code") },
         openUrl = {},
         pickFile = { null },
         changed = {},
@@ -78,6 +79,18 @@ class RowsTest {
         assertTrue(panels[0].h > 150f, "a panel with seven rows is tall: ${panels[0].h}")
         assertTrue(canvas.texts.any { it.equals("42") }, "the reading shows: ${canvas.texts}")
         assertTrue(canvas.texts.any { it.contains("abc") })
+    }
+
+    @Test
+    fun deviceKeyIsNeverDrawnAndOpensAMaskedDialog() {
+        val field = Setting.Text("denon_key", "private value", 64, secret = true)
+        val (panels, canvas) = layout(listOf(SettingGroup("denon_pro_eq", SettingTab.DEVICE, listOf(field))))
+        assertTrue(canvas.texts.none { "private value" in it })
+        val all = mutableListOf<Clickable>()
+        panels.forEach { it.collect(all) }
+        all.single { it.key == "row_denon_key" }.onClick()
+        assertTrue(masked)
+        assertEquals(SettingChange.Choice("denon_key", "code"), changes.single())
     }
 
     @Test

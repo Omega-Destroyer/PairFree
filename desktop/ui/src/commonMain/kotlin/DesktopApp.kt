@@ -220,6 +220,7 @@ class DesktopApp(
 
     /** The window went to the tray or was minimised: stop a tone or a test that would otherwise run unseen. */
     fun windowHidden() {
+        if (dialog?.secretFor != null) closeDialog()
         page?.windowHidden()
     }
 
@@ -255,8 +256,9 @@ class DesktopApp(
             dialog = Dialog(title, body, strings.text("close"), false, "", single = true) { }
             invalidate()
         },
-        askText = { title, hint, max, confirm, onDone ->
-            dialog = Dialog(title, null, confirm, true, "", hint, max) { onDone(it) }
+        askText = ask@{ title, hint, max, confirm, secret, onDone ->
+            val session = if (secret) connection.status.value as? LinkStatus.Connected ?: return@ask else null
+            dialog = Dialog(title, hint.takeIf { secret }, confirm, true, "", hint, max, secretFor = session, onConfirm = onDone)
             invalidate()
         },
         openUrl = { host.openUrl(it) },
@@ -291,8 +293,13 @@ class DesktopApp(
     private var dialog: Dialog? = null
 
     /** A question over the window: a name to type, or a confirmation; [single] shows only the confirm button. */
-    private class Dialog(val title: String, val body: String?, val confirm: String, val field: Boolean, var text: String, val hint: String = "", val max: Int = 24, val cancel: String? = null, val onCancel: () -> Unit = {}, val single: Boolean = false, val onConfirm: (String) -> Unit) {
+    private class Dialog(
+        val title: String, val body: String?, val confirm: String, val field: Boolean, var text: String,
+        val hint: String = "", val max: Int = 24, val cancel: String? = null, val onCancel: () -> Unit = {},
+        val single: Boolean = false, val secretFor: LinkStatus.Connected? = null, val onConfirm: (String) -> Unit,
+    ) {
         var caret = text.length
+        val visibleText get() = if (secretFor == null) text else "•".repeat(text.length)
     }
 
     /** The equalizer's actions, run where the connection lives. */
@@ -404,7 +411,10 @@ class DesktopApp(
         clickables.removeAll { !it.enabled }
         hits = clickables
         if (contentHeight > viewHeight) scrollbar(canvas, theme, width, height)
-        dialog?.let { hits = drawDialog(ctx, it, width, height) }
+        dialog?.let {
+            if (it.secretFor != null && it.secretFor !== connection.status.value) dialog = null
+            else hits = drawDialog(ctx, it, width, height)
+        }
     }
 
     /** The open dialog over a dimmed window; returns what can be pressed while it is open. */
@@ -414,7 +424,7 @@ class DesktopApp(
         ctx.canvas.fillRoundRect(0f, 0f, width, height, 0f, t.withAlpha(t.background, 0.75f))
         val parts = mutableListOf<Widget>(Label(d.title, t.heading))
         d.body?.let { parts += Label(it, t.body, t.secondaryText) }
-        if (d.field) parts += TextField(d.text, d.caret, d.hint, true, "dialog_field") {}
+        if (d.field) parts += TextField(d.visibleText, d.caret, d.hint, true, "dialog_field") {}
         parts += if (d.single) {
             Row(listOf(Button(d.confirm, "dialog_ok", primary = true) { confirmDialog() }), 8f)
         } else {
@@ -438,11 +448,22 @@ class DesktopApp(
     private fun confirmDialog() {
         val d = dialog ?: return
         dialog = null
-        d.onConfirm(d.text)
+        if (d.secretFor == null || d.secretFor === connection.status.value) d.onConfirm(d.text)
         invalidate()
     }
 
     // ---- the keyboard ----
+
+    /** Only read text on a paste command with a dialog field open. Reject oversized input as a whole. */
+    fun paste(read: (Int) -> String?) {
+        val d = dialog?.takeIf { it.field } ?: return
+        val room = d.max - d.text.length
+        val text = read(room)?.trim() ?: return
+        if (text.length > room || text.any { it.isISOControl() }) return
+        d.text = d.text.substring(0, d.caret) + text + d.text.substring(d.caret)
+        d.caret += text.length
+        invalidate()
+    }
 
     /** A typed character; only a dialog's text box takes them. */
     fun keyChar(c: Char) {
@@ -623,7 +644,11 @@ class DesktopApp(
         contentCache?.takeIf { key == contentKey }?.let { return it }
         return when (tab) {
             Tab.HOME -> HomeScreen(::act, current, state, status is LinkStatus.Connected, s, theme, rowCallbacks.notice).build(wide, tabRows)
-            Tab.SOUND -> Column(listOf(SoundScreen(equalizer.state.value, eqActions, eqBand, eqMessage, s, theme, soundCallbacks, hearingOpener(current), eqAboutQ).build()) + tabRows, 16f)
+            Tab.SOUND -> {
+                val sound = SoundScreen(equalizer.state.value, eqActions, eqBand, eqMessage, s, theme, soundCallbacks, hearingOpener(current), eqAboutQ)
+                if (connection.settings.value.any { it.eqSetup }) sound.build(tabRows)
+                else Column(listOf(sound.build()) + tabRows, 16f)
+            }
             Tab.CONTROLS -> ControlsTab(
                 current, state, (connection.extra.value as? SoundcoreState)?.let(SoundcoreTouch::of), tabRows, controlsSide, rowState, s, theme,
                 ControlsCallbacks(

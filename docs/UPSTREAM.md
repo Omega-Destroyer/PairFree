@@ -317,3 +317,15 @@ A3944, A3949 (A3948 services) and A3959 (A3958) agree: `02 83` with preset, curv
 Checked 2026-12-24 against `benk7557/technics-az100-windows-app` (`docs/PROTOCOL.md` at fe4ce85, MIT), which records captures and tests on a real AZ100E, firmware JNZ1ZE 1.040. Its framing, services, outside sound, ambient style, adaptive noise cancelling, codec, LE Audio and battery messages agree with the app. It adds facts from hardware that PairFree uses: model reply `a1 00 00 fa f9 01` (the capability bytes of that unit), a `68` (adaptive) reply takes about 0.9 s, and keymap, charging, firmware and battery reads answer with a status and then an indication. No difference from the app was found; the project's own list of what it will not send is its own choice. Not reported to the project.
 
 Credit: [benk7557/technics-az100-windows-app](https://github.com/benk7557/technics-az100-windows-app) and [TechnicsPods](https://github.com/MartinKayJr/TechincsPods).
+
+## Denon Headphones 2.3.4 and OpenNura
+
+[OpenNura](https://github.com/jamesy0ung/opennura) at `246fce787e36af1129bcdcd0dc2bb51df7d62822` (GPL-3.0) corroborates the
+per-device authentication requirement in `NuraBluetoothDevice.proceedWithConnection`. PairFree uses no OpenNura code or credentials.
+The Denon build selects PerL and PerL Pro within the NuraTrue and NuraPro families by firmware. The shared Airoha SDK covers a
+separate pair of Denon models, AH-C500W and AH-C840NCW.
+
+The Android bridge exposes raw Qualcomm GAIA transport but this base APK lacks the Dart caller. On PerL Pro 450215 we verified
+the Basic feature list and Battery operations directly over SPP. These replies use a GAIA response type without the extra status
+that precedes a Nura information reply. The [masked hardware results](../data/denon/reports/perl_pro_450215.txt) distinguish the
+two from the constructed RACE examples. We found no conflict with OpenNura on the information reads.

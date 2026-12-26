@@ -1,0 +1,15 @@
+Denon PerL Pro — read-only Windows SPP test, 2026-12-26
+Denon Headphones 2.3.4 protocol; PairFree DenonSession, firmware 450215
+
+Pairing suffix, serial fields, Bluetooth addresses and pair number omitted.
+The first two replies in test_vectors.json use synthetic identity fields.
+Firmware: 450215 (both information replies, status 0)
+Primary: right; other earbud connected
+GAIA feature/version bytes: 00 0d 01 0c 01 01 03 04 02 06 02 00 04
+Battery components: 01 02 03
+Battery levels, initial probe: 01 4b 02 46 03 ff
+Battery, Kotlin session on opening and on polling: 70% / 70% / unavailable
+Signal between earbuds, opening and poll: -78 / -77
+
+The test ran the shared Kotlin session through a Windows serial bridge.
+No settings were written. No Android or Linux hardware test.

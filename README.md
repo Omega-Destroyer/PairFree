@@ -176,7 +176,8 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [UGREEN](docs/devices/ugreen.md) | 14 | — |
 | [Edifier](docs/devices/edifier.md) | 231 | — |
 | [Vivo](docs/devices/vivo.md) | 21 | — |
-| **Total: 42 brands** | **2171** | **67 tried** |
+| [Denon](docs/devices/denon.md) | 4 | Denon PerL Pro |
+| **Total: 43 brands** | **2175** | **68 tried** |
 <!-- devices-summary:end -->
 
 ## Help add your model
@@ -258,6 +259,7 @@ Each brand also has a page on the [web site](https://omega-destroyer.github.io/P
 - [Open-source UGREEN alternative](https://omega-destroyer.github.io/PairFree/open-source-ugreen-app/)
 - [Open-source Edifier Connect alternative](https://omega-destroyer.github.io/PairFree/open-source-edifier-app/)
 - [Open-source vivo TWS alternative](https://omega-destroyer.github.io/PairFree/open-source-vivo-app/)
+- [Open-source Denon Headphones alternative](https://omega-destroyer.github.io/PairFree/open-source-denon-app/)
 <!-- site-links:end -->
 
 ## Is this allowed?
@@ -284,7 +286,7 @@ be read promptly and anything that is your protected material will be removed. A
 PairFree will use it and credit you.
 
 PairFree is an independent project. It is not affiliated with or endorsed by SOUNDPEATS, Anker, Samsung, Sony, Bose, Harman (JBL), Apple, Nothing (and its
-CMF brand), Google, QCY, 1MORE, EarFun, Cambridge Audio, Sennheiser, Jabra, Skullcandy, Huawei, Honor, OnePlus, OPPO, Baseus, Dell, Fairphone, Moondrop, Yandex, Beyerdynamic, Teufel, Motorola, KZ, Xiaomi, TOZO, Walker's, EPOS, boAt, GOBOULT, Technics, HOCO, Lenovo, Shokz, Philips, UGREEN or Edifier.
+CMF brand), Google, QCY, 1MORE, EarFun, Cambridge Audio, Sennheiser, Jabra, Skullcandy, Huawei, Honor, OnePlus, OPPO, Baseus, Dell, Fairphone, Moondrop, Yandex, Beyerdynamic, Teufel, Motorola, KZ, Xiaomi, TOZO, Walker's, EPOS, boAt, GOBOULT, Technics, HOCO, Lenovo, Shokz, Philips, UGREEN, Edifier, vivo/iQOO or Denon.
 
 ## Credits
 
@@ -330,6 +332,8 @@ CMF brand), Google, QCY, 1MORE, EarFun, Cambridge Audio, Sennheiser, Jabra, Skul
   app.
 - [Quicky](https://github.com/hui1601/Quicky) by hui1601: QCY's product list and the features of each
   model, and its protocol notes. Facts only; it has no licence, and none of its code is in PairFree.
+- [OpenNura](https://github.com/jamesy0ung/opennura) by jamesy0ung (GPL-3.0): a cross-check on the
+  authentication required for Denon PerL settings. No code or device credentials were used.
 - [IBM Plex](https://github.com/IBM/plex) fonts, and for the Sketchbook look [Fredoka](https://github.com/hafontia/Fredoka-One) and [Nunito](https://github.com/googlefonts/nunito) (all SIL Open Font License 1.1).
 
 ## License

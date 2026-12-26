@@ -67,6 +67,7 @@ class IdentifyTest {
                     Maker.UGREEN -> assertEquals(model, io.github.omegadestroyer.pairfree.protocol.ugreen.UgreenModels.fromName(name)?.name, name)
                     Maker.EDIFIER -> assertEquals(model, io.github.omegadestroyer.pairfree.protocol.edifier.EdifierModels.fromName(name)?.name, name)
                     Maker.VIVO -> assertEquals(model, io.github.omegadestroyer.pairfree.protocol.vivo.VivoModels.fromName(name)?.name, name)
+                    Maker.DENON -> assertEquals(model, io.github.omegadestroyer.pairfree.protocol.denon.DenonCatalog.fromName(name)?.name, name)
                     else -> error("no model check for $want")
                 }
             }

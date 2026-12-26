@@ -737,6 +737,22 @@
    "device_dell_wl7024_bud",
    null
   ],
+  "denon ah-c500w": [
+   "device_denon_ah_c500w_bud",
+   "device_denon_ah_c500w_case"
+  ],
+  "denon ah-c840ncw": [
+   "device_denon_ah_c840ncw_bud",
+   "device_denon_ah_c840ncw_case"
+  ],
+  "denon perl": [
+   "device_denon_perl_bud",
+   "device_denon_perl_case"
+  ],
+  "denon perl pro": [
+   "device_denon_perl_pro_bud",
+   "device_denon_perl_pro_case"
+  ],
   "dime 2": [
    "device_skullcandy_dime_bud",
    "device_generic_case"
@@ -5835,6 +5851,22 @@
    "device_skullcandy_dime_evo_bud",
    "device_generic_case"
   ],
+  "Denon AH-C500W": [
+   "device_denon_ah_c500w_bud",
+   "device_denon_ah_c500w_case"
+  ],
+  "Denon AH-C840NCW": [
+   "device_denon_ah_c840ncw_bud",
+   "device_denon_ah_c840ncw_case"
+  ],
+  "Denon PerL": [
+   "device_denon_perl_bud",
+   "device_denon_perl_case"
+  ],
+  "Denon PerL Pro": [
+   "device_denon_perl_pro_bud",
+   "device_denon_perl_pro_case"
+  ],
   "Dime 2": [
    "device_skullcandy_dime_bud",
    "device_generic_case"
@@ -7474,6 +7506,22 @@
   "ZKLXT3PRO": [
    "device_stem_bud",
    "device_stem_case"
+  ],
+  "ah_c500w": [
+   "device_denon_ah_c500w_bud",
+   "device_denon_ah_c500w_case"
+  ],
+  "ah_c840ncw": [
+   "device_denon_ah_c840ncw_bud",
+   "device_denon_ah_c840ncw_case"
+  ],
+  "perl": [
+   "device_denon_perl_bud",
+   "device_denon_perl_case"
+  ],
+  "perl_pro": [
+   "device_denon_perl_pro_bud",
+   "device_denon_perl_pro_case"
   ],
   "soundcore A30i": [
    "device_soundcore_a30i_bud",

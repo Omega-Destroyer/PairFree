@@ -1,0 +1,16 @@
+{
+  "identification":"Start from a paired Denon candidate. The classic app chooses SPP or Airoha RFCOMM by its service. LE Audio uses Airoha GATT. Confirm PerL by device information, and the AH models by Device Information 2A24 or RACE model selector 0020. A shared service alone is insufficient.",
+  "services":{
+    "SPP":"00001101-0000-1000-8000-00805f9b34fb",
+    "RACE":"00000000-0000-0000-0099-aabbccddeeff",
+    "GATT":"5052494d-2dab-0341-6972-6f6861424c45",
+    "write":"43484152-2dab-3241-6972-6f6861424c45",
+    "notify":"43484152-2dab-3141-6972-6f6861424c45"
+  },
+  "products":[
+    {"name":"Denon PerL","kind":"earbuds","transport":["classic"],"protocol":"GAIA","features":["Nura information","Qualcomm feature discovery","battery if advertised"],"eq_route":"authenticated Nura session","identify":{"via":"name","names":["Denon PerL"],"verify":"NuraTrue and firmware >=250000"},"evidence":"NuraBluetoothManager.handleConnected, GetDeviceInfoResponse, NuraTrueDevice","status":"read"},
+    {"name":"Denon PerL Pro","kind":"earbuds","transport":["classic"],"protocol":"GAIA","features":["Nura information","Qualcomm feature discovery","battery"],"eq_route":"authenticated Nura session","identify":{"via":"name","names":["Denon PerL Pro"],"suffix":"optional space and three digits","verify":"NuraPro and firmware >=450000"},"evidence":"NuraBluetoothManager.handleConnected, NuraProDevice, Windows SPP firmware 450215","status":"read"},
+    {"name":"Denon AH-C500W","kind":"earbuds","transport":["classic","ble"],"protocol":"RACE","features":["model","telemetry","config","key map","PEQ","pairing","LE Audio"],"eq_route":"0021 switch, PEQ category 101","identify":{"via":"sku","model_contains":"C500","services":["RACE","GATT"]},"evidence":"NuraBluetoothManager.getModelName, C500Device, ConnectedThreadAirohaLE, UuidTable","status":"read"},
+    {"name":"Denon AH-C840NCW","kind":"earbuds","transport":["classic","ble"],"protocol":"RACE","features":["model","telemetry","config","ANC","key map","PEQ","pairing","LE Audio"],"eq_route":"0021 switch, PEQ category 101","identify":{"via":"sku","model_contains":"C840","services":["RACE","GATT"]},"evidence":"NuraBluetoothManager.getModelName, C840Device, ConnectedThreadAirohaLE, UuidTable","status":"read"}
+  ]
+}

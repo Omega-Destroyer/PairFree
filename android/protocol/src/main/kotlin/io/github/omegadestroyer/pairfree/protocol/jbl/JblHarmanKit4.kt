@@ -182,6 +182,7 @@ internal class JblHarmanKit4(private val model: JblModel, private val clock: () 
                 JblHarmanKit.SAVER_REMOVE_KEY -> if (has(JblHarmanKit.CASE_SCREEN_SAVER)) { raw[CASE_CUSTOM] = byteArrayOf(0); one(CASE_REMOVE, JblHarmanKit.CUSTOM_SAVER) } else null
                 else -> null
             }
+            is SettingChange.Remove, is SettingChange.Preset -> null
         }
         val (id, value) = set ?: return null
         raw[id] = value

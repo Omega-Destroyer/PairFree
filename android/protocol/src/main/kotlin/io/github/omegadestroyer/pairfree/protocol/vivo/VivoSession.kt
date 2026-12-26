@@ -8,6 +8,7 @@ import io.github.omegadestroyer.pairfree.protocol.Setting
 import io.github.omegadestroyer.pairfree.protocol.SettingChange
 import io.github.omegadestroyer.pairfree.protocol.SettingGroup
 import io.github.omegadestroyer.pairfree.protocol.SettingTab
+import kotlin.time.Clock
 
 /**
  * vivo and iQOO's GAIA session (docs/vivo/PROTOCOL.md), written from com.vivo.vivotws 2.2.41.9: the fourteen reads VivoDataHandlerHelper.b(int) sends on
@@ -28,6 +29,11 @@ import io.github.omegadestroyer.pairfree.protocol.SettingTab
  * generic single-byte path reads [values] at `payload.getOrNull(1)`, not `payload[0]`. The stem's swipe-volume gesture, the preferred hi-res codec index and
  * the four shared audio-effect presets ([VOLUME_ADJUST_OPTIONS], [HQ_CODEC_OPTIONS], [AUDIO_EFFECT_PRESETS]) are plain single-byte Choice commands and need no
  * place in [COMPOSITE_IDS]; [SIMPLE_CHOICES] is what [changeSimpleChoice] writes them through.
+ *
+ * The DeepX custom sound effect (up to [MAX_SOUND_SLOTS] named slots of [SOUND_BAND_COUNT] sliders, command 617 read / 362 save, plus the shared 280
+ * activation the four built-in presets above also use) and dual connection (multipoint: 608 this phone's own MAC, 588/332 whether it is registered, 585
+ * the other registered phones, 333 forgetting one) are composite for the same reason and are built as [Setting.Presets] and [Setting.DeviceList]
+ * (data/completeness.json vivo-custom-sound-effect and vivo-dual-connection).
  */
 public class VivoSession(public val model: VivoModel?) : SessionTalk<ByteArray>() {
     private var current: EarbudState = EarbudState()
@@ -61,6 +67,21 @@ public class VivoSession(public val model: VivoModel?) : SessionTalk<ByteArray>(
     private var touchButtonGroup: Int? = null
     private var touchButtonMask: Int? = null
 
+    // Dual connection (multipoint) and the DeepX custom sound effect: both composite, so they bypass [values] like the touch family above.
+    /** This phone's own Bluetooth MAC, from [VivoCommands.LOCAL_MAC] (608): neither vivo's app nor PairFree can read it from the Android adapter, so both ask the earbuds. */
+    private var localMac: String? = null
+    private var dualDevices: List<DualDevice> = emptyList()
+    private var dualDevicesRead: Boolean = false
+    private var soundEffectSlots: List<SoundSlot> = emptyList()
+    private var soundEffectActiveId: String? = null
+    private var soundEffectRead: Boolean = false
+
+    /** One row of [VivoCommands.DUAL_CONNECTION_DEVICES]'s reply (DualConnectionData.Device(byte[])): [connectState] 0 not connected, 1 connected, 2+ connected and playing audio. */
+    private data class DualDevice(val mac: String, val name: String, val connectState: Int)
+
+    /** One slot of [VivoCommands.CUSTOMIZED_SOUND_EFFECT]'s reply (p126ie.a.A): [id] is a Unix second count the slot was created with, never reused. */
+    private data class SoundSlot(val id: Long, val name: String, val values: List<Int>)
+
     private fun readBack(vararg messages: ByteArray) {
         reads.addAll(messages)
     }
@@ -82,7 +103,18 @@ public class VivoSession(public val model: VivoModel?) : SessionTalk<ByteArray>(
                 toggle(VivoCommands.NOISE_ANTI_WIND),
                 toggle(VivoCommands.SINGLE_EAR_ANC),
             )
-            val sound = listOfNotNull(toggle(VivoCommands.SPATIAL_AUDIO))
+            val sound = listOfNotNull(
+                toggle(VivoCommands.SPATIAL_AUDIO),
+                if (soundEffectRead) Setting.Presets(
+                    key(VivoCommands.CUSTOMIZED_SOUND_EFFECT),
+                    soundEffectSlots.map { Setting.Presets.Slot(it.id.toString(), it.name, it.values) },
+                    soundEffectActiveId,
+                    min = SOUND_BAND_MIN,
+                    max = SOUND_BAND_MAX,
+                    bandCount = SOUND_BAND_COUNT,
+                    maxSlots = MAX_SOUND_SLOTS,
+                ) else null,
+            )
             val controls = CONTROL_TOGGLES.mapNotNull(::toggle) + listOfNotNull(
                 choice("long_press_left", longPressLeft, LONG_PRESS_ACTIONS),
                 choice("long_press_right", longPressRight, LONG_PRESS_ACTIONS),
@@ -105,7 +137,14 @@ public class VivoSession(public val model: VivoModel?) : SessionTalk<ByteArray>(
                 choice(VivoCommands.HQ_CODEC_INDEX, values[VivoCommands.HQ_CODEC_INDEX], HQ_CODEC_OPTIONS),
                 choice(VivoCommands.AUDIO_EFFECT, values[VivoCommands.AUDIO_EFFECT], AUDIO_EFFECT_PRESETS),
             )
-            val device = DEVICE_TOGGLES.mapNotNull(::toggle)
+            val device = DEVICE_TOGGLES.mapNotNull(::toggle) + listOfNotNull(
+                values[VivoCommands.DUAL_CONNECTION_ENABLE]?.let { raw -> Setting.Toggle(key(VivoCommands.DUAL_CONNECTION_ENABLE), raw != 0) },
+                if (dualDevicesRead) Setting.DeviceList(
+                    key(VivoCommands.DUAL_CONNECTION_DEVICES),
+                    dualDevices.map { Setting.DeviceList.Entry(it.mac, it.name.ifBlank { it.mac }, it.connectState > 0) },
+                    thisDeviceId = localMac,
+                ) else null,
+            )
             return listOfNotNull(
                 group(GROUP_NOISE, SettingTab.SOUND, noise),
                 group(GROUP_SOUND, SettingTab.SOUND, sound),
@@ -122,6 +161,10 @@ public class VivoSession(public val model: VivoModel?) : SessionTalk<ByteArray>(
         readSubtype(VivoCommands.HEADWEAR_PRESS, HEADWEAR_SUBTYPE),
         read(VivoCommands.DOUBLE_CLICK),
         read(VivoCommands.TOUCH_BUTTON),
+        read(VivoCommands.LOCAL_MAC),
+        read(VivoCommands.DUAL_CONNECTION_DEVICES),
+        read(VivoCommands.CUSTOMIZED_SOUND_EFFECT),
+        // dual_connection_remove (333) is write-only: a read would send an empty payload on the same number the write uses, which is not a real request.
     )
 
     override fun bytes(message: ByteArray): ByteArray = message
@@ -159,6 +202,26 @@ public class VivoSession(public val model: VivoModel?) : SessionTalk<ByteArray>(
                 }
                 commandOf(VivoCommands.TOUCH_BUTTON).get -> {
                     if (feedTouchButton(packet.payload)) changed = true
+                    return@guarded
+                }
+                commandOf(VivoCommands.AUDIO_EFFECT).get -> {
+                    if (feedAudioEffect(packet.payload)) changed = true
+                    return@guarded
+                }
+                commandOf(VivoCommands.LOCAL_MAC).get -> {
+                    if (feedLocalMac(packet.payload)) changed = true
+                    return@guarded
+                }
+                commandOf(VivoCommands.DUAL_CONNECTION_DEVICES).get -> {
+                    if (feedDualDevices(packet.payload)) changed = true
+                    return@guarded
+                }
+                commandOf(VivoCommands.DUAL_CONNECTION_REMOVE).get -> {
+                    // The ack to our own write (status, result, the removed MAC); the readBack sent alongside the write re-fetches the ground truth.
+                    return@guarded
+                }
+                commandOf(VivoCommands.CUSTOMIZED_SOUND_EFFECT).get -> {
+                    if (feedSoundEffect(packet.payload)) changed = true
                     return@guarded
                 }
             }
@@ -222,6 +285,80 @@ public class VivoSession(public val model: VivoModel?) : SessionTalk<ByteArray>(
         return true
     }
 
+    /**
+     * receiveAudioEffectAck: payload[1] is the preset id, unless it is [CUSTOM_SOUND_CMD] (16) with a 20-byte-or-longer payload, which means one of
+     * [soundEffectSlots] is active instead ([VivoCommands.CUSTOMIZED_SOUND_EFFECT]'s own read describes which, by its state byte); the value is cleared
+     * rather than kept stale so the picker shows neither the wrong preset nor a leftover one.
+     */
+    private fun feedAudioEffect(payload: ByteArray): Boolean {
+        val value = payload.getOrNull(1)?.toInt()?.and(0xFF) ?: return false
+        if (value == CUSTOM_SOUND_CMD && payload.size >= CUSTOM_SOUND_CMD_MIN_PAYLOAD) {
+            values.remove(VivoCommands.AUDIO_EFFECT)
+        } else {
+            values[VivoCommands.AUDIO_EFFECT] = value
+            soundEffectActiveId = null
+        }
+        answered[VivoCommands.AUDIO_EFFECT] = payload
+        return true
+    }
+
+    /** handleEarbudResponse's COMMAND_GET_LOCAL_BLUETOOTH_MAC_AND_NAME case: payload is status(1B)+mac(6B)+nameLength(1B)+name. */
+    private fun feedLocalMac(payload: ByteArray): Boolean {
+        if (payload.size < 8) return false
+        localMac = macString(payload.copyOfRange(1, 7))
+        return true
+    }
+
+    /** p149k9.a.handleEarbudResponse's COMMAND_GET_DUAL_CONNECTION_ALL_DEVICES case: status(1B), count(1B), then count DualConnectionData.Device entries. */
+    private fun feedDualDevices(payload: ByteArray): Boolean {
+        if (payload.size < 2) return false
+        val count = payload[1].toInt() and 0xFF
+        var offset = 2
+        val list = ArrayList<DualDevice>()
+        repeat(count) {
+            if (offset + DUAL_DEVICE_FIXED > payload.size) return@repeat
+            val mac = macString(payload.copyOfRange(offset, offset + 6))
+            val connectState = payload[offset + 9].toInt() and 0xFF
+            val nameLen = payload[offset + 10].toInt() and 0xFF
+            val nameStart = offset + DUAL_DEVICE_FIXED
+            if (nameStart + nameLen > payload.size) return@repeat
+            list += DualDevice(mac, payload.copyOfRange(nameStart, nameStart + nameLen).decodeToString(), connectState)
+            offset = nameStart + nameLen
+        }
+        dualDevices = list
+        dualDevicesRead = true
+        return true
+    }
+
+    /** p126ie.a.A, repeated [count] times: id(4B)+state(1B)+operationType(1B)+param(10B)+nameLength(1B)+name, behind a status(1B)+count(1B) header. */
+    private fun feedSoundEffect(payload: ByteArray): Boolean {
+        if (payload.size < 2) return false
+        val count = payload[1].toInt() and 0xFF
+        var offset = 2
+        val slots = ArrayList<SoundSlot>()
+        var activeId: String? = null
+        repeat(count) {
+            if (offset + SOUND_SLOT_FIXED > payload.size) return@repeat
+            val id = ((payload[offset].toInt() and 0xFF).toLong() shl 24) or
+                ((payload[offset + 1].toInt() and 0xFF).toLong() shl 16) or
+                ((payload[offset + 2].toInt() and 0xFF).toLong() shl 8) or
+                (payload[offset + 3].toInt() and 0xFF).toLong()
+            val state = payload[offset + 4].toInt() and 0xFF
+            val params = List(SOUND_BAND_COUNT) { i -> payload[offset + 6 + i].toInt() and 0xFF }
+            val nameLen = payload[offset + 16].toInt() and 0xFF
+            val nameStart = offset + SOUND_SLOT_FIXED
+            if (nameStart + nameLen > payload.size) return@repeat
+            val name = payload.copyOfRange(nameStart, nameStart + nameLen).decodeToString()
+            slots += SoundSlot(id, name, params)
+            if (state == 1) activeId = id.toString()
+            offset = nameStart + nameLen
+        }
+        soundEffectSlots = slots
+        soundEffectActiveId = activeId
+        soundEffectRead = true
+        return true
+    }
+
     override fun change(change: SettingChange): List<ByteArray>? {
         if (change is SettingChange.Choice && change.key == key(VivoCommands.ANC_MODE)) {
             val raw = ANC_MODES.firstOrNull { it.second == change.option }?.first ?: return null
@@ -246,14 +383,93 @@ public class VivoSession(public val model: VivoModel?) : SessionTalk<ByteArray>(
         }
         if (change is SettingChange.Toggle) {
             changeTouchButton(change)?.let { return it }
+            if (change.key == key(VivoCommands.DUAL_CONNECTION_ENABLE)) return changeDualConnectionEnable(change)
             val id = ALL_TOGGLES.firstOrNull { key(it) == change.key } ?: return null
             val raw = if (change.on) 1 else 0
             values[id] = raw
             readBack(read(id))
             return listOf(write(id, raw))
         }
+        if (change is SettingChange.Remove) return changeRemoveDualDevice(change)
+        if (change is SettingChange.Preset) return changePreset(change)
         return null
     }
+
+    /** set_dual_connection_enable (332): this phone's own MAC (6B), from [localMac], then the enable byte; the GET (588) confirms. */
+    private fun changeDualConnectionEnable(change: SettingChange.Toggle): List<ByteArray>? {
+        if (change.key != key(VivoCommands.DUAL_CONNECTION_ENABLE)) return null
+        val mac = localMac ?: return null
+        values[VivoCommands.DUAL_CONNECTION_ENABLE] = if (change.on) 1 else 0
+        readBack(read(VivoCommands.DUAL_CONNECTION_ENABLE))
+        return listOf(writeDualConnectionEnable(mac, change.on))
+    }
+
+    /** remove_dual_connection_device (333): the target's MAC (6B) then this phone's own (6B, from [localMac]); never offered for [localMac] itself. */
+    private fun changeRemoveDualDevice(change: SettingChange.Remove): List<ByteArray>? {
+        if (change.key != key(VivoCommands.DUAL_CONNECTION_DEVICES)) return null
+        val mac = localMac ?: return null
+        if (change.id.equals(mac, ignoreCase = true)) return null
+        dualDevices = dualDevices.filterNot { it.mac.equals(change.id, ignoreCase = true) }
+        readBack(read(VivoCommands.DUAL_CONNECTION_DEVICES))
+        return listOf(writeDualConnectionRemove(change.id, mac))
+    }
+
+    /**
+     * The DeepX custom sound effect's four actions (SettingsServer case 20, p126ie.a.p): [SettingChange.PresetAction.CREATE] and [SAVE][SettingChange.PresetAction.SAVE]
+     * send the slot on 362 (save) and, prefixed with [CUSTOM_SOUND_CMD], on 280 (activate); [SELECT][SettingChange.PresetAction.SELECT] sends only the 280 activation with
+     * operationType 0 (no save); [DELETE][SettingChange.PresetAction.DELETE] sends only the 362 save with state 0 and operationType 3 (no activation).
+     */
+    private fun changePreset(change: SettingChange.Preset): List<ByteArray>? {
+        if (change.key != key(VivoCommands.CUSTOMIZED_SOUND_EFFECT)) return null
+        val saveCmd = requireNotNull(commandOf(VivoCommands.CUSTOMIZED_SOUND_EFFECT).set)
+        val activateCmd = requireNotNull(commandOf(VivoCommands.AUDIO_EFFECT).set)
+        return when (change.action) {
+            SettingChange.PresetAction.CREATE -> {
+                if (soundEffectSlots.size >= MAX_SOUND_SLOTS) return null
+                val id = Clock.System.now().epochSeconds
+                val slot = SoundSlot(id, change.name.ifBlank { id.toString() }, clampSoundBands(change.values))
+                soundEffectSlots = soundEffectSlots + slot
+                soundEffectActiveId = slot.id.toString()
+                values.remove(VivoCommands.AUDIO_EFFECT)
+                readBack(read(VivoCommands.CUSTOMIZED_SOUND_EFFECT))
+                listOf(
+                    writeSoundEffect(saveCmd, slot, state = 1, operationType = OP_CREATE),
+                    writeSoundEffect(activateCmd, slot, state = 1, operationType = OP_CREATE, activate = true),
+                )
+            }
+            SettingChange.PresetAction.SAVE -> {
+                val id = change.id.toLongOrNull() ?: return null
+                val existing = soundEffectSlots.firstOrNull { it.id == id } ?: return null
+                val slot = existing.copy(name = change.name.ifBlank { existing.name }, values = clampSoundBands(change.values.ifEmpty { existing.values }))
+                soundEffectSlots = soundEffectSlots.map { if (it.id == id) slot else it }
+                soundEffectActiveId = slot.id.toString()
+                values.remove(VivoCommands.AUDIO_EFFECT)
+                readBack(read(VivoCommands.CUSTOMIZED_SOUND_EFFECT))
+                listOf(
+                    writeSoundEffect(saveCmd, slot, state = 1, operationType = OP_UPDATE),
+                    writeSoundEffect(activateCmd, slot, state = 1, operationType = OP_UPDATE, activate = true),
+                )
+            }
+            SettingChange.PresetAction.SELECT -> {
+                val id = change.id.toLongOrNull() ?: return null
+                val slot = soundEffectSlots.firstOrNull { it.id == id } ?: return null
+                soundEffectActiveId = slot.id.toString()
+                values.remove(VivoCommands.AUDIO_EFFECT)
+                readBack(read(VivoCommands.AUDIO_EFFECT))
+                listOf(writeSoundEffect(activateCmd, slot, state = 1, operationType = OP_SELECT, activate = true))
+            }
+            SettingChange.PresetAction.DELETE -> {
+                val id = change.id.toLongOrNull() ?: return null
+                val slot = soundEffectSlots.firstOrNull { it.id == id } ?: return null
+                soundEffectSlots = soundEffectSlots.filterNot { it.id == id }
+                if (soundEffectActiveId == slot.id.toString()) soundEffectActiveId = null
+                readBack(read(VivoCommands.CUSTOMIZED_SOUND_EFFECT))
+                listOf(writeSoundEffect(saveCmd, slot, state = 0, operationType = OP_DELETE))
+            }
+        }
+    }
+
+    private fun clampSoundBands(bands: List<Int>): List<Int> = List(SOUND_BAND_COUNT) { bands.getOrElse(it) { SOUND_BAND_FLAT }.coerceIn(SOUND_BAND_MIN, SOUND_BAND_MAX) }
 
     private fun changeLongPress(change: SettingChange.Choice): List<ByteArray>? {
         val left = change.key == key("long_press_left")
@@ -336,6 +552,8 @@ public class VivoSession(public val model: VivoModel?) : SessionTalk<ByteArray>(
         val (id, table) = SIMPLE_CHOICES.entries.firstOrNull { key(it.key) == change.key } ?: return null
         val raw = table.firstOrNull { it.second == change.option }?.first ?: return null
         values[id] = raw
+        // Picking one of the four shared presets deactivates whatever DeepX slot was active, the same way the earbuds' own 536 reply would show it.
+        if (id == VivoCommands.AUDIO_EFFECT) soundEffectActiveId = null
         readBack(read(id))
         return listOf(write(id, raw))
     }
@@ -380,6 +598,26 @@ public class VivoSession(public val model: VivoModel?) : SessionTalk<ByteArray>(
     private fun writeTouchButton(group: Int, mask: Int): ByteArray =
         VivoPacket(VivoWire.VENDOR, requireNotNull(commandOf(VivoCommands.TOUCH_BUTTON).set), byteArrayOf(group.toByte(), mask.toByte())).bytes()
 
+    private fun writeDualConnectionEnable(mac: String, on: Boolean): ByteArray =
+        VivoPacket(VivoWire.VENDOR, requireNotNull(commandOf(VivoCommands.DUAL_CONNECTION_ENABLE).set), macBytes(mac) + byteArrayOf(if (on) 1 else 0)).bytes()
+
+    private fun writeDualConnectionRemove(targetMac: String, localMac: String): ByteArray =
+        VivoPacket(VivoWire.VENDOR, requireNotNull(commandOf(VivoCommands.DUAL_CONNECTION_REMOVE).set), macBytes(targetMac) + macBytes(localMac)).bytes()
+
+    /** id(4B)+state(1B)+operationType(1B)+param(10B)+nameLength(1B)+name, on [cmd]; [activate] prefixes [CUSTOM_SOUND_CMD] for the 280 activation write. */
+    private fun writeSoundEffect(cmd: Int, slot: SoundSlot, state: Int, operationType: Int, activate: Boolean = false): ByteArray {
+        val name = slot.name.encodeToByteArray()
+        val id = slot.id
+        val idBytes = byteArrayOf((id shr 24).toByte(), (id shr 16).toByte(), (id shr 8).toByte(), id.toByte())
+        val params = ByteArray(SOUND_BAND_COUNT) { i -> slot.values.getOrElse(i) { SOUND_BAND_FLAT }.coerceIn(SOUND_BAND_MIN, SOUND_BAND_MAX).toByte() }
+        val body = idBytes + byteArrayOf(state.toByte(), operationType.toByte()) + params + byteArrayOf(name.size.toByte()) + name
+        return VivoPacket(VivoWire.VENDOR, cmd, if (activate) byteArrayOf(CUSTOM_SOUND_CMD.toByte()) + body else body).bytes()
+    }
+
+    private fun macBytes(mac: String): ByteArray = mac.split(":").map { it.toInt(16).toByte() }.toByteArray()
+
+    private fun macString(bytes: ByteArray): String = bytes.joinToString(":") { (it.toInt() and 0xFF).toString(16).padStart(2, '0').uppercase() }
+
     public companion object {
         /** The shared noise-control, sound and catch-all groups (data/shared/rows.json): a new brand needs no group string of its own for these. */
         public const val GROUP_NOISE: String = "noise"
@@ -406,10 +644,36 @@ public class VivoSession(public val model: VivoModel?) : SessionTalk<ByteArray>(
         /** Every plain single-byte toggle id: the noise-group ones built inline plus [CONTROL_TOGGLES] and [DEVICE_TOGGLES]. */
         public val ALL_TOGGLES: List<String> = listOf(VivoCommands.NOISE_ANTI_WIND, VivoCommands.SINGLE_EAR_ANC, VivoCommands.SPATIAL_AUDIO) + CONTROL_TOGGLES + DEVICE_TOGGLES
 
-        /** The five commands whose reply carries more than one value, so they bypass the generic single-byte [values] map (see the class comment). */
+        /** The commands whose reply carries more than one value, so they bypass the generic single-byte [values] map (see the class comment). */
         public val COMPOSITE_IDS: Set<String> = setOf(
             VivoCommands.LONG_PRESS, VivoCommands.TRIPLE_PRESS, VivoCommands.HEADWEAR_PRESS, VivoCommands.DOUBLE_CLICK, VivoCommands.TOUCH_BUTTON,
+            VivoCommands.LOCAL_MAC, VivoCommands.DUAL_CONNECTION_DEVICES, VivoCommands.DUAL_CONNECTION_REMOVE, VivoCommands.CUSTOMIZED_SOUND_EFFECT,
         )
+
+        /** DualConnectionData.Device(byte[])'s fixed bytes (mac 6 + cod 3 + connectState 1 + nameLength 1) before its name. */
+        public const val DUAL_DEVICE_FIXED: Int = 11
+
+        /** p126ie.a.p/A's fixed bytes (id 4 + state 1 + operationType 1 + param 10 + nameLength 1) before a slot's name. */
+        public const val SOUND_SLOT_FIXED: Int = 17
+
+        /** The DeepX effect's band count, range and flat default (p126ie.a.l's new int[]{50,50,...}), and how many named slots fit (customized_sound_effect_tip_count_over_limit names 3). */
+        public const val SOUND_BAND_COUNT: Int = 10
+        public const val SOUND_BAND_MIN: Int = 0
+        public const val SOUND_BAND_MAX: Int = 100
+        public const val SOUND_BAND_FLAT: Int = 50
+        public const val MAX_SOUND_SLOTS: Int = 3
+
+        /** SoundEffect.cmd's value for the custom DeepX effect on the shared 280/536 pair (the other four values are [AUDIO_EFFECT_PRESETS]'s own 0-3). */
+        public const val CUSTOM_SOUND_CMD: Int = 16
+
+        /** receiveAudioEffectAck's own gate: a payload of this size or more, together with [CUSTOM_SOUND_CMD], means a slot is active rather than a plain preset. */
+        public const val CUSTOM_SOUND_CMD_MIN_PAYLOAD: Int = 20
+
+        /** SoundEffect.operationType, from CustomizedSoundEffectActivity's and its view model's d.f(i)/Cb.n calls. */
+        public const val OP_SELECT: Int = 0
+        public const val OP_CREATE: Int = 1
+        public const val OP_UPDATE: Int = 2
+        public const val OP_DELETE: Int = 3
 
         /** The sub-type byte p325y8.b.b puts at payload[0] of the 561 read / 305 write, confirmed against EarbudSettingsFetcher.receiveLongPressACK. */
         public const val LONG_PRESS_SUBTYPE: Int = 5

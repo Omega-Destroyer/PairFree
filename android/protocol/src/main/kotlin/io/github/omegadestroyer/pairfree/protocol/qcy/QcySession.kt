@@ -981,6 +981,7 @@ public class QcySession(
                 PowerActions.POWER_OFF -> command(QcyItem.POWER_MANAGER, 0, 0, 0, 0)
                 else -> return null
             }
+            is SettingChange.Remove, is SettingChange.Preset -> return null
         }
         refresh()
         return listOf(out)

@@ -298,6 +298,7 @@ public abstract class TeufelTalk(public val model: TeufelModel) : SessionTalk<By
         is SettingChange.Choice -> changeChoice(change.key, change.option)
         is SettingChange.Level -> changeLevel(change.key, change.value)
         is SettingChange.Press -> null
+        is SettingChange.Remove, is SettingChange.Preset -> null
     }
 
     protected open fun changeToggle(key: String, on: Boolean): List<ByteArray>? = null

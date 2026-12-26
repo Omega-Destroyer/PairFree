@@ -655,6 +655,7 @@ public class NothingSession(private val hint: NothingModel? = null) : FitTest {
                 if (on) ringing += PART_WHOLE else ringing -= PART_WHOLE
                 frame(NothingCommand.SET_WHERE_AM_I, if (on) 1 else 0)
             }
+            is SettingChange.Remove, is SettingChange.Preset -> return null
         }
         refresh()
         return listOf(out)

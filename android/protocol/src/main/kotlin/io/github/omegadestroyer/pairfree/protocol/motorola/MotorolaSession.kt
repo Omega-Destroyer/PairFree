@@ -833,6 +833,7 @@ public class MotorolaSession(public val model: MotorolaModel?) : SessionTalk<Byt
             is SettingChange.Toggle -> changeToggle(change.key, change.on)
             is SettingChange.Level -> changeLevel(change.key, change.value)
             is SettingChange.Press -> press(change.key)
+            is SettingChange.Remove, is SettingChange.Preset -> null
         }
     }
 

@@ -142,6 +142,7 @@ public class SoundcoreAlarms(private val model: String) {
                 }
                 emptyList()
             }
+            is SettingChange.Remove, is SettingChange.Preset -> null
         }
     }
 

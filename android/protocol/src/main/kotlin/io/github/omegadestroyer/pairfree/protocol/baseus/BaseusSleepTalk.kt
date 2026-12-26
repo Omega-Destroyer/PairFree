@@ -273,6 +273,7 @@ public class BaseusSleepTalk(
                     else -> return null
                 }
             }
+            is SettingChange.Remove, is SettingChange.Preset -> return null
         }
         return emptyList()
     }

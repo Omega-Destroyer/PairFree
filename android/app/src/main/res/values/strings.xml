@@ -363,6 +363,26 @@
     <string name="setting_action_start">Start</string>
     <string name="setting_action_stop">Stop</string>
 
+    <!-- Setting.DeviceList and Setting.Presets rows: generic dialogs shared by any brand that offers a device list or named on-earbud profiles (vivo's dual connection and DeepX sound effect are the first). -->
+    <plurals name="setting_device_count">
+        <item quantity="one">%d device</item>
+        <item quantity="other">%d devices</item>
+    </plurals>
+    <string name="setting_device_list_empty">No other device is registered.</string>
+    <string name="setting_device_this_phone">This phone</string>
+    <string name="setting_device_connected">Connected</string>
+    <string name="setting_device_not_connected">Not connected</string>
+    <string name="setting_device_forget">Forget</string>
+    <string name="setting_device_forget_body">%1$s will no longer share this connection. You can add it again from there.</string>
+    <string name="setting_preset_new">New profile</string>
+    <string name="setting_preset_edit">Edit profile</string>
+    <string name="setting_preset_name_hint">Name for this profile</string>
+    <string name="setting_preset_band">Band %1$d</string>
+    <string name="setting_preset_apply">Apply</string>
+    <string name="setting_preset_active">Applied now</string>
+    <string name="setting_preset_delete_body">%1$s is removed from the earbuds.</string>
+    <string name="setting_preset_full">Up to %1$d profiles fit on the earbuds; delete one to add another.</string>
+
     <string name="connection">Connection</string>
     <string name="prompts_and_power">Prompts and power</string>
     <string name="prompt_volume">Voice prompt volume</string>
@@ -4420,10 +4440,13 @@
     <string name="setting_vivo_audio_effect_mega_bass">Mega Bass</string>
     <string name="setting_vivo_audio_effect_standard">Standard</string>
     <string name="setting_vivo_balanced">Balanced</string>
+    <string name="setting_vivo_customized_sound_effect">Custom Sound Effect</string>
     <string name="setting_vivo_deep">Deep</string>
     <string name="setting_vivo_double_click_left">Pinch Twice, Left Earbud</string>
     <string name="setting_vivo_double_click_right">Pinch Twice, Right Earbud</string>
     <string name="setting_vivo_drop_reminder">Drop Alert</string>
+    <string name="setting_vivo_dual_connection_devices">Dual Connection Devices</string>
+    <string name="setting_vivo_dual_connection_enable">Dual Connection</string>
     <string name="setting_vivo_headwear_anc_click">Noise Control Button, Click</string>
     <string name="setting_vivo_headwear_anc_double">Noise Control Button, Double Click</string>
     <string name="setting_vivo_headwear_pwr_double">Power Button, Double Click</string>
@@ -4443,8 +4466,11 @@
     <string name="setting_vivo_note_anc_level">How deep Noise Cancelling goes, while it is on: Mild, Standard, Balanced or Deep.</string>
     <string name="setting_vivo_note_anc_mode">Off, Noise Cancelling, Transparency or Adaptive, as the earphone_monitor screen of vivo\'s own app names them.</string>
     <string name="setting_vivo_note_audio_effect">One of vivo\'s four built-in sound presets.</string>
+    <string name="setting_vivo_note_customized_sound_effect">Up to three of your own ten-band profiles, kept on the earbuds (vivo\'s DeepX screen).</string>
     <string name="setting_vivo_note_double_click">What pinching the earbud\'s stem twice does.</string>
     <string name="setting_vivo_note_drop_reminder">Warns the phone when an earbud is dropped.</string>
+    <string name="setting_vivo_note_dual_connection_devices">The other device the earbuds are registered to for dual connection, and a way to forget it.</string>
+    <string name="setting_vivo_note_dual_connection_enable">Lets these earbuds stay paired to a second phone or tablet at once, as vivo\'s dual connection screen offers.</string>
     <string name="setting_vivo_note_headwear_anc">What clicking the over-ear headphones\' noise control button this many times does.</string>
     <string name="setting_vivo_note_headwear_pwr">What clicking the power button of vivo\'s over-ear headphones this many times does.</string>
     <string name="setting_vivo_note_hearing_protection">Lowers the volume automatically after long listening.</string>

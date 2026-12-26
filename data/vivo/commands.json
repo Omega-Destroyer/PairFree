@@ -185,7 +185,47 @@
       "command": 536,
       "set": 280,
       "notification": null,
-      "what": "The built-in audio-effect preset, the four values every per-model res/values/arrays.xml variant shares (tws_audio_effect_click_entries_values/_modified): Standard (0), Clear voice (1), Mega bass (2), Crisp high pitch (3). set_audio_effect writes the single preset byte on command 280; the ack (also seen on 536, SET+256) is EarbudSettingsFetcher.receiveAudioEffectAck, which reads payload[1] as the preset id unless it is 16 with a payload of 20+ bytes, which instead means the 10-band custom \"DeepX\" sound effect (data/completeness.json vivo-custom-sound-effect) is active; PairFree's picker only offers the four common values, leaving the richer per-model presets (gaming/monster sound, cinema, signature audio) and the custom slots for later."
+      "what": "The built-in audio-effect preset, the four values every per-model res/values/arrays.xml variant shares (tws_audio_effect_click_entries_values/_modified): Standard (0), Clear voice (1), Mega bass (2), Crisp high pitch (3). set_audio_effect writes the single preset byte on command 280; the ack (also seen on 536, SET+256) is EarbudSettingsFetcher.receiveAudioEffectAck, which reads payload[1] as the preset id unless it is 16 with a payload of 20+ bytes, which instead means the 10-band custom \"DeepX\" sound effect (data/completeness.json vivo-custom-sound-effect, built this pass) is active."
+    },
+    {
+      "id": "customized_sound_effect",
+      "feature": "settings",
+      "command": 617,
+      "set": 362,
+      "notification": null,
+      "what": "The 10-band \"DeepX\" custom sound effect's own slots, up to three. get_customized_sound_effect (617, VivoDataHandlerHelper.b index 45) answers [status,count,entry...]: each entry is id(4B)+state(1B)+operationType(1B)+10 param bytes (0-100)+nameLength(1B)+name (p126ie.a.A). set_audio_effect_with_customized_sound writes the same 17-plus-name layout on command 362 to create, update or delete a slot (SettingsServer case 20, p126ie.a.p); the same bytes, prefixed with the cmd byte 16, also go out on audio_effect's own write command 280 when a slot is selected active (state=1): that reuses audio_effect's set entry above rather than a second one here, since allowed() only checks the command number. operationType 0 selects an existing slot (sent on 280 only, no save); 1 creates and activates a new one (362 then 280); 2 saves edits to an existing slot and activates it (362 then 280); 3 deletes a slot (362 only, state 0, CustomizedSoundEffectActivity/Cb.n). A new slot's id is System.currentTimeMillis()/1000, assigned by the app itself, not the earbuds."
+    },
+    {
+      "id": "local_mac",
+      "feature": "settings",
+      "command": 608,
+      "set": null,
+      "notification": null,
+      "what": "This phone's own Bluetooth MAC address and name, as the earbuds report it back (p149k9.a.d, getLocalMacAddress): vivo's app cannot read its own adapter's MAC directly as a non-system \"third app\" either, so it asks the earbuds instead. Reply payload: status(1B), mac(6B), nameLength(1B), name. Needed to build dual_connection_enable's and dual_connection_remove's writes, which carry this phone's own MAC."
+    },
+    {
+      "id": "dual_connection_enable",
+      "feature": "settings",
+      "command": 588,
+      "set": 332,
+      "notification": null,
+      "what": "Whether this phone is registered for vivo's dual connection (multipoint). get_dual_connection_enable (588, p149k9.a.handleEarbudResponse case 588, payload[1]=0/1) is read on connect. set_dual_connection_enable (332) writes 7 bytes: this phone's own MAC (6B, from local_mac) then the enable byte; SettingsServer's fall-through case 58 builds exactly this. The ack arrives on 332 itself: payload is status(1B)+mac(6B)+enable(1B)."
+    },
+    {
+      "id": "dual_connection_devices",
+      "feature": "settings",
+      "command": 585,
+      "set": null,
+      "notification": null,
+      "what": "The other phones registered for dual connection (get_dual_connection_all_devices, p149k9.a.handleEarbudResponse case 585, read on connect and after a change). Reply payload: status(1B), count(1B), then count entries of mac(6B)+cod(3B)+connectState(1B, 0 not connected/1 connected/2+ connected and playing audio)+nameLength(1B)+name (DualConnectionData.Device(byte[])); entry length is nameLength+11. vivo's own app also repositions and relabels the entry whose MAC matches this phone's (local_mac) as the host; PairFree instead just marks it by MAC and never offers to remove it (dual_connection_enable's toggle does that)."
+    },
+    {
+      "id": "dual_connection_remove",
+      "feature": "settings",
+      "command": 333,
+      "set": 333,
+      "notification": null,
+      "what": "Forgets one of the other registered devices. SettingsServer's case 39 (remove_dual_connection_device) sends command 333 with a 12-byte payload: the target device's MAC (6B) then this phone's own MAC (6B, from local_mac). The ack arrives on 333 too: payload is status(1B), result(1B), the removed MAC (6B)."
     }
   ],
   "models": [

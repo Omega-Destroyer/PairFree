@@ -298,6 +298,7 @@ internal class JblHarmanKit(private val model: JblModel, private val clock: () -
             CANAL_TEST_KEY -> if (has(FIT_TEST)) listOf(JblPacket.of(JblCommand.EAR_CANAL_TEST, READ)).also { testingCanal = true } else null
             else -> null
         }
+        is SettingChange.Remove, is SettingChange.Preset -> null
     }
 
     /** The read that confirms a change to [key]. */

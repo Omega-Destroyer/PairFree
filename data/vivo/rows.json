@@ -80,7 +80,13 @@
     "setting_vivo_audio_effect_standard": "Standard",
     "setting_vivo_audio_effect_clear_voice": "Clear Voice",
     "setting_vivo_audio_effect_mega_bass": "Mega Bass",
-    "setting_vivo_audio_effect_crisp_high_pitch": "Crisp High Pitch"
+    "setting_vivo_audio_effect_crisp_high_pitch": "Crisp High Pitch",
+    "setting_vivo_customized_sound_effect": "Custom Sound Effect",
+    "setting_vivo_note_customized_sound_effect": "Up to three of your own ten-band profiles, kept on the earbuds (vivo's DeepX screen).",
+    "setting_vivo_dual_connection_enable": "Dual Connection",
+    "setting_vivo_note_dual_connection_enable": "Lets these earbuds stay paired to a second phone or tablet at once, as vivo's dual connection screen offers.",
+    "setting_vivo_dual_connection_devices": "Dual Connection Devices",
+    "setting_vivo_note_dual_connection_devices": "The other device the earbuds are registered to for dual connection, and a way to forget it."
   },
   "titles": {
     "vivo_anc_mode": "setting_vivo_anc_mode",
@@ -113,7 +119,10 @@
     "vivo_touch_photo": "setting_vivo_touch_photo",
     "vivo_volume_adjust": "setting_vivo_volume_adjust",
     "vivo_hq_codec_index": "setting_vivo_hq_codec_index",
-    "vivo_audio_effect": "setting_vivo_audio_effect"
+    "vivo_audio_effect": "setting_vivo_audio_effect",
+    "vivo_customized_sound_effect": "setting_vivo_customized_sound_effect",
+    "vivo_dual_connection_enable": "setting_vivo_dual_connection_enable",
+    "vivo_dual_connection_devices": "setting_vivo_dual_connection_devices"
   },
   "title_prefixes": {},
   "notes": {
@@ -146,7 +155,10 @@
     "vivo_touch_photo": "setting_vivo_note_touch_photo",
     "vivo_volume_adjust": "setting_vivo_note_volume_adjust",
     "vivo_hq_codec_index": "setting_vivo_note_hq_codec_index",
-    "vivo_audio_effect": "setting_vivo_note_audio_effect"
+    "vivo_audio_effect": "setting_vivo_note_audio_effect",
+    "vivo_customized_sound_effect": "setting_vivo_note_customized_sound_effect",
+    "vivo_dual_connection_enable": "setting_vivo_note_dual_connection_enable",
+    "vivo_dual_connection_devices": "setting_vivo_note_dual_connection_devices"
   },
   "groups": {},
   "group_notes": {},

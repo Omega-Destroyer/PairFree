@@ -226,6 +226,7 @@ internal class JblHarmanKitRace(private val model: JblModel, private val clock: 
             JblHarmanKit.SAVER_REMOVE_KEY -> if (has(JblHarmanKit.CASE_SCREEN_SAVER)) listOf(RacePacket(JblRace.CASE_SAVER_DELETE)).also { display?.let { d -> if (CUSTOM < d.size) d[CUSTOM] = 0 } } else null
             else -> null
         }
+        is SettingChange.Remove, is SettingChange.Preset -> null
     }
 
     /** `MmiStage_SetPsapStatus`: the on byte, the balance and the gain, with what the earbuds last said for the two not changed. */
@@ -269,7 +270,7 @@ internal class JblHarmanKitRace(private val model: JblModel, private val clock: 
         else -> if (key in PAGE_AT.values) RacePacket(JblRace.CASE_FEATURE_GET) else null
     }
 
-    companion object {
+    companion object {
         /** `ChargingCaseFeatureCmd.toBytesGet`: the pages' read, `AA A4 01 01`, as the passthrough carries it. */
         val SHORTCUT_READ: ByteArray = JblPacket.of(JblCommand.CHARGING_CASE_FEATURE, 1).bytes()
 

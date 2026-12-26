@@ -304,6 +304,7 @@ public class GoboultBluetrum : GoboultStack() {
             } else {
                 null
             }
+            is SettingChange.Remove, is SettingChange.Preset -> null
         }
     }
 

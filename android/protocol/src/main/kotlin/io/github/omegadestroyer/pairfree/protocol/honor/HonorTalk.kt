@@ -84,8 +84,6 @@ public class HonorTalk(private val product: HonorProduct) : SessionTalk<HonorMes
         if (product.has("cmd_hold") || product.has("side_hold") || product.has("walrus")) add(honorRead(HonorCommand.HOLD_READ, 1, 2, 3))
         if (product.has("noise_cycle")) add(honorRead(HonorCommand.HOLD_CYCLE_READ, 1, 2))
         if (product.has("cmd_wear")) add(honorRead(HonorCommand.WEAR_READ, 1))
-        if (product.has("cmd_voice_wake")) add(honorRead(HonorCommand.VOICE_WAKE_READ, 1))
-        if (product.has("cmd_ear_health")) add(honorRead(HonorCommand.EAR_HEALTH_READ, 1))
         if (product.has("cmd_game")) add(honorRead(HonorCommand.GAME_READ, 1))
         if (product.has("ai_awareness")) {
             add(honorRead(HonorCommand.AWARE_READ, 1))
@@ -103,6 +101,9 @@ public class HonorTalk(private val product: HonorProduct) : SessionTalk<HonorMes
         if (product.has("multi_switch")) add(honorRead(HonorCommand.MULTI_SWITCH_READ, 1))
         if (product.has("find")) add(honorRead(HonorCommand.FIND_STATE, 1, 2))
         case?.let { addAll(it.opening) }
+        // The Earbuds 3 Pro answer neither (issue #513), and each wait holds up the reads behind it.
+        if (product.has("cmd_voice_wake")) add(honorRead(HonorCommand.VOICE_WAKE_READ, 1))
+        if (product.has("cmd_ear_health")) add(honorRead(HonorCommand.EAR_HEALTH_READ, 1))
     }
 
     override val pacing: Pacing = Pacing(replyMs = 650, gapMs = 35)

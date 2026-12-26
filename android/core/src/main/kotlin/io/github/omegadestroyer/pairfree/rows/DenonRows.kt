@@ -6,7 +6,11 @@ object DenonRows {
     val data = RowData(
         titles = mapOf(
             "denon_eq" to "setting_denon_eq",
+            "denon_eq_profile" to "setting_denon_eq_profile",
+            "denon_eq_status" to "setting_denon_eq_status",
             "denon_gains" to "setting_denon_gains",
+            "denon_key" to "setting_denon_key",
+            "denon_key_remove" to "setting_denon_key_remove",
             "denon_le_audio" to "setting_denon_le_audio",
             "denon_left_double" to "gesture_double",
             "denon_left_hold" to "gesture_hold",
@@ -36,16 +40,30 @@ object DenonRows {
             "denon_curve" to "setting_denon_curve",
             "denon_left" to "left",
             "denon_name" to "setting_denon_name",
+            "denon_pro_eq" to "setting_denon_pro_eq",
             "denon_right" to "right",
             "denon_sound" to "setting_denon_sound",
         ),
         groupNotes = mapOf(
             "denon_connection" to "setting_denon_perl_note",
+            "denon_pro_eq" to "setting_denon_pro_eq_note",
         ),
         actionStart = mapOf(
+            "denon_key_remove" to "setting_denon_key_remove",
             "denon_pair" to "setting_action_start",
         ),
         options = mapOf(
+            "denon_access" to mapOf(
+                "checking" to listOf("setting_denon_eq_checking"),
+                "failed" to listOf("setting_denon_eq_failed"),
+                "invalid" to listOf("setting_denon_eq_invalid"),
+                "loading" to listOf("setting_denon_eq_loading"),
+                "locked" to listOf("setting_denon_eq_locked"),
+                "ready" to listOf("setting_denon_eq_ready"),
+                "rejected" to listOf("setting_denon_eq_rejected"),
+                "saving" to listOf("setting_denon_eq_saving"),
+                "timeout" to listOf("setting_denon_eq_timeout"),
+            ),
             "denon_gestures" to mapOf(
                 "anc" to listOf("action_noise_cancelling"),
                 "assistant" to listOf("action_voice_assistant"),
@@ -62,6 +80,12 @@ object DenonRows {
                 "connected" to listOf("connected"),
                 "disconnected" to listOf("disconnected"),
             ),
+            "denon_profiles" to mapOf(
+                "neutral" to listOf("setting_denon_neutral"),
+                "profile_1" to listOf("setting_denon_profile_1"),
+                "profile_2" to listOf("setting_denon_profile_2"),
+                "profile_3" to listOf("setting_denon_profile_3"),
+            ),
             "denon_sides" to mapOf(
                 "left" to listOf("left"),
                 "right" to listOf("right"),
@@ -72,6 +96,8 @@ object DenonRows {
             ),
         ),
         optionKeys = mapOf(
+            "denon_eq_profile" to "denon_profiles",
+            "denon_eq_status" to "denon_access",
             "denon_le_audio" to "denon_switch",
             "denon_multipoint" to "denon_switch",
             "denon_peer" to "denon_link",
@@ -89,8 +115,9 @@ object DenonRows {
             "denon_pair" to ActionConfirm("setting_denon_pair_confirm", false),
         ),
         textDialogs = mapOf(
+            "denon_key" to TextDialog(hint = "setting_denon_key_hint", confirm = "setting_denon_key_use"),
             "denon_rename" to TextDialog(hint = "setting_denon_name_hint", confirm = "setting_denon_save", initialValue = true),
         ),
-        informationWords = setOf("denon_left_double", "denon_left_hold", "denon_left_tap", "denon_left_triple", "denon_peer", "denon_primary", "denon_right_double", "denon_right_hold", "denon_right_tap", "denon_right_triple"),
+        informationWords = setOf("denon_eq_profile", "denon_eq_status", "denon_left_double", "denon_left_hold", "denon_left_tap", "denon_left_triple", "denon_peer", "denon_primary", "denon_right_double", "denon_right_hold", "denon_right_tap", "denon_right_triple"),
     )
 }

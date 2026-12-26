@@ -1,12 +1,17 @@
 package io.github.omegadestroyer.pairfree.ui
 
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import android.content.Context
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -17,8 +22,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.core.net.toUri
 import androidx.compose.ui.unit.dp
 import android.content.ActivityNotFoundException
@@ -59,6 +69,13 @@ internal fun SettingGroups(groups: List<SettingGroup>, tab: SettingTab, onChange
     var confirmingChoice by remember { mutableStateOf<SettingChange.Choice?>(null) }
     var confirmingToggle by remember { mutableStateOf<SettingChange.Toggle?>(null) }
     var blockedToggle by remember { mutableStateOf<Setting.Toggle?>(null) }
+    // A Setting.DeviceList open for forgetting a device, and the one entry (its setting's key and the device's id) the user is confirming to forget.
+    var deviceListOpen by remember { mutableStateOf<String?>(null) }
+    var removingDevice by remember { mutableStateOf<Pair<String, String>?>(null) }
+    // A Setting.Presets open for its slots, and the slot the user is editing (new while its id is null) or confirming to delete.
+    var presetsOpen by remember { mutableStateOf<String?>(null) }
+    var presetDraft by remember { mutableStateOf<PresetDraft?>(null) }
+    var deletingPreset by remember { mutableStateOf<Pair<String, String>?>(null) }
     val context = LocalContext.current
     // The row that opened the file chooser; the file is read here and handed to the session through [PickedFiles] (no file is larger than a transfer to earbuds could take).
     var choosing by remember { mutableStateOf<String?>(null) }
@@ -144,6 +161,18 @@ internal fun SettingGroups(groups: List<SettingGroup>, tab: SettingTab, onChange
                         destructive = Rows.words.confirmsAction(setting.key, setting.active) && !Rows.words.harmless(setting.key),
                     )
                     }
+                    is Setting.DeviceList -> ValueRow(
+                        settingTitle(setting.key),
+                        pluralStringResource(R.plurals.setting_device_count, setting.entries.size, setting.entries.size),
+                        { deviceListOpen = setting.key },
+                        note = settingNote(setting.key),
+                    )
+                    is Setting.Presets -> ValueRow(
+                        settingTitle(setting.key),
+                        setting.slots.firstOrNull { it.id == setting.activeId }?.name ?: stringResource(R.string.unknown),
+                        { presetsOpen = setting.key },
+                        note = settingNote(setting.key),
+                    )
                     is Setting.Information -> Row(
                         Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
@@ -227,7 +256,157 @@ internal fun SettingGroups(groups: List<SettingGroup>, tab: SettingTab, onChange
             onDismiss = { picking = null },
         )
     }
+    deviceListOpen?.let { key ->
+        val setting = groups.flatMap { it.settings }.filterIsInstance<Setting.DeviceList>().firstOrNull { it.key == key }
+        if (setting == null) {
+            deviceListOpen = null
+        } else {
+            AppDialog(settingTitle(key), { deviceListOpen = null }) {
+                if (setting.entries.isEmpty()) Text(stringResource(R.string.setting_device_list_empty), color = Look.colors.secondaryText)
+                setting.entries.forEach { entry ->
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Column(Modifier.weight(1f)) {
+                            Text(if (entry.id == setting.thisDeviceId) stringResource(R.string.setting_device_this_phone) else entry.name)
+                            Text(
+                                stringResource(if (entry.connected) R.string.setting_device_connected else R.string.setting_device_not_connected),
+                                style = Look.type.small,
+                                color = Look.colors.secondaryText,
+                            )
+                        }
+                        if (entry.id != setting.thisDeviceId) {
+                            AppButton(stringResource(R.string.setting_device_forget), { removingDevice = key to entry.id }, destructive = true)
+                        }
+                    }
+                }
+                AppButton(stringResource(R.string.close), { deviceListOpen = null }, Modifier.fillMaxWidth())
+            }
+        }
+    }
+    removingDevice?.let { (key, id) ->
+        val entry = groups.flatMap { it.settings }.filterIsInstance<Setting.DeviceList>().firstOrNull { it.key == key }?.entries?.firstOrNull { it.id == id }
+        if (entry == null) {
+            removingDevice = null
+        } else {
+            ConfirmDialog(
+                title = stringResource(R.string.setting_device_forget),
+                body = stringResource(R.string.setting_device_forget_body, entry.name),
+                confirm = stringResource(R.string.setting_device_forget),
+                onConfirm = { onChange(SettingChange.Remove(key, id)); removingDevice = null },
+                onDismiss = { removingDevice = null },
+                destructive = true,
+            )
+        }
+    }
+    presetsOpen?.let { key ->
+        val setting = groups.flatMap { it.settings }.filterIsInstance<Setting.Presets>().firstOrNull { it.key == key }
+        if (setting == null) {
+            presetsOpen = null
+        } else {
+            AppDialog(settingTitle(key), { presetsOpen = null }) {
+                setting.slots.forEach { slot ->
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Column(Modifier.weight(1f).clickable(role = Role.Button) { presetDraft = PresetDraft(key, slot.id, slot.name, slot.values) }) {
+                            Text(slot.name)
+                            if (slot.id == setting.activeId) Text(stringResource(R.string.setting_preset_active), style = Look.type.small, color = Look.colors.accent)
+                        }
+                        if (slot.id != setting.activeId) {
+                            AppButton(stringResource(R.string.setting_preset_apply), { onChange(SettingChange.Preset(key, slot.id, SettingChange.PresetAction.SELECT)) })
+                        }
+                        AppButton(stringResource(R.string.delete), { deletingPreset = key to slot.id }, destructive = true)
+                    }
+                }
+                if (setting.slots.size < setting.maxSlots) {
+                    AppButton(
+                        stringResource(R.string.setting_preset_new),
+                        { presetDraft = PresetDraft(key, null, "", List(setting.bandCount) { (setting.min + setting.max) / 2 }) },
+                        Modifier.fillMaxWidth(),
+                        primary = true,
+                    )
+                } else {
+                    Text(stringResource(R.string.setting_preset_full, setting.maxSlots), style = Look.type.small, color = Look.colors.secondaryText)
+                }
+                AppButton(stringResource(R.string.close), { presetsOpen = null }, Modifier.fillMaxWidth())
+            }
+        }
+    }
+    deletingPreset?.let { (key, id) ->
+        val slot = groups.flatMap { it.settings }.filterIsInstance<Setting.Presets>().firstOrNull { it.key == key }?.slots?.firstOrNull { it.id == id }
+        if (slot == null) {
+            deletingPreset = null
+        } else {
+            ConfirmDialog(
+                title = stringResource(R.string.delete),
+                body = stringResource(R.string.setting_preset_delete_body, slot.name),
+                confirm = stringResource(R.string.delete),
+                onConfirm = { onChange(SettingChange.Preset(key, id, SettingChange.PresetAction.DELETE)); deletingPreset = null },
+                onDismiss = { deletingPreset = null },
+                destructive = true,
+            )
+        }
+    }
+    presetDraft?.let { draft ->
+        val setting = groups.flatMap { it.settings }.filterIsInstance<Setting.Presets>().firstOrNull { it.key == draft.key }
+        if (setting == null) {
+            presetDraft = null
+        } else {
+            PresetEditor(
+                draft = draft,
+                range = setting.min..setting.max,
+                onChange = { presetDraft = it },
+                onSave = {
+                    onChange(SettingChange.Preset(draft.key, draft.id ?: "", if (draft.id == null) SettingChange.PresetAction.CREATE else SettingChange.PresetAction.SAVE, draft.name, draft.values))
+                    presetDraft = null
+                },
+                onDismiss = { presetDraft = null },
+            )
+        }
+    }
 }
+
+/** What the user is editing for a [Setting.Presets] slot: its setting's [key], its [id] (null for a new slot), [name] and band [values]. */
+private data class PresetDraft(val key: String, val id: String?, val name: String, val values: List<Int>)
+
+/** The dialog that edits one [Setting.Presets] slot's name and band sliders, then sends it as a [SettingChange.Preset] through [onSave]. */
+@Composable
+private fun PresetEditor(draft: PresetDraft, range: IntRange, onChange: (PresetDraft) -> Unit, onSave: () -> Unit, onDismiss: () -> Unit) {
+    val c = Look.colors
+    val shape = Look.shape.control
+    AppDialog(stringResource(if (draft.id == null) R.string.setting_preset_new else R.string.setting_preset_edit), onDismiss) {
+        BasicTextField(
+            value = draft.name,
+            onValueChange = { onChange(draft.copy(name = it.take(PRESET_NAME_MAX))) },
+            modifier = Modifier
+                .fillMaxWidth()
+                .border(Look.shape.hairline, c.accent, shape)
+                .padding(12.dp),
+            textStyle = Look.type.body.copy(color = c.text),
+            cursorBrush = SolidColor(c.accent),
+            singleLine = true,
+            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Done),
+            decorationBox = { field ->
+                Box {
+                    if (draft.name.isEmpty()) Text(stringResource(R.string.setting_preset_name_hint), color = c.label)
+                    field()
+                }
+            },
+        )
+        draft.values.forEachIndexed { i, value ->
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(stringResource(R.string.setting_preset_band, i + 1), Modifier.weight(1f))
+                    Text(value.toString(), style = Look.type.number, color = c.accent)
+                }
+                AppSlider(value, range, { newValue -> onChange(draft.copy(values = draft.values.toMutableList().apply { this[i] = newValue })) }, Modifier.fillMaxWidth())
+            }
+        }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            AppButton(stringResource(R.string.cancel), onDismiss, Modifier.weight(1f))
+            AppButton(stringResource(R.string.save), onSave, Modifier.weight(1f), primary = true, enabled = draft.name.isNotBlank())
+        }
+    }
+}
+
+private const val PRESET_NAME_MAX = 30
 
 /** Sennheiser's fit test measures against a sound the phone plays, as the app's own clip does: a steady low tone, both ears, while the test runs. */
 @Composable

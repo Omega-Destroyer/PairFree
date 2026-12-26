@@ -13538,31 +13538,9 @@
       "models": [
         "All Vivo products"
       ],
-      "status": "open",
-      "what": "The 10-band, 0-100-per-band \"DeepX\" custom sound effect (up to three named slots) is fully evidenced but not wired to a screen: save/update a slot is GAIA 362 with payload id(4B)+state(1B)+operationType(1B)+10 param bytes+nameLength(1B)+name (p126ie.a.p(SoundEffect), SettingsServer case 20); selecting a slot as active additionally sends [16]+the same bytes on command 280; reading the saved slots back is GAIA 617 (getCustomizedSoundEffect, VivoDataHandlerHelper.b index 45), decoded by p126ie.a.A with a fixed id(4B)/state(1B)/operationType(1B)/param(10B)/nameLength(1B)/name layout. What is missing is a named multi-slot 10-slider editor (create, rename, delete), which no existing PairFree screen offers yet for any brand in this exact shape.",
-      "reported": "vivo/iQOO integration, 2026-12-25",
-      "read": [
-        {
-          "path": "com/vivo/commonbase/deepx/SoundEffect.java",
-          "what": "The 10-value param array plus id/state/operationType/name fields sent over VIPC as JSON."
-        },
-        {
-          "path": "com/vivo/vipc/SettingsServer.java",
-          "what": "case 20 builds the exact GAIA 362 and 280 payloads from a SoundEffect, and dispatches by its cmd/state/operationType fields."
-        },
-        {
-          "path": "p126ie/a.java",
-          "what": "p(SoundEffect) serializes to bytes for writing; A(byte[]) deserializes a saved slot for reading; l(int) builds the default flat (50,50,...) slot."
-        }
-      ],
-      "evidence": [
-        {
-          "root": "docs/vivo",
-          "glob": "PROTOCOL\\.md$",
-          "pattern": "vivo-custom-sound-effect",
-          "expect": "some"
-        }
-      ]
+      "status": "built",
+      "what": "The 10-band, 0-100-per-band \"DeepX\" custom sound effect (up to three named slots) is wired in VivoSession.kt as a new brand-neutral row type, Setting.Presets (protocol/Settings.kt), with its own Android and desktop editor screens (ui/SettingRows.kt's dialogs, desktop/ui/Rows.kt's presets()/presetEditor()): a count-and-name row opens a list of the earbuds' own slots (apply, delete) and a slider editor (one slider per band, a name) for creating or renaming one, up to the earbuds' own limit of three. changePreset() reproduces SettingsServer's case 20 exactly: CREATE and SAVE send the slot on 362 (save) and, prefixed with command 16, on 280 (activate); SELECT sends only the 280 activation with operationType 0 (no save); DELETE sends only the 362 save with state 0 and operationType 3 (no activation). Reading the saved slots back is GAIA 617 (getCustomizedSoundEffect, VivoDataHandlerHelper.b index 45), decoded by feedSoundEffect() with the id(4B)/state(1B)/operationType(1B)/param(10B)/nameLength(1B)/name layout p126ie.a.A uses. A new slot's id is a Unix-second timestamp, as CustomizedSoundEffectActivity.java generates one. Not tried on any device.",
+      "reported": "vivo/iQOO integration, 2026-12-25; resolved 2026-12-26"
     },
     {
       "id": "vivo-touch-actions",
@@ -13580,9 +13558,9 @@
       "models": [
         "All Vivo products"
       ],
-      "status": "open",
-      "what": "Dual connection (multipoint to a second phone) is fully resolved to GAIA ids and byte layouts: set_dual_connection_enable is command 332, a 7-byte write of the phone's own Bluetooth MAC (vivo's own app cannot read it directly either, so it asks the earbuds for it over GAIA 608, getLocalMacAddress) plus a 1-byte enable flag, for one device chosen from get_dual_connection_devices' JSON device list (Ra/m.java's DualConnectionFragment, SettingsServer.java). What is missing is a second-paired-device picker screen, which no brand in PairFree has yet in this shape. hq_codec_index (GET=599/SET=343, a six-way codec index) and volume_adjust (GET=518/SET=262, a four-way stem-swipe gesture), named alongside this in the earlier pass, are now resolved and built (docs/vivo/PROTOCOL.md section 4) and no longer belong to this item.",
-      "reported": "vivo/iQOO integration, 2026-12-25"
+      "status": "built",
+      "what": "Dual connection (multipoint to a second phone) is wired in VivoSession.kt with a new brand-neutral row type, Setting.DeviceList (protocol/Settings.kt), and its Android and desktop screens (ui/SettingRows.kt, desktop/ui/Rows.kt's deviceList()): a toggle registers or drops this phone (changeDualConnectionEnable sends GAIA 332, a 7-byte write of this phone's own Bluetooth MAC plus a 1-byte enable flag; the MAC itself is read once from the earbuds over GAIA 608, getLocalMacAddress, since vivo's own app cannot read it directly either), and a device-list row (read from GAIA 585, getDualConnectionAllDevices, p149k9.a.handleEarbudResponse's status+count+[mac(6)+cod(3)+connectState(1)+nameLen(1)+name] layout) shows the other registered device with a way to forget it (changeRemoveDualDevice sends GAIA 333, targetMac(6)+localMac(6), p149k9.a's remove_dual_connection_device case). Built: register/unregister this phone, list the other device, forget it. Left out of this pass, as UI/UX chrome beyond the registry item's ask: GAIA 330 (set_devices_state, a full list resync), the unsolicited 587/589 connect-result notifications and the app's 12-second connect-timeout/retry state machine (p149k9/a.java's m(String,String)/handleMessage) — none of them is needed to register, list or forget a device. hq_codec_index (GET=599/SET=343) and volume_adjust (GET=518/SET=262), named alongside this in the earlier pass, were already resolved and built (docs/vivo/PROTOCOL.md section 4) and do not belong to this item.",
+      "reported": "vivo/iQOO integration, 2026-12-25; resolved 2026-12-26"
     }
   ]
 }

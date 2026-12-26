@@ -161,6 +161,20 @@ class InstallerText(unittest.TestCase):
         self.assertIn("Test Arch", done.stdout)
         self.assertIn("/usr/lib/os-release", INSTALLER.read_text(encoding="utf-8"))
 
+    def test_opensuse_and_sles_use_zypper_before_other_package_managers(self):
+        for os_release in ('ID="opensuse-tumbleweed"\nID_LIKE="opensuse suse"\n', 'ID="opensuse-leap"\nID_LIKE="suse opensuse"\n', 'ID="sles"\nID_LIKE="suse"\n'):
+            with self.subTest(os_release):
+                box = Sandbox(self)
+                osr = box.dir / "os-release"
+                osr.write_text(os_release, encoding="utf-8")
+                box.stub("ldd", "echo '\tlibgtk-4.so.1 => not found'\n")
+                box.stub("uname", "echo x86_64\n")
+                for pm in ("apt-get", "dnf", "zypper"):
+                    box.stub(pm, "exit 0\n")
+                done = box.run("--prefix", posix(box.dir / "prefix"), PAIRFREE_OS_RELEASE=posix(osr), PAIRFREE_ANSWER="n")
+                self.assertEqual(0, done.returncode, done.stderr)
+                self.assertIn("sudo zypper --non-interactive install libgtk-4-1", done.stdout)
+
 
 @unittest.skipUnless(SH, "no sh")
 class LibraryMapping(unittest.TestCase):
@@ -169,10 +183,13 @@ class LibraryMapping(unittest.TestCase):
         self.assertEqual(0, done.returncode, done.stderr)
         return done.stdout.strip()
 
-    def test_apt_dnf_pacman(self):
+    def test_apt_dnf_zypper_pacman(self):
         libs = "libgtk-4.so.1 libbluetooth.so.3 libstdc++.so.6(GLIBCXX_3.4.30) libgcc_s.so.1"
         self.assertEqual("libbluetooth3 libgcc-s1 libgtk-4-1 libstdc++6", self.packages("apt-get", libs))
         self.assertEqual("bluez-libs gtk4 libgcc libstdc++", self.packages("dnf", libs))
+        self.assertEqual("libbluetooth3 libgcc_s1 libgtk-4-1 libstdc++6", self.packages("zypper", libs))
+        self.assertEqual("libcairo2 libgio-2_0-0 libgstreamer-1_0-0 libgstvideo-1_0-0 libpango-1_0-0 libvulkan1",
+                         self.packages("zypper", "libgio-2.0.so.0 libpango-1.0.so.0 libcairo.so.2 libgstreamer-1.0.so.0 libgstvideo-1.0.so.0 libvulkan.so.1"))
         self.assertEqual("bluez-libs gcc-libs gtk4", self.packages("pacman", libs), "Arch's libbluetooth is bluez-libs; both gcc libraries are gcc-libs")
 
     def test_unknown_library_prints_nothing(self):
@@ -264,6 +281,27 @@ class InstallAndRemove(unittest.TestCase):
         self.assertEqual(0, gone.returncode, gone.stderr)
         self.assertFalse((prefix / "bin" / "PairFree").exists())
         self.assertFalse((prefix / "share" / "applications" / "pairfree.desktop").exists())
+
+    def install_with_zypper(self, zypper_body: str):
+        box = Sandbox(self)
+        marker = posix(box.dir / "installed")
+        box.stub("ldd", f"if [ -e '{marker}' ]; then\n{LDD_OK}else\necho '\tlibgtk-4.so.1 => not found'\nfi\n")
+        box.stub("uname", "echo x86_64\n")
+        box.stub("sudo", 'exec "$@"\n')
+        box.stub("zypper", '[ "$2" = install ] || exit 0\n' + zypper_body.format(marker=marker))
+        done = box.run("--yes", "--prefix", posix(box.dir / "prefix"), PAIRFREE_PM="zypper")
+        self.assertEqual(0, done.returncode, done.stderr)
+        return done.stderr
+
+    def test_zypper_exit_106_after_an_install_is_not_reported_as_a_failure(self):
+        stderr = self.install_with_zypper("touch '{marker}'\nexit 106\n")
+        self.assertNotIn("could not be installed", stderr)
+        self.assertNotIn("still missing", stderr)
+
+    def test_a_failed_zypper_install_is_reported(self):
+        stderr = self.install_with_zypper("exit 104\n")
+        self.assertIn("the packages could not be installed", stderr)
+        self.assertIn("still missing after the install: libgtk-4.so.1", stderr)
 
     def test_default_prefix_is_under_home(self):
         box = Sandbox(self)

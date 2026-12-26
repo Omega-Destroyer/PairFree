@@ -55,7 +55,9 @@ internal fun SettingGroups(groups: List<SettingGroup>, tab: SettingTab, onChange
     // The open picker holds the row's key, not the row: the choice shown selected is the earbuds' current one, also when it changes while the picker is open (issue #106: the headphones' own button).
     var picking by remember { mutableStateOf<String?>(null) }
     var confirming by remember { mutableStateOf<String?>(null) }
-    var typing by remember { mutableStateOf<Setting.Text?>(null) }
+    // Drop unfinished secret input if the connection loses the row while its dialog is open.
+    val secret = groups.firstNotNullOfOrNull { group -> group.settings.firstOrNull { it is Setting.Text && it.secret } }
+    var typing by remember(secret) { mutableStateOf<Setting.Text?>(null) }
     var confirmingChoice by remember { mutableStateOf<SettingChange.Choice?>(null) }
     var confirmingToggle by remember { mutableStateOf<SettingChange.Toggle?>(null) }
     var blockedToggle by remember { mutableStateOf<Setting.Toggle?>(null) }
@@ -102,7 +104,9 @@ internal fun SettingGroups(groups: List<SettingGroup>, tab: SettingTab, onChange
                         { picking = setting.key },
                         note = settingNote(setting.key),
                     )
-                    is Setting.Text -> ValueRow(
+                    is Setting.Text -> if (setting.secret) {
+                        AppButton(settingTitle(setting.key), { typing = setting }, Modifier.fillMaxWidth(), primary = true)
+                    } else ValueRow(
                         settingTitle(setting.key),
                         setting.value.ifEmpty { stringResource(R.string.unknown) },
                         { typing = setting },
@@ -177,7 +181,8 @@ internal fun SettingGroups(groups: List<SettingGroup>, tab: SettingTab, onChange
     typing?.let { text ->
         TextEntryDialog(
             title = settingTitle(text.key),
-            initial = if (Rows.words.textDialog(text.key)?.initialValue == true) text.value else "",
+            initial = if (!text.secret && Rows.words.textDialog(text.key)?.initialValue == true) text.value else "",
+            secret = text.secret,
             hint = Rows.words.textDialog(text.key)?.hint?.let { rowText(Word(it)) } ?: settingTitle(text.key),
             confirm = Rows.words.textDialog(text.key)?.confirm?.let { rowText(Word(it)) } ?: stringResource(R.string.setting_sh_auracast_code_send),
             maxLength = text.maxLength,

@@ -90,11 +90,14 @@ internal fun SoundScreen(
     /** Opens the A/B sound finder (PairFree's own), for earbuds with a custom curve. */
     onFinder: (() -> Unit)? = null,
 ) {
+    val setup = settings.filter { it.eqSetup }
     if (eq == null) {
         TabContent {
             Text(stringResource(R.string.tab_sound), style = Look.type.title)
-            Text(stringResource(unavailableNote), color = Look.colors.secondaryText)
-            if (onRecord != null) AppButton(stringResource(R.string.capture_open), onRecord, Modifier.fillMaxWidth(), primary = true)
+            if (setup.isEmpty()) {
+                Text(stringResource(unavailableNote), color = Look.colors.secondaryText)
+                if (onRecord != null) AppButton(stringResource(R.string.capture_open), onRecord, Modifier.fillMaxWidth(), primary = true)
+            }
             SettingGroups(settings, SettingTab.SOUND, onSetting)
         }
         return
@@ -131,6 +134,7 @@ internal fun SoundScreen(
 
     TabContent {
         Text(stringResource(R.string.tab_sound), style = Look.type.title)
+        if (setup.isNotEmpty()) SettingGroups(setup, SettingTab.SOUND, onSetting)
 
         // Profiles: Stock, presets, saved, and New. The row opens at the one on the earbuds.
         val chips = rememberLazyListState()
@@ -247,7 +251,7 @@ internal fun SoundScreen(
             else -> R.string.eq_note
         }
         Text(stringResource(note), style = Look.type.small, color = Look.colors.label)
-        SettingGroups(settings, SettingTab.SOUND, onSetting)
+        SettingGroups(settings.filterNot { it.eqSetup }, SettingTab.SOUND, onSetting)
     }
 
     if (saving) {

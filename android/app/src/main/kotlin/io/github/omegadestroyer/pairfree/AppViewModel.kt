@@ -105,9 +105,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app), EarbudsActions, Ca
                 }
             }
         }
-        // A SOUNDPEATS model is known for sure once its firmware answers.
+        // A SOUNDPEATS model is known for sure once its firmware answers; noise control and game mode are the buttons' defaults.
         viewModelScope.launch {
-            connection.state.map { it.firmware?.code }.distinctUntilChanged().collect { connectedDevice()?.let(::refreshStatus) }
+            connection.state.map { Triple(it.firmware?.code, it.supports(Command.ANC_MODE), it.supports(Command.GAME_MODE)) }.distinctUntilChanged().collect { connectedDevice()?.let(::refreshStatus) }
         }
     }
 
@@ -136,6 +136,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app), EarbudsActions, Ca
     private fun refreshStatus(device: Paired) {
         val app = getApplication<Application>()
         val fastPair = statusSettings.fastPair(device, modelOf(device, connection.state.value))
+        val toggles = io.github.omegadestroyer.pairfree.widget.WidgetToggles.load(hub.prefs, device.address).map { it.first }
+        val hasNoise = connection.state.value.supports(Command.ANC_MODE) || io.github.omegadestroyer.pairfree.widget.WidgetCache.load(hub.prefs, device.address)?.noise == true
         _statusUi.value = StatusUi(
             device.address,
             statusSettings.options(fastPair),
@@ -143,9 +145,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app), EarbudsActions, Ca
             fastPair == true,
             canNotify(app),
             CompanionLink.isAssociated(app, device.address),
-            listOf(statusSettings.button(device.address, 1), statusSettings.button(device.address, 2)),
-            io.github.omegadestroyer.pairfree.widget.WidgetToggles.load(hub.prefs, device.address).map { it.first },
-            connection.state.value.supports(Command.ANC_MODE),
+            listOf(1, 2).map { StatusSettings.shown(statusSettings.button(device.address, it), connection.state.value, toggles, hasNoise) },
+            toggles,
+            hasNoise,
         )
     }
 

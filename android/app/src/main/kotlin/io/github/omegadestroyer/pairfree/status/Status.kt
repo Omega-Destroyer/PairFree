@@ -22,6 +22,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.content.edit
 import io.github.omegadestroyer.pairfree.bluetooth.Paired
 import io.github.omegadestroyer.pairfree.protocol.Command
+import io.github.omegadestroyer.pairfree.protocol.EarbudState
 import io.github.omegadestroyer.pairfree.protocol.Model
 import io.github.omegadestroyer.pairfree.protocol.widget.ToggleKeys
 import java.util.UUID
@@ -46,7 +47,7 @@ data class StatusUi(
     val fastPair: Boolean,
     val canNotify: Boolean,
     val linked: Boolean,
-    /** What the notification's two buttons do for these earbuds ([StatusSettings.button]), and the switches they can be set to (issue 72). */
+    /** What the notification's two buttons do for these earbuds ([StatusSettings.shown]), and the switches they can be set to (issue 72). */
     val buttons: List<String> = listOf(StatusSettings.NOISE, ToggleKeys.keyOf(Command.GAME_MODE)),
     val toggles: List<String> = emptyList(),
     val hasNoise: Boolean = false,
@@ -98,6 +99,12 @@ class StatusSettings(private val prefs: SharedPreferences) {
     fun markAsked(address: String) = prefs.edit { putBoolean(KEY_ASKED + address, true) }
 
     companion object {
+        /** What the Device tab shows for a button set to [action]: [NONE] while these earbuds have no such setting, as the notification leaves it out then. */
+        fun shown(action: String, state: EarbudState, toggles: List<String>, hasNoise: Boolean): String {
+            val has = if (action == NOISE) hasNoise else action in toggles || ToggleKeys.commandOf(action)?.let(state::switch) != null
+            return if (has) action else NONE
+        }
+
         const val NOISE = "noise"
         const val NONE = "none"
         const val KEY_BUTTON = "status_button_"

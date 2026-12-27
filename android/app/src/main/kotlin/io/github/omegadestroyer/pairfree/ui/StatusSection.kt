@@ -87,7 +87,7 @@ private fun StatusButton(n: Int, status: StatusUi, actions: EarbudsActions) {
     var open by remember { mutableStateOf(false) }
     val current = status.buttons.getOrElse(n - 1) { StatusSettings.NONE }
     val options = buildList {
-        if (status.hasNoise || current == StatusSettings.NOISE) add(StatusSettings.NOISE)
+        if (status.hasNoise) add(StatusSettings.NOISE)
         add(StatusSettings.NONE)
         addAll(status.toggles)
         if (current !in this) add(current)

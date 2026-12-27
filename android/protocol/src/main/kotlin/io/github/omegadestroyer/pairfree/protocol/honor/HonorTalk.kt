@@ -23,9 +23,10 @@ import io.github.omegadestroyer.pairfree.protocol.huawei.HuaweiTlv
 /**
  * One conversation with HONOR earbuds or headphones, as HONOR AI Space holds it (docs/honor/PROTOCOL.md). A setting shows once its read answers, and
  * [allowed] is a closed list: the reads of this product and, for each row it shows, the writes of that row's values. Properties (`01 3A` / `01 39`) are
- * the app's own tables per product; the other commands are the same for all of them.
+ * the app's own tables per product; the other commands are the same for all of them. [keptStrength] is the strength these earbuds last had: the Earbuds 3 Pro
+ * report 0 while noise cancelling is off, and every mode write carries one.
  */
-public class HonorTalk(private val product: HonorProduct) : SessionTalk<HonorMessage>(), BandEq, FitTest {
+public class HonorTalk(private val product: HonorProduct, keptStrength: Int? = null) : SessionTalk<HonorMessage>(), BandEq, FitTest {
     private val parser = HuaweiParser(longLengths = true)
     private val reportOnly = product.has("report_only")
 
@@ -34,7 +35,11 @@ public class HonorTalk(private val product: HonorProduct) : SessionTalk<HonorMes
     private var readBacks = emptyList<HonorMessage>()
     private var outbox = emptyList<HonorMessage>()
 
-    private var level: Int? = null
+    private var level: Int? = keptStrength?.takeIf { it in product.levels }
+
+    /** The strength in use while noise cancelling is on, to be kept for the next connection; null in the other modes. */
+    public val strength: Int? get() = level?.takeIf { state.number(Command.ANC_MODE) == 1 && it in product.levels }
+
     /** The strength the earbuds chose while "intelligent" is on (`2B 2C`). */
     private var chosen: Int? = null
     private val properties = mutableMapOf<HonorProperty, Int>()
@@ -230,7 +235,7 @@ public class HonorTalk(private val product: HonorProduct) : SessionTalk<HonorMes
         if (mode !in product.noiseModes) return false
         values[Command.ANC_MODE] = Value.Number(mode)
         val strength = data[0].toInt() and 0xff
-        if (mode == 1 || level == null) level = strength
+        if (mode == 1 || level == null || mode == 0 && strength != 0 && strength in product.levels) level = strength
         return true
     }
 

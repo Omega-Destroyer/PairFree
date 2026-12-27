@@ -30,7 +30,7 @@ TLVs (tag, length, value); a length of 128 or more takes two bytes of seven bits
 |---|---|---|
 | Battery | `01 08`, notice `01 27` | tags 1, 2, 3; tag 2 three bytes left, right, case |
 | Firmware | `01 07` | tag 7 only is asked for |
-| Noise control | `2B 2A` / `2B 04` | read tag 1 = level, mode; write tag 1 = mode, level (the level in use goes with every mode) |
+| Noise control | `2B 2A` / `2B 04` | read tag 1 = level, mode; write tag 1 = mode, level (the level in use goes with every mode). An owner's Earbuds 3 Pro (issue #513) report level 0 while noise control is off or on transparency, so the app has to keep the last one. `FF` doesn't mean "unchanged" to them as it does on Huawei's: they store it and report 255 |
 | Strength "intelligent" chose (Earbuds 3 Pro) | `2B 2C` | tag 1, a strength |
 | Sounds | `2B 6D` / `2B 6E`, notice `2B 6F` | tag 1 the number; the read's tag 2 lists the numbers the older plugin's earbuds take |
 | Tap twice / three times | `01 20`/`1F`, `01 26`/`25` | tags 1 and 2 the sides, tag 3 the values the earbuds offer (`0` assistant, `1` play or pause, `2`/`4` next, `7` previous, `3`/`10` noise control, `11`/`12` volume, `FF` none) |

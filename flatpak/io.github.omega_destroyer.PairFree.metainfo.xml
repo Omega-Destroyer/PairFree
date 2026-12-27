@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Copyright 2026 Omega-Destroyer -->
 <component type="desktop-application">
-  <id>io.github.omegadestroyer.PairFree</id>
+  <id>io.github.omega_destroyer.PairFree</id>
   <name>PairFree</name>
   <summary>Settings for earbuds and headphones of many brands</summary>
   <metadata_license>CC0-1.0</metadata_license>
@@ -25,12 +25,13 @@
       manufacturer's own app, open source.
     </p>
     <p>
-      This build talks to Bluetooth LE command services (GATT) through BlueZ over D-Bus. Classic serial (RFCOMM)
-      earbuds, which most brands still use, are not yet reachable from inside Flatpak's sandbox: see the project's
-      Linux page for what that needs.
+      This build talks to both kinds of channel earbuds use over BlueZ's D-Bus service: Bluetooth LE command
+      services (GATT), and classic serial (RFCOMM, which most brands use) through BlueZ's own Profile1/SDP
+      handling rather than a raw socket, which Flatpak's sandbox does not allow. See the project's Linux page
+      for what is tried on real hardware so far.
     </p>
   </description>
-  <launchable type="desktop-id">io.github.omegadestroyer.PairFree.desktop</launchable>
+  <launchable type="desktop-id">io.github.omega_destroyer.PairFree.desktop</launchable>
   <url type="homepage">https://github.com/Omega-Destroyer/PairFree</url>
   <url type="bugtracker">https://github.com/Omega-Destroyer/PairFree/issues</url>
   <url type="vcs-browser">https://github.com/Omega-Destroyer/PairFree</url>
@@ -52,11 +53,17 @@
     URL (https://raw.githubusercontent.com/Omega-Destroyer/PairFree/main/docs/screenshots/<file>.png).
   -->
   <releases>
-    <release version="0.45.1" date="2026-12-26">
+    <!--
+      Placeholder only: no tagged release has published a Flatpak build yet (v0.45.0 is tagged locally but not
+      pushed or released as of 2026-12-27; see E:\Builds\research\flathub-submission-2026-12-27\READINESS.md).
+      Replace this entry with the real version and date of the release this Flatpak first ships in, and add a
+      matching <url> once that release's GitHub page exists; do not invent a date ahead of the actual release
+      (Flathub's own validation rejects a release date in the future).
+    -->
+    <release version="0.45.0" date="2026-12-27">
       <description>
         <p>First Flatpak packaging; see the release notes on GitHub.</p>
       </description>
-      <url>https://github.com/Omega-Destroyer/PairFree/releases/tag/v0.45.1</url>
     </release>
   </releases>
 </component>

@@ -6,28 +6,75 @@
 #
 #   cp desktop/app/build/bin/linuxX64/releaseExecutable/PairFree.kexe flatpak/PairFree
 #
-# Then, in a Linux build environment with flatpak-builder and org.gnome.Platform//50 plus org.gnome.Sdk//50
+# Then, in a Linux build environment with flatpak-builder and org.gnome.Platform//51 plus org.gnome.Sdk//51
 # installed from flathub (tried in a Fedora 44 container; CLAUDE.md's `pairfree/linux-review:f44` image has
 # neither flatpak-builder nor the runtimes installed yet, so this was done in a fresh container, not that one).
-# (GNOME 48 was tried first and installed cleanly, but flatpak itself reported it end-of-life as of 2026-03-24
-# and refused to call it supported; 50 is flathub's current stable branch as of this check.)
+# (GNOME 48 was end-of-life as of 2026-03-24 when first tried; 50 was flathub's current stable branch as of
+# 2026-12-26, but GNOME 51 released 2026-09-16 and is the actually-current stable branch checked here on
+# 2026-12-27 -- `flatpak remote-info flathub org.gnome.Platform//51` resolves on flathub, and Flathub's own
+# requirements page says a submission's runtime "must be... the latest version at that time of submission", so
+# this manifest now targets 51, not 50.)
 #
-#   flatpak-builder --force-clean --repo=repo builddir flatpak/io.github.omegadestroyer.PairFree.yml
-#   flatpak-builder --run builddir flatpak/io.github.omegadestroyer.PairFree.yml PairFree
+#   flatpak-builder --force-clean --repo=repo builddir flatpak/io.github.omega_destroyer.PairFree.yml
+#   flatpak-builder --run builddir flatpak/io.github.omega_destroyer.PairFree.yml PairFree
 #
 # What this builds from, and why it is not what a real Flathub submission would build from:
 # PairFree's Linux program is Kotlin/Native (`:app:linkReleaseExecutableLinuxX64`, docs/LINUX.md "Building it").
 # Compiling it inside flatpak-builder's own sandbox needs the Kotlin/Native toolchain (its own multi-gigabyte
 # Konan download) and Gradle's own dependency downloads, none of which are pinned the way Flathub's offline build
 # servers require (they fetch only the `sources:` a module lists, before the sandboxed build starts, and the
-# build itself gets no network). Pinning all of Gradle's and Konan's downloads as `sources:` entries is real,
-# separate work this pass did not do. For this local proof of concept the "pairfree" module below instead takes
+# build itself gets no network). For this local proof of concept the "pairfree" module below instead takes
 # the release build already made on this machine (the same `:app:linkReleaseExecutableLinuxX64` output the
-# tarball and AppImage ship, copied in as a `file` source) and only packages it. A real submission needs one of:
-#   - once a tagged release publishes `PairFree-X.Y.Z-linux-x86_64.tar.gz`, an `archive` source for that URL with
-#     its sha256 pinned, unpacking the same binary this manifest's `file` source stands in for here; or
-#   - a `sources:` list that pins Gradle's and Kotlin/Native's downloads so the module builds from the git
-#     source, which is more work and was not attempted in this pass.
+# tarball and AppImage ship, copied in as a `file` source) and only packages it.
+#
+# Checked against Flathub's own current requirements (docs.flathub.org/docs/for-app-authors/requirements,
+# read 2026-12-27): this `file:`-source approach, or the equally tempting `archive:` source pointing at a
+# tagged release's published tarball, is NOT an acceptable substitute for a real submission. The page says
+# in so many words: "All source available submissions must be built entirely from source code"; "Binary or
+# precompiled files must not be present in the submission pull request"; exceptions are "granted to well-known
+# vendors on a case-by-case basis" and explicitly "the use of niche tooling or uncommon build setups may not
+# constitute grounds for an exception" -- which rules out "Kotlin/Native's toolchain is hard to pin" as an
+# excuse. PairFree is not a well-known vendor. So the only real path is pinning Gradle's and Kotlin/Native's
+# downloads as `sources:` so the module builds from the git source inside the sandbox (option (b) below);
+# the `archive:`-of-a-release-tarball idea is kept only as a local proof that flatpak-builder's own source
+# fetching mechanics work, never as something to actually submit. Full findings, including a real inventory of
+# exactly what Gradle and Konan would need pinned for this project (it is much smaller than it sounds -- see
+# below), are in E:\Builds\research\flathub-submission-2026-12-27\READINESS.md.
+#
+# App ID corrected 2026-12-27: this file, the desktop entry, the metainfo and the three icon PNGs were all
+# named `io.github.omegadestroyer.PairFree` (no hyphen), matching the Android app's own Kotlin package
+# (`io.github.omegadestroyer.pairfree`, used across the whole Android tree -- not touched here, not this
+# file's business). But the actual GitHub account is `Omega-Destroyer` (with a hyphen), and
+# `flatpak-builder-lint manifest` on the old name failed with `appid-url-not-reachable`: it derives the owner
+# segment from the ID and checked `https://github.com/omegadestroyer/pairfree`, which 404s --
+# `https://github.com/Omega-Destroyer/PairFree` (and the all-lowercase-with-hyphen
+# `https://github.com/omega-destroyer/pairfree`) both resolve. Flathub's own requirements page says, for
+# GitHub-hosted apps, that an underscore in the ID's owner component becomes a dash when the URL is built
+# (its own example: `io.github.example_foo.bar` -> `github.com/example-foo/bar`), so the fix is `omega_destroyer`,
+# not `omegadestroyer`. Renamed every flatpak/ file and reference to `io.github.omega_destroyer.PairFree`
+# (the Android package is deliberately untouched: that is a separate, much larger, owner-only naming question,
+# not a Flatpak packaging fix). `flatpak-builder-lint manifest` now passes with only the pre-existing informational
+# `finish-args-flatpak-spawn-access` note (see below) and no error.
+#
+# What pinning a from-source build would need (investigated 2026-12-27, not yet built): `./gradlew -p desktop
+# :app:dependencies --configuration linuxX64CompileKlibraries --offline` shows the actual Kotlin/Native
+# dependency surface for this module is small -- kotlin-stdlib, kotlinx-coroutines-core(+atomicfu),
+# kotlinx-io-core(+bytestring), kotlinx-serialization-json(+core), about 10 Maven artifacts, all from
+# mavenCentral with fixed versions. `./gradlew -p desktop buildEnvironment --offline` shows the Kotlin Gradle
+# plugin's own buildscript classpath is about 18 more (kotlin-gradle-plugin and its own small dependency tree).
+# The Gradle wrapper itself is one pinnable zip (its sha256 is already in gradle-wrapper.properties). The large
+# unknown is Kotlin/Native's own toolchain (the Linux-host equivalent of this machine's cached
+# `kotlin-native-prebuilt-windows-x86_64-2.4.21`, plus a gcc sysroot, llvm and libffi for the linux_x64 target):
+# its `konan.properties` (read from the cached Windows toolchain, since no Linux-host one has been downloaded
+# here) shows every one of these comes from fixed, versioned URLs under one base,
+# `dependenciesUrl = https://download.jetbrains.com/kotlin/native`, which is exactly the kind of "publicly
+# accessible URL" `sources:` entries need -- so pinning them is mechanical, not research. What is still
+# undone: actually generating a Flathub-compliant sources list for the ~28 Maven artifacts (a tool exists for
+# this, github.com/jwharm/flatpak-gradle-generator, not yet run against this project), pinning the handful of
+# Konan archives with real sha256 sums (needs a Linux-host build to populate them, not done here), wiring
+# Gradle's `--offline` mode and a local Maven repo for the sandboxed build, and proving the whole thing builds
+# and links inside flatpak-builder with no network. None of that was attempted in this pass beyond the
+# dependency inventory above; see the readiness file for the exact next steps.
 #
 # Runtime: org.gnome.Platform, not org.freedesktop.Platform plus a GTK4 extension. `ldd` on the built binary
 # shows it links GTK4's own dependency closure in full (GStreamer, Pango, cairo, graphene, Wayland and X11,
@@ -54,7 +101,7 @@
 #     SDP socket stays only for pairfree-linux-diag's standalone "channel" check, which is not part of any brand's
 #     connect path and is not expected to work inside this sandbox (not fixed, and not needed to be: see docs/LINUX.md).
 #     Verified (this pass, 2026-12-26): rebuilt this manifest's binary and reran `flatpak-builder --run builddir
-#     flatpak/io.github.omegadestroyer.PairFree.yml gdbus call --system --dest org.bluez --object-path /org/bluez
+#     flatpak/io.github.omega_destroyer.PairFree.yml gdbus call --system --dest org.bluez --object-path /org/bluez
 #     --method org.bluez.ProfileManager1.RegisterProfile /io/.../profile/test '<uuid>' '{}'` inside the sandbox
 #     (a Fedora 44 container with a real system `dbus-daemon` running, since the bare container this was tried in
 #     has no bluetoothd or desktop session of its own). The call reached the real system bus and came back
@@ -80,9 +127,9 @@
 # xdg-open specifically has a cleaner fix, using GIO's own default-URI-handler call instead of spawning a binary,
 # which goes through the OpenURI portal automatically and needs no extra finish-arg. Neither change was made here.
 ---
-app-id: io.github.omegadestroyer.PairFree
+app-id: io.github.omega_destroyer.PairFree
 runtime: org.gnome.Platform
-runtime-version: "50"
+runtime-version: "51"
 sdk: org.gnome.Sdk
 command: PairFree
 build-options:
@@ -123,16 +170,16 @@ modules:
     buildsystem: simple
     build-commands:
       - install -Dm755 PairFree /app/bin/PairFree
-      - install -Dm644 io.github.omegadestroyer.PairFree.desktop
-          /app/share/applications/io.github.omegadestroyer.PairFree.desktop
-      - install -Dm644 io.github.omegadestroyer.PairFree.metainfo.xml
-          /app/share/metainfo/io.github.omegadestroyer.PairFree.metainfo.xml
-      - install -Dm644 io.github.omegadestroyer.PairFree-64.png
-          /app/share/icons/hicolor/64x64/apps/io.github.omegadestroyer.PairFree.png
-      - install -Dm644 io.github.omegadestroyer.PairFree-128.png
-          /app/share/icons/hicolor/128x128/apps/io.github.omegadestroyer.PairFree.png
-      - install -Dm644 io.github.omegadestroyer.PairFree-256.png
-          /app/share/icons/hicolor/256x256/apps/io.github.omegadestroyer.PairFree.png
+      - install -Dm644 io.github.omega_destroyer.PairFree.desktop
+          /app/share/applications/io.github.omega_destroyer.PairFree.desktop
+      - install -Dm644 io.github.omega_destroyer.PairFree.metainfo.xml
+          /app/share/metainfo/io.github.omega_destroyer.PairFree.metainfo.xml
+      - install -Dm644 io.github.omega_destroyer.PairFree-64.png
+          /app/share/icons/hicolor/64x64/apps/io.github.omega_destroyer.PairFree.png
+      - install -Dm644 io.github.omega_destroyer.PairFree-128.png
+          /app/share/icons/hicolor/128x128/apps/io.github.omega_destroyer.PairFree.png
+      - install -Dm644 io.github.omega_destroyer.PairFree-256.png
+          /app/share/icons/hicolor/256x256/apps/io.github.omega_destroyer.PairFree.png
     sources:
       # Local proof-of-concept only (see the top comment): the release build already made on this machine from
       # the current `main`, the same bytes `:app:linkReleaseExecutableLinuxX64` produces for the tarball and the
@@ -141,12 +188,12 @@ modules:
       - type: file
         path: PairFree
       - type: file
-        path: io.github.omegadestroyer.PairFree.desktop
+        path: io.github.omega_destroyer.PairFree.desktop
       - type: file
-        path: io.github.omegadestroyer.PairFree.metainfo.xml
+        path: io.github.omega_destroyer.PairFree.metainfo.xml
       - type: file
-        path: io.github.omegadestroyer.PairFree-64.png
+        path: io.github.omega_destroyer.PairFree-64.png
       - type: file
-        path: io.github.omegadestroyer.PairFree-128.png
+        path: io.github.omega_destroyer.PairFree-128.png
       - type: file
-        path: io.github.omegadestroyer.PairFree-256.png
+        path: io.github.omega_destroyer.PairFree-256.png

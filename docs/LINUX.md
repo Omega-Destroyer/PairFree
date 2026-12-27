@@ -71,7 +71,7 @@ Not published yet (issues [#111](https://github.com/Omega-Destroyer/PairFree/iss
 [#523](https://github.com/Omega-Destroyer/PairFree/issues/523)). Once it is on Flathub, the install command will be:
 
 ```
-flatpak install flathub io.github.omegadestroyer.PairFree
+flatpak install flathub io.github.omega_destroyer.PairFree
 ```
 
 A manifest, desktop file, AppStream metainfo and icon are in `flatpak/` and build with `flatpak-builder`, checked against

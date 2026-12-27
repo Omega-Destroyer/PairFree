@@ -142,8 +142,8 @@ class WidgetConfigActivity : ComponentActivity() {
         var editing by remember { mutableStateOf<Int?>(null) }
         Text(device.shownName, style = Look.type.heading)
         if (options.needsConnection) Text(stringResource(R.string.widget_connect_once), color = Look.colors.secondaryText)
-        if (options.noise.isEmpty() && options.eq.isEmpty()) {
-            Text(stringResource(R.string.widget_nothing_to_offer), color = Look.colors.secondaryText)
+        if (options.noise.isEmpty() && options.eq.isEmpty() && !options.battery) {
+            if (!options.needsConnection) Text(stringResource(R.string.widget_nothing_to_offer), color = Look.colors.secondaryText)
         } else {
             Text(stringResource(R.string.widget_size_hint), color = Look.colors.secondaryText)
             for (row in 0 until 2) {
@@ -189,6 +189,7 @@ class WidgetConfigActivity : ComponentActivity() {
         is WidgetSlot.Eq -> R.string.widget_type_eq
         is WidgetSlot.EqCycle -> R.string.widget_type_eq_cycle
         WidgetSlot.UseForSound -> R.string.widget_type_use_for_sound
+        WidgetSlot.Battery -> R.string.battery
         is WidgetSlot.Toggle -> R.string.widget_type_toggle
     }
 
@@ -202,6 +203,7 @@ class WidgetConfigActivity : ComponentActivity() {
             is WidgetSlot.Eq -> profile(slot.profileId)
             is WidgetSlot.EqCycle -> slot.profileIds.joinToString(" → ") { profile(it) }
             WidgetSlot.UseForSound -> context.getString(R.string.widget_type_use_for_sound)
+            WidgetSlot.Battery -> context.getString(R.string.battery)
             is WidgetSlot.Toggle -> WidgetLabels.toggle(context, slot.key)
         }
     }
@@ -213,6 +215,7 @@ class WidgetConfigActivity : ComponentActivity() {
         EQ(R.string.widget_type_eq),
         EQ_CYCLE(R.string.widget_type_eq_cycle),
         USE_FOR_SOUND(R.string.widget_type_use_for_sound),
+        BATTERY(R.string.battery),
         TOGGLE(R.string.widget_type_toggle),
     }
 
@@ -221,7 +224,7 @@ class WidgetConfigActivity : ComponentActivity() {
     private fun SlotDialog(context: Context, options: WidgetChoices, slot: WidgetSlot, onDismiss: () -> Unit, onPick: (WidgetSlot) -> Unit) {
         val kinds = Kind.entries.filter {
             when (it) {
-                Kind.EMPTY, Kind.USE_FOR_SOUND -> true
+                Kind.EMPTY, Kind.USE_FOR_SOUND, Kind.BATTERY -> true
                 Kind.NOISE, Kind.NOISE_CYCLE -> options.noise.isNotEmpty()
                 Kind.EQ, Kind.EQ_CYCLE -> options.eq.isNotEmpty()
                 Kind.TOGGLE -> options.toggles.isNotEmpty()
@@ -236,6 +239,7 @@ class WidgetConfigActivity : ComponentActivity() {
                     is WidgetSlot.Eq -> Kind.EQ
                     is WidgetSlot.EqCycle -> Kind.EQ_CYCLE
                     WidgetSlot.UseForSound -> Kind.USE_FOR_SOUND
+                    WidgetSlot.Battery -> Kind.BATTERY
                     is WidgetSlot.Toggle -> Kind.TOGGLE
                 },
             )
@@ -251,7 +255,7 @@ class WidgetConfigActivity : ComponentActivity() {
                     is WidgetSlot.Eq -> listOfNotNull(options.eq.indexOfFirst { it.first == slot.profileId }.takeIf { it >= 0 })
                     is WidgetSlot.EqCycle -> slot.profileIds.mapNotNull { id -> options.eq.indexOfFirst { it.first == id }.takeIf { it >= 0 } }
                     is WidgetSlot.Toggle -> listOfNotNull(options.toggles.indexOf(slot.key).takeIf { it >= 0 })
-                    WidgetSlot.Empty, WidgetSlot.UseForSound -> emptyList()
+                    WidgetSlot.Empty, WidgetSlot.UseForSound, WidgetSlot.Battery -> emptyList()
                 },
             )
         }
@@ -260,10 +264,10 @@ class WidgetConfigActivity : ComponentActivity() {
             Kind.NOISE, Kind.NOISE_CYCLE -> noiseLabels
             Kind.EQ, Kind.EQ_CYCLE -> eqLabels
             Kind.TOGGLE -> options.toggles.map { WidgetLabels.toggle(context, it) }
-            Kind.EMPTY, Kind.USE_FOR_SOUND -> emptyList()
+            Kind.EMPTY, Kind.USE_FOR_SOUND, Kind.BATTERY -> emptyList()
         }
         val valid = when (kind) {
-            Kind.EMPTY, Kind.USE_FOR_SOUND -> true
+            Kind.EMPTY, Kind.USE_FOR_SOUND, Kind.BATTERY -> true
             Kind.NOISE, Kind.EQ, Kind.TOGGLE -> ticked.size == 1
             else -> ticked.size >= 2
         }
@@ -303,6 +307,7 @@ class WidgetConfigActivity : ComponentActivity() {
                             when (kind) {
                                 Kind.EMPTY -> WidgetSlot.Empty
                                 Kind.USE_FOR_SOUND -> WidgetSlot.UseForSound
+                                Kind.BATTERY -> WidgetSlot.Battery
                                 Kind.NOISE -> WidgetSlot.Noise(options.noise[ticked.single()])
                                 Kind.NOISE_CYCLE -> WidgetSlot.NoiseCycle(ticked.map { options.noise[it] })
                                 Kind.EQ -> WidgetSlot.Eq(options.eq[ticked.single()].first)

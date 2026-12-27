@@ -1,8 +1,10 @@
 package io.github.omegadestroyer.pairfree.protocol.widget
 
+import io.github.omegadestroyer.pairfree.protocol.BatteryLevel
 import io.github.omegadestroyer.pairfree.protocol.Command
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
 import io.github.omegadestroyer.pairfree.protocol.Setting
+import io.github.omegadestroyer.pairfree.protocol.Value
 
 // The home screen widget's logic that needs no Android (docs/DESIGN.md, Widget).
 
@@ -43,6 +45,9 @@ public sealed interface WidgetSlot {
     /** Asks Android to play through the earbuds (issue 48): no channel to the earbuds is needed, so it works while they are only paired. */
     public data object UseForSound : WidgetSlot
 
+    /** Shows the battery levels the earbuds last reported (issue 527); a tap opens the channel, which reads them. */
+    public data object Battery : WidgetSlot
+
     /** A switch the earbuds offer, turned the other way on each tap (issue 72): [key] is a [ToggleKeys] key. */
     public data class Toggle(val key: String) : WidgetSlot
 }
@@ -69,6 +74,34 @@ public object ToggleKeys {
             for (c in Command.entries) state.switch(c)?.let { on -> if (offers(c)) add(keyOf(c) to on) }
             for (g in groups) for (s in g.settings) if (s is Setting.Toggle && s.enabled && none { it.first == s.key }) add(s.key to s.on)
         }
+}
+
+/** The battery levels a widget shows, kept as text because the channel is closed most of the time: "98/100,3/5,": left, right and case, empty while unknown. */
+public object BatteryNote {
+    private val PARTS = listOf(Command.BATTERY_LEFT, Command.BATTERY_RIGHT, Command.BATTERY_CASE)
+
+    /** The levels in [state], and those in [kept] for a part [state] has no level of; null when neither has one. */
+    public fun of(state: EarbudState, kept: String? = null): String? {
+        val old = state(kept)
+        return PARTS.map { part -> listOf(state, old).firstNotNullOfOrNull { s -> s.battery(part)?.takeIf { it.level != null } } }
+            .takeIf { levels -> levels.any { it != null } }
+            ?.joinToString(",") { battery -> battery?.let { "${it.level}/${it.levels}" }.orEmpty() }
+    }
+
+    /** The levels in [text] as the earbuds' state holds them; none from a text that is not one of these. */
+    public fun state(text: String?): EarbudState {
+        val parts = text?.split(",")?.takeIf { it.size == PARTS.size } ?: return EarbudState()
+        return EarbudState(
+            buildMap {
+                PARTS.zip(parts).forEach { (command, part) ->
+                    val numbers = part.split("/").mapNotNull(String::toIntOrNull)
+                    if (numbers.size == 2 && numbers[1] > 0) {
+                        put(command, if (numbers[1] == BatteryLevel.PERCENT) Value.Number(numbers[0]) else Value.Steps(numbers[0], numbers[1]))
+                    }
+                }
+            },
+        )
+    }
 }
 
 /** The widget's grid: eight slots, slots 0 to 3 the first row and 4 to 7 the second. */

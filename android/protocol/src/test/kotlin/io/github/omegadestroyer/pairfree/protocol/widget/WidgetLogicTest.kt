@@ -7,6 +7,7 @@ import io.github.omegadestroyer.pairfree.protocol.Setting
 import io.github.omegadestroyer.pairfree.protocol.Value
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
@@ -84,5 +85,32 @@ class WidgetLogicTest {
         assertEquals("builtin:stock", WidgetCycle.nextEq(ids, "user:Mine"))
         assertEquals("builtin:stock", WidgetCycle.nextEq(ids, "something else"))
         assertEquals("builtin:stock", WidgetCycle.nextEq(ids, null))
+    }
+
+    @Test
+    fun batteryLevelsAreKeptWithTheirScale() {
+        fun state(vararg values: Pair<Command, Value>) = EarbudState(mapOf(*values))
+        val full = state(Command.BATTERY_LEFT to Value.Number(98), Command.BATTERY_RIGHT to Value.Number(100), Command.BATTERY_CASE to Value.Number(77))
+        assertEquals("98/100,100/100,77/100", BatteryNote.of(full))
+        assertEquals(full, BatteryNote.state(BatteryNote.of(full)))
+        val steps = state(Command.BATTERY_LEFT to Value.Steps(3, 5))
+        assertEquals("3/5,,", BatteryNote.of(steps))
+        assertEquals(steps, BatteryNote.state("3/5,,"))
+    }
+
+    @Test
+    fun aPartWithoutALevelKeepsItsLastOne() {
+        val kept = "98/100,100/100,77/100"
+        assertEquals("90/100,100/100,77/100", BatteryNote.of(EarbudState(mapOf(Command.BATTERY_LEFT to Value.Number(90))), kept))
+        assertEquals("90/100,100/100,77/100", BatteryNote.of(EarbudState(mapOf(Command.BATTERY_LEFT to Value.Number(90), Command.BATTERY_CASE to Value.Number(null))), kept))
+        assertEquals("4/5,100/100,77/100", BatteryNote.of(EarbudState(mapOf(Command.BATTERY_LEFT to Value.Steps(4, 5))), kept))
+        assertEquals(kept, BatteryNote.of(EarbudState(), kept))
+    }
+
+    @Test
+    fun aBatteryNobodyReportedIsNotKept() {
+        assertNull(BatteryNote.of(EarbudState()))
+        assertNull(BatteryNote.of(EarbudState(mapOf(Command.BATTERY_LEFT to Value.Number(null)))))
+        for (text in listOf(null, "", "98", "a/b,,", "5/0,,", "1,2,3", "1/2/3,,", "98/100")) assertEquals(EarbudState(), BatteryNote.state(text))
     }
 }

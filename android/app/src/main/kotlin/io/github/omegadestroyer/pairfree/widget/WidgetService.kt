@@ -20,6 +20,7 @@ import io.github.omegadestroyer.pairfree.hub
 import io.github.omegadestroyer.pairfree.protocol.Command
 import io.github.omegadestroyer.pairfree.protocol.Setting
 import io.github.omegadestroyer.pairfree.protocol.SettingChange
+import io.github.omegadestroyer.pairfree.protocol.widget.BatteryNote
 import io.github.omegadestroyer.pairfree.protocol.widget.NoiseChoice
 import io.github.omegadestroyer.pairfree.protocol.widget.Sub
 import io.github.omegadestroyer.pairfree.protocol.widget.ToggleKeys
@@ -142,6 +143,7 @@ class WidgetService : Service() {
             is WidgetSlot.Eq -> selectEq(device, slot.profileId, null)
             is WidgetSlot.EqCycle -> selectEq(device, null, slot.profileIds)
             is WidgetSlot.Toggle -> flip(slot.key, device)
+            WidgetSlot.Battery -> withTimeoutOrNull(STATE_MS) { connection.state.first { BatteryNote.of(it) != null } }
             WidgetSlot.Empty, WidgetSlot.UseForSound -> Unit
         }
     }

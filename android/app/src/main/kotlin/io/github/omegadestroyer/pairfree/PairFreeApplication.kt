@@ -30,6 +30,7 @@ import io.github.omegadestroyer.pairfree.eq.EqOpener
 import io.github.omegadestroyer.pairfree.eq.PrefsTextStore
 import io.github.omegadestroyer.pairfree.eq.Equalizer
 import io.github.omegadestroyer.pairfree.protocol.Command
+import io.github.omegadestroyer.pairfree.protocol.Value
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
 import io.github.omegadestroyer.pairfree.protocol.Identify
 import io.github.omegadestroyer.pairfree.protocol.Kind
@@ -37,6 +38,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import io.github.omegadestroyer.pairfree.widget.PairFreeWidget
+import io.github.omegadestroyer.pairfree.widget.WidgetBattery
 import io.github.omegadestroyer.pairfree.widget.WidgetCache
 import io.github.omegadestroyer.pairfree.widget.WidgetNoise
 import io.github.omegadestroyer.pairfree.widget.WidgetToggles
@@ -76,7 +78,7 @@ private data class WidgetInputs(
     val eq: io.github.omegadestroyer.pairfree.eq.EqState?,
 )
 
-/** The state values the widget cache and its switches read; battery and other updates must not redraw it. */
+/** The state values the widget cache and its switches read; battery and other updates must not redraw it ([WidgetBattery] has its own way). */
 private val WIDGET_COMMANDS: Set<Command> = buildSet {
     add(Command.FIRMWARE_VERSION)
     add(Command.BATTERY_RIGHT)
@@ -86,8 +88,9 @@ private val WIDGET_COMMANDS: Set<Command> = buildSet {
     addAll(Command.entries.filter { it.kind == Kind.SWITCH })
 }
 
+/** Of the battery only whether there is a right one, which tells earbuds from headphones. */
 private fun EarbudState.forWidgets(): EarbudState =
-    if (values.keys.all { it in WIDGET_COMMANDS }) this else copy(values = values.filterKeys { it in WIDGET_COMMANDS })
+    copy(values = values.filterKeys { it in WIDGET_COMMANDS }.mapValues { (command, value) -> if (command == Command.BATTERY_RIGHT) Value.Number(null) else value })
 
 /** The process's [Hub]. */
 val Context.hub: Hub get() = (applicationContext as PairFreeApplication).hub
@@ -353,6 +356,11 @@ class Hub(private val app: Application) {
                     WidgetToggles.record(prefs, device.address, ToggleKeys.offered(state, groups) { state.offers(it, model) })
                 }
                 PairFreeWidget.requestRefresh(app, scope)
+            }
+        }
+        scope.launch {
+            combine(connection.status, connection.state) { status, state -> (status as? LinkStatus.Connected)?.device?.address to state }.collect { (address, state) ->
+                if (address != null && WidgetBattery.record(prefs, address, state) && PairFreeWidget.showsBattery(app, prefs)) PairFreeWidget.requestRefresh(app, scope)
             }
         }
     }

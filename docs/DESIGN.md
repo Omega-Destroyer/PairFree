@@ -671,6 +671,9 @@ first row and 5 to 8 the second (1x1: slot 1; 2x1: 1-2; 3x1: 1-3; 4x1: 1-4; 2x2:
   by command and each brand's own switch rows: `WidgetSlot.Toggle`, `ToggleKeys`): a tap turns it the other way, and the button is filled while it is on. The setup
   lists them once the earbuds have connected. **Use for sound** (issue #48, owner 2026-11-18) asks Android to play through these earbuds, the same request as the Sound card's button on Home; it needs no channel to the
   earbuds and no sound link, so it works while they are only paired, and its button is never dimmed.
+  **Battery** (issue #527) shows the levels the earbuds last reported (`WidgetBattery`): left, right and the case, one a line. They follow the earbuds while the
+  channel is open, and a tap opens it. A part the earbuds have no level of, such as a closed case, keeps its last one. While the earbuds are not connected, the caption
+  says so and the levels stay, dimmed.
 - **Several earbuds:** one widget keeps a layout of buttons for each pair of paired earbuds and shows the layout of whichever is
   connected: the pair the channel is open to, else one the phone has connected for sound, else the last one shown, dimmed.
 - **Setup** lists the paired earbuds PairFree can control, like the connect screen; a tap opens one pair's eight buttons. Nothing

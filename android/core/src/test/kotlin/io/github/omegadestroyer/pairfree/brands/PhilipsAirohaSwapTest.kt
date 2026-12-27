@@ -26,11 +26,15 @@ import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
 /**
- * Philips' Airoha-chip classic-SPP models (Fidelio L4/L4 SE, T1/T2, TAT8506, TAA7507): [PhilipsDriver.eqSource] and
- * [PhilipsDriver.runAirohaSwap] (docs/philips/PROTOCOL.md section 5, philips-airoha-eq in data/completeness.json).
+ * Philips' Airoha-chip models, classic-SPP (Fidelio L4/L4 SE, T1/T2, TAT8506, TAA7507) and BLE-only (TAT8505,
+ * TAT5505, TAH5205, TAA4205, TAT5506, TAH8856): [PhilipsDriver.eqSource] and [PhilipsDriver.runAirohaPeq]
+ * (docs/philips/PROTOCOL.md section 5, philips-airoha-eq and philips-airoha-eq-ble in data/completeness.json).
  * The write itself is [io.github.omegadestroyer.pairfree.protocol.philips.PhilipsAirohaEqTalkTest]'s job; this checks
- * the channel swap: the main link is let go, a second classic-SPP channel is opened to Airoha's own RACE service, and
- * it is closed again once the write ends, never touching the main link beyond closing it once.
+ * the channel: on a classic-SPP model the main link is let go first, a second classic-SPP channel is opened to
+ * Airoha's own RACE service, and it is closed again once the write ends, never touching the main link beyond
+ * closing it once; on a BLE-only model the main link is never touched, since `Airoha156xEQDevice`'s own
+ * `isSupportSpp` check (`Utils.nameOnlyBleSupport`) is false for those models and the vendor's own app leaves its
+ * BLE link open too.
  */
 class PhilipsAirohaSwapTest {
     /** The main channel: records whether it was closed, same as [DriverHost.link] mid-connection. */
@@ -157,5 +161,31 @@ class PhilipsAirohaSwapTest {
         assertTrue(secondary.sent.any { it.id == JblRace.NV_WRITE })
         assertTrue(secondary.sent.any { it.id == JblRace.MMI_SET })
         assertFalse(secondary.sent.any { it.id == JblRace.RELAY || it.id == JblRace.RELAY_DST }, "a single headphone housing has no partner to relay to")
+    }
+
+    @Test
+    fun aBleOnlyAirohaModelOffersTheSameBandsAndNeverClosesItsMainLink() {
+        val device = PhilipsSpec.paired("address", "Philips TAH5205", emptyList())!!
+        val secondary = SecondaryLink()
+        val main = MainLink()
+        val transport = FakeTransport(secondary)
+        val host = FakeHost(main, transport)
+        val driver = PhilipsSpec.driver(device, host)
+        val source = driver.eqSource(device, PhilipsSpec.model(device, EarbudState()))
+        assertNotNull(source)
+        assertEquals(PhilipsAirohaEqTalk.BAND_HZ, source!!.layout!!.bands.map { it.hz })
+        val gains = listOf(1.0, 0.0, -1.0, 0.0, 2.0, 0.0)
+        val frames = source.target.frames(source.layout, EqSetting(null, gains), null)
+
+        driver.sendEq(frames)
+
+        assertFalse(main.closed, "a BLE-only model's main link stays open: the vendor's own app opens Airoha's RACE channel alongside it, never in place of it")
+        assertEquals("address", transport.requestedAddress)
+        assertEquals(JblRace.SPP_UUID, transport.requestedUuid, "the chip's own PEQ channel is always classic SPP, even on a BLE-only model")
+        assertTrue(secondary.connected)
+        assertTrue(secondary.closed, "the temporary channel must be closed once the write ends")
+        assertEquals(JblRace.NV_READ, secondary.sent.first().id)
+        assertTrue(secondary.sent.any { it.id == JblRace.PEQ_REALTIME })
+        assertTrue(secondary.sent.any { it.id == JblRace.NV_WRITE })
     }
 }

@@ -73,23 +73,36 @@ object PhilipsSpec : BrandSpec(Brand.PHILIPS) {
 private class PhilipsDriver(host: DriverHost, private val product: PhilipsModel?, private val address: String) : TalkDriver<ByteArray, PhilipsSession>(host) {
     override fun talk(opened: ControlLink): PhilipsSession = PhilipsSession(product)
 
-    /** Fidelio L4/L4 SE (headphones) and T1/T2, TAT8506 and TAA7507 (earbuds): the Airoha models whose main channel is
-     * classic SPP, so the channel swap below applies. The Airoha models that speak Philips' frame over Bluetooth LE
-     * (`transport: "ble"`) reach their chip's own GATT service a different way the app's code for that path was not
-     * read in this pass (philips-airoha-eq in data/completeness.json): they keep the empty EQ [PhilipsSession] already gives them. */
-    private val airohaSwap: Boolean get() = product.let { it != null && it.chip == "Airoha" && it.transport == "classic" }
+    /** Every Airoha-chip model (`chip == "Airoha"`) always reaches the chip's PEQ over a classic-SPP RACE channel of
+     * its own, whatever the model's main channel is: `Airoha156xEQDevice`'s constructor only closes the main
+     * connection first when `BaseApplication.isSupportSpp(deviceName)` is true, and that is
+     * `!Utils.isIncludeIn(name, Utils.nameOnlyBleSupport)` — exactly false for the catalogue's `ble_only` models (the
+     * six BLE-only Airoha models here among them), read in full in `Utils.java`/`BaseApplication.java`. On those six
+     * the vendor's own app leaves its main BLE link open and simply opens the Airoha RACE channel alongside it
+     * (`ConnectionUUID(UuidTable.AIROHA_SPP_UUID)`, `ConnectionProtocol.PROTOCOL_SPP` — always classic SPP, never
+     * BLE, even for a BLE-only model), the same way a classic phone call and a Wi-Fi link share one phone's two
+     * radios: BR/EDR and BLE are different Bluetooth connections to the same dual-mode chip. [eqSource]/[sendEq]
+     * and [runAirohaPeq] below follow that exactly (registry items `philips-airoha-eq` and `philips-airoha-eq-ble`,
+     * now one build; [closesMainFirst] is the only difference the two transports make). */
+    private val airohaPeq: Boolean get() = product.let { it != null && it.chip == "Airoha" }
+
+    /** Only the classic-SPP Airoha models share their one connection between the generic frame and the chip's RACE
+     * one, so only they need [DriverHost.link] let go of first, same as `Airoha156xEQDevice`'s own `isSupportSpp`
+     * check (see [airohaPeq]'s doc comment); the BLE-only models' main link and the RACE channel are two different
+     * connections and neither the app nor PairFree disconnects the first to open the second. */
+    private val closesMainFirst: Boolean get() = product?.transport == "classic"
 
     override fun eqSource(device: Paired, model: Model?): EqSource? {
-        if (airohaSwap) return EqSource("airoha-peq", PHILIPS_AIROHA_LAYOUT, PhilipsAirohaEqTarget)
+        if (airohaPeq) return EqSource("airoha-peq", PHILIPS_AIROHA_LAYOUT, PhilipsAirohaEqTarget)
         val eq = talk?.takeIf { it.eqBandsHz.isNotEmpty() } ?: return null
         val target = BandEqTarget(eq)
         return EqSource(eq.eqPresetNames to eq.eqBandsHz, target.layout, target) { existing -> eq.eqReport?.let { target.reportedAs(it, existing) } }
     }
 
     override fun sendEq(frames: List<ByteArray>) {
-        if (airohaSwap) {
+        if (airohaPeq) {
             val gains = PhilipsAirohaEqTarget.decodeGains(frames.firstOrNull() ?: return)
-            host.launch { runAirohaSwap(gains) }
+            host.launch { runAirohaPeq(gains) }
             return
         }
         val current = talk ?: return
@@ -98,16 +111,19 @@ private class PhilipsDriver(host: DriverHost, private val product: PhilipsModel?
     }
 
     /**
-     * Philips' own Airoha-chip equalizer screen reaches the chip's RACE channel by disconnecting its main one first
-     * (`Airoha156xEQDevice`'s constructor, docs/philips/PROTOCOL.md section 5): this does the same, on a temporary
-     * channel of its own, closing [DriverHost.link] (the main one) before opening it and closing it again after, so
-     * the shared connection's own retry reopens the main channel once this one closes (nothing here changes how any
-     * other brand's channel opens or reconnects: [airohaSwap] gates this to Philips' own classic-SPP Airoha models).
+     * Philips' own Airoha-chip equalizer screen reaches the chip's RACE channel on a classic-SPP connection of its
+     * own (docs/philips/PROTOCOL.md section 5); this does the same. On the classic-SPP models it first closes
+     * [DriverHost.link] (the main channel; [ControlLink.close] is documented safe to call at any time), the same
+     * way `Airoha156xEQDevice`'s constructor does, and the shared connection's own retry
+     * ([io.github.omegadestroyer.pairfree.bluetooth.EarbudsConnection], unchanged) reopens the main channel once
+     * this one closes. On the BLE-only models the main channel is left open throughout, exactly as the vendor's own
+     * app leaves it ([closesMainFirst] is false there): nothing here changes how any other brand's channel opens or
+     * reconnects, or how a non-Airoha Philips model's does either.
      */
-    private suspend fun runAirohaSwap(gains: List<Double>) {
+    private suspend fun runAirohaPeq(gains: List<Double>) {
         val transport = host.transport ?: return
         if (!host.connected) return
-        host.link?.close()
+        if (closesMainFirst) host.link?.close()
         val secondary = transport.serial(address, JblRace.SPP_UUID, host.log ?: {})
         try {
             secondary.connect()

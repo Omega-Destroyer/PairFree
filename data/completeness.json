@@ -12810,30 +12810,7 @@
         "Philips Fidelio T1",
         "Philips Fidelio T2",
         "Philips TAT8506",
-        "Philips TAA7507"
-      ],
-      "status": "built",
-      "what": "Airoha-chip models run their equalizer through the official Airoha SDK (blesdk/EQDeviceFactory.getEQDevice returns Airoha156xEQDevice) rather than hand-rolled RACE frames, and one of three bundled AirohaPeqMgr implementations handles the SDK's PEQ_INFO flow depending on chip generation. Pushing the trace past AirohaPeqMgr into its own source (com.airoha155x.android.lib.peq.AirohaPeqMgr for the name155x list, com.airoha.libpeq.AirohaPeqMgr for name156x, both read in full) found this is not a new protocol: com.airoha.libpeq.AirohaPeqMgr's NVKEY_AUDIO_PATH/NVKEY_AUDIO_GROUP_BASE/NVKEY_AUDIO_COEF_BASE/AUDIO_CUSTOM_COEF_OFFSET (0xF233/0xF234/0xF260/28) are byte-for-byte data/jbl/commands.json's airoha.peq map, already generated into JblRace.PEQ_* and consumed by JblAirohaEq.kt; com.airoha155x's savePeqCoef/savePeqUiData formulas (i+62075, i+61183) resolve to 0xF27C-F/0xEF00-3, exactly JblRace.PEQ_COEF_BASE+PEQ_CUSTOM_OFFSET+offset and PEQ_UI_DATA+offset for custom slots 0-3. PeqBandInfo/PeqUiDataStru/CoefParamStruct's getRaw() byte layouts match JblAirohaEq's uiData/coefBlocks/planRead exactly, and so do the RACE command ids and the transport UUID (00000000-0000-0000-0099-AABBCCDDEEFF, data/jbl/commands.json's airoha.spp_uuid and GattUuids.AIROHA). This was Dell's and Skullcandy's exact situation: both already reuse JblAirohaEq/JblRace/RaceChip directly from the jbl package, and Philips now does the same (PhilipsAirohaEqTalk, protocol.philips). The only real gap was architectural: Airoha156xEQDevice's constructor shows the vendor's own app disconnects its main channel (BaseApplication.getBleService().SppDisConnect()) before opening the Airoha one, since every other Airoha brand's RACE channel is its only one. Built: DriverHost gained a transport: Transport? property (null by default, so no other brand's DriverHost implementation changes; BrandDriver.kt), which PhilipsDriver.runAirohaSwap (brands/Philips.kt) uses to open a second, temporary classic-SPP channel to JblRace.SPP_UUID after closing DriverHost.link (the main one, safe to close at any time per ControlLink's own contract) and running PhilipsAirohaEqTalk's conversation on it (the chip-name read from NV key 1002, then the write Airoha156xEQDevice.setEqValue itself sends: six peaking bands at 100/400/1000/2500/6300/12000 Hz, Q 2.0 fixed, index 101, all four sample rates, read from Airoha156xEQDevice.java's own mStringFreqs/mStringQs/createsUiData/setEqValue, which also take no frequency or Q from the user, so PairFree offers none either). The main channel's own existing reconnect (EarbudsConnection's retry loop, unchanged) brings it back once the temporary one closes; this needed no other change to EarbudsConnection, Conversation or any other brand. Scoped to the six classic-SPP Airoha models (Fidelio L4/L4 SE, T1/T2, TAT8506, TAA7507): the six BLE-only Airoha models (transport: \"ble\") reach the chip a different way this pass did not read, so they keep PhilipsSession's existing empty EQ (PhilipsSession.isAirohaEq), unchanged and not regressed.",
-      "reported": "Philips integration, 2026-12-25; protocol fully resolved 2026-12-26; the channel swap and the write built 2026-12-27",
-      "read": [
-        {
-          "path": "docs/philips/PROTOCOL.md",
-          "what": "Section 5, 'Airoha-chip models': the full trace from EQDeviceFactory through both AirohaPeqMgr implementations to concrete NV keys, RACE command ids, the transport UUID and Airoha156xEQDevice's own six fixed bands, all matching JBL's/Dell's existing JblAirohaEq/JblRace code, and the channel-swap capability built from it."
-        }
-      ],
-      "evidence": [
-        {
-          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/philips",
-          "glob": "PhilipsAirohaEqTalk\\.kt$",
-          "pattern": "JblAirohaEq",
-          "expect": "some"
-        }
-      ]
-    },
-    {
-      "id": "philips-airoha-eq-ble",
-      "brand": "philips",
-      "models": [
+        "Philips TAA7507",
         "Philips TAT8505",
         "Philips TAT5505",
         "Philips TAH5205",
@@ -12841,21 +12818,20 @@
         "Philips TAH8856",
         "Philips TAT5506"
       ],
-      "status": "open",
-      "what": "Split out of philips-airoha-eq (2026-12-27), which built the Airoha-chip equalizer for the six classic-SPP models by swapping the main channel for a temporary one opened on JblRace.SPP_UUID (PhilipsDriver.runAirohaSwap, PhilipsAirohaEqTalk) and running Airoha156xEQDevice's own RACE PEQ write on it. These six models are transport: \"ble\" (ble_only in data/philips/commands.json): Airoha156xEQDevice's constructor disconnects BaseApplication.getBleService() (the classic SPP link) before opening the chip's own connection, which this pass read and ported; it was not read whether or how the same class reaches the chip over BLE instead, nor whether the BLE GATT service it uses is the same AIROHA_SERVICE PhilipsSession already opens for these models or a second one, so wiring the same swap through the BLE transport here would be guessing. PhilipsSession.isAirohaEq still reports no EQ for them, unchanged and not regressed by the classic-SPP build.",
-      "reported": "split out of philips-airoha-eq, 2026-12-27",
-      "needs": "Reading Airoha156xEQDevice's BLE connection path (and whichever GATT service/characteristics it opens on these six models) in the Philips APK to see whether it reuses the already-open AIROHA_SERVICE channel or opens a second BLE channel the way the classic-SPP models open a second classic one; no user input needed, only more reading.",
+      "status": "built",
+      "what": "Airoha-chip models run their equalizer through the official Airoha SDK (blesdk/EQDeviceFactory.getEQDevice returns Airoha156xEQDevice) rather than hand-rolled RACE frames, and one of three bundled AirohaPeqMgr implementations handles the SDK's PEQ_INFO flow depending on chip generation. Pushing the trace past AirohaPeqMgr into its own source (com.airoha155x.android.lib.peq.AirohaPeqMgr for the name155x list, com.airoha.libpeq.AirohaPeqMgr for name156x, both read in full) found this is not a new protocol: com.airoha.libpeq.AirohaPeqMgr's NVKEY_AUDIO_PATH/NVKEY_AUDIO_GROUP_BASE/NVKEY_AUDIO_COEF_BASE/AUDIO_CUSTOM_COEF_OFFSET (0xF233/0xF234/0xF260/28) are byte-for-byte data/jbl/commands.json's airoha.peq map, already generated into JblRace.PEQ_* and consumed by JblAirohaEq.kt; com.airoha155x's savePeqCoef/savePeqUiData formulas (i+62075, i+61183) resolve to 0xF27C-F/0xEF00-3, exactly JblRace.PEQ_COEF_BASE+PEQ_CUSTOM_OFFSET+offset and PEQ_UI_DATA+offset for custom slots 0-3. PeqBandInfo/PeqUiDataStru/CoefParamStruct's getRaw() byte layouts match JblAirohaEq's uiData/coefBlocks/planRead exactly, and so do the RACE command ids and the transport UUID (00000000-0000-0000-0099-AABBCCDDEEFF, data/jbl/commands.json's airoha.spp_uuid and GattUuids.AIROHA). This was Dell's and Skullcandy's exact situation: both already reuse JblAirohaEq/JblRace/RaceChip directly from the jbl package, and Philips now does the same (PhilipsAirohaEqTalk, protocol.philips). Built: DriverHost gained a transport: Transport? property (null by default, so no other brand's DriverHost implementation changes; BrandDriver.kt), which PhilipsDriver.runAirohaPeq (brands/Philips.kt) uses to open a second classic-SPP channel to JblRace.SPP_UUID and run PhilipsAirohaEqTalk's conversation on it (the chip-name read from NV key 1002, then the write Airoha156xEQDevice.setEqValue itself sends: six peaking bands at 100/400/1000/2500/6300/12000 Hz, Q 2.0 fixed, index 101, all four sample rates, read from Airoha156xEQDevice.java's own mStringFreqs/mStringQs/createsUiData/setEqValue, which also take no frequency or Q from the user, so PairFree offers none either). Whether that second channel closes DriverHost.link (the main one) first turned out to be exactly what Airoha156xEQDevice's own constructor does: it calls BaseApplication.isSupportSpp(deviceName), defined as !Utils.isIncludeIn(name, Utils.nameOnlyBleSupport) (both read in full in Utils.java/BaseApplication.java), true for the six classic-SPP models and false for the six 'transport: \"ble\"' ones that are also in that catalogue list; on the classic-SPP models it disconnects the main SPP link first (ConnectionUUID(UuidTable.AIROHA_SPP_UUID) is always classic SPP either way, since the chip's own PEQ channel never runs over BLE); on the BLE-only ones it leaves the main BLE link open and opens the classic-SPP RACE channel alongside it, the vendor's own app relying on the chip's dual-mode BR/EDR+BLE radio to hold both at once. PhilipsDriver.closesMainFirst (product.transport == \"classic\") carries that one difference; everything else, including PhilipsAirohaEqTalk's write itself, is shared by all twelve models. The main channel's own existing reconnect (EarbudsConnection's retry loop, unchanged) brings it back once the temporary classic-SPP one closes, on the models where it was closed; this needed no other change to EarbudsConnection, Conversation or any other brand.",
+      "reported": "Philips integration, 2026-12-25; protocol fully resolved 2026-12-26; the channel swap and the write built for the six classic-SPP models 2026-12-27; the six BLE-only models found to need no swap at all and built the same day",
       "read": [
         {
           "path": "docs/philips/PROTOCOL.md",
-          "what": "Section 5, closing paragraph: the classic-SPP build and its explicit scoping away from the six BLE-only Airoha models."
+          "what": "Section 5, 'Airoha-chip models': the full trace from EQDeviceFactory through both AirohaPeqMgr implementations to concrete NV keys, RACE command ids, the transport UUID and Airoha156xEQDevice's own six fixed bands, all matching JBL's/Dell's existing JblAirohaEq/JblRace code; BaseApplication.isSupportSpp/Utils.nameOnlyBleSupport for why the BLE-only models need no channel swap; and the channel capability built from all of it."
         }
       ],
       "evidence": [
         {
           "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/philips",
-          "glob": "PhilipsSession\\.kt$",
-          "pattern": "isAirohaEq",
+          "glob": "PhilipsAirohaEqTalk\\.kt$",
+          "pattern": "JblAirohaEq",
           "expect": "some"
         }
       ]
@@ -12891,13 +12867,13 @@
         "Models whose GET_PSAP_PRESET_FEATURE_SUPPORT_LIST offers the per-band/volume/noise/beam-forming controls"
       ],
       "status": "open",
-      "what": "A second, unrelated screen (activity/PsapPresetActivity.java, 304 lines: PSAP_EQ_BAND enum Bass/Mid/Treble/Ultra, PSAP_EQ_CHANNEL enum Left/Right/Both) builds large opaque parameter blocks through Realtek's com.realsil.sdk.audioconnect.hearingaid.HearingAidParamGenerator (768 lines: generateEqVolumeBalanceParam/generateGraphicEqValueParam/generateHaBalanceAdjustParam/generateHaVolumeAdjustParam/generateHearingCompensationParam) sent via SET_PSAP_HA_EQ_BAND_VALUE (0x81e9), SET_PSAP_HA_VOLUME_VALUE (0x81e7), SET_PSAP_HA_NOISE_REDUCTION_VALUE (0x81ea) and SET_PSAP_HA_BEAM_FORMING_VALUE (0x81ec). HearingAidParamGenerator's g()/h() methods (read in full) are not private or obfuscated: they are short Java that hands off to native code. Extracting config.arm64_v8a.apk from the reference .xapk and listing lib/arm64-v8a/librtk-hearing-aid.so's dynamic symbols (readelf-equivalent via pyelftools) found all eleven native functions exported and unstripped: H2dParamGenerator.native_generate_ha_data_params/native_generate_ha_effect_params, one native_generate_typeN_payload per effect (N=3,4,5,6,8,9,11,12,13,14,16) and WdrcPayloadGenerator.native_generate_wdrc_payload. Disassembling native_generate_ha_data_params (ARM64, 612 bytes, capstone) found a 2-byte 0x01 0x02 header followed by the three input arrays' lengths and a length-prefixed copy of their concatenation, before the trail led into further undisassembled helper calls (likely std::vector/string builders); the other ten functions were not started. Two web searches (Realtek's audioconnect/hearing-aid SDK; OpenSCQ30 or another open-source earbuds project reading the same format) found no public documentation of this byte layout. This is real, tractable native reverse-engineering (CLAUDE.md's 'before saying something cannot be done'), not a dead end, but finishing all eleven functions correctly for a hearing-aid feature without hardware to verify against is more than one pass could responsibly finish.",
-      "reported": "split out of philips-psap-mode, 2026-12-26",
-      "needs": "Disassembling the remaining native functions in librtk-hearing-aid.so (H2dParamGenerator.native_generate_ha_effect_params and the ten type-payload/WDRC generators) to recover ProgramConfigInfo's exact wire layout; no user input needed, only more reading, though verifying the result against real hardware before shipping it would reduce the risk of an incorrect hearing-aid configuration.",
+      "what": "A second, unrelated screen (activity/PsapPresetActivity.java, 304 lines: PSAP_EQ_BAND enum Bass/Mid/Treble/Ultra, PSAP_EQ_CHANNEL enum Left/Right/Both) builds large opaque parameter blocks through Realtek's com.realsil.sdk.audioconnect.hearingaid.HearingAidParamGenerator (768 lines: generateEqVolumeBalanceParam/generateGraphicEqValueParam/generateHaBalanceAdjustParam/generateHaVolumeAdjustParam/generateHearingCompensationParam) sent via SET_PSAP_HA_EQ_BAND_VALUE (0x81e9), SET_PSAP_HA_VOLUME_VALUE (0x81e7), SET_PSAP_HA_NOISE_REDUCTION_VALUE (0x81ea) and SET_PSAP_HA_BEAM_FORMING_VALUE (0x81ec). HearingAidParamGenerator's g()/h() methods (read in full) are not private or obfuscated: they are short Java that hands off to native code. librtk-hearing-aid.so's dynamic symbols (pyelftools) list 26 JNI exports, not 11: H2dParamGenerator's native_generate_ha_data_params/native_generate_ha_effect_params/native_generate_vendor_payload_data/native_generate_h2d_payload_data/native_generate_h2d_volume_request_data, one native_generate_typeN_payload plus native_parse_typeN_payload per effect (N=3,4,5,6,8,9,11,12,13,14,16) and WdrcPayloadGenerator's two; plus an unstripped hearing:: C++ namespace (freqz/invfreqz/tf2sos/QR_double_shift/eig/householderRC/get_nal_r_compute/save_wdrc_payload), the actual NAL-R hearing-aid fitting math, not yet opened. Disassembling native_generate_ha_data_params in full (ARM64, 612 bytes, capstone, E:\\Builds\\research\\philips-2026-12-25\\native\\disasm.py) resolved it completely: 02 01, a data-type byte, three little-endian uint16 lengths (3rd/1st/2nd input array, in that order) and the three arrays' bytes concatenated in the same 3rd/1st/2nd order, matched against its one caller (HearingAidParamGenerator.h, balance/volume only, where the 1st and 2nd arrays are the same 4 bytes). ProgramConfigInfo.convert2Payload() needed no disassembly (pure Java, read in full): gain mode, band count, left/right volume, the two graphic-EQ band arrays, a balance byte, then six fixed-size chunks counted back from the buffer's end (Type3 SoundEffect 12 bytes, Type4/5/6/11/12 4 bytes each, Type14 4 bytes). Disassembling the six smallest native_generate_typeN_payload functions in full (each is GetObjectClass + GetFieldID, by the field's own Java name read back from the library's string table and checked against the field's declared name, + GetBooleanField/GetIntField) resolved Type6/Type11/Type14 (one on/off byte) and Type5 (on/off byte + level nibble) and Type4 (on/off + level nibble + mode nibble) and Type12 (on/off + intensity nibble + sensitivity nibble) completely. Type3 (SoundEffect, 12 bytes) resolved 9 of 12 bytes the same way (six booleans and four levels bit-packed into a 64-bit word, matched against Type3PayloadGeneratorProxy's own range checks) but its bytes 8-10 compute floor(pow(10, hfa/20)*8388608+0.5) from a value (hfa) read from the library's own global state, not from any SoundEffect field, logged by the library itself as 'read ha parameter init params: hfa: %f': a per-device calibration figure whose own wire-level read was not traced this pass. native_generate_ha_effect_params (used by every PSAP effect setter except balance/volume) shares ha_data_params's JNI housekeeping but adds unresolved branches (null-array handling, a shared helper function, a special case for data-type 14); not finished. Two web searches (Realtek's audioconnect/hearing-aid SDK; OpenSCQ30 or another open-source earbuds project reading the same format) found no public documentation of this byte layout. Even the one envelope now fully resolved (balance/volume) still carries convert2Payload()'s unresolved Type3 calibration bytes, so nothing is wired to a SET command or the UI (CLAUDE.md's 'before saying something cannot be done'; the owner's hearing-aid safety constraint, 2026-12-27): a wrong byte in real hearing-aid configuration data is real-world harm, and this one is not yet confirmed.",
+      "reported": "split out of philips-psap-mode, 2026-12-26; the envelope, convert2Payload and six of seven effect payloads fully resolved 2026-12-27, still not wired to the UI",
+      "needs": "Tracing where the earbuds first send the hfa calibration value Type3's last three bytes depend on ('read ha parameter init params' in the library's own log), finishing native_generate_ha_effect_params's extra branches, and the remaining native_generate_typeN_payload (8,9,13,16), native_generate_vendor_payload_data, native_generate_h2d_payload_data, native_generate_h2d_volume_request_data and WdrcPayloadGenerator's native call, plus the hearing:: NAL-R fitting functions; no user input needed, only more reading, though verifying the result against real hardware before shipping it would reduce the risk of an incorrect hearing-aid configuration.",
       "read": [
         {
           "path": "docs/philips/PROTOCOL.md",
-          "what": "Section 4, second and third paragraphs: HearingAidParamGenerator read in full, librtk-hearing-aid.so's eleven exported JNI functions, and the partial disassembly of native_generate_ha_data_params."
+          "what": "Section 4, second through fifth paragraphs: HearingAidParamGenerator and librtk-hearing-aid.so's 26 JNI exports and hearing:: namespace, the full disassembly of native_generate_ha_data_params and six of seven native_generate_typeN_payload functions, convert2Payload's pure-Java layout, and the unresolved hfa calibration figure in Type3."
         }
       ],
       "evidence": [
@@ -13127,7 +13103,48 @@
         "HiTune Max6",
         "S8",
         "H6 Magic",
-        "LightBuds Magic",
+        "LightBuds Magic"
+      ],
+      "status": "open",
+      "what": "4 of the ~37 older UGREEN earbuds remain uncovered after ugreen-legacy-jieli-classic's 22 JieLi-classic models and ugreen-legacy-realtek-abmate's 11 Realtek models were built (2026-12-26 and 2026-12-27). All 4 are BLE. HiTune Max6/HiTune S8 (ISBLE=true, generic BleUUIDs dispatch): traced further 2026-12-27 on the owner's instruction to keep chasing both named leads rather than stop at the previous pass's dead end. Lead 1, UgBleLink's constructor/init: UgBleLink (com.jmesh.blebase) has no constructor at all - it is a fully static utility class (five static methods, a-e, tracking a connected-device map and callbacks) with no UUID literal anywhere in it; its only field resembling an 'init' (UgBleLink$initBleStatus$1) is a status listener, not a UUID source. Lead 2, a parallel BLE-specific UUID table in BleUUIDs.java or UGREENBluetoothStateCache: UGREENBluetoothStateCache reads only the same sentinel-valued 'Earphone' map already found; BleUUIDs' other maps (b: OTA ids, c: OTA disambiguation by model-name list, d: case/box OTA ids, e/f/g/h: plain feature-flag name lists) are all OTA- or capability-flag bookkeeping, with no UUID anywhere in any of them. A third architecture was found and ruled out instead: com.ugreen.device.host.runtime's newer session-provider system (LocalSessionProvidersKt.bleSessionProvider, DeviceRegistrationParser, BleChannelMetadata) does supply real literal per-model BLE UUIDs, read from bundled assets/device-registration/*.json documents (confirmed: 18 such documents exist, device-reg/index.json) - exactly the kind of source these two models would need - but neither HiTune Max6 nor HiTune S8 has one of these documents bundled; ProductDeliveryService's own 'load or refresh' mechanism confirms the catalog can also be updated from a server at runtime, so a live fetch of that catalog is the one source left this pass could not try (Hard rules: a research fetch needs its own script outside the repo). H6 Magic/LightBuds Magic are unchanged: their own com.ugreen.unisdk.h6magic module is BLE with a dial/file-transfer/OTA surface well beyond battery and firmware, not re-opened this round.",
+      "reported": "UGREEN integration, 2026-12-25; narrowed 2026-12-26, read further 2026-12-26 and 2026-12-27; narrowed again 2026-12-27 (Realtek abMate built)",
+      "needs": "For HiTune Max6/S8: a live fetch of UGREEN's device-registration catalog refresh (ProductDeliveryService.loadOrRefresh) to see whether it carries a BleChannelMetadata entry for either model that the bundled assets do not, or a device report/recording that shows the real GATT handle. For H6 Magic/LightBuds Magic: reading com.ugreen.unisdk.h6magic's own frame classes in full.",
+      "read": [
+        {
+          "path": "E:/Builds/ugreen-2026-12-25/jadx-out/sources/com/jmesh/blebase/UgBleLink.java",
+          "what": "Fully read: a static utility class with five static methods (a-e) and no constructor; no UUID literal anywhere; the 'initBleStatus' field is a status-change listener, not a UUID source."
+        },
+        {
+          "path": "E:/Builds/ugreen-2026-12-25/jadx-out/sources/com/ugreen/common/BleUUIDs.java",
+          "what": "Fully read again: maps b (OTA ids), c (model-name to UgProductModel list, for OTA disambiguation), d (case/box OTA ids), e/f/g/h (plain feature-flag name lists) are all OTA- or capability-flag bookkeeping; none holds a UUID."
+        },
+        {
+          "path": "E:/Builds/ugreen-2026-12-25/jadx-out/sources/com/ugreen/rnmodule/ear/cache/UGREENBluetoothStateCache.java",
+          "what": "Reads only BleUUIDs' 'Earphone' map (the one with the sentinel values already found); no second, BLE-specific table."
+        },
+        {
+          "path": "E:/Builds/ugreen-2026-12-25/jadx-out/sources/com/ugreen/device/host/runtime/LocalSessionProvidersKt$bleSessionProvider$7.java",
+          "what": "The newer session-provider's BLE channel: builds a real BleLink from a per-device BleChannelMetadata when one exists, falling back to BleUUIDs' sentinel 'Earphone' map (confirming that map is only ever the fallback, never the real source, in this architecture)."
+        },
+        {
+          "path": "E:/Builds/ugreen-2026-12-25/jadx-out/sources/com/ugreen/device/registration/catalog/DeviceRegistrationParser.java",
+          "what": "Parses a device-registration JSON document's transports.ble.channels[] into real BleChannelMetadata(serviceUuid, writeUuid, notifyUuid) entries - confirms this is where a real per-model BLE UUID would come from."
+        },
+        {
+          "path": "E:/Builds/ugreen-2026-12-25/device-reg/index.json",
+          "what": "The bundled catalog's index: 18 device-registration documents, none named for HiTune Max6 or HiTune S8."
+        },
+        {
+          "path": "E:/Builds/ugreen-2026-12-25/jadx-out/sources/com/ugreen/product/ProductDeliveryService.java",
+          "what": "loadOrRefresh()/ProductCatalogPayload's sealed subtypes show the catalog can be refreshed from a source beyond the bundled assets at runtime, not read further this pass (a live fetch needs its own script outside the repo)."
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "ugreen-legacy-realtek-abmate",
+      "brand": "ugreen",
+      "models": [
         "HiTune S7",
         "HiTune S7 Air",
         "FitBuds",
@@ -13140,53 +13157,60 @@
         "H5 Pro",
         "LightBuds"
       ],
-      "status": "open",
-      "what": "15 of the ~37 older UGREEN earbuds remain uncovered after ugreen-legacy-jieli-classic's 22 JieLi models were built 2026-12-26. Pushed further the same day on the owner's 'build, don't just read' instruction; none of the three sub-groups turned out to be the quick reuse the premise hoped, each for a different, now-documented reason. HiTune Max6/S8 (BLE JieLi): traced LegacyEarLink.c() (connectBle) in full. It does not open a plain GATT service with a fixed UUID pair the way Xiaomi's JieLi-over-BLE does (GattUuids.XIAOMI): it goes through a third-party BLE abstraction (com.jmesh.blebase.UgBleLink/BleManagerUtil, with its own 'security capability' negotiation reading a generic 0000FFE1 characteristic) whose actual command service/characteristic UUIDs are passed in as runtime parameters this pass could not find the source of; the only hardcoded UUID pair found anywhere near this path (0000FFE0/0000FFE1, 'Salver' BLE) belongs to a separate, differently-named function (UGREENEarConnectionController.c(), the connectShortBle coroutine) that is not obviously the same long-lived control channel. Sending RcspFrame bytes over a guessed service would be exactly the invented protocol detail the provenance rule forbids. H6 Magic/LightBuds Magic: unchanged from the first pass, their own com.ugreen.unisdk.h6magic module is BLE with a dial/file-transfer/OTA surface well beyond battery and firmware, and was not re-opened this round since the Max6/S8 finding already shows UGREEN's BLE side is not a simple RCSP-over-known-UUID case. The 11 Realtek 'abMate' models: read much further than before. com.realsil.sdk.bbpro.core.transportlayer.TransportLayerPacket's encode()/parse() give the actual frame (no native code and no checksum: 0xAA sync byte, a sequence number, a little-endian 2-byte length, then a little-endian 2-byte opcode and parameters) and profile.GetStatusReq (commandId 24, eventId 25, one parameter byte) with params.StatusIndex.STATUS_INDEX_BATTERY_STATUS=2 is a real, callable battery request; CommandContract.CMD_GET_PACKAGE_ID=783 (part of BaseConnectionManager's own opening data-sync sequence, run before authentication) is the firmware/device-info read. Authentication (BindKeyInfo) is not a blanket gate: BaseConnectionManager only starts it after the data-sync sequence succeeds, and only when deviceInfo.isIcBindingSupported(), so battery and firmware are not blocked by the bind-key step as the first pass assumed. What is still missing, and why this stays open rather than built: the event payload's byte layout for status index 2, and for DeviceInfo's ~30 fields from CMD_GET_PACKAGE_ID's answer, was not found; the classes that actually decode an incoming event into those fields are further obfuscated single-letter packages (com.realsil.sdk.bbpro.j, .k, etc.) this pass did not finish tracing, and DeviceStatusInfo0's own primary-battery field belongs to status index 0 (RWS state), not index 2, so guessing either layout would be inventing it. Reaching a state where any read is meaningful also needs the connection manager's own opening sequence (three to four commands) replicated first, not just the one read in isolation.",
-      "reported": "UGREEN integration, 2026-12-25; re-read and narrowed 2026-12-26; read further the same day (BBPro frame format, LegacyEarLink's BLE abstraction)",
-      "needs": "For HiTune Max6/S8: finding where com.ugreen's actual BLE control-channel service/characteristic UUIDs are supplied to com.jmesh.blebase (a config file, a per-model table this pass did not find, or a server response), or a device report/recording that shows the real GATT handle. For H6 Magic/LightBuds Magic: reading com.ugreen.unisdk.h6magic's own frame classes in full. For the Realtek half: reading com.realsil.sdk.bbpro's obfuscated event-decoder packages (com.realsil.sdk.bbpro.j, .k and neighbours) to find the byte offsets GetStatusReq's and CMD_GET_PACKAGE_ID's answers actually use, or a device report/recording of a real exchange.",
+      "status": "built",
+      "what": "The 11 Realtek BBPro \"abMate\" legacy models (ugreen-legacy-chip-models' original 15-model list, narrowed again): classic RFCOMM SPP, the same standard UUID the current-generation and JieLi-classic models use. Read 2026-12-27 to settle what the previous two passes left open: com.realsil.sdk.bbpro.vendor.a (the SDK's main dispatch class) decodes CMD_GET_PACKAGE_ID=783's answer (event 2321, EVENT_REPORT_PACKAGE_ID) as parameters[0]=chip id, parameters[1]=package id, and GetStatusReq's answer (event 25) dispatches to processStatusReport, whose b==2 (StatusIndex.STATUS_INDEX_BATTERY_STATUS) branch is bArr[1]/bArr[2]=the two buds' battery raw 0-255 (setBatteryStatus(b3 & 255, b7 & 255)) - neither decode goes through the obfuscated com.realsil.sdk.bbpro.j/.k packages the previous pass suspected; they are plain code in the same dispatch class. BaseConnectionManager's own opening data-sync sequence (d(): CMD_GET_PACKAGE_ID; e(): CMD_INFO_REQ=12 declaring PairFree's own command-set/EQ-spec version, as com.realsil.sdk.bbpro.j.e (\"SyncCmdSetVersionReq\") encodes it, 262/0x0106 and 769/0x0301 \"unspecified\"; c(): the same CMD_INFO_REQ asking the earbuds for their own info) is sent first, as the app does; b()'s GetCfgSettingsReq is skipped, since BaseConnectionManager only sends it for its USB channel type, not classic RFCOMM. Which UUID: traced to LegacyEarLink.l() (the UUID connectSpp opens), which reads UGREENBluetoothStateCache.n, filled from the same BleUUIDs.c(modelName) lookup as the JieLi classic half - giving the standard SPP UUID for all 11 names, not com.realsil's own SppTransportConnParams.RTK_VENDOR_SPP_UUID default, which UGREEN's app never prefers for these. UgreenRealtekSession (protocol/ugreen/UgreenRealtek.kt) sends the opening sequence then GetStatusReq for battery; package id is kept raw for the device report, since the SDK's own table turning a package id into a human firmware string was not traced, so no firmware string is published. No touch-control, noise-mode or equalizer write was traced to these models from com.ugreen's own code, so nothing else is sent; the earbuds' own acknowledgement frames are not acknowledged back, since no caller in the app's own code answering one was found.",
+      "reported": "UGREEN integration, 2026-12-25; ugreen-legacy-chip-models narrowed 2026-12-26 and 2026-12-27; built 2026-12-27",
+      "needs": "A device report to confirm a real earbud answers as the BBPro SDK's opening sequence and GetStatusReq/CMD_GET_PACKAGE_ID describe, and to find whether com.ugreen sends any further UGREEN-specific command to these particular models that this pass's static reading missed, or a human firmware string for the package id this pass kept raw.",
       "read": [
         {
-          "path": "E:/Builds/ugreen-2026-12-25/more-assets/unsupported-devices.json",
-          "what": "The per-model chip-family table ('jieli', 'abMate', 'ugreenStandard') and its own note that only 'ugreenStandard' devices use the new scheme; 26 jieli entries and 11 abMate entries, matching the ~37 count."
-        },
-        {
-          "path": "E:/Builds/ugreen-2026-12-25/jadx-out/sources/com/ugreen/common/BleUUIDs.java",
-          "what": "ISBLE=true for exactly 'UGREEN HiTune Max6' and 'UGREEN HiTune S8' in the same per-model map that gave the other 22 models classic RFCOMM; their BLESERVICE_ID/CHARACTERISTIC_SEND/CHARACTERISTIC_RECEIVE entries (sentinel placeholders for both, meaning the real values are not in this static table)."
-        },
-        {
-          "path": "E:/Builds/ugreen-2026-12-25/jadx-out/sources/com/ugreen/rnmodule/ear/controller/LegacyEarLink.java",
-          "what": "c() (connectBle) uses UGREENBleConnect/com.jmesh.blebase.UgBleLink, a third-party BLE abstraction, not a plain fixed GATT UUID pair; e/f19084f (the sentinel service/characteristic fields) are only used for an analytics event and the unrelated h() FFE1 'Salver' check, not passed into the actual connect."
-        },
-        {
-          "path": "E:/Builds/ugreen-2026-12-25/jadx-out/sources/com/ugreen/rnmodule/ear/controller/UGREENBleConnect.java",
-          "what": "d(mac, hexData, serviceId, characteristicId) takes the GATT service and characteristic as call-site parameters, not constants of this class; the only call site found with real (non-sentinel) values is UGREENEarConnectionController's connectShortBle (0000FFE0/0000FFE1), a differently-named coroutine from the main connectBle path."
-        },
-        {
-          "path": "E:/Builds/ugreen-2026-12-25/jadx-out/sources/com/realsil/sdk/bbpro/core/transportlayer/TransportLayerPacket.java",
-          "what": "encode()/parse(): sync byte 0xAA, a sequence number, a little-endian 2-byte length, then the payload (2-byte little-endian opcode plus parameters); no checksum field."
-        },
-        {
-          "path": "E:/Builds/ugreen-2026-12-25/jadx-out/sources/com/realsil/sdk/bbpro/profile/GetStatusReq.java",
-          "what": "commandId()=24, eventId()=25, a one-byte index parameter (encode() calls Command.Builder.packet(24, [index])); params.StatusIndex.STATUS_INDEX_BATTERY_STATUS=2."
+          "path": "E:/Builds/ugreen-2026-12-25/jadx-out/sources/com/realsil/sdk/bbpro/vendor/a.java",
+          "what": "The main BBPro dispatch class: case 2321 decodes CMD_GET_PACKAGE_ID's answer as parameters[0]=chip id, parameters[1]=package id; case 25 calls processStatusReport, whose b==2 branch is bArr[1]/bArr[2]=battery."
         },
         {
           "path": "E:/Builds/ugreen-2026-12-25/jadx-out/sources/com/realsil/sdk/bbpro/internal/BaseConnectionManager.java",
-          "what": "The opening data-sync sequence (CMD_GET_PACKAGE_ID=783 and two more commands) runs and must succeed before 'auto start authentication' is even considered, and only when deviceInfo.isIcBindingSupported(); getStatus(byte) is a plain public method with no authentication check in this class."
+          "what": "The opening data-sync sequence's run(): d()=CMD_GET_PACKAGE_ID, e()=CMD_INFO_REQ (SyncCmdSetVersionReq, 262/769), c()=CMD_INFO_REQ ({1}); b() (GetCfgSettingsReq) only for the USB channel type."
         },
         {
-          "path": "E:/Builds/ugreen-2026-12-25/jadx-out/sources/com/realsil/sdk/bbpro/model/DeviceStatusInfo0.java",
-          "what": "setPrimaryBatStatus(int) belongs to status index 0 (RWS_STATE), not index 2; confirms the two indices' payloads differ and index 2's own layout was not found in this pass."
+          "path": "E:/Builds/ugreen-2026-12-25/jadx-out/sources/com/realsil/sdk/bbpro/j/e.java",
+          "what": "SyncCmdSetVersionReq: commandId 12, eventId 17, encode() builds [0, hi(cmdSetVersion), lo(cmdSetVersion), hi(eqSpecVersion), lo(eqSpecVersion)]."
         },
         {
-          "path": "E:/Builds/ugreen-2026-12-25/jadx-out/sources/com/ugreen/unisdk/h6magic/JLSDKPlugin.java",
-          "what": "Imports com.jieli.bluetooth_connect.impl.BluetoothManager and a JLBLEHelper field: H6 Magic's own module is BLE, with a custom dial/file-transfer/OTA surface well beyond battery and firmware."
+          "path": "E:/Builds/ugreen-2026-12-25/jadx-out/sources/com/realsil/sdk/bbpro/core/transportlayer/TransportLayerPacket.java",
+          "what": "encode()/parse(): 0xAA sync, sequence number, little-endian 2-byte length, then opcode (little-endian 2 bytes) and parameters; no checksum."
         },
         {
-          "path": "E:/Builds/ugreen-2026-12-25/jadx-out/sources/com/realsil/sdk/bbpro",
-          "what": "467 .java files across ANC, APT, authentication (BindKeyInfo), GATT, SPP, equalizer, hearing, key mapping, multilink and spatial-audio packages; no native .so for this stack is bundled in the APK (checked: unzip -l's full lib/arm64-v8a list has none named realtek/rtk/bbpro/realsil), so the event decoders are pure Java, just not yet all traced."
+          "path": "E:/Builds/ugreen-2026-12-25/jadx-out/sources/com/realsil/sdk/bbpro/core/protocol/CommandContract.java",
+          "what": "CMD_GET_PACKAGE_ID=783."
+        },
+        {
+          "path": "E:/Builds/ugreen-2026-12-25/jadx-out/sources/com/realsil/sdk/bbpro/core/protocol/EventContract.java",
+          "what": "EVENT_REPORT_PACKAGE_ID=2321."
+        },
+        {
+          "path": "E:/Builds/ugreen-2026-12-25/jadx-out/sources/com/realsil/sdk/bbpro/profile/GetStatusReq.java",
+          "what": "commandId()=24, eventId()=25, one-byte index parameter."
+        },
+        {
+          "path": "E:/Builds/ugreen-2026-12-25/jadx-out/sources/com/realsil/sdk/bbpro/params/StatusIndex.java",
+          "what": "STATUS_INDEX_BATTERY_STATUS=2."
+        },
+        {
+          "path": "E:/Builds/ugreen-2026-12-25/jadx-out/sources/com/realsil/sdk/bbpro/core/spp/SppTransportConnParams.java",
+          "what": "RTK_VENDOR_SPP_UUID=6A24EEAB-4B65-4693-986B-3C26C352264F, the SDK's own default, with a well-known-SPP fallback in SppTransportLayer.a() when a device does not advertise it."
+        },
+        {
+          "path": "E:/Builds/ugreen-2026-12-25/jadx-out/sources/com/ugreen/rnmodule/ear/controller/LegacyEarLink.java",
+          "what": "l() returns UGREENBluetoothStateCache.n, the UUID connectSpp() passes to SPPUtil.a(); confirms the app itself never offers com.realsil's RTK_VENDOR_SPP_UUID for these models, only BleUUIDs' standard SPP value."
         }
       ],
-      "evidence": []
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/ugreen",
+          "glob": "UgreenRealtek\\.kt$",
+          "pattern": "class UgreenRealtekSession",
+          "expect": "some"
+        }
+      ]
     },
     {
       "id": "ugreen-red-security-mode",
@@ -13430,8 +13454,8 @@
         "All Edifier earbud, headphone and neckband products"
       ],
       "status": "open",
-      "what": "Built for 84 of ProtocolConfigurations.getControl(groupIndex, childConfigIndex)'s 92 groupIndexes (lines 1241-2969, confirmed by direct reading, a 1728-line method): a script (bracket-aware parsing of the method's decompiled Java source, the same approach used for the V1 frame's checksum base) resolved each groupIndex's per-gesture action list into EdifierModeTables.TOUCH_CONTROL, keyed off device_function_query's own byte 16 (DeviceFunctionQueryResponse.tap, confirmed by tracing FlowerControlSettingsViewModel.getControlConfig's call to protocolConfigurations.getControl(d8?.getTap(), ...)); PairFree queries and sets one gesture at a time over tap_query/tap_set (CommandIndex.getTapQuery/getTapSet, EC commandOffset+240/241; CommandPayloadManager.getControlQuery/getControlSet, lines 3238-3255; CommandParseManager's shared tap_query/tap_set branch, lines 2056-2062, all read in full), sending only actions with no functionChildIndex. The other 8 groupIndexes (18, 21, 22, 33, 34, 36, 37, 42) either branch further on the specific groupIndex value inside getControl's own body, or build an item's own sub-choices dynamically from the model's own live ANC or Scene list (a NoiseReductionMode/SceneMode action letting the user pick which 2-3 of the model's own modes to cycle through by touch), confirmed by the extraction script flagging every block that still references groupIndex, getANC( or getScene( inside its own body after the outer dispatch is stripped; building these needs per-model branch tracing of that other subsystem, not a plain table. A separate, older scheme on some models (tap_sensitivity_query/_set, 253/254, TapSensitivityDataTypeRange/Option) adjusts how firmly a tap must land rather than what it does, and is not touched this pass.",
-      "reported": "Edifier integration, 2026-12-25; re-read and built 2026-12-27",
+      "what": "Built for 82 of ProtocolConfigurations.getControl(groupIndex, childConfigIndex)'s 92 groupIndexes (lines 1241-2969, confirmed by direct reading, a 1728-line method), keyed off device_function_query's own byte 16 (DeviceFunctionQueryResponse.tap, confirmed by tracing FlowerControlSettingsViewModel.getControlConfig's call to protocolConfigurations.getControl(d8?.getTap(), ...)); PairFree queries and sets one gesture at a time over tap_query/tap_set (CommandIndex.getTapQuery/getTapSet, EC commandOffset+240/241; CommandPayloadManager.getControlQuery/getControlSet, lines 3238-3255; CommandParseManager's shared tap_query/tap_set branch, lines 2056-2062, all read in full), sending only actions with no functionChildIndex. Of the 8 groupIndexes an earlier pass left out as needing per-model branch tracing, 7 (18, 21, 22, 33, 34, 36, 37) are read in full directly from getControl's own body this pass: each branches only on the exact groupIndex value for one fixed item (SceneMode vs GameMode, or a 4-item base list), with every other item a fixed ControlItemEnum constant, same as the 75 already built; they are built the same way, as the dynamic NoiseReductionMode item mixed into several of them is (dropped, matching the existing convention for every other groupIndex's own NoiseReductionMode item: EdifierModeTables.TOUCH_CONTROL's doc comment and extract_control.py's parse_items_text both confirm a childItems-bearing item is left out of the stored list entirely, not only its sub-choice, and groupIndex 19 already does this for its own NoiseReductionMode item). The remaining 10 groupIndexes (17, 26, 31, 39, 42, 48, 49, 64, 71, 72) have no static item surviving once the ones with live-cross-referenced sub-choices are excluded: each is a gesture whose entire assignable item list (not only a sub-choice) is the model's own live ANC, Scene, EQ or ambient-light list, read directly from source (groupIndex 17/26/31 iterate getANC's results into one-item-per-mode entries; 39/72 do the same for getAmbientLight's live effect list; 48 for getEQ's live preset list; 49 for getScene's live list; groupIndex 42's two gestures each list only NoFunction, NoiseReductionMode and SceneMode, and once the latter two are dropped as dynamic, nothing meaningful remains). A plausible write mechanism for these was found elsewhere (OptionProvider.onClick builds a bitmask from checked sub-items via toIntFromBits, then setControlSettingsWithMulti(funcIndex, index, bitmask) -> ControlSetRequest(gestureValue, NormalFunction(index, bitmask))), but the literal functionIndex placeholder these 10 groupIndexes would use was not found: ControlSettingsConfiguration, the only confirmed source of real OptionNodeBean construction, covers only groupIndexes 54, 56, 58, 65, 75, 90, 92, and a grep of CommandParserHelper.java's ~18,137 lines for '== 17'/'== 26'/'== 31'/'== 39'/'== 48'/'== 49'/'== 64'/'== 71'/'== 72' found no match for this semantics; the file was not read in full. A separate, older scheme on some models (tap_sensitivity_query/_set, 253/254, TapSensitivityDataTypeRange/Option) adjusts how firmly a tap must land rather than what it does, and is not touched this pass.",
+      "reported": "Edifier integration, 2026-12-25; re-read and built 2026-12-27; 7 more groupIndexes built 2026-12-27",
       "read": [
         {
           "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/lib_edifier_device/config/ProtocolConfigurations.java",
@@ -13452,6 +13476,18 @@
         {
           "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/lib_edifier_device/config/CommandIndex.java",
           "what": "TapQuery = commandOffset + 240, TapSet = commandOffset + 241 (lines 283-284, getTapQuery/getTapSet at 606-612), confirming the wire indices commands.json's tap_control entry uses."
+        },
+        {
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/lib_edifier_device/config/ProtocolConfigurations.java",
+          "what": "getControl's own body for groupIndexes 17-54 and 72, read directly at offsets 254-1020+ (not through the extraction script, which had thrown out all 17 flagged groupIndexes wholesale on a block-level 'groupIndex/getANC(/getScene(' substring check): confirmed 7 (18, 21, 22, 33, 34, 36, 37) are fully static once hand-resolved, and the other 10 (17, 26, 31, 39, 42, 48, 49, 64, 71, 72) genuinely build an entire gesture's item list from the model's own live ANC/Scene/EQ/AmbientLight list at runtime."
+        },
+        {
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/edifierconnect/page/flower/function/controlsettings/provider/OptionProvider.java",
+          "what": "onClick's toIntFromBits/setControlSettingsWithMulti, read in full: confirms a multi-select item's sub-choices are set as one bitmask in functionChildIndex, but not what functionIndex the 10 live-list groupIndexes would use."
+        },
+        {
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/edifierconnect/page/flower/function/controlsettings/ControlSettingsConfiguration.java",
+          "what": "the only confirmed source of real OptionNodeBean construction (374 lines, read in full); covers only groupIndexes 54, 56, 58, 65, 75, 90, 92, none of the 10 live-list groupIndexes."
         }
       ],
       "evidence": [
@@ -13610,8 +13646,8 @@
         "Edifier models with ambient or custom lighting"
       ],
       "status": "open",
-      "what": "The older legacy LED switch and the ambient (RGB) light's main switch and effect choice are now built: ProtocolConfigurations.getAmbientLight(groupIndex) (lines 759-1226, read in full: only groupIndex 19/30/32/36 are non-empty, 34 named AmbientLightEnum effects total) and its timer (getAmbientLightTimers(), a fixed 9-entry list across two groups) are now sent and read (ambient_light 106/107, ambient_light_timer 105/112); the active effect and the switch's own on/off both come from the device's own ambient_light_query reply (AmbientLightQueryResponse.groupIndex/currentLightIndex, confirmed by reading DeviceFunctionQueryResponse's full 32-byte constructor and finding no groupIndex for this feature there). Each effect's own brightness, speed and colour are sent with a fixed midpoint/default this pass rather than a user-adjustable control (the write bundles all of them into one 7-byte frame per CommandPayloadManager.getAmbientLight), and the ambient light timer's 'Custom' entry (an arbitrary minutes value, not one of the fixed presets) is not offered; both stay open. Separately, and still fully open: the dot-matrix pixel screen family's own light effects (PixelBarViewACModel, NsAmbientLightActivity; a different, much larger subsystem than ambient light) and the custom light effect file-transfer upload (CommandPayloadManager.getCustomLightEffectTransferPrepare/Data/Complete, a binary transfer protocol, seen only by name this pass).",
-      "reported": "Edifier integration, 2026-12-25; narrowed 2026-12-26",
+      "what": "The older legacy LED switch and the ambient (RGB) light's main switch, effect choice, brightness and speed are now built: ProtocolConfigurations.getAmbientLight(groupIndex) (lines 759-1226, read in full: only groupIndex 19/30/32/36 are non-empty, 34 named AmbientLightEnum effects total) and its timer (getAmbientLightTimers(), a fixed 9-entry list across two groups) are sent and read (ambient_light 106/107, ambient_light_timer 105/112); the active effect and the switch's own on/off both come from the device's own ambient_light_query reply (AmbientLightQueryResponse.groupIndex/currentLightIndex, confirmed by reading DeviceFunctionQueryResponse's full 32-byte constructor and finding no groupIndex for this feature there). The full 7-byte frame CommandPayloadManager.getAmbientLight builds ([groupIndex, lightIndex, b1, b2, b3, brightness, speed]) is now read and resent in full per light (CommandParseManager's ambient_light_query block layout, lines 1664-1719, and its ambient_light_set ack, lines 1748-1810, both read in full, confirmed the same per-light b1/b2/b3/brightness/speed state); PairFree's earlier write sent only 6 of the 7 values (group, lightIndex, 0, 0, brightness, speed), one short, and is fixed. Brightness and speed, for the active light only, are now adjustable sliders using the values its own last query reply gave, the same way the app's own AmbientLightViewModel.setLightIndex/setSpeed resend a target light's own cached bean unchanged rather than a computed default. Colour (b1/b2/b3: a free RGB triple on most entries, a fixed Cold/Power preset index on a few, AmbientLightOption vs AmbientLightColor in CommandParseManager, lines 1688-1698) is still read back and resent unchanged rather than exposed as its own control: no entry in EdifierModeTables.AmbientLightEffect says which kind a given light is, and building a colour picker is a new, cross-platform Setting type (Android Compose, Windows GDI+, Linux GTK), not the small wiring addition brightness and speed turned out to be; this and the ambient light timer's 'Custom' minutes entry (confirmed unchanged: an arbitrary raw value, not one of the fixed presets AMBIENT_LIGHT_TIMER_MINUTES lists, with no source giving a model's own valid range to validate a user's input against) both stay open. Separately, and still fully open: the dot-matrix pixel screen family's own light effects (PixelBarViewACModel, NsAmbientLightActivity; a different, much larger subsystem than ambient light) and the custom light effect file-transfer upload (CommandPayloadManager.getCustomLightEffectTransferPrepare/Data/Complete, a binary transfer protocol, seen only by name this pass).",
+      "reported": "Edifier integration, 2026-12-25; narrowed 2026-12-26; brightness/speed built and a byte-count bug fixed 2026-12-27",
       "read": [
         {
           "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/lib_edifier_device/manager/CommandPayloadManager.java",
@@ -13620,6 +13656,14 @@
         {
           "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/lib_edifier_device/manager/CommandParseManager.java",
           "what": "The ambient_light_query branch (lines 1650-1748) and ambient_light_timer_query/_set branch (lines 3423-3449), both read in full, confirming the groupIndex/currentLightIndex/switch-state byte layout now built; AmbientLightQueryResponse.java confirmed currentLightIndex is the reply's own byte 1."
+        },
+        {
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/lib_edifier_device/manager/CommandParseManager.java",
+          "what": "the ambient_light_query block layout (lines 1664-1719) and the ambient_light_set ack (lines 1748-1810), both read in full: confirmed every block is [lightIndex, b1, b2, b3, brightness, speed?], uniformly sized per group (not per effect), and that b1 is read as a fixed preset index (AmbientLightOption) only when the entry's own ColorOption is an Option kind, else a free RGB triple (AmbientLightColor) with b1/b2/b3 as R/G/B."
+        },
+        {
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/edifierconnect/page/flower/model/AmbientLightViewModel.java",
+          "what": "setLightIndex (lines 975-1021) and scheduleCurrentLightSet (lines 891-930), read in full: confirmed the app itself resends a target light's own cached AmbientLightBean (lightOption, brightness, mode, speed) unchanged when switching effects, never a computed default; setCool/setEnergy (lines 1205-1235) confirmed AmbientLightOption(1)/(2) are fixed named presets distinct from a free RGB colour."
         }
       ],
       "evidence": [
@@ -13698,8 +13742,8 @@
         "Edifier models with an AI assistant or intercom"
       ],
       "status": "open",
-      "what": "A separate, narrower feature is now built: ai_intercom (26), a write-only one-byte control code (AiIntercomControlEnum, read in full) that starts or stops the app's casual voice-recording mode, its cycling-companion recording mode, and call recording. The AI agent's role mode is now built too: CommandParseManager's ai_agent_query branch (lines 2064-2172, read in full) shows the device's own reply byte 0 tells which of two modes a given model speaks; mode 2 (AiAgentRoleOption, byte 1 the microphone switch, byte 2 the role's index against ProtocolConfigurations.getAiAgentRole(2)'s fixed 11-entry list, lines 3010-3012) is sent and read (ai_agent 13/14, ED app code). Mode 1 (AiAgentVoiceInteractionOption) needs three further per-model tables (wakeup word, talk mode, wakeup respond; getAiWakeupWord/getAiTalkMode/getWakeupRespond, not opened this pass) layered onto one write, and stays open, as does ai_chat (ED 15, a push/send/schedule exchange with its own AiChatScheduleData structure, only seen by name).",
-      "reported": "Edifier integration, 2026-12-25; narrowed 2026-12-26",
+      "what": "A separate, narrower feature is now built: ai_intercom (26), a write-only one-byte control code (AiIntercomControlEnum, read in full) that starts or stops the app's casual voice-recording mode, its cycling-companion recording mode, and call recording. The AI agent's two modes are now both built: CommandParseManager's ai_agent_query branch (lines 2064-2172, read in full) shows the device's own reply byte 0 tells which of two modes a given model speaks. Mode 2 (AiAgentRoleOption, byte 1 the microphone switch, byte 2 the role's index against ProtocolConfigurations.getAiAgentRole(2)'s fixed 11-entry list, lines 3010-3012) is sent and read (ai_agent 13/14, ED app code). Mode 1 (AiAgentVoiceInteractionOption) is now built too: its full 15-byte frame (byte 0 the mode/groupIndex, byte 1 avatarIndex, bytes 2-9 an 8-byte big-endian timbreCode, byte 10 volume 1-10, byte 11 the broadcast switch, byte 12 an 8-bit wake-word bitmask, byte 13 the talk mode's index against ProtocolConfigurations.getAiTalkMode(1)'s fixed 2-entry list (lines 2996-3001), byte 14 the wakeup response's index against getWakeupRespond(1)'s fixed 3-entry list (lines 3003-3008)) is read in full and the SET frame confirmed to mirror the query reply byte for byte (getAiAgentSet, lines 1964-2036, read in full). Volume, the broadcast switch, talk mode and wakeup response are built as a slider, a switch and two choices; avatarIndex, timbreCode and the wake-word bitmask are read back and resent unchanged, since AiWakeupWordEnum's two choices are a fixed Chinese spoken-phrase pair with no English sense to offer a translated label for, and avatarIndex/timbreCode have no source giving their meaning. Still open: ai_chat (ED 15, a push/send/schedule exchange with its own AiChatScheduleData structure, only seen by name).",
+      "reported": "Edifier integration, 2026-12-25; narrowed 2026-12-26; mode 1 (voice interaction) built 2026-12-27",
       "read": [
         {
           "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/lib_edifier_device/bean/AiIntercomControlEnum.java",
@@ -13712,6 +13756,18 @@
         {
           "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/lib_edifier_device/manager/CommandParseManager.java",
           "what": "ai_agent_query (lines 2064-2172) and the getAiAgentSet mode-2 write (CommandPayloadManager.java lines 2038-2057), both read in full, confirming the mode-2 (role+microphone) byte layout now built."
+        },
+        {
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/lib_edifier_device/config/ProtocolConfigurations.java",
+          "what": "getAiWakeupWord (lines 2989-2994), getAiTalkMode (2996-3001) and getWakeupRespond (3003-3008), all read in full: fixed lists keyed by groupIndex 0 or 1 (wakeup word/talk mode) or 1 only (wakeup respond); CommandParseManager's parse branch only ever calls them with groupIndex forced to 1 by its own `if (byteValue56 == 1)` guard."
+        },
+        {
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/lib_edifier_device/bean/AiAgentVoiceInteractionOption.java",
+          "what": "the full data class, read in full: confirmed the field order (groupIndex, avatarIndex, timbreCode, volume, broadcastSwitch, wakeWordSelectType, talkModeType, wakeupRespondType, volumeMin, volumeMax) matching the parsed byte layout exactly, and the default volume range 1-10."
+        },
+        {
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/lib_edifier_device/manager/CommandPayloadManager.java",
+          "what": "getAiAgentSet's AiAgentVoiceInteractionOption branch (lines 1964-2036), read in full: confirmed the SET frame is exactly the query reply's own 15 bytes rebuilt from the option's fields, including the wake-word bitmask built from `1 shl index` per selected word."
         }
       ],
       "evidence": [
@@ -13783,8 +13839,8 @@
         "Edifier models with the relevant feature"
       ],
       "status": "open",
-      "what": "The equal-loudness switch, hot news playback and bass output's Ratio variant are now built. getHotNewsSettings/CommandParseManager's hot_news_settings_query branch (lines 2556-2585, read in full): write and read both [0, enabled, modeIndex, pushTimeMinutes big-endian] against ProtocolConfigurations.getHotNewsMode()'s fixed 4-entry list (hot_news_settings 8/9, ED app code). getBassOutput/parseBassOutput (CommandPayloadManager lines 3462-3477, CommandParseManager lines 5721-5817, both read in full): the wire's own byte 0 (not getBassOutputFilter's groupIndex parameter, a different numbering space) tells Ratio(0)/HighPass(1)/LowCutoff(2); PairFree sends and reads the Ratio variant only (bass_output 19/20, ED app code) against ProtocolConfigurations.getBassOutputRatio()'s fixed 3-entry list. HighPass and LowCutoff (an 80-120Hz range-checked frequency plus a 4-value slope enum, and for LowCutoff a High/Medium/Low level) are read in full but not sent, needing the model's own getBassOutputFilter(1 or 2) classification (source not yet traced) to know which variant a given model offers; still open, each with its own command pair in CommandIndex.java and CommandManager.java but not read for this pass: multi-device pairing records, the charging case's own settings, TF-card playback, Dolby audio, the dot-matrix pixel screen family (~15 sub-config getters in ProtocolConfigurations), wallpaper, Wi-Fi provisioning, AirPlay naming, and the healthy-usage reminder.",
-      "reported": "Edifier integration, 2026-12-25; narrowed 2026-12-26",
+      "what": "The equal-loudness switch, hot news playback and bass output's Ratio variant are now built. getHotNewsSettings/CommandParseManager's hot_news_settings_query branch (lines 2556-2585, read in full): write and read both [0, enabled, modeIndex, pushTimeMinutes big-endian] against ProtocolConfigurations.getHotNewsMode()'s fixed 4-entry list (hot_news_settings 8/9, ED app code). getBassOutput/parseBassOutput (CommandPayloadManager lines 3462-3477, CommandParseManager lines 5721-5817, both read in full): the wire's own byte 0 (not getBassOutputFilter's groupIndex parameter, a different numbering space) tells Ratio(0)/HighPass(1)/LowCutoff(2); PairFree sends and reads the Ratio variant only (bass_output 19/20, ED app code) against ProtocolConfigurations.getBassOutputRatio()'s fixed 3-entry list. HighPass and LowCutoff (an 80-120Hz range-checked frequency plus a 4-value slope enum, and for LowCutoff a High/Medium/Low level) are read in full but not sent. getBassOutputFilter(groupIndex)'s own classification is traced (lines 3272-3280: groupIndex 1 is HighPass with no discrete level list, groupIndex 2 is LowCutoff with BassOutputLevel.values()), but getBassOutputFilter itself has no caller anywhere in the app (grepped every .java file) and BassOutputSettings.HighPass/LowCutoff appear only inside the SDK's own bean/manager layer (BassOutputOption.java, BassOutputSettings.java, CommandParseManager.java, CommandPayloadManager.java), never reached by any ViewModel or screen; unlike tap_control, no second, older code path reaches either variant from a live screen. Sending a mode the vendor's own app never exercises is not built this pass; still open, each with its own command pair in CommandIndex.java and CommandManager.java but not read for this pass: multi-device pairing records, the charging case's own settings, TF-card playback, Dolby audio, the dot-matrix pixel screen family (~15 sub-config getters in ProtocolConfigurations), wallpaper, Wi-Fi provisioning, AirPlay naming, and the healthy-usage reminder.",
+      "reported": "Edifier integration, 2026-12-25; narrowed 2026-12-26; bass output filter classification traced 2026-12-27",
       "read": [
         {
           "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/lib_edifier_device/manager/CommandPayloadManager.java",
@@ -13793,6 +13849,14 @@
         {
           "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/lib_edifier_device/manager/CommandParseManager.java",
           "what": "hot_news_settings_query/_set branch (lines 2556-2585) and parseBassOutput/parseBassOutput$value/$ratio/$slope (lines 5721-5817), both read in full, confirming the byte layouts now built for hot news and bass output's Ratio variant."
+        },
+        {
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/lib_edifier_device/config/ProtocolConfigurations.java",
+          "what": "getBassOutputFilter(groupIndex), lines 3272-3280, read in full; a repo-wide grep for 'getBassOutputFilter(' found zero callers outside this one definition."
+        },
+        {
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/lib_edifier_device/bean/BassOutputOption.java",
+          "what": "read in full together with BassOutputFilterConfigBean.java; a grep for 'BassOutputSettings.HighPass'/'BassOutputSettings.LowCutoff' found matches only in the bean and manager files themselves, never in a ViewModel or Activity/Fragment."
         }
       ],
       "evidence": [

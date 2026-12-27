@@ -278,6 +278,16 @@ internal object EdifierModeTables {
         11 to "EducationExpert",
     )
 
+    /** `ProtocolConfigurations.getAiTalkMode(0 or 1)`'s fixed 2-entry list (lines 2996-3001): wire index to `AiTalkModeEnum` name. */
+    val AI_TALK_MODES: List<Pair<Int, String>> = listOf(0 to "Wakeup", 1 to "Continuous")
+
+    /**
+     * `ProtocolConfigurations.getWakeupRespond(1)`'s fixed 3-entry list (lines 3003-3008; `groupIndex` 0 returns null,
+     * so this menu is offered only where the ai_agent_query reply's own mode-1 groupIndex byte reads 1): wire index
+     * to `AiWakeupRespondEnum` name.
+     */
+    val AI_WAKEUP_RESPONDS: List<Pair<Int, String>> = listOf(1 to "VoiceAndScreen", 2 to "SoundAndScreen", 3 to "Screen")
+
     /** `ProtocolConfigurations.getHotNewsMode()`'s fixed 4-entry list: wire index to `HotNewsModeType` name. */
     val HOT_NEWS_MODES: List<Pair<Int, String>> = listOf(0 to "HotSearch", 1 to "Entertainment", 2 to "Life", 3 to "Society")
 
@@ -298,11 +308,14 @@ internal object EdifierModeTables {
      * enum's own `.getValue()`) that gesture can be set to on that model. Read mechanically from `getControl`'s ~1728-line body
      * (lines 1241-2969) by a script that resolved its per-groupIndex Kotlin source into this table (left/right sides of a TWS
      * pair use distinct gesture names, e.g. `LeftDouble`/`RightDouble`, so one flat map needs no separate per-side structure).
-     * 17 of the 92 groupIndexes (17, 18, 21, 22, 26, 31, 33, 34, 36, 37, 39, 42, 48, 49, 64, 71, 72) either branch further on
-     * the specific groupIndex value, or build an item's own sub-choices dynamically from the model's own live ANC or Scene
-     * list (a "NoiseReductionMode"/"SceneMode" action, or on some groupIndexes an option whose entire item list is the
-     * model's live ANC list, that lets the user pick which 2-3 of the model's own modes to cycle through by touch); they are
-     * not in this table (open, `edifier-touch-control` in `data/completeness.json`, `docs/edifier/PROTOCOL.md`).
+     * 10 of the 92 groupIndexes (17, 26, 31, 39, 42, 48, 49, 64, 71, 72) have no static item surviving once the
+     * ones with live-cross-referenced sub-choices are excluded: each is an option (sometimes the gesture's only
+     * assignable item, groupIndex 42's `NoFunction` aside) whose entire item list is the model's own live ANC,
+     * Scene, EQ or ambient-light list, letting the user pick 2 or more of the model's own modes to cycle through
+     * by touch; they are not in this table (open, `edifier-touch-control` in `data/completeness.json`,
+     * `docs/edifier/PROTOCOL.md`). The other 7 groupIndexes this method lists but a first pass left out
+     * (18, 21, 22, 33, 34, 36, 37) branch only on the exact groupIndex value for one fixed item (`SceneMode`
+     * vs `GameMode`), fully static once resolved by hand; they are built here, 82 of 92 groupIndexes in all.
      */
     class TouchOption(val gesture: String, val items: List<Pair<Int, String>>)
 
@@ -393,6 +406,12 @@ internal object EdifierModeTables {
             TouchOption("Double", listOf(1 to "MusicMode", 2 to "GameMode", 3 to "TheaterMode")),
             TouchOption("Long", listOf(0 to "NoFunction", 1 to "VoiceAssistant")),
         ),
+        18 to listOf(
+            TouchOption("LeftDouble", listOf(1 to "PausePlay", 2 to "VolumeUp", 3 to "PreviousSong", 4 to "VoiceAssistant", 5 to "SceneMode")),
+            TouchOption("LeftTriple", listOf(1 to "PausePlay", 2 to "VolumeUp", 3 to "PreviousSong", 4 to "VoiceAssistant", 5 to "SceneMode")),
+            TouchOption("RightDouble", listOf(1 to "PausePlay", 2 to "VolumeDown", 3 to "NextSong", 4 to "VoiceAssistant", 5 to "SceneMode")),
+            TouchOption("RightTriple", listOf(1 to "PausePlay", 2 to "VolumeDown", 3 to "NextSong", 4 to "VoiceAssistant", 5 to "SceneMode")),
+        ),
         19 to listOf(
             TouchOption("LeftDouble", listOf(1 to "PreviousSong", 2 to "NextSong", 3 to "VolumeUp", 4 to "VolumeDown", 6 to "GameMode", 7 to "WakeUpVoiceAssistantAlt")),
             TouchOption("LeftTriple", listOf(1 to "PreviousSong", 2 to "NextSong", 3 to "VolumeUp", 4 to "VolumeDown", 6 to "GameMode", 7 to "WakeUpVoiceAssistantAlt")),
@@ -408,6 +427,18 @@ internal object EdifierModeTables {
             TouchOption("RightDouble", listOf(1 to "PausePlay", 2 to "PreviousSong", 3 to "NextSong", 4 to "VolumeAdjustment", 6 to "GameMode", 7 to "WakeUpVoiceAssistantAlt")),
             TouchOption("RightTriple", listOf(1 to "PausePlay", 2 to "PreviousSong", 3 to "NextSong", 4 to "VolumeAdjustment", 6 to "GameMode", 7 to "WakeUpVoiceAssistantAlt")),
             TouchOption("RightLong", listOf(1 to "PausePlay", 2 to "PreviousSong", 3 to "NextSong", 4 to "VolumeAdjustment", 6 to "GameMode", 7 to "WakeUpVoiceAssistantAlt")),
+        ),
+        21 to listOf(
+            TouchOption("LeftDouble", listOf(1 to "PausePlay", 2 to "VolumeUp", 3 to "PreviousSong", 4 to "VoiceAssistant", 5 to "SceneMode")),
+            TouchOption("LeftTriple", listOf(1 to "PausePlay", 2 to "VolumeUp", 3 to "PreviousSong", 4 to "VoiceAssistant", 5 to "SceneMode")),
+            TouchOption("RightDouble", listOf(1 to "PausePlay", 2 to "VolumeDown", 3 to "NextSong", 4 to "VoiceAssistant", 5 to "SceneMode")),
+            TouchOption("RightTriple", listOf(1 to "PausePlay", 2 to "VolumeDown", 3 to "NextSong", 4 to "VoiceAssistant", 5 to "SceneMode")),
+        ),
+        22 to listOf(
+            TouchOption("LeftDouble", listOf(1 to "PausePlay", 2 to "VolumeUp", 3 to "PreviousSong", 4 to "VoiceAssistant", 5 to "GameMode")),
+            TouchOption("LeftTriple", listOf(1 to "PausePlay", 2 to "VolumeUp", 3 to "PreviousSong", 4 to "VoiceAssistant", 5 to "GameMode")),
+            TouchOption("RightDouble", listOf(1 to "PausePlay", 2 to "VolumeDown", 3 to "NextSong", 4 to "VoiceAssistant", 5 to "GameMode")),
+            TouchOption("RightTriple", listOf(1 to "PausePlay", 2 to "VolumeDown", 3 to "NextSong", 4 to "VoiceAssistant", 5 to "GameMode")),
         ),
         23 to listOf(
             TouchOption("LeftDouble", listOf(1 to "PausePlay", 2 to "PreviousSong", 3 to "NextSong", 5 to "GameMode", 6 to "VoiceAssistant")),
@@ -462,6 +493,34 @@ internal object EdifierModeTables {
             TouchOption("RightDouble", listOf(1 to "PausePlay", 2 to "PreviousSong", 3 to "NextSong", 4 to "VolumeUp", 5 to "VolumeDown", 7 to "GameMode", 8 to "WakeUpVoiceAssistantAlt")),
             TouchOption("RightTriple", listOf(1 to "PausePlay", 2 to "PreviousSong", 3 to "NextSong", 4 to "VolumeUp", 5 to "VolumeDown", 7 to "GameMode", 8 to "WakeUpVoiceAssistantAlt")),
             TouchOption("RightLong", listOf(1 to "PausePlay", 2 to "PreviousSong", 3 to "NextSong", 4 to "VolumeUp", 5 to "VolumeDown", 7 to "GameMode", 8 to "WakeUpVoiceAssistantAlt")),
+        ),
+        33 to listOf(
+            TouchOption("LeftDouble", listOf(1 to "PausePlay", 2 to "PreviousSong", 3 to "NextSong", 4 to "VolumeUp", 5 to "VolumeDown", 7 to "GameMode", 8 to "WakeUpVoiceAssistantAlt")),
+            TouchOption("LeftTriple", listOf(1 to "PausePlay", 2 to "PreviousSong", 3 to "NextSong", 4 to "VolumeUp", 5 to "VolumeDown", 7 to "GameMode", 8 to "WakeUpVoiceAssistantAlt")),
+            TouchOption("RightDouble", listOf(1 to "PausePlay", 2 to "PreviousSong", 3 to "NextSong", 4 to "VolumeUp", 5 to "VolumeDown", 7 to "GameMode", 8 to "WakeUpVoiceAssistantAlt")),
+            TouchOption("RightTriple", listOf(1 to "PausePlay", 2 to "PreviousSong", 3 to "NextSong", 4 to "VolumeUp", 5 to "VolumeDown", 7 to "GameMode", 8 to "WakeUpVoiceAssistantAlt")),
+        ),
+        34 to listOf(
+            TouchOption("LeftDouble", listOf(1 to "PausePlay", 2 to "PreviousSong", 3 to "NextSong", 4 to "VolumeUp", 5 to "VolumeDown", 7 to "SceneMode", 8 to "WakeUpVoiceAssistantAlt")),
+            TouchOption("LeftTriple", listOf(1 to "PausePlay", 2 to "PreviousSong", 3 to "NextSong", 4 to "VolumeUp", 5 to "VolumeDown", 7 to "SceneMode", 8 to "WakeUpVoiceAssistantAlt")),
+            TouchOption("RightDouble", listOf(1 to "PausePlay", 2 to "PreviousSong", 3 to "NextSong", 4 to "VolumeUp", 5 to "VolumeDown", 7 to "SceneMode", 8 to "WakeUpVoiceAssistantAlt")),
+            TouchOption("RightTriple", listOf(1 to "PausePlay", 2 to "PreviousSong", 3 to "NextSong", 4 to "VolumeUp", 5 to "VolumeDown", 7 to "SceneMode", 8 to "WakeUpVoiceAssistantAlt")),
+        ),
+        36 to listOf(
+            TouchOption("LeftDouble", listOf(1 to "PreviousSong", 2 to "NextSong", 3 to "VolumeUp", 4 to "VolumeDown", 6 to "GameMode", 7 to "WakeUpVoiceAssistantAlt")),
+            TouchOption("LeftTriple", listOf(1 to "PreviousSong", 2 to "NextSong", 3 to "VolumeUp", 4 to "VolumeDown", 6 to "GameMode", 7 to "WakeUpVoiceAssistantAlt")),
+            TouchOption("LeftLong", listOf(1 to "PreviousSong", 2 to "NextSong", 3 to "VolumeUp", 4 to "VolumeDown", 6 to "GameMode", 7 to "WakeUpVoiceAssistantAlt")),
+            TouchOption("RightDouble", listOf(1 to "PreviousSong", 2 to "NextSong", 3 to "VolumeUp", 4 to "VolumeDown", 6 to "GameMode", 7 to "WakeUpVoiceAssistantAlt")),
+            TouchOption("RightTriple", listOf(1 to "PreviousSong", 2 to "NextSong", 3 to "VolumeUp", 4 to "VolumeDown", 6 to "GameMode", 7 to "WakeUpVoiceAssistantAlt")),
+            TouchOption("RightLong", listOf(1 to "PreviousSong", 2 to "NextSong", 3 to "VolumeUp", 4 to "VolumeDown", 6 to "GameMode", 7 to "WakeUpVoiceAssistantAlt")),
+        ),
+        37 to listOf(
+            TouchOption("LeftDouble", listOf(1 to "NoFunction", 2 to "PausePlay", 3 to "PreviousSong", 4 to "NextSong", 6 to "GameMode", 7 to "WakeUpVoiceAssistantAlt")),
+            TouchOption("LeftTriple", listOf(1 to "NoFunction", 2 to "PausePlay", 3 to "PreviousSong", 4 to "NextSong", 6 to "GameMode", 7 to "WakeUpVoiceAssistantAlt")),
+            TouchOption("LeftLong", listOf(1 to "NoFunction", 2 to "PausePlay", 3 to "PreviousSong", 4 to "NextSong", 6 to "GameMode", 7 to "WakeUpVoiceAssistantAlt")),
+            TouchOption("RightDouble", listOf(1 to "NoFunction", 2 to "PausePlay", 3 to "PreviousSong", 4 to "NextSong", 6 to "GameMode", 7 to "WakeUpVoiceAssistantAlt")),
+            TouchOption("RightTriple", listOf(1 to "NoFunction", 2 to "PausePlay", 3 to "PreviousSong", 4 to "NextSong", 6 to "GameMode", 7 to "WakeUpVoiceAssistantAlt")),
+            TouchOption("RightLong", listOf(1 to "NoFunction", 2 to "PausePlay", 3 to "PreviousSong", 4 to "NextSong", 6 to "GameMode", 7 to "WakeUpVoiceAssistantAlt")),
         ),
         38 to listOf(
             TouchOption("LeftDouble", listOf(1 to "NoFunction", 2 to "PausePlay", 3 to "PreviousSong", 4 to "NextSong", 5 to "VolumeUp", 6 to "VolumeDown", 7 to "SceneMode", 8 to "WakeUpVoiceAssistantAlt")),

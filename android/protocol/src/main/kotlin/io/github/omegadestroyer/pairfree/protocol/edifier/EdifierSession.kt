@@ -82,17 +82,37 @@ public class EdifierSession(
     private var ambientLightEffectIndex: Int? = null
     private var ambientLightSwitchOn: Boolean? = null
 
+    // Each non-switch light's own last-reported colour byte triple, brightness and speed (-1 when the group's
+    // block carries none), keyed by lightIndex: CommandParseManager reads these from the same query reply (lines
+    // 1664-1719 read in full) and the app's own AmbientLightViewModel.setLightIndex resends a target light's own
+    // cached bean unchanged when switching effects, rather than a computed default. PairFree does the same, and
+    // lets the user adjust the active light's own brightness and speed from the values read here.
+    private var ambientLightRaw: Map<Int, IntArray>? = null
+
     // The ambient light's own auto-off timer (ProtocolConfigurations.getAmbientLightTimers, EdifierModeTables.AMBIENT_LIGHT_TIMERS):
     // its reply carries its own groupIndex (1 or 2), separate from ambientLightGroupIndex above.
     private var ambientLightTimerGroupIndex: Int? = null
     private var ambientLightTimerMinutes: Int? = null
 
     // The AI agent (CommandPayloadManager.getAiAgentSet/CommandParseManager's ai_agent_query branch): the earbuds' own
-    // reply says which of the two modes they speak (1 voice-interaction, not built this pass; 2 role + microphone,
-    // EdifierModeTables.AI_AGENT_ROLES).
+    // reply says which of the two modes they speak (1 voice-interaction, AiAgentVoiceInteractionOption, lines 2064-2143
+    // read in full; 2 role + microphone, EdifierModeTables.AI_AGENT_ROLES).
     private var aiAgentMode: Int? = null
     private var aiAgentMicEnabled: Boolean? = null
     private var aiAgentRoleIndex: Int? = null
+
+    // Mode 1's own fields, same 15-byte layout read and written (getAiAgentSet mirrors the query reply byte for
+    // byte): avatarIndex and the 8-byte timbreCode are read back and resent unchanged (no source gives their values'
+    // meaning); so is the wake-word bitmask (AiWakeupWordEnum's two choices are a fixed Chinese phrase pair with no
+    // English sense to offer, `edifier-ai-assistant`). Volume, the broadcast switch, talk mode and wakeup response
+    // are built.
+    private var aiAgentVoiceAvatarIndex: Int? = null
+    private var aiAgentVoiceTimbreCode: Long? = null
+    private var aiAgentVoiceWakeWordBitmask: Int? = null
+    private var aiAgentVoiceVolume: Int? = null
+    private var aiAgentVoiceBroadcast: Boolean? = null
+    private var aiAgentVoiceTalkModeIndex: Int? = null
+    private var aiAgentVoiceWakeupRespondIndex: Int? = null
 
     // Hot news playback (CommandPayloadManager.getHotNewsSettings, EdifierModeTables.HOT_NEWS_MODES).
     private var hotNewsEnabled: Boolean? = null
@@ -458,8 +478,13 @@ public class EdifierSession(
     /**
      * CommandParseManager's ambient_light_query branch (AmbientLightQueryResponse): byte 0 the groupIndex, byte 1 the
      * active effect's own lightIndex (`currentLightIndex`), then one state block per configured light (6 bytes, or 7
-     * when the group's last entry carries a speed byte): each block's own byte 0 is its lightIndex, byte 3 the
-     * switch entry's on/off (AmbientLightSwitch(byteValue27 == 1), lines 1664-1709 read in full).
+     * when the group's own block size carries a speed byte, uniformly for every light in the group, not only the
+     * ones [EdifierModeTables.AmbientLightEffect.hasSpeed] marks): each block is [lightIndex, b1, b2, b3, brightness,
+     * speed?], where the switch entry's own b3 is its on/off (`AmbientLightSwitch(byteValue27 == 1)`) and every other
+     * entry's b1/b2/b3 is either a free RGB triple or, on a `ColorOption.Option` entry, b1 alone as a fixed preset
+     * index (`AmbientLightOption`/`AmbientLightColor`, lines 1664-1719 read in full). PairFree does not yet tell
+     * the two apart (`edifier-lighting`; no entry in [EdifierModeTables.AmbientLightEffect] says which a given
+     * light is), so b1/b2/b3 are kept and resent byte for byte, never built as a colour control.
      */
     private fun readAmbientLight(p: ByteArray) {
         if (p.size < 2) return
@@ -473,13 +498,24 @@ public class EdifierSession(
         val blockSize = (remaining / entries.size).takeIf { it > 0 } ?: remaining
         if (blockSize <= 0) return
         val count = remaining / blockSize
+        val raw = mutableMapOf<Int, IntArray>()
         for (i in 0 until count) {
             val off = 2 + i * blockSize
             if (off + 4 > p.size) break
             val lightIndex = p[off].toInt() and 0xFF
             val entry = entries.firstOrNull { it.lightIndex == lightIndex } ?: continue
-            if (entry.isSwitch) ambientLightSwitchOn = (p[off + 3].toInt() and 0xFF) == 1
+            if (entry.isSwitch) {
+                ambientLightSwitchOn = (p[off + 3].toInt() and 0xFF) == 1
+            } else {
+                val b1 = p[off + 1].toInt() and 0xFF
+                val b2 = p[off + 2].toInt() and 0xFF
+                val b3 = p[off + 3].toInt() and 0xFF
+                val brightness = if (off + 4 < p.size) p[off + 4].toInt() and 0xFF else 0
+                val speed = if (blockSize >= 7 && off + 5 < p.size) p[off + 5].toInt() and 0xFF else -1
+                raw[lightIndex] = intArrayOf(b1, b2, b3, brightness, speed)
+            }
         }
+        if (raw.isNotEmpty()) ambientLightRaw = raw
     }
 
     /** CommandParseManager's ambient_light_timer_query/_set branch: payload size 2, byte 0 groupIndex, byte 1 timeIndex if it matches one of [EdifierModeTables.AMBIENT_LIGHT_TIMERS]' known pairs for that group, else the whole 2 bytes are a raw big-endian minutes value (a custom timer this reading does not offer setting, only showing). */
@@ -497,7 +533,14 @@ public class EdifierSession(
         }
     }
 
-    /** CommandParseManager's ai_agent_query branch: byte 0 which mode the earbuds speak (1 voice-interaction, not built this pass; 2 role+microphone); mode 2's own byte 1 the microphone switch, byte 2 the role's index in [EdifierModeTables.AI_AGENT_ROLES] (default 1 when absent). */
+    /**
+     * CommandParseManager's ai_agent_query branch: byte 0 which mode the earbuds speak (1 voice-interaction; 2
+     * role+microphone). Mode 2's own byte 1 the microphone switch, byte 2 the role's index in
+     * [EdifierModeTables.AI_AGENT_ROLES] (default 1 when absent). Mode 1's own byte 1 avatarIndex, bytes 2-9 an
+     * 8-byte big-endian timbreCode, byte 10 volume (1-10, default 1), byte 11 the broadcast switch, byte 12 an
+     * 8-bit wake-word bitmask, byte 13 the talk mode's index in [EdifierModeTables.AI_TALK_MODES], byte 14 the
+     * wakeup response's index in [EdifierModeTables.AI_WAKEUP_RESPONDS] (lines 2064-2143 read in full).
+     */
     private fun readAiAgent(p: ByteArray) {
         if (p.isEmpty()) return
         val mode = p[0].toInt() and 0xFF
@@ -509,6 +552,44 @@ public class EdifierSession(
             aiAgentMicEnabled = null
             aiAgentRoleIndex = null
         }
+        if (mode == 1) {
+            aiAgentVoiceAvatarIndex = if (p.size > 1) p[1].toInt() and 0xFF else 0
+            aiAgentVoiceTimbreCode = if (p.size >= 10) {
+                var v = 0L
+                for (i in 2..9) v = (v shl 8) or (p[i].toLong() and 0xFFL)
+                v
+            } else 0L
+            aiAgentVoiceVolume = if (p.size > 10) p[10].toInt() and 0xFF else 1
+            aiAgentVoiceBroadcast = p.size > 11 && (p[11].toInt() and 0xFF) == 1
+            aiAgentVoiceWakeWordBitmask = if (p.size > 12) p[12].toInt() and 0xFF else 0
+            aiAgentVoiceTalkModeIndex = if (p.size > 13) p[13].toInt() and 0xFF else 0
+            aiAgentVoiceWakeupRespondIndex = if (p.size > 14) p[14].toInt() and 0xFF else null
+        } else {
+            aiAgentVoiceAvatarIndex = null
+            aiAgentVoiceTimbreCode = null
+            aiAgentVoiceVolume = null
+            aiAgentVoiceBroadcast = null
+            aiAgentVoiceWakeWordBitmask = null
+            aiAgentVoiceTalkModeIndex = null
+            aiAgentVoiceWakeupRespondIndex = null
+        }
+    }
+
+    /**
+     * Mode 1's full 15-byte set frame (`getAiAgentSet`'s `AiAgentVoiceInteractionOption` branch), resending
+     * avatarIndex, timbreCode and the wake-word bitmask unchanged and the given [volume], [broadcast], [talkModeIndex]
+     * and [wakeupRespondIndex] for the rest; null while any of mode 1's own fields has not been read yet.
+     */
+    private fun aiAgentVoiceFrame(volume: Int, broadcast: Boolean, talkModeIndex: Int, wakeupRespondIndex: Int): List<ByteArray>? {
+        if (aiAgentMode != 1) return null
+        val avatar = aiAgentVoiceAvatarIndex ?: return null
+        val timbre = aiAgentVoiceTimbreCode ?: return null
+        val bitmask = aiAgentVoiceWakeWordBitmask ?: return null
+        val c = cmd(EdifierCommands.AI_AGENT)
+        val setIndex = c.set ?: return null
+        val timbreBytes = (7 downTo 0).map { ((timbre shr (it * 8)) and 0xFFL).toInt() }
+        val payload = (listOf(1, avatar) + timbreBytes + listOf(volume, if (broadcast) 1 else 0, bitmask, talkModeIndex, wakeupRespondIndex)).toIntArray()
+        return listOf(ed(setIndex, *payload), ed(c.get))
     }
 
     /** CommandParseManager's hot_news_settings_query branch: payload size 5, byte 0 must be 0, byte 1 the switch, byte 2 the mode's index in [EdifierModeTables.HOT_NEWS_MODES], bytes 3-4 the push time in minutes (big-endian). */
@@ -573,6 +654,16 @@ public class EdifierSession(
                     val value = ambientLightEffectIndex?.let { idx -> effects.firstOrNull { it.lightIndex == idx } }?.let { EdifierModeTables.splitEnumLabel(it.enumName) }
                     add(Setting.Choice(AMBIENT_LIGHT_EFFECT, value, effects.map { EdifierModeTables.splitEnumLabel(it.enumName) }))
                 }
+                // Brightness and speed, for the active light only, the values its own last query reply gave
+                // (ambientLightRaw); the app's own sliders work the same way, one light at a time.
+                val activeEntry = ambientLightEffectIndex?.let { idx -> effects.firstOrNull { it.lightIndex == idx } }
+                val activeRaw = activeEntry?.let { ambientLightRaw?.get(it.lightIndex) }
+                if (activeEntry != null && activeEntry.brightMax > 0 && activeRaw != null) {
+                    add(Setting.Level(AMBIENT_LIGHT_BRIGHTNESS, activeRaw[3], activeEntry.brightMin, activeEntry.brightMax))
+                }
+                if (activeEntry != null && activeEntry.hasSpeed && activeRaw != null && activeRaw[4] >= 0) {
+                    add(Setting.Level(AMBIENT_LIGHT_SPEED, activeRaw[4], AMBIENT_LIGHT_SPEED_MIN, AMBIENT_LIGHT_SPEED_MAX))
+                }
             }
             ambientLightTimerGroupIndex?.let { group ->
                 val menu = AMBIENT_LIGHT_TIMER_MINUTES[group].orEmpty()
@@ -587,6 +678,18 @@ public class EdifierSession(
                 aiAgentRoleIndex?.let { idx ->
                     val value = EdifierModeTables.AI_AGENT_ROLES.firstOrNull { it.first == idx }?.let { EdifierModeTables.splitEnumLabel(it.second) }
                     add(Setting.Choice(AI_AGENT_ROLE, value, EdifierModeTables.AI_AGENT_ROLES.map { EdifierModeTables.splitEnumLabel(it.second) }))
+                }
+            }
+            if (aiAgentMode == 1) {
+                aiAgentVoiceBroadcast?.let { add(Setting.Toggle(AI_AGENT_VOICE_BROADCAST, it)) }
+                aiAgentVoiceVolume?.let { add(Setting.Level(AI_AGENT_VOICE_VOLUME, it, AI_AGENT_VOICE_VOLUME_MIN, AI_AGENT_VOICE_VOLUME_MAX)) }
+                aiAgentVoiceTalkModeIndex?.let { idx ->
+                    val value = EdifierModeTables.AI_TALK_MODES.firstOrNull { it.first == idx }?.let { EdifierModeTables.splitEnumLabel(it.second) }
+                    add(Setting.Choice(AI_AGENT_TALK_MODE, value, EdifierModeTables.AI_TALK_MODES.map { EdifierModeTables.splitEnumLabel(it.second) }))
+                }
+                aiAgentVoiceWakeupRespondIndex?.let { idx ->
+                    val value = EdifierModeTables.AI_WAKEUP_RESPONDS.firstOrNull { it.first == idx }?.let { EdifierModeTables.splitEnumLabel(it.second) }
+                    add(Setting.Choice(AI_AGENT_WAKEUP_RESPOND, value, EdifierModeTables.AI_WAKEUP_RESPONDS.map { EdifierModeTables.splitEnumLabel(it.second) }))
                 }
             }
             hotNewsEnabled?.let { add(Setting.Toggle(HOT_NEWS_ENABLED, it)) }
@@ -692,6 +795,12 @@ public class EdifierSession(
                 val mic = if (change.on) 1 else 0
                 return listOf(ed(setIndex, 2, mic, role), ed(c.get))
             }
+            if (change.key == AI_AGENT_VOICE_BROADCAST) {
+                val volume = aiAgentVoiceVolume ?: return null
+                val talkMode = aiAgentVoiceTalkModeIndex ?: return null
+                val wakeupRespond = aiAgentVoiceWakeupRespondIndex ?: return null
+                return aiAgentVoiceFrame(volume, change.on, talkMode, wakeupRespond)
+            }
             if (change.key == HOT_NEWS_ENABLED) {
                 val mode = hotNewsModeIndex ?: return null
                 val minutes = hotNewsPushMinutes ?: return null
@@ -728,6 +837,13 @@ public class EdifierSession(
             val setIndex = c.set ?: return null
             return listOf(ec(setIndex, 0, if (enabled) 1 else 0, change.value), ec(c.get))
         }
+        if (change is SettingChange.Level && change.key == AI_AGENT_VOICE_VOLUME) {
+            if (change.value !in AI_AGENT_VOICE_VOLUME_MIN..AI_AGENT_VOICE_VOLUME_MAX) return null
+            val broadcast = aiAgentVoiceBroadcast ?: return null
+            val talkMode = aiAgentVoiceTalkModeIndex ?: return null
+            val wakeupRespond = aiAgentVoiceWakeupRespondIndex ?: return null
+            return aiAgentVoiceFrame(change.value, broadcast, talkMode, wakeupRespond)
+        }
         if (change is SettingChange.Choice && change.key == ANC_MODE) {
             val groupIndex = ancGroupIndex ?: return null
             val menu = ancMenu() ?: return null
@@ -760,9 +876,40 @@ public class EdifierSession(
             val entry = entries.firstOrNull { !it.isSwitch && EdifierModeTables.splitEnumLabel(it.enumName) == change.option } ?: return null
             val c = cmd(EdifierCommands.AMBIENT_LIGHT)
             val setIndex = c.set ?: return null
-            val brightness = if (entry.brightMax > 0) (entry.brightMin + entry.brightMax) / 2 else 0
-            val speed = if (entry.hasSpeed) 5 else 0
-            return listOf(ec(setIndex, group, entry.lightIndex, 0, 0, brightness, speed), ec(c.get))
+            // The full 7-byte frame (group, lightIndex, b1, b2, b3, brightness, speed; CommandPayloadManager.getAmbientLight
+            // read in full), resending the target light's own last-reported b1/b2/b3/brightness/speed unchanged when
+            // they are known (AmbientLightViewModel.setLightIndex does the same), else the entry's own midpoint default.
+            val raw = ambientLightRaw?.get(entry.lightIndex)
+            val b1 = raw?.get(0) ?: 0
+            val b2 = raw?.get(1) ?: 0
+            val b3 = raw?.get(2) ?: 0
+            val brightness = raw?.get(3) ?: if (entry.brightMax > 0) (entry.brightMin + entry.brightMax) / 2 else 0
+            val speed = raw?.get(4)?.takeIf { it >= 0 } ?: if (entry.hasSpeed) 5 else 0
+            return listOf(ec(setIndex, group, entry.lightIndex, b1, b2, b3, brightness, speed), ec(c.get))
+        }
+        if (change is SettingChange.Level && change.key == AMBIENT_LIGHT_BRIGHTNESS) {
+            val group = ambientLightGroupIndex ?: return null
+            val entries = EdifierModeTables.AMBIENT_LIGHT[group] ?: return null
+            val idx = ambientLightEffectIndex ?: return null
+            val entry = entries.firstOrNull { it.lightIndex == idx && !it.isSwitch } ?: return null
+            if (entry.brightMax <= 0 || change.value !in entry.brightMin..entry.brightMax) return null
+            val raw = ambientLightRaw?.get(idx) ?: return null
+            val c = cmd(EdifierCommands.AMBIENT_LIGHT)
+            val setIndex = c.set ?: return null
+            val speed = raw[4].takeIf { it >= 0 } ?: 0
+            return listOf(ec(setIndex, group, idx, raw[0], raw[1], raw[2], change.value, speed), ec(c.get))
+        }
+        if (change is SettingChange.Level && change.key == AMBIENT_LIGHT_SPEED) {
+            val group = ambientLightGroupIndex ?: return null
+            val entries = EdifierModeTables.AMBIENT_LIGHT[group] ?: return null
+            val idx = ambientLightEffectIndex ?: return null
+            val entry = entries.firstOrNull { it.lightIndex == idx && !it.isSwitch } ?: return null
+            if (!entry.hasSpeed || change.value !in AMBIENT_LIGHT_SPEED_MIN..AMBIENT_LIGHT_SPEED_MAX) return null
+            val raw = ambientLightRaw?.get(idx) ?: return null
+            if (raw[4] < 0) return null
+            val c = cmd(EdifierCommands.AMBIENT_LIGHT)
+            val setIndex = c.set ?: return null
+            return listOf(ec(setIndex, group, idx, raw[0], raw[1], raw[2], raw[3], change.value), ec(c.get))
         }
         if (change is SettingChange.Choice && change.key == AMBIENT_LIGHT_TIMER) {
             val group = ambientLightTimerGroupIndex ?: return null
@@ -780,6 +927,20 @@ public class EdifierSession(
             val c = cmd(EdifierCommands.AI_AGENT)
             val setIndex = c.set ?: return null
             return listOf(ed(setIndex, 2, if (mic) 1 else 0, entry.first), ed(c.get))
+        }
+        if (change is SettingChange.Choice && change.key == AI_AGENT_TALK_MODE) {
+            val entry = EdifierModeTables.AI_TALK_MODES.firstOrNull { EdifierModeTables.splitEnumLabel(it.second) == change.option } ?: return null
+            val volume = aiAgentVoiceVolume ?: return null
+            val broadcast = aiAgentVoiceBroadcast ?: return null
+            val wakeupRespond = aiAgentVoiceWakeupRespondIndex ?: return null
+            return aiAgentVoiceFrame(volume, broadcast, entry.first, wakeupRespond)
+        }
+        if (change is SettingChange.Choice && change.key == AI_AGENT_WAKEUP_RESPOND) {
+            val entry = EdifierModeTables.AI_WAKEUP_RESPONDS.firstOrNull { EdifierModeTables.splitEnumLabel(it.second) == change.option } ?: return null
+            val volume = aiAgentVoiceVolume ?: return null
+            val broadcast = aiAgentVoiceBroadcast ?: return null
+            val talkMode = aiAgentVoiceTalkModeIndex ?: return null
+            return aiAgentVoiceFrame(volume, broadcast, talkMode, entry.first)
         }
         if (change is SettingChange.Choice && change.key == HOT_NEWS_MODE) {
             val enabled = hotNewsEnabled ?: return null
@@ -904,6 +1065,19 @@ public class EdifierSession(
             EdifierModeTables.AMBIENT_LIGHT[group]?.filterNot { it.isSwitch }?.forEach { entry ->
                 if (change(SettingChange.Choice(AMBIENT_LIGHT_EFFECT, EdifierModeTables.splitEnumLabel(entry.enumName)))?.any { it.contentEquals(message) } == true) return true
             }
+            val idx = ambientLightEffectIndex
+            val activeEntry = idx?.let { i -> EdifierModeTables.AMBIENT_LIGHT[group]?.firstOrNull { it.lightIndex == i && !it.isSwitch } }
+            val activeRaw = idx?.let { ambientLightRaw?.get(it) }
+            if (activeEntry != null && activeEntry.brightMax > 0 && activeRaw != null) {
+                for (level in activeEntry.brightMin..activeEntry.brightMax step activeEntry.brightStep.coerceAtLeast(1)) {
+                    if (change(SettingChange.Level(AMBIENT_LIGHT_BRIGHTNESS, level))?.any { it.contentEquals(message) } == true) return true
+                }
+            }
+            if (activeEntry != null && activeEntry.hasSpeed && activeRaw != null && activeRaw[4] >= 0) {
+                for (speed in AMBIENT_LIGHT_SPEED_MIN..AMBIENT_LIGHT_SPEED_MAX) {
+                    if (change(SettingChange.Level(AMBIENT_LIGHT_SPEED, speed))?.any { it.contentEquals(message) } == true) return true
+                }
+            }
         }
         ambientLightTimerGroupIndex?.let { group ->
             AMBIENT_LIGHT_TIMER_MINUTES[group]?.values?.forEach { minutes ->
@@ -915,6 +1089,19 @@ public class EdifierSession(
             if (change(SettingChange.Toggle(AI_AGENT_MICROPHONE, false))?.any { it.contentEquals(message) } == true) return true
             for (role in EdifierModeTables.AI_AGENT_ROLES) {
                 if (change(SettingChange.Choice(AI_AGENT_ROLE, EdifierModeTables.splitEnumLabel(role.second)))?.any { it.contentEquals(message) } == true) return true
+            }
+        }
+        if (aiAgentMode == 1 && aiAgentVoiceVolume != null) {
+            if (change(SettingChange.Toggle(AI_AGENT_VOICE_BROADCAST, true))?.any { it.contentEquals(message) } == true) return true
+            if (change(SettingChange.Toggle(AI_AGENT_VOICE_BROADCAST, false))?.any { it.contentEquals(message) } == true) return true
+            for (volume in AI_AGENT_VOICE_VOLUME_MIN..AI_AGENT_VOICE_VOLUME_MAX) {
+                if (change(SettingChange.Level(AI_AGENT_VOICE_VOLUME, volume))?.any { it.contentEquals(message) } == true) return true
+            }
+            for (mode in EdifierModeTables.AI_TALK_MODES) {
+                if (change(SettingChange.Choice(AI_AGENT_TALK_MODE, EdifierModeTables.splitEnumLabel(mode.second)))?.any { it.contentEquals(message) } == true) return true
+            }
+            for (respond in EdifierModeTables.AI_WAKEUP_RESPONDS) {
+                if (change(SettingChange.Choice(AI_AGENT_WAKEUP_RESPOND, EdifierModeTables.splitEnumLabel(respond.second)))?.any { it.contentEquals(message) } == true) return true
             }
         }
         if (hotNewsEnabled != null) {
@@ -1044,10 +1231,20 @@ public class EdifierSession(
 
         const val AMBIENT_LIGHT_SWITCH = "edifier_ambient_light_switch"
         const val AMBIENT_LIGHT_EFFECT = "edifier_ambient_light_effect"
+        const val AMBIENT_LIGHT_BRIGHTNESS = "edifier_ambient_light_brightness"
+        const val AMBIENT_LIGHT_SPEED = "edifier_ambient_light_speed"
+        const val AMBIENT_LIGHT_SPEED_MIN = 1
+        const val AMBIENT_LIGHT_SPEED_MAX = 10
         const val AMBIENT_LIGHT_TIMER = "edifier_ambient_light_timer"
         const val AMBIENT_LIGHT_TIMER_RAW = "edifier_ambient_light_timer_raw"
         const val AI_AGENT_MICROPHONE = "edifier_ai_agent_microphone"
         const val AI_AGENT_ROLE = "edifier_ai_agent_role"
+        const val AI_AGENT_VOICE_BROADCAST = "edifier_ai_agent_voice_broadcast"
+        const val AI_AGENT_VOICE_VOLUME = "edifier_ai_agent_voice_volume"
+        const val AI_AGENT_VOICE_VOLUME_MIN = 1
+        const val AI_AGENT_VOICE_VOLUME_MAX = 10
+        const val AI_AGENT_TALK_MODE = "edifier_ai_agent_talk_mode"
+        const val AI_AGENT_WAKEUP_RESPOND = "edifier_ai_agent_wakeup_respond"
         const val HOT_NEWS_ENABLED = "edifier_hot_news_enabled"
         const val HOT_NEWS_MODE = "edifier_hot_news_mode"
         const val HOT_NEWS_PUSH_MINUTES = "edifier_hot_news_push_minutes"

@@ -229,25 +229,45 @@ documenting the real numbers here, cross-checked against neighbouring already-bu
   in one `AtmosphereLightSwitch` entry. The device's own `ambient_light_query` reply carries `groupIndex` (byte 0)
   and the active effect's own `lightIndex` (byte 1, `AmbientLightQueryResponse.currentLightIndex`, confirmed by
   reading its Kotlin metadata) — not sourced from `device_function_query`, whose full 32-byte constructor was read
-  and carries no field for this feature. PairFree builds the switch and an effect choice; each effect's own
-  brightness/speed/colour are sent with a fixed midpoint default rather than a user-adjustable control (the write
-  bundles all of them into one frame), and the light's own timer (`ambient_light_timer`, 105/112,
-  `ProtocolConfigurations.getAmbientLightTimers()`'s fixed 9-entry, two-group list) offers its named presets only,
-  not its "Custom" arbitrary-minutes entry. Checked: `CommandPayloadManager.getAmbientLight`/`getAmbientLightTimerSet`
-  (lines 3172-3206, 1652-1680) and `CommandParseManager`'s `ambient_light_query`/`ambient_light_timer_query`/`_set`
-  branches (lines 1650-1748, 3423-3449), all read in full.
+  and carries no field for this feature. PairFree builds the switch, an effect choice, and now a brightness and a
+  speed slider for the active effect, using the values its own last query reply gave for that light (the app's
+  own `AmbientLightViewModel.setLightIndex`/`setSpeed` resend a target light's own cached state unchanged the
+  same way, lines 891-1021 read in full); the full 7-byte frame is now read and resent byte for byte (an earlier
+  write sent only 6 of the 7 values, one short, now fixed). Colour (`r_or_optionIndex`/`g`/`b_or_switchFlag`: a
+  free RGB triple on most entries, a fixed named preset index on a few — `AmbientLightOption` vs
+  `AmbientLightColor`, `CommandParseManager`, lines 1688-1698 — confirmed by `AmbientLightViewModel.setCool`/
+  `setEnergy` using fixed indices 1/2 rather than RGB) is read back and resent unchanged rather than exposed as
+  its own control: no source says which kind a given light is, and a colour picker is a new, cross-platform
+  `Setting` type, not the small wiring addition brightness and speed turned out to be. The light's own timer
+  (`ambient_light_timer`, 105/112, `ProtocolConfigurations.getAmbientLightTimers()`'s fixed 9-entry, two-group
+  list) offers its named presets only, not its "Custom" arbitrary-minutes entry (no source gives a model's own
+  valid range to validate an arbitrary value against). Checked:
+  `CommandPayloadManager.getAmbientLight`/`getAmbientLightTimerSet` (lines 3172-3206, 1652-1680) and
+  `CommandParseManager`'s `ambient_light_query`/`ambient_light_timer_query`/`_set` branches (lines 1650-1748,
+  3423-3449), all read in full.
 - **A set of AI-intercom recording actions, and the AI agent's role mode** (`data/completeness.json`
   `edifier-ai-assistant`, partly **built**): `ai_intercom` (26) is write-only, one byte, `AiIntercomControlEnum`'s
   control code: the casual voice-recording mode (1/2), the cycling-companion recording mode (3/4), and call
   recording (8/9). `MeetingRecordStart`/`Stop` (6/7) in the same enum is a different wire path from the
   already-built `meeting_recording_control` (117) and is not offered, to avoid two rows with the same name.
   `ai_agent` (ED app code, 13/14) carries two sub-modes discriminated by its own leading byte, confirmed by
-  `CommandParseManager`'s `ai_agent_query` branch (lines 2064-2172, read in full): mode 1 (voice interaction) needs
-  three further per-model tables layered onto one write and stays open, section 5; mode 2 (role + microphone,
+  `CommandParseManager`'s `ai_agent_query` branch (lines 2064-2172, read in full): mode 2 (role + microphone,
   `[2, micEnabled?1:0, roleIndex]`) is built, against `ProtocolConfigurations.getAiAgentRole(2)`'s fixed 11-entry
-  list (lines 3010-3012). Which mode a given model speaks is read from the device's own reply, not chosen by
-  PairFree. Checked: `AiIntercomControlEnum.java` (the full enum), `CommandPayloadManager.getAiIntercomControl`
-  (lines 4020-4022) and `getAiAgentSet`'s mode-2 branch (lines 2038-2057).
+  list (lines 3010-3012); mode 1 (voice interaction) is now built too, below. Which mode a given model speaks
+  is read from the device's own reply, not chosen by PairFree. Checked: `AiIntercomControlEnum.java` (the full
+  enum), `CommandPayloadManager.getAiIntercomControl` (lines 4020-4022) and `getAiAgentSet`'s mode-2 branch
+  (lines 2038-2057).
+- **The AI agent's voice-interaction mode (mode 1)** (`data/completeness.json` `edifier-ai-assistant`, partly
+  **built**): `AiAgentVoiceInteractionOption`'s full 15-byte frame (byte 0 the mode/groupIndex 1, byte 1
+  `avatarIndex`, bytes 2-9 an 8-byte big-endian `timbreCode`, byte 10 `volume` 1-10, byte 11 the broadcast switch,
+  byte 12 an 8-bit wake-word bitmask, byte 13 the talk mode's index against
+  `ProtocolConfigurations.getAiTalkMode(1)`'s fixed 2-entry list (lines 2996-3001), byte 14 the wakeup response's
+  index against `getWakeupRespond(1)`'s fixed 3-entry list (lines 3003-3008)) is read in full, and `getAiAgentSet`
+  (lines 1964-2036, read in full) confirms the SET frame mirrors the query reply byte for byte. PairFree builds
+  volume (a slider), the broadcast switch, talk mode and wakeup response (two choices); `avatarIndex`,
+  `timbreCode` and the wake-word bitmask are read back and resent unchanged on every write, since
+  `AiWakeupWordEnum`'s two choices are a fixed Chinese spoken wake phrase pair with no English sense to offer a
+  translated label for (`嗨花再`/`花再花再`), and no source gives `avatarIndex`/`timbreCode` their meaning.
 - **Hot news playback, and bass output's Ratio variant** (`data/completeness.json` `edifier-other-features`,
   partly **built**): `hot_news_settings` (ED app code, 8/9) writes and reads both `[0, enabled, modeIndex,
   pushTimeMinutes big-endian]` against `ProtocolConfigurations.getHotNewsMode()`'s fixed 4-entry list, confirmed
@@ -257,11 +277,16 @@ documenting the real numbers here, cross-checked against neighbouring already-bu
   `CommandParseManager.parseBassOutput` (lines 5721-5817, read in full). PairFree sends and reads the Ratio variant
   only (`[0, ratioIndex]` against `getBassOutputRatio()`'s fixed 3-entry list); HighPass and LowCutoff (an
   80-120Hz range-checked frequency, a 4-value slope enum, and for LowCutoff a High/Medium/Low level) are read in
-  full but not sent, needing the model's own classification between the two to know which a given model offers.
-  Checked: `getBassOutputFilter`'s own `groupIndex` parameter (1 HighPass, 2 LowCutoff) is read in
-  `CommandParseManager.parseBassOutput`, but what source (a capability byte, a reply's own groupIndex, or a
-  static per-model table) tells PairFree which of the two a given model offers remains untraced.
-- **Touch (gesture) control, for 75 of 92 groupIndexes** (`data/completeness.json` `edifier-touch-control`, partly
+  full but not sent. `getBassOutputFilter(groupIndex)`'s own classification is traced (lines 3272-3280:
+  `groupIndex` 1 is HighPass with no discrete level list, `groupIndex` 2 is LowCutoff with
+  `BassOutputLevel.values()`), but `getBassOutputFilter` itself has no caller anywhere in the app (a repo-wide
+  grep found none), and `BassOutputSettings.HighPass`/`LowCutoff` appear only inside the SDK's own bean/manager
+  layer, never reached by a ViewModel or screen — unlike `tap_control`, no second, older code path reaches either
+  variant from a live screen, so sending a mode the vendor's own app never exercises is not built this pass.
+  Checked: `BassOutputOption.java`/`BassOutputFilterConfigBean.java` read in full; a grep for
+  `getBassOutputFilter(` and for `BassOutputSettings.HighPass`/`LowCutoff` across every `.java` file found no
+  caller and no screen.
+- **Touch (gesture) control, for 82 of 92 groupIndexes** (`data/completeness.json` `edifier-touch-control`, partly
   **built**): `tap_control` (EC `commandOffset`+240/241, `CommandIndex.getTapQuery`/`getTapSet`) queries and sets
   one gesture at a time, `[gestureValue]` / `[gestureValue, functionIndex, functionChildIndex?]`
   (`CommandPayloadManager.getControlQuery`/`getControlSet`, lines 3238-3255; `CommandParseManager`'s shared
@@ -271,20 +296,29 @@ documenting the real numbers here, cross-checked against neighbouring already-bu
   `protocolConfigurations.getControl(d8?.getTap(), ...)`); the per-groupIndex menu itself
   (`ProtocolConfigurations.getControl`, lines 1241-2969, a 1728-line method, 92 `groupIndex` cases) was resolved
   mechanically by a bracket-aware script parsing its decompiled Java source (the same approach used for the V1
-  frame's checksum base), into `EdifierModeTables.TOUCH_CONTROL`: 75 groupIndexes each give one or more gestures
+  frame's checksum base) for 75 groupIndexes, plus 7 more (18, 21, 22, 33, 34, 36, 37) read directly from
+  `getControl`'s own body this pass — each branches only on the exact groupIndex value for one fixed item
+  (`SceneMode` vs `GameMode`, or a 4-item base list), every other item a fixed `ControlItemEnum` constant, the
+  same as the other 75 — into `EdifierModeTables.TOUCH_CONTROL`: 82 groupIndexes each give one or more gestures
   (`ControlOptionEnum`, e.g. `LeftDouble`/`RightTriple`/`Long`; 17 of its 27 named values are actually used) a
-  fixed list of actions (`ControlItemEnum`, e.g. `PlayPause`/`VolumeUp`/`NoiseCancellationCycle`) PairFree lets the
-  user assign by its own literal index. 17 groupIndexes (17, 18, 21, 22, 26, 31, 33, 34, 36, 37, 39, 42, 48, 49,
-  64, 71, 72) are not in the table: each either branches further on the specific groupIndex value inside
-  `getControl`'s own body (18/21/22 share one branch, 36/37 another), or (confirmed directly in source for 17 and
-  26) builds a whole gesture's own assignable item list dynamically from the model's own live ANC or Scene list —
-  not just one action's sub-choices, but the gesture's entire menu, cycled by touch through 2-3 of the model's own
-  modes, built from `getANC`/`getScene` at the point `getControl` itself runs — so no static item table exists to
-  extract. The extraction script flags every block that still references `groupIndex` inside its own body after
-  the outer dispatch is stripped, or whose parsed options fail a post-hoc check (an invalid gesture name, or an
-  empty item list after resolving local variables), rather than guess. `functionChildIndex` (a sub-item within an
-  action, used by the dynamic `NoiseReductionMode`/`SceneMode` items among the 75 built groupIndexes) is read back
-  but never sent, so only actions with none are offered.
+  fixed list of actions (`ControlItemEnum`, e.g. `PlayPause`/`VolumeUp`/`NoiseCancellationCycle`) PairFree lets
+  the user assign by its own literal index. `functionChildIndex` (a sub-item within an action, used by the
+  dynamic `NoiseReductionMode`/`SceneMode`/`GameMode` items among the 82 built groupIndexes) is read back but
+  never sent, so only actions with none are offered — confirmed deliberate, not a parsing gap, by groupIndex 19's
+  own table already dropping its `NoiseReductionMode` item the same way.
+  The remaining 10 groupIndexes (17, 26, 31, 39, 42, 48, 49, 64, 71, 72) have no static item surviving once the
+  ones with live-cross-referenced sub-choices are excluded: each is a gesture whose *entire* assignable item
+  list (not only a sub-choice) is the model's own live ANC, Scene, EQ or ambient-light list, confirmed directly
+  in source — 17/26/31 iterate `getANC`'s results into one item per mode, 39/72 do the same for
+  `getAmbientLight`'s live effect list, 48 for `getEQ`'s live preset list, 49 for `getScene`'s live list, and
+  42's two gestures (`Single`/`Double`) each list only `NoFunction`, `NoiseReductionMode` and `SceneMode`, so
+  nothing meaningful remains once the latter two are dropped as dynamic. A plausible write mechanism was found
+  elsewhere (`OptionProvider.onClick` builds a bitmask from checked sub-items via `toIntFromBits`, then
+  `setControlSettingsWithMulti(funcIndex, index, bitmask)` → `ControlSetRequest(gestureValue,
+  NormalFunction(index, bitmask))`), but the literal `functionIndex` these 10 groupIndexes would use was not
+  found. Checked: `ControlSettingsConfiguration.java` (374 lines, read in full) covers only groupIndexes 54, 56,
+  58, 65, 75, 90, 92, and a grep (not a full read, `CommandParserHelper.java` is ~18,137 lines) for
+  `== 17`/`== 26`/`== 31`/`== 39`/`== 48`/`== 49`/`== 64`/`== 71`/`== 72` found no match for this semantics.
 
 ## 5. Items left for a later pass
 
@@ -304,14 +338,14 @@ what it showed, so each is `open` in `data/completeness.json` (reading can settl
   reply shape only) and `getVitalSignsDataReturnSwitch` (`CommandPayloadManager.java`, lines 3802-3811, a
   bitmask-based switch left out on purpose since heart rate, blood oxygen and step count already work
   independently of it).
-- **Touch control's remaining 17 groupIndexes, its dynamic sub-choices, and the tap-sensitivity scheme**: the
-  parent/child menu (`tap_query`/`tap_set`, 240/241) is now built for 75 of 92 groupIndexes, section 4
-  (`edifier-touch-control`). Still open: groupIndexes 17, 18, 21, 22, 26, 31, 33, 34, 36, 37, 39, 42, 48, 49, 64,
-  71 and 72 (each either branches further per model, or has a gesture whose entire menu is the live
-  `NoiseReductionMode`/`SceneMode` list itself rather than a static action table); and a wholly separate, older
-  scheme on some models, `tap_sensitivity_query`/`_set` (253/254, `CommandManager.getTapSensitivity`/
-  `setTapSensitivity`, `TapSensitivityDataTypeRange`/`Option`), which adjusts how firmly a tap must land rather
-  than what it does, not touched this pass.
+- **Touch control's remaining 10 groupIndexes, and the tap-sensitivity scheme**: the parent/child menu
+  (`tap_query`/`tap_set`, 240/241) is now built for 82 of 92 groupIndexes, section 4 (`edifier-touch-control`).
+  Still open: groupIndexes 17, 26, 31, 39, 42, 48, 49, 64, 71 and 72, each a gesture whose entire menu is a live
+  ANC, Scene, EQ or ambient-light list rather than a static action table, with the write mechanism's own
+  `functionIndex` placeholder not found (section 4 has the full account); and a wholly separate, older scheme on
+  some models, `tap_sensitivity_query`/`_set` (253/254, `CommandManager.getTapSensitivity`/`setTapSensitivity`,
+  `TapSensitivityDataTypeRange`/`Option`), which adjusts how firmly a tap must land rather than what it does, not
+  touched this pass.
 - **Input source, volume and the HD audio codec**: `input_source_query`/`_set` (97/98), `volume_query`/`_set`
   (102/103), `high_definition_audio_codec_query`/`_set` (`query_hd_audio_codec`/`set_hd_audio_codec`, 145/146):
   settled `not-applicable`. `ProtocolConfigurations.getInputSource(groupIndex)`, lines 688-757 (all 32 cases read
@@ -324,35 +358,35 @@ what it showed, so each is `open` in `data/completeness.json` (reading can settl
   scope. Every one of PairFree's 231 Edifier models is itself earbuds, headphones or a neckband (zero `speaker`
   in `data/edifier/commands.json`'s `kind` field); this brand's speakers are held as future work, `CLAUDE.md`
   (`edifier-input-and-codec`).
-- **Ambient light's fine controls, and the dot-matrix pixel screen's own lighting**: each effect's own brightness,
-  speed and colour (the switch and an effect choice are now built, section 4) and the ambient light timer's
-  "Custom" arbitrary-minutes entry are not offered as a user control (PairFree only shows the raw minutes the
-  earbuds last reported, `AMBIENT_LIGHT_TIMER_RAW`). Checked: `CommandPayloadManager.getAmbientLight`'s own
-  brightness/speed/colour arguments and `getAmbientLightTimerSet`'s raw-minutes branch (both read in full) give
-  the wire shape; what is missing is the UI slider/picker, not the protocol. Separately, and a much larger
+- **Ambient light's colour, its timer's "Custom" entry, and the dot-matrix pixel screen's own lighting**:
+  brightness and speed are now built (section 4). Colour (a free RGB triple on most entries, a fixed named
+  preset index on a few) is read back and resent unchanged, since no source says which kind a given light is,
+  and a colour picker is a new, cross-platform `Setting` type; the ambient light timer's "Custom"
+  arbitrary-minutes entry is shown read-only (`AMBIENT_LIGHT_TIMER_RAW`) since no source gives a model's own
+  valid range to validate an arbitrary value against. Checked: `CommandParseManager`'s `ambient_light_query`
+  block layout (lines 1664-1719) and `AmbientLightViewModel.setCool`/`setEnergy` (lines 1205-1235), both read in
+  full, confirm the colour-kind distinction but not which kind each light is. Separately, and a much larger
   subsystem: the dot-matrix pixel screen family's own light effects (`PixelBarViewACModel`,
   `NsAmbientLightActivity`, roughly 15 further `ProtocolConfigurations` sub-getters for pixel content, carousel,
   countdown and timer behaviour) and the custom light effect file-transfer upload
   (`CommandPayloadManager.getCustomLightEffectTransferPrepare`/`Data`/`Complete`, a binary transfer protocol, seen
   only by name this pass) (`edifier-lighting`).
-- **The AI agent's voice-interaction mode, and its chat feature**: mode 2 (role + microphone) is now built,
-  section 4. Mode 1 (`AiAgentVoiceInteractionOption`, `ai_agent` writing `[1, avatarIndex, timbreCode (8-byte
-  big-endian), volume, broadcastSwitch, wakeWordBitmask, talkModeIndex, wakeupRespondIndex]`) needs three further
-  per-model tables (`ProtocolConfigurations.getAiWakeupWord`/`getAiTalkMode`/`getWakeupRespond`, not opened this
-  pass) layered onto one write, and stays open. `ai_chat` (ED 15) covers a push/send/schedule exchange with its
-  own `AiChatScheduleData` structure; not mapped to a concrete byte layout this pass, each a materially larger
-  subsystem than the role mode (`edifier-ai-assistant`).
+- **The AI agent's chat feature**: both of `ai_agent`'s modes (role + microphone, and voice interaction) are now
+  built, section 4. `ai_chat` (ED 15) covers a push/send/schedule exchange with its own `AiChatScheduleData`
+  structure; not mapped to a concrete byte layout this pass, a materially larger subsystem than either `ai_agent`
+  mode (`edifier-ai-assistant`).
 - **Firmware update**: not built on purpose. Checked: this is a hard rule (firmware update is never sent), named
   rather than read, so no amount of further reading changes it (`edifier-firmware-update`, `blocked`).
 - **The older bleVersion-1 frame**: resolved and built, section 2.
-- **Multi-device pairing records, the charging case's own settings, TF-card playback, Dolby audio, bass output's
-  HighPass and LowCutoff variants, the dot-matrix pixel screen, wallpaper, Wi-Fi provisioning and AirPlay naming,
-  and the healthy-usage reminder**: each has its own command pair in `CommandIndex.java` and `CommandManager.java`
-  but was not read for this pass (the equal-loudness switch, hot news and bass output's Ratio variant are now
-  built, section 4). Checked: `getBassOutput`'s HighPass/LowCutoff branches (`CommandPayloadManager.java`, lines
-  3462-3477, and `CommandParseManager.parseBassOutput`, lines 5721-5817) are fully read, but sending them needs the
-  model's own `getBassOutputFilter(1 or 2)` classification, whose source this pass did not trace; the rest were
-  seen only in the full `CommandIndex.java` listing built in section 3 (`edifier-other-features`).
+- **Bass output's HighPass and LowCutoff variants**: `getBassOutputFilter`'s own classification between the two
+  is traced (section 4), but `getBassOutputFilter` has no caller anywhere in the app and neither variant is
+  reached by any screen, unlike `tap_control`'s own dead-but-corroborated path; sending a mode the vendor's own
+  app never exercises is not built this pass. Checked: section 4 above (`edifier-other-features`).
+- **Multi-device pairing records, the charging case's own settings, TF-card playback, Dolby audio, the
+  dot-matrix pixel screen, wallpaper, Wi-Fi provisioning and AirPlay naming, and the healthy-usage reminder**:
+  each has its own command pair in `CommandIndex.java` and `CommandManager.java` but was not read for this pass
+  (the equal-loudness switch, hot news and bass output's Ratio variant are now built, section 4). Checked: seen
+  only in the full `CommandIndex.java` listing built in section 3, not opened further (`edifier-other-features`).
 - **Eight `CommandIndex` names** (`AppInfoActiveQuery`, `DeviceDataReport`, `NearbyWifiQuery`, `WifiProvisioning`,
   `AirPlayNameQuery`, `AirPlayNameSet`, `TwsSeriesSet`, `HostDataInteraction`): resolved, section 3; none are sent.
 

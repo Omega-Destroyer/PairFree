@@ -31,33 +31,43 @@ UGREEN's native code carries two generations of earbuds:
   `ISBLE` flag is `false` (classic RFCOMM) for every JieLi model except two, with the standard SPP UUID `00001101-0000-1000-8000-00805F9B34FB` (the map's
   `"default"` fallback entry, and every explicitly-listed one that gives a real value rather than the `66666666…`/`77777777…` placeholder
   `LegacyEarLink`/`UGREENEarConnectionController` write before deciding, use this same UUID; JieLi's own SDK default, `BluetoothConstant.UUID_SPP`, read the
-  previous pass, is the same value too). **Not built**; checked: the remaining 15 models, listed in `ugreen-legacy-chip-models` and detailed there, pushed
-  further again the same day: `HiTune Max6`/`HiTune S8` (BLE JieLi) turned out not to be a plain known-UUID GATT reuse after all — `LegacyEarLink.c()`
-  (connectBle) goes through a third-party BLE abstraction (`com.jmesh.blebase.UgBleLink`/`BleManagerUtil`) whose real service/characteristic UUIDs are
-  runtime parameters this pass could not trace to their source (the only hardcoded pair found nearby, `0000FFE0`/`0000FFE1`, belongs to a differently-named
-  `connectShortBle` coroutine, not obviously the same long-lived channel). `H6 Magic`/`LightBuds Magic` are unchanged (their own BLE module, not re-opened
-  this round). The Realtek `abMate` half (11 models) was read much further: `com.realsil.sdk.bbpro.core.transportlayer.TransportLayerPacket` gives a simple,
-  checksum-free frame (`0xAA` sync, sequence number, little-endian length, little-endian opcode, parameters), `profile.GetStatusReq` (command 24, event 25,
-  one index byte) with `StatusIndex.STATUS_INDEX_BATTERY_STATUS=2` is a real battery request, and `CommandContract.CMD_GET_PACKAGE_ID=783` is the
-  firmware/device-info read that `BaseConnectionManager`'s own opening sequence sends before authentication even starts (authentication is gated on
-  `isIcBindingSupported()`, not a blanket requirement, settling that part of the question). What stopped this from being built: the event payload's byte
-  layout for status index 2, and for `DeviceInfo`'s ~30 fields from the package-id answer, was not found — the actual decoders are further obfuscated
-  single-letter packages (`com.realsil.sdk.bbpro.j`, `.k`, ...) this pass did not finish tracing, and `DeviceStatusInfo0.setPrimaryBatStatus` turned out to
-  belong to status index 0, not index 2, so guessing either layout would be inventing it; `protocol/jbl/JblRealtekEq.kt` is only a PEQ NV-key byte layout and
-  does not help here. Also read this pass: `com.jieli.bluetooth_connect.impl.BluetoothManager`/
+  previous pass, is the same value too). **The 11 Realtek `abMate` models are built this pass too** (`UgreenRealtekSession`,
+  `protocol/ugreen/UgreenRealtek.kt`), on the same classic RFCOMM SPP channel, once a further trace (`com.realsil.sdk.bbpro.vendor.a`, the SDK's main dispatch
+  class) settled what had stopped the previous pass: `case 2321` (`EVENT_REPORT_PACKAGE_ID`, the answer to `CMD_GET_PACKAGE_ID=783`) is `parameters[0]`=chip
+  id, `parameters[1]`=package id, plainly, not through the obfuscated `com.realsil.sdk.bbpro.j`/`.k` packages the previous pass suspected; `case 25`
+  dispatches to `processStatusReport`, whose `b == 2` (`StatusIndex.STATUS_INDEX_BATTERY_STATUS`) branch is `bArr[1]`/`bArr[2]`=the two buds' battery, raw
+  0-255 (`setBatteryStatus(b3 & 255, b7 & 255)`) — the layout `DeviceStatusInfo0`'s index-0 field had ruled out, now found for index 2 directly. The SDK's own
+  opening data-sync sequence (`BaseConnectionManager`'s `run()`: `d()` sends `CMD_GET_PACKAGE_ID`, `e()` sends `CMD_INFO_REQ` (12) declaring PairFree's own
+  command-set/EQ-spec version as `com.realsil.sdk.bbpro.j.e` ("SyncCmdSetVersionReq") encodes it, `c()` sends the same `CMD_INFO_REQ` asking the earbuds to
+  report their own info back) is sent first, as the app does, before the battery read; `b()`'s `GetCfgSettingsReq` is skipped, since `BaseConnectionManager`
+  only sends it for its USB channel type. Which UUID these 11 actually open was also traced, not assumed from `com.realsil`'s own SDK default
+  (`SppTransportConnParams.RTK_VENDOR_SPP_UUID`, a vendor UUID UGREEN's app never prefers for these): `LegacyEarLink.l()` (the UUID `connectSpp` opens) reads
+  `UGREENBluetoothStateCache.n`, filled from the same `BleUUIDs.c(modelName)` lookup as the JieLi classic half, giving the standard SPP UUID for every one of
+  these 11 names too. Package id is kept raw; no firmware string is published, since the SDK's own table turning a package id into a human firmware string
+  was not traced. `HiTune Max6`/`HiTune S8`/`H6 Magic`/`LightBuds Magic` (the remaining 4, all BLE) are unchanged from the previous pass and stay open in
+  `ugreen-legacy-chip-models`: `HiTune Max6`/`HiTune S8` turned out not to be a plain known-UUID GATT reuse — `LegacyEarLink.c()` (connectBle) goes through a
+  third-party BLE abstraction (`com.jmesh.blebase.UgBleLink`/`BleManagerUtil`) whose real service/characteristic UUIDs are runtime parameters; a further
+  trace this pass (`UgBleLink`'s own methods, a parallel per-model BLE table in `BleUUIDs`, and the newer `device.host.runtime`/`DeviceRegistrationParser`
+  catalog that does supply real literal BLE UUIDs per model from bundled `assets/device-registration/*.json` files) ruled out every literal-UUID source this
+  pass could find: `UgBleLink` has no constructor and no UUID in any of its five static methods, `BleUUIDs`'s other maps (`b`-`h`) are all OTA/feature-flag
+  lookups with no UUID in them, and the registration catalog's 18 bundled documents do not include either model (its real UUIDs are confirmed to come from
+  a per-model `BleChannelMetadata`, exactly what these two would need, but neither has one bundled; `ProductDeliveryService`'s own "load or refresh"
+  mechanism shows the catalog can be refreshed from a server, so a live fetch is the only source left untried). `H6 Magic`/`LightBuds Magic` remain unchanged
+  (their own BLE module, not re-opened this round). Also read this pass: `com.jieli.bluetooth_connect.impl.BluetoothManager`/
   `BluetoothSpp`/`BluetoothOption`/`BluetoothConstant` (JieLi's own generic transport dispatch, itself driven by Android's `BluetoothDevice.getType()`, not
   relevant once `BleUUIDs` gave the per-model answer directly), `com.ugreen.bluetooth.BluetoothConnection`/`BTConnectManager` and
   `com.ugreen.unisdk.bluetooth.BTSocket`/`SPPUtil` (UGREEN's own single, brand-wide classic-RFCOMM connection class and its RN bridge, confirming
   `createRfcommSocketToServiceRecord` is the only transport these use), and `com.ugreen.unisdk.bluetooth.ota.{OtaManagerFactory,JLOTAManager,H5OtaManager,
   OtaImp}` (the OTA path that chains back to the same `BluetoothConnection`). No touch-control, noise-mode or equalizer write was traced to any of the 22
-  models from `com.ugreen`'s own code (only the generic JieLi SDK's own attributes, read above, and the generic OTA path reference them), so
-  `UgreenLegacyJieliSession` sends only the two reads JieLi's RCSP itself defines (target information's firmware attribute, the advertised battery
-  attribute); building anything further for these specific models would need a device report or a capture of the app itself talking to one.
+  JieLi or 11 Realtek models from `com.ugreen`'s own code (only the generic JieLi SDK's own attributes, the Realtek reads above, and the generic OTA path
+  reference them), so `UgreenLegacyJieliSession` and `UgreenRealtekSession` send only the reads their own SDKs define; building anything further for these
+  specific models would need a device report or a capture of the app itself talking to one.
 
-PairFree matches the 14 current-generation names exactly (`UgreenModels.fromName`) and the 22 classic-RFCOMM legacy JieLi names exactly
-(`UgreenLegacyJieliModels.fromName`), and falls back to the word "UGREEN" in the Bluetooth name for anything else (so a model the app's own tables add later,
-or an unhandled legacy product that happens to answer a frame, still gets what it answers, though with no settings beyond the shared ones). It does not scan
-for or open a service of its own: the standard serial port profile (`00001101-0000-1000-8000-00805f9b34fb`) is what every one of these 36 models uses.
+PairFree matches the 14 current-generation names exactly (`UgreenModels.fromName`), the 22 classic-RFCOMM legacy JieLi names exactly
+(`UgreenLegacyJieliModels.fromName`), and the 11 classic-RFCOMM Realtek names exactly (`UgreenRealtekModels.fromName`), and falls back to the word "UGREEN"
+in the Bluetooth name for anything else (so a model the app's own tables add later, or an unhandled legacy product that happens to answer a frame, still
+gets what it answers, though with no settings beyond the shared ones). It does not scan for or open a service of its own: the standard serial port profile
+(`00001101-0000-1000-8000-00805f9b34fb`) is what every one of these 47 models uses.
 
 ## 2. The frame
 

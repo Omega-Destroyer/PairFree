@@ -99,16 +99,74 @@ A second, unrelated screen (`activity/PsapPresetActivity.java`, `PSAP_EQ_BAND` B
 — they are plain, short Java that hands off to native code: `H2dParamGenerator.native_generate_ha_data_params`/
 `native_generate_ha_effect_params` (both exported, unstripped, in `lib/arm64-v8a/librtk-hearing-aid.so`, extracted
 from `config.arm64_v8a.apk` inside the reference `.xapk`), plus one `native_generate_typeN_payload` per effect
-(N = 3,4,5,6,8,9,11,12,13,14,16) and `WdrcPayloadGenerator.native_generate_wdrc_payload`. No public documentation or
-open-source project describes Realtek's own "H2D" hearing-aid format (checked: two web searches for Realtek's
-`audioconnect`/hearing-aid SDK and for OpenSCQ30 or another open-source earbuds project reading it, neither found
-anything). Disassembling `native_generate_ha_data_params` (ARM64, 612 bytes, capstone) got as far as a 2-byte
-`01 02` header followed by the three input arrays' lengths and a length-prefixed copy of their concatenation, before
-the trail led into further undissassembled helper calls; the other ten functions were not started. This is real,
-tractable native reverse-engineering (CLAUDE.md's "before saying something cannot be done"), not a dead end, but
-finishing all eleven functions correctly for a hearing-aid feature is more work than this pass could safely verify;
-left open as `philips-psap-fine-tuning` in `data/completeness.json` with the exact library, symbols and partial
-disassembly findings above.
+(N = 3,4,5,6,8,9,11,12,13,14,16, each with a matching `native_parse_typeN_payload`), `native_generate_vendor_payload_data`,
+`native_generate_h2d_payload_data`, `native_generate_h2d_volume_request_data` and
+`WdrcPayloadGenerator.native_generate_wdrc_payload` (26 JNI exports in all, more than the eleven first counted; the
+library also carries a `hearing::` C++ namespace of named, unstripped DSP routines — `freqz`, `invfreqz`, `tf2sos`,
+`QR_double_shift`, `eig`, `householderRC`, `get_nal_r_compute`, `save_wdrc_payload` — the actual NAL-R hearing-aid
+fitting formula, not yet opened). No public documentation or open-source project describes Realtek's own "H2D"
+hearing-aid format (checked: two web searches for Realtek's `audioconnect`/hearing-aid SDK and for OpenSCQ30 or
+another open-source earbuds project reading it, neither found anything).
+
+Disassembling `native_generate_ha_data_params` in full (ARM64, 612 bytes, capstone, `E:\Builds\research\philips-2026-12-25\native\disasm.py`,
+adapted from JBL's `armdis.py`) resolved it completely, byte for byte, matched against its one caller
+(`HearingAidParamGenerator.h`, used only by `generateHaBalanceAdjustParam`/`generateHaVolumeAdjustParam`): the
+output array holds `02 01`, then the data-type byte (`i`, here always `4`), then three little-endian `uint16`
+lengths (of the 3rd, 1st and 2nd input arrays, in that order), then the 3rd array's bytes, then the 1st array's
+bytes, then the 2nd array's bytes — `len(b1)+len(b2)+len(b3)+9` bytes in all. For the balance/volume call the 1st
+and 2nd arrays are the same 4 bytes (`leftVolume, balance, 0, 0`), so that pair is simply repeated; the 3rd array
+is `ProgramConfigInfo.convert2Payload()` (below). `native_generate_ha_effect_params` (888 bytes), used by every
+other PSAP effect setter, shares the same `GetArrayLength`/`GetByteArrayElements`/`SetByteArrayRegion` JNI
+housekeeping but adds branches this pass did not finish (null-array handling, a shared helper at a lower address,
+and a special case when the data-type byte is `14`, the RealNaturalSound type): read partway, not resolved.
+
+`ProgramConfigInfo.convert2Payload()` itself needs no disassembly at all — it is plain Java (`ProgramConfigInfo.java`,
+read in full): byte 0 is the gain mode, byte 1 the band count, bytes 2-3 the left/right volume, then the left and
+right graphic-EQ band arrays (one byte per band, band count long each), then one balance byte, then six fixed-size
+chunks counted back from the end of the buffer (whose size is `HearingAidDeviceInfo.getAppToolDataSize()`, 64 or 128):
+12 bytes for the `Type3` (`SoundEffect`) payload, then 4 bytes each for `Type4` (`NoiseReductionEffect`), `Type5`
+(`OwnVoiceReduction`), `Type6` (`BeamformingEffect`), `Type11` (`WindNoiseReduction`) and `Type12`
+(`ImpulseNoiseReduction`), then 4 bytes for `Type14` (`RealNaturalSound`); whatever is left in the middle is zero.
+Disassembling the six smallest `native_generate_typeN_payload` functions in full (each one calls `GetObjectClass`,
+then `GetFieldID` by the field's own Java name — read back from the library's own string table and checked against
+each field's declared name — then `GetBooleanField`/`GetIntField`, matching the chip's real field layout rather than
+a guess) resolved all of them completely:
+
+- `Type6` (`BeamformingEffect.mOn`) and `Type11` (`WindNoiseReduction.mOn`) and `Type14` (`RealNaturalSound.mEnable`):
+  one byte, `1` or `0`, then three zero bytes.
+- `Type5` (`OwnVoiceReduction`): byte 0 is `mOn` (0/1), byte 1 is `mLevel & 0xF`, bytes 2-3 are zero.
+- `Type4` (`NoiseReductionEffect`): byte 0 is `mOn`, byte 1 is `mLevel & 0xF`, byte 2 is `mMode & 0xF`, byte 3 is zero.
+- `Type12` (`ImpulseNoiseReduction`): byte 0 is `mOn`, byte 1 packs `mIntensity & 0xF` in its low nibble and
+  `mSensitivity & 0xF` in its high nibble, bytes 2-3 are zero.
+
+`Type3` (`SoundEffect`, 12 bytes) is the one not fully settled. Its first 8 bytes resolved completely the same way:
+a 64-bit little-endian word whose bit 0 is `mNormalNrOnOff`, bit 1 `mWindNrOnOff`, bit 2 `mImpulseNrOnOff`, bit 3
+`mFbcOnOff`, bit 4 `mDeHowlingOnOff`, bit 5 the *inverse* of `mIsNormalMode` (matching `parsingConfigInfo`'s own
+`soundEffect.setNormalMode(i2 == 0)` on the read side), bits 32-35 `mNormalNrLevel` (0-15, matching
+`Type3PayloadGeneratorProxy`'s own range check), bits 52-55 `mWindNrLevel` (0-7), bits 56-57 `mImpulseNrLevel` (0-3)
+and bits 58-59 `mDeHowlingLevel` (0-3); every other bit is zero. Bytes 8-10, though, are not from any `SoundEffect`
+field at all: the disassembly computes `floor(pow(10, hfa / 20) * 8388608 + 0.5)` from a value (`hfa`) loaded from
+the library's own global state, not from any of the ten `GetFieldID`/`Get*Field` calls traced, and logged by the
+library itself as `"read ha parameter init params: hfa: %f"` — a per-device calibration figure read from the
+earbuds during initialisation, not a constant and not anything `SoundEffect`'s own fields carry. Byte 11 is zero.
+Checked: `Type3PayloadGeneratorProxy.java`/`Type3PayloadGenerator.java` in full; the GOT entry the disassembly reads
+`hfa` through resolves only at runtime, so its value could not be read statically, and where the earbuds first send
+it over the wire ("read ha parameter init params") was not traced this pass.
+
+This means every PSAP fine-tuning write, even the balance/volume one whose own envelope is now fully resolved,
+still carries this one unresolved calibration figure inside `convert2Payload()`'s `Type3` chunk: nothing here is
+wired into a SET command or the UI, since a wrong byte in real hearing-aid configuration data is real-world harm
+(the owner's standing instruction) and this one is not yet confirmed. Left open as `philips-psap-fine-tuning` in
+`data/completeness.json`, with the library, symbols and this pass's full findings (the fully-resolved envelope,
+`convert2Payload`, and six of seven effect payloads) recorded there and the `hfa` calibration read, the unfinished
+`native_generate_ha_effect_params`, `Type8`/`Type9`/`Type13`/`Type16`, `native_generate_vendor_payload_data`,
+`native_generate_h2d_payload_data`, `native_generate_h2d_volume_request_data`, `WdrcPayloadGenerator`'s native call
+and the `hearing::` NAL-R fitting functions named above as what is left to trace. Checked: `native_generate_ha_data_params`
+disassembled in full and matched against its one caller; `ProgramConfigInfo.convert2Payload()`,
+`Type3PayloadGeneratorProxy.java` and `Type3PayloadGenerator.java` read in full; the six smallest
+`native_generate_typeN_payload` functions disassembled and their field names cross-checked against the library's
+own string table; `native_generate_ha_effect_params` opened but not finished; the `hfa` calibration figure's own
+wire-level read, the eleven other native functions and the `hearing::` namespace not opened this pass.
 "Enhance nearby voices" (`GET_8025`/`SET_8026`) is a separate toggle layered on top of Awareness, not a mode of its
 own.
 
@@ -178,26 +236,30 @@ already decode and build; `PeqUiDataStru.getRaw()` (a rescale flag and value, th
 reuse `JblAirohaEq`/`JblRace`/`RaceChip` directly from the `jbl` package rather than each having its own copy), not
 a new protocol to research (registry item `philips-airoha-eq`).
 
-What was left was not a research gap but a scoped engineering one, now built: `Airoha156xEQDevice`'s constructor
-shows the vendor's own app treats its two connections as exclusive, tearing down the main Philips channel
-(`BaseApplication.getBleService().SppDisConnect()`) before opening the Airoha one, and reconnecting it afterward
-(`DisconnectDeviceSpp`). `DriverHost` gained a `transport: Transport?` property (null by default, so every other
-brand's `DriverHost` is unchanged), and `PhilipsDriver.runAirohaSwap` (`android/core/.../brands/Philips.kt`) uses
-it: it closes `DriverHost.link` (the main channel; `ControlLink.close()` is documented safe to call at any time),
-opens a second classic-SPP channel to `JblRace.SPP_UUID`, and runs a new `Talk` for it,
-`PhilipsAirohaEqTalk` (`protocol/philips`), which reads the chip's name from NV key 1002 and then writes the curve
-with `JblAirohaEq` exactly as JBL's and Dell's own models do. Closing the temporary channel lets
-`EarbudsConnection`'s existing reconnect (unchanged) bring the main channel back, the same way it already recovers
-from any other drop; no other brand's channel-opening or reconnect behaviour changed; `android/protocol/src/test/
-.../philips/PhilipsAirohaEqTalkTest.kt` and `android/core/src/test/.../brands/PhilipsAirohaSwapTest.kt` check the
-write and the swap. The six bands PairFree offers (100, 400, 1000, 2500, 6300, 12000 Hz, Q 2.0, index 101, all
-four sample rates) are read from `Airoha156xEQDevice.java`'s own `mStringFreqs`/`mStringQs`/`createUiData`/
-`setEqValue`, which take no frequency or Q from the user either, so PairFree's screen does not offer tuning here.
-Scoped to the six classic-SPP Airoha models above: the six Airoha models whose main channel is Bluetooth LE
-(`transport: "ble"`) reach the chip's RACE service a different way this pass did not read, so they keep the empty
-EQ `PhilipsSession.isAirohaEq` already gives them, unregressed (registry item `philips-airoha-eq-ble`, section 7).
-Checked: `DriverHost` in full and `PhilipsSession`'s BLE open path for these six models; `Airoha156xEQDevice`'s own
-BLE connection code (as opposed to the classic-SPP path read above) was not opened this pass.
+What was left was not a research gap but a scoped engineering one, now built for all twelve Airoha models, BLE-only
+ones included: `Airoha156xEQDevice`'s constructor only tears down the main Philips channel
+(`BaseApplication.getBleService().SppDisConnect()`) when `BaseApplication.isSupportSpp(deviceName)` is true, and
+that method is `!Utils.isIncludeIn(name, Utils.nameOnlyBleSupport)` (both read in full in `Utils.java`/
+`BaseApplication.java`) — true for the six classic-SPP models above, and false for the six `transport: "ble"`
+models the same `nameOnlyBleSupport` list also names. On those six, the app leaves its main BLE link open and
+simply opens the Airoha RACE channel alongside it: `ConnectionUUID(UuidTable.AIROHA_SPP_UUID)` with
+`ConnectionProtocol.PROTOCOL_SPP` is always classic SPP, on every model, whether or not the model's main channel
+is BLE, relying on the chip's dual-mode BR/EDR-plus-BLE radio to hold both connections at once, the same way a
+phone holds a cellular call and a Wi-Fi link open together. `DriverHost` gained a `transport: Transport?` property
+(null by default, so every other brand's `DriverHost` is unchanged), and `PhilipsDriver.runAirohaPeq`
+(`android/core/.../brands/Philips.kt`) uses it: on the classic-SPP models only (`closesMainFirst`, `product.
+transport == "classic"`) it closes `DriverHost.link` first (the main channel; `ControlLink.close()` is documented
+safe to call at any time); on every Airoha model it then opens a second classic-SPP channel to `JblRace.SPP_UUID`
+and runs a new `Talk` for it, `PhilipsAirohaEqTalk` (`protocol/philips`), which reads the chip's name from NV key
+1002 and then writes the curve with `JblAirohaEq` exactly as JBL's and Dell's own models do. Closing the temporary
+channel lets `EarbudsConnection`'s existing reconnect (unchanged) bring the main channel back on the classic-SPP
+models, the same way it already recovers from any other drop; the BLE-only models' main channel is never touched,
+so there is nothing for the reconnect to do there. No other brand's channel-opening or reconnect behaviour
+changed. `android/protocol/src/test/.../philips/PhilipsAirohaEqTalkTest.kt` and `android/core/src/test/.../
+brands/PhilipsAirohaSwapTest.kt` check the write and both channel paths. The six bands PairFree offers (100, 400,
+1000, 2500, 6300, 12000 Hz, Q 2.0, index 101, all four sample rates) are read from `Airoha156xEQDevice.java`'s own
+`mStringFreqs`/`mStringQs`/`createUiData`/`setEqValue`, which take no frequency or Q from the user either, so
+PairFree's screen does not offer tuning here.
 
 ## 6. Never sent
 
@@ -208,14 +270,6 @@ place, unlike a command that is read but deliberately not sent). Checked: `SdkAp
 
 ## 7. Deferred (architecture gaps, not vendor-app gaps)
 
-- The Airoha-chip models' equalizer on the six Bluetooth LE models (`transport: "ble"`; registry item
-  `philips-airoha-eq-ble`, split from `philips-airoha-eq` once the six classic-SPP models were built, below):
-  `Airoha156xEQDevice` reaches the chip's RACE service a different way on these six than the classic-SPP
-  channel swap below uses, and this pass did not read whether that is the already-open `AIROHA_SERVICE` BLE
-  channel `PhilipsSession` opens for them or a second BLE channel of its own, so wiring the same swap through it
-  would be guessing. They keep the empty EQ `PhilipsSession.isAirohaEq` already gives them, unregressed by the
-  classic-SPP build. Checked: `DriverHost` in full, `PhilipsSession`'s BLE open path for these six models;
-  `Airoha156xEQDevice`'s own BLE connection code was not opened this pass.
 - PSAP's fine-tuning screen (section 4, registry item `philips-psap-fine-tuning`): the simple on/off-plus-preset
   path (`AwarenessDlgT6908`) is built; the per-band/volume/noise/beam-forming path is Realtek native code
   (`librtk-hearing-aid.so`) with eleven functions to disassemble, one started. Checked: `HearingAidParamGenerator`
@@ -226,9 +280,11 @@ Built since the 2026-12-25 integration: BLE-only transport for the `transport: "
 `MyHome.java` found the wire byte is one fixed table, not a per-model index (section 5); battery-charge status
 (`GET_BATTERY_CHARGE_STATUS`, 0x80E0) as two per-earbud Information rows shown only while charging (section 3); the
 PSAP preset switch, Natural/Balance/Vocals/Brightness, built from `AwarenessDlgT6908`'s own two-command sequence
-(section 4); the Airoha-chip equalizer on the six classic-SPP Airoha models, by giving `DriverHost` a `transport`
-property any driver can use to open a second, temporary channel and letting `EarbudsConnection`'s existing
-reconnect bring the main one back afterward (section 5, registry item `philips-airoha-eq`).
+(section 4); the Airoha-chip equalizer on all twelve Airoha models, classic-SPP and BLE-only alike, by giving
+`DriverHost` a `transport` property any driver can use to open a second classic-SPP channel to the chip's own RACE
+service, closing the main channel first only on the models whose main channel is classic SPP too, and letting
+`EarbudsConnection`'s existing reconnect bring that one back afterward (section 5, registry item
+`philips-airoha-eq`).
 
 ## 8. Differences from open-source projects
 

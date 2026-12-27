@@ -25,4 +25,5 @@ val EqNote.text: Int
         EqNote.SENNHEISER -> R.string.eq_sennheiser
         EqNote.SONY_NONE -> R.string.eq_sony_none
         EqNote.SOUNDCORE_UNCHECKED -> R.string.eq_soundcore_unchecked
+        EqNote.SOUNDPEATS -> R.string.eq_soundpeats
     }

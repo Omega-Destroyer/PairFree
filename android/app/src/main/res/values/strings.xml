@@ -156,7 +156,8 @@
     <string name="report_only_title">PairFree cannot read these earbuds yet</string>
     <string name="report_only_note">The maker\'s app lists this model, but PairFree does not know yet where its battery and settings are. Copy the device report on the Device tab and send it: it holds what the earbuds answered, and adds them for everyone.</string>
     <string name="eq_unconfirmed">Not yet tried on this model: PairFree sends the equalizer as OpenSCQ30\'s code gives it. If the sound does not change as shown, a recording of the official app setting it fixes it for everyone.</string>
-    <string name="eq_unavailable">PairFree does not support the equalizer for these earbuds yet. If you want to change EQ settings, you can contribute to the project by tapping the button below. It takes a few minutes with the official PeatsAudio app.</string>
+    <string name="eq_unavailable">PairFree does not support the equalizer for these earbuds yet. If you want to change EQ settings, you can contribute to the project by tapping the button below. It takes a few minutes with the earbuds\' official app.</string>
+    <string name="eq_soundpeats">PairFree does not support the equalizer for these earbuds yet. If you want to change EQ settings, you can contribute to the project by tapping the button below. It takes a few minutes with the official PeatsAudio app.</string>
     <!-- The name an imported EQ profile gets when its file gives none. -->
     <string name="eq_imported_name">Imported</string>
     <string name="eq_stock">Stock</string>
@@ -2164,7 +2165,7 @@
     <string name="vendor_high_end_boost">High end boost</string>
     <string name="vendor_long_session">Long session</string>
     <string name="vendor_project_rock">Project rock</string>
-    <!-- JBL, OnePlus, beyerdynamic -->
+    <!-- JBL, OnePlus, Philips, beyerdynamic -->
     <string name="vendor_bass">Bass</string>
     <!-- JBL, Pixel Buds -->
     <string name="vendor_clarity">Clarity</string>
@@ -2207,6 +2208,9 @@
     <string name="vendor_bright">Bright</string>
     <!-- OnePlus, Soundcore -->
     <string name="vendor_clear_vocals">Clear Vocals</string>
+    <!-- Philips -->
+    <string name="vendor_powerful">Powerful</string>
+    <string name="vendor_treble_4">Treble</string>
     <!-- Pixel Buds -->
     <string name="vendor_heavy_bass">Heavy bass</string>
     <string name="vendor_light_bass">Light bass</string>
@@ -3397,18 +3401,75 @@
     <string name="setting_denon_takeover">Music Takeover</string>
     <string name="setting_denon_takeover_note">Start playing on a second device to switch audio without pausing the first one.</string>
     <string name="setting_denon_touch">Touch controls</string>
+    <string name="setting_edifier_ai_agent_microphone">AI agent microphone</string>
+    <string name="setting_edifier_ai_agent_role">AI agent role</string>
+    <string name="setting_edifier_ai_intercom_call_record_start">Start call recording</string>
+    <string name="setting_edifier_ai_intercom_call_record_stop">Stop call recording</string>
+    <string name="setting_edifier_ai_intercom_casual_start">Start casual voice recording</string>
+    <string name="setting_edifier_ai_intercom_casual_stop">Stop casual voice recording</string>
+    <string name="setting_edifier_ai_intercom_cycling_start">Start cycling companion recording</string>
+    <string name="setting_edifier_ai_intercom_cycling_stop">Stop cycling companion recording</string>
+    <string name="setting_edifier_ambient_light_effect">Ambient light effect</string>
+    <string name="setting_edifier_ambient_light_switch">Ambient light</string>
+    <string name="setting_edifier_ambient_light_timer">Ambient light timer</string>
+    <string name="setting_edifier_ambient_light_timer_raw">Ambient light timer (minutes)</string>
+    <string name="setting_edifier_anc_mode">Noise control</string>
     <string name="setting_edifier_auto_power_off_cancel">Turn the timer off</string>
+    <string name="setting_edifier_auto_power_off_choice">Auto power-off timer</string>
     <string name="setting_edifier_auto_power_off_minutes">Auto power-off timer</string>
     <string name="setting_edifier_auto_power_off_off">Auto power-off timer is off</string>
+    <string name="setting_edifier_bass_output_ratio">Bass output ratio</string>
+    <string name="setting_edifier_bass_volume">Bass volume</string>
+    <string name="setting_edifier_blood_oxygen_detection">Blood oxygen monitoring</string>
+    <string name="setting_edifier_blood_oxygen_left">Blood oxygen (%)</string>
+    <string name="setting_edifier_blood_oxygen_right">Blood oxygen, right earbud (%)</string>
     <string name="setting_edifier_bluetooth_address">Bluetooth address</string>
     <string name="setting_edifier_bluetooth_name">Bluetooth name</string>
     <string name="setting_edifier_disconnect">Disconnect</string>
     <string name="setting_edifier_disconnect_body">The earbuds will disconnect from this phone. Reconnect them from the Bluetooth settings or by opening the case.</string>
+    <string name="setting_edifier_eq_preset">Equalizer preset</string>
+    <string name="setting_edifier_equal_loudness">Equal loudness</string>
+    <string name="setting_edifier_fm_frequency">FM frequency (tenths of a MHz)</string>
+    <string name="setting_edifier_fm_search_down">Search down</string>
+    <string name="setting_edifier_fm_search_full_band">Search the full band</string>
+    <string name="setting_edifier_fm_search_up">Search up</string>
+    <string name="setting_edifier_heart_rate_detection">Heart rate monitoring</string>
+    <string name="setting_edifier_heart_rate_left">Heart rate (bpm)</string>
+    <string name="setting_edifier_heart_rate_right">Heart rate, right earbud (bpm)</string>
+    <string name="setting_edifier_heart_rate_warning">Heart rate alert</string>
+    <string name="setting_edifier_heart_rate_warning_threshold">Heart rate alert threshold (bpm)</string>
+    <string name="setting_edifier_hot_news_enabled">Hot news playback</string>
+    <string name="setting_edifier_hot_news_mode">Hot news category</string>
+    <string name="setting_edifier_hot_news_push_minutes">Hot news push time (minutes)</string>
     <string name="setting_edifier_in_ear_detection">Play and pause when worn</string>
     <string name="setting_edifier_ldac">LDAC</string>
+    <string name="setting_edifier_legacy_led">Status LED</string>
     <string name="setting_edifier_lhdc">LHDC</string>
+    <string name="setting_edifier_meeting_recording_start">Start meeting recording</string>
+    <string name="setting_edifier_meeting_recording_stop">Stop meeting recording</string>
+    <string name="setting_edifier_mic_sensitivity_enhanced">Enhanced mic sensitivity</string>
+    <string name="setting_edifier_microphone_switch">Microphone</string>
     <string name="setting_edifier_no_audio_auto_off">Power off automatically with no audio</string>
+    <string name="setting_edifier_power_on_volume_same">Power on at the last volume</string>
     <string name="setting_edifier_smart_light">Status light</string>
+    <string name="setting_edifier_step_count">Steps today</string>
+    <string name="setting_edifier_tap_call_only_double">Double-tap during a call</string>
+    <string name="setting_edifier_tap_call_only_long">Long press during a call</string>
+    <string name="setting_edifier_tap_call_only_triple">Triple-tap during a call</string>
+    <string name="setting_edifier_tap_double">Double-tap</string>
+    <string name="setting_edifier_tap_left_double">Left double-tap</string>
+    <string name="setting_edifier_tap_left_long">Left long press</string>
+    <string name="setting_edifier_tap_left_single">Left tap</string>
+    <string name="setting_edifier_tap_left_slide">Left slide</string>
+    <string name="setting_edifier_tap_left_triple">Left triple-tap</string>
+    <string name="setting_edifier_tap_long">Long press</string>
+    <string name="setting_edifier_tap_right_double">Right double-tap</string>
+    <string name="setting_edifier_tap_right_long">Right long press</string>
+    <string name="setting_edifier_tap_right_single">Right tap</string>
+    <string name="setting_edifier_tap_right_slide">Right slide</string>
+    <string name="setting_edifier_tap_right_triple">Right triple-tap</string>
+    <string name="setting_edifier_tap_single">Tap</string>
+    <string name="setting_edifier_tap_triple">Triple-tap</string>
     <string name="setting_edifier_voice_control">Voice prompts</string>
     <string name="setting_edifier_wind_noise_reduction">Wind noise reduction</string>
     <string name="setting_ef_ldac_needs_two_devices_off">Turn Two devices off before turning on LDAC.</string>
@@ -3880,6 +3941,9 @@
     <string name="setting_op_wm_se_bright">Bright</string>
     <string name="setting_op_wm_sound_effect">Sound effect</string>
     <string name="setting_philips_bone_mic">Bone conduction microphone</string>
+    <string name="setting_philips_charging">Charging</string>
+    <string name="setting_philips_charging_left">Left earbud charging</string>
+    <string name="setting_philips_charging_right">Right earbud charging</string>
     <string name="setting_philips_enhance_voice">Enhance nearby voices</string>
     <string name="setting_philips_enhance_voice_note">Brings up nearby voices while Awareness mode plays through.</string>
     <string name="setting_philips_low_latency">Low latency mode</string>
@@ -3890,6 +3954,11 @@
     <string name="setting_philips_noise_high">Noise cancelling (high)</string>
     <string name="setting_philips_noise_low">Noise cancelling (low)</string>
     <string name="setting_philips_noise_wind">Wind noise reduction</string>
+    <string name="setting_philips_psap_balance">Balance</string>
+    <string name="setting_philips_psap_brightness">Brightness</string>
+    <string name="setting_philips_psap_natural">Natural</string>
+    <string name="setting_philips_psap_preset">Hearing aid mode</string>
+    <string name="setting_philips_psap_vocals">Vocals</string>
     <string name="setting_sc_alarm_tune">Wake-up tune</string>
     <string name="setting_sc_alarm_tune_bloom">Bloom</string>
     <string name="setting_sc_alarm_tune_explore">Explore</string>

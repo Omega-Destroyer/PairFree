@@ -4180,7 +4180,7 @@
         ["age_range", 1],
         ["custom_hear_id", 48],
         ["buttons", 8],
-        ["skip", 4],
+        ["single_buttons_old", 4],
         ["sound_mode_cycle", 1],
         ["sound_modes", 4],
         ["skip", 2],
@@ -4193,7 +4193,7 @@
         ["optional:wind_noise_detection", 1],
         ["optional:single_buttons_new", 4]
       ],
-      "notes": "Read from the Soundcore app 5.0.35 (A3933DeviceManager, which builds the Sport X10 beside the Life Note 3 family): the state is the Life Note 3i's (A3982), whose offsets match the app's for the noise modes, the touch tone, the wear detection, the game mode, the case battery and the colour. The Sport X10 differs in two places the app tests by name: it keeps its user data as plain text, and from firmware 179 it reads its single presses from four bytes after the button block instead of the pairs inside it, so its single presses are not offered. Not tried on the earbuds.",
+      "notes": "Read from the Soundcore app 5.0.35 (A3933DeviceManager, which builds the Sport X10 beside the Life Note 3 family): the state is the Life Note 3i's (A3982), whose offsets match the app's for the noise modes, the touch tone, the wear detection, the game mode, the case battery and the colour. The Sport X10 differs in two places the app tests by name: it keeps its user data as plain text, and from firmware 179 it reads its single presses from four bytes after the button block instead of the pairs inside it. Below firmware 179 the single presses are the plain bytes right after the button block (app bytes 120 to 123, `single_buttons_old`: left switch, left action, right switch, right action), the same layout the A3933 itself always uses; `BaseCustomUiSelectedVM.setCustomItem` calls `A3933DeviceManager.q1` for the action on every firmware (`04 81`, no branch), and because the \"other\" state's value (`BaseSelectedM.getClickTypeClick`, cases 104/105) is a plain 0 while the earbuds are paired as TWS, the nibble pack `BytesUtil.W` collapses to the action id itself, matching the plain byte `f1`'s old branch reads back; the switch is `A3933DeviceManager.o1` (`04 83`, a single 1-byte flag), built the same way as the A3933's own `enabled: \"single\", off: \"both_sides\"` single press. Not tried on the earbuds.",
       "battery": {
         "earbuds": {
           "max": 5,
@@ -4221,6 +4221,13 @@
             "presses": {
               "double": {"id": 0, "enabled": "single", "action": "tws", "off": "never", "actions": "common"},
               "long": {"id": 1, "enabled": "single", "action": "tws", "off": "never", "actions": "common"}
+            }
+          },
+          {
+            "fields": ["single_buttons_old"],
+            "order": ["left_single", "right_single"],
+            "presses": {
+              "single": {"id": 2, "enabled": "single", "action": "single", "off": "both_sides", "actions": "common"}
             }
           }
         ],

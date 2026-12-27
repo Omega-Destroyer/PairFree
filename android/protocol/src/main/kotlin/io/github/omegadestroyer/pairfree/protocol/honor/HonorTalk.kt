@@ -230,7 +230,9 @@ public class HonorTalk(private val product: HonorProduct) : SessionTalk<HonorMes
         if (mode !in product.noiseModes) return false
         values[Command.ANC_MODE] = Value.Number(mode)
         val strength = data[0].toInt() and 0xff
-        if (mode == 1 || level == null) level = strength
+        // Issue #513: while noise control is off the earbuds answer strength 0 regardless of what was last chosen (noise control
+        // off has no strength of its own); taking that as the level left the next write to Cancelling always choosing Cozy.
+        if (mode == 1) level = strength
         return true
     }
 

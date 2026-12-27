@@ -191,7 +191,16 @@ both handle the steps as they are.
     lists, and its writer for these models leaves the ambient bit out. Samsung's plugin writes it
     for the Buds4 family as two bytes, left then right, in the same bits (section 12), so PairFree
     offers the choice there. For the Buds3 models it waits for a user's report.
-- **Double tap the edge for volume (message 149):** one byte, 1 on.
+- **Double tap the edge for volume (message 149):** one byte, 1 on. Not on every model the state's byte layout
+  carries it for: the Buds FE's and Buds Core's own plugins (pearlmgr, pianomgr 8.5.26070351) wire only gaming
+  mode, extra clear call sound and hearing enhancements into their Labs screen, and neither references
+  `DoubleTapSideActivity` or defines its row's views, though the class, its layout and its string stay in both
+  APKs as dead code from the shared `hearablemgr` library. Samsung's own `budsunitemgr` plugin for the Buds4
+  family (section 12) already omits the feature the same way; GalaxyBudsClient's spec, which PairFree otherwise
+  follows for these two models, lists `double_tap_volume` for both regardless (issue #528, read 2026-12-26). Both
+  get a `samsung_app.features` override in `data/samsung/devices.json` that drops it, so `SamsungSession`'s
+  existing `supports(s, "double_tap_volume")` gate (the same one used for `advanced_touch_lock` and the rest)
+  hides the row for them while the state's byte is still read.
 
 ## 8. Other settings, find and the fit test
 

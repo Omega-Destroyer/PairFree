@@ -70,6 +70,17 @@ class HonorTest {
         assertFalse(buds.allowed(message(0xc001, 1 to b(1))), "the temperature service is never sent")
     }
 
+    /** Issue #513: turning noise control off and back on used to forget the strength, since the off reply's own strength byte (always 0) overwrote it. */
+    @Test fun theEarbuds3ProKeepsItsStrengthWhileNoiseControlIsOff() {
+        val buds = talk("HONOR Earbuds 3 Pro")
+        buds.receive(message(HonorCommand.NOISE_READ, 1 to b(2, 1)))
+        assertEquals("hn_ultra", choice(buds, "noise_strength").value)
+        buds.receive(message(HonorCommand.NOISE_READ, 1 to b(0, 0)))
+        assertEquals(0, buds.state.number(Command.ANC_MODE))
+        val on = buds.set(Command.ANC_MODE, 1)!!.single()
+        assertArrayEquals(tlv(1, b(1, 2)), on.payload)
+    }
+
     @Test fun tapsAndHoldsComeFromTheValuesTheEarbudsList() {
         val buds = talk("HONOR Earbuds 3 Pro")
         buds.receive(message(HonorCommand.DOUBLE_TAP_READ, 1 to b(1), 2 to b(2), 3 to b(1, 2, 7, 0, 0xff)))

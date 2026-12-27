@@ -15,7 +15,15 @@
     "setting_philips_noise_adaptive": "Adaptive noise cancelling",
     "setting_philips_noise_wind": "Wind noise reduction",
     "setting_philips_noise_awareness": "Awareness",
-    "setting_philips_noise_custom": "Custom"
+    "setting_philips_noise_custom": "Custom",
+    "setting_philips_charging_left": "Left earbud charging",
+    "setting_philips_charging_right": "Right earbud charging",
+    "setting_philips_charging": "Charging",
+    "setting_philips_psap_preset": "Hearing aid mode",
+    "setting_philips_psap_natural": "Natural",
+    "setting_philips_psap_balance": "Balance",
+    "setting_philips_psap_vocals": "Vocals",
+    "setting_philips_psap_brightness": "Brightness"
   },
   "titles": {
     "philips_side_tone": "setting_sidetone",
@@ -27,7 +35,10 @@
     "philips_voice_assistant": "action_voice_assistant",
     "philips_ear_detection": "setting_ear_detection",
     "philips_enhance_voice": "setting_philips_enhance_voice",
-    "philips_noise_control": "noise_control"
+    "philips_noise_control": "noise_control",
+    "philips_charging_left": "setting_philips_charging_left",
+    "philips_charging_right": "setting_philips_charging_right",
+    "philips_psap_preset": "setting_philips_psap_preset"
   },
   "notes": {
     "philips_low_latency": "setting_philips_low_latency_note",
@@ -46,9 +57,26 @@
       "wind": ["setting_philips_noise_wind"],
       "awareness": ["setting_philips_noise_awareness"],
       "custom": ["setting_philips_noise_custom"]
+    },
+    "philips_charging_state": {
+      "charging": ["setting_philips_charging"]
+    },
+    "t_philips_psap_preset": {
+      "natural": ["setting_philips_psap_natural"],
+      "balance": ["setting_philips_psap_balance"],
+      "vocals": ["setting_philips_psap_vocals"],
+      "brightness": ["setting_philips_psap_brightness"]
     }
   },
   "option_keys": {
-    "philips_noise_control": "t_philips_noise_control"
-  }
+    "philips_noise_control": "t_philips_noise_control",
+    "philips_psap_preset": "t_philips_psap_preset"
+  },
+  "option_prefixes": {
+    "philips_charging_": "philips_charging_state"
+  },
+  "information_words": [
+    "philips_charging_left",
+    "philips_charging_right"
+  ]
 }

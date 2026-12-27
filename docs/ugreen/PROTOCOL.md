@@ -19,15 +19,45 @@ UGREEN's native code carries two generations of earbuds:
   EchoBuds P3 Plus.
 - **About 37 older models on two legacy chip SDKs** (JieLi's `com.jieli.bluetooth_connect`/`libjl_*.so`, and Realtek's `com.realsil.sdk.bbpro`), which the app
   falls back to for any product `unsupported-devices.json` lists under `jieli` or `abMate` and do not speak the schema at all: HiTune T6/T6s/H5/P3/T3 Pro/S5/S3
-  Pro/G3 Air, ClipBuds, HiTune A3, Dots, Max2/Max5/Max5c/Max6, Studio Pro, Studio Max2, Retro3, Studio Plus, H6 Pro/H6 Pro+, LightBuds Pro, H6 Magic, LightBuds
-  Magic, S8, ClipBuds Pro (JieLi); HiTune S7/S7 Air, FitBuds, T6 Magic, EchoBuds Magic, S6 Magic, S6 Pro, ClipBuds2, ClipBuds Magic, H5 Pro, LightBuds (Realtek).
-  **Not built this pass** (data/completeness.json, `ugreen-legacy-chip-models`): each of these two SDKs is a separate reverse-engineering effort (their own frame
-  formats, their own native authentication) of a size similar to a second brand; checked: `assets/link-policy/unsupported-devices.json` names which models use which
-  of the two, and neither `com.jieli.bluetooth_connect` nor `com.realsil.sdk.bbpro`'s own frame classes were read past that point this session.
+  Pro, G3 Air, ClipBuds, HiTune A3, Dots, Max2/Max5/Max5c/Max6, Studio Pro, Studio Max2, Retro3, Studio Plus, H6 Pro/H6 Pro+, LightBuds Pro, H6 Magic, LightBuds
+  Magic, S8, ClipBuds Pro (JieLi, 26 models); HiTune S7/S7 Air, FitBuds, T6 Magic, EchoBuds Magic, S6 Magic, S6 Pro, ClipBuds2, ClipBuds Magic, H5 Pro, LightBuds
+  (Realtek, 11 models). **22 of the 26 JieLi models are built this pass** (data/completeness.json, `ugreen-legacy-jieli-classic`; `UgreenLegacyJieliSession`,
+  `protocol/ugreen/UgreenLegacyJieli.kt`): battery and firmware only, over JieLi's own RCSP (the same frames and opcodes `RcspFrame`/`RcspParser`,
+  `protocol/qcy/RcspFrame.kt`, already carry for QCY, HOCO, Goboult, KZ and boAt's JieLi models) on the standard classic RFCOMM SPP channel every current-
+  generation model already uses. What settled the transport question the previous pass in this file left open: `com.ugreen.common.BleUUIDs`'s own static
+  per-model map (`E:/Builds/ugreen-2026-12-25/jadx-out/sources/com/ugreen/common/BleUUIDs.java`) is read by
+  `com.ugreen.rnmodule.ear.cache.UGREENBluetoothStateCache.c()`, which `com.ugreen.rnmodule.ear.controller.LegacyEarLink.g()` and
+  `UGREENEarConnectionController.m()` use to pick `connectBle` or `connectSpp` for every "legacy" (non-schema) device, by its exact Bluetooth name; the map's
+  `ISBLE` flag is `false` (classic RFCOMM) for every JieLi model except two, with the standard SPP UUID `00001101-0000-1000-8000-00805F9B34FB` (the map's
+  `"default"` fallback entry, and every explicitly-listed one that gives a real value rather than the `66666666…`/`77777777…` placeholder
+  `LegacyEarLink`/`UGREENEarConnectionController` write before deciding, use this same UUID; JieLi's own SDK default, `BluetoothConstant.UUID_SPP`, read the
+  previous pass, is the same value too). **Not built**; checked: the remaining 15 models, listed in `ugreen-legacy-chip-models` and detailed there, pushed
+  further again the same day: `HiTune Max6`/`HiTune S8` (BLE JieLi) turned out not to be a plain known-UUID GATT reuse after all — `LegacyEarLink.c()`
+  (connectBle) goes through a third-party BLE abstraction (`com.jmesh.blebase.UgBleLink`/`BleManagerUtil`) whose real service/characteristic UUIDs are
+  runtime parameters this pass could not trace to their source (the only hardcoded pair found nearby, `0000FFE0`/`0000FFE1`, belongs to a differently-named
+  `connectShortBle` coroutine, not obviously the same long-lived channel). `H6 Magic`/`LightBuds Magic` are unchanged (their own BLE module, not re-opened
+  this round). The Realtek `abMate` half (11 models) was read much further: `com.realsil.sdk.bbpro.core.transportlayer.TransportLayerPacket` gives a simple,
+  checksum-free frame (`0xAA` sync, sequence number, little-endian length, little-endian opcode, parameters), `profile.GetStatusReq` (command 24, event 25,
+  one index byte) with `StatusIndex.STATUS_INDEX_BATTERY_STATUS=2` is a real battery request, and `CommandContract.CMD_GET_PACKAGE_ID=783` is the
+  firmware/device-info read that `BaseConnectionManager`'s own opening sequence sends before authentication even starts (authentication is gated on
+  `isIcBindingSupported()`, not a blanket requirement, settling that part of the question). What stopped this from being built: the event payload's byte
+  layout for status index 2, and for `DeviceInfo`'s ~30 fields from the package-id answer, was not found — the actual decoders are further obfuscated
+  single-letter packages (`com.realsil.sdk.bbpro.j`, `.k`, ...) this pass did not finish tracing, and `DeviceStatusInfo0.setPrimaryBatStatus` turned out to
+  belong to status index 0, not index 2, so guessing either layout would be inventing it; `protocol/jbl/JblRealtekEq.kt` is only a PEQ NV-key byte layout and
+  does not help here. Also read this pass: `com.jieli.bluetooth_connect.impl.BluetoothManager`/
+  `BluetoothSpp`/`BluetoothOption`/`BluetoothConstant` (JieLi's own generic transport dispatch, itself driven by Android's `BluetoothDevice.getType()`, not
+  relevant once `BleUUIDs` gave the per-model answer directly), `com.ugreen.bluetooth.BluetoothConnection`/`BTConnectManager` and
+  `com.ugreen.unisdk.bluetooth.BTSocket`/`SPPUtil` (UGREEN's own single, brand-wide classic-RFCOMM connection class and its RN bridge, confirming
+  `createRfcommSocketToServiceRecord` is the only transport these use), and `com.ugreen.unisdk.bluetooth.ota.{OtaManagerFactory,JLOTAManager,H5OtaManager,
+  OtaImp}` (the OTA path that chains back to the same `BluetoothConnection`). No touch-control, noise-mode or equalizer write was traced to any of the 22
+  models from `com.ugreen`'s own code (only the generic JieLi SDK's own attributes, read above, and the generic OTA path reference them), so
+  `UgreenLegacyJieliSession` sends only the two reads JieLi's RCSP itself defines (target information's firmware attribute, the advertised battery
+  attribute); building anything further for these specific models would need a device report or a capture of the app itself talking to one.
 
-PairFree matches the 14 current-generation names exactly (`UgreenModels.fromName`), and falls back to the word "UGREEN" in the Bluetooth name for anything else
-(so a model the app's own tables add later, or a legacy product that happens to answer a frame, still gets what it answers). It does not scan for or open a
-service of its own: the standard serial port profile (`00001101-0000-1000-8000-00805f9b34fb`) is all 14 models' registration files list.
+PairFree matches the 14 current-generation names exactly (`UgreenModels.fromName`) and the 22 classic-RFCOMM legacy JieLi names exactly
+(`UgreenLegacyJieliModels.fromName`), and falls back to the word "UGREEN" in the Bluetooth name for anything else (so a model the app's own tables add later,
+or an unhandled legacy product that happens to answer a frame, still gets what it answers, though with no settings beyond the shared ones). It does not scan
+for or open a service of its own: the standard serial port profile (`00001101-0000-1000-8000-00805f9b34fb`) is what every one of these 36 models uses.
 
 ## 2. The frame
 
@@ -84,7 +114,7 @@ personalisation. PairFree reads this to gate which rows a model shows, rather th
 | `0x18` | headphoneCapabilities (bitmap) | not read; checked: `0xFE`'s own struct already gates every row this bitmap would |
 | `0x19` | wearDetectionMode | the wear detection choice |
 | `0x1A` | aiFunctions (nested TLV, 3 switches) | the three AI switches |
-| `0x1B` | customEqBands | not read yet; checked: see section 6, which has the default-grid gap `ugreen-custom-eq-default-bands` names |
+| `0x1B` | customEqBands | the custom curve's gains, mapped onto the 8 fixed bands of section 6 by frequency (a band the earbuds answer with that is not one of the 8 is dropped) |
 | `0x1C` | touchSensitivity | not read yet; checked: see section 7's needs-report item `ugreen-touch-sensitivity-levels` |
 | `0x1D` | maximumVolumeReminderEnabled | the maximum volume reminder switch |
 | `0x1E` | healthyUseReminder | the healthy-use-reminder choice |
@@ -126,13 +156,17 @@ available source for this brand), but this is exactly the kind of command a devi
 Thirteen named presets (`headphonePresetEqModeEnum`): Classic, Jazz, Electronic, Pop, Classical, Rock, Bass Boost, Treble Boost, Music, Outdoor, UltraBass, Movie,
 Game (`setHeadphoneEqMode`, `0x02`). PairFree builds these in full, gated by `0xFE`'s `presetEqSupported` flag.
 
-The custom curve (`saveCustomEq`, `0x15`; `deleteCustomEq`, `0x16`; preview, `0x1B`/`0x1C`) lets the user pick **each band's own centre frequency** (2 bytes,
-big-endian Hz) and a gain level (1 byte, `0x00`-`0x0C` for -6..+6 dB), up to 10 bands — a parametric equalizer, not a fixed grid. **Not built this pass**
-(data/completeness.json, `ugreen-custom-eq-default-bands`): the schema gives no default band positions the app's own Custom EQ screen starts from (`eqBaseBands`
-needs something real, per the owner's equalizer rule that a default is the vendor app's own flat curve, never invented); checked: `headphone-schema.json`'s
-`saveCustomEq` field carries only `itemSchema`, `minItems` and `maxItems`, no default array, and the Hermes bundle's string table (the only part of the React
-Native code this pass decompiled) holds no numeric literals to find one. `0x16` (clear the saved custom curve) is wired as its own action once the mode reads
-`0xA0`, since clearing needs no band data at all.
+The custom curve (`saveCustomEq`, `0x15`; `deleteCustomEq`, `0x16`; preview, `0x1B`/`0x1C`) lets the user pick each band's own centre frequency (2 bytes,
+big-endian Hz) and a gain level (1 byte, `0x00`-`0x0C` for -6..+6 dB), up to 10 bands. The schema's own fields carry no default array (`saveCustomEq`'s field
+has only `itemSchema`, `minItems` and `maxItems`), so **built this pass** (data/completeness.json, `ugreen-custom-eq-default-bands`, now `built`) from the
+React Native bundle's control flow instead of the schema: `assets/headphones.bundle`, decompiled whole with hermes-dec's `hbc_decompiler.py` (the bytecode
+magic `0x1f1903c103bc1fc6`, version 96, is in hermes-dec's supported list), holds `EqualizerHandler.generateCustomEqualizer`, which builds a new custom
+equalizer from two constants: `DEFAULT_FREQUENCY_LIST` (`['62', '250', '500', '1K', '2K', '4K', '8K', '16K']`, i.e. 62/250/500/1000/2000/4000/8000/16000 Hz)
+and `DEFAULT_DB_VALUES` (eight zeros) in the same module that also gives `MAX_DB`/`MIN_DB` as 6/-6, matching the schema's own range exactly. No code path
+anywhere in the decompiled bundle lets the user move a band's own frequency (every `fcList` read found is read-only, migrating a saved curve back onto
+`DEFAULT_FREQUENCY_LIST` when it does not match 8 entries): PairFree's custom EQ is a graphic equalizer on these 8 fixed bands (`UgreenSession.eqBandsHz`,
+`eqCustomFrames`), not a parametric one, since the app itself never offers moving a band. The earbuds' own report of the curve (`0x01`'s field `0x1B`,
+section 3) is now read back the same way. `0x16` (clear the saved custom curve) is wired as its own action once the mode reads `0xA0`.
 
 ## 7. Never sent, and what else is left for a report
 

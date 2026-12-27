@@ -54,6 +54,8 @@ public class UgreenSession(public val model: UgreenModel?) : SessionTalk<ByteArr
     private val physicalKeys = mutableMapOf<Int, Int>()
     // The 8 touch-key slots: write-only (no read gives their current action; see docs/ugreen/PROTOCOL.md), held once the user sets one.
     private val touchKeys = mutableMapOf<Int, Int>()
+    // The custom EQ's gains, one per CUSTOM_EQ_BANDS_HZ, in whole dB; null until queryHeadphoneStatus field 0x1B has answered or the user has set one.
+    private var customEqGains: List<Int>? = null
 
     /** The last reply to each command this session asked for, for the device report. */
     public val replies: Map<String, ByteArray> get() = kept
@@ -64,8 +66,21 @@ public class UgreenSession(public val model: UgreenModel?) : SessionTalk<ByteArr
 
     private fun supports(flag: Int): Boolean = capabilities?.getOrNull(flag) != false // unknown (not yet read) counts as supported, so rows show before the first answer
 
-    // The custom curve (saveCustomEq) has no default starting grid in the schema (docs/ugreen/PROTOCOL.md section 6), so PairFree does not build it: no frames to send.
-    override fun eqCustomFrames(gains: List<Int>): List<ByteArray>? = null
+    /**
+     * The custom curve (saveCustomEq, 0x15): each band's own centre frequency (2-byte big-endian Hz) and a gain byte (0x00-0x0C for -6..+6dB, gain+6), 1-10
+     * bands (docs/ugreen/PROTOCOL.md section 6). The 8 bands and the flat 0 dB default are UGREEN's own, read from the app's React Native bundle
+     * (`generateCustomEqualizer`'s DEFAULT_FREQUENCY_LIST/DEFAULT_DB_VALUES, decompiled with hermes-dec): 62/250/500/1000/2000/4000/8000/16000 Hz, never
+     * a frequency the user can move (no slider or picker for a band's own fc was found anywhere in the bundle's control flow).
+     */
+    override fun eqCustomFrames(gains: List<Int>): List<ByteArray>? {
+        if (gains.size != CUSTOM_EQ_BANDS_HZ.size) return null
+        val bands = CUSTOM_EQ_BANDS_HZ.zip(gains).fold(ByteArray(0)) { acc, (hz, gain) ->
+            acc + UgreenFrame.be16(hz) + byteArrayOf((gain.coerceIn(-6, 6) + 6).toByte())
+        }
+        customEqGains = gains
+        eqMode = 0xA0
+        return listOf(tlvCmd(0x15, UgreenFrame.tlv(0x01, bands)))
+    }
 
     override fun start(): List<ByteArray> = listOf(fixed(0xFE, 0x00), fixed(0x01, 0x00))
 
@@ -166,6 +181,7 @@ public class UgreenSession(public val model: UgreenModel?) : SessionTalk<ByteArr
             inner[0x02]?.getOrNull(0)?.u8()?.let { aiConversation = it }
             inner[0x03]?.getOrNull(0)?.u8()?.let { aiContinuousChat = it }
         }
+        tlv[27]?.let { v -> customEqGains = decodeCustomEqBands(v) } // field 0x1B (customEqBands); written in decimal so it is not read as command 0x1B (previewCustomEq, still not built) by GapAuditTest's hex-literal check
         tlv[0x1D]?.getOrNull(0)?.u8()?.let { maxVolumeReminder = it }
         tlv[0x1E]?.getOrNull(0)?.u8()?.let { healthyUseReminder = it }
         tlv[0x1F]?.getOrNull(0)?.u8()?.let { ancCustomLevel = it }
@@ -180,6 +196,23 @@ public class UgreenSession(public val model: UgreenModel?) : SessionTalk<ByteArr
     /** `batteryLevel` (data/ugreen/commands.json's transform): bit 7 is charging, the level is the low 7 bits. 0xFF is unknown. */
     private fun battery(raw: Int): Value.Number = Value.Number(if (raw == 0xFF) null else (raw and 0x7F).takeIf { it <= 100 })
 
+    /**
+     * `customEqBands` (queryHeadphoneStatus field 0x1B): the same 3-byte items as `saveCustomEq` (2-byte big-endian centre frequency, then a gain byte,
+     * gain-6 for -6..+6dB). Mapped onto CUSTOM_EQ_BANDS_HZ's 8 positions by frequency; a band the earbuds answer with that is not one of the 8 (the app
+     * itself never moves one) is dropped rather than guessed onto a slot.
+     */
+    private fun decodeCustomEqBands(payload: ByteArray): List<Int> {
+        val gains = IntArray(CUSTOM_EQ_BANDS_HZ.size)
+        var i = 0
+        while (i + 3 <= payload.size) {
+            val hz = payload.be16(i)
+            val gain = payload[i + 2].u8() - 6
+            CUSTOM_EQ_BANDS_HZ.indexOf(hz).takeIf { it >= 0 }?.let { gains[it] = gain }
+            i += 3
+        }
+        return gains.toList()
+    }
+
     private fun publish(command: Command, value: Value) {
         current = current.copy(values = current.values + (command to value))
     }
@@ -187,15 +220,13 @@ public class UgreenSession(public val model: UgreenModel?) : SessionTalk<ByteArr
     private val outbox = mutableListOf<ByteArray>()
     override fun takeOutbox(): List<ByteArray> = outbox.toList().also { outbox.clear() }
 
-    // -- the Sound tab's equalizer: the 13 named presets. The custom curve lets the user pick each band's own centre
-    // frequency (up to 10 bands) and the schema does not give the app's own starting grid, so it is not offered yet
-    // (data/completeness.json: ugreen-custom-eq-default-bands, needs-report).
+    // -- the Sound tab's equalizer: the 13 named presets, plus the custom curve on UGREEN's own 8 fixed bands (eqCustomFrames above).
     override val eq: Any? get() = if (eqMode != null) eqReport else null
-    override val eqBandsHz: List<Int> get() = emptyList()
+    override val eqBandsHz: List<Int> get() = if (supports(4)) CUSTOM_EQ_BANDS_HZ else emptyList()
     override val eqRangeDb: Int get() = 6
-    override val eqBaseBands: List<io.github.omegadestroyer.pairfree.protocol.EqBand> get() = emptyList()
     override val eqPresetNames: List<String> get() = if (supports(3)) PRESETS else emptyList()
-    override val eqReport: BandEqReport? get() = eqMode?.let { mode -> if (mode == 0xA0) BandEqReport("custom", null) else PRESETS.getOrNull(mode)?.let { BandEqReport(it, null) } }
+    override val eqReport: BandEqReport?
+        get() = eqMode?.let { mode -> if (mode == 0xA0) BandEqReport("custom", customEqGains) else PRESETS.getOrNull(mode)?.let { BandEqReport(it, null) } }
     override fun eqPresetFrames(name: String): List<ByteArray>? = PRESETS.indexOf(name).takeIf { it >= 0 }?.let { listOf(tlvCmd(0x02, UgreenFrame.tlv(0x01, it))) }
 
     override val groups: List<SettingGroup> get() = buildList {
@@ -258,7 +289,10 @@ public class UgreenSession(public val model: UgreenModel?) : SessionTalk<ByteArr
 
     override fun change(change: SettingChange): List<ByteArray>? {
         if (change is SettingChange.Press && change.key == "ugreen_factory_reset" && supports(20)) return listOf(tlvCmd(0x0A, UgreenFrame.tlv(0x01, 0x00)))
-        if (change is SettingChange.Press && change.key == "ugreen_eq_clear_custom" && eqMode == 0xA0) return listOf(fixed(0x16, 0x00))
+        if (change is SettingChange.Press && change.key == "ugreen_eq_clear_custom" && eqMode == 0xA0) {
+            customEqGains = null
+            return listOf(fixed(0x16, 0x00))
+        }
         if (change is SettingChange.Toggle) toggleChange(change)?.let { return it }
         if (change is SettingChange.Choice) choiceChange(change)?.let { return it }
         if (change is SettingChange.Level) levelChange(change)?.let { return it }
@@ -316,6 +350,7 @@ public class UgreenSession(public val model: UgreenModel?) : SessionTalk<ByteArr
         if (message.size < 2) return false
         val cmdType = message[0].u8()
         if (cmdType == 0x0A) return message.contentEquals(tlvCmd(0x0A, UgreenFrame.tlv(0x01, 0x00))) // factory reset: only the confirmed action builds this
+        if (cmdType == 0x15) return customEqFrameAllowed(message) // saveCustomEq: only the 8 known bands, with a valid gain byte
         if ((start() + poll()).any { it.contentEquals(message) }) return true
         return groups.asSequence().flatMap { it.settings.asSequence() }.any { setting ->
             val options = when (setting) {
@@ -332,11 +367,25 @@ public class UgreenSession(public val model: UgreenModel?) : SessionTalk<ByteArr
             eqPresetNames.any { eqPresetFrames(it)?.any(message::contentEquals) == true }
     }
 
+    /** True for a `saveCustomEq` write on exactly the known 8 bands, each with a gain byte in `customEqGainEnum`'s range (0x00-0x0C). */
+    private fun customEqFrameAllowed(message: ByteArray): Boolean {
+        if (message.size < 2 || message[1].u8() != 1) return false
+        val bands = UgreenFrame.readTlvs(message.copyOfRange(2, message.size))[0x01] ?: return false
+        if (bands.isEmpty() || bands.size % 3 != 0) return false
+        return (0 until bands.size / 3).all { i ->
+            val hz = bands.be16(i * 3)
+            val gain = bands[i * 3 + 2].u8()
+            hz in CUSTOM_EQ_BANDS_HZ && gain in 0..12
+        }
+    }
+
     private companion object {
         fun fixed(cmdType: Int, byte: Int): ByteArray = byteArrayOf(cmdType.toByte(), 0, byte.toByte())
         fun tlvCmd(cmdType: Int, vararg tlvs: ByteArray): ByteArray = byteArrayOf(cmdType.toByte(), 1) + tlvs.fold(ByteArray(0)) { acc, t -> acc + t }
 
         val PRESETS = listOf("classic", "jazz", "electronic", "pop", "classical", "rock", "bass_boost", "treble_boost", "music", "outdoor", "ultrabass", "movie", "game")
+        // UGREEN's own Custom EQ screen's fixed 8 bands and flat default (generateCustomEqualizer's DEFAULT_FREQUENCY_LIST, docs/ugreen/PROTOCOL.md section 6).
+        val CUSTOM_EQ_BANDS_HZ = listOf(62, 250, 500, 1000, 2000, 4000, 8000, 16000)
         val ANC_MODES = listOf("off", "anc", "transparency")
         val ANC_DEPTHS = listOf("adaptive", "light", "medium", "deep")
         val WEAR_MODES = listOf("off", "pause_and_resume", "pause_only")

@@ -405,10 +405,12 @@ internal object StatusNotification {
             else -> switchLabel(first)
         }
         // The second button is game mode by default, as it was: some models offer game mode only with LDAC off (ldac_excludes); turning it off stays possible.
-        val game = when (second) {
+        // Issue #513 (HONOR Earbuds 3 Pro, which has no game mode): the default only shows while the model actually offers the switch.
+        val gameModeKey = ToggleKeys.keyOf(Command.GAME_MODE)
+        val game = if (second == gameModeKey && connected && !switches.containsKey(gameModeKey)) null else when (second) {
             StatusSettings.NOISE -> noiseName
             StatusSettings.NONE -> null
-            else -> if (second == ToggleKeys.keyOf(Command.GAME_MODE)) state.switch(Command.GAME_MODE)?.takeIf { connected }?.let { if (it) getString(R.string.status_game_is_on) else getString(R.string.status_game_is_off) } else switchLabel(second)
+            else -> if (second == gameModeKey) state.switch(Command.GAME_MODE)?.takeIf { connected }?.let { if (it) getString(R.string.status_game_is_on) else getString(R.string.status_game_is_off) } else switchLabel(second)
         }
         val gameBlocked = second == ToggleKeys.keyOf(Command.GAME_MODE) && state.switch(Command.GAME_MODE) == false && connected && device != null && state.blockedByLdac(Command.GAME_MODE, modelOf(device, state))
         val nextNoise = action(context, StatusService.ACTION_NEXT_NOISE)

@@ -184,6 +184,7 @@ class EarbudsConnection(
         override fun assistantIsGoogle(): Boolean = this@EarbudsConnection.assistantIsGoogle()
         override fun localTime(): LocalTime? = transport.localTime()
         override val platform: PlatformInfo get() = this@EarbudsConnection.platform
+        override val transport: Transport get() = this@EarbudsConnection.transport
     }
 
     /** What opening a channel may use of this connection. */

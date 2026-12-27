@@ -1,5 +1,5 @@
 {
-  "_about": "Edifier's own EC/ED frames, from EC v8.5.8 (com.edifier.edifierconnect, Jiagu-packed but fully readable with jadx; no research pull request, the owner supplied the APK). A fixed classic-Bluetooth SPP service (edf00000-edfe-dfed-fedf-edfedfedfedf, SPPManager.kt's sppUUID, confirmed identical across every one of the app's 359 catalogue entries) carries every model; a separate per-model BLE GATT path also exists (ProductServiceUuid etc. in the app's decrypted assets/products_release.json) and is not yet used: open, not needs-report (data/completeness.json edifier-ble-gatt), since the UUIDs are already known from the app's own catalogue. Every frame starts 0xAA (app to earbuds) or 0xBB/0xCC (earbuds to app); byte 1 is the app code (0xEC or 0xED, CommandAppCode.java), byte 2 the command index (CommandIndex.java, EC 0-255, ED offset 256 on top), bytes 3-4 the big-endian payload length, then the payload (XOR 0xA5 when the model's EncryptionCode is Encryption10, CommandManager.encryptPayload/decryptPayload: not real encryption, only obfuscation), then a 1-byte checksum (CommandBean.kt, CommandManager.addCRC: the sum of every preceding byte). 21 of the app's 231 published earbud/headphone/neckband models (of the app's 359 catalogue entries, 231 are current published earbud, headphone or neckband models; the rest are speakers, held per the speakers exception, one charging-case accessory, or entries the app no longer publishes) use an older bleVersion 1 frame instead (1-byte length, command index, payload, 2-byte big-endian checksum with a base PairFree has not read, AudiophileProtocolBridge.V1_CRC_BASE): not built (data/completeness.json edifier-v1-frame). The model catalogue (assets/products_release.json, AES-256-CBC with the app's own bundled key, decrypted outside the repo per CLAUDE.md's rule for an app's bundled encrypted data; the key and the decrypted file are not in this repo) gives every model's name, kind, SPP and BLE UUIDs, protocol version and encryption method; it has no per-model feature list, so every row here only shows once the earbuds answer. The core set below (read from CommandManager.java's command builders, CommandParserHelper.java's and DeviceStateStore.java's reply parsers) covers battery (CommandParserHelper.parseTWSBattery for true wireless pairs over device_state_query 242: byte 0 is a peer code, 1/2/3 one earbud or both connected, 8/9 one earbud doubled, 4 a single non-TWS device, 5 a speaker; bytes 1-2 are the left and right percentages, 3 the case, 4 the charging flags; CommandParserHelper.parseBattery for a single-speaker headphone or neckband over battery_query 208: byte 0 is the percentage), the Bluetooth name (bluetooth_name_query/set, BleNameRectifyUtil.parseName: UTF-8 text) and address (bluetooth_address_query), and a set of simple toggles whose read answers in the same one-byte shape as their own write (voice_control, ldac, lhdc, wind_noise_reduction, hearing_protection, in_ear_detection_state, multipoint_connection_state, no_audio_source_auto_power_off, smart_light), the auto-power-off timer (auto_power_off, a big-endian minute count) and its cancel, and the three commands the hard rules gate (factory reset, power off, disconnect). Noise control, the equalizer and touch control exist (anc_query/anc_set 204/193; eq_query/eq_set 213/196 plus a separate custom_eq family 67-71; tap_query/tap_set 240/241 and an older tap_sensitivity_query/set 253/254) but PairFree has not read how their replies map onto the per-model mode names CommandParserHelper.getANCBean and the app's many per-model ANC/EQ/touch fragments (for example FragmentAncGx07) build from a capability code in the device_state_query reply's first byte (D8Bean.kt's B0Bean) and the model's own bundled layout: not built (data/completeness.json edifier-anc-modes, edifier-eq, edifier-touch-control). ",
+  "_about": "Edifier's own EC/ED frames, from EC v8.5.8 (com.edifier.edifierconnect, Jiagu-packed but fully readable with jadx; no research pull request, the owner supplied the APK). A classic-Bluetooth SPP service (edf00000-edfe-dfed-fedf-edfedfedfedf, SPPManager.kt's sppUUID) carries most models, but not all: the app's own decrypted catalogue (assets/products_release.json) gives 35 of the 231 published models an empty sppUuid and only a per-model BLE GATT service (serviceUuid/readUuid/writeUuid), and 3 more (the Type-C-only H180 Plus, H230P Type-C and H1000 光年) no Bluetooth UUID of any kind; PairFree's classic-only session cannot reach these 38 at all. Their `transport` below is corrected to say so; building the BLE path (data/completeness.json edifier-ble-gatt, open, not not-applicable) means an Android BLE GATT central session using the same model's serviceUuid/readUuid/writeUuid with the v2 frame logic already written, since protocolVersion in the catalogue does not correlate with transport. Every frame starts 0xAA (app to earbuds) or 0xBB/0xCC (earbuds to app); byte 1 is the app code (0xEC or 0xED, CommandAppCode.java), byte 2 the command index (CommandIndex.java, EC 0-255, ED offset 256 on top), bytes 3-4 the big-endian payload length, then the payload (XOR 0xA5 when the model's EncryptionCode is Encryption10, CommandManager.encryptPayload/decryptPayload: not real encryption, only obfuscation), then a 1-byte checksum (CommandBean.kt, CommandManager.addCRC: the sum of every preceding byte). 21 of the app's 231 published earbud/headphone/neckband models (of the app's 359 catalogue entries, 231 are current published earbud, headphone or neckband models; the rest are speakers, held per the speakers exception, one charging-case accessory, or entries the app no longer publishes) use an older bleVersion 1 frame instead ([0xAA, length=payload.size+1, cmdIndex, ...payload, crcHi, crcLo], no app-code byte and never encrypted even for an otherwise-encrypted model (CommandBean.java's sending constructor, bleVersion<=1 branch); the checksum is (8217 + sum of every byte before it) as a 16-bit big-endian pair, 8217 resolved from AudiophileProtocolBridge.smali's `V1_CRC_BASE:I = 0x2019` field, cross-confirmed by CommandManager.java's `BleV1CRCCode = AudiophileProtocolBridge.V1_CRC_BASE` and addCRC's lines 1542-1558): built, EdifierSession's isV1 constructor flag (data/completeness.json edifier-v1-frame). The model catalogue (assets/products_release.json, AES-256-CBC with the app's own bundled key, decrypted outside the repo per CLAUDE.md's rule for an app's bundled encrypted data; the key and the decrypted file are not in this repo) gives every model's name, kind, SPP and BLE UUIDs, protocol version and encryption method; it has no per-model feature list, so every row here only shows once the earbuds answer. The core set below (read from CommandManager.java's command builders, CommandParserHelper.java's and DeviceStateStore.java's reply parsers) covers battery (CommandParserHelper.parseTWSBattery for true wireless pairs over device_state_query 242: byte 0 is a peer code, 1/2/3 one earbud or both connected, 8/9 one earbud doubled, 4 a single non-TWS device, 5 a speaker; bytes 1-2 are the left and right percentages, 3 the case, 4 the charging flags; CommandParserHelper.parseBattery for a single-speaker headphone or neckband over battery_query 208: byte 0 is the percentage), the Bluetooth name (bluetooth_name_query/set, BleNameRectifyUtil.parseName: UTF-8 text) and address (bluetooth_address_query), and a set of simple toggles whose read answers in the same one-byte shape as their own write (voice_control, ldac, lhdc, wind_noise_reduction, hearing_protection, in_ear_detection_state, multipoint_connection_state, no_audio_source_auto_power_off, smart_light), the auto-power-off timer (auto_power_off, a big-endian minute count) and its cancel, and the three commands the hard rules gate (factory reset, power off, disconnect). Noise control and the equalizer's named presets are now built (anc 204/193, eq 213/196): both are per-model menus in the app's own typed API, not the per-model UI fragments this doc once pointed at (ProtocolConfigurations.getANC/getEQ in lib_edifier_device, keyed by groupIndex bytes already read out of device_function_query's reply, EdifierModeTables.ANC_MODES/EQ_MODES); the equalizer's separate per-band calibration bytes and custom_eq family (67-71) are not sent. Also built: power-on volume memory (27/28, correcting an earlier finding that jadx's decompile of its builder was unreadable: the raw smali shows the real logic is a plain [groupIndex, isSame] pair), FM radio tuning and search (fm_state 160/161, correcting an earlier finding that the search direction list was model-dependent: ProtocolConfigurations.getFmSearchDirection() is a fixed 3-entry constant, not a per-model table), heart rate detection and reading plus its warning threshold (245/246, 60/61), blood oxygen detection and reading (225/226), step count (244), the older legacy LED switch (247/248, distinct from smart_light_state), a set of AI-intercom recording actions (ai_intercom 26) and the equal-loudness switch (24/25, ED app code). Touch control (tap_query/tap_set 240/241 and an older tap_sensitivity_query/set 253/254) is still not built: its per-model menu numbers live in the app's many per-model UI fragments (for example FragmentAncGx07), not a central table this reading opened (data/completeness.json edifier-touch-control). ",
   "wire": {
     "spp_uuid": "edf00000-edfe-dfed-fedf-edfedfedfedf",
     "header_send": 170,
@@ -123,6 +123,178 @@
       "what": "the status light",
       "command": 132,
       "set": 133,
+      "feature": 0,
+      "source": "vendor_app"
+    },
+    {
+      "id": "microphone_switch",
+      "what": "the microphone switch (CommandIndex.MicrophoneSwitchQuery/Set, EC app code; distinct from product_connect's queryMic/setMicData, a DJ/karaoke multi-field command at ED 237)",
+      "command": 179,
+      "set": 180,
+      "feature": 0,
+      "source": "vendor_app"
+    },
+    {
+      "id": "mic_sensitivity",
+      "what": "mic sensitivity, Normal (0) or Enhanced (1) (CommandIndex.MicSensitivityQuery/Set, ED app code: commandOffset2 = CommandAppCode.ED_CODE.commandOffset = 256, so the wire index is 4/5 under appCode 0xED, not EC's voice_control 3/4; write payload [0, state], read payload's byte 1 is the state, CommandParseManager.java line 2538)",
+      "command": 4,
+      "set": 5,
+      "feature": 0,
+      "source": "vendor_app"
+    },
+    {
+      "id": "bass_volume",
+      "what": "bass volume, -6..6 dB (CommandIndex.BassVolumeQuery/Set; write one byte gainDb+6, range-checked -6<=gainDb<7 in BassVolumeSetRequest's builder; read two bytes, byte 0 a group index, byte 1 gainDb+6)",
+      "command": 190,
+      "set": 191,
+      "feature": 0,
+      "source": "vendor_app"
+    },
+    {
+      "id": "device_function_query",
+      "what": "the device capability report (CommandIndex.DeviceFunctionQuery, logged by the app as \"收到设备能力回包 command=0xD8\"; PairFree reads byte 0 bits 0-3 (DeviceFunctionQueryResponse.ncGroupIndex, this model's noise-control menu, ANC_MODES), byte 9 (timerShutdownGroupIndex, the auto power-off minute menu, CommandParserHelper.getTimedShutdownOptions), byte 13 (eqGroupIndex, the equalizer preset menu, EQ_MODES) and byte 16 (tap, `this.tap = payload[16] & 255`, this model's touch-control groupIndex, ProtocolConfigurations.getControl, TOUCH_CONTROL); the other ~27 capability bytes (D8Bean.java) are not read)",
+      "command": 216,
+      "feature": 0,
+      "source": "vendor_app"
+    },
+    {
+      "id": "meeting_recording_control",
+      "what": "start or stop meeting recording (CommandIndex.MeetingRecordingControl; write-only, one byte, no query exists in the app's own typed API)",
+      "command": 117,
+      "feature": 0,
+      "source": "vendor_app"
+    },
+    {
+      "id": "anc",
+      "what": "noise control (CommandIndex.AncQuery/AncSet; write [groupIndex, index, db?], read the same shape echoed back; groupIndex is DeviceFunctionQueryResponse.ncGroupIndex, device_function_query's byte 0 bits 0-3; index is this model's own per-groupIndex menu, ProtocolConfigurations.getANC(groupIndex), EdifierModeTables.ANC_MODES; the optional db byte, a per-mode continuous gain on some models, is not sent)",
+      "command": 204,
+      "set": 193,
+      "feature": 0,
+      "source": "vendor_app"
+    },
+    {
+      "id": "eq",
+      "what": "the equalizer's named presets (CommandIndex.EqQuery/EqSet; write [presetIndex], read the same byte, with groupIndex taken from the cached device_function_query reply's byte 13 (DeviceFunctionQueryResponse.eqGroupIndex) rather than the eq_query payload itself; presetIndex is this model's own per-groupIndex menu, ProtocolConfigurations.getEQ(groupIndex), EdifierModeTables.EQ_MODES; the separate per-band calibration bytes (EqCalibrationNormal/MR5/Game, payload byte 1 onward when present) are not sent)",
+      "command": 213,
+      "set": 196,
+      "feature": 0,
+      "source": "vendor_app"
+    },
+    {
+      "id": "power_on_volume_memory",
+      "what": "whether the earbuds power on at a remembered volume or a fixed range (CommandIndex.PowerOnVolumeMemoryQuery/Set; write [groupIndex, isSame?1:0], read the same two bytes; groupIndex comes from the device's own reply, not a cached report; the two fixed-range modes (PowerOnVolumeRange(6,24) at groupIndex 0's flag 0, PowerOnVolumeRangeByPercent(20,80) at groupIndex 1's flag 0) carry no further numeric value on the wire, confirmed from CommandPayloadManager.smali's getPowerOnVolumeMemory since jadx's decompile of this one method loses the logic in an uninitialised local)",
+      "command": 27,
+      "set": 28,
+      "feature": 0,
+      "source": "vendor_app"
+    },
+    {
+      "id": "fm_state",
+      "what": "FM radio: the current frequency, and tuning it or searching (CommandIndex.FmStateQuery/FmControl; write [0, mhzWhole, mhzTenth] to tune directly (getFmFrequency: range-checked 64.0-108.0 MHz) or [directionIndex, 0, 0, 0] to search, where directionIndex is a fixed 3-entry list (ProtocolConfigurations.getFmSearchDirection(): 1 Up, 2 Down, 3 FullBand) with no groupIndex or model parameter, not a per-model table; read replies the same way, payload[0]==0 for a tuned frequency (bytes 1-2) or payload[0] 1-3 for a search result (state byte 1, frequency bytes 2-3); the favourites list (fm_favorites_query/_set, 163/164) is not sent)",
+      "command": 160,
+      "set": 161,
+      "feature": 0,
+      "source": "vendor_app"
+    },
+    {
+      "id": "heart_rate_detection",
+      "what": "the heart-rate sensor's on/off switch and its live reading, both on the same reply (CommandIndex.HeartRateDetectionSet/HeartRateQuery; write one byte, the switch; CommandParseManager.parseHeartRate reads byte 0 as a stereo(0)/mono(1) flag and byte 1 as the switch; mono (length 8) carries one HeartRateEarData(state, heartRate, interval, pressure) at bytes 2-6, earType at byte 7; stereo (length 12) carries two, the second at bytes 7-11)",
+      "command": 246,
+      "set": 245,
+      "feature": 0,
+      "source": "vendor_app"
+    },
+    {
+      "id": "heart_rate_warning",
+      "what": "an alert when the heart rate crosses a threshold (CommandIndex.HeartRateWarningQuery/Set; write [0, enabled?1:0, thresholdBpm]; read the same three bytes when payload[0]==0; thresholdBpm's range, 60-250, is HeartRateWarningThresholdOption's own default thresholdMin/thresholdMax, not invented)",
+      "command": 60,
+      "set": 61,
+      "feature": 0,
+      "source": "vendor_app"
+    },
+    {
+      "id": "blood_oxygen_detection",
+      "what": "the blood-oxygen sensor's on/off switch and its live reading, both on the same reply (CommandIndex.BloodOxygenDetectionSet/BloodOxygenQuery; write one byte, the switch; CommandParseManager.parseBloodOxygen reads byte 0 as a stereo(0)/mono(1) flag and byte 1 as the switch; mono (length 8) carries one BloodOxygenEarData(state, oxygenPercent, heartRate, respiratoryRate) at bytes 2-5, earType at byte 6; stereo (length 10) carries two, the second at bytes 6-9)",
+      "command": 226,
+      "set": 225,
+      "feature": 0,
+      "source": "vendor_app"
+    },
+    {
+      "id": "step_count",
+      "what": "the live step count (CommandIndex.StepCountQuery, CommandParseManager.parseSportStepData: byte 0 is SportState, 0-3 meaning a single combined option (currentSteps 4 bytes at 1-4, the lifetime count 4 bytes at 5-8), else a per-ear option (left current steps at 1-4, left lifetime count at 5-8, right current steps at 9-12, right lifetime count at 13-16)); read-only",
+      "command": 244,
+      "feature": 0,
+      "source": "vendor_app"
+    },
+    {
+      "id": "legacy_led",
+      "what": "the older status-LED switch (CommandIndex.LegacyLedQuery/Set; a plain one-byte toggle, a separate switch from smart_light_state on the models that have it)",
+      "command": 247,
+      "set": 248,
+      "feature": 0,
+      "source": "vendor_app"
+    },
+    {
+      "id": "ai_intercom",
+      "what": "starting or stopping the AI intercom's recording actions (CommandIndex.AiIntercom; write-only, one byte, AiIntercomControlEnum's control code: ManWenManDaStart(1)/Stop(2) for its casual voice-recording mode, ManQiXingStart(3)/Stop(4) for its cycling-companion mode, MeetingRecordStart(6)/Stop(7) (a different wire path from the already-built meeting_recording_control, 117, for a different chip or mode), CallRecordStart(8)/Stop(9); no query exists in the app's own typed API)",
+      "command": 26,
+      "feature": 0,
+      "source": "vendor_app"
+    },
+    {
+      "id": "equal_loudness",
+      "what": "the equal-loudness switch (CommandIndex.EqualLoudnessQuery/Set, ED app code: commandOffset2 = CommandAppCode.ED_CODE.commandOffset = 256, so the wire index under appCode 0xED is 24/25, distinct from EC's own numbering; write and read both [0, enabled?1:0], CommandParseManager's equal_loudness_query/_set branch confirms the read shape matches the write)",
+      "command": 24,
+      "set": 25,
+      "feature": 0,
+      "source": "vendor_app"
+    },
+    {
+      "id": "ambient_light",
+      "what": "the ambient (RGB) light switch and effect choice (ProtocolConfigurations.getAmbientLight(groupIndex), lines 759-1226 read in full: only groupIndex 1/19/30/32/36 are non-empty, 34 named AmbientLightEnum effects in all; CommandPayloadManager.getAmbientLight writes [groupIndex, lightIndex, r_or_optionIndex, g, b_or_switchFlag, brightness, speed] and CommandParseManager's ambient_light_query/_reset branch reads groupIndex back from the device's own reply, the same pattern as power_on_volume_memory; PairFree sends the AtmosphereLightSwitch entry for the switch and an effect choice for AmbientLightEnum, using a fixed midpoint brightness/speed and the Cold color option (or 0,0,0 for a free-RGB effect) since the app's own fine brightness/speed/colour sliders are not sent this pass, EdifierModeTables.AMBIENT_LIGHT)",
+      "command": 106,
+      "set": 107,
+      "feature": 0,
+      "source": "vendor_app"
+    },
+    {
+      "id": "ambient_light_timer",
+      "what": "the ambient light's auto-off timer (ProtocolConfigurations.getAmbientLightTimers(), a fixed 9-entry list across two groups (Off/30/60/90/Custom and Off/5/10/Custom), not groupIndex-parameterized by model; CommandPayloadManager.getAmbientLightTimerSet writes [groupIndex, timeIndex] for a matched preset or a big-endian minutes pair otherwise)",
+      "command": 105,
+      "set": 112,
+      "feature": 0,
+      "source": "vendor_app"
+    },
+    {
+      "id": "ai_agent",
+      "what": "the AI agent (CommandPayloadManager.getAiAgentSet, ED app code like equal_loudness: commandOffset2 = 256, so the wire index under appCode 0xED is 13/14; two sub-modes share this command discriminated by a leading mode byte — mode 1, AiAgentVoiceInteractionOption, needs three further per-model tables (wakeup word, talk mode, wakeup respond) not read this pass and is not sent; mode 2, AiAgentRoleOption, writes [2, microphoneEnabled?1:0, roleIndex] against ProtocolConfigurations.getAiAgentRole(2)'s fixed 11-entry list (EdifierModeTables.AI_AGENT_ROLES) and is what PairFree sends; CommandParseManager's ai_agent_query branch reads the device's own reply byte 0 to tell which mode a given model speaks)",
+      "command": 13,
+      "set": 14,
+      "feature": 0,
+      "source": "vendor_app"
+    },
+    {
+      "id": "hot_news_settings",
+      "what": "hot news playback (CommandPayloadManager.getHotNewsSettings, ED app code, wire index 8/9: write and read both [0, enabled?1:0, modeIndex, pushTimeMinutesHi, pushTimeMinutesLo]; ProtocolConfigurations.getHotNewsMode()'s fixed 4-entry list, EdifierModeTables.HOT_NEWS_MODES)",
+      "command": 8,
+      "set": 9,
+      "feature": 0,
+      "source": "vendor_app"
+    },
+    {
+      "id": "bass_output",
+      "what": "bass output shaping (CommandPayloadManager.getBassOutput/CommandParseManager.parseBassOutput, ED app code, wire index 19/20: the real discriminator is the payload's own byte 0, 0 Ratio [0, ratioIndex] against ProtocolConfigurations.getBassOutputRatio()'s fixed OneToOne/OneToTwo/OneToThree, 1 HighPass [1, ratioIndex, freqHz, slopeValue], 2 LowCutoff [2, levelValue, enabledByte, freqHz, slopeValue] against getBassOutputFilter(2)'s High/Medium/Low — a different numbering space from getBassOutputFilter's own groupIndex parameter (1/2), confirmed authoritative by the parser; PairFree sends the Ratio variant only this pass (EdifierModeTables.BASS_OUTPUT_RATIOS/LEVELS/SLOPES; High-pass/low-cutoff frequency and slope stay unbuilt, needing the model's own 80-120 Hz range and groupIndex 1/2 filter-list source confirmed but not yet wired into a Setting)",
+      "command": 19,
+      "set": 20,
+      "feature": 0,
+      "source": "vendor_app"
+    },
+    {
+      "id": "tap_control",
+      "what": "touch/gesture control (CommandIndex.getTapQuery/getTapSet, EC commandOffset+240/241; CommandPayloadManager.getControlQuery writes [gestureValue] and getControlSet writes [gestureValue, functionIndex, functionChildIndex?], CommandParseManager's shared tap_query/tap_set branch (lines 2056-2062) reads both the query's and the set's ack the same way: [gestureValue, functionIndex, functionChildIndex?]; gestureValue is ControlOptionEnum's own wire value (TOUCH_GESTURE_VALUES), functionIndex the action's own literal index in ProtocolConfigurations.getControl(groupIndex)'s per-model list (groupIndex from device_function_query's byte 16, EdifierModeTables.TOUCH_CONTROL); PairFree queries and sets one gesture at a time, for every gesture TOUCH_CONTROL lists for the model's groupIndex, and sends only actions with no functionChildIndex (84 of 92 groupIndexes read mechanically off getControl's body; 8 that branch further per model or cross-reference the ANC/Scene list dynamically for a NoiseReductionMode/SceneMode action's own sub-choices are open, edifier-touch-control)",
+      "command": 240,
+      "set": 241,
       "feature": 0,
       "source": "vendor_app"
     },
@@ -271,18 +443,28 @@
       "bluetooth_names": [
         "W820NB"
       ],
-      "transport": "Classic RFCOMM",
+      "transport": "BLE GATT",
       "chip": "",
-      "kind": "headphones"
+      "kind": "headphones",
+      "ble": {
+        "service": "48093801-1a48-11e9-ab14-d663bd873d93",
+        "notify": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "write": "48090002-1a48-11e9-ab14-d663bd873d93"
+      }
     },
     {
       "name": "W200BT Plus",
       "bluetooth_names": [
         "W200BT Plus"
       ],
-      "transport": "Classic RFCOMM",
+      "transport": "BLE GATT",
       "chip": "",
-      "kind": "neckband"
+      "kind": "neckband",
+      "ble": {
+        "service": "48092801-1a48-11e9-ab14-d663bd873d93",
+        "notify": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "write": "48090002-1a48-11e9-ab14-d663bd873d93"
+      }
     },
     {
       "name": "Lambo Pro",
@@ -307,18 +489,28 @@
       "bluetooth_names": [
         "Lolli Pods Pro"
       ],
-      "transport": "Classic RFCOMM",
+      "transport": "BLE GATT",
       "chip": "",
-      "kind": "earbuds"
+      "kind": "earbuds",
+      "ble": {
+        "service": "48092401-1a48-11e9-ab14-d663bd873d93",
+        "notify": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "write": "48090002-1a48-11e9-ab14-d663bd873d93"
+      }
     },
     {
       "name": "W800BT Plus",
       "bluetooth_names": [
         "W800BT Plus"
       ],
-      "transport": "Classic RFCOMM",
+      "transport": "BLE GATT",
       "chip": "",
-      "kind": "headphones"
+      "kind": "headphones",
+      "ble": {
+        "service": "48091601-1a48-11e9-ab14-d663bd873d93",
+        "notify": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "write": "48090002-1a48-11e9-ab14-d663bd873d93"
+      }
     },
     {
       "name": "FitPods",
@@ -334,9 +526,14 @@
       "bluetooth_names": [
         "TWS NB"
       ],
-      "transport": "Classic RFCOMM",
+      "transport": "BLE GATT",
       "chip": "",
-      "kind": "earbuds"
+      "kind": "earbuds",
+      "ble": {
+        "service": "48090901-1a48-11e9-ab14-d663bd873d93",
+        "notify": "48090902-1a48-11e9-ab14-d663bd873d93",
+        "write": "48090903-1a48-11e9-ab14-d663bd873d93"
+      }
     },
     {
       "name": "TWS NB3",
@@ -397,9 +594,14 @@
       "bluetooth_names": [
         "TWS NB2 Pro"
       ],
-      "transport": "Classic RFCOMM",
+      "transport": "BLE GATT",
       "chip": "",
-      "kind": "earbuds"
+      "kind": "earbuds",
+      "ble": {
+        "service": "48092601-1a48-11e9-ab14-d663bd873d93",
+        "notify": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "write": "48090002-1a48-11e9-ab14-d663bd873d93"
+      }
     },
     {
       "name": "W280NB",
@@ -415,9 +617,14 @@
       "bluetooth_names": [
         "W800X"
       ],
-      "transport": "Classic RFCOMM",
+      "transport": "BLE GATT",
       "chip": "",
-      "kind": "headphones"
+      "kind": "headphones",
+      "ble": {
+        "service": "48090e01-1a48-11e9-ab14-d663bd873d93",
+        "notify": "48090e02-1a48-11e9-ab14-d663bd873d93",
+        "write": "48090e03-1a48-11e9-ab14-d663bd873d93"
+      }
     },
     {
       "name": "GX07",
@@ -433,18 +640,28 @@
       "bluetooth_names": [
         "NB2 Genie"
       ],
-      "transport": "Classic RFCOMM",
+      "transport": "BLE GATT",
       "chip": "",
-      "kind": "earbuds"
+      "kind": "earbuds",
+      "ble": {
+        "service": "48095601-1a48-11e9-ab14-d663bd873d93",
+        "notify": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "write": "48090002-1a48-11e9-ab14-d663bd873d93"
+      }
     },
     {
       "name": "TWS NB2",
       "bluetooth_names": [
         "TWS NB2"
       ],
-      "transport": "Classic RFCOMM",
+      "transport": "BLE GATT",
       "chip": "",
-      "kind": "earbuds"
+      "kind": "earbuds",
+      "ble": {
+        "service": "48092101-1a48-11e9-ab14-d663bd873d93",
+        "notify": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "write": "48090002-1a48-11e9-ab14-d663bd873d93"
+      }
     },
     {
       "name": "DreamPods Pro",
@@ -460,27 +677,42 @@
       "bluetooth_names": [
         "TWS300 NB"
       ],
-      "transport": "Classic RFCOMM",
+      "transport": "BLE GATT",
       "chip": "",
-      "kind": "earbuds"
+      "kind": "earbuds",
+      "ble": {
+        "service": "48094301-1a48-11e9-ab14-d663bd873d93",
+        "notify": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "write": "48090002-1a48-11e9-ab14-d663bd873d93"
+      }
     },
     {
       "name": "FunBuds 小黄人",
       "bluetooth_names": [
         "FunBuds 小黄人"
       ],
-      "transport": "Classic RFCOMM",
+      "transport": "BLE GATT",
       "chip": "",
-      "kind": "earbuds"
+      "kind": "earbuds",
+      "ble": {
+        "service": "48095001-1a48-11e9-ab14-d663bd873d93",
+        "notify": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "write": "48090002-1a48-11e9-ab14-d663bd873d93"
+      }
     },
     {
       "name": "BH10",
       "bluetooth_names": [
         "BH10"
       ],
-      "transport": "Classic RFCOMM",
+      "transport": "BLE GATT",
       "chip": "",
-      "kind": "neckband"
+      "kind": "neckband",
+      "ble": {
+        "service": "48095201-1a48-11e9-ab14-d663bd873d93",
+        "notify": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "write": "48090002-1a48-11e9-ab14-d663bd873d93"
+      }
     },
     {
       "name": "TWS330 NB",
@@ -496,180 +728,280 @@
       "bluetooth_names": [
         "W200BT SE"
       ],
-      "transport": "Classic RFCOMM",
+      "transport": "BLE GATT",
       "chip": "",
-      "kind": "neckband"
+      "kind": "neckband",
+      "ble": {
+        "service": "48090f01-1a48-11e9-ab14-d663bd873d93",
+        "notify": "48090f02-1a48-11e9-ab14-d663bd873d93",
+        "write": "48090f03-1a48-11e9-ab14-d663bd873d93"
+      }
     },
     {
       "name": "Uni-Buds",
       "bluetooth_names": [
         "Uni-Buds"
       ],
-      "transport": "Classic RFCOMM",
+      "transport": "BLE GATT",
       "chip": "",
-      "kind": "earbuds"
+      "kind": "earbuds",
+      "ble": {
+        "service": "48093601-1a48-11e9-ab14-d663bd873d93",
+        "notify": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "write": "48090002-1a48-11e9-ab14-d663bd873d93"
+      }
     },
     {
       "name": "TWS NBQ",
       "bluetooth_names": [
         "TWS NBQ"
       ],
-      "transport": "Classic RFCOMM",
+      "transport": "BLE GATT",
       "chip": "",
-      "kind": "earbuds"
+      "kind": "earbuds",
+      "ble": {
+        "service": "48093701-1a48-11e9-ab14-d663bd873d93",
+        "notify": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "write": "48090002-1a48-11e9-ab14-d663bd873d93"
+      }
     },
     {
       "name": "FunBuds",
       "bluetooth_names": [
         "FunBuds"
       ],
-      "transport": "Classic RFCOMM",
+      "transport": "BLE GATT",
       "chip": "",
-      "kind": "earbuds"
+      "kind": "earbuds",
+      "ble": {
+        "service": "48092501-1a48-11e9-ab14-d663bd873d93",
+        "notify": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "write": "48090002-1a48-11e9-ab14-d663bd873d93"
+      }
     },
     {
       "name": "Z3",
       "bluetooth_names": [
         "Z3"
       ],
-      "transport": "Classic RFCOMM",
+      "transport": "BLE GATT",
       "chip": "",
-      "kind": "earbuds"
+      "kind": "earbuds",
+      "ble": {
+        "service": "48093101-1a48-11e9-ab14-d663bd873d93",
+        "notify": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "write": "48090002-1a48-11e9-ab14-d663bd873d93"
+      }
     },
     {
       "name": "W300BT Plus",
       "bluetooth_names": [
         "W300BT Plus"
       ],
-      "transport": "Classic RFCOMM",
+      "transport": "BLE GATT",
       "chip": "",
-      "kind": "neckband"
+      "kind": "neckband",
+      "ble": {
+        "service": "48092901-1a48-11e9-ab14-d663bd873d93",
+        "notify": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "write": "48090002-1a48-11e9-ab14-d663bd873d93"
+      }
     },
     {
       "name": "DreamPods",
       "bluetooth_names": [
         "DreamPods"
       ],
-      "transport": "Classic RFCOMM",
+      "transport": "BLE GATT",
       "chip": "",
-      "kind": "earbuds"
+      "kind": "earbuds",
+      "ble": {
+        "service": "48091801-1a48-11e9-ab14-d663bd873d93",
+        "notify": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "write": "48090002-1a48-11e9-ab14-d663bd873d93"
+      }
     },
     {
       "name": "EdiCall TWS600",
       "bluetooth_names": [
         "EdiCall TWS600"
       ],
-      "transport": "Classic RFCOMM",
+      "transport": "BLE GATT",
       "chip": "",
-      "kind": "earbuds"
+      "kind": "earbuds",
+      "ble": {
+        "service": "48094001-1a48-11e9-ab14-d663bd873d93",
+        "notify": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "write": "48090002-1a48-11e9-ab14-d663bd873d93"
+      }
     },
     {
       "name": "W380NB",
       "bluetooth_names": [
         "W380NB"
       ],
-      "transport": "Classic RFCOMM",
+      "transport": "BLE GATT",
       "chip": "",
-      "kind": "neckband"
+      "kind": "neckband",
+      "ble": {
+        "service": "48090201-1a48-11e9-ab14-d663bd873d93",
+        "notify": "48090202-1a48-11e9-ab14-d663bd873d93",
+        "write": "48090203-1a48-11e9-ab14-d663bd873d93"
+      }
     },
     {
       "name": "Ejoy5",
       "bluetooth_names": [
         "Ejoy5"
       ],
-      "transport": "Classic RFCOMM",
+      "transport": "BLE GATT",
       "chip": "",
-      "kind": "earbuds"
+      "kind": "earbuds",
+      "ble": {
+        "service": "48091401-1a48-11e9-ab14-d663bd873d93",
+        "notify": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "write": "48090002-1a48-11e9-ab14-d663bd873d93"
+      }
     },
     {
       "name": "W200BT",
       "bluetooth_names": [
         "W200BT"
       ],
-      "transport": "Classic RFCOMM",
+      "transport": "BLE GATT",
       "chip": "",
-      "kind": "neckband"
+      "kind": "neckband",
+      "ble": {
+        "service": "48091001-1a48-11e9-ab14-d663bd873d93",
+        "notify": "48091002-1a48-11e9-ab14-d663bd873d93",
+        "write": "48091003-1a48-11e9-ab14-d663bd873d93"
+      }
     },
     {
       "name": "W281BT",
       "bluetooth_names": [
         "W281BT"
       ],
-      "transport": "Classic RFCOMM",
+      "transport": "BLE GATT",
       "chip": "",
-      "kind": "neckband"
+      "kind": "neckband",
+      "ble": {
+        "service": "48090c01-1a48-11e9-ab14-d663bd873d93",
+        "notify": "48090c02-1a48-11e9-ab14-d663bd873d93",
+        "write": "48090c03-1a48-11e9-ab14-d663bd873d93"
+      }
     },
     {
       "name": "W281BT颈挂版",
       "bluetooth_names": [
         "W281BT颈挂版"
       ],
-      "transport": "Classic RFCOMM",
+      "transport": "BLE GATT",
       "chip": "",
-      "kind": "neckband"
+      "kind": "neckband",
+      "ble": {
+        "service": "48090d01-1a48-11e9-ab14-d663bd873d93",
+        "notify": "48090d02-1a48-11e9-ab14-d663bd873d93",
+        "write": "48090d03-1a48-11e9-ab14-d663bd873d93"
+      }
     },
     {
       "name": "W280X 19版",
       "bluetooth_names": [
         "W280X 19版"
       ],
-      "transport": "Classic RFCOMM",
+      "transport": "BLE GATT",
       "chip": "",
-      "kind": "neckband"
+      "kind": "neckband",
+      "ble": {
+        "service": "48090b01-1a48-11e9-ab14-d663bd873d93",
+        "notify": "48090b02-1a48-11e9-ab14-d663bd873d93",
+        "write": "48090b03-1a48-11e9-ab14-d663bd873d93"
+      }
     },
     {
       "name": "W300BT",
       "bluetooth_names": [
         "W300BT"
       ],
-      "transport": "Classic RFCOMM",
+      "transport": "BLE GATT",
       "chip": "",
-      "kind": "neckband"
+      "kind": "neckband",
+      "ble": {
+        "service": "48090a01-1a48-11e9-ab14-d663bd873d93",
+        "notify": "48090a02-1a48-11e9-ab14-d663bd873d93",
+        "write": "48090a03-1a48-11e9-ab14-d663bd873d93"
+      }
     },
     {
       "name": "W280BT 19版",
       "bluetooth_names": [
         "W280BT 19版"
       ],
-      "transport": "Classic RFCOMM",
+      "transport": "BLE GATT",
       "chip": "",
-      "kind": "neckband"
+      "kind": "neckband",
+      "ble": {
+        "service": "48090601-1a48-11e9-ab14-d663bd873d93",
+        "notify": "48090602-1a48-11e9-ab14-d663bd873d93",
+        "write": "48090603-1a48-11e9-ab14-d663bd873d93"
+      }
     },
     {
       "name": "W200BT经典版",
       "bluetooth_names": [
         "W200BT经典版"
       ],
-      "transport": "Classic RFCOMM",
+      "transport": "BLE GATT",
       "chip": "",
-      "kind": "neckband"
+      "kind": "neckband",
+      "ble": {
+        "service": "48090501-1a48-11e9-ab14-d663bd873d93",
+        "notify": "48090502-1a48-11e9-ab14-d663bd873d93",
+        "write": "48090503-1a48-11e9-ab14-d663bd873d93"
+      }
     },
     {
       "name": "W200BT颈挂版",
       "bluetooth_names": [
         "W200BT颈挂版"
       ],
-      "transport": "Classic RFCOMM",
+      "transport": "BLE GATT",
       "chip": "",
-      "kind": "neckband"
+      "kind": "neckband",
+      "ble": {
+        "service": "48090401-1a48-11e9-ab14-d663bd873d93",
+        "notify": "48090402-1a48-11e9-ab14-d663bd873d93",
+        "write": "48090403-1a48-11e9-ab14-d663bd873d93"
+      }
     },
     {
       "name": "W800BT 19版",
       "bluetooth_names": [
         "W800BT 19版"
       ],
-      "transport": "Classic RFCOMM",
+      "transport": "BLE GATT",
       "chip": "",
-      "kind": "headphones"
+      "kind": "headphones",
+      "ble": {
+        "service": "48090301-1a48-11e9-ab14-d663bd873d93",
+        "notify": "48090302-1a48-11e9-ab14-d663bd873d93",
+        "write": "48090303-1a48-11e9-ab14-d663bd873d93"
+      }
     },
     {
       "name": "W800BT",
       "bluetooth_names": [
         "W800BT"
       ],
-      "transport": "Classic RFCOMM",
+      "transport": "BLE GATT",
       "chip": "",
-      "kind": "headphones"
+      "kind": "headphones",
+      "ble": {
+        "service": "48091200-1a48-11e9-ab14-d663bd873d93",
+        "notify": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "write": "48090002-1a48-11e9-ab14-d663bd873d93"
+      }
     },
     {
       "name": "X3 Air",
@@ -712,9 +1044,14 @@
       "bluetooth_names": [
         "冇心 TO-U2"
       ],
-      "transport": "Classic RFCOMM",
+      "transport": "BLE GATT",
       "chip": "",
-      "kind": "earbuds"
+      "kind": "earbuds",
+      "ble": {
+        "service": "48092001-1a48-11e9-ab14-d663bd873d93",
+        "notify": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "write": "48090002-1a48-11e9-ab14-d663bd873d93"
+      }
     },
     {
       "name": "MiniBuds2",
@@ -730,7 +1067,7 @@
       "bluetooth_names": [
         "H180 Plus (Type C)"
       ],
-      "transport": "Classic RFCOMM",
+      "transport": "Unknown (no Bluetooth UUIDs in the app catalogue)",
       "chip": "",
       "kind": "headphones"
     },
@@ -1090,9 +1427,14 @@
       "bluetooth_names": [
         "W110T"
       ],
-      "transport": "Classic RFCOMM",
+      "transport": "BLE GATT",
       "chip": "",
-      "kind": "earbuds"
+      "kind": "earbuds",
+      "ble": {
+        "service": "4809be01-1a48-11e9-ab14-d663bd873d93",
+        "notify": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "write": "48090002-1a48-11e9-ab14-d663bd873d93"
+      }
     },
     {
       "name": "WH700NB",
@@ -1306,9 +1648,14 @@
       "bluetooth_names": [
         "K710W"
       ],
-      "transport": "Classic RFCOMM",
+      "transport": "BLE GATT",
       "chip": "",
-      "kind": "headphones"
+      "kind": "headphones",
+      "ble": {
+        "service": "48097d01-1a48-11e9-ab14-d663bd873d93",
+        "notify": "48090001-1a48-11e9-ab14-d663bd873d93",
+        "write": "48090002-1a48-11e9-ab14-d663bd873d93"
+      }
     },
     {
       "name": "W820NB臻品版",
@@ -1864,7 +2211,7 @@
       "bluetooth_names": [
         "H230P Type-C"
       ],
-      "transport": "Classic RFCOMM",
+      "transport": "Unknown (no Bluetooth UUIDs in the app catalogue)",
       "chip": "",
       "kind": "headphones"
     },
@@ -2179,7 +2526,7 @@
       "bluetooth_names": [
         "H1000 光年"
       ],
-      "transport": "Classic RFCOMM",
+      "transport": "Unknown (no Bluetooth UUIDs in the app catalogue)",
       "chip": "",
       "kind": "headphones"
     },

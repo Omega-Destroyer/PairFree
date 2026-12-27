@@ -39,58 +39,58 @@ products the app itself no longer publishes); other Edifier products are matched
 <tr><td>Magic Air</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
 <tr><td>NeoBuds Pro</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
 <tr><td>Minions的心情</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
-<tr><td>W820NB</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
-<tr><td>W200BT Plus</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
+<tr><td>W820NB</td><td>BLE GATT</td><td>Awaiting hardware test</td></tr>
+<tr><td>W200BT Plus</td><td>BLE GATT</td><td>Awaiting hardware test</td></tr>
 <tr><td>Lambo Pro</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
 <tr><td>Retro pro</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
-<tr><td>Lolli Pods Pro</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
-<tr><td>W800BT Plus</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
+<tr><td>Lolli Pods Pro</td><td>BLE GATT</td><td>Awaiting hardware test</td></tr>
+<tr><td>W800BT Plus</td><td>BLE GATT</td><td>Awaiting hardware test</td></tr>
 <tr><td>FitPods</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
-<tr><td>TWS NB</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
+<tr><td>TWS NB</td><td>BLE GATT</td><td>Awaiting hardware test</td></tr>
 <tr><td>TWS NB3</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
 <tr><td>FitPods DSP</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
 <tr><td>FitPods 冇心版</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
 <tr><td>DreamPods 2</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
 <tr><td>STAX SPIRIT S3</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
 <tr><td>D-Pods</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
-<tr><td>TWS NB2 Pro</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
+<tr><td>TWS NB2 Pro</td><td>BLE GATT</td><td>Awaiting hardware test</td></tr>
 <tr><td>W280NB</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
-<tr><td>W800X</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
+<tr><td>W800X</td><td>BLE GATT</td><td>Awaiting hardware test</td></tr>
 <tr><td>GX07</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
-<tr><td>NB2 Genie</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
-<tr><td>TWS NB2</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
+<tr><td>NB2 Genie</td><td>BLE GATT</td><td>Awaiting hardware test</td></tr>
+<tr><td>TWS NB2</td><td>BLE GATT</td><td>Awaiting hardware test</td></tr>
 <tr><td>DreamPods Pro</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
-<tr><td>TWS300 NB</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
-<tr><td>FunBuds 小黄人</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
-<tr><td>BH10</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
+<tr><td>TWS300 NB</td><td>BLE GATT</td><td>Awaiting hardware test</td></tr>
+<tr><td>FunBuds 小黄人</td><td>BLE GATT</td><td>Awaiting hardware test</td></tr>
+<tr><td>BH10</td><td>BLE GATT</td><td>Awaiting hardware test</td></tr>
 <tr><td>TWS330 NB</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
-<tr><td>W200BT SE</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
-<tr><td>Uni-Buds</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
-<tr><td>TWS NBQ</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
-<tr><td>FunBuds</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
-<tr><td>Z3</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
-<tr><td>W300BT Plus</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
-<tr><td>DreamPods</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
-<tr><td>EdiCall TWS600</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
-<tr><td>W380NB</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
-<tr><td>Ejoy5</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
-<tr><td>W200BT</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
-<tr><td>W281BT</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
-<tr><td>W281BT颈挂版</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
-<tr><td>W280X 19版</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
-<tr><td>W300BT</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
-<tr><td>W280BT 19版</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
-<tr><td>W200BT经典版</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
-<tr><td>W200BT颈挂版</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
-<tr><td>W800BT 19版</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
-<tr><td>W800BT</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
+<tr><td>W200BT SE</td><td>BLE GATT</td><td>Awaiting hardware test</td></tr>
+<tr><td>Uni-Buds</td><td>BLE GATT</td><td>Awaiting hardware test</td></tr>
+<tr><td>TWS NBQ</td><td>BLE GATT</td><td>Awaiting hardware test</td></tr>
+<tr><td>FunBuds</td><td>BLE GATT</td><td>Awaiting hardware test</td></tr>
+<tr><td>Z3</td><td>BLE GATT</td><td>Awaiting hardware test</td></tr>
+<tr><td>W300BT Plus</td><td>BLE GATT</td><td>Awaiting hardware test</td></tr>
+<tr><td>DreamPods</td><td>BLE GATT</td><td>Awaiting hardware test</td></tr>
+<tr><td>EdiCall TWS600</td><td>BLE GATT</td><td>Awaiting hardware test</td></tr>
+<tr><td>W380NB</td><td>BLE GATT</td><td>Awaiting hardware test</td></tr>
+<tr><td>Ejoy5</td><td>BLE GATT</td><td>Awaiting hardware test</td></tr>
+<tr><td>W200BT</td><td>BLE GATT</td><td>Awaiting hardware test</td></tr>
+<tr><td>W281BT</td><td>BLE GATT</td><td>Awaiting hardware test</td></tr>
+<tr><td>W281BT颈挂版</td><td>BLE GATT</td><td>Awaiting hardware test</td></tr>
+<tr><td>W280X 19版</td><td>BLE GATT</td><td>Awaiting hardware test</td></tr>
+<tr><td>W300BT</td><td>BLE GATT</td><td>Awaiting hardware test</td></tr>
+<tr><td>W280BT 19版</td><td>BLE GATT</td><td>Awaiting hardware test</td></tr>
+<tr><td>W200BT经典版</td><td>BLE GATT</td><td>Awaiting hardware test</td></tr>
+<tr><td>W200BT颈挂版</td><td>BLE GATT</td><td>Awaiting hardware test</td></tr>
+<tr><td>W800BT 19版</td><td>BLE GATT</td><td>Awaiting hardware test</td></tr>
+<tr><td>W800BT</td><td>BLE GATT</td><td>Awaiting hardware test</td></tr>
 <tr><td>X3 Air</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
 <tr><td>NeoBuds S</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
 <tr><td>X200BT</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
 <tr><td>LolliClip</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
-<tr><td>冇心 TO-U2</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
+<tr><td>冇心 TO-U2</td><td>BLE GATT</td><td>Awaiting hardware test</td></tr>
 <tr><td>MiniBuds2</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
-<tr><td>H180 Plus (Type C)</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
+<tr><td>H180 Plus (Type C)</td><td>Unknown (no Bluetooth UUIDs in the app catalogue)</td><td>Awaiting hardware test</td></tr>
 <tr><td>W240TN</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
 <tr><td>Free Pro</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
 <tr><td>WH500</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
@@ -130,7 +130,7 @@ products the app itself no longer publishes); other Edifier products are matched
 <tr><td>Zero 喵系列</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
 <tr><td>漫步者•花再 N2</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
 <tr><td>STAX SPIRIT S5</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
-<tr><td>W110T</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
+<tr><td>W110T</td><td>BLE GATT</td><td>Awaiting hardware test</td></tr>
 <tr><td>WH700NB</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
 <tr><td>TWS1 Air</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
 <tr><td>X5 Lite</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
@@ -154,7 +154,7 @@ products the app itself no longer publishes); other Edifier products are matched
 <tr><td>Comfo Fit Ⅱ</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
 <tr><td>EDIFIER &amp; SANY S2</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
 <tr><td>Zero Open</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
-<tr><td>K710W</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
+<tr><td>K710W</td><td>BLE GATT</td><td>Awaiting hardware test</td></tr>
 <tr><td>W820NB臻品版</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
 <tr><td>Evo Air</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
 <tr><td>Evo Open</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
@@ -216,7 +216,7 @@ products the app itself no longer publishes); other Edifier products are matched
 <tr><td>X2 Evo</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
 <tr><td>Halo Buds</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
 <tr><td>Lolli Pro SE</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
-<tr><td>H230P Type-C</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
+<tr><td>H230P Type-C</td><td>Unknown (no Bluetooth UUIDs in the app catalogue)</td><td>Awaiting hardware test</td></tr>
 <tr><td>X Clip</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
 <tr><td>FitClip Ultra</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
 <tr><td>Atom CC</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
@@ -251,7 +251,7 @@ products the app itself no longer publishes); other Edifier products are matched
 <tr><td>G4 MAX底座版</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
 <tr><td>Sona Clip</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
 <tr><td>W900NB</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
-<tr><td>H1000 光年</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
+<tr><td>H1000 光年</td><td>Unknown (no Bluetooth UUIDs in the app catalogue)</td><td>Awaiting hardware test</td></tr>
 <tr><td>WE-BASS</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
 <tr><td>GT3</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
 <tr><td>Lolli Spark</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>

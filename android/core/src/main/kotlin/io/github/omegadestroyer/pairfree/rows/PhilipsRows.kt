@@ -7,11 +7,14 @@ object PhilipsRows {
         titles = mapOf(
             "philips_auto_power_off" to "auto_shutdown",
             "philips_bone_mic" to "setting_philips_bone_mic",
+            "philips_charging_left" to "setting_philips_charging_left",
+            "philips_charging_right" to "setting_philips_charging_right",
             "philips_dynamic_bass" to "setting_dynamic_bass",
             "philips_ear_detection" to "setting_ear_detection",
             "philips_enhance_voice" to "setting_philips_enhance_voice",
             "philips_low_latency" to "setting_philips_low_latency",
             "philips_noise_control" to "noise_control",
+            "philips_psap_preset" to "setting_philips_psap_preset",
             "philips_side_tone" to "setting_sidetone",
             "philips_spatial_audio" to "setting_spatial_audio",
             "philips_voice_assistant" to "action_voice_assistant",
@@ -25,6 +28,9 @@ object PhilipsRows {
             "philips_sound" to "setting_group_sound",
         ),
         options = mapOf(
+            "philips_charging_state" to mapOf(
+                "charging" to listOf("setting_philips_charging"),
+            ),
             "t_philips_noise_control" to mapOf(
                 "adaptive" to listOf("setting_philips_noise_adaptive"),
                 "awareness" to listOf("setting_philips_noise_awareness"),
@@ -34,9 +40,20 @@ object PhilipsRows {
                 "off" to listOf("action_off"),
                 "wind" to listOf("setting_philips_noise_wind"),
             ),
+            "t_philips_psap_preset" to mapOf(
+                "balance" to listOf("setting_philips_psap_balance"),
+                "brightness" to listOf("setting_philips_psap_brightness"),
+                "natural" to listOf("setting_philips_psap_natural"),
+                "vocals" to listOf("setting_philips_psap_vocals"),
+            ),
         ),
         optionKeys = mapOf(
             "philips_noise_control" to "t_philips_noise_control",
+            "philips_psap_preset" to "t_philips_psap_preset",
         ),
+        optionPrefixes = mapOf(
+            "philips_charging_" to "philips_charging_state",
+        ),
+        informationWords = setOf("philips_charging_left", "philips_charging_right"),
     )
 }

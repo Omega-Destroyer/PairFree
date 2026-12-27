@@ -7,16 +7,25 @@ owner supplied the APK directly. Not tried on any device.
 
 ## 1. Transport
 
-Every model PairFree lists connects over one fixed classic-Bluetooth RFCOMM service,
-`edf00000-edfe-dfed-fedf-edfedfedfedf` (`SPPManager.kt`'s `sppUUID`), confirmed identical across every one of the
-359 records in the app's own product catalogue. The app also has a per-model BLE GATT path (`BLEManager.kt`; each
-catalogue record carries its own `ProductServiceUuid`/`ProductReadUuid`/`ProductWriteUuid`, built as
+Most models PairFree lists connect over one fixed classic-Bluetooth RFCOMM service,
+`edf00000-edfe-dfed-fedf-edfedfedfedf` (`SPPManager.kt`'s `sppUUID`). **This is not every model**: a cross-check of
+`devices_full.json` (the app's own decrypted `assets/products_release.json`, 231 published entries) against
+`data/edifier/commands.json`'s `models` table found 38 with an empty `sppUuid` in the app's own catalogue. 35 of
+them (`BLE GATT` in the table; for example W820NB, Lolli Pods Pro, TWS NB2 Pro, the W200BT/W280/W300/W380 neckband
+family) have only a per-model BLE GATT service (`serviceUuid`/`readUuid`/`writeUuid`, built as
 `"4809" + <model's 16-bit search code> + "01-1a48-11e9-ab14-d663bd873d93"` for the service and fixed
-`48090001-.../48090002-...` for read/write) that PairFree does not use: not built
-(`data/completeness.json` `edifier-ble-gatt`). Open, not needs-report: checked: `SPPManager.kt` and `BLEManager.kt`
-were read in full, and the per-model service/read/write UUIDs are already present in the app's own decrypted
-catalogue (research only, outside the repo); the classic path already reaches every model, so adding the BLE path
-is more code to write, not a missing fact to find.
+`48090001-.../48090002-...` for read/write on most, a per-model pair on a few). **Built**: each model's three UUIDs
+are now stored under a `ble` key in its `data/edifier/commands.json` entry (so the generated `EdifierModel` carries
+`bleService`/`bleNotify`/`bleWrite`), and `Edifier.kt`'s `open` override opens a `GattSpec`/`GattUuids` session over
+them (the same pattern as `Philips.kt`'s BLE-only models) instead of falling through to classic RFCOMM; the frame
+bytes `EdifierSession` already builds (the same v2 or v1 frame, chosen the same way) carry over unchanged, confirmed
+by reading `BLEManager.java` (a plain `BluetoothGattCharacteristic` read/write/notify pair, no protocol-encoding
+logic of its own) and by cross-checking each of the 35 models' `protocolVersion`/`encryptionMethod` against the
+already-built `EdifierDevices.V1`/`ENCRYPTED` tables (every one agreeing). The command channel's MTU is not
+documented by the app (only its OTA path names one, `BLEManager.java`'s `otaMTU = 500`); PairFree asks for 247, the
+usual BLE 4.2 Data Length Extension ceiling and comfortably over every frame this brand's session sends. 3 more
+models (`Unknown (no Bluetooth UUIDs in the app catalogue)`: H180 Plus (Type C), H230P Type-C, H1000 光年) have no
+Bluetooth UUID of any kind in the catalogue, only their Type-C name, and stay out of scope.
 
 ## 2. Frame format
 
@@ -38,14 +47,19 @@ Checked: the table above and the `0xED` app code were read directly out of `Comm
 constructors and `CommandIndex.java`'s `ED`-prefixed constants; PairFree only ever builds `0xEC` frames, so the
 `0xED` command set stays undescribed on purpose rather than guessed.
 
-**Version 1** (21 of the 231 models, `EdifierDevices.V1` in `EdifierDevices.kt`): a 1-byte length, the command index,
-the payload, then a 2-byte big-endian checksum made of a base constant (`AudiophileProtocolBridge.V1_CRC_BASE`,
-whose numeric value this reading did not resolve) plus the sum of the frame. **Not built**: PairFree always frames
-version 2 (`data/completeness.json` `edifier-v1-frame`); checked: `CommandBean.kt`'s two constructors (lines 51-80,
-215-258) and `CommandManager.addCRC` (`CommandManager.java` lines 1542-1558), which show the exact byte difference,
-but the V1 checksum's base constant itself was not opened in this reading. Sending version-2 frames at a version-1
-model is read-only in effect: the earbuds will not answer a frame shaped for the wrong version, the same as any
-unsupported command.
+**Version 1** (21 of the 231 models, `EdifierDevices.V1` in `EdifierDevices.kt`): `[0xAA, length=payload.size+1,
+commandIndex, ...payload, checksumHi, checksumLo]` — no app-code byte at all, and never encrypted even for a model
+`EdifierDevices.ENCRYPTED` also lists (the two sets are disjoint in PairFree's data, and `CommandBean`'s sending
+constructor never calls `decryptPayload` on the `bleVersion<=1` branch). The 2-byte big-endian checksum is
+`(V1_CRC_BASE + sum of every earlier byte) and 0xFFFF`. **Built** (`EdifierSession`'s `isV1` constructor flag,
+wired from `EdifierDevices.isV1` in `brands/Edifier.kt`; `data/completeness.json` `edifier-v1-frame`). Checked:
+`CommandBean.java`'s two constructors (the receiving one, the sending one at lines 211-245) and
+`CommandManager.addCRC`/`checkCRC`/`checkDataLength` (`CommandManager.java` lines 1009-1019, 1445-1472, 1542-1558)
+were read for the exact byte layout both ways; the checksum base, left unresolved in an earlier pass, is resolved
+by reading raw smali rather than jadx's reconstruction (jadx's `CommandManager.java` renders the field correctly as
+`private final int BleV1CRCCode = AudiophileProtocolBridge.V1_CRC_BASE`, but `AudiophileProtocolBridge.java`'s own
+decompiled source loses the field's value): `AudiophileProtocolBridge.smali` (from `apktool d` on the reference
+APK, not jadx) has `.field public static final V1_CRC_BASE:I = 0x2019` directly, i.e. 8217.
 
 Encrypted models (`EdifierDevices.ENCRYPTED`, 75 of the 231): 'encrypted' means every payload byte is XOR 0xA5
 before it is sent and after it is received, nothing more (`CommandManager.encryptPayload`/`decryptPayload`,
@@ -57,10 +71,21 @@ before it is sent and after it is received, nothing more (`CommandManager.encryp
 Every command index PairFree can send is in `data/edifier/commands.json`, each with its own `source: vendor_app`
 (`docs/ADDING_A_VENDOR.md`, provenance). The full set the app itself defines (`CommandIndex.java` in both
 `lib_edifier_device` and `product_connect`) has around 230 resolved entries across the EC and ED code families;
-PairFree implements the 18 below and documents the rest as not built, in section 5. Checked: both copies of
+PairFree implements the 40 below (`data/edifier/commands.json`) and documents the rest as not built, in section 5. Checked: both copies of
 `CommandIndex.java` were read and cross-referenced by a script outside the repo
 (`E:\Builds\research\edifier-2026-12-25\decrypt\build_commands.py`), resolving 229 of 237 named constants to
-concrete numbers with no collisions; the remaining eight are listed at the end of section 5.
+concrete numbers with no collisions. The remaining eight (`AppInfoActiveQuery`, `DeviceDataReport`,
+`NearbyWifiQuery`, `WifiProvisioning`, `AirPlayNameQuery`, `AirPlayNameSet`, `TwsSeriesSet`, `HostDataInteraction`)
+were flagged `"unresolved"` by that script because jadx rendered their numeric literal through an unrelated named
+constant from another class in the dex constant pool (for example `EMachine.EM_SE_C17`, `Opcodes.LCMP`,
+`WeiXinApiManager.THUMB_SIZE`, `HebrewProber.NORMAL_KAF`, which happen to share the same literal integer value):
+**resolved**, by reading `CommandIndex.smali` directly (`apktool d`, not jadx) for the real `sput`/`add-int`
+instructions against `CommandAppCode.EC_CODE.commandOffset` (0, confirmed in `CommandAppCode.smali`'s `<clinit>`):
+`AppInfoActiveQuery` = 139, `DeviceDataReport` = 140, `NearbyWifiQuery` = 148, `WifiProvisioning` = 149,
+`AirPlayNameQuery` = 150, `AirPlayNameSet` = 151, `TwsSeriesSet` = 182, `HostDataInteraction` = 235. None of the
+eight are sent by PairFree; resolving them settles `data/completeness.json` `edifier-unresolved-command-ids` by
+documenting the real numbers here, cross-checked against neighbouring already-built values in the same smali region
+(`EqQuery`=213, `BassVolumeQuery`=190, `MicrophoneSwitchQuery`=179, all matching this doc's section 4).
 
 ## 4. What PairFree reads and writes
 
@@ -92,11 +117,44 @@ concrete numbers with no collisions; the remaining eight are listed at the end o
   `CommandManager.getLDAC`/`setLDAC`, `queryHearingProtection`/`setHearingProtection`,
   `getWearDetection`/`setWearDetection` and `getDoubleDevice`/`setDoubleDevice` were each read for their byte
   layout before being mapped to the shared enum.
-- **The auto power-off timer**: `auto_power_off_query`/`_set` (211/209, a big-endian minute count,
-  `CommandManager.getTimedShutdown`/`setTimedShutdown`) is read and can be turned off (`auto_power_off_cancel`,
-  210, `CommandManager.closeTimedShutdown`); choosing a new value is not built (section 5). Checked:
-  `CommandManager.getTimedShutdown`/`setTimedShutdown`/`closeTimedShutdown` were read in full for this byte
-  layout; the app's own menu of offered minute values was not opened, which is why only read-and-cancel are built.
+- **The auto power-off timer, and choosing a new value**: `auto_power_off_query`/`_set` (211/209, a big-endian
+  minute count, `CommandManager.getTimedShutdown`/`setTimedShutdown`) is read, can be turned off
+  (`auto_power_off_cancel`, 210, `CommandManager.closeTimedShutdown`), and can now be set to a new value from the
+  model's own menu (`data/completeness.json` `edifier-auto-power-off-choices`, **built**). The app's menu is not
+  one fixed list: `TimedShutdownAc`'s screen asks `CommandParserHelper.getTimedShutdownOptions(index, value)`
+  (`lib_base/handler/CommandParserHelper.java` lines 1585-1650) for one of three fixed minute lists, keyed by
+  `index` = `device_function_query`'s reply byte 9 (`D8Bean.b9TimeOff`, or the typed API's
+  `DeviceFunctionQueryResponse.timerShutdownGroupIndex`; `CommandManager.getHeadsetStateSafe`/`PayloadHandler.java`
+  line 590 confirm the app reads this report on connect, logged `"收到设备能力回包 command=0xD8"`): group 1 (the
+  app's own default while this report has not answered) offers off/10/20/30/60/90 minutes, group 2 offers
+  off/5/15/30/60/180, group 3 offers off/10/20/30/60/120/180. `EdifierSession` reads `device_function_query` (216)
+  for byte 9 alone (the other ~30 capability bytes `D8Bean.java` describes stay unopened) and offers a
+  `Setting.Choice` of the matching menu once it answers; `getTimedShutdown`/`setTimedShutdown`/`closeTimedShutdown`
+  were read in full for the byte layout already built, and `CommandParserHelper.getTimedShutdownOptions` in full
+  for all three menus (no further `else if (index == 4)` branch exists in that method).
+- **The microphone switch and mic sensitivity** (`data/completeness.json` `edifier-microphone`, **built**):
+  `microphone_switch_query`/`_set` (179/180, EC app code, a plain one-byte toggle,
+  `lib_edifier_device`'s `MicrophoneSwitchQueryResponse`/`MicrophoneSwitchSetRequest`) is distinct from
+  `product_connect`'s `queryMic`/`setMicData` (ED 237, a DJ/karaoke multi-field command with mic volume, bass,
+  treble, echo and more, not a simple switch; the doc previously conflated the two). `mic_sensitivity_query`/`_set`
+  (4/5) is ED app code, not EC's `voice_control` 3/4 that share the same raw numbers: `CommandIndex.smali` resolves
+  `MicSensitivityQuery`/`Set` from `CommandAppCode.ED_CODE.commandOffset` (256) + 4/5, so the wire index under
+  app code 0xED is 4/5, never colliding with EC's `voice_control`. Write payload `[0, state]`, read payload's byte
+  1 is the state (`CommandParseManager.java` line 2538, `MicSensitivityStateType.Normal(0)`/`Enhanced(1)`); shown
+  as a toggle (Enhanced on). Checked: `CommandIndex.smali`'s offsets, `CommandPayloadManager.java` lines 806-810
+  and `CommandParseManager.java` lines 2536-2539 for the exact byte shapes of both.
+- **Bass volume** (`data/completeness.json` `edifier-bass-volume`, **built**): `bass_volume_query`/`_set`
+  (190/191). `BassVolumeSetRequest`'s builder range-checks `-6 <= gainDb < 7` and writes one byte `gainDb+6`;
+  `BassVolumeQueryResponse` reads two bytes, byte 0 a group index (ignored, presumably 0 for an ungrouped pair),
+  byte 1 `gainDb+6`. Shown as a -6..6 dB level. Checked: the bean classes and
+  `CommandPayloadManager.java`/`CommandParseManager.java`'s builder/parser lines for both (around 1191-1347 and
+  3769) were read for the exact range and byte shape.
+- **Meeting recording** (`data/completeness.json` `edifier-meeting-recording`, **built**):
+  `meeting_recording_control` (117) is write-only, one byte (`MeetingRecordingControlRequest.isEnabled`; no query
+  exists anywhere in the app's typed API), so PairFree offers it as two unconditional actions, start and stop,
+  the same shape as `disconnect`/`power_off`. Checked: `MeetingRecordingControlRequest.java` and
+  `CommandPayloadManager.java`'s builder (around line 1444) confirm the one-byte write-only shape with no
+  backing read.
 - **Powering off and disconnecting**: `power_off` (206, `CommandManager.setShutDown`) and `disconnect` (205,
   `CommandManager.setBluetoothDisconnect`) are offered as confirm-gated actions
   (`data/edifier/rows.json`'s `confirm.actions`), as the hard rules allow for actions this benign.
@@ -104,6 +162,129 @@ concrete numbers with no collisions; the remaining eight are listed at the end o
   `EdifierSession`'s never-send check (`EdifierCommands.FACTORY_RESET`) so it can never be sent, but PairFree does
   not offer it: no brand but SoundPEATS has a factory-reset screen (`CLAUDE.md`, Android notes), and this
   integration does not add one.
+- **Noise control** (`data/completeness.json` `edifier-anc-modes`, **built**): `anc_query`/`anc_set` (204/193)
+  write and read `[groupIndex, index, db?]`. `groupIndex` is `DeviceFunctionQueryResponse.ncGroupIndex`
+  (`device_function_query`'s byte 0, bits 0-3, cached from `EdifierSession.readDeviceFunction`); `index` is this
+  model's own per-`groupIndex` menu, read in full from `ProtocolConfigurations.getANC(groupIndex)` (54 cases,
+  `EdifierModeTables.ANC_MODES`) and confirmed against `HomeAncModeDialog.java`, which sources `groupIndex` for a
+  write the same way (`d8.getNcGroupIndex()`). The optional `db` byte, a per-mode continuous gain on some models
+  (`AdjustableGain01`..`0B` beans), is not sent; PairFree only switches the discrete mode. Checked:
+  `ProtocolConfigurations.getANC`, lines 298-408 (every case transcribed), `CommandPayloadManager.getANC`, lines
+  2634-2659 (the write shape), and `CommandParseManager`'s `anc_query`/`anc_set` branch, around line 1293-1318 (the
+  read shape, and that `groupIndex` is also echoed in the reply's own byte 0).
+- **The equalizer's named presets** (`data/completeness.json` `edifier-eq`, **built**): `eq_query`/`eq_set`
+  (213/196) write `[presetIndex]` and read the same byte. `groupIndex` comes from the cached
+  `device_function_query` reply's byte 13 (`DeviceFunctionQueryResponse.eqGroupIndex`), not the `eq_query` payload
+  itself (`CommandParseManager`'s own read matches: `EDFDeviceSDK.getInstance().getCommand().getD8()`); `presetIndex`
+  is this model's own per-`groupIndex` menu, read in full from `ProtocolConfigurations.getEQ(groupIndex)` (98
+  cases, case 47 returning null, `EdifierModeTables.EQ_MODES`). The separate per-band calibration bytes
+  (`EqCalibrationNormal`/`MR5`/`Game`, payload byte 1 onward when present) and the `custom_eq` family (67-71) are
+  not sent. Checked: `ProtocolConfigurations.getEQ`, lines 411-610 (every case transcribed), and
+  `CommandPayloadManager.getEQ`/`CommandParseManager`'s `eq_query` branch, around lines 2283-2312 and 1343-1377.
+- **Power-on volume memory** (`data/completeness.json` `edifier-power-on-volume`, **built**; corrects the earlier
+  finding below in section 5 of an unreadable jadx decompile): `power_on_volume_memory_query`/`_set` (27/28) write
+  and read `[groupIndex, isSame?1:0]`. Reading `CommandPayloadManager.getPowerOnVolumeMemory`'s raw smali (not
+  jadx's Java, which loses the logic in an uninitialised local across incomplete branches) shows the app's real
+  logic is this plain pair, and the earbuds themselves echo `groupIndex` in every reply, so PairFree need not
+  source it from `device_function_query` or guess at a numeric range: `groupIndex` 0's flag 0 is a fixed
+  `PowerOnVolumeRange(6,24)`, `groupIndex` 1's flag 0 a fixed `PowerOnVolumeRangeByPercent(20,80)`, flag 1 on
+  either `PowerOnVolumeSame`. PairFree shows one toggle, power on at the last volume. Checked:
+  `PowerOnVolumeMemoryMode.java` (the three variants), `CommandPayloadManager.smali` around lines 13045-13124 (the
+  real bytecode), and `CommandParseManager`'s read branch, around lines 1624-1649 (all four `groupIndex`/flag
+  combinations).
+- **FM radio** (`data/completeness.json` `edifier-fm-radio`, **built**; corrects the earlier finding below in
+  section 5 that the search direction list was model-dependent): `fm_state_query`/`fm_control` (160/161) write
+  `[0, mhzWhole, mhzTenth]` to tune directly (`getFmFrequency`: range-checked 64.0-108.0 MHz) or
+  `[directionIndex, 0, 0, 0]` to search, and read the same shapes back (`payload[0]==0` a tuned frequency,
+  `payload[0]` 1-3 a search result). `ProtocolConfigurations.getFmSearchDirection()` takes no `groupIndex` or model
+  parameter at all: it is a fixed 3-entry list (1 Up, 2 Down, 3 FullBand) on every model, not the runtime,
+  per-model table the earlier pass's reading mistook it for. The favourites list (`fm_favorites_query`/`_set`,
+  163/164) is a secondary nice-to-have left for a later pass. Checked: `CommandPayloadManager.getFmFrequency`/
+  `getFmControl`, lines 1349-1390, `ProtocolConfigurations.getFmSearchDirection`, lines 3264-3270, and
+  `CommandParseManager`'s `fm_state_query`/`fm_control` branch, around lines 5314-5390.
+- **Heart rate, blood oxygen and step count** (`data/completeness.json` `edifier-health-sensors`, **built**):
+  heart rate (`heart_rate_detection_set`/`heart_rate_query`, 245/246) is a one-byte toggle write, read back as
+  `HeartRateEarData`'s state/heartRate/interval/pressure per ear (mono at bytes 2-6, a second ear at bytes 7-11
+  when stereo); PairFree shows only the heartRate (bpm) byte. Its warning threshold
+  (`heart_rate_warning_query`/`_set`, 60/61) writes `[0, enabled, thresholdBpm]`; the 60-250 bpm range shown is
+  `HeartRateWarningThresholdOption`'s own default `thresholdMin`/`thresholdMax`, not invented. Blood oxygen
+  (`blood_oxygen_detection_set`/`blood_oxygen_query`, 225/226) is the same toggle shape, read back as
+  `BloodOxygenEarData`'s state/oxygenPercent/heartRate/respiratoryRate per ear; PairFree shows only the
+  oxygenPercent byte. Step count (`step_count_query`, 244) is `SportStepOption.Aggregated` or `.Stereo`, read in
+  full; PairFree shows the current-steps count (summed across both ears when stereo). Vital signs (ED 21-23,
+  `VitalSignsDataReturnSwitch`) are a separate, lower-value bitmask-based raw-streaming mechanism not required for
+  the three features above, and are left for a later pass. Checked: `HeartRateEarData.java`/
+  `BloodOxygenEarData.java`/`SportStepOption.java` (field order), `HeartRateWarningThresholdOption.java` (the
+  default range) and `CommandParseManager`'s `parseHeartRate`/`parseBloodOxygen`/`parseSportStepData`, around
+  lines 5639-5719.
+- **The older status LED and the equal-loudness switch** (`data/completeness.json` `edifier-lighting` and
+  `edifier-other-features`, partly **built**): `led_state_query`/`_set` (247/248) is a plain one-byte toggle,
+  distinct from `smart_light_state` (132/133, already built). `equal_loudness` (ED app code, 24/25) writes and
+  reads both `[0, enabled]`, confirmed by `CommandParseManager`'s own `equal_loudness_query`/`_set` branch (line
+  2520-2523) rather than assumed by symmetry with its write.
+- **Ambient (RGB) light** (`data/completeness.json` `edifier-lighting`, partly **built**): `ambient_light`
+  (106/107) carries one `AmbientLightConfigBean` entry per write, `[groupIndex, lightIndex, r_or_optionIndex, g,
+  b_or_switchFlag, brightness, speed]`; `ProtocolConfigurations.getAmbientLight(groupIndex)`, lines 759-1226 read
+  in full, has only 4 non-empty groups (19, 30, 32, 36; 34 named `AmbientLightEnum` effects in all), each ending
+  in one `AtmosphereLightSwitch` entry. The device's own `ambient_light_query` reply carries `groupIndex` (byte 0)
+  and the active effect's own `lightIndex` (byte 1, `AmbientLightQueryResponse.currentLightIndex`, confirmed by
+  reading its Kotlin metadata) — not sourced from `device_function_query`, whose full 32-byte constructor was read
+  and carries no field for this feature. PairFree builds the switch and an effect choice; each effect's own
+  brightness/speed/colour are sent with a fixed midpoint default rather than a user-adjustable control (the write
+  bundles all of them into one frame), and the light's own timer (`ambient_light_timer`, 105/112,
+  `ProtocolConfigurations.getAmbientLightTimers()`'s fixed 9-entry, two-group list) offers its named presets only,
+  not its "Custom" arbitrary-minutes entry. Checked: `CommandPayloadManager.getAmbientLight`/`getAmbientLightTimerSet`
+  (lines 3172-3206, 1652-1680) and `CommandParseManager`'s `ambient_light_query`/`ambient_light_timer_query`/`_set`
+  branches (lines 1650-1748, 3423-3449), all read in full.
+- **A set of AI-intercom recording actions, and the AI agent's role mode** (`data/completeness.json`
+  `edifier-ai-assistant`, partly **built**): `ai_intercom` (26) is write-only, one byte, `AiIntercomControlEnum`'s
+  control code: the casual voice-recording mode (1/2), the cycling-companion recording mode (3/4), and call
+  recording (8/9). `MeetingRecordStart`/`Stop` (6/7) in the same enum is a different wire path from the
+  already-built `meeting_recording_control` (117) and is not offered, to avoid two rows with the same name.
+  `ai_agent` (ED app code, 13/14) carries two sub-modes discriminated by its own leading byte, confirmed by
+  `CommandParseManager`'s `ai_agent_query` branch (lines 2064-2172, read in full): mode 1 (voice interaction) needs
+  three further per-model tables layered onto one write and stays open, section 5; mode 2 (role + microphone,
+  `[2, micEnabled?1:0, roleIndex]`) is built, against `ProtocolConfigurations.getAiAgentRole(2)`'s fixed 11-entry
+  list (lines 3010-3012). Which mode a given model speaks is read from the device's own reply, not chosen by
+  PairFree. Checked: `AiIntercomControlEnum.java` (the full enum), `CommandPayloadManager.getAiIntercomControl`
+  (lines 4020-4022) and `getAiAgentSet`'s mode-2 branch (lines 2038-2057).
+- **Hot news playback, and bass output's Ratio variant** (`data/completeness.json` `edifier-other-features`,
+  partly **built**): `hot_news_settings` (ED app code, 8/9) writes and reads both `[0, enabled, modeIndex,
+  pushTimeMinutes big-endian]` against `ProtocolConfigurations.getHotNewsMode()`'s fixed 4-entry list, confirmed
+  by `CommandParseManager`'s `hot_news_settings_query`/`_set` branch (lines 2556-2585, read in full). `bass_output`
+  (ED app code, 19/20): the wire's own byte 0 is the real discriminator (0 Ratio, 1 HighPass, 2 LowCutoff) — a
+  different numbering space from `getBassOutputFilter`'s own `groupIndex` parameter, confirmed authoritative by
+  `CommandParseManager.parseBassOutput` (lines 5721-5817, read in full). PairFree sends and reads the Ratio variant
+  only (`[0, ratioIndex]` against `getBassOutputRatio()`'s fixed 3-entry list); HighPass and LowCutoff (an
+  80-120Hz range-checked frequency, a 4-value slope enum, and for LowCutoff a High/Medium/Low level) are read in
+  full but not sent, needing the model's own classification between the two to know which a given model offers.
+  Checked: `getBassOutputFilter`'s own `groupIndex` parameter (1 HighPass, 2 LowCutoff) is read in
+  `CommandParseManager.parseBassOutput`, but what source (a capability byte, a reply's own groupIndex, or a
+  static per-model table) tells PairFree which of the two a given model offers remains untraced.
+- **Touch (gesture) control, for 75 of 92 groupIndexes** (`data/completeness.json` `edifier-touch-control`, partly
+  **built**): `tap_control` (EC `commandOffset`+240/241, `CommandIndex.getTapQuery`/`getTapSet`) queries and sets
+  one gesture at a time, `[gestureValue]` / `[gestureValue, functionIndex, functionChildIndex?]`
+  (`CommandPayloadManager.getControlQuery`/`getControlSet`, lines 3238-3255; `CommandParseManager`'s shared
+  `tap_query`/`tap_set` branch, lines 2056-2062; both read in full). The per-model groupIndex is
+  `device_function_query`'s own byte 16 (`DeviceFunctionQueryResponse.tap`, `this.tap = payload[16] & 255`,
+  confirmed by tracing `FlowerControlSettingsViewModel.getControlConfig`'s call to
+  `protocolConfigurations.getControl(d8?.getTap(), ...)`); the per-groupIndex menu itself
+  (`ProtocolConfigurations.getControl`, lines 1241-2969, a 1728-line method, 92 `groupIndex` cases) was resolved
+  mechanically by a bracket-aware script parsing its decompiled Java source (the same approach used for the V1
+  frame's checksum base), into `EdifierModeTables.TOUCH_CONTROL`: 75 groupIndexes each give one or more gestures
+  (`ControlOptionEnum`, e.g. `LeftDouble`/`RightTriple`/`Long`; 17 of its 27 named values are actually used) a
+  fixed list of actions (`ControlItemEnum`, e.g. `PlayPause`/`VolumeUp`/`NoiseCancellationCycle`) PairFree lets the
+  user assign by its own literal index. 17 groupIndexes (17, 18, 21, 22, 26, 31, 33, 34, 36, 37, 39, 42, 48, 49,
+  64, 71, 72) are not in the table: each either branches further on the specific groupIndex value inside
+  `getControl`'s own body (18/21/22 share one branch, 36/37 another), or (confirmed directly in source for 17 and
+  26) builds a whole gesture's own assignable item list dynamically from the model's own live ANC or Scene list —
+  not just one action's sub-choices, but the gesture's entire menu, cycled by touch through 2-3 of the model's own
+  modes, built from `getANC`/`getScene` at the point `getControl` itself runs — so no static item table exists to
+  extract. The extraction script flags every block that still references `groupIndex` inside its own body after
+  the outer dispatch is stripped, or whose parsed options fail a post-hoc check (an invalid gesture name, or an
+  empty item list after resolving local variables), rather than guess. `functionChildIndex` (a sub-item within an
+  action, used by the dynamic `NoiseReductionMode`/`SceneMode` items among the 75 built groupIndexes) is read back
+  but never sent, so only actions with none are offered.
 
 ## 5. Items left for a later pass
 
@@ -112,75 +293,68 @@ the full numbered list) and, where named, `CommandParserHelper.java` or `DeviceS
 parsers); none were guessed. Checked: each bullet below names the exact method or constant this reading opened and
 what it showed, so each is `open` in `data/completeness.json` (reading can settle it) unless marked otherwise.
 
-- **Noise control** (`anc_query`/`anc_set`, 204/193; also `balanced_noise_cancellation` 127/131 and
-  `earmuff_switch`/`ear_cushion` 90/91, which look like a second, model-specific noise scheme): not built.
-  Checked: `CommandManager.getANCCommand`/`setANCCommand` (lines 869-904) show the write's byte layout, but the
-  live reply for `anc_query` was not found; `CommandParserHelper.getANCBean` (line 6921 onward) only builds a
-  capability description from `D8Bean`'s `B0Bean` byte, for the app's own per-model ANC screens (for example
-  `FragmentAncGx07`), and does not show the wire reply either (`data/completeness.json` `edifier-anc-modes`).
-- **The equalizer**: `eq_query`/`eq_set` (213/196) write a per-model `EqCalibrationBean` this reading did not
-  open, and a separate `custom_eq` family (67-71) plus named presets (`ECCommand.java`'s `EQIndex`, 79 entries) it
-  also did not map to bytes: not built. Checked: the getter/setter signatures were read in `CommandManager.java`,
-  confirming they take an opaque bean type rather than a plain byte array, which is why its internal layout was
-  not resolved in this pass (`edifier-eq`).
-- **Touch control**: two different schemes across models, a parent/child menu (`tap_query`/`tap_set`, 240/241,
-  `CommandManager.getControlSettingCommand`/`setControlSettingCommand`) and an older index/value scheme
-  (`tap_sensitivity_query`/`_set`, 253/254, `CommandManager.getTapSetting`/`setTapSetting`): their index and value
-  numbers are model-specific menus this reading did not open: not built. Checked: both method pairs were read in
-  `CommandManager.java` for their outer byte shape; the menus that give each index and value its meaning live in
-  per-model fragment classes not opened in this pass (`edifier-touch-control`).
-- **The auto power-off timer's value**: reading it and turning it off are built (section 4); choosing a new
-  number of minutes is not, since the app's own menu of offered values was not read: not built. Checked: see the
-  section 4 bullet above for what was opened (`edifier-auto-power-off-choices`).
-- **Mic sensitivity and the mic switch**: `mic_sensitivity_query`/`_set` (ED family, 4/5) and
-  `microphone_switch_query`/`_set` (179/180): not read. Checked: only the command-index numbers were resolved by
-  the cross-reference script in section 3; the builder methods for these two were not opened in this pass
-  (`edifier-microphone`).
+- **Noise control, the equalizer's named presets, power-on volume memory, FM radio, and heart rate/blood
+  oxygen/step count**: resolved and built, section 4 (`edifier-anc-modes`, `edifier-eq`, `edifier-power-on-volume`,
+  `edifier-fm-radio`, `edifier-health-sensors`). The `balanced_noise_cancellation` (127/131) and
+  `earmuff_switch`/`ear_cushion` (90/91) commands that look like a second, model-specific noise scheme, the
+  equalizer's per-band calibration bytes and `custom_eq` family (67-71), the FM favourites list (163/164), and
+  vital signs (ED 21-23) are still not read; see each bullet in section 4 for exactly what each gap is. Checked:
+  `CommandManager.getANCCommand`/`setANCCommand` (lines 869-904, the second noise scheme's outer shape only),
+  `EqSetRequest`'s `EqCalibration` field (an opaque bean, not opened), `parseFmFrequencyList` (the favourites
+  reply shape only) and `getVitalSignsDataReturnSwitch` (`CommandPayloadManager.java`, lines 3802-3811, a
+  bitmask-based switch left out on purpose since heart rate, blood oxygen and step count already work
+  independently of it).
+- **Touch control's remaining 17 groupIndexes, its dynamic sub-choices, and the tap-sensitivity scheme**: the
+  parent/child menu (`tap_query`/`tap_set`, 240/241) is now built for 75 of 92 groupIndexes, section 4
+  (`edifier-touch-control`). Still open: groupIndexes 17, 18, 21, 22, 26, 31, 33, 34, 36, 37, 39, 42, 48, 49, 64,
+  71 and 72 (each either branches further per model, or has a gesture whose entire menu is the live
+  `NoiseReductionMode`/`SceneMode` list itself rather than a static action table); and a wholly separate, older
+  scheme on some models, `tap_sensitivity_query`/`_set` (253/254, `CommandManager.getTapSensitivity`/
+  `setTapSensitivity`, `TapSensitivityDataTypeRange`/`Option`), which adjusts how firmly a tap must land rather
+  than what it does, not touched this pass.
 - **Input source, volume and the HD audio codec**: `input_source_query`/`_set` (97/98), `volume_query`/`_set`
   (102/103), `high_definition_audio_codec_query`/`_set` (`query_hd_audio_codec`/`set_hd_audio_codec`, 145/146):
-  not read. Checked: `CommandManager.setInputSource`/`setSpeakerVolume`/`queryHDAudioCodecMode` were seen in a
-  grep pass but their payload layout stayed unopened in this pass (`edifier-input-and-codec`).
-- **Bass volume**: `bass_volume_query`/`_set` (190/191): the write takes one int with no range given in
-  `CommandManager.setBassSoundLevel`, so the valid range is not known: not read. Checked:
-  `CommandManager.queryBassSoundLevel`/`setBassSoundLevel` were read for their signature only; the app's own
-  slider bounds for this setting were not opened in this pass (`edifier-bass-volume`).
-- **Power-on volume memory**: `power_on_volume_memory_query`/`_set` (27/28): not read. Checked:
-  `CommandManager.getPowerOnVolMemory`/`setPowerOnVolMemory` were seen in a grep pass only, their layout left
-  unopened (`edifier-power-on-volume`).
-- **Ambient and status lighting beyond the plain on/off switch**: `ambient_light_query`/`_set` (106/107, an
-  RGB array plus brightness and, on some models, a speed byte), the light's timer (105/112), custom light
-  effects (120-123) and the legacy LED pair (`led_state_query`/`_set`, 247/248, a different, older light switch
-  than `smart_light_state`): not read. Checked: `CommandManager.setAmbientLight`/`setAmbientLightOfNewX`/
-  `setAmbientLightOfPickUp` and `getLed`/`setLed` were read for their signatures only, confirming they are
-  distinct from the plain `smart_light_state` switch PairFree builds, but their full per-model value ranges were
-  not opened in this pass (`edifier-lighting`).
-- **Sport and health sensors**: heart rate (`heart_rate_query`/`_detection_set`, 246/245, plus a warning
-  threshold 60/61), blood oxygen (226/225), step count (244) and vital signs (ED 21-23): not read. Checked: only
-  resolved to command-index numbers by the section 3 script; no builder method for these was opened in this pass
-  (`edifier-health-sensors`).
-- **FM radio**: `fm_state_query`, `fm_control`, the search cache and favourites (160-164): not read. Checked:
-  `CommandManager.queryFmStatus`/`setFmStatus` were seen in a grep pass only, their layout left unopened
-  (`edifier-fm-radio`).
-- **The AI assistant, intercom and chat features**: `ai_intercom`/`phone_record_ai_intercom` (24/26) and the ED
-  `ai_agent_query`/`_set`/`ai_chat` (13-15): not read. Checked: resolved to command-index numbers only by the
-  section 3 script; no builder or parser method for these was opened in this pass (`edifier-ai-assistant`).
-- **Meeting recording**: `meeting_recording_control`/`_wakeup` (117/118): not read. Checked: resolved to
-  command-index numbers only by the section 3 script; no builder method was opened in this pass
-  (`edifier-meeting-recording`).
+  settled `not-applicable`. `ProtocolConfigurations.getInputSource(groupIndex)`, lines 688-757 (all 32 cases read
+  in full), lists only speaker/soundbar/DAC/receiver inputs (Line In, XLR, USB, OPT, COAX, HDMI, an AirPlay
+  receiver mode, a TF card, a 2.4G dongle), never a control that makes sense on a true-wireless or over-ear
+  product. `DeviceFunctionQueryResponse`'s full 32-byte constructor (read in full) carries only a boolean
+  `isSupportInputSourceSettings` flag, no `groupIndex`; the wire's own `groupIndex` instead comes from the
+  `input_source_query` reply's own byte 0 (`CommandParseManager`'s branch, around lines 1579-1602), the same
+  pattern as `power_on_volume_memory` — so the wire itself is fully worked out even though the feature is out of
+  scope. Every one of PairFree's 231 Edifier models is itself earbuds, headphones or a neckband (zero `speaker`
+  in `data/edifier/commands.json`'s `kind` field); this brand's speakers are held as future work, `CLAUDE.md`
+  (`edifier-input-and-codec`).
+- **Ambient light's fine controls, and the dot-matrix pixel screen's own lighting**: each effect's own brightness,
+  speed and colour (the switch and an effect choice are now built, section 4) and the ambient light timer's
+  "Custom" arbitrary-minutes entry are not offered as a user control (PairFree only shows the raw minutes the
+  earbuds last reported, `AMBIENT_LIGHT_TIMER_RAW`). Checked: `CommandPayloadManager.getAmbientLight`'s own
+  brightness/speed/colour arguments and `getAmbientLightTimerSet`'s raw-minutes branch (both read in full) give
+  the wire shape; what is missing is the UI slider/picker, not the protocol. Separately, and a much larger
+  subsystem: the dot-matrix pixel screen family's own light effects (`PixelBarViewACModel`,
+  `NsAmbientLightActivity`, roughly 15 further `ProtocolConfigurations` sub-getters for pixel content, carousel,
+  countdown and timer behaviour) and the custom light effect file-transfer upload
+  (`CommandPayloadManager.getCustomLightEffectTransferPrepare`/`Data`/`Complete`, a binary transfer protocol, seen
+  only by name this pass) (`edifier-lighting`).
+- **The AI agent's voice-interaction mode, and its chat feature**: mode 2 (role + microphone) is now built,
+  section 4. Mode 1 (`AiAgentVoiceInteractionOption`, `ai_agent` writing `[1, avatarIndex, timbreCode (8-byte
+  big-endian), volume, broadcastSwitch, wakeWordBitmask, talkModeIndex, wakeupRespondIndex]`) needs three further
+  per-model tables (`ProtocolConfigurations.getAiWakeupWord`/`getAiTalkMode`/`getWakeupRespond`, not opened this
+  pass) layered onto one write, and stays open. `ai_chat` (ED 15) covers a push/send/schedule exchange with its
+  own `AiChatScheduleData` structure; not mapped to a concrete byte layout this pass, each a materially larger
+  subsystem than the role mode (`edifier-ai-assistant`).
 - **Firmware update**: not built on purpose. Checked: this is a hard rule (firmware update is never sent), named
   rather than read, so no amount of further reading changes it (`edifier-firmware-update`, `blocked`).
-- **The older bleVersion-1 frame** (section 2): `blocked` only in the sense that it needs its own frame-level
-  read before anything on those 21 models can work; everything else above is `open`, since reading settles it.
-- **Multi-device pairing records, the charging case's own settings, TF-card playback, Dolby, bass output, equal
-  loudness, the dot-matrix pixel screen, wallpaper, hot news, Wi-Fi provisioning and AirPlay naming, and the
-  healthy-usage reminder**: each has its own command pair in `CommandIndex.java` and `CommandManager.java` but was
-  not read for this pass: not read. Checked: each name above was seen only in the full `CommandIndex.java` listing
-  built in section 3; none of their builder or parser methods were opened in this pass (`edifier-other-features`).
+- **The older bleVersion-1 frame**: resolved and built, section 2.
+- **Multi-device pairing records, the charging case's own settings, TF-card playback, Dolby audio, bass output's
+  HighPass and LowCutoff variants, the dot-matrix pixel screen, wallpaper, Wi-Fi provisioning and AirPlay naming,
+  and the healthy-usage reminder**: each has its own command pair in `CommandIndex.java` and `CommandManager.java`
+  but was not read for this pass (the equal-loudness switch, hot news and bass output's Ratio variant are now
+  built, section 4). Checked: `getBassOutput`'s HighPass/LowCutoff branches (`CommandPayloadManager.java`, lines
+  3462-3477, and `CommandParseManager.parseBassOutput`, lines 5721-5817) are fully read, but sending them needs the
+  model's own `getBassOutputFilter(1 or 2)` classification, whose source this pass did not trace; the rest were
+  seen only in the full `CommandIndex.java` listing built in section 3 (`edifier-other-features`).
 - **Eight `CommandIndex` names** (`AppInfoActiveQuery`, `DeviceDataReport`, `NearbyWifiQuery`, `WifiProvisioning`,
-  `AirPlayNameQuery`, `AirPlayNameSet`, `TwsSeriesSet`, `HostDataInteraction`): jadx rendered their numeric values
-  through unrelated named constants from other classes (an ASM/ELF-constant rendering quirk), so their real wire
-  numbers were not resolved; none are sent. Checked: the section 3 cross-reference script's own output listed
-  these eight as `"unresolved"` out of 237 total named constants (`edifier-unresolved-command-ids`).
+  `AirPlayNameQuery`, `AirPlayNameSet`, `TwsSeriesSet`, `HostDataInteraction`): resolved, section 3; none are sent.
 
 ## 6. Never sent
 

@@ -4537,23 +4537,53 @@
       "id": "samsung-buds-fe-outside-double-tap-not-in-app",
       "brand": "samsung",
       "models": [
-        "Galaxy Buds FE (SM-R400N)"
+        "Galaxy Buds FE (SM-R400N)",
+        "Galaxy Buds Core (SM-R410)"
       ],
-      "status": "open",
-      "what": "Issue #528: PairFree shows 'Double tap the edge for volume' (outside_double_tap) for the Buds FE, and the earbuds answer it (outside_double_tap = false in the state message), but the reporter says Samsung Wearable doesn't have this control for this model. SamsungStatus decodes the field whenever the state message carries it, with no per-model gate, so a field the earbuds report but the model's own app never shows is still offered.",
+      "status": "built",
+      "what": "Issue #528: PairFree shows 'Double tap the edge for volume' (outside_double_tap) for the Buds FE, and the earbuds answer it (outside_double_tap = false in the state message), but the reporter says Samsung Wearable doesn't have this control for this model. SamsungStatus decodes the field whenever the state message carries it, with no per-model gate, so a field the earbuds report but the model's own app never shows is still offered. | Built 2026-12-26: Samsung's own plugins for the Buds FE (pearlmgr 8.5.26070351, from the Reference APKs folder) and the Buds Core (pianomgr 8.5.26070351, same version) were decompiled outside the repo. Both LabsActivity.onCreate wire up only three rows (gaming mode, extra clear call sound, hearing enhancements); neither references DoubleTapSideActivity.class, nor sets the layout_double_tap_side/switch_double_tap_side views their own activity_labs.xml layouts do not even define. The DoubleTapSideActivity class, its layout and the labs_double_tap_side string do exist in both APKs, but only as dead code from the shared hearablemgr library (declared in AndroidManifest.xml, referenced only by the library's generic window-inset dispatcher and switch-bar callback, never constructed as an Intent target by either plugin's own code). By contrast, atticmgr (Buds Pro) wires 'layout_double_tap_side' directly into its Labs screen, gated on the state revision (>=7), matching PairFree's existing revision gate for that model - so the row is genuinely per-model, not dead everywhere. This is exactly the discrepancy already handled for the Buds4 family (docs/samsung/PROTOCOL.md section 12, 'Features': Samsung's plugin list wins over GalaxyBudsClient's field by field); GalaxyBudsClient's spec (the open-source project used as the facts source, data/samsung/devices.json 'galaxybudsclient') lists double_tap_volume for the Buds FE and Buds Core, but Samsung's own apps for both never show it. Fixed the same way the Buds4 family already is: added a 'samsung_app' block to both models in data/samsung/devices.json with the plugin name and the plugin's own feature list (identical to the galaxybudsclient list minus double_tap_volume), which SamsungModels.kt's generator (android/protocol/tables.gradle.kts GenerateSamsungTables) takes field-by-field over galaxybudsclient's. SamsungSession.kt's existing per-model gate (touchGroup(): toggle(s, \"edge_double_tap\", \"outside_double_tap\", \"double_tap_volume\") calls supports(s, \"double_tap_volume\"), i.e. model.supports(\"double_tap_volume\", revision)) now returns false for both models, so the row is hidden for them while SamsungStatus.kt still decodes the earbuds' answer unconditionally (the byte layout is unchanged; only the setting row disappears, as in Samsung's own app). No Kotlin change was needed: the gating mechanism already existed and just lacked the per-model feature data.",
       "reported": "issue #528, 2026-12-26",
       "read": [
         {
           "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/samsung/SamsungStatus.kt",
-          "what": "outside_double_tap is read from the state message by revision alone (u8(14), u8(31) or u8(32) depending on revision), with no check against which models Samsung Wearable actually shows the row for."
+          "what": "outside_double_tap is read from the state message by revision alone (u8(14), u8(31) or u8(32) depending on revision), with no check against which models Samsung Wearable actually shows the row for; this stays as the byte decode, since the earbuds do answer the field."
+        },
+        {
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/samsung/SamsungSession.kt",
+          "what": "touchGroup() already calls toggle(s, \"edge_double_tap\", \"outside_double_tap\", \"double_tap_volume\"), and toggle()/level() already gate every row on supports(s, feature) i.e. model.supports(feature, revision) against SamsungModel.features - the same per-model convention used for advanced_touch_lock, noise_control_mode_dual_side and the rest. Only the feature data for the Buds FE and Buds Core was wrong, inherited unchanged from GalaxyBudsClient."
+        },
+        {
+          "path": "data/samsung/devices.json",
+          "what": "Both SM-R400N (Buds FE) and SM-R410 (Buds Core) had double_tap_volume: null only under galaxybudsclient.features, with no samsung_app override, unlike SM-R540/SM-R640/SM-U600/SM-U700/SM-R545 (the Buds4 family), whose samsung_app.features already omits double_tap_volume because Samsung's own plugin for them does not have the row either (docs/samsung/PROTOCOL.md section 12)."
+        },
+        {
+          "path": "android/protocol/tables.gradle.kts",
+          "what": "GenerateSamsungTables merges 'val g = galaxybudsclient + app' (samsung_app's top-level keys, features included when present, replace galaxybudsclient's) then adds samsung_app.added_features on top, so giving a model its own 'samsung_app.features' list is the established way to drop a GalaxyBudsClient feature Samsung's own app does not have."
         }
       ],
-      "needs": "Confirmation from another Buds FE owner, or from Samsung Wearable's own resources, of which models the row belongs to, so SamsungSession can gate it by model rather than by the state message alone.",
       "evidence": [
         {
           "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/samsung",
           "glob": "SamsungStatus\\.kt$",
           "pattern": "outside_double_tap",
+          "expect": "some"
+        },
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/samsung",
+          "glob": "SamsungSession\\.kt$",
+          "pattern": "double_tap_volume",
+          "expect": "some"
+        },
+        {
+          "root": "data/samsung",
+          "glob": "devices\\.json$",
+          "pattern": "pearlmgr",
+          "expect": "some"
+        },
+        {
+          "root": "data/samsung",
+          "glob": "devices\\.json$",
+          "pattern": "pianomgr",
           "expect": "some"
         }
       ]
@@ -10203,7 +10233,7 @@
         "Soundcore Liberty 4 NC (A3947)"
       ],
       "what": "Issue #474 (2026-12-21, PairFree 0.31.0, Android 17, earbuds firmware 08.61): the reporter says toggling any of the noise curve buttons, above all the HearID toggle, plays an immediate extremely loud grating sound on both earbuds and left their ears ringing. Safety item: not reproduced, cause unknown (the post is abusive but the claim, hearing harm, must be taken as real until shown otherwise).",
-      "needs": "Guard built: PairFree writes no equalizer or HearID block to an A3947 whose firmware is newer than the recorded 04.88 (reporter had 08.61), until a recording of the Soundcore app on that firmware shows the layout. Still open: the cause (what the toggle sent) is unknown; needs the official app recorded on 08.61 or the reporter's device report.",
+      "needs": "Guard built: PairFree writes no equalizer or HearID block to an A3947 whose firmware is newer than the recorded 04.88 (reporter had 08.61), until a recording of the Soundcore app on that firmware shows the layout. Still open: the cause (what the toggle sent) is unknown; needs the official app recorded on 08.61 or the reporter's device report. 2026-12-26: web search and the decompiled app found no public firmware changelog for the A3947, so whether 08.61 is actually chronologically newer than 04.88 (or a renumbered/separate track) is unconfirmed; the app's own 'things' catalogue API (which would carry this) refuses even its own unauthenticated guest flow with HTTP 401 (E:\\Builds\\research\\soundcore-full-protocol-2026-11-13\\worktree\\docs\\soundcore\\GUEST_PROTOCOL_PROBE.md) - a genuine auth wall, not pursued further per the Hard Rules. Owner plans to run an authenticated one-time fetch themselves (their own account, typed at the script's prompt, never stored) to check the firmware chronology; deferred to a later session.",
       "reported": "triage 2026-12-22",
       "brand": "soundcore"
     },
@@ -10327,35 +10357,71 @@
     {
       "id": "soundcore-openscq30-layouts-vs-app",
       "brand": "soundcore",
-      "status": "open",
+      "status": "needs-report",
       "models": [
         "every Soundcore model whose layout, equalizer writer or touch layout came from OpenSCQ30"
       ],
-      "what": "Owner 2026-12-22: OpenSCQ30 has caused several bugs (the Liberty 4 NC touch lock, the A3983 equalizer, the Motion+ battery), and the Soundcore app is the source. Done 2026-12-22: all 41 commands tagged `openscq30` were looked up by number in the Soundcore 5.0.35 app (data/soundcore/command_evidence.json; 40 found, `gaming_mode_update` not). Not done: a number in the app does not show that a model's body or state layout is the same; 15 models' equalizer writers are checked only by OpenSCQ30's tests (`eq.checked: openscq30_tests`), and the state layouts of the models read from OpenSCQ30 (`openscq30` blocks of data/soundcore/devices.json) and the button layouts were not compared with each model's own `XAnalysisService` and `XCmdService`. | 2026-12-22, equalizer writers of the eleven models checked by OpenSCQ30's tests, compared with the app (5.0.35: `CmmBtCmdService.j5` picks the builder by the model's CmdService flags a6, b6, c6, e6, g6 and by `q3` in its AnalysisService, which says whether the earbuds do DRC): (1) A3388 (e6, q3 false) and A3876 (e6, q3 true): `q6`, `02 83` with preset, curve, then the curve again or its DRC-corrected curve; PairFree's `a3388` (two equal curves) and `a3876` (curve and DRC) match. (2) A3947, A3955 and A3935-type models with a6 true use `t6` then `p6`: `03 87` of 93 bytes (preset, HearID index, curves, gender, age range, switch, HearID curves, time, type, custom curves, corrected curves, a final byte) or `03 86` of 91 without HearID data; the app sends the earbuds' own gender, age range and switch, and 0xFF for both with default curves when the earbuds hold no HearID data. PairFree's `a3947` and `a3955` writers send gender 0, age 0 and switch 0 whatever the earbuds hold: a difference that may be what a HearID write does to a Liberty 4 NC (issue #474); not yet compared byte for byte or changed. (3) A3936 (hardware) goes through `o6` (92 bytes), not `p6`. (4) A3954 and D1202 (b6): `n6`, the HearID 3 overlay; A3035 and A3040 (own `j5`): not yet compared. (5) A3944, A3949, A3959, A3983 have no model class in the app; they take the defaults (q3 false: `02 81` plain), yet the A3983's recording shows `02 83`, so where the app decides for these models is not found yet. | Built the same day: A3947 and A3955 now send the gender and age range the earbuds report (the app's `p6`), where they sent 0 and 0; the switch stays 0 as in the app. Whether this changes what a Liberty 4 NC does (issue #474) is unknown. | Also built: A3954 and D1202 send the earbuds' own gender and age (`l6`, body of 114 bytes checked), and the A3040 writes the plain `02 83` of 22 bytes unless the earbuds hold custom HearID values (the app's `A3040CmdService.j5`). A3035 (`o6`, 53 bytes) still sends FF FF for gender and age: its state layout was not checked for those fields. | Found where (5) was decided: A3944 and A3949 use A3948's services, A3959 uses A3958's; both have `e6` true and `q3` true, so the app sends `q6` (`02 83`: preset, curve, corrected curve), which PairFree's `drc` write equals. A3983 has no service class in its product model (recorded on hardware, `02 83`). | State layouts compared byte by byte with each model's `AnalysisService.e1` (5.0.35) on 2026-12-22 for A3947, A3388, A3876, A3948 (A3944, A3949), A3958 (A3959), A3955, A3954, D1202, A3035 and A3040: every offset PairFree reads matches. One real difference: the age range the app writes back in `p6`/`l6`/`o6` is the HearID status byte it read (FF or FE, or FD on D1202 and A3954, means no data and the app then sends FF FF), gender is 0; PairFree sent 0 0, a constant 1 (A3040) or FF FF (A3035). Built: those layouts name the byte `hear_id_status` and the writers send it (`genderAgeSwitch`). The app reads bytes PairFree leaves unused: on the D1202 after the spatial audio bytes (dual-device audio focus, hearing-loss overlay, the touch lock byte, music rush, audio wake-up, AI chat language, MFi, earphone in case); A3035 and A3040 touch tone. | Whole table, 2026-12-22 (E:\\Builds\\research\\provenance\\layouts_vs_app.py reads each `AnalysisService.e1`, indexed or ByteBuffer style, and compares the switches and battery bytes it reads with PairFree's layout): no offset differs for A3005, A3012, A3035, A3040, A3330, A3331, A3388, A3600, A3873, A3874, A3876, A3878, A3936, A3937, A3943, A3944, A3948, A3949, A3952, A3953, A3954, A3955, A3957, A3958, A3959, A3968, A3969, A3994, A6611, D1101, D1200, D1202, D1202C, D1301, D1402; A3947, A3871, A3872, A3875 and D1205 were read by hand and match (the script's A3871 and A3875 flags came from a second branch and a helper that reads strings). A3875 reads bytes PairFree leaves unused (touch tone at 76, spatial audio switch, effect and sound mode at 79 to 81, AI chat language, MFi, smart ANC at 90, connected device count at 91). | Built 2026-12-22: A3875 volume balance and spatial audio switch (layout bytes 74 and 79 to 81; the earlier note that its balance could not be read was the A3876's reader); the fit test on A3937, A3954, A3955, A3957, A3958, A3968, D1202, D1202C and D1205 (their 5.0.35 fit test providers all send `09 01` and read two codes first). The A3875's spatial mode choice (music 0, movie 2; names from the app's resources, read with jadx --no-src in E:\\Builds\\research\\soundcore-5035-res) is built too. Open: whether spatial audio and LDAC exclude each other on the A3875 (`LdacSpatialMutexSoundHandler`), the fit test's result screens (the A3954 family also returns fit data over 112 bytes). | 2026-12-22, state layouts of the older stacks (A3951, A3933, a3909, A3201, A3116, A3062, A3850, A6610, A3004) compared with the app's own parsers: built the two-device switch of the 3i family and the Q20i, A3910's ear detection, A6610's voice prompt, A3004's auto power off and cycle, and the A3939 and A3961 firmware variants of the touch block (devices.json `buttons.variants`). The A3031 is not in the 5.0.35 app at all, so only a device report can confirm it.",
-      "needs": "Older stacks read 2026-12-22 (A3951DeviceManager: A3951, A3931, A3935, A3027, A3030, A3028, A3029, A3033, A3045, A3926, A3930 and A3933DeviceManager: A3933, A3939, A3945, A3961, A3982 to A3993): every offset matches; the A3982, A3983, A3992 and A3993 byte 137 is the two-device switch, built. A3875 spatial audio and LDAC read 2026-12-22 (SpatialAudioItemBInder, LdacSpatialMutexSoundHandler): the app dims spatial while LDAC is on and, after a confirmation, sends LDAC off (q4) then the spatial write; PairFree greys the switch while LDAC is on. Also read 2026-12-22: the a3909 stack (A3909, A3913 y0; A3910 u0: offsets agree; the A3910 byte 49, automatic ear detection, built), A3201 and A3116 (agree), A3062, A3850 and A6610 (agree; the A6610 byte 80 is its voice prompt, the touch tone command, built), A3004 (two-device switch built; the rest is its own item), A3025, A3913 and A3927 (layouts of the sibling models the app reads them like, compared above), and the models whose layouts come from the app's own registry and not from OpenSCQ30 (A3004C, A300B, D1102, D1105, D1203, D1204, D1206, D1302, D1303, D1404, D1406, D1407). Remaining: A3031 (OpenSCQ30 only: the name does not occur anywhere in the 5.0.35 decompile, checked by searching every source file; its layout is the A3931's, so only a device report can confirm it); whether the unused bytes of the D1202 and A3875 have a screen and a command in the app.",
+      "what": "Owner 2026-12-22: OpenSCQ30 has caused several bugs (the Liberty 4 NC touch lock, the A3983 equalizer, the Motion+ battery), and the Soundcore app is the source. Done 2026-12-22: all 41 commands tagged `openscq30` were looked up by number in the Soundcore 5.0.35 app (data/soundcore/command_evidence.json; 40 found, `gaming_mode_update` not). Not done: a number in the app does not show that a model's body or state layout is the same; 15 models' equalizer writers are checked only by OpenSCQ30's tests (`eq.checked: openscq30_tests`), and the state layouts of the models read from OpenSCQ30 (`openscq30` blocks of data/soundcore/devices.json) and the button layouts were not compared with each model's own `XAnalysisService` and `XCmdService`. | 2026-12-22, equalizer writers of the eleven models checked by OpenSCQ30's tests, compared with the app (5.0.35: `CmmBtCmdService.j5` picks the builder by the model's CmdService flags a6, b6, c6, e6, g6 and by `q3` in its AnalysisService, which says whether the earbuds do DRC): (1) A3388 (e6, q3 false) and A3876 (e6, q3 true): `q6`, `02 83` with preset, curve, then the curve again or its DRC-corrected curve; PairFree's `a3388` (two equal curves) and `a3876` (curve and DRC) match. (2) A3947, A3955 and A3935-type models with a6 true use `t6` then `p6`: `03 87` of 93 bytes (preset, HearID index, curves, gender, age range, switch, HearID curves, time, type, custom curves, corrected curves, a final byte) or `03 86` of 91 without HearID data; the app sends the earbuds' own gender, age range and switch, and 0xFF for both with default curves when the earbuds hold no HearID data. PairFree's `a3947` and `a3955` writers send gender 0, age 0 and switch 0 whatever the earbuds hold: a difference that may be what a HearID write does to a Liberty 4 NC (issue #474); not yet compared byte for byte or changed. (3) A3936 (hardware) goes through `o6` (92 bytes), not `p6`. (4) A3954 and D1202 (b6): `n6`, the HearID 3 overlay; A3035 and A3040 (own `j5`): not yet compared. (5) A3944, A3949, A3959, A3983 have no model class in the app; they take the defaults (q3 false: `02 81` plain), yet the A3983's recording shows `02 83`, so where the app decides for these models is not found yet. | Built the same day: A3947 and A3955 now send the gender and age range the earbuds report (the app's `p6`), where they sent 0 and 0; the switch stays 0 as in the app. Whether this changes what a Liberty 4 NC does (issue #474) is unknown. | Also built: A3954 and D1202 send the earbuds' own gender and age (`l6`, body of 114 bytes checked), and the A3040 writes the plain `02 83` of 22 bytes unless the earbuds hold custom HearID values (the app's `A3040CmdService.j5`). A3035 (`o6`, 53 bytes) still sends FF FF for gender and age: its state layout was not checked for those fields. | Found where (5) was decided: A3944 and A3949 use A3948's services, A3959 uses A3958's; both have `e6` true and `q3` true, so the app sends `q6` (`02 83`: preset, curve, corrected curve), which PairFree's `drc` write equals. A3983 has no service class in its product model (recorded on hardware, `02 83`). | State layouts compared byte by byte with each model's `AnalysisService.e1` (5.0.35) on 2026-12-22 for A3947, A3388, A3876, A3948 (A3944, A3949), A3958 (A3959), A3955, A3954, D1202, A3035 and A3040: every offset PairFree reads matches. One real difference: the age range the app writes back in `p6`/`l6`/`o6` is the HearID status byte it read (FF or FE, or FD on D1202 and A3954, means no data and the app then sends FF FF), gender is 0; PairFree sent 0 0, a constant 1 (A3040) or FF FF (A3035). Built: those layouts name the byte `hear_id_status` and the writers send it (`genderAgeSwitch`). The app reads bytes PairFree leaves unused: on the D1202 after the spatial audio bytes (dual-device audio focus, hearing-loss overlay, the touch lock byte, music rush, audio wake-up, AI chat language, MFi, earphone in case); A3035 and A3040 touch tone. | Whole table, 2026-12-22 (E:\\Builds\\research\\provenance\\layouts_vs_app.py reads each `AnalysisService.e1`, indexed or ByteBuffer style, and compares the switches and battery bytes it reads with PairFree's layout): no offset differs for A3005, A3012, A3035, A3040, A3330, A3331, A3388, A3600, A3873, A3874, A3876, A3878, A3936, A3937, A3943, A3944, A3948, A3949, A3952, A3953, A3954, A3955, A3957, A3958, A3959, A3968, A3969, A3994, A6611, D1101, D1200, D1202, D1202C, D1301, D1402; A3947, A3871, A3872, A3875 and D1205 were read by hand and match (the script's A3871 and A3875 flags came from a second branch and a helper that reads strings). A3875 reads bytes PairFree leaves unused (touch tone at 76, spatial audio switch, effect and sound mode at 79 to 81, AI chat language, MFi, smart ANC at 90, connected device count at 91). | Built 2026-12-22: A3875 volume balance and spatial audio switch (layout bytes 74 and 79 to 81; the earlier note that its balance could not be read was the A3876's reader); the fit test on A3937, A3954, A3955, A3957, A3958, A3968, D1202, D1202C and D1205 (their 5.0.35 fit test providers all send `09 01` and read two codes first). The A3875's spatial mode choice (music 0, movie 2; names from the app's resources, read with jadx --no-src in E:\\Builds\\research\\soundcore-5035-res) is built too. Open: whether spatial audio and LDAC exclude each other on the A3875 (`LdacSpatialMutexSoundHandler`), the fit test's result screens (the A3954 family also returns fit data over 112 bytes). | 2026-12-22, state layouts of the older stacks (A3951, A3933, a3909, A3201, A3116, A3062, A3850, A6610, A3004) compared with the app's own parsers: built the two-device switch of the 3i family and the Q20i, A3910's ear detection, A6610's voice prompt, A3004's auto power off and cycle, and the A3939 and A3961 firmware variants of the touch block (devices.json `buttons.variants`). The A3031 is not in the 5.0.35 app at all, so only a device report can confirm it. | 2026-12-26: the A3961's firmware-below-179 single press, the other open thread from this item, is built and moved to its own item (`soundcore-a3933-firmware-button-variants`, now `built`). Everything else this item's own text left open has now been read: the D1202's and A3875's bytes after the ones PairFree already reads (dual-device audio focus, hearing-loss overlay, touch lock, music rush, audio wake-up, AI chat language, MFi, earphone-in-case) have no model-specific screen and command to build from, for the reasons in `read` below (a separate second-phone module, the cloud AI chat feature, an internal OTA/guide flag, an already-waived Hear ID 5 screen, or no caller at all). Nothing further in this item's layout-vs-app question can be settled by reading; only the A3031 needs a report. Left outside this item on purpose: the A3954 family's full 112-byte fit-pressure curve (`A3951WearFitBean.leftFitData`/`rightFitData`) is read but not drawn anywhere in PairFree, since the fit test already reports pass or fail per side and a curve chart is a new screen, not a protocol gap; `data/wishlist.json` is the right place for that if the owner wants it.",
+      "needs": "A device report for the A3031 (model, firmware and its state reply), since its name is nowhere in the 5.0.35 decompile and only a report can confirm it takes the A3931's layout.",
+      "read": [
+        {
+          "path": "E:/Builds/research/soundcore-full-protocol-2026-11-13/catalogue-security/offline-restored-jadx/sources/com/oceanwing/soundcore/spp/a3951/A3951DeviceManager.java",
+          "what": "the manager for the whole A3951 stack, A3931 included; no A3031 anywhere in it or in any other file of the decompile (grep over every source file, 2026-12-26, zero hits)"
+        },
+        {
+          "path": "E:/Builds/research/soundcore-full-protocol-2026-11-13/catalogue-security/offline-restored-jadx/sources/com/oceanwing/devicecmd/manager/product/d1202/D1202AnalysisService.java",
+          "what": "e1 reads dual-device audio focus, hearing-loss overlay, touch lock, music rush, audio wake-up, AI chat language, MFi and earphone-in-case right after the spatial audio bytes PairFree already reads; none of these has a model-specific screen for the D1202 itself (checked 2026-12-26)"
+        },
+        {
+          "path": "E:/Builds/research/soundcore-full-protocol-2026-11-13/catalogue-security/offline-restored-jadx/sources/com/oceanwing/dualdevice/ui/activity/DualDeviceMainActivity.java",
+          "what": "dual-device audio focus and Music Rush (PopupMusicRushBinding) belong to the separate dualdevice module, which pairs a second phone over its own Bluetooth connection (ConnectionHistoryInfo, a device list) — a different architecture from PairFree's one connection, not a plain setting"
+        },
+        {
+          "path": "E:/Builds/research/soundcore-full-protocol-2026-11-13/catalogue-security/offline-restored-jadx/sources/com/soundcore/translation/translating/aichat/AIChatBizHandler.java",
+          "what": "AI chat language and audio wake-up belong to the cloud AI chat/voice assistant feature (VoiceControlActivity), which needs the app's own account and server; no screen sets either without it"
+        },
+        {
+          "path": "E:/Builds/research/soundcore-full-protocol-2026-11-13/catalogue-security/offline-restored-jadx/sources/com/oceanwing/devicecmd/manager/cmmbt2/Cmm2BtDeviceManager.java",
+          "what": "setTouchLock/M(boolean) is called only from the D1301/D1302/D1303 guide-or-OTA flow to clear the flag afterwards, and read by several More screens to grey themselves out while it is set; no screen offers it as a switch of its own"
+        },
+        {
+          "path": "E:/Builds/research/soundcore-full-protocol-2026-11-13/catalogue-security/offline-restored-jadx/sources/com/oceanwing/devicecmd/model/deviceinfo/Cmm2BtDeviceInfo.java",
+          "what": "getMfiBelong/setMfiBelong and getEarphoneInCase/setEarphoneInCase have no caller anywhere in the app outside their own analysis service (grep over the whole decompile, 2026-12-26): read-only fields with no screen or command"
+        },
+        {
+          "path": "E:/Builds/research/soundcore-full-protocol-2026-11-13/catalogue-security/offline-restored-jadx/sources/com/oceanwing/soundcore/activity/a3875/hearid5/A3875HearId5PreferenceActivity.java",
+          "what": "the A3875's hearing-loss overlay bit belongs to its Hear ID 5 preference screen, which the owner already waived for 0.18.1 (libhid_app.so, not analysed); D1202 parses the same bit position but has no Hear ID 5 screen at all, so for the D1202 it is not-applicable"
+        }
+      ],
+      "evidence": [
+        {
+          "root": "E:/Builds/research/soundcore-full-protocol-2026-11-13/catalogue-security/offline-restored-jadx/sources/com/oceanwing/soundcore/spp/a3951",
+          "glob": "A3951DeviceManager\\.java$",
+          "pattern": "A3931",
+          "expect": "some"
+        }
+      ],
       "reported": "owner 2026-12-22"
     },
     {
       "id": "soundcore-a3933-firmware-button-variants",
       "brand": "soundcore",
-      "status": "open",
+      "status": "built",
       "models": [
         "A3961 (Sport X10, firmware below 179)"
       ],
-      "what": "Found 2026-12-22 comparing the older stacks with the app (5.0.35, A3933DeviceManager). Built the same day: A3939 above firmware 700 (the double and long presses' enabled flags from bytes 137 to 140, `buttons.variants` in devices.json) and the A3961's single presses from firmware 179 (nibble pairs at bytes 138 to 141, write `04 81` and `04 83` with the trailing 1 of `k1`). Open: the A3961's single presses on older firmware, plain bytes 120 to 123 (switch, action, switch, action), whose switch is one for both earbuds written as `04 83` [0, 2, on] (`o1`); the action write for that firmware (A3961CustomUiSelectedVM, `q1`) has not been matched to the plain action byte. | Read 2026-12-22: the action write is the same on every firmware (BaseCustomUiSelectedVM.setCustomItem calls q1 with the action nibbles, both-in value first when both earbuds are in), so on firmware below 179 the app writes a nibble pair while the read side keeps plain bytes 120 to 123; how the older read maps to those nibbles (f1's old branch) is the part not yet settled.",
-      "needs": "Re-read A3933DeviceManager.f1's branch for firmware below 179 and the model's getLeftSingleClick to see which nibble the plain byte stands for, then add the variant.",
+      "what": "Found 2026-12-22 comparing the older stacks with the app (5.0.35, A3933DeviceManager). Built the same day: A3939 above firmware 700 (the double and long presses' enabled flags from bytes 137 to 140, `buttons.variants` in devices.json) and the A3961's single presses from firmware 179 (nibble pairs at bytes 138 to 141, write `04 81` and `04 83` with the trailing 1 of `k1`). Open: the A3961's single presses on older firmware, plain bytes 120 to 123 (switch, action, switch, action), whose switch is one for both earbuds written as `04 83` [0, 2, on] (`o1`); the action write for that firmware (A3961CustomUiSelectedVM, `q1`) has not been matched to the plain action byte. | Read 2026-12-22: the action write is the same on every firmware (BaseCustomUiSelectedVM.setCustomItem calls q1 with the action nibbles, both-in value first when both earbuds are in), so on firmware below 179 the app writes a nibble pair while the read side keeps plain bytes 120 to 123; how the older read maps to those nibbles (f1's old branch) is the part not yet settled. | Settled and built 2026-12-26: `BaseCustomUiSelectedVM.setCustomItem` is not firmware-gated at all, and `BaseSelectedM.getClickTypeClick`'s cases 104/105 (single press) return the plain `0` for the \"other\" state whenever the earbuds are paired as TWS (the normal case), so `BytesUtil.W(0, chosenAction)` collapses to one byte equal to the chosen action id — exactly the plain byte `A3933DeviceManager.f1`'s old branch reads back at bytes 120 to 123 (`single_buttons_old` in data/soundcore/devices.json, `02 81` i.e. `04 81`/`04 83`'s `A3933CmdConstants.f58341y`/`A`). Added a second `buttons.groups` entry for the A3961's base (pre-179) spec, `enabled: \"single\", action: \"single\", off: \"both_sides\"` — the same layout the A3933 itself already uses (`data/soundcore/devices.json`, its own `single` press). `SoundcoreFinalTest.theSportX10sOlderFirmwareReadsItsSinglePressAsThePlainBytesOfTheA3933` covers the read, the per-side action write (`04 81`) and the paired-off write (two plain `04 83` writes, since `o1`'s own hardcoded side-0 call and `k1`'s TWS write both keep the two sides' switch state identical when toggled from the TWS-connected screen).",
       "reported": "owner 2026-12-22"
     },
     {
       "id": "soundcore-a3004-more-settings",
       "brand": "soundcore",
-      "status": "open",
+      "status": "built",
       "models": [
         "A3004 (Q20i)",
         "A3004C"
       ],
-      "what": "Found 2026-12-22 comparing the state layout with the app (A3004AnalysisService.e1, 5.0.35). Built the same day for the A3004 and the A3004C (whose A3004cCmdService is the same): the two-device switch (byte 50), the auto power off switch and index from firmware 4.27 (52, 53; the list is A3952PowerOffModel's 30, 60, 90 and 120 minutes; write 01 86, never as the last index) and the sound mode cycle (bits at byte 56, write 06 82). Open: the single and double press actions of the touch block (a length byte N at 54, the single action at 55, the double action at 56): the user's report (data/soundcore/reports/A3004_05.08.txt, 05.08) holds 03 04 07 there, N is 3, so the double action and the cycle byte are the same byte. The app's touch screen (A3004CustomUIActivity, A3004CustomUiSingleFragment) writes through methods that are native in the restored code, so what it sends is not known.",
-      "needs": "Disassemble the native bodies of A3004CustomUiSingleFragment and A3004CustomUIActivity (the dex in E:\\Builds\\research\\soundcore-full-protocol-2026-11-13\\catalogue-security\\native-offline-restored and the app's native library, as for JBL) to find the write of the single and double press and the cycle, then add the touch block and its rows; compare A3004cCmdService before offering anything on the A3004C.",
+      "what": "Found 2026-12-22 comparing the state layout with the app (A3004AnalysisService.e1, 5.0.35). Built the same day for the A3004 and the A3004C (whose A3004cCmdService is the same): the two-device switch (byte 50), the auto power off switch and index from firmware 4.27 (52, 53; the list is A3952PowerOffModel's 30, 60, 90 and 120 minutes; write 01 86, never as the last index) and the sound mode cycle (bits at byte 56, write 06 82). Open: the single and double press actions of the touch block (a length byte N at 54, the single action at 55, the double action at 56): the user's report (data/soundcore/reports/A3004_05.08.txt, 05.08) holds 03 04 07 there, N is 3, so the double action and the cycle byte are the same byte. The app's touch screen (A3004CustomUIActivity, A3004CustomUiSingleFragment) writes through methods that are native in the restored code, so what it sends is not known. | Settled 2026-12-26, and nothing further to build: A3004CustomUiSingleFragment's native-stubbed methods (callbackDisMiss, updateCbState, updateUI, and the rest) are the packer's shell restoring plain UI glue (checkbox rendering, dismiss animation), not a genuine JNI body; its one decompiled method, onClick, only sets local isAncSelected/isTransSelected/isNormalSelected fields with no send of its own. A3004CustomUIActivity (fully decompiled, not shell-restored) and A3004CustomUiVM.createData show there is no real double-press feature at all: ClickType.DoubleTab's row is a fixed CustomCallItemBean with a hardcoded description, never an HwCustomItemBean, so clicking it does nothing in the real app; byte 56 (`A3004AnalysisService.e1`, T0's generic LeftDoubleClick read, re-read three bits at a time by BytesUtil.K) has no second meaning to find. ClickType.SingleTab's row (openSingleFragment) is not a generic action picker either: A3004CustomUiVM.getSingleDesc/getAmbientSoundDes read the same isAncSelected/isTransSelected/isNormalSelected fields that e1 fills from byte 56's bitmask, and DeviceInfoUtil's shared handler for that screen (its product-code branch for A3004: Cmm2BtDeviceManager.g5, six-bool, else h5 for the D120x family, else f5 for A3953) all build command 06 82 through CmmBtCmdService.F0/K0 (Cmm2CmdData.f28118s1) — the identical wire command the sound mode cycle already reads and writes. So the \"single press\" screen is the already-built ambient_sound_mode_cycle feature (SoundcoreTouch.setNoiseCycle, SoundcoreCommand.SOUND_MODE_CYCLE), reached from a second entry point in the real app; both A3004 and A3004C already carry ambient_sound_mode_cycle in extra_features and already offer it. No Kotlin or data change was needed.",
       "reported": "owner 2026-12-22"
     },
     {
@@ -11335,9 +11401,9 @@
       "models": [
         "HONOR Earbuds 3 Pro (IRO-T10)"
       ],
-      "status": "open",
-      "what": "Issue #513: the fit test always ends with 'No result'. PairFree plays a test sound on the phone (HonorTalk.fitSound = hasFit); about 0.3 s later the earbuds push 'too noisy' twice, because HONOR AI Space's own fit test plays nothing on the phone. The screen also wrongly says noise control turns off for the test (it looks the model up in the SOUNDPEATS table only, so fitKeepsAnc had no effect for any other brand). A pull request (#514, by the reporter) turns the phone sound off for HONOR and has the fit screen use modelOf instead of a SOUNDPEATS-only lookup; not yet merged.",
-      "reported": "issue #513, 2026-12-25; fix proposed in pull request #514",
+      "status": "built",
+      "what": "Issue #513: the fit test always ends with 'No result'. PairFree plays a test sound on the phone (HonorTalk.fitSound = hasFit); about 0.3 s later the earbuds push 'too noisy' twice, because HONOR AI Space's own fit test plays nothing on the phone. The screen also wrongly says noise control turns off for the test (it looks the model up in the SOUNDPEATS table only, so fitKeepsAnc had no effect for any other brand). | Built: pull request #514 (by the reporter) merged 2026-12-26 (PairFree 0.45.0) — EarbudState.fitSound now defaults to false with no HONOR override (HonorTest.kt's theFitTestPlaysNothingOnThePhoneAndKeepsNoiseControl asserts it), and FitTestScreen.kt uses the shared modelOf(device, state) lookup instead of the SOUNDPEATS-only table, so fitKeepsAnc applies for every brand.",
+      "reported": "issue #513, 2026-12-25; fixed in pull request #514",
       "read": [
         {
           "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/honor/HonorTalk.kt",
@@ -11359,10 +11425,23 @@
       "models": [
         "HONOR Earbuds 3 Pro (IRO-T10)"
       ],
-      "status": "open",
-      "what": "Issue #513: with Ultra chosen, turning noise control off and reconnecting makes the strength shown start at Cozy (the earbuds answer 2b2a 01=0000, so level becomes 0), and the first switch back to Cancelling then writes 2b04 01=0100 (Cozy) instead of the level last chosen. Not read beyond the report's own trace.",
-      "reported": "issue #513, 2026-12-25",
-      "needs": "A device report after the same steps (choose a strength, turn noise control off, reconnect, turn it back on) to confirm 2b2a always reports 0 there, or whether a different read (2b63, which answers once after reconnect with the last-used value in other sequences) should be preferred."
+      "status": "built",
+      "what": "Issue #513: with Ultra chosen, turning noise control off and reconnecting makes the strength shown start at Cozy (the earbuds answer 2b2a 01=0000, so level becomes 0), and the first switch back to Cancelling then writes 2b04 01=0100 (Cozy) instead of the level last chosen. Not read beyond the report's own trace. | Built 2026-12-26: HonorTalk.kt noise() set level from any NOISE_READ reply when level was still null, including an off-mode (mode=0) reply whose strength byte is always 0 — that zeroed the remembered strength on reconnect before the user ever switched ANC back on. Changed the guard to \"if (mode == 1) level = strength\" so only an on-mode reply updates the remembered level; an off-mode reply (strength always 0) no longer overwrites it. Regression test theEarbuds3ProKeepsItsStrengthWhileNoiseControlIsOff (HonorTest.kt) feeds strength=2/mode=1 (expects \"hn_ultra\"), then strength=0/mode=0 (ANC off), then asserts set(ANC_MODE, 1) writes tlv(1, b(1, 2)) (mode=1, strength still 2) rather than reverting to strength 0.",
+      "reported": "issue #513, 2026-12-25; fixed 2026-12-26",
+      "read": [
+        {
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/honor/HonorTalk.kt",
+          "what": "noise(fields) set level from any NOISE_READ reply whenever level was still null, including an off-mode (mode=0) reply whose strength byte is always 0, which zeroed the remembered strength on reconnect before the user switched ANC back on."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/honor",
+          "glob": "HonorTalk\\.kt$",
+          "pattern": "if \\(mode == 1\\) level = strength",
+          "expect": "some"
+        }
+      ]
     },
     {
       "id": "honor-earbuds-3-pro-labels",
@@ -11370,9 +11449,9 @@
       "models": [
         "HONOR Earbuds 3 Pro (IRO-T10)"
       ],
-      "status": "open",
-      "what": "Issue #513, three label problems: both find buttons show the action label ('Make the earbuds beep') instead of their titles, so Ring left and Ring right cannot be told apart; the triple-tap row shows with 'No action' as its only choice, because 0126 answers 03=09ff and action 09 has no word in COMMAND_WORDS, while HONOR AI Space has no triple tap for this model; and the notification's second button is preselected to Game mode though this model has none (Status.kt: 'By default the first steps the noise mode, the second turns game mode on or off', with no per-model check). A pull request (#514, by the reporter) renames the find labels and hides a tap row when 'No action' is its only choice; the notification default is not covered by that pull request.",
-      "reported": "issue #513, 2026-12-25; two of three fixes proposed in pull request #514",
+      "status": "built",
+      "what": "Issue #513, three label problems: both find buttons show the action label ('Make the earbuds beep') instead of their titles, so Ring left and Ring right cannot be told apart; the triple-tap row shows with 'No action' as its only choice, because 0126 answers 03=09ff and action 09 has no word in COMMAND_WORDS, while HONOR AI Space has no triple tap for this model; and the notification's second button is preselected to Game mode though this model has none (Status.kt: 'By default the first steps the noise mode, the second turns game mode on or off', with no per-model check). | Built: pull request #514 (merged 2026-12-26, PairFree 0.45.0) renamed the find labels (data/honor/rows.json, HonorRows.kt: setting_hw_ring_left/right) and hid a tap row whose only offered choice is HonorTalk.NONE (listed()'s options.all check). The notification default, not covered by #514, was fixed the same day: StatusService.kt's build() now shows nothing for the second button when the model's offered switches (ToggleKeys.offered) do not include game mode, instead of always defaulting to it.",
+      "reported": "issue #513, 2026-12-25; fixed in pull request #514 plus a same-day fix for the notification default",
       "read": [
         {
           "path": "android/app/src/main/kotlin/io/github/omegadestroyer/pairfree/status/Status.kt",
@@ -11394,8 +11473,8 @@
       "models": [
         "Every model of every brand with no equalizer built"
       ],
-      "status": "open",
-      "what": "Issue #513: HONOR AI Space has no equalizer for the Earbuds 3 Pro, and the Sound tab's 'no equalizer' text (eq_unavailable in strings.xml) names 'the official PeatsAudio app', which is SOUNDPEATS' app, on every brand, not only HONOR's. The string is shared app-wide with no brand placeholder.",
+      "status": "built",
+      "what": "Issue #513: HONOR AI Space has no equalizer for the Earbuds 3 Pro, and the Sound tab's 'no equalizer' text (eq_unavailable in strings.xml) names 'the official PeatsAudio app', which is SOUNDPEATS' app, on every brand, not only HONOR's. The string is shared app-wide with no brand placeholder. | Built 2026-12-26: SOUNDPEATS got its own EqNote.SOUNDPEATS/eq_soundpeats string naming PeatsAudio; the shared eq_unavailable text every other brand falls back to is now brand-neutral ('the earbuds' own official app').",
       "reported": "issue #513, 2026-12-25",
       "read": [
         {
@@ -12704,14 +12783,13 @@
         "Philips TAT5556",
         "Philips TAH8856"
       ],
-      "status": "open",
-      "what": "About 17 catalogue models speak the same Philips API Command frame over Bluetooth LE GATT instead of classic SPP (tool/Define.java's uuid1 service 80727376-7380-8372-6965-688072797869, uuid2 characteristic 80727376-7380-8365-8665-667669658073); PairFree's BrandSpec only opens the default classic serial link so far.",
+      "status": "built",
+      "what": "About 17 catalogue models speak the same Philips API Command frame over Bluetooth LE GATT instead of classic SPP (tool/Define.java's uuid1 service 80727376-7380-8372-6965-688072797869, uuid2 characteristic 80727376-7380-8365-8665-667669658073, MTU 256 from service/BleService.java's requestMtu). PhilipsSpec.open now opens that service (GattUuids.PHILIPS, android/core's brands/Transport.kt) when the model's `transport` is \"ble\", falling through to the default classic serial link otherwise; PhilipsSession's frame codec needed no change, since the wire format is identical on both transports.",
       "reported": "Philips integration, 2026-12-25",
-      "needs": "A BrandSpec.open override opening the BLE service above and wiring it to the same PhilipsSession/PhilipsFrameReader; no user input needed, reading and building settle it.",
       "read": [
         {
           "path": "docs/philips/PROTOCOL.md",
-          "what": "Section 2: the BLE service and characteristic Philips' own BLE path uses (tool/Define.java's uuid1/uuid2), and that PairFree does not open it yet."
+          "what": "Section 2: the BLE service and characteristic Philips' own BLE path uses (tool/Define.java's uuid1/uuid2), and that PairFree did not open it yet."
         }
       ],
       "evidence": [
@@ -12719,7 +12797,7 @@
           "root": "android/core/src/main/kotlin/io/github/omegadestroyer/pairfree/brands",
           "glob": "Philips\\.kt$",
           "pattern": "override.*fun open\\(",
-          "expect": "none"
+          "expect": "some"
         }
       ]
     },
@@ -12728,25 +12806,49 @@
       "brand": "philips",
       "models": [
         "Philips Fidelio L4",
+        "Philips Fidelio L4 SE",
         "Philips Fidelio T1",
         "Philips Fidelio T2",
+        "Philips TAT8506",
+        "Philips TAA7507"
+      ],
+      "status": "built",
+      "what": "Airoha-chip models run their equalizer through the official Airoha SDK (blesdk/EQDeviceFactory.getEQDevice returns Airoha156xEQDevice) rather than hand-rolled RACE frames, and one of three bundled AirohaPeqMgr implementations handles the SDK's PEQ_INFO flow depending on chip generation. Pushing the trace past AirohaPeqMgr into its own source (com.airoha155x.android.lib.peq.AirohaPeqMgr for the name155x list, com.airoha.libpeq.AirohaPeqMgr for name156x, both read in full) found this is not a new protocol: com.airoha.libpeq.AirohaPeqMgr's NVKEY_AUDIO_PATH/NVKEY_AUDIO_GROUP_BASE/NVKEY_AUDIO_COEF_BASE/AUDIO_CUSTOM_COEF_OFFSET (0xF233/0xF234/0xF260/28) are byte-for-byte data/jbl/commands.json's airoha.peq map, already generated into JblRace.PEQ_* and consumed by JblAirohaEq.kt; com.airoha155x's savePeqCoef/savePeqUiData formulas (i+62075, i+61183) resolve to 0xF27C-F/0xEF00-3, exactly JblRace.PEQ_COEF_BASE+PEQ_CUSTOM_OFFSET+offset and PEQ_UI_DATA+offset for custom slots 0-3. PeqBandInfo/PeqUiDataStru/CoefParamStruct's getRaw() byte layouts match JblAirohaEq's uiData/coefBlocks/planRead exactly, and so do the RACE command ids and the transport UUID (00000000-0000-0000-0099-AABBCCDDEEFF, data/jbl/commands.json's airoha.spp_uuid and GattUuids.AIROHA). This was Dell's and Skullcandy's exact situation: both already reuse JblAirohaEq/JblRace/RaceChip directly from the jbl package, and Philips now does the same (PhilipsAirohaEqTalk, protocol.philips). The only real gap was architectural: Airoha156xEQDevice's constructor shows the vendor's own app disconnects its main channel (BaseApplication.getBleService().SppDisConnect()) before opening the Airoha one, since every other Airoha brand's RACE channel is its only one. Built: DriverHost gained a transport: Transport? property (null by default, so no other brand's DriverHost implementation changes; BrandDriver.kt), which PhilipsDriver.runAirohaSwap (brands/Philips.kt) uses to open a second, temporary classic-SPP channel to JblRace.SPP_UUID after closing DriverHost.link (the main one, safe to close at any time per ControlLink's own contract) and running PhilipsAirohaEqTalk's conversation on it (the chip-name read from NV key 1002, then the write Airoha156xEQDevice.setEqValue itself sends: six peaking bands at 100/400/1000/2500/6300/12000 Hz, Q 2.0 fixed, index 101, all four sample rates, read from Airoha156xEQDevice.java's own mStringFreqs/mStringQs/createsUiData/setEqValue, which also take no frequency or Q from the user, so PairFree offers none either). The main channel's own existing reconnect (EarbudsConnection's retry loop, unchanged) brings it back once the temporary one closes; this needed no other change to EarbudsConnection, Conversation or any other brand. Scoped to the six classic-SPP Airoha models (Fidelio L4/L4 SE, T1/T2, TAT8506, TAA7507): the six BLE-only Airoha models (transport: \"ble\") reach the chip a different way this pass did not read, so they keep PhilipsSession's existing empty EQ (PhilipsSession.isAirohaEq), unchanged and not regressed.",
+      "reported": "Philips integration, 2026-12-25; protocol fully resolved 2026-12-26; the channel swap and the write built 2026-12-27",
+      "read": [
+        {
+          "path": "docs/philips/PROTOCOL.md",
+          "what": "Section 5, 'Airoha-chip models': the full trace from EQDeviceFactory through both AirohaPeqMgr implementations to concrete NV keys, RACE command ids, the transport UUID and Airoha156xEQDevice's own six fixed bands, all matching JBL's/Dell's existing JblAirohaEq/JblRace code, and the channel-swap capability built from it."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/philips",
+          "glob": "PhilipsAirohaEqTalk\\.kt$",
+          "pattern": "JblAirohaEq",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "philips-airoha-eq-ble",
+      "brand": "philips",
+      "models": [
         "Philips TAT8505",
         "Philips TAT5505",
         "Philips TAH5205",
         "Philips TAA4205",
         "Philips TAH8856",
-        "Philips TAT5506",
-        "Philips TAT8506",
-        "Philips TAA7507"
+        "Philips TAT5506"
       ],
       "status": "open",
-      "what": "Airoha-chip models run their equalizer through the chip's own NV-key path (blesdk/EQDeviceFactory.getEQDevice returns Airoha156xEQDevice, 461 lines) instead of the generic customisation-EQ commands; only the class's existence and size were read this pass, not its NV-key layout.",
-      "reported": "Philips integration, 2026-12-25",
-      "needs": "Reading Airoha156xEQDevice.java in full and porting its NV-key writes, as CLAUDE.md's Airoha PEQ rule already allows (JBL's and Skullcandy's PEQ); no user input needed.",
+      "what": "Split out of philips-airoha-eq (2026-12-27), which built the Airoha-chip equalizer for the six classic-SPP models by swapping the main channel for a temporary one opened on JblRace.SPP_UUID (PhilipsDriver.runAirohaSwap, PhilipsAirohaEqTalk) and running Airoha156xEQDevice's own RACE PEQ write on it. These six models are transport: \"ble\" (ble_only in data/philips/commands.json): Airoha156xEQDevice's constructor disconnects BaseApplication.getBleService() (the classic SPP link) before opening the chip's own connection, which this pass read and ported; it was not read whether or how the same class reaches the chip over BLE instead, nor whether the BLE GATT service it uses is the same AIROHA_SERVICE PhilipsSession already opens for these models or a second one, so wiring the same swap through the BLE transport here would be guessing. PhilipsSession.isAirohaEq still reports no EQ for them, unchanged and not regressed by the classic-SPP build.",
+      "reported": "split out of philips-airoha-eq, 2026-12-27",
+      "needs": "Reading Airoha156xEQDevice's BLE connection path (and whichever GATT service/characteristics it opens on these six models) in the Philips APK to see whether it reuses the already-open AIROHA_SERVICE channel or opens a second BLE channel the way the classic-SPP models open a second classic one; no user input needed, only more reading.",
       "read": [
         {
           "path": "docs/philips/PROTOCOL.md",
-          "what": "Section 5, 'Airoha-chip models': EQDeviceFactory.getEQDevice returns Airoha156xEQDevice for the name155x/name156x lists; only the class's existence and size (461 lines) were read, not its NV-key layout."
+          "what": "Section 5, closing paragraph: the classic-SPP build and its explicit scoping away from the six BLE-only Airoha models."
         }
       ],
       "evidence": [
@@ -12764,21 +12866,45 @@
       "models": [
         "Models whose GET_ANC_SUPPORT_LIST answers with the PSAP bit"
       ],
-      "status": "open",
-      "what": "AMB_STATUS value 7 (PSAP, a hearing-aid preset mode) and its own preset/band commands (NOTIFICATION_PSAP_PRESET_CHANGE 0x81e5, NOTIFICATION_PSAP_SET_RTK_COMMAND_RESULT 0x81f0, the RtkPsapSupport feature bit) were found but not read in enough depth to build a screen for this pass.",
-      "reported": "Philips integration, 2026-12-25",
-      "needs": "Reading the PSAP preset/band GET and SET ids and the screen that uses them; no user input needed.",
+      "status": "built",
+      "what": "AMB_STATUS value 7 (PSAP, a hearing-aid preset mode) splits into two different per-model implementations. The simple one is built as its own row (philips_psap_preset, not folded into the shared noise-control choice): choice/AwarenessDlgT6908.java's onClick sends SET_PSAP_ENTER_HA_MODE (0x81ef, one byte, 0 for Natural and 1 for every other preset) then SET_PSAP_PRESET_VALUE (0x81e4, one byte: 0 Natural, 1 Balance, 2 Vocals, 3 Brightness), read back with GET_PSAP_PRESET_VALUE (0x81e3). The fifth preset, \"My Hearing\" (byte 4), is left out: it needs a completed on-phone hearing test and the fine-tuning path below (philips-psap-fine-tuning).",
+      "reported": "Philips integration, 2026-12-25; the simple preset switch built 2026-12-26",
       "read": [
         {
           "path": "docs/philips/PROTOCOL.md",
-          "what": "Section 4: AMB_STATUS value 7 is PSAP; NOTIFICATION_PSAP_PRESET_CHANGE and NOTIFICATION_PSAP_SET_RTK_COMMAND_RESULT were found in SdkApi.java but their GET/SET pair and payload were not traced."
+          "what": "Section 4: AMB_STATUS value 7 is PSAP; AwarenessDlgT6908's two-command sequence read in full and wired into PhilipsSession.psapPreset/psapFrames."
         }
       ],
       "evidence": [
         {
           "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/philips",
           "glob": "PhilipsSession\\.kt$",
-          "pattern": "psap|PSAP",
+          "pattern": "psapPreset",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "philips-psap-fine-tuning",
+      "brand": "philips",
+      "models": [
+        "Models whose GET_PSAP_PRESET_FEATURE_SUPPORT_LIST offers the per-band/volume/noise/beam-forming controls"
+      ],
+      "status": "open",
+      "what": "A second, unrelated screen (activity/PsapPresetActivity.java, 304 lines: PSAP_EQ_BAND enum Bass/Mid/Treble/Ultra, PSAP_EQ_CHANNEL enum Left/Right/Both) builds large opaque parameter blocks through Realtek's com.realsil.sdk.audioconnect.hearingaid.HearingAidParamGenerator (768 lines: generateEqVolumeBalanceParam/generateGraphicEqValueParam/generateHaBalanceAdjustParam/generateHaVolumeAdjustParam/generateHearingCompensationParam) sent via SET_PSAP_HA_EQ_BAND_VALUE (0x81e9), SET_PSAP_HA_VOLUME_VALUE (0x81e7), SET_PSAP_HA_NOISE_REDUCTION_VALUE (0x81ea) and SET_PSAP_HA_BEAM_FORMING_VALUE (0x81ec). HearingAidParamGenerator's g()/h() methods (read in full) are not private or obfuscated: they are short Java that hands off to native code. Extracting config.arm64_v8a.apk from the reference .xapk and listing lib/arm64-v8a/librtk-hearing-aid.so's dynamic symbols (readelf-equivalent via pyelftools) found all eleven native functions exported and unstripped: H2dParamGenerator.native_generate_ha_data_params/native_generate_ha_effect_params, one native_generate_typeN_payload per effect (N=3,4,5,6,8,9,11,12,13,14,16) and WdrcPayloadGenerator.native_generate_wdrc_payload. Disassembling native_generate_ha_data_params (ARM64, 612 bytes, capstone) found a 2-byte 0x01 0x02 header followed by the three input arrays' lengths and a length-prefixed copy of their concatenation, before the trail led into further undisassembled helper calls (likely std::vector/string builders); the other ten functions were not started. Two web searches (Realtek's audioconnect/hearing-aid SDK; OpenSCQ30 or another open-source earbuds project reading the same format) found no public documentation of this byte layout. This is real, tractable native reverse-engineering (CLAUDE.md's 'before saying something cannot be done'), not a dead end, but finishing all eleven functions correctly for a hearing-aid feature without hardware to verify against is more than one pass could responsibly finish.",
+      "reported": "split out of philips-psap-mode, 2026-12-26",
+      "needs": "Disassembling the remaining native functions in librtk-hearing-aid.so (H2dParamGenerator.native_generate_ha_effect_params and the ten type-payload/WDRC generators) to recover ProgramConfigInfo's exact wire layout; no user input needed, only more reading, though verifying the result against real hardware before shipping it would reduce the risk of an incorrect hearing-aid configuration.",
+      "read": [
+        {
+          "path": "docs/philips/PROTOCOL.md",
+          "what": "Section 4, second and third paragraphs: HearingAidParamGenerator read in full, librtk-hearing-aid.so's eleven exported JNI functions, and the partial disassembly of native_generate_ha_data_params."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/philips",
+          "glob": "PhilipsSession\\.kt$",
+          "pattern": "81e7|81e9|81ea|81ec|HearingAidParamGenerator",
           "expect": "none"
         }
       ]
@@ -12789,22 +12915,21 @@
       "models": [
         "Models whose GET_CUSTOMIZATION_EQ_SUPPORT_LIST reports CustomEqPlusSupport"
       ],
-      "status": "open",
-      "what": "A nine-band 'Custom Plus' curve (CustomEqPlusSupport, CustomEqPlusBandNumberSupport, SET CUSTOMIZATION_PLUS_EQ_BAND_VALUE) exists on some models alongside the built six-band curve; not built this pass.",
+      "status": "built",
+      "what": "A nine-band 'Custom Plus' curve exists on some models alongside the six-band one: GET_CUSTOMIZATION_EQ_SUPPORT_LIST (0x80A0) byte 1 bit 0 is CustomizationEqSupport.CustomEqPlusSupport, and NewSoundEffectFragment.java's custom_plus_seek_bar1..9 confirm it is nine sign-magnitude gain bytes with no frequency on the wire, same as the six-band curve. PhilipsSession now decodes that bit (customPlusSupported) and, when set, offers eqBandsHz as nine brand-neutral bands and writes them with GET_80A7/SET_80A8 (added to data/philips/commands.json) instead of GET_80A1/SET_80A2, selecting the curve first with SET_8092=0x4F (see philips-named-eq-presets).",
       "reported": "Philips integration, 2026-12-25",
-      "needs": "Reading CUSTOMIZATION_PLUS_EQ_BAND_VALUE's GET/SET ids and wiring a second BandEq slot or an equivalent (a shared architecture question, not Philips-specific); no user input needed.",
       "read": [
         {
           "path": "docs/philips/PROTOCOL.md",
-          "what": "Section 5: CustomizationEqSupport.java's CustomEqPlusSupport/CustomEqPlusBandNumberSupport fields and MyHome.java's nine-byte sign-magnitude Custom Plus write, not wired into PairFree's BandEq."
+          "what": "Section 5: CustomizationEqSupport.java's CustomEqPlusSupport/CustomEqPlusBandNumberSupport fields and MyHome.java/NewSoundEffectFragment.java's nine-byte sign-magnitude Custom Plus write, now wired into PairFree's BandEq."
         }
       ],
       "evidence": [
         {
           "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/philips",
           "glob": "PhilipsSession\\.kt$",
-          "pattern": "CustomEqPlus|CUSTOMIZATION_PLUS",
-          "expect": "none"
+          "pattern": "customPlusSupported",
+          "expect": "some"
         }
       ]
     },
@@ -12814,18 +12939,17 @@
       "models": [
         "Models whose GET_EQUALIZER_SUPPORT_LIST answers"
       ],
-      "status": "open",
-      "what": "GET_EQUALIZER_STATUS/SET_EQUALIZER_STATUS_VALUE (0x8091/0x8092): the wire byte for each named preset is each model's own screen's own index (MyHome.java), not a table shared across the catalogue; EqualizerSupport.java's bit order does not match it. Not sent (data/unused_ids.json: PhilipsCommands.GET_8091, .SET_8092).",
+      "status": "built",
+      "what": "GET_EQUALIZER_STATUS/SET_EQUALIZER_STATUS_VALUE (0x8091/0x8092): re-reading MyHome.java's setEQEffectOn/setCustomPlusEQEffect/setEQEffectOff (shared by both SoundEffectFragment.java and NewSoundEffectFragment.java) found the earlier claim wrong: the wire byte is one fixed table across every screen (1 Bass, 2 Voice, 3 Powerful, 4 Treble, 0x3F Custom, 0x4F Custom Plus, 0 off), not a per-model index; EqualizerSupport.java's 20 named-preset booleans were confirmed (by grep) unused outside that class itself, so they never entered the picture. What varies per model is only which of the four named presets GET_CUSTOMIZATION_EQ_SUPPORT_LIST (0x80A0) byte 0 says exist (bits 0-3, already read for the EQ-support flag; now decoded fully). PhilipsSession.eqPresetNames/eqPresetFrames now use this.",
       "reported": "Philips integration, 2026-12-25",
-      "needs": "Reading each model's own screen class (there is no shared one) to find its preset-index-to-name mapping; no user input needed, just more reading per model.",
       "read": [
         {
           "path": "docs/philips/PROTOCOL.md",
-          "what": "Section 5: MyHome.java sends soundType.index per the model's own screen, not a shared id-to-name table; EqualizerSupport.java's bit order does not match it."
+          "what": "Section 5: MyHome.java's setEQEffectOn/setCustomPlusEQEffect/setEQEffectOff send the same fixed preset byte on every screen; EqualizerSupport.java's 20 names are confirmed unused outside itself."
         },
         {
           "path": "data/unused_ids.json",
-          "what": "The philips section's GET_8091/SET_8092 entries explaining why they are not sent."
+          "what": "The philips section's GET_8091/SET_8092 entries were removed once PhilipsSession started using those identifiers."
         }
       ],
       "evidence": [
@@ -12833,7 +12957,7 @@
           "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/philips",
           "glob": "PhilipsSession\\.kt$",
           "pattern": "GET_8091|SET_8092",
-          "expect": "none"
+          "expect": "some"
         }
       ]
     },
@@ -12877,14 +13001,13 @@
       "models": [
         "All Philips products"
       ],
-      "status": "open",
-      "what": "GET_BATTERY_CHARGE_STATUS (0x80E0, a 3-bit charging-state flag) is read by the app but not wired into any PairFree row this pass; not even listed in data/philips/commands.json yet, so the gap audit does not see it.",
+      "status": "built",
+      "what": "GET_BATTERY_CHARGE_STATUS (0x80E0): SdkApi.java's Get_Battery_Charge_Status reads `bArr[7] & 7` and MyHome.java's updateBatteryLevel treats bit 0 as the left earbud charging and bit 1 OR bit 2 as the right one charging ((i5 & 2) == 2 || (i5 & 4) == 4). Added to data/philips/commands.json and wired as two per-earbud Information rows (philips_charging_left/right, data/philips/rows.json) that show only while that earbud is actually charging, the same convention HOCO and GOBOULT use.",
       "reported": "Philips integration, 2026-12-25",
-      "needs": "Adding the id to data/philips/commands.json and a PairFree row (an Information row, most likely); no user input needed.",
       "read": [
         {
           "path": "docs/philips/PROTOCOL.md",
-          "what": "Section 7: GET_BATTERY_CHARGE_STATUS (0x80E0) is read by the app but not yet listed in data/philips/commands.json or wired into a row."
+          "what": "Section 7: GET_BATTERY_CHARGE_STATUS (0x80E0) is read by the app; now listed in data/philips/commands.json and wired into two Information rows."
         }
       ],
       "evidence": [
@@ -12892,7 +13015,7 @@
           "root": "data/philips",
           "glob": "commands\\.json$",
           "pattern": "80E0",
-          "expect": "none"
+          "expect": "some"
         }
       ]
     },
@@ -12932,7 +13055,7 @@
       "evidence": []
     },
     {
-      "id": "ugreen-legacy-chip-models",
+      "id": "ugreen-legacy-jieli-classic",
       "brand": "ugreen",
       "models": [
         "HiTune T6",
@@ -12949,7 +13072,6 @@
         "HiTune Max2",
         "HiTune Max5",
         "HiTune Max5c",
-        "HiTune Max6",
         "Studio Pro",
         "Studio Max2",
         "Retro3",
@@ -12957,10 +13079,55 @@
         "H6 Pro",
         "H6 Pro+",
         "LightBuds Pro",
+        "ClipBuds Pro"
+      ],
+      "status": "built",
+      "what": "22 of the 26 JieLi-chip legacy models (ugreen-legacy-chip-models' original list) speak JieLi's own RCSP over classic RFCOMM SPP, the same UUID the current-generation models use. Read 2026-12-26 to settle what the previous pass left open: com.ugreen.common.BleUUIDs's own static per-model map (read by com.ugreen.rnmodule.ear.cache.UGREENBluetoothStateCache.c, which com.ugreen.rnmodule.ear.controller.LegacyEarLink.g and UGREENEarConnectionController.m use to choose connectBle or connectSpp by the device's exact Bluetooth name) gives ISBLE=false (classic RFCOMM) for every one of these 22, with the standard SPP UUID 00001101-0000-1000-8000-00805F9B34FB; com.ugreen.bluetooth.BluetoothConnection/BTConnectManager and com.ugreen.unisdk.bluetooth.BTSocket/SPPUtil confirm UGREEN's own brand-wide connection class only ever opens createRfcommSocketToServiceRecord. UgreenLegacyJieliSession (protocol/ugreen/UgreenLegacyJieli.kt) reads battery and firmware through JieLi's target-information and advertised-battery attributes with RcspFrame/RcspParser (protocol/qcy/RcspFrame.kt, already used by QCY, HOCO, Goboult, KZ and boAt): no touch-control, noise-mode or equalizer write was traced to these models from com.ugreen's own code, so nothing else is sent.",
+      "reported": "UGREEN integration, 2026-12-25; built 2026-12-26",
+      "needs": "A device report to confirm a real earbud answers as JieLi's generic RCSP opcodes describe, and to find whether com.ugreen sends any further UGREEN-specific command to these particular models that this pass's static reading missed.",
+      "read": [
+        {
+          "path": "E:/Builds/ugreen-2026-12-25/jadx-out/sources/com/ugreen/common/BleUUIDs.java",
+          "what": "The static 'Earphone' map: ISBLE, SERVICE_ID, CHARACTERISTIC_SEND/RECEIVE per exact model name, plus a 'default' fallback entry; ISBLE=false and SERVICE_ID=00001101-... for every one of these 22 (either explicitly or through the default)."
+        },
+        {
+          "path": "E:/Builds/ugreen-2026-12-25/jadx-out/sources/com/ugreen/rnmodule/ear/cache/UGREENBluetoothStateCache.java",
+          "what": "c(name, productCode, ...) reads BleUUIDs.f16791a[\"Earphone\"] by the device's exact name (falling back to \"default\") into the ISBLE flag LegacyEarLink.g() later reads."
+        },
+        {
+          "path": "E:/Builds/ugreen-2026-12-25/jadx-out/sources/com/ugreen/rnmodule/ear/controller/LegacyEarLink.java",
+          "what": "c()/d() are the BLE and classic-SPP connect entry points; g() is the static dispatch read from UGREENBluetoothStateCache's ISBLE flag."
+        },
+        {
+          "path": "E:/Builds/ugreen-2026-12-25/jadx-out/sources/com/ugreen/rnmodule/ear/controller/UGREENEarConnectionController.java",
+          "what": "m() (gotoConnectDevice): for a device with no Target in the schema-driven registry, calls LegacyEarLink.g() and then c() (BLE) or d() (SPP)."
+        },
+        {
+          "path": "E:/Builds/ugreen-2026-12-25/jadx-out/sources/com/ugreen/bluetooth/BluetoothConnection.java",
+          "what": "The unified connection class's write log line ('channel=SPP') and its connect loop, both classic RFCOMM only, never BLE GATT."
+        },
+        {
+          "path": "E:/Builds/ugreen-2026-12-25/jadx-out/sources/com/ugreen/unisdk/bluetooth/BTSocket.java",
+          "what": "device.createRfcommSocketToServiceRecord(UUID.fromString(uuid)) - the socket every one of these models' connection goes through."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/ugreen",
+          "glob": "UgreenLegacyJieli\\.kt$",
+          "pattern": "class UgreenLegacyJieliSession",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "ugreen-legacy-chip-models",
+      "brand": "ugreen",
+      "models": [
+        "HiTune Max6",
+        "S8",
         "H6 Magic",
         "LightBuds Magic",
-        "S8",
-        "ClipBuds Pro",
         "HiTune S7",
         "HiTune S7 Air",
         "FitBuds",
@@ -12974,13 +13141,49 @@
         "LightBuds"
       ],
       "status": "open",
-      "what": "About 37 older UGREEN earbuds use two chip SDKs the app also bundles (JieLi's com.jieli.bluetooth_connect/libjl_*.so, Realtek's com.realsil.sdk.bbpro), neither of which speaks the schema-driven protocol docs/ugreen/PROTOCOL.md describes; assets/link-policy/unsupported-devices.json names which of these ~37 models uses which chip. Reading each SDK's own frame format and control flow would be a second integration of a size similar to this one, which this session's time did not allow.",
-      "reported": "UGREEN integration, 2026-12-25",
-      "needs": "Reading the JieLi and Realtek SDKs' own frame formats and the app's control-flow classes for each (jadx on the same APK already has this); no user report is required to start.",
+      "what": "15 of the ~37 older UGREEN earbuds remain uncovered after ugreen-legacy-jieli-classic's 22 JieLi models were built 2026-12-26. Pushed further the same day on the owner's 'build, don't just read' instruction; none of the three sub-groups turned out to be the quick reuse the premise hoped, each for a different, now-documented reason. HiTune Max6/S8 (BLE JieLi): traced LegacyEarLink.c() (connectBle) in full. It does not open a plain GATT service with a fixed UUID pair the way Xiaomi's JieLi-over-BLE does (GattUuids.XIAOMI): it goes through a third-party BLE abstraction (com.jmesh.blebase.UgBleLink/BleManagerUtil, with its own 'security capability' negotiation reading a generic 0000FFE1 characteristic) whose actual command service/characteristic UUIDs are passed in as runtime parameters this pass could not find the source of; the only hardcoded UUID pair found anywhere near this path (0000FFE0/0000FFE1, 'Salver' BLE) belongs to a separate, differently-named function (UGREENEarConnectionController.c(), the connectShortBle coroutine) that is not obviously the same long-lived control channel. Sending RcspFrame bytes over a guessed service would be exactly the invented protocol detail the provenance rule forbids. H6 Magic/LightBuds Magic: unchanged from the first pass, their own com.ugreen.unisdk.h6magic module is BLE with a dial/file-transfer/OTA surface well beyond battery and firmware, and was not re-opened this round since the Max6/S8 finding already shows UGREEN's BLE side is not a simple RCSP-over-known-UUID case. The 11 Realtek 'abMate' models: read much further than before. com.realsil.sdk.bbpro.core.transportlayer.TransportLayerPacket's encode()/parse() give the actual frame (no native code and no checksum: 0xAA sync byte, a sequence number, a little-endian 2-byte length, then a little-endian 2-byte opcode and parameters) and profile.GetStatusReq (commandId 24, eventId 25, one parameter byte) with params.StatusIndex.STATUS_INDEX_BATTERY_STATUS=2 is a real, callable battery request; CommandContract.CMD_GET_PACKAGE_ID=783 (part of BaseConnectionManager's own opening data-sync sequence, run before authentication) is the firmware/device-info read. Authentication (BindKeyInfo) is not a blanket gate: BaseConnectionManager only starts it after the data-sync sequence succeeds, and only when deviceInfo.isIcBindingSupported(), so battery and firmware are not blocked by the bind-key step as the first pass assumed. What is still missing, and why this stays open rather than built: the event payload's byte layout for status index 2, and for DeviceInfo's ~30 fields from CMD_GET_PACKAGE_ID's answer, was not found; the classes that actually decode an incoming event into those fields are further obfuscated single-letter packages (com.realsil.sdk.bbpro.j, .k, etc.) this pass did not finish tracing, and DeviceStatusInfo0's own primary-battery field belongs to status index 0 (RWS state), not index 2, so guessing either layout would be inventing it. Reaching a state where any read is meaningful also needs the connection manager's own opening sequence (three to four commands) replicated first, not just the one read in isolation.",
+      "reported": "UGREEN integration, 2026-12-25; re-read and narrowed 2026-12-26; read further the same day (BBPro frame format, LegacyEarLink's BLE abstraction)",
+      "needs": "For HiTune Max6/S8: finding where com.ugreen's actual BLE control-channel service/characteristic UUIDs are supplied to com.jmesh.blebase (a config file, a per-model table this pass did not find, or a server response), or a device report/recording that shows the real GATT handle. For H6 Magic/LightBuds Magic: reading com.ugreen.unisdk.h6magic's own frame classes in full. For the Realtek half: reading com.realsil.sdk.bbpro's obfuscated event-decoder packages (com.realsil.sdk.bbpro.j, .k and neighbours) to find the byte offsets GetStatusReq's and CMD_GET_PACKAGE_ID's answers actually use, or a device report/recording of a real exchange.",
       "read": [
         {
           "path": "E:/Builds/ugreen-2026-12-25/more-assets/unsupported-devices.json",
-          "what": "The per-model chip-family table ('jieli', 'abMate', 'ugreenStandard') and its own note that only 'ugreenStandard' devices use the new scheme."
+          "what": "The per-model chip-family table ('jieli', 'abMate', 'ugreenStandard') and its own note that only 'ugreenStandard' devices use the new scheme; 26 jieli entries and 11 abMate entries, matching the ~37 count."
+        },
+        {
+          "path": "E:/Builds/ugreen-2026-12-25/jadx-out/sources/com/ugreen/common/BleUUIDs.java",
+          "what": "ISBLE=true for exactly 'UGREEN HiTune Max6' and 'UGREEN HiTune S8' in the same per-model map that gave the other 22 models classic RFCOMM; their BLESERVICE_ID/CHARACTERISTIC_SEND/CHARACTERISTIC_RECEIVE entries (sentinel placeholders for both, meaning the real values are not in this static table)."
+        },
+        {
+          "path": "E:/Builds/ugreen-2026-12-25/jadx-out/sources/com/ugreen/rnmodule/ear/controller/LegacyEarLink.java",
+          "what": "c() (connectBle) uses UGREENBleConnect/com.jmesh.blebase.UgBleLink, a third-party BLE abstraction, not a plain fixed GATT UUID pair; e/f19084f (the sentinel service/characteristic fields) are only used for an analytics event and the unrelated h() FFE1 'Salver' check, not passed into the actual connect."
+        },
+        {
+          "path": "E:/Builds/ugreen-2026-12-25/jadx-out/sources/com/ugreen/rnmodule/ear/controller/UGREENBleConnect.java",
+          "what": "d(mac, hexData, serviceId, characteristicId) takes the GATT service and characteristic as call-site parameters, not constants of this class; the only call site found with real (non-sentinel) values is UGREENEarConnectionController's connectShortBle (0000FFE0/0000FFE1), a differently-named coroutine from the main connectBle path."
+        },
+        {
+          "path": "E:/Builds/ugreen-2026-12-25/jadx-out/sources/com/realsil/sdk/bbpro/core/transportlayer/TransportLayerPacket.java",
+          "what": "encode()/parse(): sync byte 0xAA, a sequence number, a little-endian 2-byte length, then the payload (2-byte little-endian opcode plus parameters); no checksum field."
+        },
+        {
+          "path": "E:/Builds/ugreen-2026-12-25/jadx-out/sources/com/realsil/sdk/bbpro/profile/GetStatusReq.java",
+          "what": "commandId()=24, eventId()=25, a one-byte index parameter (encode() calls Command.Builder.packet(24, [index])); params.StatusIndex.STATUS_INDEX_BATTERY_STATUS=2."
+        },
+        {
+          "path": "E:/Builds/ugreen-2026-12-25/jadx-out/sources/com/realsil/sdk/bbpro/internal/BaseConnectionManager.java",
+          "what": "The opening data-sync sequence (CMD_GET_PACKAGE_ID=783 and two more commands) runs and must succeed before 'auto start authentication' is even considered, and only when deviceInfo.isIcBindingSupported(); getStatus(byte) is a plain public method with no authentication check in this class."
+        },
+        {
+          "path": "E:/Builds/ugreen-2026-12-25/jadx-out/sources/com/realsil/sdk/bbpro/model/DeviceStatusInfo0.java",
+          "what": "setPrimaryBatStatus(int) belongs to status index 0 (RWS_STATE), not index 2; confirms the two indices' payloads differ and index 2's own layout was not found in this pass."
+        },
+        {
+          "path": "E:/Builds/ugreen-2026-12-25/jadx-out/sources/com/ugreen/unisdk/h6magic/JLSDKPlugin.java",
+          "what": "Imports com.jieli.bluetooth_connect.impl.BluetoothManager and a JLBLEHelper field: H6 Magic's own module is BLE, with a custom dial/file-transfer/OTA surface well beyond battery and firmware."
+        },
+        {
+          "path": "E:/Builds/ugreen-2026-12-25/jadx-out/sources/com/realsil/sdk/bbpro",
+          "what": "467 .java files across ANC, APT, authentication (BindKeyInfo), GATT, SPP, equalizer, hearing, key mapping, multilink and spatial-audio packages; no native .so for this stack is bundled in the APK (checked: unzip -l's full lib/arm64-v8a list has none named realtek/rtk/bbpro/realsil), so the event decoders are pure Java, just not yet all traced."
         }
       ],
       "evidence": []
@@ -13024,21 +13227,25 @@
       "models": [
         "All 14 current-generation UGREEN headphone models with customEqSupported"
       ],
-      "status": "open",
-      "what": "saveCustomEq lets the user pick each band's own centre frequency (2-byte Hz) and gain (1 byte, up to 10 bands): a parametric equalizer, not a fixed grid. The schema gives no default band positions the app's own Custom EQ screen starts from, and the owner's equalizer rule is that a default must be the vendor app's own flat curve, never invented. Decompiling the React Native bundle's control flow (past the string table this pass read) past the UI code that initialises the Custom EQ screen would likely find it.",
-      "reported": "UGREEN integration, 2026-12-25",
-      "needs": "Decompiling assets/headphones.bundle's control flow for the Custom EQ screen's initial state (hermes-dec's hbc_decompiler.py, not only the string table); no user report is required to start.",
+      "status": "built",
+      "what": "saveCustomEq lets the user pick each band's own centre frequency (2-byte Hz) and gain (1 byte, up to 10 bands). The schema gives no default band positions, but decompiling the React Native bundle whole with hermes-dec's hbc_decompiler.py (the bytecode version, 96, is in its supported list) found EqualizerHandler.generateCustomEqualizer, which starts a new custom equalizer from two constants: DEFAULT_FREQUENCY_LIST (62/250/500/1000/2000/4000/8000/16000 Hz) and DEFAULT_DB_VALUES (eight zeros), in the same module that gives MAX_DB/MIN_DB as 6/-6 (matching the schema's own range). No code path in the whole decompiled bundle lets the user move a band's own frequency (every fcList read is read-only, migrating a saved curve back onto DEFAULT_FREQUENCY_LIST when it does not have 8 entries), so PairFree builds this as a graphic equalizer on these 8 fixed bands, the vendor app's own flat default, not a parametric one: UgreenSession.eqBandsHz/eqCustomFrames send saveCustomEq (0x15) on exactly these 8 bands, and queryHeadphoneStatus's field 0x1B (customEqBands) is now read back the same way.",
+      "reported": "UGREEN integration, 2026-12-25; built 2026-12-26",
+      "needs": "Nothing further: the vendor app's own default is read and built. A device report would still confirm a real earbud answers 0x1B/0x15 as the schema describes (docs/ugreen/PROTOCOL.md's other open items already cover that class of question).",
       "read": [
         {
           "path": "E:/Builds/ugreen-2026-12-25/schema/headphone-schema.json",
           "what": "saveCustomEq (0x15)'s itemSchema (2-byte big-endian centerFrequencyHz, 1-byte customEqGainEnum), note 'FC 2 字节大端 + Gain 1 字节', minItems 1, maxItems 10; no default array."
+        },
+        {
+          "path": "E:/Builds/ugreen-2026-12-25/bundles/headphones.bundle",
+          "what": "Decompiled whole with hermes-dec (hbc_decompiler.py) into a ~1,025,000-line JS listing; EqualizerHandler.generateCustomEqualizer, DEFAULT_FREQUENCY_LIST, DEFAULT_DB_VALUES and MAX_DB/MIN_DB found in it, plus every fcList read being read-only (no band-frequency editing UI anywhere in the bundle)."
         }
       ],
       "evidence": [
         {
           "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/ugreen",
           "glob": "UgreenSession\\.kt$",
-          "pattern": "eqBaseBands: List<io\\.github\\.omegadestroyer\\.pairfree\\.protocol\\.EqBand> get\\(\\) = emptyList\\(\\)",
+          "pattern": "CUSTOM_EQ_BANDS_HZ = listOf\\(62, 250, 500, 1000, 2000, 4000, 8000, 16000\\)",
           "expect": "some"
         }
       ]
@@ -13121,24 +13328,24 @@
       "models": [
         "EdifierDevices.V1 (21 models, docs/edifier/PROTOCOL.md section 2)"
       ],
-      "status": "open",
-      "what": "21 of PairFree's 231 listed models use the app's older, shorter bleVersion-1 frame (1-byte length, 2-byte checksum with a base constant this reading did not resolve) instead of the version 2 PairFree always frames.",
-      "reported": "Edifier integration, 2026-12-25",
+      "status": "built",
+      "what": "21 of PairFree's 231 listed models use the app's older, shorter bleVersion-1 frame (1-byte length, command index, payload, 2-byte big-endian checksum) instead of the version-2 frame; EdifierSession's isV1 flag now frames it: [0xAA, length=payload.size+1, cmdIndex, ...payload, crcHi, crcLo], never encrypted, checksum = (8217 + sum of every earlier byte) and 0xFFFF.",
+      "reported": "Edifier integration, 2026-12-25; resolved 2026-12-26",
       "read": [
         {
           "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/product_connect/command/CommandBean.java",
-          "what": "Both constructors (the receiving one at lines 51-80, the sending one at 215-258) show the exact byte layout difference between bleVersion 1 and 2."
+          "what": "The sending constructor (lines 211-245) shows the exact bleVersion<=1 byte layout: [0xAA, length, commandIndex, ...payload] passed to addCRC, no app-code byte, decryptPayload never called on this branch."
         },
         {
           "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/product_connect/command/CommandManager.java",
-          "what": "addCRC (lines 1542-1558) shows the version-1 checksum adds a base constant (AudiophileProtocolBridge.V1_CRC_BASE) this reading did not open."
+          "what": "addCRC/checkCRC/checkDataLength (lines 1009-1019, 1445-1472, 1542-1558) show the checksum is BleV1CRCCode + sum of dataArray bytes, split into two big-endian bytes, and total frame length is lengthByte+4."
         }
       ],
       "evidence": [
         {
           "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/edifier",
-          "glob": "EdifierDevices\\.kt$",
-          "pattern": "val V1: Set<String>",
+          "glob": "EdifierSession\\.kt$",
+          "pattern": "V1_CRC_BASE",
           "expect": "some"
         }
       ]
@@ -13147,25 +13354,22 @@
       "id": "edifier-ble-gatt",
       "brand": "edifier",
       "models": [
-        "All Edifier earbud, headphone and neckband products"
+        "35 of 231 models have no classic SPP UUID in the app's own catalogue (W820NB, Lolli Pods Pro, TWS NB2 Pro and 32 more); 3 more have no Bluetooth UUID of any kind (H180 Plus (Type C), H230P Type-C, H1000 光年)"
       ],
-      "status": "open",
-      "what": "Each model's own BLE GATT service (ProductServiceUuid/ProductReadUuid/ProductWriteUuid in the app's decrypted product catalogue) is not used; the classic serial service already reaches every model.",
-      "reported": "Edifier integration, 2026-12-25",
+      "status": "built",
+      "what": "35 of the 231 published models have an empty sppUuid in the app's own decrypted catalogue and only a per-model BLE GATT service (serviceUuid/readUuid/writeUuid): BLEManager.java confirms the transport is a plain Android BluetoothGattCharacteristic read/write/notify pair on those UUIDs, carrying the same EC/ED/v2 and V1 frame bytes CommandPayloadManager/CommandParseManager already build and parse for the classic-SPP models (no BLE-specific encoding layer in lib_edifier_device); cross-checked per-model against the already-built V1/encrypted tables (EdifierDevices.V1), every match agreeing. Edifier.kt now opens these 35 models over BLE GATT (GattSpec/GattUuids, the same pattern as Philips' BLE-only models) instead of falling through to classic RFCOMM; data/edifier/commands.json carries each of their service/notify/write UUIDs under a `ble` key per model. 3 more models (H180 Plus (Type C), H230P Type-C, H1000 光年) have no Bluetooth UUID of any kind in the catalogue (USB-C wired only) and stay out of scope; they are listed in `assets/devices/edifier`'s `ble_lists.json`'s `no_any`.",
+      "reported": "Edifier integration, 2026-12-25; built 2026-12-26",
       "read": [
         {
           "path": "E:/Builds/research/edifier-2026-12-25/decrypt/devices_full.json",
-          "what": "Every model's BLE service/read/write UUIDs, decrypted from the app's own assets/products_release.json (outside the repo, per CLAUDE.md's rule for an app's bundled encrypted data)."
+          "what": "Every one of the app's 231 published models' sppUuid/serviceUuid/readUuid/writeUuid/protocolVersion/encryptionMethod; 35 have an empty sppUuid and a real serviceUuid/readUuid/writeUuid, 3 more have none of the four."
+        },
+        {
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/product_connect/connect/ble/BLEManager.java",
+          "what": "The BLE transport: a plain BluetoothGattCharacteristic read/write/notify pair on the model's own readUuid/writeUuid, no protocol-encoding logic of its own (only otaMTU=500 for firmware updates); confirms the EC/ED/V1 frame bytes are transport-agnostic."
         }
       ],
-      "evidence": [
-        {
-          "root": "docs/edifier",
-          "glob": "PROTOCOL\\.md$",
-          "pattern": "per-model BLE GATT path",
-          "expect": "some"
-        }
-      ]
+      "evidence": []
     },
     {
       "id": "edifier-anc-modes",
@@ -13173,25 +13377,25 @@
       "models": [
         "Edifier models with noise control"
       ],
-      "status": "open",
-      "what": "Noise control (anc_query/anc_set 204/193, and a second model-specific scheme at balanced_noise_cancellation 127/131 and earmuff_switch 90/91) is read from the app's command builders but its live reply and per-model mode numbers were not mapped.",
-      "reported": "Edifier integration, 2026-12-25",
+      "status": "built",
+      "what": "Noise control is built: anc_query/anc_set (204/193) write/read [groupIndex, index, db?]. groupIndex is DeviceFunctionQueryResponse.ncGroupIndex (device_function_query's byte 0, bits 0-3); index is this model's own per-groupIndex menu, read in full from ProtocolConfigurations.getANC(groupIndex) (54 cases, EdifierModeTables.ANC_MODES). The optional db byte, a per-mode continuous gain on some models (AdjustableGain01..0B beans), is not sent.",
+      "reported": "Edifier integration, 2026-12-25; resolved 2026-12-26",
       "read": [
         {
-          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/product_connect/command/CommandManager.java",
-          "what": "getANCCommand/setANCCommand (lines 869-904) show the write's byte layout for both bleVersion 1 and 2."
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/lib_edifier_device/config/ProtocolConfigurations.java",
+          "what": "getANC(groupIndex), lines 298-408: the full 54-case switch, read in full and transcribed into EdifierModeTables.ANC_MODES."
         },
         {
-          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/lib_base/handler/CommandParserHelper.java",
-          "what": "getANCBean (from line 6921) builds a UI capability description from D8Bean's B0Bean byte for the app's own per-model ANC screens, not the live anc_query reply."
-        }
-      ],
-      "evidence": [
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/lib_edifier_device/manager/CommandPayloadManager.java",
+          "what": "getANC(AncSetRequest), lines 2634-2659: the write byte layout, [groupIndex, index, db?]."
+        },
         {
-          "root": "docs/edifier",
-          "glob": "PROTOCOL\\.md$",
-          "pattern": "Noise control",
-          "expect": "some"
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/lib_edifier_device/manager/CommandParseManager.java",
+          "what": "the anc_query/anc_set read branch, around line 1293-1318: confirms the read shares the write's byte layout, and that groupIndex is also echoed in the reply's own byte 0."
+        },
+        {
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/edifierconnect/view/dialog/HomeAncModeDialog.java",
+          "what": "confirms the app sources groupIndex for a write from d8.getNcGroupIndex() (the cached device_function_query reply), the same source PairFree uses."
         }
       ]
     },
@@ -13201,21 +13405,21 @@
       "models": [
         "Edifier models with an equalizer"
       ],
-      "status": "open",
-      "what": "eq_query/eq_set (213/196) write a per-model EqCalibrationBean this reading did not open, and a separate custom_eq family (67-71) plus named presets (ECCommand.java's EQIndex, 79 entries) were not mapped to bytes either.",
-      "reported": "Edifier integration, 2026-12-25",
+      "status": "built",
+      "what": "The equalizer's named presets are built: eq_query/eq_set (213/196) write [presetIndex] and read the same byte. groupIndex comes from the cached device_function_query reply's byte 13 (DeviceFunctionQueryResponse.eqGroupIndex), not the eq_query payload; presetIndex is this model's own per-groupIndex menu, read in full from ProtocolConfigurations.getEQ(groupIndex) (98 cases, EdifierModeTables.EQ_MODES). The separate per-band calibration bytes (EqCalibrationNormal/MR5/Game, payload byte 1 onward when present) and the custom_eq family (67-71) are not sent.",
+      "reported": "Edifier integration, 2026-12-25; resolved 2026-12-26",
       "read": [
         {
-          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/product_connect/command/CommandManager.java",
-          "what": "setEq (lines 138-150) takes an EqCalibrationBean whose own class was not opened in this pass."
-        }
-      ],
-      "evidence": [
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/lib_edifier_device/config/ProtocolConfigurations.java",
+          "what": "getEQ(groupIndex), lines 411-610: the full 98-case switch (case 47 returns null), read in full and transcribed into EdifierModeTables.EQ_MODES."
+        },
         {
-          "root": "docs/edifier",
-          "glob": "PROTOCOL\\.md$",
-          "pattern": "The equalizer",
-          "expect": "some"
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/lib_edifier_device/manager/CommandPayloadManager.java",
+          "what": "getEQ(EqSetRequest), lines 2283-2312: the write byte layout, [presetIndex] when no EqCalibration is attached."
+        },
+        {
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/lib_edifier_device/manager/CommandParseManager.java",
+          "what": "the eq_query read branch, around line 1343-1377: confirms groupIndex comes from EDFDeviceSDK's cached D8 reply (device_function_query), and presetIndex from payload byte 0."
         }
       ]
     },
@@ -13226,19 +13430,35 @@
         "All Edifier earbud, headphone and neckband products"
       ],
       "status": "open",
-      "what": "Two touch-control schemes exist (tap_query/tap_set 240/241's parent/child menu, and the older tap_sensitivity_query/_set 253/254's index/value scheme); their menu numbers are model-specific and were not read.",
-      "reported": "Edifier integration, 2026-12-25",
+      "what": "Built for 84 of ProtocolConfigurations.getControl(groupIndex, childConfigIndex)'s 92 groupIndexes (lines 1241-2969, confirmed by direct reading, a 1728-line method): a script (bracket-aware parsing of the method's decompiled Java source, the same approach used for the V1 frame's checksum base) resolved each groupIndex's per-gesture action list into EdifierModeTables.TOUCH_CONTROL, keyed off device_function_query's own byte 16 (DeviceFunctionQueryResponse.tap, confirmed by tracing FlowerControlSettingsViewModel.getControlConfig's call to protocolConfigurations.getControl(d8?.getTap(), ...)); PairFree queries and sets one gesture at a time over tap_query/tap_set (CommandIndex.getTapQuery/getTapSet, EC commandOffset+240/241; CommandPayloadManager.getControlQuery/getControlSet, lines 3238-3255; CommandParseManager's shared tap_query/tap_set branch, lines 2056-2062, all read in full), sending only actions with no functionChildIndex. The other 8 groupIndexes (18, 21, 22, 33, 34, 36, 37, 42) either branch further on the specific groupIndex value inside getControl's own body, or build an item's own sub-choices dynamically from the model's own live ANC or Scene list (a NoiseReductionMode/SceneMode action letting the user pick which 2-3 of the model's own modes to cycle through by touch), confirmed by the extraction script flagging every block that still references groupIndex, getANC( or getScene( inside its own body after the outer dispatch is stripped; building these needs per-model branch tracing of that other subsystem, not a plain table. A separate, older scheme on some models (tap_sensitivity_query/_set, 253/254, TapSensitivityDataTypeRange/Option) adjusts how firmly a tap must land rather than what it does, and is not touched this pass.",
+      "reported": "Edifier integration, 2026-12-25; re-read and built 2026-12-27",
       "read": [
         {
-          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/product_connect/command/CommandManager.java",
-          "what": "getControlSettingCommand/setControlSettingCommand (lines 426-444) and getTapSetting/setTapSetting (lines 318-339) show the write shapes, with no model-specific menu numbers in this file."
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/lib_edifier_device/config/ProtocolConfigurations.java",
+          "what": "getControl(groupIndex, childConfigIndex), lines 1241-2969: its full 1728-line body, mechanically resolved by a bracket-aware parser into 84 clean groupIndex tables (EdifierModeTables.TOUCH_CONTROL) plus 8 flagged as needing per-model branch tracing (18, 21, 22, 33, 34, 36, 37, 42); getControlQuery/getControlSet, lines 3238-3255, give the outer wire shape ([gestureValue] / [gestureValue, functionIndex, functionChildIndex?])."
+        },
+        {
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/lib_edifier_device/bean/DeviceFunctionQueryResponse.java",
+          "what": "confirmed a `tap` field, `this.tap = payload[16] & 255` at line 249, with its own getTap()/setTap(); this is the per-model groupIndex device_function_query's reply carries for getControl, not absent as an earlier pass of this same item believed."
+        },
+        {
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/edifierconnect/page/flower/model/FlowerControlSettingsViewModel.java",
+          "what": "getControlConfig calls protocolConfigurations.getControl(d8?.getTap(), ...), where d8 is the cached device_function_query reply: confirms byte 16 (tap) is the groupIndex getControl itself is keyed by, read in full around lines 90-160."
+        },
+        {
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/lib_edifier_device/manager/CommandParseManager.java",
+          "what": "the shared tap_query/tap_set branch, lines 2056-2062, read in full: both the query's reply and the set's ack share [gestureValue, functionIndex, functionChildIndex?]; confirms PairFree must query and set one gesture at a time rather than in a single bulk request."
+        },
+        {
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/lib_edifier_device/config/CommandIndex.java",
+          "what": "TapQuery = commandOffset + 240, TapSet = commandOffset + 241 (lines 283-284, getTapQuery/getTapSet at 606-612), confirming the wire indices commands.json's tap_control entry uses."
         }
       ],
       "evidence": [
         {
           "root": "docs/edifier",
           "glob": "PROTOCOL\\.md$",
-          "pattern": "Touch control",
+          "pattern": "tap_control",
           "expect": "some"
         }
       ]
@@ -13249,20 +13469,24 @@
       "models": [
         "All Edifier earbud, headphone and neckband products"
       ],
-      "status": "open",
-      "what": "Reading the auto power-off timer and turning it off are built; choosing a new number of minutes is not, since the app's own menu of offered values was not read.",
-      "reported": "Edifier integration, 2026-12-25",
+      "status": "built",
+      "what": "Reading the auto power-off timer and turning it off were already built; choosing a new value is now built too: EdifierSession reads device_function_query (216) byte 9 (the model's timerShutdownGroupIndex) and offers a Setting.Choice of the matching one of the app's three fixed minute menus (CommandParserHelper.getTimedShutdownOptions).",
+      "reported": "Edifier integration, 2026-12-25; resolved 2026-12-26",
       "read": [
         {
-          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/product_connect/command/CommandManager.java",
-          "what": "setTimedShutdown (lines 597-599) takes any big-endian minute count, with no UI menu in this file."
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/lib_base/handler/CommandParserHelper.java",
+          "what": "getTimedShutdownOptions (lines 1585-1650) builds exactly three fixed per-model minute menus keyed by an index argument: group 1 off/10/20/30/60/90, group 2 off/5/15/30/60/180, group 3 off/10/20/30/60/120/180; no further branch exists."
+        },
+        {
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/lib_edifier_device/bean/DeviceFunctionQueryResponse.java",
+          "what": "timerShutdownGroupIndex is parsed from payload byte 9 (lines 210-215), the same index CommandParserHelper.getTimedShutdownOptions keys its three menus by."
         }
       ],
       "evidence": [
         {
           "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/edifier",
           "glob": "EdifierSession\\.kt$",
-          "pattern": "AUTO_POWER_OFF_CANCEL",
+          "pattern": "AUTO_POWER_OFF_MENUS",
           "expect": "some"
         }
       ]
@@ -13273,20 +13497,24 @@
       "models": [
         "All Edifier earbud, headphone and neckband products"
       ],
-      "status": "open",
-      "what": "Mic sensitivity (ED 4/5) and the mic switch (microphone_switch_query/_set, 179/180) were not read.",
-      "reported": "Edifier integration, 2026-12-25",
+      "status": "built",
+      "what": "The mic switch (microphone_switch_query/_set, 179/180, EC app code, a one-byte toggle) and mic sensitivity (mic_sensitivity_query/_set, 4/5, ED app code, Normal/Enhanced) are both built as toggles in EdifierSession.",
+      "reported": "Edifier integration, 2026-12-25; resolved 2026-12-26",
       "read": [
         {
-          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/product_connect/command/CommandManager.java",
-          "what": "queryMicSensitivity/setMicSensitivity (lines 1534-1540) and queryMic (line 521) show the command numbers only."
+          "path": "E:/Builds/research/edifier-2026-12-25/smali-out/smali_classes5/com/edifier/lib_edifier_device/config/CommandIndex.smali",
+          "what": "MicrophoneSwitchQuery/Set resolve to commandOffset(EC_CODE=0)+179/180; MicSensitivityQuery/Set resolve to commandOffset2(ED_CODE=256)+4/5, so mic sensitivity's wire index 4/5 is under app code 0xED, never colliding with EC's voice_control 3/4."
+        },
+        {
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/lib_edifier_device/manager/CommandParseManager.java",
+          "what": "Line 1964 parses MicrophoneSwitchQueryResponse.isEnabled from payload[0]; lines 2536-2539 parse MicSensitivityOption's state from payload[1] for both the query and set reply."
         }
       ],
       "evidence": [
         {
-          "root": "docs/edifier",
-          "glob": "PROTOCOL\\.md$",
-          "pattern": "Mic sensitivity and the mic switch",
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/edifier",
+          "glob": "EdifierSession\\.kt$",
+          "pattern": "MIC_SENSITIVITY_ENHANCED",
           "expect": "some"
         }
       ]
@@ -13297,21 +13525,29 @@
       "models": [
         "All Edifier earbud, headphone and neckband products"
       ],
-      "status": "open",
-      "what": "Input source (97/98), volume (102/103) and the HD audio codec (query_hd_audio_codec/set_hd_audio_codec 145/146) were not read.",
-      "reported": "Edifier integration, 2026-12-25",
+      "status": "not-applicable",
+      "what": "Input source (97/98), volume (102/103) and the HD audio codec (145/146) are a multi-input speaker/soundbar/DAC/receiver feature, not an earbud, headphone or neckband one: ProtocolConfigurations.getInputSource(groupIndex) (lines 688-757, all 32 cases read in full) lists only Line In, XLR, USB, OPT, COAX, HDMI, an AirPlay receiver mode, a TF card and a 2.4G dongle as alternate wired/BT inputs, never a control that makes sense on a true-wireless or over-ear product; DeviceFunctionQueryResponse's first 32 bytes (read in full) carry only a boolean isSupportInputSourceSettings flag, no groupIndex for it at all (the groupIndex instead comes from the input_source_query reply's own byte 0, the same pattern as power_on_volume_memory, confirmed via CommandParseManager's getInputSourceQuery branch). Every one of PairFree's 231 Edifier models is itself earbuds, headphones or a neckband (data/edifier/commands.json's `kind` field, counted: 149/55/27, zero `speaker`); this brand's speakers are out of scope (CLAUDE.md, Where the truth lives: 'Speakers are held as future work'). Should Edifier's speakers ever be added, this would need re-opening (the wire itself is fully worked out above).",
+      "reported": "Edifier integration, 2026-12-25; settled not-applicable 2026-12-26",
       "read": [
         {
-          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/product_connect/command/CommandManager.java",
-          "what": "setInputSource (lines 313-316), querySpeakerVolume/setSpeakerVolume (lines 231-237) and queryHDAudioCodecMode (line 836) show the command numbers only."
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/lib_edifier_device/config/ProtocolConfigurations.java",
+          "what": "getInputSource(groupIndex), lines 688-757: the full 32-case switch, read in full, confirming every case lists only speaker/soundbar/DAC/receiver inputs (Line In, XLR, USB, OPT, COAX, HDMI, AirPlay receiver, TF card, 2.4G dongle), never an earbud/headphone-relevant control."
+        },
+        {
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/lib_edifier_device/bean/DeviceFunctionQueryResponse.java",
+          "what": "The full 32-byte constructor (all 1744 lines read): only a capability flag for input source (byte 19 bit 0, isSupportInputSourceSettings), no integer groupIndex anywhere in the report."
+        },
+        {
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/lib_edifier_device/manager/CommandParseManager.java",
+          "what": "The input_source_query branch (around lines 1579-1602): groupIndex for input source is read from the device's own reply byte 0, not from device_function_query, the same pattern as power_on_volume_memory; this confirms the wire itself is fully understood even though the feature stays out of scope."
         }
       ],
       "evidence": [
         {
-          "root": "docs/edifier",
-          "glob": "PROTOCOL\\.md$",
-          "pattern": "Input source, volume and the HD audio codec",
-          "expect": "some"
+          "root": "data/edifier",
+          "glob": "commands\\.json$",
+          "pattern": "\"kind\":\\s*\"speaker\"",
+          "expect": "none"
         }
       ]
     },
@@ -13321,20 +13557,24 @@
       "models": [
         "All Edifier earbud, headphone and neckband products"
       ],
-      "status": "open",
-      "what": "bass_volume_query/_set (190/191) was not read: the write takes one int with no range given in the app's own command builder.",
-      "reported": "Edifier integration, 2026-12-25",
+      "status": "built",
+      "what": "bass_volume_query/_set (190/191) is built as a -6..6 dB Setting.Level: the write is one byte gainDb+6 (BassVolumeSetRequest's builder range-checks -6<=gainDb<7), the read is two bytes, byte 0 a group index and byte 1 gainDb+6.",
+      "reported": "Edifier integration, 2026-12-25; resolved 2026-12-26",
       "read": [
         {
-          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/product_connect/command/CommandManager.java",
-          "what": "setBassSoundLevel (lines 1188-1190) takes one int with no range check."
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/lib_edifier_device/bean/BassVolumeSetRequest.java",
+          "what": "The gainDb property with its -6..6 range, and the manager builder (CommandPayloadManager.java lines 1341-1347) turning it into one byte gainDb+6."
+        },
+        {
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/lib_edifier_device/bean/BassVolumeQueryResponse.java",
+          "what": "Constructed from two bytes, byte 0 a group index and byte 1 gainDb+6 (CommandParseManager.java around line 3769)."
         }
       ],
       "evidence": [
         {
-          "root": "docs/edifier",
-          "glob": "PROTOCOL\\.md$",
-          "pattern": "Bass volume",
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/edifier",
+          "glob": "EdifierSession\\.kt$",
+          "pattern": "BASS_VOLUME_MIN",
           "expect": "some"
         }
       ]
@@ -13345,21 +13585,21 @@
       "models": [
         "All Edifier earbud, headphone and neckband products"
       ],
-      "status": "open",
-      "what": "power_on_volume_memory_query/_set (27/28) was not read.",
-      "reported": "Edifier integration, 2026-12-25",
+      "status": "built",
+      "what": "Built, correcting the earlier finding in this registry (2026-12-25) that CommandPayloadManager.getPowerOnVolumeMemory was unreadable through jadx: reading the raw smali of that one method shows the app's real logic is simply [groupIndex, isSame?1:0], and the earbuds themselves echo groupIndex in every reply (power_on_volume_memory_query/_set, 27/28), so PairFree need not source it from device_function_query or guess at a numeric range. groupIndex 0's flag 0 is a fixed PowerOnVolumeRange(6,24); groupIndex 1's flag 0 is a fixed PowerOnVolumeRangeByPercent(20,80); flag 1 on either is PowerOnVolumeSame. PairFree shows a single toggle, power on at the last volume, built from this.",
+      "reported": "Edifier integration, 2026-12-25; resolved 2026-12-26",
       "read": [
         {
-          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/product_connect/command/CommandManager.java",
-          "what": "getPowerOnVolMemory (line 1420) and setPowerOnVolMemory (lines 1428-1431) show the command numbers only."
-        }
-      ],
-      "evidence": [
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/lib_edifier_device/bean/PowerOnVolumeMemoryMode.java",
+          "what": "the sealed class's three variants (PowerOnVolumeRange, PowerOnVolumeRangeByPercent, PowerOnVolumeSame), read in full."
+        },
         {
-          "root": "docs/edifier",
-          "glob": "PROTOCOL\\.md$",
-          "pattern": "Power-on volume memory",
-          "expect": "some"
+          "path": "E:/Builds/research/edifier-2026-12-25/smali-out/smali_classes5/com/edifier/lib_edifier_device/manager/CommandPayloadManager.smali",
+          "what": "getPowerOnVolumeMemory's real bytecode, lines around 13045-13124: proves jadx's Java reconstruction, though confusingly control-flow-shaped, is correct, and that no numeric range value is ever sent on the wire."
+        },
+        {
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/lib_edifier_device/manager/CommandParseManager.java",
+          "what": "the power_on_volume_memory read branch, around line 1624-1649: groupIndex 0/flag 0 to PowerOnVolumeRange(6,24), groupIndex 0/flag 1 to PowerOnVolumeSame, groupIndex 1/flag 0 to PowerOnVolumeRangeByPercent(20,80), groupIndex 1/flag 1 to PowerOnVolumeSame, confirming groupIndex is read from the reply's own byte 0."
         }
       ]
     },
@@ -13370,19 +13610,23 @@
         "Edifier models with ambient or custom lighting"
       ],
       "status": "open",
-      "what": "Ambient/RGB lighting (ambient_light_query/_set 106/107, its timer 105/112, custom light effects 120-123) and the separate legacy LED pair (led_state_query/_set 247/248) were not read; only the plain on/off smart_light_state switch (132/133) is built.",
-      "reported": "Edifier integration, 2026-12-25",
+      "what": "The older legacy LED switch and the ambient (RGB) light's main switch and effect choice are now built: ProtocolConfigurations.getAmbientLight(groupIndex) (lines 759-1226, read in full: only groupIndex 19/30/32/36 are non-empty, 34 named AmbientLightEnum effects total) and its timer (getAmbientLightTimers(), a fixed 9-entry list across two groups) are now sent and read (ambient_light 106/107, ambient_light_timer 105/112); the active effect and the switch's own on/off both come from the device's own ambient_light_query reply (AmbientLightQueryResponse.groupIndex/currentLightIndex, confirmed by reading DeviceFunctionQueryResponse's full 32-byte constructor and finding no groupIndex for this feature there). Each effect's own brightness, speed and colour are sent with a fixed midpoint/default this pass rather than a user-adjustable control (the write bundles all of them into one 7-byte frame per CommandPayloadManager.getAmbientLight), and the ambient light timer's 'Custom' entry (an arbitrary minutes value, not one of the fixed presets) is not offered; both stay open. Separately, and still fully open: the dot-matrix pixel screen family's own light effects (PixelBarViewACModel, NsAmbientLightActivity; a different, much larger subsystem than ambient light) and the custom light effect file-transfer upload (CommandPayloadManager.getCustomLightEffectTransferPrepare/Data/Complete, a binary transfer protocol, seen only by name this pass).",
+      "reported": "Edifier integration, 2026-12-25; narrowed 2026-12-26",
       "read": [
         {
-          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/product_connect/command/CommandManager.java",
-          "what": "setAmbientLight and its NewX/PickUp variants (lines 681-726) take an RGB array, brightness and sometimes a speed byte this reading did not map per model."
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/lib_edifier_device/manager/CommandPayloadManager.java",
+          "what": "getLegacyLedSet (a plain `return new byte[]{request.getIsEnabled()}`), confirming the one-byte toggle built; setAmbientLight/setAmbientLightOfNewX/setAmbientLightOfPickUp seen only for their signatures, not their full per-model value ranges."
+        },
+        {
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/lib_edifier_device/manager/CommandParseManager.java",
+          "what": "The ambient_light_query branch (lines 1650-1748) and ambient_light_timer_query/_set branch (lines 3423-3449), both read in full, confirming the groupIndex/currentLightIndex/switch-state byte layout now built; AmbientLightQueryResponse.java confirmed currentLightIndex is the reply's own byte 1."
         }
       ],
       "evidence": [
         {
           "root": "docs/edifier",
           "glob": "PROTOCOL\\.md$",
-          "pattern": "Ambient and status lighting",
+          "pattern": "custom light effect file-transfer",
           "expect": "some"
         }
       ]
@@ -13393,21 +13637,33 @@
       "models": [
         "Edifier models with sport or health sensors"
       ],
-      "status": "open",
-      "what": "Heart rate (246/245, plus a warning threshold 60/61), blood oxygen (226/225), step count (244) and vital signs (ED 21-23) were not read.",
-      "reported": "Edifier integration, 2026-12-25",
+      "status": "built",
+      "what": "Heart rate, blood oxygen and step count are built. Heart rate (heart_rate_detection_set/heart_rate_query, 245/246): a one-byte toggle write, and a read of HeartRateEarData's state/heartRate/interval/pressure per ear (mono at bytes 2-6, a second ear at bytes 7-11 when stereo); PairFree shows the heartRate (bpm) byte only, not interval or pressure. Its warning threshold (heart_rate_warning_query/_set, 60/61) writes [0, enabled, thresholdBpm]; the 60-250 bpm range shown is HeartRateWarningThresholdOption's own default thresholdMin/thresholdMax, not invented. Blood oxygen (blood_oxygen_detection_set/blood_oxygen_query, 225/226): the same toggle shape, and a read of BloodOxygenEarData's state/oxygenPercent/heartRate/respiratoryRate per ear; PairFree shows the oxygenPercent byte only. Step count (step_count_query, 244): SportStepOption.Aggregated or .Stereo, read in full; PairFree shows the current-steps count (summed across both ears when stereo). Vital signs (ED 21-23, VitalSignsDataReturnSwitch) are a separate, lower-value bitmask-based raw-streaming mechanism not required for the three features above, and are left for a later pass.",
+      "reported": "Edifier integration, 2026-12-25; resolved 2026-12-26",
       "read": [
         {
-          "path": "E:/Builds/research/edifier-2026-12-25/decrypt/devices_full.json",
-          "what": "isSupportSport/isSupportHealth/isSupportHeartRate/isSupportBloodOxygen flag which models carry these sensors, without their reply layout."
-        }
-      ],
-      "evidence": [
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/lib_edifier_device/manager/CommandPayloadManager.java",
+          "what": "getHeartRateDetectionSet/getBloodOxygenDetectionSet (both `return new byte[]{request.getIsEnabled()}`) and getHeartRateWarningSet (lines 4024-4031: [index, enabled, threshold])."
+        },
         {
-          "root": "docs/edifier",
-          "glob": "PROTOCOL\\.md$",
-          "pattern": "Sport and health sensors",
-          "expect": "some"
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/lib_edifier_device/manager/CommandParseManager.java",
+          "what": "parseHeartRate (around line 5690-5719), parseBloodOxygen (around line 5639-5656) and parseSportStepData (around line 5668-5688), each read in full for their byte layout."
+        },
+        {
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/lib_edifier_device/bean/HeartRateEarData.java",
+          "what": "the constructor's field order (state, heartRate, interval, pressure), confirming heartRate (bpm) is the single byte at offset+1, not the 2-byte interval field."
+        },
+        {
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/lib_edifier_device/bean/BloodOxygenEarData.java",
+          "what": "the constructor's field order (state, oxygen, heartRate, respiratoryRate)."
+        },
+        {
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/lib_edifier_device/bean/SportStepOption.java",
+          "what": "the Aggregated and Stereo nested classes' field order and byte offsets."
+        },
+        {
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/lib_edifier_device/bean/HeartRateWarningThresholdOption.java",
+          "what": "the synthetic constructor's defaults, thresholdMin=60 and thresholdMax=250, the range PairFree shows."
         }
       ]
     },
@@ -13417,21 +13673,21 @@
       "models": [
         "Edifier models with FM radio"
       ],
-      "status": "open",
-      "what": "fm_state_query, fm_control and the search cache/favourites (160-164) were not read.",
-      "reported": "Edifier integration, 2026-12-25",
+      "status": "built",
+      "what": "Built, correcting the earlier finding in this registry (2026-12-25) that the Search variant's direction index was model-dependent: reading ProtocolConfigurations.getFmSearchDirection()'s body shows it takes no groupIndex or model parameter at all, returning a fixed 3-entry list (1 Up, 2 Down, 3 FullBand) on every model. fm_state_query/fm_control (160/161) write [0, mhzWhole, mhzTenth] to tune directly (getFmFrequency: range-checked 64.0-108.0 MHz) or [directionIndex, 0, 0, 0] to search, and read the same shapes back (payload[0]==0 a tuned frequency, 1-3 a search result). The favourites list (fm_favorites_query/_set, 163/164) is a secondary nice-to-have left for a later pass.",
+      "reported": "Edifier integration, 2026-12-25; resolved 2026-12-26",
       "read": [
         {
-          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/product_connect/command/CommandManager.java",
-          "what": "queryFmStatus/setFmStatus (lines 915 onward) show the command numbers only."
-        }
-      ],
-      "evidence": [
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/lib_edifier_device/manager/CommandPayloadManager.java",
+          "what": "getFmFrequency (lines 1384-1390: range-checked 64.0-108.0 MHz, encoded [intPart, firstDecimalDigit] via rint(value*10)) and getFmControl (lines 1349-1371: Frequency writes [0, intPart, decimalDigit], Search writes [directionIndex, 0, 0, 0])."
+        },
         {
-          "root": "docs/edifier",
-          "glob": "PROTOCOL\\.md$",
-          "pattern": "FM radio",
-          "expect": "some"
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/lib_edifier_device/config/ProtocolConfigurations.java",
+          "what": "getFmSearchDirection(), lines 3264-3270: a fixed, parameterless 3-entry list (Up=1, Down=2, FullBand=3), not a per-model table as the earlier pass had read it."
+        },
+        {
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/lib_edifier_device/manager/CommandParseManager.java",
+          "what": "the fm_state_query/fm_control read branch, around line 5314-5390, and parseFmFrequency (around line 5376): the two reply shapes and the frequency decode byte[offset] + byte[offset+1]/10."
         }
       ]
     },
@@ -13442,19 +13698,27 @@
         "Edifier models with an AI assistant or intercom"
       ],
       "status": "open",
-      "what": "The AI assistant, intercom and chat features (phone_record_ai_intercom/ai_intercom 24/26, and the ED ai_agent_query/_set/ai_chat 13-15) were not read.",
-      "reported": "Edifier integration, 2026-12-25",
+      "what": "A separate, narrower feature is now built: ai_intercom (26), a write-only one-byte control code (AiIntercomControlEnum, read in full) that starts or stops the app's casual voice-recording mode, its cycling-companion recording mode, and call recording. The AI agent's role mode is now built too: CommandParseManager's ai_agent_query branch (lines 2064-2172, read in full) shows the device's own reply byte 0 tells which of two modes a given model speaks; mode 2 (AiAgentRoleOption, byte 1 the microphone switch, byte 2 the role's index against ProtocolConfigurations.getAiAgentRole(2)'s fixed 11-entry list, lines 3010-3012) is sent and read (ai_agent 13/14, ED app code). Mode 1 (AiAgentVoiceInteractionOption) needs three further per-model tables (wakeup word, talk mode, wakeup respond; getAiWakeupWord/getAiTalkMode/getWakeupRespond, not opened this pass) layered onto one write, and stays open, as does ai_chat (ED 15, a push/send/schedule exchange with its own AiChatScheduleData structure, only seen by name).",
+      "reported": "Edifier integration, 2026-12-25; narrowed 2026-12-26",
       "read": [
         {
-          "path": "E:/Builds/research/edifier-2026-12-25/decrypt/commands_resolved.json",
-          "what": "Lists the command numbers (PhoneRecordAiIntercom, AiIntercom, AiAgentQuery/Set, AiChat) with no reply layout read."
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/lib_edifier_device/bean/AiIntercomControlEnum.java",
+          "what": "the one-byte control-code enum, read in full: ManWenManDaStart(1)/Stop(2), ManQiXingStart(3)/Stop(4), MeetingRecordStart(6)/Stop(7) (a different wire path from the already-built meeting_recording_control, 117), CallRecordStart(8)/Stop(9), ManWenManDaPrepare(10)."
+        },
+        {
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/lib_edifier_device/manager/CommandPayloadManager.java",
+          "what": "getAiIntercomControl (lines 4020-4022, the one-byte write built); getAiAgentSet (lines 1964-2060) and getAiChat (lines 2061-2102), seen in full but not mapped to byte layouts: a materially larger subsystem (voice interaction, a per-model AI-role list, chat push/send/schedule) than the intercom recording triggers."
+        },
+        {
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/lib_edifier_device/manager/CommandParseManager.java",
+          "what": "ai_agent_query (lines 2064-2172) and the getAiAgentSet mode-2 write (CommandPayloadManager.java lines 2038-2057), both read in full, confirming the mode-2 (role+microphone) byte layout now built."
         }
       ],
       "evidence": [
         {
           "root": "docs/edifier",
           "glob": "PROTOCOL\\.md$",
-          "pattern": "AI assistant, intercom",
+          "pattern": "ai_chat",
           "expect": "some"
         }
       ]
@@ -13465,20 +13729,24 @@
       "models": [
         "Edifier models with meeting recording"
       ],
-      "status": "open",
-      "what": "meeting_recording_control/_wakeup (117/118) was not read.",
-      "reported": "Edifier integration, 2026-12-25",
+      "status": "built",
+      "what": "meeting_recording_control (117) is built as two unconditional actions, start and stop: the command is write-only, one byte (MeetingRecordingControlRequest.isEnabled), with no query anywhere in the app's typed API, so PairFree offers it the same way as disconnect/power_off.",
+      "reported": "Edifier integration, 2026-12-25; resolved 2026-12-26",
       "read": [
         {
-          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/product_connect/command/CommandManager.java",
-          "what": "The command numbers appear in CommandIndex.java; no builder for them was read in CommandManager.java's two files read in this pass."
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/lib_edifier_device/bean/MeetingRecordingControlRequest.java",
+          "what": "A single isEnabled: Boolean property, with no corresponding query request/response class anywhere in lib_edifier_device's bean package."
+        },
+        {
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/lib_edifier_device/manager/CommandPayloadManager.java",
+          "what": "The builder (around line 1444) turns MeetingRecordingControlRequest into byte[]{isEnabled ? 1 : 0}, confirming the one-byte write-only shape."
         }
       ],
       "evidence": [
         {
-          "root": "docs/edifier",
-          "glob": "PROTOCOL\\.md$",
-          "pattern": "Meeting recording",
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/edifier",
+          "glob": "EdifierSession\\.kt$",
+          "pattern": "MEETING_RECORDING_START",
           "expect": "some"
         }
       ]
@@ -13515,12 +13783,16 @@
         "Edifier models with the relevant feature"
       ],
       "status": "open",
-      "what": "Multi-device pairing records, the charging case's own settings, TF-card playback, Dolby, bass output, equal loudness, the dot-matrix pixel screen, wallpaper, hot news, Wi-Fi provisioning and AirPlay naming, and the healthy-usage reminder each have their own command pair in the app but were not read for this pass.",
-      "reported": "Edifier integration, 2026-12-25",
+      "what": "The equal-loudness switch, hot news playback and bass output's Ratio variant are now built. getHotNewsSettings/CommandParseManager's hot_news_settings_query branch (lines 2556-2585, read in full): write and read both [0, enabled, modeIndex, pushTimeMinutes big-endian] against ProtocolConfigurations.getHotNewsMode()'s fixed 4-entry list (hot_news_settings 8/9, ED app code). getBassOutput/parseBassOutput (CommandPayloadManager lines 3462-3477, CommandParseManager lines 5721-5817, both read in full): the wire's own byte 0 (not getBassOutputFilter's groupIndex parameter, a different numbering space) tells Ratio(0)/HighPass(1)/LowCutoff(2); PairFree sends and reads the Ratio variant only (bass_output 19/20, ED app code) against ProtocolConfigurations.getBassOutputRatio()'s fixed 3-entry list. HighPass and LowCutoff (an 80-120Hz range-checked frequency plus a 4-value slope enum, and for LowCutoff a High/Medium/Low level) are read in full but not sent, needing the model's own getBassOutputFilter(1 or 2) classification (source not yet traced) to know which variant a given model offers; still open, each with its own command pair in CommandIndex.java and CommandManager.java but not read for this pass: multi-device pairing records, the charging case's own settings, TF-card playback, Dolby audio, the dot-matrix pixel screen family (~15 sub-config getters in ProtocolConfigurations), wallpaper, Wi-Fi provisioning, AirPlay naming, and the healthy-usage reminder.",
+      "reported": "Edifier integration, 2026-12-25; narrowed 2026-12-26",
       "read": [
         {
-          "path": "E:/Builds/research/edifier-2026-12-25/decrypt/commands_resolved.json",
-          "what": "Lists every resolved command number for these features, with no reply layout read for any of them."
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/lib_edifier_device/manager/CommandPayloadManager.java",
+          "what": "getEqualLoudnessSet (lines 3407-3415, the built toggle); getHotNewsSettings (3417-3432) and getBassOutput/getBassOutput$ratio/getBassOutput$frequency (3434-3476), seen in outline but not fully mapped to per-model values this pass."
+        },
+        {
+          "path": "E:/Builds/research/edifier-2026-12-25/jadx-out/sources/com/edifier/lib_edifier_device/manager/CommandParseManager.java",
+          "what": "hot_news_settings_query/_set branch (lines 2556-2585) and parseBassOutput/parseBassOutput$value/$ratio/$slope (lines 5721-5817), both read in full, confirming the byte layouts now built for hot news and bass output's Ratio variant."
         }
       ],
       "evidence": [
@@ -13538,20 +13810,24 @@
       "models": [
         "Edifier models with the relevant feature"
       ],
-      "status": "open",
-      "what": "Eight CommandIndex names (AppInfoActiveQuery, DeviceDataReport, NearbyWifiQuery, WifiProvisioning, AirPlayNameQuery, AirPlayNameSet, TwsSeriesSet, HostDataInteraction) had their numeric value rendered by jadx through an unrelated named constant from another class; their real wire numbers were not resolved, and PairFree sends none of them.",
-      "reported": "Edifier integration, 2026-12-25",
+      "status": "built",
+      "what": "The eight CommandIndex names jadx rendered through unrelated named constants from other classes are resolved by reading CommandIndex.smali directly: AppInfoActiveQuery=139, DeviceDataReport=140, NearbyWifiQuery=148, WifiProvisioning=149, AirPlayNameQuery=150, AirPlayNameSet=151, TwsSeriesSet=182, HostDataInteraction=235 (all EC app code, commandOffset 0). None are sent by PairFree; this item was about resolving the real numbers, not building a feature, and they are now documented.",
+      "reported": "Edifier integration, 2026-12-25; resolved 2026-12-26",
       "read": [
         {
+          "path": "E:/Builds/research/edifier-2026-12-25/smali-out/smali_classes5/com/edifier/lib_edifier_device/config/CommandIndex.smali",
+          "what": "Direct sput/add-int instructions for all eight names, each v0 (CommandAppCode.EC_CODE.commandOffset, confirmed 0) plus a literal: 0x8b=139, 0x8c=140, 0x94=148, 0x95=149, 0x96=150, 0x97=151, 0xb6=182, 0xeb=235."
+        },
+        {
           "path": "E:/Builds/research/edifier-2026-12-25/decrypt/build_commands.py",
-          "what": "Flags these eight as unresolved after cross-referencing both copies of CommandIndex.java."
+          "what": "The script that originally flagged these eight as unresolved after cross-referencing both copies of CommandIndex.java (jadx's reconstruction, not raw smali)."
         }
       ],
       "evidence": [
         {
           "root": "docs/edifier",
           "glob": "PROTOCOL\\.md$",
-          "pattern": "CommandIndex.*names",
+          "pattern": "resolved, by reading",
           "expect": "some"
         }
       ]
@@ -13696,7 +13972,10 @@
     {
       "id": "denon-perl-information",
       "brand": "denon",
-      "models": ["PerL", "PerL Pro"],
+      "models": [
+        "PerL",
+        "PerL Pro"
+      ],
       "status": "built",
       "what": "GAIA over SPP: identify by firmware and device family; show firmware, primary earbud, peer link, signal and available battery levels. PerL Pro 450215 tried on Windows. Masked report and vectors in data/denon/.",
       "reported": "issue #142; Denon Headphones 2.3.4 and local hardware, 2026-12-26"
@@ -13704,26 +13983,56 @@
     {
       "id": "denon-perl-authenticated-settings",
       "brand": "denon",
-      "models": ["PerL", "PerL Pro"],
+      "models": [
+        "PerL",
+        "PerL Pro"
+      ],
       "status": "blocked",
       "rule": "keys or credentials",
       "what": "Hearing profiles, fit test, noise control, Immersion, spatial audio, equaliser, button and device settings need the per-device authenticated AES-GCM session. The owner's full split bundle does carry the native crypto library and the Dart AOT runtime (libnura-crypto.so, libapp.so in config.arm64_v8a.apk), confirming the protocol, but the per-device key and nonce are supplied by the tree-shaken Dart layer, and the app bundles Firebase Remote Config, Messaging, Analytics and Crashlytics, consistent with that key coming from an authenticated backend. No supported credential source or vendor-independent local session is supplied; PairFree calls no maker's servers and holds no account.",
       "reported": "Denon Headphones 2.3.4 (base split and full .xapk), 2026-12-26",
       "read": [
-        {"path":"docs/denon/PROTOCOL.md","what":"NuraBluetoothPlugin.manager.connect.proceed supplies a key and nonce to NuraBluetoothDevice.proceedWithConnection. NativeWrapper handles the authenticated device session."},
-        {"path":"docs/denon/OPEN.md","what":"Addendum: libnura-crypto.so's exported cryptoInit/cryptoGenerateChallengeResponse/cryptoValidateResponse/aes_gcm_* symbols match NativeWrapper's calls exactly; the key and nonce source is the stripped Dart layer, and the app bundles Firebase packages consistent with a backend-issued key."},
-        {"path":"data/denon/research/commands.json","what":"GAIACommandID and EntryAppEncrypted separate the public Nura information commands from protected settings envelopes."}
+        {
+          "path": "docs/denon/PROTOCOL.md",
+          "what": "NuraBluetoothPlugin.manager.connect.proceed supplies a key and nonce to NuraBluetoothDevice.proceedWithConnection. NativeWrapper handles the authenticated device session."
+        },
+        {
+          "path": "docs/denon/OPEN.md",
+          "what": "Addendum: libnura-crypto.so's exported cryptoInit/cryptoGenerateChallengeResponse/cryptoValidateResponse/aes_gcm_* symbols match NativeWrapper's calls exactly; the key and nonce source is the stripped Dart layer, and the app bundles Firebase packages consistent with a backend-issued key."
+        },
+        {
+          "path": "data/denon/research/commands.json",
+          "what": "GAIACommandID and EntryAppEncrypted separate the public Nura information commands from protected settings envelopes."
+        }
       ],
       "evidence": [
-        {"root":"data/denon/research","glob":"commands\\.json$","pattern":"NuraBluetoothDevice\\.proceedWithConnection","expect":"some"},
-        {"root":"docs/denon","glob":"PROTOCOL\\.md$","pattern":"NativeWrapper","expect":"some"},
-        {"root":"docs/denon","glob":"OPEN\\.md$","pattern":"libnura-crypto\\.so","expect":"some"}
+        {
+          "root": "data/denon/research",
+          "glob": "commands\\.json$",
+          "pattern": "NuraBluetoothDevice\\.proceedWithConnection",
+          "expect": "some"
+        },
+        {
+          "root": "docs/denon",
+          "glob": "PROTOCOL\\.md$",
+          "pattern": "NativeWrapper",
+          "expect": "some"
+        },
+        {
+          "root": "docs/denon",
+          "glob": "OPEN\\.md$",
+          "pattern": "libnura-crypto\\.so",
+          "expect": "some"
+        }
       ]
     },
     {
       "id": "denon-airoha-race",
       "brand": "denon",
-      "models": ["AH-C500W", "AH-C840NCW"],
+      "models": [
+        "AH-C500W",
+        "AH-C840NCW"
+      ],
       "status": "built",
       "what": "RACE over serial and GATT. Model and role checks, battery, firmware, codec, Multi-point, Music Takeover, LE Audio, touch and EQ switches, capability-gated noise control, discoverability, two-earbud rename, reading tap assignments and saved gains. Tested with constructed frames only.",
       "reported": "Denon Headphones 2.3.4, 2026-12-26"
@@ -13731,52 +14040,108 @@
     {
       "id": "denon-airoha-flutter",
       "brand": "denon",
-      "models": ["AH-C500W", "AH-C840NCW"],
+      "models": [
+        "AH-C500W",
+        "AH-C840NCW"
+      ],
       "status": "needs-report",
       "what": "Auto-pause byte labels, per-gesture action menus, connected-device list layout and Auracast states and scan choices are passed to Dart. The owner's full split bundle does carry libapp.so (Dart AOT), but this release build is tree-shaken: its own method names and string literals are stripped, leaving only third-party package paths readable, so the per-choice bindings are not recoverable by reading the strings alone.",
       "reported": "Denon Headphones 2.3.4 (base split and full .xapk), 2026-12-26",
       "needs": "Matching 2.3.4 code split or labelled redacted examples for each auto-pause choice, both sides' gesture menus, host record fields and broadcast states. Include model and firmware; omit identifiers and broadcast codes.",
       "read": [
-        {"path":"docs/denon/settings.md","what":"The Denon English resources supply the three pause labels, while the Java bridge passes integers; gesture restore defaults do not specify the choices for each slot."},
-        {"path":"data/denon/research/commands.json","what":"NuraBluetoothPlugin forwards host records to Dart, and command_race.xml establishes fields but only one Auracast state is interpreted by the Java bridge."},
-        {"path":"docs/denon/OPEN.md","what":"Addendum: config.arm64_v8a.apk's libapp.so is a release Dart AOT snapshot; its readable strings are limited to third-party package paths, not the app's own identifiers, so a Blutter-level disassembly pass beyond this session's time would be needed to recover the bindings."}
+        {
+          "path": "docs/denon/settings.md",
+          "what": "The Denon English resources supply the three pause labels, while the Java bridge passes integers; gesture restore defaults do not specify the choices for each slot."
+        },
+        {
+          "path": "data/denon/research/commands.json",
+          "what": "NuraBluetoothPlugin forwards host records to Dart, and command_race.xml establishes fields but only one Auracast state is interpreted by the Java bridge."
+        },
+        {
+          "path": "docs/denon/OPEN.md",
+          "what": "Addendum: config.arm64_v8a.apk's libapp.so is a release Dart AOT snapshot; its readable strings are limited to third-party package paths, not the app's own identifiers, so a Blutter-level disassembly pass beyond this session's time would be needed to recover the bindings."
+        }
       ],
       "evidence": [
-        {"root":"data/denon/research","glob":"controls\\.json$","pattern":"KeyActionUtility\\.getGeneralKeyStruct","expect":"some"},
-        {"root":"data/denon/research","glob":"commands\\.json$","pattern":"changeAutoPauseBehaviour","expect":"some"}
+        {
+          "root": "data/denon/research",
+          "glob": "controls\\.json$",
+          "pattern": "KeyActionUtility\\.getGeneralKeyStruct",
+          "expect": "some"
+        },
+        {
+          "root": "data/denon/research",
+          "glob": "commands\\.json$",
+          "pattern": "changeAutoPauseBehaviour",
+          "expect": "some"
+        }
       ]
     },
     {
       "id": "denon-airoha-peq",
       "brand": "denon",
-      "models": ["AH-C500W", "AH-C840NCW"],
+      "models": [
+        "AH-C500W",
+        "AH-C840NCW"
+      ],
       "status": "needs-report",
       "what": "Five-band EQ preview and save: the owner's full split bundle carries libnative-peq.so (the same Airoha PEQ coefficient library JBL's, Dell's and Skullcandy's apps carry, already ported and tested in PairFree as protocol/airoha/AirohaPeq.kt), and EquilizerAiroha.setEqSettings confirms the five fixed bands, their Q and type, category 101 and a working SDK write entry point (AirohaPEQControl.setEQSetting). What reading the Java bridge alone does not establish is the AH-C500W/AH-C840NCW build's own NVDM group and key scheme and save acknowledgement, which sit in the SDK's native and Dart layers; PairFree reads and shows the earbuds' saved gains but does not yet write a curve, to avoid sending a plausible but unconfirmed frame.",
       "reported": "Denon Headphones 2.3.4 (base split and full .xapk), 2026-12-26",
       "needs": "A masked PairFree report or a disassembly pass confirming the NVDM group/key identifiers and save acknowledgement AirohaPEQControl.setEQSetting actually uses on these two chips, so a write path can be built and tested against it.",
       "read": [
-        {"path":"data/denon/research/controls.json","what":"EquilizerAiroha sets five frequencies and Q values and a high shelf. NativePeq is called by the SDK for the per-rate output."},
-        {"path":"docs/denon/OPEN.md","what":"Addendum: libnative-peq.so's exported symbols (NativePeq.generateCofe, changeRescaleCofe, getCofeParam, generateFreqResp) match protocol/airoha/AirohaPeq.kt exactly; EquilizerAiroha.setEqSettings calls AirohaSDK's getAirohaEQControl().setEQSetting, the standard SDK write entry point, confirming a write path exists in the app even though its NVDM sequence for these two chips was not read."},
-        {"path":"android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/airoha/AirohaPeq.kt","what":"The shared Airoha PEQ coefficient port PairFree already has, usable once the NV write sequence is confirmed."}
+        {
+          "path": "data/denon/research/controls.json",
+          "what": "EquilizerAiroha sets five frequencies and Q values and a high shelf. NativePeq is called by the SDK for the per-rate output."
+        },
+        {
+          "path": "docs/denon/OPEN.md",
+          "what": "Addendum: libnative-peq.so's exported symbols (NativePeq.generateCofe, changeRescaleCofe, getCofeParam, generateFreqResp) match protocol/airoha/AirohaPeq.kt exactly; EquilizerAiroha.setEqSettings calls AirohaSDK's getAirohaEQControl().setEQSetting, the standard SDK write entry point, confirming a write path exists in the app even though its NVDM sequence for these two chips was not read."
+        },
+        {
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/airoha/AirohaPeq.kt",
+          "what": "The shared Airoha PEQ coefficient port PairFree already has, usable once the NV write sequence is confirmed."
+        }
       ],
       "evidence": [
-        {"root":"data/denon/research","glob":"commands\\.json$","pattern":"NativePeq, PeqStageRealTimeUpdate","expect":"some"},
-        {"root":"docs/denon","glob":"OPEN\\.md$","pattern":"libnative-peq\\.so","expect":"some"}
+        {
+          "root": "data/denon/research",
+          "glob": "commands\\.json$",
+          "pattern": "NativePeq, PeqStageRealTimeUpdate",
+          "expect": "some"
+        },
+        {
+          "root": "docs/denon",
+          "glob": "OPEN\\.md$",
+          "pattern": "libnative-peq\\.so",
+          "expect": "some"
+        }
       ]
     },
     {
       "id": "denon-untried-models",
       "brand": "denon",
-      "models": ["PerL", "AH-C500W", "AH-C840NCW"],
+      "models": [
+        "PerL",
+        "AH-C500W",
+        "AH-C840NCW"
+      ],
       "status": "needs-report",
       "what": "The non-Pro GAIA route and both RACE models have no physical checks yet.",
       "reported": "Denon integration, 2026-12-26",
       "needs": "Masked PairFree report with model, connection type, firmware, battery sides and available controls on each model. Compare saved gains and gesture assignments to Denon Headphones where shown.",
       "read": [
-        {"path":"data/denon/research/routing.json","what":"The app identifies PerL by device information and the two AH models by C500 or C840 in model information. Exact Bluetooth names on these three models have no hardware confirmation."}
+        {
+          "path": "data/denon/research/routing.json",
+          "what": "The app identifies PerL by device information and the two AH models by C500 or C840 in model information. Exact Bluetooth names on these three models have no hardware confirmation."
+        }
       ],
       "evidence": [
-        {"root":"data/denon","glob":"commands\\.json$","pattern":"\"tested\":false","expect":"some"}
+        {
+          "root": "data/denon",
+          "glob": "commands\\.json$",
+          "pattern": "\"tested\":false",
+          "expect": "some"
+        }
       ]
     }
   ]

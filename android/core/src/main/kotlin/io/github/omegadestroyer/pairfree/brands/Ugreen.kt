@@ -8,6 +8,8 @@ import io.github.omegadestroyer.pairfree.eq.EqSource
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
 import io.github.omegadestroyer.pairfree.protocol.Form
 import io.github.omegadestroyer.pairfree.protocol.Model
+import io.github.omegadestroyer.pairfree.protocol.ugreen.UgreenLegacyJieliModels
+import io.github.omegadestroyer.pairfree.protocol.ugreen.UgreenLegacyJieliSession
 import io.github.omegadestroyer.pairfree.protocol.ugreen.UgreenModel
 import io.github.omegadestroyer.pairfree.protocol.ugreen.UgreenModels
 import io.github.omegadestroyer.pairfree.protocol.ugreen.UgreenSession
@@ -16,10 +18,13 @@ import io.github.omegadestroyer.pairfree.protocol.ugreen.UgreenSession
  * UGREEN's current-generation ("UG3 standard", schema-driven) headphones, read from the app's own bundled protocol schema
  * (docs/ugreen/PROTOCOL.md): one 0xAA-framed TLV command per feature, over classic RFCOMM SPP, the standard UUID (the
  * app's device-registration data lists only SPP/CLASSIC for every current headphone model; no BLE). The app also bundles
- * two older chip SDKs (JieLi, Realtek) for about 37 earlier models that do not speak this schema at all; those are not
- * covered here (docs/ugreen/PROTOCOL.md section 2). Recognised by the model names of the app's device-registration
- * files and, as a fallback, by the brand word, so an unlisted product still gets what its features offer. Not tried on
- * any device.
+ * two older chip SDKs (JieLi, Realtek) for about 37 earlier models that do not speak this schema at all. 22 of the
+ * JieLi-chip ones speak JieLi's own RCSP over the same classic RFCOMM channel (`com.ugreen.common.BleUUIDs`'s own
+ * per-model table, docs/ugreen/PROTOCOL.md section 2); PairFree reads their battery and firmware through
+ * [UgreenLegacyJieliSession]. The rest (two BLE JieLi models, two on a bespoke BLE module, and the eleven Realtek
+ * `abMate` models) are not covered here (data/completeness.json's `ugreen-legacy-chip-models`). Recognised by the
+ * model names of the app's device-registration files and, as a fallback, by the brand word, so an unlisted product
+ * still gets what its features offer. Not tried on any device.
  */
 object UgreenSpec : BrandSpec(Brand.UGREEN) {
     override val officialApp = "UGREEN Audio"
@@ -29,24 +34,30 @@ object UgreenSpec : BrandSpec(Brand.UGREEN) {
 
     override val offersRecording: Boolean get() = false
 
-    override fun mayHaveEq(device: Paired): Boolean = true
+    override fun mayHaveEq(device: Paired): Boolean = legacyJieli(device) == null
 
     private fun product(device: Paired): UgreenModel? = UgreenModels.ALL.firstOrNull { it.name == device.model } ?: UgreenModels.fromName(device.name)
 
+    private fun legacyJieli(device: Paired): String? = device.model?.let { UgreenLegacyJieliModels.fromName(it) } ?: UgreenLegacyJieliModels.fromName(device.name)
+
     override fun paired(address: String, name: String, uuids: List<String>): Paired? {
         val known = UgreenModels.fromName(name)
-        if (known == null && !name.contains("UGREEN", ignoreCase = true)) return null
-        return Paired(address, name, brand, null, known?.name)
+        val legacy = if (known == null) UgreenLegacyJieliModels.fromName(name) else null
+        if (known == null && legacy == null && !name.contains("UGREEN", ignoreCase = true)) return null
+        return Paired(address, name, brand, null, known?.name ?: legacy)
     }
 
     override fun model(device: Paired, state: EarbudState): Model = Model(
-        code = product(device)?.name ?: "UGREEN",
+        code = product(device)?.name ?: legacyJieli(device) ?: "UGREEN",
         names = listOf(device.name),
         family = "ugreen",
         form = Form.EARBUDS,
     )
 
-    override fun driver(device: Paired, host: DriverHost): BrandDriver = UgreenDriver(host, product(device))
+    override fun driver(device: Paired, host: DriverHost): BrandDriver {
+        val legacy = legacyJieli(device)
+        return if (legacy != null) UgreenJieliDriver(host, legacy) else UgreenDriver(host, product(device))
+    }
 }
 
 private class UgreenDriver(host: DriverHost, private val product: UgreenModel?) : TalkDriver<ByteArray, UgreenSession>(host) {
@@ -78,6 +89,28 @@ private class UgreenDriver(host: DriverHost, private val product: UgreenModel?) 
             reportTraffic()
             appendLine()
             appendLine("The last answer to each command PairFree asked (cmdType: bytes as hex):")
+            for ((id, bytes) in current.replies) appendLine("  $id: ${hex(bytes)}")
+            reportApp(info)
+        }
+    }
+}
+
+/** The 22 classic-RFCOMM legacy JieLi models (`UgreenLegacyJieliModels.CLASSIC`): battery and firmware only, read above. */
+private class UgreenJieliDriver(host: DriverHost, private val model: String) : TalkDriver<ByteArray, UgreenLegacyJieliSession>(host) {
+    override fun talk(opened: ControlLink): UgreenLegacyJieliSession = UgreenLegacyJieliSession(model)
+
+    override fun report(info: ReportInfo): String? {
+        val current = talk ?: return null
+        fun hex(bytes: ByteArray) = bytes.joinToString("") { (it.toInt() and 0xFF).toString(16).padStart(2, '0') }
+        return buildString {
+            reportHead(info)
+            appendLine("Brand:           UGREEN")
+            appendLine("Model:           $model (legacy JieLi, classic RFCOMM; not the current schema protocol)")
+            appendLine("Firmware:        ${current.state.firmware?.text ?: "unknown"}")
+            appendLine("Battery:         ${current.state.batteryLeft ?: "-"}/${current.state.batteryRight ?: "-"}/${current.state.batteryCase ?: "-"}")
+            reportTraffic()
+            appendLine()
+            appendLine("The last answer to each command PairFree asked:")
             for ((id, bytes) in current.replies) appendLine("  $id: ${hex(bytes)}")
             reportApp(info)
         }

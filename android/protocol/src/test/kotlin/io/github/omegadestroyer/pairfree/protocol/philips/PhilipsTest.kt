@@ -121,10 +121,58 @@ class PhilipsTest {
         val gains = listOf(-5, 0, 3, -12, 12, -1)
         val frames = session.eqCustomFrames(gains)
         assertNotNull(frames)
-        val written = frames!![0].copyOfRange(7, 13)
+        // frames[0] picks the Custom curve (SET_8092 = 0x3F) before the bands themselves go out (SET_80A2).
+        assertEquals(0x8092, (u8(frames!![0][5]) shl 8) or u8(frames[0][6]))
+        assertEquals(0x3F, u8(frames[0][7]))
+        assertEquals(0x80A2, (u8(frames[1][5]) shl 8) or u8(frames[1][6]))
+        val written = frames[1].copyOfRange(7, 13)
         assertEquals(listOf(0x85, 0x00, 0x03, 0x8C, 0x0C, 0x81), written.map { u8(it) })
         session.feed(reply(0x80A1, *written.map { u8(it) }.toIntArray()))
         assertEquals(gains, session.eqReport?.gains)
+    }
+
+    @Test
+    fun namedPresetsComeOnlyFromTheSlotsGet80A0Answers() {
+        val session = PhilipsSession(null)
+        // Bass (bit 0) and Treble (bit 3) only.
+        session.feed(reply(0x80A0, 0x09))
+        assertEquals(listOf("Bass", "Treble"), session.eqPresetNames)
+        assertNull(session.eqPresetFrames("Voice"))
+        val frames = session.eqPresetFrames("Treble")
+        assertNotNull(frames)
+        assertEquals(0x8092, (u8(frames!![0][5]) shl 8) or u8(frames[0][6]))
+        assertEquals(4, u8(frames[0][7]))
+        assertEquals(0x8091, (u8(frames[1][5]) shl 8) or u8(frames[1][6]))
+        session.feed(reply(0x8091, 4))
+        assertEquals("Treble", session.eqReport?.preset)
+    }
+
+    @Test
+    fun customPlusIsANineBandCurveWhenGet80A0SaysSo() {
+        val session = PhilipsSession(null)
+        session.feed(reply(0x80A0, 0x20, 1)) // byte0 bit5 (Custom Plus slot), byte1 bit0 (CustomEqPlusSupport).
+        assertEquals(9, session.eqBandsHz.size)
+        assertNull(session.eqCustomFrames(List(6) { 0 })) // the six-band curve no longer applies.
+        val gains = List(9) { 0 }
+        val frames = session.eqCustomFrames(gains)
+        assertNotNull(frames)
+        assertEquals(0x8092, (u8(frames!![0][5]) shl 8) or u8(frames[0][6]))
+        assertEquals(0x4F, u8(frames[0][7]))
+        assertEquals(0x80A8, (u8(frames[1][5]) shl 8) or u8(frames[1][6]))
+        assertEquals(9, frames[1].size - 8)
+        assertEquals(0x80A7, (u8(frames[2][5]) shl 8) or u8(frames[2][6]))
+    }
+
+    @Test
+    fun batteryChargeStatusIsAPerEarbudInformationRow() {
+        val session = PhilipsSession(null)
+        assertNull(rows(session)["philips_charging_left"])
+        session.feed(reply(0x80E0, 0b001)) // left charging (bit 0), right not (bits 1-2 clear).
+        assertEquals("charging", (rows(session).getValue("philips_charging_left") as Setting.Information).value)
+        assertNull(rows(session)["philips_charging_right"])
+        session.feed(reply(0x80E0, 0b100)) // right charging via bit 2, left not.
+        assertNull(rows(session)["philips_charging_left"])
+        assertEquals("charging", (rows(session).getValue("philips_charging_right") as Setting.Information).value)
     }
 
     @Test
@@ -133,6 +181,31 @@ class PhilipsTest {
         session.feed(reply(0x80A0))
         assertEquals(emptyList<Int>(), session.eqBandsHz)
         assertNull(session.eqCustomFrames(List(6) { 0 }))
+    }
+
+    @Test
+    fun psapPresetOffersOnlyTheFourBuiltOptionsAndSendsEnterModeThenPreset() {
+        val session = PhilipsSession(null)
+        session.feed(reply(0x81E3, 0))
+        val choice = rows(session).getValue("philips_psap_preset") as Setting.Choice
+        assertEquals("natural", choice.value)
+        assertEquals(listOf("natural", "balance", "vocals", "brightness"), choice.options)
+        // Natural (0) always sends SET_PSAP_ENTER_HA_MODE 0 first; any other preset sends 1.
+        val toNatural = session.change(SettingChange.Choice("philips_psap_preset", "natural"))
+        assertNotNull(toNatural)
+        assertEquals(0x81EF, (u8(toNatural!![0][5]) shl 8) or u8(toNatural[0][6]))
+        assertEquals(0, u8(toNatural[0][7]))
+        assertEquals(0x81E4, (u8(toNatural[1][5]) shl 8) or u8(toNatural[1][6]))
+        assertEquals(0, u8(toNatural[1][7]))
+        val toVocals = session.change(SettingChange.Choice("philips_psap_preset", "vocals"))
+        assertNotNull(toVocals)
+        assertEquals(0x81EF, (u8(toVocals!![0][5]) shl 8) or u8(toVocals[0][6]))
+        assertEquals(1, u8(toVocals[0][7]))
+        assertEquals(0x81E4, (u8(toVocals[1][5]) shl 8) or u8(toVocals[1][6]))
+        assertEquals(2, u8(toVocals[1][7]))
+        assertEquals(0x81E3, (u8(toVocals[2][5]) shl 8) or u8(toVocals[2][6]))
+        // "My Hearing" (byte 4) needs the native-coded fine-tuning path PairFree does not build yet: not offered.
+        assertNull(session.change(SettingChange.Choice("philips_psap_preset", "my_hearing")))
     }
 
     @Test

@@ -13,11 +13,17 @@ import io.github.omegadestroyer.pairfree.protocol.edifier.EdifierSession
 import io.github.omegadestroyer.pairfree.protocol.edifier.EdifierWire
 
 /**
- * Edifier (Edifier Connect, EC v8.5.8): a fixed classic-Bluetooth SPP service carries every model (SPPManager.kt's
- * sppUUID, confirmed identical in all 359 of the app's catalogue entries); a separate per-model BLE GATT path also
- * exists and is not used (needs-report, data/completeness.json edifier-ble-gatt). Recognised by the model names of
- * the app's own decrypted products_release.json catalogue and, as a fallback, by the brand word, so an unlisted
- * product still gets what its features offer. Not tried on any device.
+ * Edifier (Edifier Connect, EC v8.5.8): a classic-Bluetooth SPP service (SPPManager.kt's sppUUID) carries most
+ * models. 35 of the app's 231 published models have no classic SPP UUID in the app's own decrypted catalogue and
+ * speak over their own per-model Bluetooth LE GATT service instead ([open], `ble` in data/edifier/commands.json's
+ * model entries: each model's own `serviceUuid`/`readUuid`/`writeUuid` from the app's decrypted products_release.json,
+ * `BLEManager.java`); the same EC/ED or V1 frame carries over unchanged (`protocolVersion` and `encryptionMethod` in
+ * that catalogue match the classic models already built, confirmed per model), so this is a channel only, not a new
+ * protocol, the same shape as Philips' BLE-only models. Three more catalogue entries (H180 Plus (Type C), H230P
+ * Type-C, H1000 光年) have neither a classic nor a BLE service at all: they connect over USB-C only, not Bluetooth,
+ * out of scope here. Recognised by the model names of the app's own decrypted products_release.json catalogue and,
+ * as a fallback, by the brand word, so an unlisted product still gets what its features offer. Not tried on any
+ * device.
  */
 object EdifierSpec : BrandSpec(Brand.EDIFIER) {
     override val officialApp = "Edifier Connect"
@@ -44,7 +50,21 @@ object EdifierSpec : BrandSpec(Brand.EDIFIER) {
         val p = product(device)
         val isTws = p?.kind == "earbuds"
         val encrypted = p != null && EdifierDevices.isEncrypted(p.name)
-        return EdifierDriver(host, p, isTws, encrypted)
+        val isV1 = p != null && EdifierDevices.isV1(p.name)
+        return EdifierDriver(host, p, isTws, encrypted, isV1)
+    }
+
+    override suspend fun open(env: OpenEnv, device: Paired, driver: BrandDriver): ControlLink {
+        val p = product(device)
+        if (p == null || p.bleService.isEmpty()) return super.open(env, device, driver)
+        env.note("Edifier EC/ED frame over Bluetooth LE (${p.name})")
+        val transport = env.transport
+        // The app's command channel asks for no documented MTU of its own (only its OTA path names one, 500,
+        // BLEManager.java's otaMTU); 247 is the usual BLE 4.2 Data Length Extension ceiling and comfortably over
+        // every frame this brand's session sends.
+        val spec = GattSpec(GattUuids(p.bleService, p.bleNotify, p.bleWrite, 247))
+        val link = transport.gatt(transport.at(device.address), spec, env.linkLog)
+        return env.hold(link).apply { connect() }
     }
 }
 
@@ -53,8 +73,9 @@ private class EdifierDriver(
     private val product: EdifierModel?,
     private val isTws: Boolean,
     private val encrypted: Boolean,
+    private val isV1: Boolean,
 ) : TalkDriver<ByteArray, EdifierSession>(host) {
-    override fun talk(opened: ControlLink): EdifierSession = EdifierSession(isTws, encrypted)
+    override fun talk(opened: ControlLink): EdifierSession = EdifierSession(isTws, encrypted, isV1)
 
     override fun report(info: ReportInfo): String? {
         val active = talk ?: return null

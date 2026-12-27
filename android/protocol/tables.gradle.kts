@@ -3362,7 +3362,10 @@ abstract class GenerateBrandTables : DefaultTask() {
         for (c in commands) out.appendLine("    public const val ${(c["id"] as String).uppercase().replace(Regex("[^A-Z0-9]"), "_")}: String = ${str(c["id"])}")
         out.appendLine("}")
         out.appendLine()
-        out.appendLine("public class ${b}Model(public val name: String, public val names: List<String>, public val transport: String, public val chip: String, public val kind: String)")
+        out.appendLine(
+            "public class ${b}Model(public val name: String, public val names: List<String>, public val transport: String, public val chip: String, public val kind: String, " +
+                "public val bleService: String = \"\", public val bleNotify: String = \"\", public val bleWrite: String = \"\")",
+        )
         out.appendLine()
         out.appendLine("public object ${b}Models {")
         out.appendLine("    public val ALL: List<${b}Model> = listOf(")
@@ -3370,7 +3373,10 @@ abstract class GenerateBrandTables : DefaultTask() {
             @Suppress("UNCHECKED_CAST")
             val names = ((m["bluetooth_names"] as List<String>?) ?: listOf(m["name"] as String)).joinToString(", ", "listOf(", ")") { str(it) }
             val transport = m["transport"].let { if (it is List<*>) it.firstOrNull() as String? else it as String? } ?: ""
-            out.appendLine("        ${b}Model(${str(m["name"])}, $names, ${str(transport)}, ${str((m["chip"] as String?) ?: "")}, ${str((m["kind"] as String?) ?: "earbuds")}),")
+            @Suppress("UNCHECKED_CAST")
+            val ble = m["ble"] as Map<String, Any?>?
+            val bleArgs = if (ble != null) ", ${str(ble["service"])}, ${str(ble["notify"])}, ${str(ble["write"])}" else ""
+            out.appendLine("        ${b}Model(${str(m["name"])}, $names, ${str(transport)}, ${str((m["chip"] as String?) ?: "")}, ${str((m["kind"] as String?) ?: "earbuds")}$bleArgs),")
         }
         out.appendLine("    )")
         out.appendLine()

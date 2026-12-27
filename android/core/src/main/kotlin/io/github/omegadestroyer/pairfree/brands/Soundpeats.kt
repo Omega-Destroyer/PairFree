@@ -30,7 +30,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 
 /** SOUNDPEATS (docs/soundpeats/PROTOCOL.md). Its QCY-built models go to [QcySpec]'s driver under SOUNDPEATS' name. */
 object SoundpeatsSpec : BrandSpec(Brand.SOUNDPEATS) {
-    override val officialApp = "PeatsAudio or SOUNDPEATS"
+    override val officialApp = "PeatsAudio or SOUNDPEATS"
 
     override val rows get() = io.github.omegadestroyer.pairfree.rows.SoundpeatsRows.data
     override val controls: Controls get() = Controls.SOUNDPEATS
@@ -52,6 +52,9 @@ object SoundpeatsSpec : BrandSpec(Brand.SOUNDPEATS) {
     override fun noiseOffline(device: Paired): List<NoiseChoice>? = Models.find(null, device.name)?.noiseModes?.let(::fromServer)
 
     override val mayHaveNoise: Boolean get() = true
+
+    /** Names PeatsAudio specifically: the shared [EqNote.UNAVAILABLE] text is brand-neutral for every other brand. */
+    override fun eqNote(device: Paired): EqNote = EqNote.SOUNDPEATS
 
     override fun eqOffline(device: Paired): Pair<EqLayout, EqTarget>? =
         Models.find(null, device.name)?.eq?.let { BandEqTarget(SoundpeatsBandEq(it)) }?.let { it.layout to it }

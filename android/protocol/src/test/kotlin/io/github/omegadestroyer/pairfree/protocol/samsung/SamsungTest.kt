@@ -240,6 +240,23 @@ class SamsungSessionTest {
         assertTrue(connected("SM-R400N").takeOutbox().any { it.id == SamsungMessage.VERSION_INFO }, "the Buds FE still answer it")
     }
 
+    /**
+     * Issue #528: the earbuds answer outside_double_tap in their state, but the Buds FE's own plugin
+     * (pearlmgr) never wires "Double tap the edge for volume" into its Labs screen (docs/samsung/PROTOCOL.md
+     * section 7), unlike GalaxyBudsClient's spec, which lists the feature for every revision. The Buds2 Pro's
+     * own app keeps the row, so it must still show.
+     */
+    @Test
+    fun outsideDoubleTapIsHiddenWhereSamsungsOwnAppHasNoRowForIt() {
+        val pro = connected("SM-R510")
+        assertEquals(true, pro.status?.flag("outside_double_tap"), "the Buds2 Pro's state still carries the byte")
+        assertNotNull(pro.setting("edge_double_tap"), "Samsung's own app keeps the row for the Buds2 Pro")
+
+        val fe = connected("SM-R400N")
+        assertEquals(false, fe.status?.flag("outside_double_tap"), "the Buds FE still answers the byte")
+        assertNull(fe.setting("edge_double_tap"), "pearlmgr's Labs screen has no Double tap side row for the Buds FE")
+    }
+
     @Test
     fun gamingModeWritesTheSwitchAndSaysAGameRunsExceptOnSamsungPhones() {
         val c = cases.first { it.str("model") == "SM-R510" }

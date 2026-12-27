@@ -150,8 +150,42 @@ class SoundcoreFinalTest {
         assertEquals(listOf(1, null), single.second.map { it.actionId })
         val change = s.touch!!.setButton(single.first, TouchSide.RIGHT, TouchPress.SINGLE, 4)!!
         assertEquals(listOf(0x0481 to listOf(1, 2, 0x34), 0x0483 to listOf(1, 2, 0x01, 1)), change.packets.map { it.command to it.body.map { b -> b.toInt() and 0xFF } })
+        // Below firmware 179 the variant does not apply, so the base spec's own plain-byte single group reads instead
+        // (its own test covers the bytes and the writes); the `min_firmware: 179` variant replaces it, it does not add to it.
         val old = session("A3961", "tws_status" to hex(1, 1), "dual_firmware" to "01.60".encodeToByteArray().let { it + it })
-        assertEquals(1, old.touch!!.groups.size)
+        assertEquals(2, old.touch!!.groups.size)
+        assertEquals(ButtonByte.SINGLE, old.touch!!.groups.last().first.presses.getValue(TouchPress.SINGLE).action)
+    }
+
+    @Test
+    fun theSportX10sOlderFirmwareReadsItsSinglePressAsThePlainBytesOfTheA3933() {
+        // Below firmware 179 `A3933DeviceManager.f1` reads a plain switch byte and a plain action byte for each side
+        // (app bytes 120 to 123, `single_buttons_old`), the same layout the A3933 itself always uses. The write side is
+        // not firmware-gated at all: `BaseCustomUiSelectedVM.setCustomItem` always calls `A3933DeviceManager.q1` (`04 81`),
+        // and the switch is always `o1` (`04 83`, one plain byte), exactly as the generic single-button engine sends them.
+        val v = "01.60".encodeToByteArray()
+        val s = session(
+            "A3961",
+            "tws_status" to hex(1, 1),
+            "dual_firmware" to v + v,
+            "single_buttons_old" to hex(1, 1, 1, 3),
+        )
+        val groups = s.touch!!.groups
+        assertEquals(2, groups.size)
+        val single = groups.last()
+        assertEquals(TouchPress.SINGLE, single.first.presses.keys.single())
+        assertEquals(ButtonByte.SINGLE, single.first.presses.getValue(TouchPress.SINGLE).enabled)
+        assertEquals(ButtonByte.SINGLE, single.first.presses.getValue(TouchPress.SINGLE).action)
+        assertEquals(listOf(1, 3), single.second.map { it.actionId })
+        val change = s.touch!!.setButton(single.first, TouchSide.RIGHT, TouchPress.SINGLE, 4)!!
+        assertEquals(listOf(0x0481 to listOf(1, 2, 4)), change.packets.map { it.command to it.body.map { b -> b.toInt() and 0xFF } })
+        // Turning the switch off from either side turns both off together, as `updateCustomBtnSingleSwitch` keeps
+        // the two in step while the earbuds are paired; each goes as its own plain-byte `04 83` write.
+        val offChange = s.touch!!.setButton(single.first, TouchSide.LEFT, TouchPress.SINGLE, null)!!
+        assertEquals(
+            listOf(0x0483 to listOf(0, 2, 0), 0x0483 to listOf(1, 2, 0)),
+            offChange.packets.map { it.command to it.body.map { b -> b.toInt() and 0xFF } },
+        )
     }
 
     @Test

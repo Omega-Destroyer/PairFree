@@ -156,7 +156,8 @@
     <string name="report_only_title">PairFree no puede leer éstos auriculares aún</string>
     <string name="report_only_note">La app del creador lista éste modelo, pero PairFree aún no sabe dónde está sus ajustes. Copie el reporte del dispositivo en la pestaña Dispositivo y envíelo, ya que contiene las respuestas de los auriculares, y los agrega para todos.</string>
     <string name="eq_unconfirmed">No probado en éste modelo: PairFree envía el ecualizador mientras OpenSCQ30 lo brinde. Si el sonido no cambia como se muestra, una grabación de los ajustes de la app oficial lo soluciona para todos..</string>
-    <string name="eq_unavailable">PairFree aún no soporta el ecualizador de éstos auriculares. Si desea configurar el ecualizador, puede contribuir al proyecto presionando el botón de abajo. Sólo toma unos minutos con la app oficial de PeatsAudio.</string>
+    <string name="eq_unavailable">PairFree aún no soporta el ecualizador de éstos auriculares. Si desea configurar el ecualizador, puede contribuir al proyecto presionando el botón de abajo. Sólo toma unos minutos con la app oficial de los auriculares.</string>
+    <string name="eq_none">PairFree aún no soporta el ecualizador de éstos auriculares.</string>
     <!-- The name an imported EQ profile gets when its file gives none. -->
     <string name="eq_imported_name">Importado</string>
     <string name="eq_stock">Por defecto</string>

@@ -20,6 +20,7 @@ import io.github.omegadestroyer.pairfree.protocol.widget.NoiseChoice
 /** OnePlus and OPPO, over HeyMelody's protocol (docs/oneplus/PROTOCOL.md). */
 object OneplusSpec : BrandSpec(Brand.ONEPLUS) {
     override val officialApp = "HeyMelody or realme Link"
+    override val offersRecording: Boolean get() = false
 
     override val rows get() = io.github.omegadestroyer.pairfree.rows.OneplusRows.data
 

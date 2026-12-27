@@ -135,7 +135,8 @@
     <string name="report_only_title">PairFree kann diese Ohrhörer noch nicht auslesen</string>
     <string name="report_only_note">Die Soundcore-App führt dieses Modell, aber PairFree weiß noch nicht, wo sein Akku und seine Einstellungen liegen. Kopiere den Gerätebericht auf dem Reiter „Gerät“ und sende ihn: Er enthält, was die Ohrhörer geantwortet haben, und fügt sie für alle hinzu.</string>
     <string name="eq_unconfirmed">An diesem Modell noch nicht erprobt: PairFree sendet den Equalizer so, wie ihn der Code von OpenSCQ30 vorgibt. Ändert sich der Klang nicht wie dargestellt, behebt eine Aufzeichnung der offiziellen App das für alle.</string>
-    <string name="eq_unavailable">PairFree unterstützt den Equalizer dieser Ohrhörer noch nicht. Wenn du EQ-Einstellungen ändern willst, kannst du das Projekt unterstützen: Tippe auf die Schaltfläche unten. Mit der offiziellen PeatsAudio-App dauert es einige Minuten.</string>
+    <string name="eq_unavailable">PairFree unterstützt den Equalizer dieser Ohrhörer noch nicht. Wenn du EQ-Einstellungen ändern willst, kannst du das Projekt unterstützen: Tippe auf die Schaltfläche unten. Mit der offiziellen App der Ohrhörer dauert es einige Minuten.</string>
+    <string name="eq_none">PairFree unterstützt den Equalizer dieser Ohrhörer noch nicht.</string>
     <string name="eq_imported_name">Importiert</string>
     <string name="eq_stock">Original</string>
     <string name="eq_new">Neu</string>

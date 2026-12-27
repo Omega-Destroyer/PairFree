@@ -429,7 +429,8 @@ any vendor's app, not only PeatsAudio). This screen lets anyone record that from
 alone, once per model, with no computer, and adds PairFree's own device report when it is
 connected to the same earbuds. It opens from the Device tab for every brand, from the Sound
 tab when a model has no EQ yet ("If you want to change EQ settings, you can contribute to
-the project" and a button), and when a bug report is shared to the app.
+the project" and a button) and the recorder knows the brand's frames (`offersRecording`),
+and when a bug report is shared to the app.
 
 - First, a panel says what PairFree reads: only the Bluetooth messages exchanged with
   earbuds of the brands it supports, on the phone, and what the report shows of them;

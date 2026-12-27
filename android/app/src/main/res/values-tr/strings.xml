@@ -145,7 +145,8 @@
     <string name="report_only_title">PairFree henüz bu kulaklıkları okuyamıyor</string>
     <string name="report_only_note">Soundcore uygulaması bu modeli listeliyor ancak PairFree henüz pilinin ve ayarlarının nerede olduğunu bilmiyor. Cihaz raporunu Cihaz sekmesinde kopyalayın ve gönderin: kulaklıkların yanıtladığı bilgileri tutar ve bunları herkes için ekler.</string>
     <string name="eq_unconfirmed">Bu modelde henüz denenmedi: PairFree, ekolayzırı OpenSCQ30 kodunun verdiği şekilde gönderir. Ses beklediğiniz gibi değişmezse resmî uygulamadaki ayarları kaydetmeniz, sorunun herkes için çözülmesine yardımcı olur.</string>
-    <string name="eq_unavailable">PairFree henüz bu kulaklıkların ekolayzırını desteklemiyor. Destek eklenmesine yardımcı olmak için aşağıdaki düğmeye dokunarak projeye katkıda bulunabilirsiniz. Bunun için resmî PeatsAudio uygulamasını kullanarak birkaç dakikanızı ayırmanız yeterli.</string>
+    <string name="eq_unavailable">PairFree henüz bu kulaklıkların ekolayzırını desteklemiyor. Destek eklenmesine yardımcı olmak için aşağıdaki düğmeye dokunarak projeye katkıda bulunabilirsiniz. Bunun için kulaklıkların resmî uygulamasını kullanarak birkaç dakikanızı ayırmanız yeterli.</string>
+    <string name="eq_none">PairFree henüz bu kulaklıkların ekolayzırını desteklemiyor.</string>
     <!-- The name an imported EQ profile gets when its file gives none. -->
     <string name="eq_imported_name">İçe aktarılan</string>
     <string name="eq_stock">Varsayılan</string>

@@ -150,7 +150,8 @@
     <string name="report_only_title">PairFree nie potrafi jeszcze odczytać tych słuchawek</string>
     <string name="report_only_note">Aplikacja producenta obsługuje ten model, ale PairFree nie wie jeszcze, gdzie znajdują się jego dane o baterii i ustawieniach. Skopiuj raport urządzenia w zakładce Urządzenie i wyślij go — zawiera on odpowiedzi słuchawek i pozwoli dodać ich obsługę dla wszystkich.</string>
     <string name="eq_unconfirmed">Nieprzetestowane jeszcze na tym modelu: PairFree wysyła ustawienia korektora zgodnie z kodem OpenSCQ30. Jeśli dźwięk nie zmienia się tak, jak na wykresie, nagranie z oficjalnej aplikacji pozwoli naprawić to dla wszystkich.</string>
-    <string name="eq_unavailable">PairFree nie obsługuje jeszcze korektora dla tych słuchawek. Jeśli chcesz zmieniać ustawienia korektora, możesz pomóc projektowi, stukając przycisk poniżej. Z oficjalną aplikacją PeatsAudio zajmie to tylko kilka minut.</string>
+    <string name="eq_unavailable">PairFree nie obsługuje jeszcze korektora dla tych słuchawek. Jeśli chcesz zmieniać ustawienia korektora, możesz pomóc projektowi, stukając przycisk poniżej. Z oficjalną aplikacją słuchawek zajmie to tylko kilka minut.</string>
+    <string name="eq_none">PairFree nie obsługuje jeszcze korektora dla tych słuchawek.</string>
     <!-- The name an imported EQ profile gets when its file gives none. -->
     <string name="eq_imported_name">Zaimportowany</string>
     <string name="eq_stock">Domyślny</string>

@@ -22,6 +22,7 @@ import kotlinx.io.IOException
 object AppleSpec : BrandSpec(Brand.APPLE) {
     /** AirPods have no official app on Android to close (issue #3). */
     override val officialApp = ""
+    override val offersRecording: Boolean get() = false
 
     override fun eqNote(device: Paired): EqNote =
         if (AppleModels.b2p(device.name) != null || AppleModels.bcd(device.name) != null) EqNote.BEATS else EqNote.APPLE

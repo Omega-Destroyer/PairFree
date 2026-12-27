@@ -79,7 +79,7 @@ class PlatformInfo(val os: String, val osAndDevice: String, val madeBySamsung: B
 
 /** What the Sound tab says while a brand's earbuds have no equalizer to show; each has a text of its own in the language file (`eq_<name>`). */
 enum class EqNote {
-    UNAVAILABLE, APPLE, BEATS, BOSE, CAMBRIDGE, CAMBRIDGE_CONNECT, EARFUN, JBL, NOTHING, ONEMORE, ONEPLUS, PIXEL, QCY, SENNHEISER, SONY_NONE,
+    UNAVAILABLE, NONE, APPLE, BEATS, BOSE, CAMBRIDGE, CAMBRIDGE_CONNECT, EARFUN, JBL, NOTHING, ONEMORE, ONEPLUS, PIXEL, QCY, SENNHEISER, SONY_NONE,
     SOUNDCORE_UNCHECKED, BASEUS,
 }
 
@@ -395,11 +395,11 @@ abstract class BrandSpec(val brand: Brand) {
     /** True when the Device tab offers to put a sound of the user's on [device] (the Soundcore Sleep A30's local mode, issue #23). */
     open fun offersSleepSounds(device: Paired): Boolean = false
 
-    /** True when the Sound tab offers a recording from the official app for earbuds with no EQ yet. */
+    /** True when the Sound tab offers a recording from the official app for earbuds with no EQ yet: only where the recorder knows the brand's frames. */
     open val offersRecording: Boolean get() = true
 
     /** What the Sound tab says while there is no equalizer to show. */
-    open fun eqNote(device: Paired): EqNote = EqNote.UNAVAILABLE
+    open fun eqNote(device: Paired): EqNote = if (offersRecording) EqNote.UNAVAILABLE else EqNote.NONE
 
     /** The paired device as this brand's earbuds, or null when PairFree cannot control it. */
     abstract fun paired(address: String, name: String, uuids: List<String>): Paired?

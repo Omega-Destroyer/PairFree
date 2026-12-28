@@ -250,6 +250,7 @@ internal class SettingRows(
                         s.text("setting_preset_name_hint"),
                         PRESET_NAME_MAX,
                         s.text("save"),
+                        false,
                     ) { name ->
                         if (name.isNotBlank()) {
                             val action = if (editing.id == null) SettingChange.PresetAction.CREATE else SettingChange.PresetAction.SAVE

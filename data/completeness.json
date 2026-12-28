@@ -14051,9 +14051,49 @@
         "PerL",
         "PerL Pro"
       ],
+      "status": "built",
+      "what": "Optional session with a user-supplied key. Saved profile selection, Personalised mode, ANC and Transparency, Immersion, gestures, output gain, ear detection, prompts and pairing. Pro adds spatial audio, Multi-point and Music Takeover. Five-band EQ requires Pro firmware >=450203.",
+      "reported": "Denon Headphones 2.3.4 ARM64 split and PerL Pro hardware, 2026-12-28"
+    },
+    {
+      "id": "denon-perl-pro-hardware-coverage",
+      "brand": "denon",
+      "models": [
+        "PerL Pro"
+      ],
+      "status": "needs-report",
+      "what": "Windows SPP checks on 450215 cover a subset of the authenticated settings. ANC Off, EQ bypass, output gain, prompt volume, deep sleep, Multi-point, Music Takeover and discoverability still need hardware confirmation.",
+      "reported": "Windows PerL Pro checks, 2026-12-28",
+      "needs": "Model, firmware, operating system and whether the controls shown match Denon Headphones and persist after reconnecting. Report only settings you already use. Omit device keys, identifiers, profile names and raw frames.",
+      "read": [
+        {
+          "path": "data/denon/reports/perl_pro_settings_450215.txt",
+          "what": "Reconnected after profile, mode and additional settings trials. The final comparison matched all eleven records. The volume trials were skipped."
+        },
+        {
+          "path": "data/denon/reports/perl_pro_eq_450215.txt",
+          "what": "The EQ gain change and restoration were checked independently of the bypass switch."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "data/denon/reports",
+          "glob": "perl_pro_settings_450215\\.txt$",
+          "pattern": "global enable write was not exercised",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "denon-perl-provisioning",
+      "brand": "denon",
+      "models": [
+        "PerL",
+        "PerL Pro"
+      ],
       "status": "blocked",
       "rule": "keys or credentials",
-      "what": "Automatic provisioning of PerL credentials is out of scope. The offline PerL Pro session requires the owner to enter a key provisioned outside PairFree. Public reads work without it. An authenticated EQ edit and restoration were verified on firmware 450215.",
+      "what": "Automatic provisioning is out of scope. The owner supplies a device key for PerL settings. Public reads work without it.",
       "reported": "Denon Headphones 2.3.4 (base split and full .xapk), 2026-12-26",
       "read": [
         {
@@ -14098,7 +14138,7 @@
         "AH-C840NCW"
       ],
       "status": "built",
-      "what": "RACE over serial and GATT. Model and role checks, battery, firmware, codec, Multi-point, Music Takeover, LE Audio, touch and EQ switches, capability-gated noise control, discoverability, two-earbud rename, reading tap assignments and saved gains. Tested with constructed frames only.",
+      "what": "RACE over serial and GATT. Model and role checks, battery, firmware, codec, auto-pause, Multi-point, Music Takeover, LE Audio, touch and EQ switches, capability-gated noise control, discoverability, two-earbud rename, reading tap assignments and saved gains. Tested with constructed frames only.",
       "reported": "Denon Headphones 2.3.4, 2026-12-26"
     },
     {
@@ -14109,13 +14149,13 @@
         "AH-C840NCW"
       ],
       "status": "needs-report",
-      "what": "Auto-pause byte labels, per-gesture action menus, connected-device list layout and Auracast states and scan choices are passed to Dart. The owner's full split bundle does carry libapp.so (Dart AOT), but this release build is tree-shaken: its own method names and string literals are stripped, leaving only third-party package paths readable, so the per-choice bindings are not recoverable by reading the strings alone.",
+      "what": "The AH per-gesture action menus, connected-device record layout and Auracast scan choices and states still need confirmation. The ARM64 split established the three auto-pause choices.",
       "reported": "Denon Headphones 2.3.4 (base split and full .xapk), 2026-12-26",
-      "needs": "Matching 2.3.4 code split or labelled redacted examples for each auto-pause choice, both sides' gesture menus, host record fields and broadcast states. Include model and firmware; omit identifiers and broadcast codes.",
+      "needs": "Labelled redacted examples of gesture menus for each side, host record fields and broadcast states. Include model and firmware; omit identifiers and broadcast codes.",
       "read": [
         {
           "path": "docs/denon/settings.md",
-          "what": "The Denon English resources supply the three pause labels, while the Java bridge passes integers; gesture restore defaults do not specify the choices for each slot."
+          "what": "The ARM64 callbacks bind the three pause labels to values. Gesture restore defaults do not specify the choices for each slot."
         },
         {
           "path": "data/denon/research/commands.json",
@@ -14123,7 +14163,7 @@
         },
         {
           "path": "docs/denon/OPEN.md",
-          "what": "Addendum: config.arm64_v8a.apk's libapp.so is a release Dart AOT snapshot; its readable strings are limited to third-party package paths, not the app's own identifiers, so a Blutter-level disassembly pass beyond this session's time would be needed to recover the bindings."
+          "what": "The ARM64 snapshot retains app method names and constants. The AH SDK default actions and events do not establish every slot's permitted choices, and only one Auracast state has a confirmed meaning."
         }
       ],
       "evidence": [
@@ -14149,9 +14189,9 @@
         "AH-C840NCW"
       ],
       "status": "needs-report",
-      "what": "Five-band EQ preview and save: the owner's full split bundle carries libnative-peq.so (the same Airoha PEQ coefficient library JBL's, Dell's and Skullcandy's apps carry, already ported and tested in PairFree as protocol/airoha/AirohaPeq.kt), and EquilizerAiroha.setEqSettings confirms the five fixed bands, their Q and type, category 101 and a working SDK write entry point (AirohaPEQControl.setEQSetting). What reading the Java bridge alone does not establish is the AH-C500W/AH-C840NCW build's own NVDM group and key scheme and save acknowledgement, which sit in the SDK's native and Dart layers; PairFree reads and shows the earbuds' saved gains but does not yet write a curve, to avoid sending a plausible but unconfirmed frame.",
+      "what": "PairFree displays the five saved AH gains. EquilizerAiroha.setEqSettings establishes the five filters and category 101. The storage read path is mapped. The output of the Denon PEQ calculation and the write sequence for both earbuds still need verification.",
       "reported": "Denon Headphones 2.3.4 (base split and full .xapk), 2026-12-26",
-      "needs": "A masked PairFree report or a disassembly pass confirming the NVDM group/key identifiers and save acknowledgement AirohaPEQControl.setEQSetting actually uses on these two chips, so a write path can be built and tested against it.",
+      "needs": "Denon reference coefficients and peak values at all four sample rates, plus confirmation of the storage writes and save acknowledgements for both earbuds on each model.",
       "read": [
         {
           "path": "data/denon/research/controls.json",
@@ -14159,7 +14199,7 @@
         },
         {
           "path": "docs/denon/OPEN.md",
-          "what": "Addendum: libnative-peq.so's exported symbols (NativePeq.generateCofe, changeRescaleCofe, getCofeParam, generateFreqResp) match protocol/airoha/AirohaPeq.kt exactly; EquilizerAiroha.setEqSettings calls AirohaSDK's getAirohaEQControl().setEQSetting, the standard SDK write entry point, confirming a write path exists in the app even though its NVDM sequence for these two chips was not read."
+          "what": "The ARM64 split includes libnative-peq.so. EquilizerAiroha.setEqSettings calls AirohaPEQControl.setEQSetting. The SDK stages identify path and group keys for reads, but the Denon shelf and peak results and the complete save sequence are unverified."
         },
         {
           "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/airoha/AirohaPeq.kt",

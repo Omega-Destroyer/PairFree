@@ -44,7 +44,14 @@ tested Pro answered both with GAIA 3. The shared `Gaia3Parser` accepts version 1
 5. Refresh extended information and battery levels every 30 seconds where discovery succeeded. Opening and
    polling never authenticate, write settings or subscribe to events.
 
-On a verified PerL or PerL Pro, entering an externally provisioned key in Sound starts the
+### Unlocking settings
+
+In Denon Headphones, `NuraBluetoothPlugin` handles `manager.connect.proceed` and passes the key and nonce
+to `NuraBluetoothDevice.proceedWithConnection`. `NativeWrapper` calls `libnura-crypto.so` for the
+authentication exchange. PairFree has no account or key provisioning client. It generates a fresh nonce
+locally and requires the owner to supply the key for this pair.
+
+On a verified PerL or PerL Pro, entering the key in Sound starts the
 [authenticated settings session](PERL.md) on this same channel. Pro EQ requires Pro firmware ≥450203.
 Encrypted reads answer with `800A`; firmware 450215 answered writes with `800A` or `A00A`. Accept the
 latter only for an outstanding write. Check the tag and both statuses. Read back every edited setting;

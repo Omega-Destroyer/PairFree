@@ -170,6 +170,7 @@ public object BoatButtons {
         "Airdopes Harry Potter" to 23,
         "Airdopes Plus Nova" to 24,
         "Airdopes ProClip" to 18,
+        "Airdopes Stride" to 24,
         "Nirvana Ion V2" to 25,
         "Rockerz 255 Max" to 17,
     )

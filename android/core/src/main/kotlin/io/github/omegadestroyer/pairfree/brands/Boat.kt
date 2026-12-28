@@ -70,6 +70,7 @@ object BoatSpec : BrandSpec(Brand.BOAT) {
         "wuqi" -> BoatWire.WUQI_UUID
         "airoha" -> BoatWire.AIROHA_UUID
         "bes" -> BoatWire.BES_UUID
+        "bluetrum" -> BoatWire.BLUETRUM_UUID
         else -> BoatWire.SPP_UUID
     }
 
@@ -97,6 +98,7 @@ object BoatSpec : BrandSpec(Brand.BOAT) {
             BoatWire.WUQI_UUID -> "wuqi"
             BoatWire.AIROHA_UUID -> "airoha"
             BoatWire.BES_UUID -> "bes"
+            BoatWire.BLUETRUM_UUID -> "bluetrum"
             else -> product?.transport?.takeIf { it == "jieli" || it == "ceva" } ?: "bluetrum"
         }
         (driver as? BoatDriver)?.let { boat ->
@@ -110,14 +112,18 @@ object BoatSpec : BrandSpec(Brand.BOAT) {
             return link
         }
         if (family != "bluetrum") return serial(listed)
-        return try {
-            serial(BoatWire.SPP_UUID)
-        } catch (e: IOException) {
-            if (transport.notPermitted(e)) throw e
-            env.note("the serial service did not open; trying Bluetrum's own")
-            currentCoroutineContext().ensureActive()
-            serial(BoatWire.BLUETRUM_UUID)
+        val uuidsToTry = listOf(BoatWire.BLUETRUM_UUID, BoatWire.FAST_PAIR_UUID, BoatWire.SPP_UUID)
+        for ((index, uuid) in uuidsToTry.withIndex()) {
+            try {
+                return serial(uuid)
+            } catch (e: IOException) {
+                if (transport.notPermitted(e)) throw e
+                if (index == uuidsToTry.lastIndex) throw e
+                env.note("the serial service $uuid did not open; trying next")
+                currentCoroutineContext().ensureActive()
+            }
         }
+        return serial(BoatWire.SPP_UUID)
     }
 
     /** The charging case's own LE link, or null where none is found; the earbuds' channel never depends on it. */

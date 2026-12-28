@@ -156,7 +156,7 @@ public abstract class BoatTalk(public val model: BoatModel?) : SessionTalk<ByteA
                 val held = keys.mapNotNull { rows[it] }
                 if (held.isNotEmpty()) out.add(SettingGroup(key, tab, held))
             }
-            group("boat_noise", SettingTab.HOME, listOf(BoatRowsKeys.ANC_PROFILE, BoatRowsKeys.ANC_STRENGTH))
+            group("boat_noise", SettingTab.HOME, listOf(BoatRowsKeys.ANC_PROFILE, BoatRowsKeys.ANC_STRENGTH, BoatRowsKeys.GAME, BoatRowsKeys.SPATIAL))
             group(
                 "boat_sound", SettingTab.SOUND,
                 listOf(

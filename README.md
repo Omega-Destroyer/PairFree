@@ -166,7 +166,7 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [Walker's](docs/devices/walkers.md) | 15 | — |
 | [EPOS](docs/devices/epos.md) | 22 | — |
 | [HONOR](docs/devices/honor.md) | 91 | HONOR Earbuds 3 Pro |
-| [boAt](docs/devices/boat.md) | 79 | Airdopes 800 |
+| [boAt](docs/devices/boat.md) | 80 | Airdopes 800 |
 | [GOBOULT](docs/devices/goboult.md) | 30 | — |
 | [Technics](docs/devices/technics.md) | 9 | — |
 | [HOCO](docs/devices/hoco.md) | 39 | — |
@@ -177,7 +177,7 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [Edifier](docs/devices/edifier.md) | 231 | — |
 | [Vivo](docs/devices/vivo.md) | 21 | — |
 | [Denon](docs/devices/denon.md) | 4 | Denon PerL Pro |
-| **Total: 43 brands** | **2175** | **71 tried** |
+| **Total: 43 brands** | **2176** | **71 tried** |
 <!-- devices-summary:end -->
 
 ## Help add your model

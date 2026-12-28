@@ -83,6 +83,7 @@ Not covered: speakers and soundbars, Mimi's hearing test, firmware updates, and 
 <tr><td>Airdopes Prime 700 ANC</td><td>bluetrum</td><td>Awaiting hardware test</td></tr>
 <tr><td>Airdopes Prime 702 ANC</td><td>bluetrum</td><td>Awaiting hardware test</td></tr>
 <tr><td>Airdopes ProClip</td><td>bluetrum</td><td>Awaiting hardware test</td></tr>
+<tr><td>Airdopes Stride</td><td>bluetrum</td><td>Awaiting hardware test</td></tr>
 <tr><td>Nirvana Crown</td><td>bluetrum</td><td>Awaiting hardware test</td></tr>
 <tr><td>Nirvana Eutopia 2 ANC</td><td>bluetrum</td><td>Awaiting hardware test</td></tr>
 <tr><td>Nirvana Ion V2</td><td>bluetrum</td><td>Awaiting hardware test</td></tr>

@@ -5919,6 +5919,90 @@
     "disabled"
    ]
   },
+  "Airdopes Stride": {
+   "left_single": [
+    "play_pause",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "previous",
+    "next",
+    "assistant",
+    "disabled"
+   ],
+   "right_single": [
+    "play_pause",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "previous",
+    "next",
+    "assistant",
+    "disabled"
+   ],
+   "left_double": [
+    "play_pause",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "previous",
+    "next",
+    "assistant",
+    "disabled"
+   ],
+   "right_double": [
+    "play_pause",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "previous",
+    "next",
+    "assistant",
+    "disabled"
+   ],
+   "left_triple": [
+    "play_pause",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "previous",
+    "next",
+    "assistant",
+    "disabled"
+   ],
+   "right_triple": [
+    "play_pause",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "previous",
+    "next",
+    "assistant",
+    "disabled"
+   ],
+   "left_long": [
+    "play_pause",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "spatial",
+    "previous",
+    "next",
+    "assistant",
+    "disabled"
+   ],
+   "right_long": [
+    "play_pause",
+    "volume_up",
+    "volume_down",
+    "game_mode",
+    "spatial",
+    "previous",
+    "next",
+    "assistant",
+    "disabled"
+   ]
+  },
   "Nirvana Ion V2": {
    "left_single": [
     "play_pause",

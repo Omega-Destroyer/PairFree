@@ -25,7 +25,21 @@ public object BoatBluetrumFrame {
         public fun push(bytes: ByteArray): List<Packet> {
             buffer += bytes
             val out = ArrayList<Packet>()
-            while (buffer.size >= 5) {
+            while (buffer.size >= 4) {
+                val b0 = buffer[0].toInt() and 0xFF
+                val b2 = buffer[2].toInt() and 0xFF
+                if (b0 == 0x03 && b2 <= 3) {
+                    val command = buffer[1].toInt() and 0xFF
+                    val length = buffer[3].toInt() and 0xFF
+                    if (buffer.size < 4 + length) break
+                    val data = buffer.copyOfRange(4, 4 + length)
+                    buffer = buffer.copyOfRange(4 + length, buffer.size)
+                    val pktCmd = if (command in 1..3) 0x27 else command
+                    val payload = if (command in 1..3) byteArrayOf(command.toByte(), length.toByte()) + data else data
+                    out.add(Packet(pktCmd, RESPONSE, payload))
+                    continue
+                }
+                if (buffer.size < 5) break
                 val type = buffer[2].toInt() and 0xFF
                 if (type !in REQUEST..NOTIFY) {
                     buffer = buffer.copyOfRange(1, buffer.size)
@@ -90,7 +104,21 @@ public class BoatBluetrumTalk(model: BoatModel?) : BoatTalk(model) {
 
     private fun infoRequest(): ByteArray = message(DEVICE_INFO, *TAGS.flatMap { listOf(it, 0) }.toIntArray())
 
-    override fun start(): List<ByteArray> = listOf(infoRequest())
+    private fun offerDefaultKeys() {
+        for ((press, side) in KEY_TYPES) {
+            val key = BoatRowsKeys.key(side, press)
+            val options = buttonOptions("bluetrum", side, press) ?: continue
+            choice(key, options.firstOrNull() ?: "disabled", options)
+        }
+    }
+
+    override fun start(): List<ByteArray> {
+        presets.firstOrNull()?.let { holdEq(it.name, it.gains) }
+        offerDefaultKeys()
+        toggle(BoatRowsKeys.GAME, false)
+        toggle(BoatRowsKeys.SPATIAL, false)
+        return listOf(infoRequest())
+    }
 
     override fun poll(): List<ByteArray> = listOf(message(DEVICE_INFO, TAG_POWER, 0))
 
@@ -108,7 +136,8 @@ public class BoatBluetrumTalk(model: BoatModel?) : BoatTalk(model) {
         }
     }
 
-    override fun answers(sent: ByteArray, got: Any): Boolean = got == u8(sent, 1)
+    override fun answers(sent: ByteArray, got: Any): Boolean =
+        got == u8(sent, 1) || got == DEVICE_INFO || got == NOTIFY_COMMAND
 
     override fun feed(bytes: ByteArray): Fed {
         received += bytes.size
@@ -134,7 +163,7 @@ public class BoatBluetrumTalk(model: BoatModel?) : BoatTalk(model) {
         if (v.isEmpty()) return false
         val first = u8(v, 0)
         return when (tag) {
-            TAG_POWER -> {
+            TAG_POWER, 3 -> {
                 var c = false
                 if (single) {
                     c = battery(Command.BATTERY_LEFT, first and 0x7F)
@@ -215,25 +244,24 @@ public class BoatBluetrumTalk(model: BoatModel?) : BoatTalk(model) {
 
     override fun write(key: String, value: Any?): List<ByteArray>? {
         val on = if (value == true) 1 else 0
-        fun back(tag: Int) = readBack(message(DEVICE_INFO, tag, 0))
         return when (key) {
             BoatRowsKeys.ANC_STRENGTH -> {
                 val level = LEVELS[value] ?: return null
-                listOf(message(ANC, 2, 1, level)).also { back(TAG_ANC_LEVEL) }
+                listOf(message(ANC, 2, 1, level))
             }
             BoatRowsKeys.ANC_PROFILE -> {
                 val mode = PROFILES[value] ?: return null
-                listOf(message(ANC, 1, 1, mode)).also { back(TAG_ANC) }
+                listOf(message(ANC, 1, 1, mode))
             }
-            BoatRowsKeys.GAME -> listOf(message(WORK_MODE, on)).also { back(TAG_WORK_MODE) }
-            BoatRowsKeys.IN_EAR -> listOf(message(IN_EAR, on)).also { back(TAG_IN_EAR) }
-            BoatRowsKeys.MULTIPOINT -> listOf(message(MULTIPOINT, 1, 1, on)).also { back(TAG_MULTIPOINT) }
-            BoatRowsKeys.SPATIAL -> listOf(message(SPATIAL, on)).also { back(TAG_SPATIAL) }
+            BoatRowsKeys.GAME -> listOf(message(WORK_MODE, on))
+            BoatRowsKeys.IN_EAR -> listOf(message(IN_EAR, on))
+            BoatRowsKeys.MULTIPOINT -> listOf(message(MULTIPOINT, 1, 1, on))
+            BoatRowsKeys.SPATIAL -> listOf(message(SPATIAL, on))
             else -> {
                 val option = value as? String ?: return null
                 val code = if (option == "spatial" && model?.name in BoatButtons.RECALL_IS_SPATIAL) FUNCTIONS.getValue("recall") else FUNCTIONS[option] ?: return null
                 val type = KEY_TYPES.indices.firstOrNull { BoatRowsKeys.key(KEY_TYPES[it].second, KEY_TYPES[it].first) == key } ?: return null
-                listOf(message(KEY, type + 1, 1, code)).also { back(TAG_KEYS) }
+                listOf(message(KEY, type + 1, 1, code))
             }
         }
     }
@@ -241,12 +269,10 @@ public class BoatBluetrumTalk(model: BoatModel?) : BoatTalk(model) {
     override fun presetFrames(name: String): List<ByteArray>? {
         val index = presets.indexOfFirst { it.name == name }
         if (index < 0) return null
-        readBack(message(DEVICE_INFO, TAG_EQ, 0))
         return listOf(message(EQ, 10, index, *presets[index].gains.toIntArray()))
     }
 
     override fun customFrames(gains: List<Int>): List<ByteArray> {
-        readBack(message(DEVICE_INFO, TAG_EQ, 0))
         val wire = if (narrow) gains.map { (it / NARROW_STEP.toDouble()).roundToInt().coerceIn(-2, 2) } else gains
         return listOf(message(EQ, 10, CUSTOM, *wire.toIntArray()))
     }

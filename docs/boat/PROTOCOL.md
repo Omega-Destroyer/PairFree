@@ -12,7 +12,7 @@ The app asks boAt's server which "SDK type" a product is (`hearable_sdk_type`: A
 | BES | `66666666-6666-6666-6666-666666666666` | Nirvana Ivy, Ivy Pro, Zenith, Zenith Pro, Nebula, Ion ANC 2, X TWS, Space 2; Airdopes 300, 800, 800 HiDef, Supreme, Ultra Pro, Prime series; Rockerz 210 ANC, 255 Z Plus, 650 Pro, Prime 205, 255Z, 415 |
 | Airoha | `00000000-0000-0000-0099-aabbccddeeff` | Airdopes Flex 454 ANC, Nirvana Space, Lucid, 525ANC; Rockerz 255 Pro+, 330 Pro, 333, 333 Pro |
 | JieLi | SPP `00001101-...` | Rockerz 301 ANC, Zen ANC, 512 ANC, Plus 550 ANC, 551 ANC Pro |
-| Bluetrum | SPP, else `b6632277-0642-458b-a7a0-23fb1dc92c93` | Airdopes Plus series, 172, 341ANC, 393ANC, 423 ANC, 441, Clip, ProClip, Harry Potter, Prime 513/700/702 ANC; Rockerz 255 Max, 351 ANC, Plus 450 ANC; Nirvana Crown, Ion V2, Eutopia 2 ANC |
+| Bluetrum | SPP, `b6632277-0642-458b-a7a0-23fb1dc92c93`, Google Fast Pair `df21fe2c-2515-4fdb-8886-f12c4d67927c` | Airdopes Stride, Airdopes Plus series, 172, 341ANC, 393ANC, 423 ANC, 441, Clip, ProClip, Harry Potter, Prime 513/700/702 ANC; Rockerz 255 Max, 351 ANC, Plus 450 ANC; Nirvana Crown, Ion V2, Eutopia 2 ANC |
 | CEVA | SPP `00001101-...` | Nirvana Eutopia |
 
 A name with the word "boAt" that the table lacks is tried the same way, as Bluetrum when no family's service is advertised. GAIA models have no settings screen in the app and NON_SDK ones no control channel (their equalizer runs on the phone).
@@ -59,7 +59,9 @@ Button functions: 0 nothing (15 on Ivy Pro, Zenith Pro, Ion ANC 2 and Prime Raga
 
 ## 5. Bluetrum (`com.bluetrum.devicemanager`)
 
-Frames: `sequence(0..15) command type(1 request, 2 response, 3 notify) fragment((count-1)<<4 | index) length payload`. The information request (`27`) lists tags as `tag 0`; answers and notifications (`28`) are `tag length value`: 1 battery `left right case` (top bit: charging), 2 firmware, 4 equalizer `bands mode gains`, 5 buttons (`type 1 function`, types 1 to 8 are single, double, triple, long, left then right), 8 game mode, 9 in-ear, 12 noise mode, 24 spatial, 25 two devices. Writes: `20` equalizer `10 mode gains` (mode 0 to 6 preset, 32 custom), `22` button `type 1 function` (0 nothing, 1 recall, 2 assistant, 3 previous, 4 next, 5 volume up, 6 volume down, 7 play/pause, 8 game mode, 9 noise, 10 spatial, 11 quick switch), `25` game mode, `26` in-ear, `32` spatial, `33` two devices `1 1 on`, `35` noise `1 1 mode` (0 off, 1 on, 2 transparency, 3 commute, 4 indoor, 5 adaptive) or `2 1 level` (0, 2, 4: the app's three strengths, read back as information tag 17).
+Frames: `sequence(0..15) command type(1 request, 2 response, 3 notify) fragment((count-1)<<4 | index) length payload`. Response frames on some hardware (such as Airdopes Stride) start with header byte `0x03` and status `0x00`. On Bluetrum chipsets where standard SPP Channel 1 remains silent, the serial connection is registered under Google Fast Pair UUID (`df21fe2c-2515-4fdb-8886-f12c4d67927c`) on RFCOMM Channel 5.
+
+The information request (`27`) lists tags as `tag 0`; answers and notifications (`28`) are `tag length value`: 1 battery `left right case` (top bit: charging), 2 firmware, 4 equalizer `bands mode gains`, 5 buttons (`type 1 function`, types 1 to 8 are single, double, triple, long, left then right), 8 game mode, 9 in-ear, 12 noise mode, 24 spatial, 25 two devices. Writes: `20` equalizer `10 mode gains` (mode 0 to 6 preset, 32 custom), `22` button `type 1 function` (0 nothing, 1 recall, 2 assistant, 3 previous, 4 next, 5 volume up, 6 volume down, 7 play/pause, 8 game mode, 9 noise, 10 spatial, 11 quick switch), `25` game mode, `26` in-ear, `32` spatial, `33` two devices `1 1 on`, `35` noise `1 1 mode` (0 off, 1 on, 2 transparency, 3 commute, 4 indoor, 5 adaptive) or `2 1 level` (0, 2, 4: the app's three strengths, read back as information tag 17).
 
 ## 6. JieLi (`o80`, JieLi's RCSP library)
 

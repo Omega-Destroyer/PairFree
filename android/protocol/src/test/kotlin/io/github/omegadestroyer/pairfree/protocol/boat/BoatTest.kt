@@ -215,6 +215,19 @@ class BoatTest {
     @Test
     fun boatsNameInFrontStillFindsTheProduct() {
         assertEquals("Airdopes 800", BoatModels.fromName("boAt Airdopes 800")?.name)
+        assertEquals("Airdopes Stride", BoatModels.fromName("boAt Airdopes Stride")?.name)
+    }
+
+    @Test
+    fun boatAirdopesStrideSupported() {
+        val model = BoatModels.fromName("boAt Airdopes Stride")
+        assertEquals("Airdopes Stride", model?.name)
+        assertEquals("bluetrum", model?.transport)
+        assertEquals("eq,game,spatial,find,multipoint", model?.chip)
+        assertEquals("earbuds", model?.kind)
+
+        val t = BoatBluetrumTalk(model)
+        for (m in t.start()) assertTrue(t.allowed(m), m.hex())
     }
 
     @Test

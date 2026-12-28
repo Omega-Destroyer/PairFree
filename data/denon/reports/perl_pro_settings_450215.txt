@@ -1,0 +1,44 @@
+Denon PerL Pro — settings check, Windows SPP, 2026-12-28
+Firmware 450215. The probe exercised the compiled JVM DenonSession over the
+paired Bluetooth serial service. This was a protocol check, without an
+acoustic test or a Windows UI test. No account or provisioning service.
+
+For the profile and additional settings checks the probe used local masked
+entry, checked the model and peer, completed mutual authentication and kept
+the starting records in memory. It allowed only the selected changes and
+their inverses. Keys, authentication data, identities, slot numbers,
+profile names and setting values are omitted.
+
+Earlier individual checks
+  Changed and restored auto-pause and the left triple-tap assignment.
+  An immediate Immersion read could still show the preceding level after
+  a successful write. A delayed read confirmed the change. These trials
+  were separate from the reconnect comparisons below.
+
+Profile and mode (e313b9dc)
+  Earlier trials received 800A for 001B but did not verify restoration.
+  The first trial did not record the original slot. For this check the
+  owner chose the current personalised profile as the final setting.
+  001A returned the occupied flag in 33-byte records. The probe switched
+  to another occupied slot and back, then separately to Neutral and back.
+  Each 001B / 000C returned 800A, authenticated success, empty result.
+  After 600 ms the driver checked 0042 and 0041 and refreshed the EQ and
+  controls. A fresh connection after each round trip matched all nine
+  starting records: 0042, 0041, 0181 (all 102 bytes), 0166, 0087, 0185,
+  011E, 017A and 0173.
+
+Additional settings (1d44bb96)
+  ANC and Transparency: 0101 and inverse, 800A. Checked 011B and 0102
+  after each change. The separate global enable write was not exercised.
+  Auto-resume, then transparency on removal: separate 0167 writes and
+  inverses, A00A. Checked all four 0166 bytes each time.
+  Spatial audio: 017B and inverse, 800A. Checked 017A after each write.
+  All writes above returned authenticated success and an empty result.
+  Reconnected and authenticated again. All eleven records (the nine above
+  plus 011B and 0102) matched the starting records byte for byte.
+
+The volume tests allowed only reductions from normal output and from
+above minimum prompt volume. Both were skipped. Output gain, prompt
+volume, deep sleep, Multi-point, Music Takeover, discoverability and EQ
+bypass writes still need hardware checks. Separate EQ gain test:
+perl_pro_eq_450215.txt.

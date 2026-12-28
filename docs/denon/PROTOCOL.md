@@ -44,10 +44,11 @@ tested Pro answered both with GAIA 3. The shared `Gaia3Parser` accepts version 1
 5. Refresh extended information and battery levels every 30 seconds where discovery succeeded. Opening and
    polling never authenticate, write settings or subscribe to events.
 
-On a verified Pro with firmware ≥450203, entering an externally provisioned key in Sound starts the
-[authenticated Pro EQ session](PERL.md) on this same channel. Only a user edit can initiate a save.
-Encrypted reads answer with `800A`; firmware 450215 answered a save with `A00A`. The latter requires
-an outstanding save, a valid tag, both success statuses and a separate read-back.
+On a verified PerL or PerL Pro, entering an externally provisioned key in Sound starts the
+[authenticated settings session](PERL.md) on this same channel. Pro EQ requires Pro firmware ≥450203.
+Encrypted reads answer with `800A`; firmware 450215 answered writes with `800A` or `A00A`. Accept the
+latter only for an outstanding write. Check the tag and both statuses. Read back every edited setting;
+entering discoverable mode is a confirmed action with only an acknowledgement.
 
 ## AH-C500W and AH-C840NCW: RACE
 
@@ -85,7 +86,7 @@ the request; `05 5A 04 00 83 2C 1F 00` → `05 5B 06 00 83 2C 00 1F 00 01` confi
 `airohaCommonBlock` uses a text comparison against `3.3.3` or `3.3.31`. The second term adds nothing to
 the first. For example, `3.3.10` uses individual reads. On eligible firmware selector `0022` returns
 `00 22 00`, 13 private serial bytes, touch, codec, auto-pause, EQ, Multi-point, Music Takeover and LE Audio
-in that order. Discard the serial and unlabelled auto-pause byte. Fall back to individual reads on failure.
+in that order. Discard the serial. Accept auto-pause values 0–2. Fall back to individual reads on failure.
 Music Takeover has its own **numeric** version check. See [settings.md](settings.md) for each selector and value.
 
 On `0901` notifications the module precedes status: `65 00`, `66 00`, `67 00` give single battery updates,

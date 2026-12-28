@@ -532,6 +532,40 @@ class DenonPerlSessionTest {
     }
 
     @Test
+    fun gainModesUseOneSignedByteAndVerifyBalanceAndPromptVolumeToo() {
+        start()
+        deviceReads()
+        val change = SettingChange.Choice("denon_output", "normal")
+        assertEquals(listOf("limited", "normal", "high"), (row("output") as Setting.Choice).options)
+        assertEquals("limited", (row("output") as Setting.Choice).value)
+        assertNull(s.change(change.copy(option = "medium")))
+        exchange("0087", "4321fdf6", s.change(change)!!)
+        exchange("008800", "")
+        exchange("0087", "432100f6")
+        assertEquals("low", (row("prompt") as Setting.Choice).value)
+        exchange("0087", "432100f6", s.change(change.copy(option = "high"))!!)
+        exchange("008806", "")
+        exchange("0087", "432106f6")
+        assertEquals("high", (row("output") as Setting.Choice).value)
+        exchange("0087", "432106f6", s.change(change.copy(option = "limited"))!!)
+        exchange("0088fd", "")
+        exchange("0087", "4321fd00")
+        assertEquals("failed", info("eq_status"))
+    }
+
+    @Test
+    fun nonstandardAttenuationHidesOnlyTheGainChoiceAndCancelsAQueuedWrite() {
+        start()
+        deviceReads()
+        val gain = SettingChange.Choice("denon_output", "high")
+        exchange("0087", "1234ff0a", s.change(gain)!!)
+        assertNull(row("output"))
+        assertNull(s.change(gain))
+        assertEquals("high", (row("prompt") as Setting.Choice).value)
+        exchange("011e01", "0201")
+    }
+
+    @Test
     fun headDetectionSettingsEditOneByteAtATimeAgainstFreshRecords() {
         start()
         deviceReads()

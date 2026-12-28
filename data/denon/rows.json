@@ -46,6 +46,11 @@
     "setting_denon_prompt_low": "Low",
     "setting_denon_prompt_medium": "Medium",
     "setting_denon_prompt_high": "High",
+    "setting_denon_output": "Output gain",
+    "setting_denon_output_limited": "EU volume limiter (−3 dB)",
+    "setting_denon_output_normal": "Normal (0 dB)",
+    "setting_denon_output_high": "High gain (+6 dB)",
+    "setting_denon_output_confirm": "Turn down the volume before changing output gain. High gain can cause distortion and hearing damage.",
     "setting_denon_sound": "Sound",
     "setting_denon_immersion": "Immersion",
     "setting_denon_immersion_level": "Immersion level",
@@ -93,6 +98,7 @@
     "denon_sleep": "setting_denon_sleep",
     "denon_removal_transparency": "setting_denon_removal_transparency",
     "denon_prompt": "setting_denon_prompt",
+    "denon_output": "setting_denon_output",
     "denon_touch": "setting_denon_touch",
     "denon_eq": "setting_denon_eq",
     "denon_profile": "setting_denon_profile",
@@ -154,6 +160,7 @@
     "denon_pause_choices": {"never":"setting_denon_pause_none", "one":"setting_denon_pause_one", "both":"setting_denon_pause_both"},
     "denon_resume_choices": {"never":"setting_denon_pause_none", "one":"setting_denon_resume_one", "both":"setting_denon_resume_both"},
     "denon_prompt_levels": {"low":"setting_denon_prompt_low", "medium":"setting_denon_prompt_medium", "high":"setting_denon_prompt_high"},
+    "denon_output_levels": {"limited":"setting_denon_output_limited", "normal":"setting_denon_output_normal", "high":"setting_denon_output_high"},
     "denon_gestures": {
       "none":"action_none", "play_pause":"action_play_pause", "next":"action_next", "previous":"action_previous",
       "up":"action_volume_up", "down":"action_volume_down", "anc":"action_noise_cancelling", "transparency":"anc_transparency",
@@ -168,6 +175,7 @@
     "denon_eq_status":"denon_access", "denon_eq_profile":"denon_profiles", "denon_profile":"denon_profiles",
     "denon_pause":"denon_pause_choices", "denon_prompt":"denon_prompt_levels",
     "denon_resume":"denon_resume_choices", "denon_sleep":"denon_pause_choices",
+    "denon_output":"denon_output_levels",
     "denon_primary":"denon_sides", "denon_peer":"denon_link",
     "denon_multipoint":"denon_switch", "denon_le_audio":"denon_switch"
   },
@@ -188,6 +196,7 @@
   },
   "confirm": {
     "choices": {
+      "denon_output": {"body":"setting_denon_output_confirm", "confirm":"setting_denon_apply"},
       "denon_multipoint": {"body":"setting_denon_multipoint_confirm", "confirm":"setting_denon_apply"},
       "denon_le_audio": {"body":"setting_denon_le_confirm", "confirm":"setting_denon_apply"}
     },

@@ -9,7 +9,7 @@ import io.github.omegadestroyer.pairfree.protocol.SettingTab
 internal class DenonPerlControls(pro: Boolean, val slot: Int) {
     enum class Field(val id: String, val perProfile: Boolean = false) {
         PAUSE(DenonCommands.HEAD_DETECTION),
-        PROMPT(DenonCommands.PROMPT_GAIN),
+        GAIN(DenonCommands.PROMPT_GAIN),
         MULTIPOINT(DenonCommands.PERL_MULTIPOINT),
         IMMERSION(DenonCommands.IMMERSION, true),
         SPATIAL(DenonCommands.SPATIAL, true),
@@ -17,12 +17,12 @@ internal class DenonPerlControls(pro: Boolean, val slot: Int) {
     }
 
     /** A SET need not have the same layout as the GET that confirms it. */
-    class Edit(val field: Field, val payload: ByteArray, val expected: ByteArray)
+    class Edit(val field: Field, val payload: ByteArray, val expected: ByteArray, val command: String = field.id)
 
     private val values = mutableMapOf<Field, ByteArray>()
     private val buttons = DenonPerlButtons(pro)
     private val pending = linkedMapOf<String, SettingChange>()
-    private val reads = linkedSetOf(Field.PAUSE, Field.PROMPT).apply {
+    private val reads = linkedSetOf(Field.PAUSE, Field.GAIN).apply {
         if (pro) add(Field.MULTIPOINT)
         if (slot in 0 until DenonWire.PRO_EQ_GENERIC) {
             add(Field.IMMERSION)
@@ -53,7 +53,7 @@ internal class DenonPerlControls(pro: Boolean, val slot: Int) {
         val valid = when (field) {
             Field.PAUSE -> data.size == 4 && detectionChoices.indices.all { data[it].toInt() in detectionOptions.indices } &&
                 data[3].toInt() in 0..1
-            Field.PROMPT -> data.size == 4 && data[3].toInt() in prompts
+            Field.GAIN -> data.size == 4
             Field.MULTIPOINT -> data.size == 3 && data.all { it.toInt() in 0..1 }
             Field.IMMERSION -> data.size == 2 && data[0].toInt() in 0..DenonWire.IMMERSION_MAX && data[1].toInt() in 0..1
             Field.SPATIAL -> data.singleOrNull()?.toInt() in 0..1
@@ -72,6 +72,9 @@ internal class DenonPerlControls(pro: Boolean, val slot: Int) {
                     add(Setting.Level("denon_immersion_level", it[0].toInt(), 0, DenonWire.IMMERSION_MAX, enabled))
                 }
                 values[Field.SPATIAL]?.let { add(Setting.Toggle("denon_spatial", it[0].toInt() == 1)) }
+                values[Field.GAIN]?.let { outputs[it[2].toInt()] }?.let {
+                    add(Setting.Choice("denon_output", it, outputs.values.toList()))
+                }
             }
             if (sound.isNotEmpty()) add(SettingGroup("denon_sound", SettingTab.SOUND, sound))
             values[Field.BUTTONS]?.let { addAll(buttons.groups(it)) }
@@ -82,7 +85,9 @@ internal class DenonPerlControls(pro: Boolean, val slot: Int) {
                     }
                     add(Setting.Toggle("denon_removal_transparency", record[3].toInt() == 1))
                 }
-                values[Field.PROMPT]?.let { add(Setting.Choice("denon_prompt", prompts[it[3].toInt()], prompts.values.toList())) }
+                values[Field.GAIN]?.let { prompts[it[3].toInt()] }?.let {
+                    add(Setting.Choice("denon_prompt", it, prompts.values.toList()))
+                }
             }
             if (playback.isNotEmpty()) add(SettingGroup("denon_playback", SettingTab.DEVICE, playback))
             add(SettingGroup("denon_bluetooth", SettingTab.DEVICE, buildList {
@@ -138,11 +143,17 @@ internal class DenonPerlControls(pro: Boolean, val slot: Int) {
                 }
                 Edit(Field.PAUSE, updated, updated)
             }
-            "denon_prompt" -> {
-                val gain = prompts.entries.singleOrNull { it.value == option }?.key?.toByte() ?: return null
-                val updated = values[Field.PROMPT]?.copyOf() ?: return null
-                updated[3] = gain
-                Edit(Field.PROMPT, byteArrayOf(gain), updated)
+            "denon_prompt", "denon_output" -> {
+                // Both settings read 0087. Each setter takes just its own signed byte.
+                val output = change.key == "denon_output"
+                val choices = if (output) outputs else prompts
+                val offset = if (output) 2 else 3
+                val updated = values[Field.GAIN]?.copyOf() ?: return null
+                if (updated[offset].toInt() !in choices) return null
+                val gain = choices.entries.singleOrNull { it.value == option }?.key?.toByte() ?: return null
+                updated[offset] = gain
+                val command = if (output) DenonCommands.OUTPUT_GAIN else DenonCommands.PROMPT_GAIN
+                Edit(Field.GAIN, byteArrayOf(gain), updated, command)
             }
             "denon_multipoint", "denon_takeover" -> {
                 val updated = values[Field.MULTIPOINT]?.copyOf() ?: return null
@@ -170,5 +181,6 @@ internal class DenonPerlControls(pro: Boolean, val slot: Int) {
         val detectionChoices = listOf("denon_pause", "denon_resume", "denon_sleep")
         val detectionOptions = listOf("never", "one", "both")
         val prompts = mapOf(-10 to "low", 0 to "medium", 10 to "high")
+        val outputs = mapOf(-3 to "limited", 0 to "normal", 6 to "high")
     }
 }

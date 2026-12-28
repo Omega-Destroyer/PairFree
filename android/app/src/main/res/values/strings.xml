@@ -3412,6 +3412,11 @@
     <string name="setting_denon_name_hint">Denon followed by a name</string>
     <string name="setting_denon_name_note">Start the name with Denon and a space so PairFree can still find the earbuds. The limit is 30 UTF-8 bytes. Keep both earbuds connected while saving, then restart them for the change to take effect.</string>
     <string name="setting_denon_neutral">Neutral</string>
+    <string name="setting_denon_output">Output gain</string>
+    <string name="setting_denon_output_confirm">Turn down the volume before changing output gain. High gain can cause distortion and hearing damage.</string>
+    <string name="setting_denon_output_high">High gain (+6 dB)</string>
+    <string name="setting_denon_output_limited">EU volume limiter (−3 dB)</string>
+    <string name="setting_denon_output_normal">Normal (0 dB)</string>
     <string name="setting_denon_pair">Enter discoverable mode</string>
     <string name="setting_denon_pair_confirm">Other devices can find the earbuds for two minutes. Connecting a new device may disconnect this one.</string>
     <string name="setting_denon_pause">Auto-pause</string>

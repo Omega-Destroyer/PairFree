@@ -245,7 +245,7 @@ internal class DenonPerlSession(private val pro: Boolean, private val hasEq: Boo
             }
             Step.SET -> {
                 val edit = checkNotNull(active.edit)
-                seal(checkNotNull(denonCommand(edit.field.id).set), edit.payload)
+                seal(checkNotNull(denonCommand(edit.command).set), edit.payload)
             }
         }
         return Gaia3Packet(DenonWire.NURA, denonCommand(active.command).get, payload)

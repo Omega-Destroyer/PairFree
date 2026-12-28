@@ -20,6 +20,7 @@ object DenonRows {
             "denon_left_tap_hold" to "setting_denon_tap_hold",
             "denon_left_triple" to "gesture_triple",
             "denon_multipoint" to "setting_denon_multipoint",
+            "denon_output" to "setting_denon_output",
             "denon_pair" to "setting_denon_pair",
             "denon_pause" to "setting_denon_pause",
             "denon_peer" to "setting_denon_peer",
@@ -103,6 +104,11 @@ object DenonRows {
                 "connected" to listOf("connected"),
                 "disconnected" to listOf("disconnected"),
             ),
+            "denon_output_levels" to mapOf(
+                "high" to listOf("setting_denon_output_high"),
+                "limited" to listOf("setting_denon_output_limited"),
+                "normal" to listOf("setting_denon_output_normal"),
+            ),
             "denon_pause_choices" to mapOf(
                 "both" to listOf("setting_denon_pause_both"),
                 "never" to listOf("setting_denon_pause_none"),
@@ -138,6 +144,7 @@ object DenonRows {
             "denon_eq_status" to "denon_access",
             "denon_le_audio" to "denon_switch",
             "denon_multipoint" to "denon_switch",
+            "denon_output" to "denon_output_levels",
             "denon_pause" to "denon_pause_choices",
             "denon_peer" to "denon_link",
             "denon_primary" to "denon_sides",
@@ -153,6 +160,7 @@ object DenonRows {
         choiceConfirms = mapOf(
             "denon_le_audio" to ChoiceConfirm("setting_denon_le_confirm", "setting_denon_apply"),
             "denon_multipoint" to ChoiceConfirm("setting_denon_multipoint_confirm", "setting_denon_apply"),
+            "denon_output" to ChoiceConfirm("setting_denon_output_confirm", "setting_denon_apply"),
         ),
         actionConfirms = mapOf(
             "denon_pair" to ActionConfirm("setting_denon_pair_confirm", false),

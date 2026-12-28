@@ -59,7 +59,9 @@ verifies with another `0041`. The official wrapper `700344` gates on a non-zero 
 only sends the temporary ANC restore `00BA` when its cached per-profile ANC state exists; PairFree has no cached ANC
 state, so it sends `001B` alone, which is the wrapper's null-cache branch. `SetCurrentProfileIDCommand` is `700668`.
 Turning Personalised mode off sends `000C` with one byte (0 personalised, 1 neutral, `SetPersonalisedModeCommand`
-`700ca8`, wrapper `700c48`, supported while a hearing profile exists, `700d94`) and verifies with `0042`.
+`700ca8`, wrapper `700c48`, supported while a hearing profile exists, `700d94`) and verifies with `0042`. Both rest on
+the app's constructors; the hardware check is pending because the PerL Pro link dropped before the write trial could
+finish.
 
 | Get → set | GET body → result | SET body | App evidence (`libapp.so`) |
 |---|---|---|---|

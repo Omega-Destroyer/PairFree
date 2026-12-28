@@ -701,6 +701,7 @@ public class BoseSession : FitTest {
                 }
                 else -> return null
             }
+            is SettingChange.Remove, is SettingChange.Preset -> return null
         }
         return listOf(out)
     }

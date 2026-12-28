@@ -301,6 +301,7 @@ public class AppleSession {
                 listOf(write(AppleControl.ADAPTIVE_LEVEL, change.value.coerceIn(0, ADAPTIVE_MAX)))
             }
             is SettingChange.Press -> null
+            is SettingChange.Remove, is SettingChange.Preset -> null
         }
     }
 

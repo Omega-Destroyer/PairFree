@@ -22,10 +22,12 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.newSingleThreadContext
+import kotlinx.io.IOException
 import kotlinx.io.files.Path
 import platform.posix.getenv
 
@@ -63,11 +65,24 @@ fun main(args: Array<String>) {
         }
         scope.launch { connection.status.collect { if (it is LinkStatus.Connected) equalizer.channelOpened(it.device.address) } }
         scope.launch { equalizer.state.collect { invalidate() } }
-        // Refresh Bluetooth pairings while PairFree runs.
+        // BlueZ tells us when a pairing appears, changes or goes away; no ten-second poll. The callback only wakes this reader:
+        // it runs in GLib's main loop and must not make a synchronous D-Bus call there.
+        val deviceChanges = Channel<Unit>(Channel.CONFLATED)
         CoroutineScope(Dispatchers.IO + SupervisorJob()).launch {
             while (true) {
+                try {
+                    transport.watchDevices { deviceChanges.trySend(Unit) }
+                    break
+                } catch (_: IOException) {
+                    delay(30_000)
+                }
+            }
+        }
+        CoroutineScope(Dispatchers.IO + SupervisorJob()).launch {
+            app.setDevices(transport.devices())
+            while (true) {
+                deviceChanges.receive()
                 app.setDevices(transport.devices())
-                delay(10_000)
             }
         }
         app

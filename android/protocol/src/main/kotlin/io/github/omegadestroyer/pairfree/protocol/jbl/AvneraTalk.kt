@@ -184,6 +184,7 @@ public class AvneraTalk(public val model: AvneraModel) : SessionTalk<AvneraPacke
                 else -> null
             }
             is SettingChange.Press -> null
+            is SettingChange.Remove, is SettingChange.Preset -> null
         }
     }
 

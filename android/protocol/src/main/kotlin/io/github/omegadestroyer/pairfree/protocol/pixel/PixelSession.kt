@@ -517,6 +517,7 @@ public class PixelSession(public val transport: PixelTransport, private val hint
                 write("hold_actions", shown = merged("hold_actions", messages = mapOf(side to one))) { f, w -> w.message(f, sides) }
             }
             is SettingChange.Press -> null
+            is SettingChange.Remove, is SettingChange.Preset -> null
         }
         refresh()
         return out

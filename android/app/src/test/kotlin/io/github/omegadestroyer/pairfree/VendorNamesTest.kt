@@ -21,6 +21,7 @@ import io.github.omegadestroyer.pairfree.protocol.onemore.OneMoreSession
 import io.github.omegadestroyer.pairfree.protocol.oneplus.OneplusModels
 import io.github.omegadestroyer.pairfree.protocol.pixel.PixelFamily
 import io.github.omegadestroyer.pairfree.protocol.pixel.PixelModels
+import io.github.omegadestroyer.pairfree.protocol.philips.PHILIPS_NAMED_PRESETS
 import io.github.omegadestroyer.pairfree.protocol.pixel.PixelSession
 import io.github.omegadestroyer.pairfree.protocol.sony.SonyEqs
 import io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreEqSpec
@@ -83,6 +84,7 @@ class VendorNamesTest {
         vendor.add("TOZO", io.github.omegadestroyer.pairfree.protocol.tozo.TozoTables.eq_preset_names)
         vendor.add("HONOR", io.github.omegadestroyer.pairfree.protocol.honor.HonorModels.eqNames)
         vendor.add("Technics", io.github.omegadestroyer.pairfree.protocol.technics.TechnicsModels.presetNames)
+        vendor.add("Philips", PHILIPS_NAMED_PRESETS)
         vendor.keys.removeAll(own.keys)
     }
 

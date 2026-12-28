@@ -335,6 +335,38 @@
     "slug": "shokz",
     "table": "gen_shokz_table"
   },
+  "philips": {
+    "maker": "PHILIPS",
+    "name": "Philips",
+    "class": "Philips",
+    "page": "docs/devices/philips.md",
+    "slug": "philips",
+    "table": "gen_philips_table"
+  },
+  "ugreen": {
+    "maker": "UGREEN",
+    "name": "UGREEN",
+    "class": "Ugreen",
+    "page": "docs/devices/ugreen.md",
+    "slug": "ugreen",
+    "table": "gen_ugreen_table"
+  },
+  "edifier": {
+    "maker": "EDIFIER",
+    "name": "Edifier",
+    "class": "Edifier",
+    "page": "docs/devices/edifier.md",
+    "slug": "edifier",
+    "table": "gen_edifier_table"
+  },
+  "vivo": {
+    "maker": "VIVO",
+    "name": "Vivo",
+    "class": "Vivo",
+    "page": "docs/devices/vivo.md",
+    "slug": "vivo",
+    "table": "gen_vivo_table"
+  },
   "denon": {
     "maker": "DENON",
     "name": "Denon",

@@ -141,17 +141,27 @@ class StatusService : Service() {
     }
 
     /**
-     * While the channel is not open, checks every few seconds that the earbuds are still connected to the
-     * phone for sound, and ends the notification once they are not: a missed disconnect broadcast otherwise
-     * left it on Connecting while PairFree kept trying earbuds that were in their case.
+     * While the channel is not open, checks every few seconds (backing off as it keeps finding the earbuds still
+     * connected, up to [MAX_LINK_CHECK_MS]) that they are still connected to the phone for sound, and ends the
+     * notification once they are not: a missed disconnect broadcast otherwise left it on Connecting while PairFree
+     * kept trying earbuds that were in their case. While the channel is open there is nothing to notice quickly, so
+     * this still wakes rarely (every [IDLE_LINK_CHECK_MS]) as the fallback for a disconnect broadcast that never came.
      */
     private suspend fun watchLink() {
+        var wait = LINK_CHECK_MS
         while (true) {
-            delay(LINK_CHECK_MS)
+            // The disconnect broadcast is the fast path; this poll is the fallback for a broadcast that never came. While the
+            // channel is open there is nothing to notice quickly, so it checks rarely instead of waking every two seconds.
+            val connected = hub.connection.status.value is LinkStatus.Connected
+            delay(if (connected) IDLE_LINK_CHECK_MS else wait)
             val current = device ?: return
-            if (hub.connection.status.value is LinkStatus.Connected) continue
+            if (hub.connection.status.value is LinkStatus.Connected) {
+                wait = LINK_CHECK_MS
+                continue
+            }
             if (SystemClock.elapsedRealtime() - since < LINK_GRACE_MS) continue
             if (hub.audio.connected(current.address) == false) return stop()
+            wait = (wait * 2).coerceAtMost(MAX_LINK_CHECK_MS)
         }
     }
 
@@ -298,6 +308,8 @@ class StatusService : Service() {
 
         /** How often the earbuds' sound connection is checked while the channel is not open, and how long after the start it is not. */
         private const val LINK_CHECK_MS = 2_000L
+        private const val MAX_LINK_CHECK_MS = 30_000L
+        private const val IDLE_LINK_CHECK_MS = 30_000L
         private const val LINK_GRACE_MS = 10_000L
 
         fun createChannel(context: Context) {
@@ -393,10 +405,12 @@ internal object StatusNotification {
             else -> switchLabel(first)
         }
         // The second button is game mode by default, as it was: some models offer game mode only with LDAC off (ldac_excludes); turning it off stays possible.
-        val game = when (second) {
+        // Issue #513 (HONOR Earbuds 3 Pro, which has no game mode): the default only shows while the model actually offers the switch.
+        val gameModeKey = ToggleKeys.keyOf(Command.GAME_MODE)
+        val game = if (second == gameModeKey && connected && !switches.containsKey(gameModeKey)) null else when (second) {
             StatusSettings.NOISE -> noiseName
             StatusSettings.NONE -> null
-            else -> if (second == ToggleKeys.keyOf(Command.GAME_MODE)) state.switch(Command.GAME_MODE)?.takeIf { connected }?.let { if (it) getString(R.string.status_game_is_on) else getString(R.string.status_game_is_off) } else switchLabel(second)
+            else -> if (second == gameModeKey) state.switch(Command.GAME_MODE)?.takeIf { connected }?.let { if (it) getString(R.string.status_game_is_on) else getString(R.string.status_game_is_off) } else switchLabel(second)
         }
         val gameBlocked = second == ToggleKeys.keyOf(Command.GAME_MODE) && state.switch(Command.GAME_MODE) == false && connected && device != null && state.blockedByLdac(Command.GAME_MODE, modelOf(device, state))
         val nextNoise = action(context, StatusService.ACTION_NEXT_NOISE)

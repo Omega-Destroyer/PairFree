@@ -33,7 +33,7 @@ does what the Android app does for the same earbuds, in a window made for a mous
 | **Windows** 10 or 11, 64-bit | `PairFree.exe` from the [GitHub releases](https://github.com/Omega-Destroyer/PairFree/releases/latest). Put it anywhere and run it. |
 | **Linux**, 64-bit, with GTK 4 and BlueZ | `PairFree-<version>-linux-<x86_64 or aarch64>.AppImage` (no installation, its own GTK 4 and BlueZ) or `PairFree-<version>-linux-x86_64.tar.gz` (uses the system's libraries and has `install.sh`) from the [GitHub releases](https://github.com/Omega-Destroyer/PairFree/releases/latest). See [PairFree for Linux](docs/LINUX.md). |
 
-Latest release: v0.40.0. Your earbuds must be paired in the phone's or computer's Bluetooth settings first. A few brands need a newer Android:
+Latest release: v0.45.0. Your earbuds must be paired in the phone's or computer's Bluetooth settings first. A few brands need a newer Android:
 AirPods need Android 17, or one of the few phones on Android 16 that already open their settings channel
 ([AirPods and Beats](docs/devices/apple.md)); they are not on Windows or Linux.
 
@@ -97,13 +97,13 @@ New in 0.23.0, contributed by [@YoannDev90](https://github.com/YoannDev90) ([pul
 screens and the same earbuds' settings, drawn with GTK 4, on X11 and Wayland, with a tray icon on desktops that show one and the settings in one readable file
 under `~/.config/pairfree/`. Download `PairFree-<version>-linux-x86_64.AppImage` from the releases, make it executable and run it: it carries its own
 GTK 4, BlueZ and Cairo, so there is nothing to install. Or download `PairFree-<version>-linux-x86_64.tar.gz`, unpack it and run `./PairFree`, or run
-`./install.sh`, which checks the libraries it needs (apt, dnf and pacman are known; missing ones are installed through `sudo` after asking) and installs
+`./install.sh`, which checks the libraries it needs (apt, dnf, zypper and pacman are known; missing ones are installed through `sudo` after asking) and installs
 PairFree to `~/.local` with a menu entry (no root needed for the files). Or, in a terminal, the one-liner, pinned to a release's tag, which fetches that
 installer from this repository and, with it, that release's tarball and its signature, and installs only when the signature verifies against PairFree's
 release key:
 
 ```
-curl -fsSL https://raw.githubusercontent.com/Omega-Destroyer/PairFree/v0.40.0/tools/install_linux.sh | sh
+curl -fsSL https://raw.githubusercontent.com/Omega-Destroyer/PairFree/v0.45.0/tools/install_linux.sh | sh
 ```
 
 The tarball needs GTK 4 and BlueZ, which every mainstream desktop has; the AppImage brings both with it. The earbuds must be paired in the system's Bluetooth settings.
@@ -136,7 +136,7 @@ comes from the brands' own apps, other open-source projects and the reports of p
 |-------|--------|-----------------------|
 | [SOUNDPEATS](docs/devices/soundpeats.md) | 88 | Air4 Pro, Air5 Pro+, Aura Nebula, C30, Clip1, H3, POP Clip2, T3 Pro, TRUEFREE Clip C10 |
 | [Soundcore (Anker)](docs/devices/soundcore.md) | 83 | AeroClip, Liberty 4 NC, Life Note 3i, Note 3i, Life Tune, Tune, Life Tune XR, Motion+, P30i, R50i NC, Q20I, Sleep A20, Space A40, soundcore H30i, soundcore P42i |
-| [Samsung Galaxy Buds](docs/devices/samsung.md) | 16 | Buds3 Pro |
+| [Samsung Galaxy Buds](docs/devices/samsung.md) | 16 | Buds FE, Buds3 Pro |
 | [Sony](docs/devices/sony.md) | 24 | WF-1000XM5, WF-1000XM6, WF-C500, WH-1000XM4 |
 | [Bose](docs/devices/bose.md) | 22 | QC Ultra 2 HP, QuietComfort Headphones |
 | [JBL](docs/devices/jbl.md) | 112 | Endurance Peak 4, Live Buds 3, TUNE BUDS, Tour Pro 3, Wave Beam 2, Wave Buds 2 |
@@ -165,15 +165,19 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [TOZO](docs/devices/tozo.md) | 189 | — |
 | [Walker's](docs/devices/walkers.md) | 15 | — |
 | [EPOS](docs/devices/epos.md) | 22 | — |
-| [HONOR](docs/devices/honor.md) | 91 | — |
-| [boAt](docs/devices/boat.md) | 79 | — |
+| [HONOR](docs/devices/honor.md) | 91 | HONOR Earbuds 3 Pro |
+| [boAt](docs/devices/boat.md) | 79 | Airdopes 800 |
 | [GOBOULT](docs/devices/goboult.md) | 30 | — |
 | [Technics](docs/devices/technics.md) | 9 | — |
 | [HOCO](docs/devices/hoco.md) | 39 | — |
 | [Lenovo](docs/devices/lenovo.md) | 16 | — |
 | [Shokz](docs/devices/shokz.md) | 25 | — |
+| [Philips](docs/devices/philips.md) | 93 | — |
+| [UGREEN](docs/devices/ugreen.md) | 14 | — |
+| [Edifier](docs/devices/edifier.md) | 231 | — |
+| [Vivo](docs/devices/vivo.md) | 21 | — |
 | [Denon](docs/devices/denon.md) | 4 | Denon PerL Pro |
-| **Total: 39 brands** | **1816** | **68 tried** |
+| **Total: 43 brands** | **2175** | **71 tried** |
 <!-- devices-summary:end -->
 
 ## Help add your model
@@ -251,6 +255,10 @@ Each brand also has a page on the [web site](https://omega-destroyer.github.io/P
 - [Open-source hoco.music alternative](https://omega-destroyer.github.io/PairFree/open-source-hoco-app/)
 - [Open-source Smart Wearable+ or Smart Wearable alternative](https://omega-destroyer.github.io/PairFree/open-source-lenovo-app/)
 - [Open-source Shokz alternative](https://omega-destroyer.github.io/PairFree/open-source-shokz-app/)
+- [Open-source Philips Headphones alternative](https://omega-destroyer.github.io/PairFree/open-source-philips-app/)
+- [Open-source UGREEN alternative](https://omega-destroyer.github.io/PairFree/open-source-ugreen-app/)
+- [Open-source Edifier Connect alternative](https://omega-destroyer.github.io/PairFree/open-source-edifier-app/)
+- [Open-source vivo TWS alternative](https://omega-destroyer.github.io/PairFree/open-source-vivo-app/)
 - [Open-source Denon Headphones alternative](https://omega-destroyer.github.io/PairFree/open-source-denon-app/)
 <!-- site-links:end -->
 
@@ -278,7 +286,7 @@ be read promptly and anything that is your protected material will be removed. A
 PairFree will use it and credit you.
 
 PairFree is an independent project. It is not affiliated with or endorsed by SOUNDPEATS, Anker, Samsung, Sony, Bose, Harman (JBL), Apple, Nothing (and its
-CMF brand), Google, QCY, 1MORE, EarFun, Cambridge Audio, Sennheiser, Jabra, Skullcandy, Huawei, Honor, OnePlus, OPPO, Baseus, Dell, Fairphone, Moondrop, Yandex, Beyerdynamic, Teufel, Motorola, KZ, Xiaomi, TOZO, Walker's, EPOS, boAt, GOBOULT, Technics, HOCO, Lenovo, Shokz or Denon.
+CMF brand), Google, QCY, 1MORE, EarFun, Cambridge Audio, Sennheiser, Jabra, Skullcandy, Huawei, Honor, OnePlus, OPPO, Baseus, Dell, Fairphone, Moondrop, Yandex, Beyerdynamic, Teufel, Motorola, KZ, Xiaomi, TOZO, Walker's, EPOS, boAt, GOBOULT, Technics, HOCO, Lenovo, Shokz, Philips, UGREEN, Edifier, vivo/iQOO or Denon.
 
 ## Credits
 

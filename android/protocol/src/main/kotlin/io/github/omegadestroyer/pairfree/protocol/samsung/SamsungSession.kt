@@ -468,6 +468,7 @@ public class SamsungSession(
                 "find" -> find(s)
                 else -> return null
             }
+            is SettingChange.Remove, is SettingChange.Preset -> return null
         }
         refresh()
         return packets

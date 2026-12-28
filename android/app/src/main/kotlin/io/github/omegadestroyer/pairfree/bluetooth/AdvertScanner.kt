@@ -11,6 +11,7 @@ import io.github.omegadestroyer.pairfree.protocol.AdvertPlacement
 import io.github.omegadestroyer.pairfree.protocol.AdvertPlacer
 import io.github.omegadestroyer.pairfree.protocol.AdvertRule
 import io.github.omegadestroyer.pairfree.protocol.AdvertScanSummary
+import java.util.concurrent.atomic.AtomicBoolean
 import kotlinx.coroutines.delay
 
 /**
@@ -26,6 +27,7 @@ class AdvertScanner(private val adapter: BluetoothAdapter, private val log: ((St
     suspend fun scan(rules: List<AdvertRule>, unplaced: List<String>): Outcome? {
         val scanner = adapter.bluetoothLeScanner ?: return null
         val placer = AdvertPlacer(rules, unplaced)
+        val failed = AtomicBoolean(false)
         val callback = object : ScanCallback() {
             override fun onScanResult(callbackType: Int, result: ScanResult) {
                 val record = result.scanRecord ?: return
@@ -38,17 +40,29 @@ class AdvertScanner(private val adapter: BluetoothAdapter, private val log: ((St
 
             override fun onScanFailed(errorCode: Int) {
                 log?.invoke("renamed-earbuds scan failed: $errorCode")
+                failed.set(true)
             }
         }
         // A rule that reads whole records (EarFun's) needs every advert, so the scan is not narrowed then.
         val filters = if (rules.any { it.raw }) emptyList() else rules.map { it.company }.distinct().map { ScanFilter.Builder().setManufacturerData(it, ByteArray(0), ByteArray(0)).build() }
-        val settings = ScanSettings.Builder().setScanMode(ScanSettings.SCAN_MODE_LOW_LATENCY).build()
+        // A one-off renamed-earbuds scan does not need the radio at low latency; balance battery against a few extra seconds.
+        val settings = ScanSettings.Builder().setScanMode(ScanSettings.SCAN_MODE_BALANCED).build()
         log?.invoke("scanning for renamed earbuds")
-        scanner.startScan(filters, settings, callback)
         try {
-            // Every unplaced address answered: no need to wait longer.
+            scanner.startScan(filters, settings, callback)
+        } catch (e: IllegalStateException) {
+            // Bluetooth went off between the isEnabled check and here.
+            log?.invoke("renamed-earbuds scan could not start: ${e.message}")
+            return null
+        } catch (e: SecurityException) {
+            // The scan permission was revoked between the caller's check and here.
+            log?.invoke("renamed-earbuds scan could not start: ${e.message}")
+            return null
+        }
+        try {
+            // Every unplaced address answered, or the scan itself failed: no need to wait longer.
             var waited = 0L
-            while (waited < SCAN_MS) {
+            while (waited < SCAN_MS && !failed.get()) {
                 delay(STEP_MS)
                 waited += STEP_MS
                 if (synchronized(placer) { placer.result().keys.containsAll(unplaced.map { it.uppercase() }) }) break
@@ -60,6 +74,7 @@ class AdvertScanner(private val adapter: BluetoothAdapter, private val log: ((St
                 // Bluetooth went off meanwhile.
             }
         }
+        if (failed.get()) return null
         return synchronized(placer) { Outcome(placer.result(), placer.summary()) }.also { log?.invoke(it.summary.text()) }
     }
 

@@ -47,6 +47,18 @@ class GattUuids(val service: String, val notify: String, val write: String, val 
             "0000af05-0000-1000-8000-00805f9b34fb",
             512,
         )
+
+        /**
+         * Philips Headphones' own GATT service for the catalogue's Bluetooth LE-only models (`com.tpvison.headphone.tool.Define`): one
+         * characteristic for both the write and the notify side, and the MTU `BleService.requestMtu` asks for (256). The same "Philips API
+         * Command" frame as the classic SPP models carries over the wire unchanged (data/philips/commands.json, philips-ble-only-models).
+         */
+        val PHILIPS = GattUuids(
+            "80727376-7380-8372-6965-688072797869",
+            "80727376-7380-8365-8665-667669658073",
+            "80727376-7380-8365-8665-667669658073",
+            256,
+        )
     }
 }
 

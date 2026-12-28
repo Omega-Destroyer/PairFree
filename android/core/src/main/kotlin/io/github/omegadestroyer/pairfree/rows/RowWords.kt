@@ -27,13 +27,15 @@ class RowWords(private val data: List<RowData>, private val formatters: List<Row
     /** An equalizer band named by its frequency, key `eq_62` or `eq_16000` (HeyMelody's earbuds): "62 Hz", "16 kHz". */
     private fun hertz(key: String): Word? = if (key.startsWith("eq_")) key.removePrefix("eq_").toIntOrNull()?.let { hertz(it) } else null
 
-    private fun hertz(hz: Int) = Word.text(if (hz >= 1000) "${hz / 1000} kHz" else "$hz Hz")
+    // The existing "hz"/"khz" strings.xml entries, not built text: a translation can reword the unit or its spacing.
+    private fun hertz(hz: Int): Word = if (hz >= 1000) Word("khz", listOf(hz / 1000)) else Word("hz", listOf(hz))
 
     /** The words of one option of a row (several strings are joined by the screen with a colon), or null when no brand names it. */
     fun option(key: String, option: String): List<Word>? {
         formatters.firstNotNullOfOrNull { it.option(key, option, this) }?.let { return it }
         for (d in data) {
-            val table = d.optionKeys[key] ?: d.optionPrefixes.entries.firstOrNull { key.startsWith(it.key) }?.value ?: continue
+            // The longest matching prefix, as byPrefix picks above: a brand with both a short and a longer prefix must not have map order decide.
+            val table = d.optionKeys[key] ?: d.optionPrefixes.entries.filter { key.startsWith(it.key) }.maxByOrNull { it.key.length }?.value ?: continue
             val entries = d.options[table] ?: continue
             val specs = entries[option] ?: (if ("@any" in entries) anyOption(option) else null) ?: (if (isNumber(option)) entries["#"] else null) ?: entries["*"] ?: continue
             if (specs == ANY) return anyOption(option)?.map { word(it, option) ?: return null }

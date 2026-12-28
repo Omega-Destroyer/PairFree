@@ -9,14 +9,22 @@ import io.github.omegadestroyer.pairfree.rows.Rows
 import io.github.omegadestroyer.pairfree.shell.DesktopStrings
 import io.github.omegadestroyer.pairfree.shell.SettingWords
 
-/** What the rows keep between frames: the row opened for choosing, and the level being dragged. */
+/** What the rows keep between frames: the row opened for choosing, the level being dragged, and a Setting.Presets slot being edited. */
 internal class RowState {
     var expanded: String? = null
     val pending = HashMap<String, Int>()
 
     /** How to send a level that is being dragged, by the row's key. */
     val senders = HashMap<String, (Int) -> Unit>()
+
+    /** The Setting.Presets slot the user is creating or editing now, at most one across every brand's rows. */
+    var presetEdit: PresetEdit? = null
 }
+
+/** [key] names the [Setting.Presets] row; [id] is null while creating a new slot. [values] change as the user drags its sliders. */
+internal class PresetEdit(val key: String, val id: String?, val values: MutableList<Int>)
+
+private const val PRESET_NAME_MAX = 30
 
 /** A row showing a value that opens, when pressed, the choices under it: a gesture's action, a prompt language, a timer. */
 internal fun choiceRow(
@@ -142,6 +150,118 @@ internal class SettingRows(
             Label(information(setting), theme.body, theme.secondaryText, Align.END),
             160f,
         )
+        is Setting.DeviceList -> deviceList(setting)
+        is Setting.Presets -> presets(setting)
+    }
+
+    /** Other devices sharing [setting]'s multipoint channel: a count that opens to each device's name and connected state, with a way to forget it (vivo's dual connection). */
+    private fun deviceList(setting: Setting.DeviceList): Widget {
+        val key = setting.key
+        val open = state.expanded == key
+        val head = Tappable(Split(titleWithNote(key), Label(s.plural("setting_device_count", setting.entries.size), theme.body, theme.accent, Align.END), 160f), "row_$key") {
+            state.expanded = if (open) null else key
+            call.changed()
+        }
+        if (!open) return head
+        val rows = mutableListOf<Widget>(head)
+        if (setting.entries.isEmpty()) rows += Label(s.text("setting_device_list_empty"), theme.small, theme.secondaryText)
+        for (entry in setting.entries) {
+            val name = if (entry.id == setting.thisDeviceId) s.text("setting_device_this_phone") else entry.name
+            val status = s.text(if (entry.connected) "setting_device_connected" else "setting_device_not_connected")
+            val info = Column(listOf(Label(name, theme.body), Label(status, theme.small, theme.secondaryText)), 2f)
+            rows += if (entry.id == setting.thisDeviceId) info else Split(
+                info,
+                Button(s.text("setting_device_forget"), "forget_${key}_${entry.id}") {
+                    call.confirm(s.text("setting_device_forget"), s.text("setting_device_forget_body", name), s.text("setting_device_forget")) {
+                        call.change(SettingChange.Remove(key, entry.id))
+                    }
+                },
+                90f,
+            )
+        }
+        return Column(rows, 8f)
+    }
+
+    /** Up to [Setting.Presets.maxSlots] named band profiles kept on the earbuds (vivo's ten-band DeepX sound effect): a count that opens to each slot, with apply,
+     * delete and a sliders editor to create or rename one. */
+    private fun presets(setting: Setting.Presets): Widget {
+        val key = setting.key
+        state.presetEdit?.takeIf { it.key == key }?.let { return presetEditor(setting, it) }
+        val open = state.expanded == key
+        val activeName = setting.slots.firstOrNull { it.id == setting.activeId }?.name ?: s.text("unknown")
+        val head = Tappable(Split(titleWithNote(key), Label(activeName, theme.body, theme.accent, Align.END), 160f), "row_$key") {
+            state.expanded = if (open) null else key
+            call.changed()
+        }
+        if (!open) return head
+        val rows = mutableListOf<Widget>(head)
+        for (slot in setting.slots) {
+            val applyOrActive: Widget = if (slot.id == setting.activeId) Label(s.text("setting_preset_active"), theme.small, theme.accent) else Button(
+                s.text("setting_preset_apply"),
+                "apply_${key}_${slot.id}",
+            ) { call.change(SettingChange.Preset(key, slot.id, SettingChange.PresetAction.SELECT)) }
+            rows += Row(
+                listOf(
+                    Tappable(Label(slot.name, theme.body), "editslot_${key}_${slot.id}") {
+                        state.presetEdit = PresetEdit(key, slot.id, slot.values.toMutableList())
+                        call.changed()
+                    },
+                    applyOrActive,
+                    Button(s.text("delete"), "del_${key}_${slot.id}") {
+                        call.confirm(s.text("delete"), s.text("setting_preset_delete_body", slot.name), s.text("delete")) {
+                            call.change(SettingChange.Preset(key, slot.id, SettingChange.PresetAction.DELETE))
+                        }
+                    },
+                ),
+                8f,
+                listOf(0.5f, 0.25f, 0.25f),
+            )
+        }
+        rows += if (setting.slots.size < setting.maxSlots) {
+            Button(s.text("setting_preset_new"), "newpreset_$key", primary = true) {
+                state.presetEdit = PresetEdit(key, null, MutableList(setting.bandCount) { (setting.min + setting.max) / 2 })
+                call.changed()
+            }
+        } else {
+            Label(s.text("setting_preset_full", setting.maxSlots), theme.small, theme.secondaryText)
+        }
+        return Column(rows, 8f)
+    }
+
+    private fun presetEditor(setting: Setting.Presets, editing: PresetEdit): Widget {
+        val rows = mutableListOf<Widget>(
+            Label(s.text(if (editing.id == null) "setting_preset_new" else "setting_preset_edit"), theme.labelFont, theme.label, caps = true),
+        )
+        editing.values.forEachIndexed { i, value ->
+            rows += Column(
+                listOf(
+                    Split(Label(s.text("setting_preset_band", i + 1), theme.body), Label(value.toString(), theme.bigNumber.copy(size = 14f), theme.accent, Align.END), 60f),
+                    Slider(value, setting.min, setting.max, "band_${editing.key}_${editing.id}_$i") { v -> editing.values[i] = v; call.changed() },
+                ),
+                4f,
+            )
+        }
+        rows += Row(
+            listOf(
+                Button(s.text("cancel"), "presetcancel_${editing.key}") { state.presetEdit = null; call.changed() },
+                Button(s.text("save"), "presetsave_${editing.key}", primary = true) {
+                    call.askText(
+                        s.text(if (editing.id == null) "setting_preset_new" else "setting_preset_edit"),
+                        s.text("setting_preset_name_hint"),
+                        PRESET_NAME_MAX,
+                        s.text("save"),
+                    ) { name ->
+                        if (name.isNotBlank()) {
+                            val action = if (editing.id == null) SettingChange.PresetAction.CREATE else SettingChange.PresetAction.SAVE
+                            call.change(SettingChange.Preset(editing.key, editing.id ?: "", action, name, editing.values))
+                        }
+                        state.presetEdit = null
+                    }
+                },
+            ),
+            10f,
+        )
+        return Panel(Column(rows, 8f))
     }
 
     private fun information(setting: Setting.Information): String = when {

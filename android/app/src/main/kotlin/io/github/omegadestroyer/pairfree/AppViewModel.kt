@@ -344,7 +344,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app), EarbudsActions, Ca
     /** Shows everything in the log, or only the recording again. */
     override fun showWholeLog(whole: Boolean) {
         val done = _capture.value as? Capture.Done ?: return
-        _capture.value = analyse(done.result, whole)
+        viewModelScope.launch {
+            _capture.value = withContext(Dispatchers.Default) { analyse(done.result, whole) }
+        }
     }
 
     /**
@@ -409,7 +411,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app), EarbudsActions, Ca
                 }
                 fallback
             }
-            _capture.value = analyse(result, wholeLog = false)
+            _capture.value = withContext(Dispatchers.Default) { analyse(result, wholeLog = false) }
         }
     }
 

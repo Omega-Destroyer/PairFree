@@ -1,0 +1,20 @@
+PairFree device report
+Paste this whole report into a new issue at
+https://github.com/Omega-Destroyer/PairFree/issues to help check
+this model. It holds no serial number, address or other personal data.
+
+Bluetooth name:  Galaxy Buds FE
+Brand:           Samsung
+Model:           SM-R400N (Galaxy Buds FE)
+Found by:        model id 331 in the service list
+Firmware:        R400NXXU0AYF1
+App:             PairFree 0.40.0
+OS:              Android 17 (API 37)
+Captured:        2026-12-26
+
+The earbuds' full state (message 97, revision 3, 48 bytes), as hex:
+03 06 61 60 01 00 11 00 01 00 bf 22 00 00 4b 01 4b 01 03 00 04 66 00 02 01 10 00 00 01 01 00 04
+00 00 00 00 0b 00 60 00 f0 ca 0e 00 00 00 00 00
+
+Everything the reporter tried works as far as tested, except "Double tap the edge for volume"
+(outside_double_tap), which is a feature not present in Samsung's own app for this model.

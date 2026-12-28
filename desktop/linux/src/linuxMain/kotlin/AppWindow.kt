@@ -318,9 +318,12 @@ private class LinuxHost(
 
     override fun runOnUi(work: () -> Unit) = io.github.omegadestroyer.pairfree.linux.runOnUi(work)
 
-    override val canInstallUpdates: Boolean get() = io.github.omegadestroyer.pairfree.shell.UpdateKey.present
+    // Flatpak's own update mechanism supersedes this check there (Platform.kt's runningFromFlatpak()): the
+    // manifest asks for no general network, so this hides the check rather than letting it fail for that reason.
+    override val canInstallUpdates: Boolean
+        get() = io.github.omegadestroyer.pairfree.shell.UpdateKey.present && !runningFromFlatpak()
 
-    override val canCheckUpdates: Boolean get() = true
+    override val canCheckUpdates: Boolean get() = !runningFromFlatpak()
 
     override fun fetchLatestRelease(): io.github.omegadestroyer.pairfree.shell.ReleaseInfo? = SelfUpdate.fetchLatestRelease()
 

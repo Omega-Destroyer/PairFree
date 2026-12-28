@@ -84,8 +84,6 @@ public class HonorTalk(private val product: HonorProduct) : SessionTalk<HonorMes
         if (product.has("cmd_hold") || product.has("side_hold") || product.has("walrus")) add(honorRead(HonorCommand.HOLD_READ, 1, 2, 3))
         if (product.has("noise_cycle")) add(honorRead(HonorCommand.HOLD_CYCLE_READ, 1, 2))
         if (product.has("cmd_wear")) add(honorRead(HonorCommand.WEAR_READ, 1))
-        if (product.has("cmd_voice_wake")) add(honorRead(HonorCommand.VOICE_WAKE_READ, 1))
-        if (product.has("cmd_ear_health")) add(honorRead(HonorCommand.EAR_HEALTH_READ, 1))
         if (product.has("cmd_game")) add(honorRead(HonorCommand.GAME_READ, 1))
         if (product.has("ai_awareness")) {
             add(honorRead(HonorCommand.AWARE_READ, 1))
@@ -103,12 +101,15 @@ public class HonorTalk(private val product: HonorProduct) : SessionTalk<HonorMes
         if (product.has("multi_switch")) add(honorRead(HonorCommand.MULTI_SWITCH_READ, 1))
         if (product.has("find")) add(honorRead(HonorCommand.FIND_STATE, 1, 2))
         case?.let { addAll(it.opening) }
+        // The Earbuds 3 Pro answer neither (issue #513), and each wait holds up the reads behind it.
+        if (product.has("cmd_voice_wake")) add(honorRead(HonorCommand.VOICE_WAKE_READ, 1))
+        if (product.has("cmd_ear_health")) add(honorRead(HonorCommand.EAR_HEALTH_READ, 1))
     }
 
     override val pacing: Pacing = Pacing(replyMs = 650, gapMs = 35)
 
     override val state: EarbudState
-        get() = EarbudState(values.toMap(), noiseModeValues = product.noiseModes.ifEmpty { null }, fit = fit, fitTest = hasFit, fitSound = hasFit)
+        get() = EarbudState(values.toMap(), noiseModeValues = product.noiseModes.ifEmpty { null }, fit = fit, fitTest = hasFit)
 
     override val fitTest: FitTest? get() = if (hasFit) this else null
 
@@ -126,8 +127,6 @@ public class HonorTalk(private val product: HonorProduct) : SessionTalk<HonorMes
     private fun isRead(message: HonorMessage): Boolean = opening.any { it.op == message.op && it.payload.contentEquals(message.payload) }
 
     override fun replyMs(message: HonorMessage): Long = if (isRead(message)) pacing.replyMs else 0
-
-    override fun describe(message: HonorMessage): String = message.toString()
 
     /* ---- incoming -------------------------------------------------------------------------------------------------------------------------- */
 
@@ -231,7 +230,9 @@ public class HonorTalk(private val product: HonorProduct) : SessionTalk<HonorMes
         if (mode !in product.noiseModes) return false
         values[Command.ANC_MODE] = Value.Number(mode)
         val strength = data[0].toInt() and 0xff
-        if (mode == 1 || level == null) level = strength
+        // Issue #513: while noise control is off the earbuds answer strength 0 regardless of what was last chosen (noise control
+        // off has no strength of its own); taking that as the level left the next write to Cancelling always choosing Cozy.
+        if (mode == 1) level = strength
         return true
     }
 
@@ -395,6 +396,7 @@ public class HonorTalk(private val product: HonorProduct) : SessionTalk<HonorMes
             is SettingChange.Toggle -> toggleChange(key, change.on, row as? Setting.Toggle ?: return null)
             is SettingChange.Choice -> choose(key, change.option, row as? Setting.Choice ?: return null)
             is SettingChange.Level -> null
+            is SettingChange.Remove, is SettingChange.Preset -> null
         }
     }
 
@@ -502,12 +504,12 @@ public class HonorTalk(private val product: HonorProduct) : SessionTalk<HonorMes
 
     /* ---- the rows --------------------------------------------------------------------------------------------------------------------------- */
 
-    /** A choice the earbuds list the values of (`tag 3`), for the value they report now; hidden until they have, or when none has a word. */
+    /** A choice the earbuds list the values of (`tag 3`), for the value they report now; hidden until they have, or when they offer nothing but "no action". */
     private fun listed(key: String, report: List<HuaweiTlv>?, tag: Int, words: Map<Int, String>): Setting.Choice? {
         val offered = report?.value(3)?.map { it.toInt() and 0xff }?.filter { it in words } ?: return null
         val value = report.byte(tag) ?: return null
         val options = offered.map { words.getValue(it) }.distinct()
-        if (options.isEmpty()) return null
+        if (options.all { it == NONE }) return null
         return Setting.Choice(key, words[value]?.takeIf { it in options }, options)
     }
 
@@ -686,6 +688,7 @@ public class HonorTalk(private val product: HonorProduct) : SessionTalk<HonorMes
         const val PINCH_CYCLE = "hn_pinch_cycle"
         const val PRIORITY = "hn_priority"
         const val AUTO = "hn_auto"
+        const val NONE = "hn_opt_none"
         const val PROPERTIES_PER_READ = 7
         const val INTELLIGENT = 3
 

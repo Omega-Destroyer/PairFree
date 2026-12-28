@@ -87,6 +87,7 @@ public object SoundpeatsSettings {
             is SettingChange.Choice -> command.labels.entries.firstOrNull { it.value == change.option }?.let { command to it.key }
             is SettingChange.Level -> command to change.value
             is SettingChange.Press -> null
+            is SettingChange.Remove, is SettingChange.Preset -> null
         }
     }
 }

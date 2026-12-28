@@ -30,6 +30,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -71,6 +72,9 @@ import java.io.IOException
 import kotlin.math.abs
 import kotlin.math.ceil
 import kotlin.math.roundToInt
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * The equalizer (docs/DESIGN.md, Sound): profiles, the curve, one band at a time, preamp,
@@ -107,23 +111,29 @@ internal fun SoundScreen(
     var deleting by remember { mutableStateOf<EqProfile?>(null) }
     var message by remember { mutableStateOf<Int?>(null) }
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     val exporter = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
         if (uri != null) {
-            message = try {
-                context.contentResolver.openOutputStream(uri)?.use { it.write(actions.exportJson().encodeToByteArray()) }
-                R.string.eq_exported
-            } catch (_: IOException) {
-                R.string.eq_export_failed
+            val json = actions.exportJson()
+            scope.launch {
+                message = try {
+                    withContext(Dispatchers.IO) { context.contentResolver.openOutputStream(uri)?.use { it.write(json.encodeToByteArray()) } }
+                    R.string.eq_exported
+                } catch (_: IOException) {
+                    R.string.eq_export_failed
+                }
             }
         }
     }
     val importer = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) {
-            message = try {
-                val text = context.contentResolver.openInputStream(uri)?.use { it.readBytes().decodeToString() }
-                if (text != null && actions.importJson(text)) R.string.eq_imported else R.string.eq_import_wrong
-            } catch (_: IOException) {
-                R.string.eq_import_wrong
+            scope.launch {
+                message = try {
+                    val text = withContext(Dispatchers.IO) { context.contentResolver.openInputStream(uri)?.use { it.readBytes().decodeToString() } }
+                    if (text != null && actions.importJson(text)) R.string.eq_imported else R.string.eq_import_wrong
+                } catch (_: IOException) {
+                    R.string.eq_import_wrong
+                }
             }
         }
     }

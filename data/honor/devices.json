@@ -1,5 +1,5 @@
 {
- "_about": "HONOR's earbuds and headphones, from HONOR AI Space 10.63.11.300 (com.hihonor.magichome) and the product files its content network serves it without sign-in (tools/import_honor_app.py; docs/honor/PROTOCOL.md). 'at' is the service and property index of the app's property commands (01 3A read, 01 39 write); 'features' are what the product's screens use. No product has been tried with PairFree.",
+ "_about": "HONOR's earbuds and headphones, from HONOR AI Space 10.63.11.300 (com.hihonor.magichome) and the product files its content network serves it without sign-in (tools/import_honor_app.py; docs/honor/PROTOCOL.md). 'at' is the service and property index of the app's property commands (01 3A read, 01 39 write); 'features' are what the product's screens use. The HONOR Earbuds 3 Pro was tried on real hardware in issue #513 (2026-12-25); the rest are not tried yet.",
  "products": [
   {
    "id": "L001",
@@ -9,6 +9,9 @@
    ],
    "form": "EARBUDS",
    "source": "HONOR AI Space plugin",
+   "reports": [
+    "data/honor/reports/IRO-T10_6.0.0.178_issue513.txt"
+   ],
    "noise": [
     0,
     1,

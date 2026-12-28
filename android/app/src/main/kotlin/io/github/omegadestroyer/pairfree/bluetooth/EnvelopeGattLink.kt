@@ -63,7 +63,7 @@ class EnvelopeGattLink(
         @Volatile var gatt: BluetoothGatt? = null
 
         val linked = CompletableDeferred<Unit>()
-        var discovered = CompletableDeferred<Int>()
+        @Volatile var discovered = CompletableDeferred<Int>()
         val subscribed = CompletableDeferred<Unit>()
         val mtu = CompletableDeferred<Unit>()
 
@@ -146,11 +146,15 @@ class EnvelopeGattLink(
         }
     }
 
-    /** Subscribes the next notifying characteristic, one descriptor write at a time; done when none are left. */
+    /**
+     * Subscribes the next notifying characteristic, one descriptor write at a time; done when none are left.
+     * [pending] is also filled from the connection coroutine ([once]), while this runs on the GATT callback's own
+     * thread, so every access to it is synchronized.
+     */
     @Suppress("MissingPermission")
     private fun subscribeNext(gatt: BluetoothGatt, a: Attempt) {
-        while (pending.isNotEmpty()) {
-            val c = pending.removeFirst()
+        while (true) {
+            val c = synchronized(pending) { pending.removeFirstOrNull() } ?: break
             val cccd = c.getDescriptor(CCCD) ?: continue
             if (!gatt.setCharacteristicNotification(c, true)) continue
             val value = BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE
@@ -240,6 +244,7 @@ class EnvelopeGattLink(
             if (status == BluetoothGatt.GATT_SUCCESS && service == null) {
                 properties = g.services.flatMap { it.characteristics }.mapNotNull { c -> selector(c.uuid)?.let { it to c } }.toMap()
                 if (properties.isEmpty()) throw NoService("no compatible control characteristics")
+                subscribeAndRequestMtu(g, a, properties.values.filter { it.properties and BluetoothGattCharacteristic.PROPERTY_NOTIFY != 0 })
                 return
             }
             s = service?.let(g::getService)
@@ -249,11 +254,18 @@ class EnvelopeGattLink(
         }
         if (s == null) throw IOException("no control service")
 
-        pending.clear()
-        pending.addAll(s.characteristics.filter { it.properties and BluetoothGattCharacteristic.PROPERTY_NOTIFY != 0 })
+        subscribeAndRequestMtu(g, a, s.characteristics.filter { it.properties and BluetoothGattCharacteristic.PROPERTY_NOTIFY != 0 })
+    }
+
+    /** Subscribes every notifying characteristic of [notifying], then asks for the larger MTU (not needed to go on). */
+    @Suppress("MissingPermission")
+    private suspend fun subscribeAndRequestMtu(g: BluetoothGatt, a: Attempt, notifying: List<BluetoothGattCharacteristic>) {
+        synchronized(pending) {
+            pending.clear()
+            pending.addAll(notifying)
+        }
         subscribeNext(g, a)
         withTimeoutOrNull(DISCOVER_MS) { a.subscribed.await() } ?: throw IOException("subscribing not answered")
-
         if (g.requestMtu(MTU)) withTimeoutOrNull(OPERATION_MS) { a.mtu.await() } ?: log?.invoke("mtu not answered")
     }
 
@@ -298,7 +310,7 @@ class EnvelopeGattLink(
         if (!started) throw IOException("gatt operation refused")
         val status = withTimeoutOrNull(OPERATION_MS) { done.receive() } ?: throw IOException("gatt operation not answered")
         log?.invoke("${if (out.operation == GattEnvelope.READ) "read" else "send"} ${out.short.toString(16).padStart(4, '0')} ${out.value.joinToString("") { "%02x".format(it) }} (status $status)")
-        Unit
+        if (status != BluetoothGatt.GATT_SUCCESS) throw IOException("gatt operation failed (status $status)")
     }
 
     /** Each notification and read result as it comes, as a [GattEnvelope]. Ends with an IOException when the link drops. */

@@ -28,7 +28,7 @@ PairFree for Linux is the same program, drawn with GTK 4 and a system-tray icon.
 
 ## Samsung Galaxy Buds models
 
-PairFree knows 16 Samsung Galaxy Buds models. Models that have been tried on real earbuds: Buds3 Pro.
+PairFree knows 16 Samsung Galaxy Buds models. Models that have been tried on real earbuds: Buds FE, Buds3 Pro.
 
 Galaxy Buds support is built on GalaxyBudsClient (GPLv3) and Samsung's own plugin for the Buds4 family. It has not been tried on any Galaxy Buds yet: nobody on the project owns a pair.
 
@@ -39,7 +39,7 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <div style="overflow-x:auto">
 16 models. What each model has, and where each setting sits in its state, comes from <a href="https://github.com/timschneeb/GalaxyBudsClient">GalaxyBudsClient</a> (commit <code>754b6fd</code>, 2026-10-01), the open-source Galaxy Buds app by Tim Schneeberger. For the Buds4 family and three models GalaxyBudsClient does not have, it comes from Samsung's own Galaxy Buds plugin (budsunitemgr 9.0.10), which corrects GalaxyBudsClient where they differ.
 
-<b>Tested</b> (1): tried on the earbuds with PairFree. <b>Checked</b> (7): PairFree reads the state replies from the model that GalaxyBudsClient's tests hold. <b>Samsung's app</b>: read from Samsung's own plugin, with no reply from real earbuds yet. <b>Not tested</b>: read from GalaxyBudsClient's code alone. A device report from any model helps (<a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Help add your model</a>).
+<b>Tested</b> (2): tried on the earbuds with PairFree. <b>Checked</b> (6): PairFree reads the state replies from the model that GalaxyBudsClient's tests hold. <b>Samsung's app</b>: read from Samsung's own plugin, with no reply from real earbuds yet. <b>Not tested</b>: read from GalaxyBudsClient's code alone. A device report from any model helps (<a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Help add your model</a>).
 
 ✅ the model has it. — it does not, as far as GalaxyBudsClient knows. <i>rev. N+</i>: only with firmware whose state has revision N or later; the device report shows the revision. PairFree shows every column but the last two on the models that have them. <i>Hold switches between</i> says <i>Not yet</i> where PairFree shows the touch-and-hold action but not which modes it switches between.
 
@@ -51,8 +51,8 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <tr><td>Buds Pro</td><td>SM-R190</td><td>Checked</td><td>Each earbud, case</td><td>ANC, ambient</td><td>Presets</td><td>✅</td><td>✅</td><td>—</td><td>✅ rev. 8+</td><td>✅</td><td>✅ rev. 5+</td><td>✅</td><td>✅</td><td>✅</td></tr>
 <tr><td>Buds2</td><td>SM-R177</td><td>Checked</td><td>Each earbud, case</td><td>ANC, ambient</td><td>Presets</td><td>✅</td><td>✅</td><td>✅</td><td>✅ rev. 5+</td><td>—</td><td>✅</td><td>✅</td><td>✅</td><td>✅ rev. 10+</td></tr>
 <tr><td>Buds2 Pro</td><td>SM-R510</td><td>Checked</td><td>Each earbud, case</td><td>ANC, ambient</td><td>Presets</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
-<tr><td>Buds FE</td><td>SM-R400N</td><td>Checked</td><td>Each earbud, case</td><td>ANC, ambient</td><td>Presets</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>—</td><td>✅</td><td>✅</td><td>✅</td><td>—</td></tr>
-<tr><td>Buds Core</td><td>SM-R410</td><td>Not tested</td><td>Each earbud, case</td><td>ANC, ambient</td><td>Presets</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>—</td><td>✅</td><td>✅</td><td>✅</td><td>—</td></tr>
+<tr><td>Buds FE</td><td><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/data/samsung/reports/SM-R400N_R400NXXU0AYF1_issue528.txt">SM-R400N</a></td><td>Tested</td><td>Each earbud, case</td><td>ANC, ambient</td><td>Presets</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>—</td><td>✅</td><td>✅</td><td>✅</td><td>—</td></tr>
+<tr><td>Buds Core</td><td>SM-R410</td><td>Samsung's app</td><td>Each earbud, case</td><td>ANC, ambient</td><td>Presets</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>—</td><td>✅</td><td>✅</td><td>✅</td><td>—</td></tr>
 <tr><td>Buds3</td><td>SM-R530</td><td>Not tested</td><td>Each earbud, case</td><td>ANC, ambient</td><td>Presets, custom</td><td>✅</td><td>Not yet</td><td>✅</td><td>✅</td><td>—</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
 <tr><td>Buds3 Pro</td><td><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/data/samsung/reports/SM-R630_R630XXU0AXJ1.txt">SM-R630</a></td><td>Tested</td><td>Each earbud, case</td><td>ANC, ambient</td><td>Presets, custom</td><td>✅</td><td>Not yet</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
 <tr><td>Buds3 FE</td><td>SM-R420</td><td>Not tested</td><td>Each earbud, case</td><td>ANC, ambient</td><td>Presets, custom</td><td>✅</td><td>Not yet</td><td>✅</td><td>✅</td><td>—</td><td>✅</td><td>✅</td><td>✅</td><td>—</td></tr>
@@ -119,6 +119,10 @@ PairFree controls earbuds of other brands too:
 - [HOCO](https://omega-destroyer.github.io/PairFree/open-source-hoco-app/)
 - [Lenovo](https://omega-destroyer.github.io/PairFree/open-source-lenovo-app/)
 - [Shokz](https://omega-destroyer.github.io/PairFree/open-source-shokz-app/)
+- [Philips](https://omega-destroyer.github.io/PairFree/open-source-philips-app/)
+- [UGREEN](https://omega-destroyer.github.io/PairFree/open-source-ugreen-app/)
+- [Edifier](https://omega-destroyer.github.io/PairFree/open-source-edifier-app/)
+- [Vivo](https://omega-destroyer.github.io/PairFree/open-source-vivo-app/)
 - [Denon](https://omega-destroyer.github.io/PairFree/open-source-denon-app/)
 
 ---

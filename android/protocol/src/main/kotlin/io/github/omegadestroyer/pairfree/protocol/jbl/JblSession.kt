@@ -845,6 +845,7 @@ public class JblSession(initial: JblModel) {
                 }
             }
             is SettingChange.Level, is SettingChange.Press -> null
+            is SettingChange.Remove, is SettingChange.Preset -> null
         }
     }
 

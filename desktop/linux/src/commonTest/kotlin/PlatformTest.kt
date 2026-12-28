@@ -23,4 +23,19 @@ class PlatformTest {
             if (old == null) unsetenv("APPIMAGE") else setenv("APPIMAGE", old, 1)
         }
     }
+
+    @Test
+    fun recognisesTheFlatpakSandboxByItsEnvironmentVariable() {
+        // /.flatpak-info is the other half of runningFromFlatpak(); this test's container is not sandboxed, so
+        // that file is never present here, and FLATPAK_ID alone is enough to exercise both branches.
+        val old = getenv("FLATPAK_ID")?.toKString()
+        try {
+            unsetenv("FLATPAK_ID")
+            assertFalse(runningFromFlatpak())
+            setenv("FLATPAK_ID", "io.github.omegadestroyer.PairFree", 1)
+            assertTrue(runningFromFlatpak())
+        } finally {
+            if (old == null) unsetenv("FLATPAK_ID") else setenv("FLATPAK_ID", old, 1)
+        }
+    }
 }

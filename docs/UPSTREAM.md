@@ -47,6 +47,7 @@ brand's protocol doc. When it is reported, add the link; when the project fixes 
 | Buds4 family writes that differ: 121 (touch and hold's modes), 130 (ambient per earbud, no tone), 144 (touch lock, 10 bytes), 146 (touch and hold codes and each side's assistant), 175 (seamless connection, 1 = on), and the custom curve as equalizer 6 before 134 and 137. | Samsung's plugin; `docs/samsung/PROTOCOL.md` section 12 | No |
 | Galaxy Buds3 state bytes from 41: GalaxyBudsClient has head tracking at 41 and a lighting byte; Samsung's Buds3 plugin has auto adjust sound at 41, head tracking after it, no lighting byte, then adapt sound, the hot command version, voice boost, volume normalization and the digital assistant. Buds2 Pro revision 14 and later adds voice boost and volume normalization. | Samsung's Buds3 and Buds2 Pro plugins (`jellymgr`, `zenithmgr`); `docs/samsung/PROTOCOL.md` section 13 | No |
 | Models GalaxyBudsClient lacks: Buds On (SM-U600), H1 (SM-U700), T1 (SM-R545), with their model ids. | Samsung's plugin; `samsung_app` in `data/samsung/devices.json` | No |
+| Buds FE (SM-R400N) and Buds Core (SM-R410): GalaxyBudsClient's spec lists `double_tap_volume` for both, but neither model's own plugin (`pearlmgr`, `pianomgr` 8.5.26070351) wires the row into its Labs screen or references `DoubleTapSideActivity`, though the class, its layout and its string survive in both APKs as dead code from the shared `hearablemgr` library. Samsung's `budsunitemgr` plugin for the Buds4 family already omits the same feature for the same reason (section 12 above). | `pearlmgr` and `pianomgr` 8.5.26070351, decompiled outside the repo (GitHub issue #528); `samsung_app.features` for SM-R400N and SM-R410 in `data/samsung/devices.json`; `docs/samsung/PROTOCOL.md` section 7 | No |
 
 ## Gadgetbridge (Sony)
 
@@ -330,6 +331,8 @@ the Basic feature list and Battery operations directly over SPP. These replies u
 that precedes a Nura information reply. The [masked hardware results](../data/denon/reports/perl_pro_450215.txt) distinguish the
 two from the constructed RACE examples. We found no conflict with OpenNura on the information reads.
 
-The ARM64 split in the 2.3.4 XAPK supplied the Flutter caller and native session library for static inspection.
+The ARM64 split in the full 2.3.4 XAPK supplied `libapp.so` (the Flutter caller) and
+`libnura-crypto.so` (the native session library) for static inspection. Its Airoha `libnative-peq.so`
+also has a counterpart in `protocol/airoha/AirohaPeq.kt`; see [the remaining AH checks](denon/OPEN.md).
 [PerL Pro EQ](denon/PERL.md) uses an owner-supplied key. We verified the authenticated gain write and restoration
 over SPP on 450215. No provisioning service or credentials are bundled.

@@ -83,8 +83,8 @@ object HonorRows {
             "hn_case" to "setting_hn_case_note",
         ),
         actionStart = mapOf(
-            "hn_ring_left" to "setting_find_start",
-            "hn_ring_right" to "setting_find_start",
+            "hn_ring_left" to "setting_hw_ring_left",
+            "hn_ring_right" to "setting_hw_ring_right",
         ),
         actionStop = mapOf(
             "hn_case_cancel" to "setting_hn_case_cancel_stop",

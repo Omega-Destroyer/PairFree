@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright 2026 Omega-Destroyer -->
+<component type="desktop-application">
+  <id>io.github.omega_destroyer.PairFree</id>
+  <name>PairFree</name>
+  <summary>Settings for earbuds and headphones of many brands</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <developer id="io.github.omegadestroyer">
+    <name>Omega-Destroyer</name>
+  </developer>
+  <description>
+    <p>
+      PairFree controls the noise cancelling, equalizer, touch controls and other settings of earbuds and headphones
+      from SoundPEATS, Soundcore, Samsung Galaxy Buds, Sony, Bose, JBL, AirPods and Apple-chip Beats, Nothing, CMF,
+      Google Pixel Buds, QCY, 1MORE, EarFun, Cambridge Audio, OnePlus, Sennheiser, Jabra, Skullcandy, Huawei, HONOR,
+      boAt, GOBOULT, Technics, HOCO, Lenovo, Shokz, Baseus, Dell, Fairphone Fairbuds, Moondrop, Yandex, Beyerdynamic,
+      Teufel, Motorola, KZ, Xiaomi, TOZO, Walker's, EPOS, Philips, UGREEN, Edifier, vivo/iQOO and Denon, without the
+      vendor's own app.
+    </p>
+    <p>
+      Pair the earbuds in the system's own Bluetooth settings first; PairFree works with the devices the system
+      already knows and pairs nothing itself. It needs no account and contacts no server: everything about the
+      earbuds stays on the computer. Every protocol PairFree speaks is documented and tested against the
+      manufacturer's own app, open source.
+    </p>
+    <p>
+      This build talks to both kinds of channel earbuds use over BlueZ's D-Bus service: Bluetooth LE command
+      services (GATT), and classic serial (RFCOMM, which most brands use) through BlueZ's own Profile1/SDP
+      handling rather than a raw socket, which Flatpak's sandbox does not allow. See the project's Linux page
+      for what is tried on real hardware so far.
+    </p>
+  </description>
+  <launchable type="desktop-id">io.github.omega_destroyer.PairFree.desktop</launchable>
+  <url type="homepage">https://github.com/Omega-Destroyer/PairFree</url>
+  <url type="bugtracker">https://github.com/Omega-Destroyer/PairFree/issues</url>
+  <url type="vcs-browser">https://github.com/Omega-Destroyer/PairFree</url>
+  <url type="donation">https://github.com/sponsors/Omega-Destroyer</url>
+  <content_rating type="oars-1.1" />
+  <categories>
+    <category>Utility</category>
+    <category>Settings</category>
+  </categories>
+  <branding>
+    <color type="primary" scheme_preference="light">#3584e4</color>
+    <color type="primary" scheme_preference="dark">#1c3f5e</color>
+  </branding>
+  <!--
+    No Linux screenshot has been taken yet; the Android and Windows ones under docs/screenshots/ are not this
+    platform's UI. Flathub requires at least one screenshot hosted at a stable URL before review. The owner needs
+    to take one (./desktop/app/build/bin/linuxX64/releaseExecutable/PairFree.kexe under a real desktop, or Xvfb
+    plus a screenshot tool) and commit it, then this section gets a <screenshots> block pointing at its raw GitHub
+    URL (https://raw.githubusercontent.com/Omega-Destroyer/PairFree/main/docs/screenshots/<file>.png).
+  -->
+  <releases>
+    <!--
+      Placeholder only: no tagged release has published a Flatpak build yet (v0.45.0 is tagged locally but not
+      pushed or released as of 2026-12-27; see E:\Builds\research\flathub-submission-2026-12-27\READINESS.md).
+      Replace this entry with the real version and date of the release this Flatpak first ships in, and add a
+      matching <url> once that release's GitHub page exists; do not invent a date ahead of the actual release
+      (Flathub's own validation rejects a release date in the future).
+    -->
+    <release version="0.45.0" date="2026-12-27">
+      <description>
+        <p>First Flatpak packaging; see the release notes on GitHub.</p>
+      </description>
+    </release>
+  </releases>
+</component>

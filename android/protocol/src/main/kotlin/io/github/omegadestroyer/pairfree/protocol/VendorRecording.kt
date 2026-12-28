@@ -193,7 +193,7 @@ public object VendorRecording {
             var run = 0
             for (i in 0..payload.size) {
                 val c = if (i < payload.size) payload[i].toInt() and 0xFF else -1
-                if (c in '0'.code..'9'.code || c in 'A'.code..'F'.code) {
+                if (c in '0'.code..'9'.code || c in 'A'.code..'F'.code || c in 'a'.code..'f'.code) {
                     run++
                 } else {
                     if (run >= SERIAL_RUN) for (j in i - run until i) hidden[j] = true

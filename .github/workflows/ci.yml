@@ -100,11 +100,11 @@ jobs:
           sdkmanager_path="$(find "${ANDROID_HOME:-/usr/local/lib/android/sdk}/cmdline-tools" -name sdkmanager -type f | sort | tail -n 1)"
           yes | "$sdkmanager_path" --licenses > /dev/null
       - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6
-      - name: Protocol tests, app unit tests and lint
+      - name: Protocol, core and app tests, and lint
         working-directory: android
         # The build enables the configuration cache; leave it out here until the
         # generated resources and the desktop pkg-config probes are cache-safe.
-        run: ./gradlew :protocol:test :app:testDebugUnitTest :app:lintDebug --no-configuration-cache --stacktrace
+        run: ./gradlew :protocol:test :core:test :app:testDebugUnitTest :app:lintDebug --no-configuration-cache --stacktrace
 
   desktop:
     name: Desktop tests (Linux)

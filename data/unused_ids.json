@@ -1272,6 +1272,11 @@
     "TechnicsCommand.SET_SOUND_MODE": "blocked: the app's sound mode selects the Airoha PEQ bank (0900/0901, sent here); this command is not used for it; checked: DeviceMmiAiroha4.setSoundMode (mPeqMgr.setPeqGroupIdx), SoundModeFragmentZui",
     "TechnicsCommand.START_JUSTMYVOICE": "blocked: starts a microphone trial in which the phone records and plays back, which needs the microphone permission that PairFree does not ask for; checked: JustMyVoiceActivity, JustMyVoiceAPI33Activity, android/app/src/main/AndroidManifest.xml"
   },
+  "ugreen": {
+    "UgreenCommands.CMD_1B": "blocked: previewCustomEq is a live, non-persisted preview while a slider is dragged in UGREEN's own app; PairFree's EQ screen commits a change rather than streaming a drag, so it is never built; checked: data/ugreen/commands.json's own description, E:/Builds/ugreen-2026-12-25/schema/headphone-schema.json",
+    "UgreenCommands.CMD_1C": "blocked: cancelCustomEqPreview ends a previewCustomEq without saving; not sent, for the same reason as CMD_1B; checked: data/ugreen/commands.json's own description, E:/Builds/ugreen-2026-12-25/schema/headphone-schema.json",
+    "UgreenCommands.CMD_FD": "blocked: keys or credentials; mimi is Mimi Hearing Technologies' personalised-sound hearing test, whose preset is a hash Mimi's own closed algorithm computes from the test's raw results, not present in readable form in the app; checked: data/completeness.json's ugreen-mimi-personalisation entry, E:/Builds/ugreen-2026-12-25/jadx-out/sources/com/ugreen/mimi/api/DefaultMimiFeatureFacade.java"
+  },
   "hoco": {
     "HocoCommands.BLUETRUM_24": "blocked: factory reset, never sent (CLAUDE.md hard rules, NEVER_SEND); checked: docs/hoco/PROTOCOL.md section 10, the research package section 6 (DeviceSetActivity Reset to Factory Settings)",
     "HocoCommands.BLUETRUM_2F": "blocked: clears the phone's pairing, never sent (CLAUDE.md hard rules, NEVER_SEND); checked: docs/hoco/PROTOCOL.md section 10, the research package section 6 (u44.clearCache also calls the factory reset)",
@@ -1316,5 +1321,15 @@
     "ShokzCommands.B_DISCONNECT_DEVICE": "blocked: same per-item list gap as ShokzCommands.CONNECT_DEVICE, on the OpenRun Pro's GAIA dialect; checked: FINDINGS.md section 1",
     "ShokzCommands.B_PLAYING_STATE": "blocked: same AVRCP duplicate as ShokzCommands.MEDIA_PLAY, on the OpenRun Pro's GAIA dialect; checked: FINDINGS.md section 1",
     "ShokzCommands.B_MEDIA_KEY": "blocked: same AVRCP duplicate as ShokzCommands.MEDIA_PLAY, on the OpenRun Pro's GAIA dialect; checked: FINDINGS.md section 1"
+  },
+  "philips": {
+    "PhilipsCommands.GET_81E0": "blocked: GET_PSAP_SUPPORT_LIST, which models offer PSAP at all; PairFree gates the row on GET_81E3 (GET_PSAP_PRESET_VALUE) answering instead, the same GET-answered convention GET_8110/GET_8160 already use for their own support-list reads; checked: docs/philips/PROTOCOL.md section 4, PhilipsSession.psapPreset and the existing GET_8110/GET_8160 handling",
+    "PhilipsCommands.GET_81E1": "blocked: GET_PSAP_PRESET_FEATURE_SUPPORT_LIST, which of PsapPresetActivity's per-band/volume/noise/beam-forming controls a model offers; those controls are Realtek native code (librtk-hearing-aid.so) this pass could not finish reading; checked: docs/philips/PROTOCOL.md section 4, data/completeness.json philips-psap-fine-tuning (HearingAidParamGenerator read in full, the library's eleven exported JNI symbols listed, native_generate_ha_data_params partially disassembled)",
+    "PhilipsCommands.GET_81E2": "blocked: GET_PSAP_PRESET_SUPPORT_LIST, which of the five AwarenessDlgT6908 presets a model offers; PairFree offers all four built presets unconditionally and gates on GET_81E3 answering, not this list, since reading it would still leave the fifth preset (\"My Hearing\") unbuildable; checked: docs/philips/PROTOCOL.md section 4, philips-psap-fine-tuning",
+    "PhilipsCommands.GET_81E6": "blocked: GET_PSAP_CURRENT_PRESET_ALL_VALUE, the preset's whole Realtek configuration blob (utils.PsapUtil.HA_RTK_Lib_Preset_Init); same native-code gap as philips-psap-fine-tuning; checked: docs/philips/PROTOCOL.md section 4",
+    "PhilipsCommands.SET_81E7": "blocked: SET_PSAP_HA_VOLUME_VALUE, part of the fine-tuning path's HearingAidParamGenerator.generateHaVolumeAdjustParam; checked: docs/philips/PROTOCOL.md section 4, philips-psap-fine-tuning",
+    "PhilipsCommands.SET_81E9": "blocked: SET_PSAP_HA_EQ_BAND_VALUE, part of the fine-tuning path's HearingAidParamGenerator.generateGraphicEqValueParam; checked: docs/philips/PROTOCOL.md section 4, philips-psap-fine-tuning",
+    "PhilipsCommands.SET_81EA": "blocked: SET_PSAP_HA_NOISE_REDUCTION_VALUE, part of the fine-tuning path's HearingAidParamGenerator.generateNoiseReductionParam; checked: docs/philips/PROTOCOL.md section 4, philips-psap-fine-tuning",
+    "PhilipsCommands.SET_81EC": "blocked: SET_PSAP_HA_BEAM_FORMING_VALUE, part of the fine-tuning path's HearingAidParamGenerator.generateBeamformingParam; checked: docs/philips/PROTOCOL.md section 4, philips-psap-fine-tuning"
   }
 }

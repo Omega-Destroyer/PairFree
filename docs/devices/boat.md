@@ -21,7 +21,7 @@ Not covered: speakers and soundbars, Mimi's hearing test, firmware updates, and 
 <tr><td>Rockerz Trinity Gen 2</td><td>wuqi</td><td>Awaiting hardware test</td></tr>
 <tr><td>Rockerz Trinity Grande</td><td>wuqi</td><td>Awaiting hardware test</td></tr>
 <tr><td>Airdopes 300</td><td>bes</td><td>Awaiting hardware test</td></tr>
-<tr><td>Airdopes 800</td><td>bes</td><td>Awaiting hardware test</td></tr>
+<tr><td>Airdopes 800</td><td>bes</td><td>Hardware tested</td></tr>
 <tr><td>Airdopes 800 HiDef</td><td>bes</td><td>Awaiting hardware test</td></tr>
 <tr><td>Airdopes Prime 300</td><td>bes</td><td>Awaiting hardware test</td></tr>
 <tr><td>Airdopes Prime 412</td><td>bes</td><td>Awaiting hardware test</td></tr>

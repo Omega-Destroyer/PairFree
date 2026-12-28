@@ -278,8 +278,6 @@ public abstract class TeufelTalk(public val model: TeufelModel) : SessionTalk<By
 
     override fun bytes(message: ByteArray): ByteArray = message
 
-    override fun describe(message: ByteArray): String? = "Teufel " + message.hexLine()
-
     override fun set(command: Command, value: Int): List<ByteArray>? = when (command) {
         Command.ANC_MODE -> setNoise(value)
         Command.MULTIPOINT -> setMultipoint(value != 0)
@@ -298,6 +296,7 @@ public abstract class TeufelTalk(public val model: TeufelModel) : SessionTalk<By
         is SettingChange.Choice -> changeChoice(change.key, change.option)
         is SettingChange.Level -> changeLevel(change.key, change.value)
         is SettingChange.Press -> null
+        is SettingChange.Remove, is SettingChange.Preset -> null
     }
 
     protected open fun changeToggle(key: String, on: Boolean): List<ByteArray>? = null

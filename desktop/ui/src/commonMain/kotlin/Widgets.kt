@@ -90,7 +90,7 @@ class Label(
     private fun wrap(ctx: Ctx, width: Float): Wrapped {
         val f = font ?: ctx.theme.body
         val shown = shown()
-        val key = WrapKey(shown, f, width, align)
+        val key = WrapKey(shown, f, width, align, ctx.canvas.scale)
         wraps.remove(key)?.let {
             wraps[key] = it
             return it
@@ -154,7 +154,10 @@ class Label(
         }
     }
 
-    private data class WrapKey(val text: String, val font: Font, val width: Float, val align: Align)
+    /** [scale] matters because the same logical [width] fits a different number of characters as glyphs render at a different DPI scale
+     * (Canvas.textWidth's own cache keys on it for the same reason); a change of look's font family is not tracked here (Canvas does not
+     * expose it) so a label kept wrapped from before a look change may keep stale line breaks until its text or width changes. */
+    private data class WrapKey(val text: String, val font: Font, val width: Float, val align: Align, val scale: Float)
 
     private data class Wrapped(val lines: List<String>, val widths: List<Float>)
 

@@ -26,7 +26,7 @@ class SamsungTable(unittest.TestCase):
     def test_summary(self):
         s = gen.summary()
         self.assertEqual(len(self.devices), s["models"])
-        self.assertEqual(["Buds3 Pro"], s["tested"], "the Buds3 Pro device report of issue #251")
+        self.assertEqual(["Buds FE", "Buds3 Pro"], s["tested"], "the Buds3 Pro (#251) and Buds FE (#528) device reports")
 
     def test_source_is_credited(self):
         src = self.data["source"]

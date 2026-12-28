@@ -1,6 +1,7 @@
 package io.github.omegadestroyer.pairfree.protocol
 
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
@@ -68,58 +69,73 @@ public class Conversation<M>(
         val answered = Channel<Any>(Channel.UNLIMITED)
         talk.log = log
         if (pacing.showAtStart) changed()
+        val opening = talk.start()
+        // Completes once every opening item has gone through the loop below, so "again" never races them.
+        val openingDone = CompletableDeferred<Unit>()
+        if (opening.isEmpty()) openingDone.complete(Unit)
+        var openingCompleted = 0
         val sender = launch {
             try {
                 for (item in queue) {
-                    if (item.dropped) continue
-                    item.kind?.let { kind -> waiting[kind]?.let { left -> left.remove(item); if (left.isEmpty()) waiting.remove(kind) } }
-                    val message = item.message
-                    if (!talk.allowed(message)) continue
-                    val frame = talk.bytes(message)
-                    // Whatever came before this message is not its answer.
-                    while (answered.tryReceive().isSuccess) Unit
-                    if (log != null) talk.describe(message)?.let { log.invoke("send $it") }
-                    val wait = talk.replyMs(message)
-                    var answeredInTime = wait <= 0
-                    var resent = 0
-                    while (true) {
-                        wire.send(frame)
-                        if (wait <= 0) break
-                        answeredInTime = withTimeoutOrNull(wait) {
-                            while (!talk.answers(message, answered.receive())) Unit
-                            true
-                        } == true
-                        if (answeredInTime || resent++ >= pacing.resends) break
-                    }
-                    if (!answeredInTime) {
-                        if (talk.unanswered(message)) changed()
-                        // What the talk wants sent instead, and a talk that gives up on a channel that stayed silent (Moondrop's).
-                        send(talk.takeOutbox())
-                        if (talk.closeRequested()) {
-                            log?.invoke("closing a channel that did not answer")
-                            wire.close()
-                            break
+                    try {
+                        if (item.dropped) continue
+                        item.kind?.let { kind -> waiting[kind]?.let { left -> left.remove(item); if (left.isEmpty()) waiting.remove(kind) } }
+                        val message = item.message
+                        if (!talk.allowed(message)) continue
+                        val frame = talk.bytes(message)
+                        if (log != null) talk.describe(message)?.let { log.invoke("send $it") }
+                        val wait = talk.replyMs(message)
+                        var answeredInTime = wait <= 0
+                        var resent = 0
+                        while (true) {
+                            wire.send(frame)
+                            if (wait <= 0) break
+                            // Whatever came before this attempt's own send is not its answer: a straggler from an
+                            // earlier message (or an earlier resend of this one) must not be read as this one's reply.
+                            // Draining here, right after the send that is about to be waited on, rather than once
+                            // before the whole resend loop, keeps that window as small as it can be without each
+                            // brand's own sequence numbers to tell messages apart (docs/DESIGN.md Conversation).
+                            while (answered.tryReceive().isSuccess) Unit
+                            answeredInTime = withTimeoutOrNull(wait) {
+                                while (!talk.answers(message, answered.receive())) Unit
+                                true
+                            } == true
+                            if (answeredInTime || resent++ >= pacing.resends) break
                         }
-                        if (pacing.closeWhenUnanswered) {
-                            // The two sides' sequence numbers are in doubt: the channel closes and opens again.
-                            log?.invoke("no acknowledgement for ${talk.describe(message) ?: message}")
-                            wire.close()
-                            break
+                        if (!answeredInTime) {
+                            if (talk.unanswered(message)) changed()
+                            // What the talk wants sent instead, and a talk that gives up on a channel that stayed silent (Moondrop's).
+                            send(talk.takeOutbox())
+                            if (talk.closeRequested()) {
+                                log?.invoke("closing a channel that did not answer")
+                                wire.close()
+                                break
+                            }
+                            if (pacing.closeWhenUnanswered) {
+                                // The two sides' sequence numbers are in doubt: the channel closes and opens again.
+                                log?.invoke("no acknowledgement for ${talk.describe(message) ?: message}")
+                                wire.close()
+                                break
+                            }
                         }
+                        val gap = if (item.opening) pacing.startGapMs else pacing.gapMs
+                        if (gap > 0) delay(gap)
+                    } finally {
+                        if (item.opening) { openingCompleted++; if (openingCompleted >= opening.size) openingDone.complete(Unit) }
                     }
-                    val gap = if (item.opening) pacing.startGapMs else pacing.gapMs
-                    if (gap > 0) delay(gap)
                 }
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
-                // the channel closed; the reader below notices too
+                // A brand's fault (a bad message, a wire failure): close the channel so the reader, EarbudsConnection
+                // and any reconnect schedule notice too, instead of a sender that silently stops sending forever.
+                wire.close()
             }
         }
-        val opening = talk.start()
         for (m in opening) queue.trySend(Item(m, opening = true))
         val again = if (pacing.againMs <= 0) null else launch {
-            delay(opening.size * pacing.startGapMs + pacing.againMs)
+            openingDone.await()
+            delay(pacing.againMs)
             for (m in talk.start()) queue.trySend(Item(m, opening = true))
         }
         val poll = if (pacing.pollMs <= 0) null else launch {

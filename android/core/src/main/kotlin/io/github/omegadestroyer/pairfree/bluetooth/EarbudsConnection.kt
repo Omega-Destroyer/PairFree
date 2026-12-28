@@ -7,6 +7,7 @@ import io.github.omegadestroyer.pairfree.brands.LocalTime
 import io.github.omegadestroyer.pairfree.brands.EqEvent
 import io.github.omegadestroyer.pairfree.brands.NeedsNewerAndroid
 import io.github.omegadestroyer.pairfree.brands.NotFound
+import io.github.omegadestroyer.pairfree.brands.NotTalkable
 import io.github.omegadestroyer.pairfree.brands.OpenEnv
 import io.github.omegadestroyer.pairfree.brands.PlatformInfo
 import io.github.omegadestroyer.pairfree.brands.ScanNotAllowed
@@ -20,6 +21,7 @@ import io.github.omegadestroyer.pairfree.protocol.Maker
 import io.github.omegadestroyer.pairfree.protocol.ReportDetail
 import io.github.omegadestroyer.pairfree.protocol.SettingChange
 import io.github.omegadestroyer.pairfree.protocol.SettingGroup
+import kotlin.concurrent.Volatile
 import kotlin.time.TimeMark
 import kotlin.time.TimeSource
 import kotlinx.coroutines.CancellationException
@@ -137,8 +139,8 @@ class EarbudsConnection(
     // and the device it is for. The links' own lines count only while a channel is opening ([opening]).
     // The links add their lines from their own threads, so the list is replaced whole each time.
     private val steps = MutableStateFlow<List<String>>(emptyList())
-    private var startedAt: TimeMark = TimeSource.Monotonic.markNow()
-    private var opening = false
+    @Volatile private var startedAt: TimeMark = TimeSource.Monotonic.markNow()
+    @Volatile private var opening = false
 
     // What the links and the conversation said, kept after opening so a device report can show why a channel stayed
     // silent (a release build has no logcat). Messages are kept as their direction and time only ([ConnectionLog]).
@@ -182,6 +184,7 @@ class EarbudsConnection(
         override fun assistantIsGoogle(): Boolean = this@EarbudsConnection.assistantIsGoogle()
         override fun localTime(): LocalTime? = transport.localTime()
         override val platform: PlatformInfo get() = this@EarbudsConnection.platform
+        override val transport: Transport get() = this@EarbudsConnection.transport
     }
 
     /** What opening a channel may use of this connection. */
@@ -279,18 +282,32 @@ class EarbudsConnection(
                 log?.invoke("open")
                 note("open")
                 val openedAt = TimeSource.Monotonic.markNow()
+                var notTalkable = false
                 try {
-                    driver.serve(opened)
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (e: RuntimeException) {
-                    // A fault in one brand's driver ends this channel, which is then opened again; it never ends the app.
-                    log?.invoke("stopped: $e")
-                    note("stopped: ${ConnectionReport.describe(e)}")
+                    try {
+                        driver.serve(opened)
+                    } catch (e: NotTalkable) {
+                        notTalkable = true
+                        note("stopped: no talk for this model or firmware")
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: RuntimeException) {
+                        // A fault in one brand's driver ends this channel, which is then opened again; it never ends the app.
+                        log?.invoke("stopped: $e")
+                        note("stopped: ${ConnectionReport.describe(e)}")
+                    }
+                } finally {
+                    // Always, even on cancellation: a channel [driver.serve] never got to close itself must not leak.
+                    opened.close()
                 }
                 log?.invoke("closed")
                 note("closed after ${openedAt.elapsedNow().inWholeSeconds} s" + (opened.traffic?.let { " ($it)" } ?: ""))
-                opened.close()
+                if (notTalkable) {
+                    // The channel opened fine; this device or firmware is simply not one the driver can talk to. Failing
+                    // once with a clear reason, not retrying the open as if the earbuds themselves had dropped the link.
+                    fail(token, device, LinkStatus.Reason.COULD_NOT_OPEN)
+                    return@launch
+                }
                 // A channel that keeps closing straight away does not earn fresh retries.
                 if (openedAt.elapsedNow().inWholeMilliseconds >= STABLE_MS) retries = 0
                 if (attempt !== token) return@launch
@@ -304,8 +321,12 @@ class EarbudsConnection(
         }
     }
 
+    /** True once a channel has opened and not yet failed or disconnected; a dead driver takes no more calls. */
+    private val connected: Boolean get() = _status.value.let { it is LinkStatus.Connected || it is LinkStatus.Reconnecting }
+
     /** Changes one of the [settings]: it shows at once, and the earbuds' acknowledgement or next state confirms it. */
     fun changeSetting(change: SettingChange) {
+        if (!connected) return
         driver?.changeSetting(change)
     }
 
@@ -314,21 +335,25 @@ class EarbudsConnection(
      * [READ_BACK_MS] later replaces the guess (docs/DESIGN.md); how it goes out is the brand's driver's.
      */
     fun set(command: Command, vararg payload: Int) {
+        if (!connected) return
         driver?.set(command, payload)
     }
 
     /** Sends one EQ write, built by the Sound tab's target for these earbuds, as their brand sends it. */
     fun sendEq(frames: List<ByteArray>) {
+        if (!connected) return
         driver?.sendEq(frames)
     }
 
     /** Starts the ear tip fit test where the earbuds have one; the result arrives in [state]. */
     fun startFitTest(keepAnc: Boolean) {
+        if (!connected) return
         driver?.startFitTest(keepAnc)
     }
 
     /** Factory reset. Call only from a confirmation the user has just accepted on screen. */
     fun factoryResetConfirmedByUser() {
+        if (!connected) return
         driver?.factoryResetConfirmedByUser()
     }
 
@@ -349,6 +374,7 @@ class EarbudsConnection(
         attempt = null
         link?.close()
         link = null
+        driver = null
         _status.value = LinkStatus.Failed(device, reason, attemptReport(device, reason))
     }
 

@@ -36,13 +36,21 @@ class AudioLinks(private val context: Context, private val adapter: BluetoothAda
         }
     }
 
-    /** Asks Android for the profiles' proxies, once; they arrive a moment later. */
+    /** Asks Android for the profiles' proxies, once a permission revoked meanwhile has let at least one through. */
+    @SuppressLint("MissingPermission") // a missing permission is a SecurityException, answered as not known
     fun start() {
         if (requested || adapter == null) return
-        requested = true
+        var any = false
         for (profile in PROFILES) {
-            if (adapter.getProfileProxy(context, listener, profile)) waiting += profile
+            val asked = try {
+                adapter.getProfileProxy(context, listener, profile)
+            } catch (_: SecurityException) {
+                false
+            }
+            if (asked) { waiting += profile; any = true }
         }
+        // Not set on a profile that failed to ask: a permission regained later gets another try.
+        if (any) requested = true
     }
 
     /**
@@ -54,7 +62,13 @@ class AudioLinks(private val context: Context, private val adapter: BluetoothAda
         start()
         // A proxy Android took back is never given again unless asked for: without it the answer would stay unknown for good.
         for (profile in lost.toList()) {
-            if (lost.remove(profile) && adapter?.getProfileProxy(context, listener, profile) == true) waiting += profile
+            if (!lost.remove(profile)) continue
+            val asked = try {
+                adapter?.getProfileProxy(context, listener, profile) == true
+            } catch (_: SecurityException) {
+                false
+            }
+            if (asked) waiting += profile
         }
         if (proxies.isEmpty() || waiting.isNotEmpty()) return null
         return try {

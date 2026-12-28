@@ -464,6 +464,51 @@ BRANDS = [
         notes="Shokz support is read from the Shokz app. It has not been tried with PairFree on any product yet.",
     ),
     dict(
+        slug="philips", page="philips", name="Philips", app="Philips Headphones",
+        title="Open-source Philips Headphones alternative",
+        lead="PairFree is a free, open-source Android and Windows app that controls Philips earbuds and headphones without the Philips Headphones app: no account, no internet access.",
+        does=[
+            "Battery for each earbud and the case (or one reading on headphones), firmware and chipset, noise control (off, high, low, adaptive, wind, Awareness) and a six-band equalizer on the models whose chip is not Airoha's.",
+            "Touch lock, side tone, low latency mode, multipoint, LDAC, dynamic bass, spatial audio, the bone-conduction microphone, automatic ear detection, auto power off and the voice assistant switch, where the model has them.",
+            "No account and no server: every setting is read from and written to the earbuds themselves over Bluetooth.",
+        ],
+        notes="Philips support is read from the Philips Headphones app. It has not been tried with PairFree on any product yet.",
+    ),
+    dict(
+        slug="ugreen", page="ugreen", name="UGREEN", app="UGREEN",
+        title="Open-source UGREEN alternative",
+        lead="PairFree is a free, open-source Android and Windows app that controls UGREEN earbuds and headphones without the UGREEN app: no account, no internet access.",
+        does=[
+            "Batteries, firmware, noise cancelling with depth and a custom level, and transparency",
+            "Game mode, wind noise reduction, spatial audio and dual device connection",
+            "High-resolution audio, audio sharing with up to two phones, and wear detection",
+            "13 named EQ presets, touch and physical key gestures, voice prompts, AI switches and reminders",
+        ],
+        notes="UGREEN support is read from the UGREEN app's own bundled protocol schema. It has not been tried with PairFree on any product yet.",
+    ),
+    dict(
+        slug="edifier", page="edifier", name="Edifier", app="Edifier Connect",
+        title="Open-source Edifier Connect alternative",
+        lead="PairFree is a free, open-source Android and Windows app that controls Edifier earbuds and headphones without the Edifier Connect app: no account, no internet access.",
+        does=[
+            "Battery for a true wireless pair or a single headphone, the Bluetooth name and address, LDAC and LHDC, hearing protection and play/pause when worn.",
+            "Voice prompts, wind noise reduction, two-device connection, powering off with no audio, the status light, and an auto power-off timer you can read and cancel, where the model has them.",
+            "Powering off and disconnecting, each behind an on-screen confirmation.",
+        ],
+        notes="Edifier support is read from the Edifier Connect app. It has not been tried with PairFree on any product yet.",
+    ),
+    dict(
+        slug="vivo", page="vivo", name="Vivo", app="vivo TWS",
+        title="Open-source vivo TWS alternative",
+        lead="PairFree is a free, open-source Android and Windows app that controls Vivo earbuds and headphones without the vivo TWS app: no account, no internet access.",
+        does=[
+            "Noise control mode (off, cancelling, transparency, adaptive) and its cancelling depth, and single-earbud noise cancelling, where the model has them.",
+            "Hearing protection, low latency gaming mode, wear detection, drop alert, automatic left/right detection, adaptive volume and wind noise reduction.",
+            "Conversation awareness, speech detection, quick voice assistant wake and spatial audio, where the model has them.",
+        ],
+        notes="Vivo support is read from the vivo TWS app. It has not been tried with PairFree on any product yet.",
+    ),
+    dict(
         slug="denon", page="denon", name="Denon", app="Denon Headphones",
         title="Open-source Denon Headphones alternative",
         lead="PairFree is a free, open-source app for Android, Windows and Linux. It supports Denon PerL Pro equaliser adjustments, PerL battery readings and settings on the AH-C500W and AH-C840NCW.",

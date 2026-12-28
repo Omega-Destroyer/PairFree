@@ -40,7 +40,7 @@ No account, and nothing leaves your computer.
 
 Run it:        ./PairFree
 Or install it: ./install.sh   (checks the libraries it needs, then copies PairFree to ~/.local with a menu entry; no root needed,
-               except that missing libraries are installed through sudo, after asking, with apt-get, dnf or pacman)
+               except that missing libraries are installed through sudo, after asking, with apt-get, dnf, zypper or pacman)
 
 The installer is also a one-liner that fetches this release itself, from the upstream repository, and installs it only when the release's
 signature (PairFree-{version}-linux-x86_64.tar.gz.sig) verifies against PairFree's release key:

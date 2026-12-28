@@ -3362,7 +3362,10 @@ abstract class GenerateBrandTables : DefaultTask() {
         for (c in commands) out.appendLine("    public const val ${(c["id"] as String).uppercase().replace(Regex("[^A-Z0-9]"), "_")}: String = ${str(c["id"])}")
         out.appendLine("}")
         out.appendLine()
-        out.appendLine("public class ${b}Model(public val name: String, public val names: List<String>, public val transport: String, public val chip: String, public val kind: String)")
+        out.appendLine(
+            "public class ${b}Model(public val name: String, public val names: List<String>, public val transport: String, public val chip: String, public val kind: String, " +
+                "public val bleService: String = \"\", public val bleNotify: String = \"\", public val bleWrite: String = \"\")",
+        )
         out.appendLine()
         out.appendLine("public object ${b}Models {")
         out.appendLine("    public val ALL: List<${b}Model> = listOf(")
@@ -3370,7 +3373,10 @@ abstract class GenerateBrandTables : DefaultTask() {
             @Suppress("UNCHECKED_CAST")
             val names = ((m["bluetooth_names"] as List<String>?) ?: listOf(m["name"] as String)).joinToString(", ", "listOf(", ")") { str(it) }
             val transport = m["transport"].let { if (it is List<*>) it.firstOrNull() as String? else it as String? } ?: ""
-            out.appendLine("        ${b}Model(${str(m["name"])}, $names, ${str(transport)}, ${str((m["chip"] as String?) ?: "")}, ${str((m["kind"] as String?) ?: "earbuds")}),")
+            @Suppress("UNCHECKED_CAST")
+            val ble = m["ble"] as Map<String, Any?>?
+            val bleArgs = if (ble != null) ", ${str(ble["service"])}, ${str(ble["notify"])}, ${str(ble["write"])}" else ""
+            out.appendLine("        ${b}Model(${str(m["name"])}, $names, ${str(transport)}, ${str((m["chip"] as String?) ?: "")}, ${str((m["kind"] as String?) ?: "earbuds")}$bleArgs),")
         }
         out.appendLine("    )")
         out.appendLine()
@@ -4494,6 +4500,34 @@ val generateShokzTables = tasks.register<GenerateBrandTables>("generateShokzTabl
     brandClass = "Shokz"
     packageName = "io.github.omegadestroyer.pairfree.protocol.shokz"
     outputDir = layout.buildDirectory.dir("generated/shokz")
+}
+
+val generatePhilipsTables = tasks.register<GenerateBrandTables>("generatePhilipsTables") {
+    commandsJson = rootProject.layout.projectDirectory.file("../data/philips/commands.json")
+    brandClass = "Philips"
+    packageName = "io.github.omegadestroyer.pairfree.protocol.philips"
+    outputDir = layout.buildDirectory.dir("generated/philips")
+}
+
+val generateUgreenTables = tasks.register<GenerateBrandTables>("generateUgreenTables") {
+    commandsJson = rootProject.layout.projectDirectory.file("../data/ugreen/commands.json")
+    brandClass = "Ugreen"
+    packageName = "io.github.omegadestroyer.pairfree.protocol.ugreen"
+    outputDir = layout.buildDirectory.dir("generated/ugreen")
+}
+
+val generateEdifierTables = tasks.register<GenerateBrandTables>("generateEdifierTables") {
+    commandsJson = rootProject.layout.projectDirectory.file("../data/edifier/commands.json")
+    brandClass = "Edifier"
+    packageName = "io.github.omegadestroyer.pairfree.protocol.edifier"
+    outputDir = layout.buildDirectory.dir("generated/edifier")
+}
+
+val generateVivoTables = tasks.register<GenerateBrandTables>("generateVivoTables") {
+    commandsJson = rootProject.layout.projectDirectory.file("../data/vivo/commands.json")
+    brandClass = "Vivo"
+    packageName = "io.github.omegadestroyer.pairfree.protocol.vivo"
+    outputDir = layout.buildDirectory.dir("generated/vivo")
 }
 
 val generateDenonTables = tasks.register<GenerateBrandTables>("generateDenonTables") {

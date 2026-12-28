@@ -404,6 +404,7 @@ public class HocoJieli : HocoStack() {
             is SettingChange.Level -> changeLevel(key, change.value)
             is SettingChange.Choice -> changeChoice(key, change.option)
             is SettingChange.Press -> press(key)
+            is SettingChange.Remove, is SettingChange.Preset -> null
         }
     }
 

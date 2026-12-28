@@ -1,0 +1,254 @@
+{
+  "_about": "vivo and iQOO TWS earbuds, from com.vivo.vivotws 2.2.41.9 (read 2026-12-25, no research pull request: the owner supplied the APK directly). The app talks Qualcomm's GAIA protocol: vendor 0x001B (27) for vivo's own commands, negotiated first over vendor 0x000A (10, Qualcomm's own). Every command id below is read from EarbudSettingsFetcher.fetchEarbudsSettingsFromCommand's command-name table (the string the setting is asked or set by, hashed to the GAIA command number) and cross-checked against the read commands VivoDataHandlerHelper.b(int) sends on connect; every read command is the matching write command plus 256 (confirmed for every pair below, e.g. set_hearing_protection_switch=338 and get_hearing_protection_switch=594). Values and labels come from strings.xml and tws_config.json's per-model feature table, not from a byte dump: nothing here has been tried on any device.",
+  "wire": {
+    "vendor": 27,
+    "vendor_negotiation": 10,
+    "ack_bit": 32768,
+    "spp_service": "00001107-d102-11e1-9b23-00025b00a5a5",
+    "le_bond_service": "00000837-0000-1000-8000-00805f9b34fb"
+  },
+  "features": {
+    "settings": 0
+  },
+  "commands": [
+    {
+      "id": "anc_mode",
+      "feature": "settings",
+      "command": 560,
+      "set": 304,
+      "notification": null,
+      "what": "the noise control switch: off, noise cancelling, transparency, or adaptive (EarphoneSettingProcess key noise_reduction; S8.b NoiseInsertHandler accepts 0, 1, 2 or 4; strings tws_noise_close_bt/tws_noise_reduce_bt/tws_noise_thorough_bt/tws_noise_auto_bt)."
+    },
+    {
+      "id": "anc_level",
+      "feature": "settings",
+      "command": 524,
+      "set": 268,
+      "notification": null,
+      "what": "the noise cancelling depth while anc_mode is 1: mild, standard, balanced or deep (EarphoneSettingProcess key noise_reduction_model -> getReduceNoiseModelConfig; strings tws_noise_reduce_low_new/standard_new/balance_new/heigh_new, in that order)."
+    },
+    {
+      "id": "hearing_protection",
+      "feature": "settings",
+      "command": 594,
+      "set": 338,
+      "notification": null,
+      "what": "Hearing protection: lowers the volume automatically after long listening (EarphoneSettingProcess key hearing_protection, EarbudSettingsManager case hearing_protection_switch -> long_wear; string vivo_reduce_noise style toggle)."
+    },
+    {
+      "id": "low_latency_gaming",
+      "feature": "settings",
+      "command": 593,
+      "set": 337,
+      "notification": null,
+      "what": "Low-latency game mode (EarphoneSettingProcess key low_latency_gaming -> getLowLatencyGamingSwitch; EarbudSettingsManager case low_latency_gaming -> lowgame)."
+    },
+    {
+      "id": "wear_monitor",
+      "feature": "settings",
+      "command": 515,
+      "set": 259,
+      "notification": null,
+      "what": "In-ear detection, pausing playback when an earbud is taken out (EarphoneSettingProcess key earphone_monitor -> getWearMonitorSwitch; EarbudSettingsManager case wear_monitor -> wear_detection)."
+    },
+    {
+      "id": "drop_reminder",
+      "feature": "settings",
+      "command": 633,
+      "set": 377,
+      "notification": null,
+      "what": "Fall/drop detection alert (EarphoneSettingProcess key drop_reminder -> getDropReminder; EarbudSettingsManager case drop_reminder -> fall_detection_alert; feature drop_reminder in tws_config.json, the Buds Clip)."
+    },
+    {
+      "id": "left_right_auto_adapt",
+      "feature": "settings",
+      "command": 632,
+      "set": 376,
+      "notification": null,
+      "what": "Automatic left/right ear detection, so either earbud can be worn on either side (EarphoneSettingProcess key left_right_auto_adapt -> getLeftRightAutoAdapt; EarbudSettingsManager case left_right_auto_adapt -> adaptive_ear_side; feature left_right_auto_adapt, the Buds Clip)."
+    },
+    {
+      "id": "volume_auto_adapt",
+      "feature": "settings",
+      "command": 620,
+      "set": 364,
+      "notification": null,
+      "what": "Adaptive volume by ambient noise (EarphoneSettingProcess key volume_auto_adapt -> getVolumeAutoAdaptOpen; EarbudSettingsManager case volume_auto_adapt -> volume_switch; feature volume_auto_adapt, the Buds Clip)."
+    },
+    {
+      "id": "noise_anti_wind",
+      "feature": "settings",
+      "command": 606,
+      "set": 350,
+      "notification": null,
+      "what": "Wind noise reduction, which weakens ANC and transparency in windy conditions (EarphoneSettingProcess key noise_anti_wind -> getNoiseAntiWindSwitch; strings noise_anti_wind_title/subtitle)."
+    },
+    {
+      "id": "single_ear_anc",
+      "feature": "settings",
+      "command": 637,
+      "set": 381,
+      "notification": null,
+      "what": "Keeps noise cancelling on with only one earbud worn (EarphoneSettingProcess key handled through getSingleEarANCSwitch; EarbudSettingsManager case single_ear_anc -> single_earbud_anc_switch; feature single_ear_anc, the Buds Ultra)."
+    },
+    {
+      "id": "talkback_recognition",
+      "feature": "settings",
+      "command": 621,
+      "set": 365,
+      "notification": null,
+      "what": "Conversation awareness: lowers music and opens transparency when the wearer speaks (EarphoneSettingProcess key talkback_recognition -> getTalkbackRecognitionOpen; EarbudSettingsManager case talkback_recognition -> conversation_switch)."
+    },
+    {
+      "id": "self_speech_recognition",
+      "feature": "settings",
+      "command": 622,
+      "set": 366,
+      "notification": null,
+      "what": "A second conversation-awareness style switch the app keeps apart from talkback_recognition (EarphoneSettingProcess key self_speech_recognition -> getSelfSpeechRecognitionOpen); its own screen was not found, so PairFree shows it next to talkback_recognition."
+    },
+    {
+      "id": "quick_voice",
+      "feature": "settings",
+      "command": 581,
+      "set": 325,
+      "notification": null,
+      "what": "Jovi/voice assistant quick-wake over the earbuds (EarphoneSettingProcess key quick_voice_switch -> getQuickVoiceSwitch; EarbudSettingsManager case quick_voice -> fast; feature jovi_voice)."
+    },
+    {
+      "id": "spatial_audio",
+      "feature": "settings",
+      "command": 569,
+      "set": 313,
+      "notification": null,
+      "what": "Spatial/3D audio on or off (EarphoneSettingProcess key spatial_audio -> getSpatialAudio; S8.c SpatialInsertHandler; feature spatial_audio_3d). The scene and head-tracking sub-modes S8.c and SettingsHelper.c build alongside this are not sent: their exact value table was not found this pass."
+    },
+    {
+      "id": "long_press",
+      "feature": "settings",
+      "command": 561,
+      "set": 305,
+      "notification": null,
+      "what": "Left/right long-press action. EarbudSettingsFetcher.fetchLongPress sends read index 24, which VivoDataHandlerHelper.b(24) turns into vendor-27 command 561 with a one-byte payload [5] (p325y8.b.b, case 24/33/47 share the handler, keyed by that sub-type byte); the earbuds answer at 561 with [status,5,left,right] (receiveLongPressACK, sub-type 5). set_long_press writes [5,left,right] on command 305 (also 305's own write-ack decodes through receiveLongPressACK). Values from res/xml/touch_operation_new_layout.xml's long_press_entries_values_left/right (identical for both ears): 8 toggle Noise Cancelling, 9 toggle Transparency, 10 switch Noise Cancelling/Transparency, 11 switch Noise Cancelling/Off/Transparency, 255 none."
+    },
+    {
+      "id": "triple_press",
+      "feature": "settings",
+      "command": 561,
+      "set": 305,
+      "notification": null,
+      "what": "Left/right triple-press action, the same 561/305 pair as long_press with sub-type byte 6 (fetchTriplePress -> VivoDataHandlerHelper.b(33) -> [6] on 561; set_triple_press writes [6,left,right] on 305; receiveLongPressACK sub-type 6). Values from triple_click_press_values and com.bumptech.glide.d.R() (getTripleClickPress), identical for both ears: 1 turn up volume (only on models where the call's feature bit allows it), 2 turn down volume (same gate), 3 wake voice assistant, 5 open translation mode (only on the trans-capable variant), 6 previous song, 7 next song, 255 none. The with_quick_cmd variant's value 13 (bind a Jovi shortcut) is left out: it needs the app's own quick-command editor, which PairFree does not have."
+    },
+    {
+      "id": "headwear_press",
+      "feature": "settings",
+      "command": 561,
+      "set": 305,
+      "notification": null,
+      "what": "The four physical-button slots of vivo's over-ear headphones (Headphones Studio / JOVI Headphones Studio), the same 561/305 pair with sub-type byte 7 (fetchLongPress's sibling at index 47 -> [7] on 561; set_headwear_list_press writes [7,pwrDouble,pwrTriple,ancClick,ancDouble] on 305; receiveLongPressACK sub-type 7 reads them back from Mc.f/HeadWearClickListController's four preference keys double_click_without_calling_1/triple_click_without_calling_2/click_noise_button_3/double_click_noise_button_4). Values: pwrDouble/pwrTriple from head_wear_power_click_press_values (1 play/pause, 2 previous song, 3 next song, 4 wake voice assistant, 255 none); ancClick from head_wear_anc_click_press_values/noise_button_click_entries (1 toggle Noise Cancelling, 2 toggle Transparency, 3 switch Noise Cancelling/Transparency, 4 switch Noise Cancelling/Off/Transparency, 255 none); ancDouble from head_wear_anc_double_click_press_values/noise_button_double_click_entries (1 toggle steady light, 2 toggle breathing light, 3 switch steady/breathing light, 4 switch steady/off/breathing light, 255 none)."
+    },
+    {
+      "id": "double_click",
+      "feature": "settings",
+      "command": 514,
+      "set": 258,
+      "notification": null,
+      "what": "Left/right double-click action. fetchDoubleClick sends read index 5 (VivoDataHandlerHelper.b(5) -> plain empty-payload vendor-27 command 514); the earbuds answer with both sides at once (receiveDoubleClickStartACK: payload[1]=left, payload[2]=right). set_double_click writes a single byte per side on command 258 (the generic single-int dispatch; EarbudSettingsFetcher case -182575017). Left-ear values, from double_click_entries_values_left*: 0 wake voice assistant, 1 play/pause, 2 previous song, 3 next song, 5 open translation mode (trans-capable variant only), 6 none. Right-ear values are the same actions offset by 16 (double_click_entries_values_right*: 16, 17, 18, 19, 21, 22)."
+    },
+    {
+      "id": "touch_button",
+      "feature": "settings",
+      "command": 592,
+      "set": 336,
+      "notification": null,
+      "what": "The touch quick-action switches (media play/pause, call answer/reject/record, photo capture) as one bitmask. fetchEarbudSettings reads index 30 (VivoDataHandlerHelper.b(30) -> plain empty-payload vendor-27 command 592); receiveQuickTouchButtonACK stores payload[1] as a group id and payload[2] as the bitmask. set_touch_operation_button writes [groupId,bitmask] on command 336 (Mc.a, ButtonPreferencesController; the group id is read back and sent unchanged). Bits, from ButtonPreferencesController's onPreferenceChange: 1 reject incoming calls by touch, 2 answer/hang up calls by touch, 4 play/pause by touch, 8 record calls by touch (triple-press), 32 take a photo by touch (double-click)."
+    },
+    {
+      "id": "volume_adjust",
+      "feature": "settings",
+      "command": 518,
+      "set": 262,
+      "notification": null,
+      "what": "The earbud stem's swipe-to-adjust-volume gesture: none (0), swipe left (1), swipe right (2), or either (3) (res/values/arrays.xml's volume_adjustment_entries/_values; strings vivo_swipe_left/_right/_left_right, vivo_none). set_volume_adjust writes the single byte on command 262 (EarbudSettingsFetcher's generic single-int dispatch, case -374327497); the earbuds answer unasked on 262 itself (receiveVolumeAdjustACK, payload[1]); there is no dedicated fetch for it, like touch_button above."
+    },
+    {
+      "id": "hq_codec_index",
+      "feature": "settings",
+      "command": 599,
+      "set": 343,
+      "notification": null,
+      "what": "The preferred hi-res Bluetooth codec, as an index into vivo_bluetooth_a2dp_codec_names: Off (0), aptX Adaptive (1), aptX Lossless (2), LDAC (3), AAC (4), LHDC 5.0 (5). fetchHqCodecIndex sends read index 37 (VivoDataHandlerHelper.b(37) -> plain empty-payload vendor-27 command 599; receiveHqCodecIndex, payload[1]); set_hq_codec_index writes the single byte on command 343 (EarbudSettingsFetcher's generic single-int dispatch, case 401210032); the SET's own ack also arrives on 343 (same handler). A sibling field, hq_codec_config (command 598/600, HQ_CODEC_INDEX not a SET target found this pass), appears to be a capability bitmask rather than a user choice and is left out."
+    },
+    {
+      "id": "audio_effect",
+      "feature": "settings",
+      "command": 536,
+      "set": 280,
+      "notification": null,
+      "what": "The built-in audio-effect preset, the four values every per-model res/values/arrays.xml variant shares (tws_audio_effect_click_entries_values/_modified): Standard (0), Clear voice (1), Mega bass (2), Crisp high pitch (3). set_audio_effect writes the single preset byte on command 280; the ack (also seen on 536, SET+256) is EarbudSettingsFetcher.receiveAudioEffectAck, which reads payload[1] as the preset id unless it is 16 with a payload of 20+ bytes, which instead means the 10-band custom \"DeepX\" sound effect (data/completeness.json vivo-custom-sound-effect, built this pass) is active."
+    },
+    {
+      "id": "customized_sound_effect",
+      "feature": "settings",
+      "command": 617,
+      "set": 362,
+      "notification": null,
+      "what": "The 10-band \"DeepX\" custom sound effect's own slots, up to three. get_customized_sound_effect (617, VivoDataHandlerHelper.b index 45) answers [status,count,entry...]: each entry is id(4B)+state(1B)+operationType(1B)+10 param bytes (0-100)+nameLength(1B)+name (p126ie.a.A). set_audio_effect_with_customized_sound writes the same 17-plus-name layout on command 362 to create, update or delete a slot (SettingsServer case 20, p126ie.a.p); the same bytes, prefixed with the cmd byte 16, also go out on audio_effect's own write command 280 when a slot is selected active (state=1): that reuses audio_effect's set entry above rather than a second one here, since allowed() only checks the command number. operationType 0 selects an existing slot (sent on 280 only, no save); 1 creates and activates a new one (362 then 280); 2 saves edits to an existing slot and activates it (362 then 280); 3 deletes a slot (362 only, state 0, CustomizedSoundEffectActivity/Cb.n). A new slot's id is System.currentTimeMillis()/1000, assigned by the app itself, not the earbuds."
+    },
+    {
+      "id": "local_mac",
+      "feature": "settings",
+      "command": 608,
+      "set": null,
+      "notification": null,
+      "what": "This phone's own Bluetooth MAC address and name, as the earbuds report it back (p149k9.a.d, getLocalMacAddress): vivo's app cannot read its own adapter's MAC directly as a non-system \"third app\" either, so it asks the earbuds instead. Reply payload: status(1B), mac(6B), nameLength(1B), name. Needed to build dual_connection_enable's and dual_connection_remove's writes, which carry this phone's own MAC."
+    },
+    {
+      "id": "dual_connection_enable",
+      "feature": "settings",
+      "command": 588,
+      "set": 332,
+      "notification": null,
+      "what": "Whether this phone is registered for vivo's dual connection (multipoint). get_dual_connection_enable (588, p149k9.a.handleEarbudResponse case 588, payload[1]=0/1) is read on connect. set_dual_connection_enable (332) writes 7 bytes: this phone's own MAC (6B, from local_mac) then the enable byte; SettingsServer's fall-through case 58 builds exactly this. The ack arrives on 332 itself: payload is status(1B)+mac(6B)+enable(1B)."
+    },
+    {
+      "id": "dual_connection_devices",
+      "feature": "settings",
+      "command": 585,
+      "set": null,
+      "notification": null,
+      "what": "The other phones registered for dual connection (get_dual_connection_all_devices, p149k9.a.handleEarbudResponse case 585, read on connect and after a change). Reply payload: status(1B), count(1B), then count entries of mac(6B)+cod(3B)+connectState(1B, 0 not connected/1 connected/2+ connected and playing audio)+nameLength(1B)+name (DualConnectionData.Device(byte[])); entry length is nameLength+11. vivo's own app also repositions and relabels the entry whose MAC matches this phone's (local_mac) as the host; PairFree instead just marks it by MAC and never offers to remove it (dual_connection_enable's toggle does that)."
+    },
+    {
+      "id": "dual_connection_remove",
+      "feature": "settings",
+      "command": 333,
+      "set": 333,
+      "notification": null,
+      "what": "Forgets one of the other registered devices. SettingsServer's case 39 (remove_dual_connection_device) sends command 333 with a 12-byte payload: the target device's MAC (6B) then this phone's own MAC (6B, from local_mac). The ack arrives on 333 too: payload is status(1B), result(1B), the removed MAC (6B)."
+    }
+  ],
+  "models": [
+    { "name": "vivo TWS Neo", "bluetooth_names": ["vivo TWS Neo"], "transport": "classic", "chip": "qualcomm", "kind": "earbuds", "projects": ["PD2001", "PD2005", "PD2020"] },
+    { "name": "vivo TWS 2", "bluetooth_names": ["vivo TWS 2"], "transport": "classic", "chip": "qualcomm", "kind": "earbuds", "projects": ["PD2001", "PD2005", "PD2020"] },
+    { "name": "vivo TWS 2e", "bluetooth_names": ["vivo TWS 2e"], "transport": "classic", "chip": "qualcomm", "kind": "earbuds", "projects": ["PD2001", "PD2005", "PD2020"] },
+    { "name": "vivo TWS Air", "bluetooth_names": ["vivo TWS Air"], "transport": "classic", "chip": "qualcomm", "kind": "earbuds", "projects": ["PD2001", "PD2005", "PD2020"] },
+    { "name": "vivo TWS Air2", "bluetooth_names": ["vivo TWS Air2"], "transport": "classic", "chip": "qualcomm", "kind": "earbuds" },
+    { "name": "vivo TWS 3e", "bluetooth_names": ["vivo TWS 3e"], "transport": "classic", "chip": "qualcomm", "kind": "earbuds" },
+    { "name": "iQOO TWS 1e", "bluetooth_names": ["iQOO TWS 1e"], "transport": "classic", "chip": "qualcomm", "kind": "earbuds" },
+    { "name": "vivo Buds", "bluetooth_names": ["vivo Buds"], "transport": "classic", "chip": "qualcomm", "kind": "earbuds" },
+    { "name": "iQOO Buds 1i", "bluetooth_names": ["iQOO Buds 1i"], "transport": "classic", "chip": "qualcomm", "kind": "earbuds" },
+    { "name": "vivo Buds Air3", "bluetooth_names": ["vivo Buds Air3"], "transport": "classic", "chip": "qualcomm", "kind": "earbuds" },
+    { "name": "iQOO Buds Air", "bluetooth_names": ["iQOO Buds Air"], "transport": "classic", "chip": "qualcomm", "kind": "earbuds" },
+    { "name": "JOVI Buds Air3", "bluetooth_names": ["JOVI Buds Air3"], "transport": "classic", "chip": "qualcomm", "kind": "earbuds" },
+    { "name": "iQOO Buds", "bluetooth_names": ["iQOO Buds"], "transport": "classic", "chip": "qualcomm", "kind": "earbuds" },
+    { "name": "vivo Buds Pro", "bluetooth_names": ["vivo Buds Pro"], "transport": "classic", "chip": "qualcomm", "kind": "earbuds" },
+    { "name": "iQOO Buds Pro", "bluetooth_names": ["iQOO Buds Pro"], "transport": "classic", "chip": "qualcomm", "kind": "earbuds" },
+    { "name": "JOVI Buds Pro", "bluetooth_names": ["JOVI Buds Pro"], "transport": "classic", "chip": "qualcomm", "kind": "earbuds" },
+    { "name": "vivo Buds Pro+", "bluetooth_names": ["vivo Buds Pro+", "vivo Buds Pro Plus"], "transport": "classic", "chip": "qualcomm", "kind": "earbuds" },
+    { "name": "vivo Buds Clip", "bluetooth_names": ["vivo Buds Clip"], "transport": "classic", "chip": "qualcomm", "kind": "earbuds" },
+    { "name": "vivo Buds Ultra", "bluetooth_names": ["vivo Buds Ultra"], "transport": "classic", "chip": "qualcomm", "kind": "earbuds" },
+    { "name": "vivo Headphones Studio", "bluetooth_names": ["vivo Headphones Studio"], "transport": "classic", "chip": "qualcomm", "kind": "headphones" },
+    { "name": "JOVI Headphones Studio", "bluetooth_names": ["JOVI Headphones Studio"], "transport": "classic", "chip": "qualcomm", "kind": "headphones" }
+  ]
+}

@@ -28,7 +28,7 @@ public class HonorProduct internal constructor(
     internal val gestures: List<HonorGesture> = emptyList(),
 ) {
     public val names: List<String> = listOf(name) + aliases
-    public val model: Model = Model(id, names, "Honor MBB", form = form, reportOnly = has("report_only"))
+    public val model: Model = Model(id, names, "Honor MBB", fitKeepsAnc = true, form = form, reportOnly = has("report_only"))
     public val mayHaveEq: Boolean get() = eq.isNotEmpty()
     internal fun has(feature: String): Boolean = feature in features
 }

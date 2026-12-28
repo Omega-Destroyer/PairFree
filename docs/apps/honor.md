@@ -27,7 +27,7 @@ PairFree for Linux is the same program, drawn with GTK 4 and a system-tray icon.
 
 ## HONOR models
 
-PairFree knows 91 HONOR models. No model of this brand has been tried on real earbuds with PairFree yet; support comes from the brand's own app and reports.
+PairFree knows 91 HONOR models. Models that have been tried on real earbuds: HONOR Earbuds 3 Pro.
 
 HONOR support is read from the HONOR AI Space app (10.63.11.300) and the product files its own content network serves, for 91 earbuds and headphones; speakers are not covered. It has not been tried with PairFree on any product yet.
 
@@ -38,7 +38,7 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <div style="overflow-x:auto">
 <table>
 <tr><th>Model</th><th>PairFree controls</th><th>Evidence</th><th>Status</th></tr>
-<tr><td>HONOR Earbuds 3 Pro</td><td>Battery, Noise control, Gestures, Device settings, Two devices, Find earbuds, Fit test</td><td>App</td><td>Not tried on any device</td></tr>
+<tr><td><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/data/honor/reports/IRO-T10_6.0.0.178_issue513.txt">HONOR Earbuds 3 Pro</a></td><td>Battery, Noise control, Gestures, Device settings, Two devices, Find earbuds, Fit test</td><td>App</td><td>Tested</td></tr>
 <tr><td>HONOR Earbuds 2 Lite</td><td>Battery, Noise control, Gestures, Device settings</td><td>App</td><td>Not tried on any device</td></tr>
 <tr><td>HONOR Earbuds X3</td><td>Battery, Noise control, Gestures, EQ presets, Device settings</td><td>App</td><td>Not tried on any device</td></tr>
 <tr><td>HONOR Earbuds X3i</td><td>Battery, Gestures, EQ presets</td><td>App</td><td>Not tried on any device</td></tr>
@@ -187,6 +187,10 @@ PairFree controls earbuds of other brands too:
 - [HOCO](https://omega-destroyer.github.io/PairFree/open-source-hoco-app/)
 - [Lenovo](https://omega-destroyer.github.io/PairFree/open-source-lenovo-app/)
 - [Shokz](https://omega-destroyer.github.io/PairFree/open-source-shokz-app/)
+- [Philips](https://omega-destroyer.github.io/PairFree/open-source-philips-app/)
+- [UGREEN](https://omega-destroyer.github.io/PairFree/open-source-ugreen-app/)
+- [Edifier](https://omega-destroyer.github.io/PairFree/open-source-edifier-app/)
+- [Vivo](https://omega-destroyer.github.io/PairFree/open-source-vivo-app/)
 - [Denon](https://omega-destroyer.github.io/PairFree/open-source-denon-app/)
 
 ---

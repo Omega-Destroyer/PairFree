@@ -21,13 +21,13 @@ so nothing is a surprise.
 
 Download `PairFree-<version>-linux-x86_64.tar.gz` from the [releases page](https://github.com/Omega-Destroyer/PairFree/releases/latest), unpack it and run
 `./PairFree` in the folder. `./install.sh` checks the libraries the program needs and offers to install the missing ones with the distribution's own
-package manager (`apt-get` on Debian and Ubuntu, `dnf` or `yum` on Fedora and RHEL, `pacman` on Arch; any other distribution is told what is missing
+package manager (`apt-get` on Debian and Ubuntu, `dnf` or `yum` on Fedora and RHEL, `zypper` on openSUSE, `pacman` on Arch; any other distribution is told what is missing
 and left to install it itself), then copies PairFree to `~/.local` with an icon and a menu entry (no root needed). `./install.sh --check` only reports,
 `--system` installs into `/usr/local` instead (it uses `sudo` for the files only when the folders are not yours to write), `--uninstall` removes it again
 (the installer leaves a copy of itself as `pairfree-uninstall` beside the program, so `~/.local/bin/pairfree-uninstall --uninstall` works whatever the prefix).
 
 **The package step runs `sudo`.** When libraries are missing, the installer names the packages and asks first; if you say yes (or pass `--yes`) it runs
-`sudo apt-get install -y ...` (Debian, Ubuntu), `sudo dnf install -y ...` (or `yum`) or `sudo pacman -S --noconfirm --needed ...`, as root. Say no, or
+`sudo apt-get install -y ...` (Debian, Ubuntu), `sudo dnf install -y ...` (or `yum`), `sudo zypper --non-interactive install ...` or `sudo pacman -S --noconfirm --needed ...`, as root. Say no, or
 use `--no-deps`, and no package is touched; the command is printed so you can run it yourself.
 
 **The AppImage needs nothing installed.** `PairFree-<version>-linux-x86_64.AppImage` from the [releases page](https://github.com/Omega-Destroyer/PairFree/releases/latest)
@@ -48,12 +48,12 @@ checked route.
 The same installer runs from the upstream repository without unpacking anything first:
 
 ```
-curl -fsSL https://raw.githubusercontent.com/Omega-Destroyer/PairFree/v0.40.0/tools/install_linux.sh | sh
+curl -fsSL https://raw.githubusercontent.com/Omega-Destroyer/PairFree/v0.45.0/tools/install_linux.sh | sh
 ```
 
 The address names a release's tag, not `main`: the installer you run is the one that release was made with (change the version in it to install another
 release). With no `PairFree` beside it, it downloads that release's `PairFree-<version>-linux-x86_64.tar.gz` and its `.sig` from the GitHub release files
-(it needs `curl` or `wget`, `tar` and `openssl`; `openssl` is needed only for this download, almost every desktop has it, and when it is missing the installer offers to install its package with apt-get, dnf, yum or pacman, after your yes or with `--yes`, and otherwise prints the command and stops: the check is never skipped), **checks the signature against PairFree's release key before it unpacks or installs anything**, and
+(it needs `curl` or `wget`, `tar` and `openssl`; `openssl` is needed only for this download, almost every desktop has it, and when it is missing the installer offers to install its package with apt-get, dnf, yum, zypper or pacman, after your yes or with `--yes`, and otherwise prints the command and stops: the check is never skipped), **checks the signature against PairFree's release key before it unpacks or installs anything**, and
 refuses, with a message, when the signature is missing, is not 64 bytes or does not match. It is the same key and the same signature file as the Windows
 program's update check (ECDSA with P-256 and SHA-256, 64 bytes, r then s), so every release now publishes the tarball's signature too, next to the EXE's
 `PairFree.exe.sig`. Then it does the same checks and the same installation. Options go after `sh -s --`, so `... | sh -s -- --check` reports on an unpacked release only
@@ -64,6 +64,44 @@ It is a 64-bit program built on Fedora and linked to GTK 4, BlueZ and
 Cairo, so those libraries must be installed (every mainstream desktop has them); nothing is installed system-wide unless you ask for it. The file's
 SHA-256 is in the release notes. Nobody has tried a release build on real earbuds on every distribution: if it will not start, say which
 distribution and what it printed in a [new issue](https://github.com/Omega-Destroyer/PairFree/issues).
+
+## Flatpak
+
+Not published yet (issues [#111](https://github.com/Omega-Destroyer/PairFree/issues/111) and
+[#523](https://github.com/Omega-Destroyer/PairFree/issues/523)). Once it is on Flathub, the install command will be:
+
+```
+flatpak install flathub io.github.omega_destroyer.PairFree
+```
+
+A manifest, desktop file, AppStream metainfo and icon are in `flatpak/` and build with `flatpak-builder`, checked against
+`org.gnome.Platform`/`org.gnome.Sdk` 50 in a container (2026-12-26), but it packages a release binary already built on the machine
+(`flatpak/PairFree`, not committed) rather than building from source: Flathub's offline build servers need Gradle's and Kotlin/Native's
+downloads pinned as the manifest's own `sources:`, which is separate work the manifest's comments describe. It needs the owner's own GitHub
+account to actually submit, which has not been done.
+
+**What works inside the sandbox and what does not**, checked with `flatpak-builder --run` and a small test program:
+Bluetooth LE command services (GATT: JBL's gatt models, Sennheiser's and Baseus' LE-only products, Skullcandy's Qualcomm models) reach BlueZ
+over `--system-talk-name=org.bluez` alone, the same D-Bus-handed file descriptor the Linux build already uses for them
+(`LinuxGatt.kt`). Classic serial Bluetooth (RFCOMM, which most brands use) used to open a raw `AF_BLUETOOTH` socket directly
+(`LinuxRfcommLink.kt`) plus its own SDP lookup over a second such socket (`LinuxSdp.kt`), and Flatpak's sandbox refused that outright
+(`errno 97`, unaffected by `--device=all`; there is no permission for it). Fixed (2026-12-26): `LinuxRfcommLink.kt` now opens the channel by
+registering PairFree as a BlueZ `Profile1` and calling `Device1.ConnectProfile` (`LinuxProfile.kt`); BlueZ does the SDP search itself and
+hands over the already-connected socket as a Unix file descriptor over D-Bus, the same mechanism `LinuxGatt.kt` already used for GATT. No raw
+`AF_BLUETOOTH` socket is opened on this path any more, and no new Flatpak permission is needed — the same `--system-talk-name=org.bluez` as
+every other BlueZ call. This was checked three ways: the existing `:linuxX64Test` suite still passes; a private D-Bus bus with a Python stub
+standing in for BlueZ's `ProfileManager1`/`Device1`/`ObjectManager` (including real Unix-fd passing) exercised the whole
+`RegisterProfile → ConnectProfile → NewConnection` round trip outside any sandbox and it worked end to end; and inside an actual
+`flatpak-builder --run` sandbox, calling `RegisterProfile` on `org.bluez` reached the real system bus and came back a bus-level
+`ServiceUnknown` (there is no real bluetoothd in the container this was tried in) rather than any sandbox- or seccomp-level refusal — the
+same signal the GATT check above used. None of this was tried against real earbuds or a real `bluetoothd`; `LinuxSdp.kt`'s own raw SDP socket
+stays only for `pairfree-linux-diag`'s standalone `channel` check, which is not on any brand's connect path and is not expected to work
+inside this Flatpak (by design, not a gap). Helper programs the Linux build shells out
+to (`zenity`/`kdialog` for the equalizer's import and export, `paplay`/`pactl` for the hearing, seal and fit tests, `xdg-open` for links, the
+desktop's own Bluetooth settings panel) are not on the sandbox's `$PATH` and so do not start yet either; a later change to run them through
+`flatpak-spawn --host`, or for links through the portal GIO already supports, is noted in the manifest but not made. The update check and
+**Install and restart** button are hidden under Flatpak (`Platform.kt`'s `runningFromFlatpak()`): the manifest asks for no general network, and
+Flatpak's own update mechanism supersedes PairFree's GitHub check once this is published.
 
 ## Building it
 

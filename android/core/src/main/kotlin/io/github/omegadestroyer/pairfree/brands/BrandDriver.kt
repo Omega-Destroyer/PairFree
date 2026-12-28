@@ -67,6 +67,18 @@ interface DriverHost {
 
     /** The system PairFree runs on. */
     val platform: PlatformInfo
+
+    /**
+     * The system's Bluetooth, for a driver whose EQ or another screen needs a second, temporary channel of its own
+     * alongside the main one, briefly let go and taken back (Philips' Airoha-chip equalizer: its own app disconnects
+     * the main channel before opening the chip's RACE one, docs/philips/PROTOCOL.md section 5; philips-airoha-eq in
+     * data/completeness.json). Null by default: every other driver has no need of it, and nothing here changes how
+     * the main channel opens or reconnects for them. [link] is already the main channel to let go of; closing it
+     * (safe to call at any time) ends this connection's conversation the same way any drop does, and the existing
+     * retry in [io.github.omegadestroyer.pairfree.bluetooth.EarbudsConnection] opens it again once the temporary
+     * channel this gives access to has closed.
+     */
+    val transport: Transport? get() = null
 }
 
 /**
@@ -80,7 +92,7 @@ class PlatformInfo(val os: String, val osAndDevice: String, val madeBySamsung: B
 /** What the Sound tab says while a brand's earbuds have no equalizer to show; each has a text of its own in the language file (`eq_<name>`). */
 enum class EqNote {
     UNAVAILABLE, APPLE, BEATS, BOSE, CAMBRIDGE, CAMBRIDGE_CONNECT, EARFUN, JBL, NOTHING, ONEMORE, ONEPLUS, PIXEL, QCY, SENNHEISER, SONY_NONE,
-    SOUNDCORE_UNCHECKED, BASEUS,
+    SOUNDCORE_UNCHECKED, BASEUS, SOUNDPEATS,
 }
 
 /** What changed about the earbuds' EQ, for [io.github.omegadestroyer.pairfree.eq.EqOpener]. */
@@ -233,7 +245,7 @@ abstract class TalkDriver<M, T : Talk<M>>(host: DriverHost) : BrandDriver(host) 
     protected abstract fun talk(opened: ControlLink): T?
 
     final override suspend fun serve(opened: ControlLink) {
-        val talk = talk(opened) ?: return
+        val talk = talk(opened) ?: throw NotTalkable()
         this.talk = talk
         link = opened
         val wire = object : TalkWire {
@@ -334,6 +346,9 @@ class NotFound : IOException("not found")
 
 /** AirPods on a phone whose Bluetooth stack LibrePods' list does not include. */
 class NeedsNewerAndroid : IOException("needs Android 17")
+
+/** A [TalkDriver] whose model or firmware this channel has nothing to talk: not a channel that opened and closed. */
+class NotTalkable : RuntimeException("no talk for this model")
 
 /**
  * Everything the app knows about one brand apart from talking to its earbuds: how to tell its earbuds among the paired
@@ -567,6 +582,10 @@ object Brands {
             HocoSpec,
             LenovoSpec,
             ShokzSpec,
+            PhilipsSpec,
+            UgreenSpec,
+            EdifierSpec,
+            VivoSpec,
             DenonSpec,
         )
     }

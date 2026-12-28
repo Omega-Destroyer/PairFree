@@ -70,6 +70,17 @@ class HonorTest {
         assertFalse(buds.allowed(message(0xc001, 1 to b(1))), "the temperature service is never sent")
     }
 
+    /** Issue #513: turning noise control off and back on used to forget the strength, since the off reply's own strength byte (always 0) overwrote it. */
+    @Test fun theEarbuds3ProKeepsItsStrengthWhileNoiseControlIsOff() {
+        val buds = talk("HONOR Earbuds 3 Pro")
+        buds.receive(message(HonorCommand.NOISE_READ, 1 to b(2, 1)))
+        assertEquals("hn_ultra", choice(buds, "noise_strength").value)
+        buds.receive(message(HonorCommand.NOISE_READ, 1 to b(0, 0)))
+        assertEquals(0, buds.state.number(Command.ANC_MODE))
+        val on = buds.set(Command.ANC_MODE, 1)!!.single()
+        assertArrayEquals(tlv(1, b(1, 2)), on.payload)
+    }
+
     @Test fun tapsAndHoldsComeFromTheValuesTheEarbudsList() {
         val buds = talk("HONOR Earbuds 3 Pro")
         buds.receive(message(HonorCommand.DOUBLE_TAP_READ, 1 to b(1), 2 to b(2), 3 to b(1, 2, 7, 0, 0xff)))
@@ -103,6 +114,18 @@ class HonorTest {
         assertFalse(buds.allowed(message(HonorCommand.PEER_EXECUTE, 1 to ByteArray(38), 2 to b(1))))
         assertFalse(buds.allowed(message(HonorCommand.PEER_EXECUTE, 1 to connect.fields()!!.value(1)!!, 2 to b(2))), "unpairing is never sent")
         assertTrue(buds.reportLines.none { "50686f6e65" in it }, "no device names in the report")
+    }
+
+    /** Issue #513: the Earbuds 3 Pro answer neither. */
+    @Test fun theReadsWithNoAnswerComeLast() {
+        val opening = talk("HONOR Earbuds 3 Pro").start().map { it.op }
+        assertEquals(listOf(HonorCommand.VOICE_WAKE_READ, HonorCommand.EAR_HEALTH_READ), opening.takeLast(2))
+        assertEquals(opening.distinct(), opening)
+    }
+
+    @Test fun theLinkAloneLogsASentMessage() {
+        val buds = talk("HONOR Earbuds 3 Pro")
+        assertEquals(null, buds.describe(buds.start().first()))
     }
 
     @Test fun propertiesAreReadAndWrittenByServiceAndIndex() {
@@ -156,6 +179,23 @@ class HonorTest {
         assertEquals(0xc202, write.op)
         assertArrayEquals(b(8, 1, 17), write.payload)
         assertTrue(x3.allowed(write))
+    }
+
+    /** Issue #513: the Earbuds 3 Pro end the test as too noisy when the phone plays a sound, and the app leaves noise control on. */
+    @Test fun theFitTestPlaysNothingOnThePhoneAndKeepsNoiseControl() {
+        val buds = talk("HONOR Earbuds 3 Pro")
+        assertTrue(buds.state.hasFitTest)
+        assertFalse(buds.state.fitSound)
+        assertTrue(HonorModels.fromName("HONOR Earbuds 3 Pro")!!.model.fitKeepsAnc)
+    }
+
+    /** Issue #513: the Earbuds 3 Pro answer `01 26` with 09 and FF, and the app shows no triple tap for them. */
+    @Test fun aTapWithNothingToChooseIsNotShown() {
+        val buds = talk("HONOR Earbuds 3 Pro")
+        buds.receive(message(HonorCommand.TRIPLE_TAP_READ, 1 to b(0xff), 2 to b(0xff), 3 to b(9, 0xff)))
+        assertFalse("hn_tap3" in rows(buds))
+        buds.receive(message(HonorCommand.TRIPLE_TAP_READ, 1 to b(0xff), 2 to b(0xff), 3 to b(2, 0xff)))
+        assertEquals(listOf("hn_opt_next", "hn_opt_none"), choice(buds, "hn_tap3").options)
     }
 
     @Test fun findAndFitFollowTheApp() {

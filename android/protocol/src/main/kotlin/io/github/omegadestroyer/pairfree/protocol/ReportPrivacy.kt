@@ -20,7 +20,9 @@ public object ReportPrivacy {
         out = OWNER_FIRST.replace(out) { "XXX${it.groupValues[1]}s " }
         out = OWNER_LAST.replace(out) { " ${it.groupValues[1]} XXX" }
         out = DENON_DIGITS.replace(out) { "${it.groupValues[1]} xxx" }
-        return SAMSUNG_DIGITS.replace(out, "(xxxx)")
+        // Samsung's own address suffix is only ever on a Galaxy Buds name; a model or colour code in parens on
+        // another brand's device (Nothing's "(A3027)", say) is not an address and must not be hidden.
+        return if (out.contains("buds", ignoreCase = true)) SAMSUNG_DIGITS.replace(out, "(xxxx)") else out
     }
 
     private val secrets = mutableSetOf<String>()

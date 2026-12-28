@@ -27,7 +27,7 @@ PairFree for Linux is the same program, drawn with GTK 4 and a system-tray icon.
 
 ## boAt models
 
-PairFree knows 79 boAt models. No model of this brand has been tried on real earbuds with PairFree yet; support comes from the brand's own app and reports.
+PairFree knows 79 boAt models. Models that have been tried on real earbuds: Airdopes 800.
 
 boAt support is read from the boAt Hearables app. It has not been tried with PairFree on any product yet.
 
@@ -48,7 +48,7 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <tr><td>Rockerz Trinity Gen 2</td><td>wuqi</td><td>Awaiting hardware test</td></tr>
 <tr><td>Rockerz Trinity Grande</td><td>wuqi</td><td>Awaiting hardware test</td></tr>
 <tr><td>Airdopes 300</td><td>bes</td><td>Awaiting hardware test</td></tr>
-<tr><td>Airdopes 800</td><td>bes</td><td>Awaiting hardware test</td></tr>
+<tr><td>Airdopes 800</td><td>bes</td><td>Hardware tested</td></tr>
 <tr><td>Airdopes 800 HiDef</td><td>bes</td><td>Awaiting hardware test</td></tr>
 <tr><td>Airdopes Prime 300</td><td>bes</td><td>Awaiting hardware test</td></tr>
 <tr><td>Airdopes Prime 412</td><td>bes</td><td>Awaiting hardware test</td></tr>
@@ -175,6 +175,10 @@ PairFree controls earbuds of other brands too:
 - [HOCO](https://omega-destroyer.github.io/PairFree/open-source-hoco-app/)
 - [Lenovo](https://omega-destroyer.github.io/PairFree/open-source-lenovo-app/)
 - [Shokz](https://omega-destroyer.github.io/PairFree/open-source-shokz-app/)
+- [Philips](https://omega-destroyer.github.io/PairFree/open-source-philips-app/)
+- [UGREEN](https://omega-destroyer.github.io/PairFree/open-source-ugreen-app/)
+- [Edifier](https://omega-destroyer.github.io/PairFree/open-source-edifier-app/)
+- [Vivo](https://omega-destroyer.github.io/PairFree/open-source-vivo-app/)
 - [Denon](https://omega-destroyer.github.io/PairFree/open-source-denon-app/)
 
 ---

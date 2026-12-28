@@ -30,7 +30,7 @@ class DenonPerlSessionTest {
         ).hexBytes()
 
     private fun enter(value: String = key.toHexString()) = SettingChange.Choice("denon_key", value)
-    private fun row(name: String) = s.groups.single { it.tab == SettingTab.SOUND }.settings.singleOrNull { it.key == "denon_$name" }
+    private fun row(name: String) = s.groups.flatMap { it.settings }.singleOrNull { it.key == "denon_$name" }
     private fun info(name: String) = (row(name) as Setting.Information).value
     private fun rx(i: Int) = steps[i].str("rx").hexBytes()
 
@@ -68,8 +68,8 @@ class DenonPerlSessionTest {
     }
 
     @Test
-    fun keyEntryRequiresVerifiedProFirmwareAndExplicitInput() {
-        for (identity in listOf("", "ff030009687280010001c9c3800003d090", "ff0300096872800100042c1d800006de9a")) {
+    fun keyEntryRequiresVerifiedDenonFirmwareAndExplicitInput() {
+        for (identity in listOf("", "ff030009687280010001c9c3800003d08f", "ff0300096872800100042c1d800006ddcf")) {
             val other = DenonSession()
             other.feed(identity.hexBytes() + rx(0))
             assertNull(other.change(enter()))
@@ -103,7 +103,8 @@ class DenonPerlSessionTest {
         start()
         assertEquals("profile_2", info("eq_profile"))
         assertEquals(Setting.Toggle("denon_eq", false), row("eq"))
-        assertTrue(s.takeOutbox().isEmpty())
+        // EQ edits can preempt an optional read that has not left the queue yet.
+        val optional = s.takeOutbox().single()
         val eq = s.bandEq!!
         assertEquals(listOf(400, 1000, 2200, 5000, 10000), eq.eqBandsHz)
         assertEquals(listOf(-1.5, 0.0, 0.0, 0.0, 2.5), eq.eqReport!!.gainsDb)
@@ -114,6 +115,7 @@ class DenonPerlSessionTest {
         assertNull(eq.eqCustomFrames(List(5) { 7 }))
         assertNull(s.eqMessages(listOf(byteArrayOf(0, 0, 0, 0, 0))))
         val first = s.eqMessages(eq.eqCustomFrames(List(5) { 1 })!!)!!
+        assertFalse(s.allowed(optional))
         assertTrue(s.change(enable)!!.isEmpty())
         receive(send(5, first), rx(5))
         receive(send(6), rx(6))
@@ -128,6 +130,7 @@ class DenonPerlSessionTest {
         assertSame(eq, s.bandEq)
         assertEquals(edited, eq.eqReport!!.gainsDb)
         assertEquals("ready", info("eq_status"))
+        assertTrue(s.allowed(s.takeOutbox().single()))
         assertTrue(s.eqMessages(eq.eqCustomFramesDb(edited, 0)!!)!!.isEmpty())
         assertTrue(s.takeOutbox().isEmpty())
     }
@@ -190,7 +193,7 @@ class DenonPerlSessionTest {
         receive(fetch, reply(14, original))
         assertEquals("neutral", info("eq_profile"))
         assertNull(s.eqMessages(old.eqCustomFramesDb(edited, 0)!!))
-        assertTrue(s.takeOutbox().isEmpty())
+        assertTrue(s.allowed(s.takeOutbox().single()))
     }
 
     @Test
@@ -219,6 +222,114 @@ class DenonPerlSessionTest {
         assertNull(s.bandEq)
         assertEquals("failed", info("eq_status"))
         assertTrue(s.takeOutbox().isEmpty())
+    }
+
+    /** Continue the fixed EQ transcript with a simulated, authenticated peer. Assert every inner request. */
+    private var tx = 5
+    private var rx = 11
+    private fun exchange(
+        expected: String, response: String, messages: List<String> = s.takeOutbox(), status: Byte = 0,
+    ) {
+        val id = messages.single()
+        val frame = s.bytes(id)
+        val plain = DenonPerlGcm.open(
+            key, nonce + byteArrayOf(0, 0, 0, tx.toByte()), byteArrayOf(),
+            frame.copyOfRange(24, frame.size), frame.copyOfRange(8, 24),
+        )!!
+        assertEquals(expected, plain.toHexString())
+        tx += 1 + plain.size / 16
+        val data = response.hexBytes()
+        val answer = reply(rx, data, status)
+        if (response.isEmpty() && status.toInt() == 0) answer[6] = 0xa0.toByte()
+        rx += 1 + (1 + data.size) / 16
+        receive(id, answer)
+    }
+
+    private fun deviceReads() {
+        exchange("0166", "01010200")
+        exchange("0087", "1234fd00")
+        exchange("0185", "010100")
+    }
+
+    @Test
+    fun standardPerlAndEarlierProHaveControlsWithoutProEq() {
+        for (identity in listOf("ff030009687280010001c9c3800003d090", "ff0300096872800100042c1d800006de9a")) {
+            val other = DenonSession { nonce }
+            other.feed(identity.hexBytes())
+            other.takeOutbox()
+            var messages = other.change(enter())!!
+            for (i in 0..3) {
+                val frame = other.bytes(messages.single())
+                assertArrayEquals(steps[i].str("tx").hexBytes(), frame)
+                other.feed(rx(i))
+                messages = other.takeOutbox()
+            }
+            assertNull(other.bandEq)
+            assertNull(other.change(enable))
+            val first = other.bytes(messages.single())
+            assertEquals("0166", DenonPerlGcm.open(
+                key, nonce + byteArrayOf(0, 0, 0, 4), byteArrayOf(), first.copyOfRange(24, first.size), first.copyOfRange(8, 24),
+            )!!.toHexString())
+        }
+        val perl = DenonPerlControls(false, 0)
+        val queries = buildList {
+            while (perl.nextRead != null) add(perl.nextRead!!.also { perl.receive(it, null) })
+        }
+        assertFalse(DenonPerlControls.Field.MULTIPOINT in queries)
+    }
+
+    @Test
+    fun freshChecksPreserveSiblingFieldsAndQueueUserChanges() {
+        val pause = SettingChange.Choice("denon_pause", "both")
+        val prompt = SettingChange.Choice("denon_prompt", "low")
+        val takeover = SettingChange.Toggle("denon_takeover", true)
+        start()
+        assertNull(s.change(pause))
+        deviceReads()
+        assertEquals("one", (row("pause") as Setting.Choice).value)
+        assertEquals("medium", (row("prompt") as Setting.Choice).value)
+        assertNull(s.change(pause.copy(option = "invalid")))
+        assertNull(s.change(SettingChange.Toggle("denon_multipoint", false)))
+        exchange("0166", "01010201", s.change(pause)!!)
+        assertTrue(s.change(prompt.copy(option = "high"))!!.isEmpty())
+        assertTrue(s.change(prompt)!!.isEmpty())
+        assertTrue(s.change(takeover)!!.isEmpty())
+        exchange("016702010201", "")
+        assertEquals("one", (row("pause") as Setting.Choice).value)
+        exchange("0166", "02010201")
+        assertEquals("both", (row("pause") as Setting.Choice).value)
+        exchange("0087", "1234fd00")
+        exchange("0176f6", "")
+        exchange("0087", "1234fdf6")
+        assertEquals("low", (row("prompt") as Setting.Choice).value)
+        exchange("0185", "010000")
+        exchange("0184010001", "")
+        exchange("0185", "010001")
+        assertEquals(Setting.Toggle("denon_takeover", true), row("takeover"))
+        exchange("0185", "010001", s.change(SettingChange.Choice("denon_multipoint", "off"))!!)
+        exchange("0184000001", "")
+        exchange("0185", "000001")
+        assertNull(row("takeover"))
+        assertNull(s.change(takeover))
+        assertEquals("ready", info("eq_status"))
+    }
+
+    @Test
+    fun optionalReadFailuresHideRowsButBadVerificationLocksAllWrites() {
+        start()
+        exchange("0166", "0101")
+        exchange("0087", "", status = 1)
+        exchange("0185", "010000")
+        assertNull(row("pause"))
+        assertNull(row("prompt"))
+        assertNull(s.change(SettingChange.Choice("denon_prompt", "high")))
+        val change = SettingChange.Toggle("denon_takeover", true)
+        exchange("0185", "010000", s.change(change)!!)
+        exchange("0184010001", "")
+        exchange("0185", "010000")
+        assertNull(s.change(change))
+        assertNull(s.bandEq)
+        assertEquals("failed", info("eq_status"))
     }
 
     @Test

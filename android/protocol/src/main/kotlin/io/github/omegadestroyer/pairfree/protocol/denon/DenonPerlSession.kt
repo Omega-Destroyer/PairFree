@@ -4,16 +4,18 @@ import io.github.omegadestroyer.pairfree.protocol.Setting
 import io.github.omegadestroyer.pairfree.protocol.SettingChange
 import io.github.omegadestroyer.pairfree.protocol.SettingGroup
 import io.github.omegadestroyer.pairfree.protocol.SettingTab
+import io.github.omegadestroyer.pairfree.protocol.denon.DenonPerlControls.Edit
+import io.github.omegadestroyer.pairfree.protocol.denon.DenonPerlControls.Field
 import io.github.omegadestroyer.pairfree.protocol.sennheiser.Gaia3Packet
 import kotlin.io.encoding.Base64
 import kotlin.uuid.Uuid
 
 /** Optional authenticated part of [DenonSession]. One request at a time: encrypted replies carry no inner command ID. */
-internal class DenonPerlSession(private val newNonce: () -> ByteArray) {
-    private enum class Step { CHALLENGE, VALIDATE, MODE, PROFILE, READ, SAVE }
+internal class DenonPerlSession(private val pro: Boolean, private val hasEq: Boolean, private val newNonce: () -> ByteArray) {
+    private enum class Step { CHALLENGE, VALIDATE, MODE, PROFILE, READ, SAVE, GET, CHECK, SET, VERIFY }
     private enum class Status { LOCKED, INVALID, CHECKING, REJECTED, LOADING, READY, SAVING, FAILED, TIMEOUT }
 
-    private class Request(val step: Step, val id: String) {
+    private class Request(val step: Step, val id: String, val field: Field?, val change: SettingChange?, val edit: Edit?) {
         var sent = false
         val command = when (step) {
             Step.CHALLENGE -> DenonCommands.CHALLENGE
@@ -24,7 +26,8 @@ internal class DenonPerlSession(private val newNonce: () -> ByteArray) {
             val reply = if (command == DenonCommands.ENCRYPTED) DenonCommands.ENCRYPTED_REPLY else command
             val ack = DenonWire.ACK or denonCommand(reply).get
             // Firmware 450215 sets bit 13 on the authenticated save acknowledgement.
-            return sent && (word == ack || (step == Step.SAVE && word == (ack or DenonWire.SAVE_ACK_FLAG)))
+            val write = step == Step.SAVE || step == Step.SET
+            return sent && (word == ack || (write && word == (ack or DenonWire.SAVE_ACK_FLAG)))
         }
     }
 
@@ -39,21 +42,24 @@ internal class DenonPerlSession(private val newNonce: () -> ByteArray) {
     private var outbox: String? = null
     private var refresh = false
     private var slot = -1
+    private var controls: DenonPerlControls? = null
     private var desired: DenonProEq.Curve? = null
     private var writing: DenonProEq.Curve? = null
     var eq: DenonProEq? = null
         private set
 
-    val group: SettingGroup
+    val groups: List<SettingGroup> get() = listOf(access) + controls?.groups.orEmpty()
+
+    private val access: SettingGroup
         get() = SettingGroup("denon_pro_eq", SettingTab.SOUND, buildList {
             add(Setting.Information("denon_eq_status", status.name.lowercase()))
             if (key.isEmpty()) {
                 add(Setting.Text("denon_key", "", 64, secret = true))
             } else {
-                desired?.let { curve ->
+                if (slot >= 0) {
                     add(Setting.Information("denon_eq_profile", if (slot == DenonWire.PRO_EQ_GENERIC) "neutral" else "profile_${slot + 1}"))
-                    add(Setting.Toggle("denon_eq", curve.enabled))
                 }
+                desired?.let { add(Setting.Toggle("denon_eq", it.enabled)) }
                 add(Setting.Action("denon_key_remove"))
             }
         }, eqSetup = true)
@@ -75,6 +81,10 @@ internal class DenonPerlSession(private val newNonce: () -> ByteArray) {
             emptyList()
         }
         change is SettingChange.Toggle && change.key == "denon_eq" -> desired?.let { edit(it.copy(enabled = change.on)) }
+        controls?.enqueue(change) == true -> {
+            if (request == null) advance()
+            takeOutbox()
+        }
         else -> null
     }
 
@@ -87,21 +97,40 @@ internal class DenonPerlSession(private val newNonce: () -> ByteArray) {
         desired = curve
         // Coalesce drags and switch changes even while an earlier save is being checked.
         val pending = request
-        if (pending == null && curve != eq?.confirmed) {
+        if ((pending == null || (pending.step == Step.GET && !pending.sent)) && curve != eq?.confirmed) {
             status = Status.SAVING
             schedule(Step.MODE)
         } else if (pending?.step == Step.SAVE && !pending.sent && curve == eq?.confirmed) {
             request = null
             outbox = null
-            status = Status.READY
+            advance()
         }
         return takeOutbox()
     }
 
-    private fun schedule(step: Step) {
-        val id = "pro_eq:${++sequence}"
-        request = Request(step, id)
+    private fun schedule(step: Step, field: Field? = null, change: SettingChange? = null, edit: Edit? = null) {
+        val id = "perl:${++sequence}"
+        request = Request(step, id, field, change, edit)
         outbox = id
+    }
+
+    /** Edits take precedence over background reads. Never interleave the check, set and verification of one value. */
+    private fun advance() {
+        val settings = checkNotNull(controls)
+        if (desired != eq?.confirmed) {
+            status = Status.SAVING
+            schedule(Step.MODE)
+            return
+        }
+        while (settings.nextChange != null) {
+            val change = settings.pop()
+            val edit = settings.edit(change) ?: continue
+            status = Status.SAVING
+            schedule(Step.CHECK, edit.field, change)
+            return
+        }
+        status = Status.READY
+        settings.nextRead?.let { schedule(Step.GET, it) }
     }
 
     fun takeOutbox(): List<String> = listOfNotNull(outbox).also { outbox = null }
@@ -125,6 +154,14 @@ internal class DenonPerlSession(private val newNonce: () -> ByteArray) {
                 val curve = checkNotNull(desired)
                 writing = curve
                 seal(checkNotNull(proEq.set), byteArrayOf(slot.toByte()) + checkNotNull(eq).psKey(curve))
+            }
+            Step.GET, Step.CHECK, Step.VERIFY -> {
+                val field = checkNotNull(active.field)
+                seal(denonCommand(field.id).get, checkNotNull(controls).readParams(field))
+            }
+            Step.SET -> {
+                val edit = checkNotNull(active.edit)
+                seal(checkNotNull(denonCommand(edit.field.id).set), edit.payload)
             }
         }
         return Gaia3Packet(DenonWire.NURA, denonCommand(active.command).get, payload)
@@ -158,26 +195,28 @@ internal class DenonPerlSession(private val newNonce: () -> ByteArray) {
                 }
                 valid
             }
-            else -> encryptedReply(active.step, payload)
+            else -> encryptedReply(active, payload)
         }
         if (!ok) clear(if (status == Status.CHECKING) Status.REJECTED else Status.FAILED)
         return active.id
     }
 
-    private fun encryptedReply(step: Step, payload: ByteArray): Boolean {
+    private fun encryptedReply(active: Request, payload: ByteArray): Boolean {
         if (payload.size !in 18..(18 + DenonProEq.SIZE)) return false
         val plain = DenonPerlGcm.open(
             key, j0(decCtr, true), byteArrayOf(), payload.copyOfRange(17, payload.size), payload.copyOfRange(1, 17),
         ) ?: return false
         decCtr += 1 + plain.size / 16
-        if (plain[0].toInt() != 0 || decCtr >= COUNTER_LIMIT || encCtr >= COUNTER_LIMIT) return false
+        if (decCtr >= COUNTER_LIMIT || encCtr >= COUNTER_LIMIT) return false
+        val success = plain[0].toInt() == 0
+        if (!success && active.step != Step.GET) return false
         if (refresh) {
             refresh = false
             schedule(Step.MODE)
             return true
         }
         val data = plain.copyOfRange(1, plain.size)
-        when (step) {
+        when (active.step) {
             Step.MODE -> when (data.singleOrNull()?.toInt()) {
                 0 -> schedule(Step.PROFILE)
                 1 -> select(DenonWire.PRO_EQ_GENERIC)
@@ -201,11 +240,32 @@ internal class DenonPerlSession(private val newNonce: () -> ByteArray) {
                     previous.confirmed = written
                     writing = null
                 }
-                if (desired == eq?.confirmed) status = Status.READY else schedule(Step.MODE)
+                advance()
             }
             Step.SAVE -> {
                 if (data.isNotEmpty()) return false
                 schedule(Step.READ)
+            }
+            Step.GET -> {
+                checkNotNull(controls).receive(checkNotNull(active.field), data.takeIf { success })
+                advance()
+            }
+            Step.CHECK -> {
+                val settings = checkNotNull(controls)
+                val field = checkNotNull(active.field)
+                if (!settings.receive(field, data)) return false
+                val edit = settings.edit(checkNotNull(active.change))
+                if (edit == null || edit.expected.contentEquals(data)) advance()
+                else schedule(Step.SET, field, edit = edit)
+            }
+            Step.SET -> {
+                if (data.isNotEmpty()) return false
+                schedule(Step.VERIFY, active.field, edit = active.edit)
+            }
+            Step.VERIFY -> {
+                val edit = checkNotNull(active.edit)
+                if (!data.contentEquals(edit.expected) || !checkNotNull(controls).receive(edit.field, data)) return false
+                advance()
             }
             else -> return false
         }
@@ -217,11 +277,12 @@ internal class DenonPerlSession(private val newNonce: () -> ByteArray) {
         if (slot != profile) {
             forgetCurve()
             slot = profile
+            controls = DenonPerlControls(pro, slot)
         }
         when {
-            eq == null -> schedule(Step.READ)
+            hasEq && eq == null -> schedule(Step.READ)
             desired != eq?.confirmed -> schedule(Step.SAVE)
-            else -> status = Status.READY
+            else -> advance()
         }
     }
 
@@ -235,6 +296,7 @@ internal class DenonPerlSession(private val newNonce: () -> ByteArray) {
     private fun forgetCurve() {
         status = Status.LOADING
         slot = -1
+        controls = null
         eq = null
         writing = null
         desired = null

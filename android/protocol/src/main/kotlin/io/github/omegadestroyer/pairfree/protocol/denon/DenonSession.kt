@@ -18,7 +18,7 @@ import io.github.omegadestroyer.pairfree.protocol.u16
 /**
  * PerL and PerL Pro. The same SPP stream carries two distinct conventions: Nura's information
  * replies have the high bit and a status, Qualcomm's feature replies have a type and no status.
- * PerL Pro adds an optional keyed session on this same stream. See docs/denon/PROTOCOL.md.
+ * Both add an optional keyed session on this same stream. See docs/denon/PROTOCOL.md.
  */
 public class DenonSession internal constructor(private val newNonce: () -> ByteArray) : SessionTalk<String>() {
     public constructor() : this({ DenonPerlSession.freshNonce() })
@@ -38,7 +38,7 @@ public class DenonSession internal constructor(private val newNonce: () -> ByteA
         private set
 
     override val state: EarbudState get() = current
-    override val groups: List<SettingGroup> get() = connection + listOfNotNull(perl?.group)
+    override val groups: List<SettingGroup> get() = connection + perl?.groups.orEmpty()
     public val bandEq: BandEq? get() = perl?.eq
     override val eq: Any? get() = bandEq?.let { it to it.eqReport }
     public fun eqMessages(frames: List<ByteArray>): List<String>? = perl?.eqMessages(frames)
@@ -135,7 +135,8 @@ public class DenonSession internal constructor(private val newNonce: () -> ByteA
         if (basic) {
             if (product == null) {
                 product = model
-                if (model.chip == "NuraPro" && firmware >= DenonWire.PRO_EQ_SINCE) perl = DenonPerlSession(newNonce)
+                val pro = model.chip == "NuraPro"
+                perl = DenonPerlSession(pro, pro && firmware >= DenonWire.PRO_EQ_SINCE, newNonce)
                 // The shared artwork lookup uses firmware.code when the Bluetooth name includes a pairing number.
                 val version = Value.Text("${model.name}_$firmware")
                 current = current.copy(modelName = model.name, values = mapOf(Command.FIRMWARE_VERSION to version))

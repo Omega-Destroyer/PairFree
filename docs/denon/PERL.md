@@ -1,7 +1,8 @@
-# PerL Pro equaliser over SPP
+# PerL and PerL Pro settings over SPP
 
-The [public GAIA reads](PROTOCOL.md) identify the earbuds first. Only `NuraPro` with Denon firmware ≥450203
-gets the Sound tab key prompt. `saveProEq` in Denon Headphones 2.3.4 also accepts some earlier **Nura**
+The [public GAIA reads](PROTOCOL.md) identify the earbuds first. Only Denon firmware (PerL ≥250000,
+PerL Pro ≥450000) gets the Sound tab key prompt. The EQ editor requires Pro firmware ≥450203.
+`saveProEq` in Denon Headphones 2.3.4 also accepts some earlier **Nura**
 firmware outside the Denon range. PerL and the two Airoha products do not use this editor.
 
 ## Authentication
@@ -28,10 +29,25 @@ Each direction starts at 1. The proofs authenticate empty plaintext with the cha
 After the proofs, start each direction at 2, use empty additional data, and advance by `1 + floor(length / 16)`
 for that direction's plaintext length. Seal only when the conversation sends the request. No automatic retries.
 
-## Active profile and curve
+## Authenticated settings
 
 Request plaintext starts with a big-endian u16 opcode. Reply plaintext starts with another status byte,
 then the result, without an echoed opcode. Only one authenticated request may be in flight.
+
+An optional read with an authenticated error or unknown layout leaves the affected row hidden. Before a
+change, read the setting again and preserve unrelated fields. A successful set has an empty result; verify
+the complete expected state with another read. A failed verification clears the session and pending edits.
+
+| Get → set | GET result | SET body | App evidence (`libapp.so`, hex offsets) |
+|---|---|---|---|
+| `0166` → `0167` | Pause, resume, sleep, transparency policy | Four bytes. Only change pause: 0 never, 1 either out, 2 both out. | `6F5A98`, `9A7CB4`, `6F5920`, enum records `33419A` |
+| `0087` → `0176` | Balance (two bytes), attenuation, signed voice gain | Voice gain only: −10, 0, +10 dB | `6F8A1C`, `9A781C`, `6F8770`, `B44180`, `6F8670` |
+| `0185` → `0184` | Three booleans, PerL Pro only | Multi-point, unchanged middle byte, Music Takeover. The latter requires Multi-point. | `6F245C`, `6F255C`, `9A81DC`, `AEC1E4`, `AEC7A8`, `6F22FC` |
+
+These GETs have empty bodies. Turning off Multi-point can disconnect the control link before verification.
+PairFree asks for confirmation and reads fresh values on the next unlock.
+
+## Active profile and curve
 
 | Opcode | Parameters | Successful result |
 |---|---|---|

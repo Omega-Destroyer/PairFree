@@ -65,6 +65,8 @@ fun main(args: Array<String>) {
         }
         scope.launch { connection.status.collect { if (it is LinkStatus.Connected) equalizer.channelOpened(it.device.address) } }
         scope.launch { equalizer.state.collect { invalidate() } }
+        // Unlock status and confirmed setting changes can arrive without a state or EQ change.
+        scope.launch { connection.settings.collect { invalidate() } }
         // BlueZ tells us when a pairing appears, changes or goes away; no ten-second poll. The callback only wakes this reader:
         // it runs in GLib's main loop and must not make a synchronous D-Bus call there.
         val deviceChanges = Channel<Unit>(Channel.CONFLATED)

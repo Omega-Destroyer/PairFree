@@ -75,6 +75,8 @@ fun main(args: Array<String>) {
         }
         scope.launch { connection.status.collect { if (it is LinkStatus.Connected) equalizer.channelOpened(it.device.address) } }
         scope.launch { equalizer.state.collect { invalidate() } }
+        // Unlock status and confirmed setting changes can arrive without a state or EQ change.
+        scope.launch { connection.settings.collect { invalidate() } }
         // Refresh Bluetooth pairings and connected USB headsets while PairFree runs.
         CoroutineScope(Dispatchers.IO + SupervisorJob()).launch {
             while (true) {

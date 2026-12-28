@@ -37,7 +37,8 @@ def problems():
         if status != 200:
             out.append(f"{url}: HTTP {status}")
             continue
-        if f"<title>{title}" not in html.replace("&amp;", "&"):
+        rendered = html.replace("&amp;", "&").replace("’", "'")
+        if f"<title>{title}" not in rendered:
             out.append(f"{url}: its <title> is not '{title}' (not rebuilt yet?)")
         if 'name="description"' not in html:
             out.append(f"{url}: no meta description")

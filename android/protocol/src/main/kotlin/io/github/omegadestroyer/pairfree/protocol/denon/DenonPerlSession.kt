@@ -12,10 +12,14 @@ import kotlin.uuid.Uuid
 
 /** Optional authenticated part of [DenonSession]. One request at a time: encrypted replies carry no inner command ID. */
 internal class DenonPerlSession(private val pro: Boolean, private val hasEq: Boolean, private val newNonce: () -> ByteArray) {
-    private enum class Step { CHALLENGE, VALIDATE, MODE, PROFILE, READ, SAVE, GET, CHECK, SET, VERIFY, PAIR }
+    private enum class Step {
+        CHALLENGE, VALIDATE, MODE, PROFILE, READ, SAVE, GET, CHECK, SET, VERIFY, PAIR, PROFILE_PRE, PROFILE_SET, MODE_SET, MODE_CHECK,
+    }
     private enum class Status { LOCKED, INVALID, CHECKING, REJECTED, LOADING, READY, SAVING, FAILED, TIMEOUT }
 
-    private class Request(val step: Step, val id: String, val field: Field?, val change: SettingChange?, val edit: Edit?) {
+    private class Request(
+        val step: Step, val id: String, val field: Field?, val change: SettingChange?, val edit: Edit?, val value: Int = -1,
+    ) {
         var sent = false
         val command = when (step) {
             Step.CHALLENGE -> DenonCommands.CHALLENGE
@@ -26,7 +30,8 @@ internal class DenonPerlSession(private val pro: Boolean, private val hasEq: Boo
             val reply = if (command == DenonCommands.ENCRYPTED) DenonCommands.ENCRYPTED_REPLY else command
             val ack = DenonWire.ACK or denonCommand(reply).get
             // Firmware 450215 sets bit 13 on the authenticated save acknowledgement.
-            val write = step == Step.SAVE || step == Step.SET || step == Step.PAIR
+            val write = step == Step.SAVE || step == Step.SET || step == Step.PAIR ||
+                step == Step.PROFILE_SET || step == Step.MODE_SET
             return sent && (word == ack || (write && word == (ack or DenonWire.SAVE_ACK_FLAG)))
         }
     }
@@ -44,6 +49,9 @@ internal class DenonPerlSession(private val pro: Boolean, private val hasEq: Boo
     private var slot = -1
     private var controls: DenonPerlControls? = null
     private var pairRequested = false
+    private var profileRequested = -1
+    private var modeRequested = -1
+    private var modeByte = -1
     private var desired: DenonProEq.Curve? = null
     private var writing: DenonProEq.Curve? = null
     var eq: DenonProEq? = null
@@ -59,7 +67,11 @@ internal class DenonPerlSession(private val pro: Boolean, private val hasEq: Boo
             } else {
                 if (slot >= 0) {
                     add(Setting.Information("denon_eq_profile", if (slot == DenonWire.PRO_EQ_GENERIC) "neutral" else "profile_${slot + 1}"))
+                    if (slot in 0 until DenonWire.PRO_EQ_GENERIC) {
+                        add(Setting.Choice("denon_profile", "profile_${slot + 1}", listOf("profile_1", "profile_2", "profile_3")))
+                    }
                 }
+                if (modeByte >= 0) add(Setting.Toggle("denon_personalised", modeByte == 0))
                 desired?.let { add(Setting.Toggle("denon_eq", it.enabled)) }
                 add(Setting.Action("denon_key_remove"))
             }
@@ -84,6 +96,16 @@ internal class DenonPerlSession(private val pro: Boolean, private val hasEq: Boo
         change is SettingChange.Toggle && change.key == "denon_eq" -> desired?.let { edit(it.copy(enabled = change.on)) }
         change == SettingChange.Press("denon_pair") && status == Status.READY && !pairRequested -> {
             pairRequested = true
+            startEdits()
+        }
+        change is SettingChange.Choice && change.key == "denon_profile" && status == Status.READY && profileRequested < 0 -> {
+            val slot = change.option.removePrefix("profile_").toIntOrNull()?.minus(1) ?: return null
+            if (slot !in 0 until DenonWire.PRO_EQ_GENERIC) return null
+            profileRequested = slot
+            startEdits()
+        }
+        change is SettingChange.Toggle && change.key == "denon_personalised" && status == Status.READY && modeRequested < 0 -> {
+            modeRequested = if (change.on) 0 else 1
             startEdits()
         }
         controls?.enqueue(change) == true -> startEdits()
@@ -117,9 +139,9 @@ internal class DenonPerlSession(private val pro: Boolean, private val hasEq: Boo
         return takeOutbox()
     }
 
-    private fun schedule(step: Step, field: Field? = null, change: SettingChange? = null, edit: Edit? = null) {
+    private fun schedule(step: Step, field: Field? = null, change: SettingChange? = null, edit: Edit? = null, value: Int = -1) {
         val id = "perl:${++sequence}"
-        request = Request(step, id, field, change, edit)
+        request = Request(step, id, field, change, edit, value)
         outbox = id
     }
 
@@ -146,6 +168,18 @@ internal class DenonPerlSession(private val pro: Boolean, private val hasEq: Boo
         if (pairRequested) {
             status = Status.SAVING
             schedule(Step.PAIR)
+            return
+        }
+        if (profileRequested >= 0) {
+            status = Status.SAVING
+            schedule(Step.PROFILE_PRE, value = profileRequested)
+            profileRequested = -1
+            return
+        }
+        if (modeRequested >= 0) {
+            status = Status.SAVING
+            schedule(Step.MODE_SET, value = modeRequested)
+            modeRequested = -1
             return
         }
         status = Status.READY
@@ -182,6 +216,10 @@ internal class DenonPerlSession(private val pro: Boolean, private val hasEq: Boo
                 val seconds = DenonWire.DISCOVERABLE_SECONDS
                 seal(denonCommand(DenonCommands.DISCOVERABLE).get, byteArrayOf((seconds shr 8).toByte(), seconds.toByte()))
             }
+            Step.PROFILE_PRE -> seal(denonCommand(DenonCommands.CURRENT_PROFILE).get)
+            Step.PROFILE_SET -> seal(denonCommand(DenonCommands.PROFILE_WRITE).get, byteArrayOf(active.value.toByte()))
+            Step.MODE_SET -> seal(denonCommand(DenonCommands.MODE_WRITE).get, byteArrayOf(active.value.toByte()))
+            Step.MODE_CHECK -> seal(denonCommand(DenonCommands.PERSONALISED).get)
             Step.READ -> seal(proEq.get, byteArrayOf(slot.toByte()))
             Step.SAVE -> {
                 val curve = checkNotNull(desired)
@@ -250,14 +288,19 @@ internal class DenonPerlSession(private val pro: Boolean, private val hasEq: Boo
         }
         val data = plain.copyOfRange(1, plain.size)
         when (active.step) {
-            Step.MODE -> when (data.singleOrNull()?.toInt()) {
-                0 -> schedule(Step.PROFILE)
-                1 -> select(DenonWire.PRO_EQ_GENERIC)
-                else -> return false
+            Step.MODE -> {
+                val mode = data.singleOrNull()?.toInt() ?: return false
+                modeByte = mode
+                when (mode) {
+                    0 -> schedule(Step.PROFILE)
+                    1 -> select(DenonWire.PRO_EQ_GENERIC)
+                    else -> return false
+                }
             }
             Step.PROFILE -> {
                 val profile = data.singleOrNull()?.toInt() ?: return false
                 if (profile !in 0 until DenonWire.PRO_EQ_GENERIC) return false
+                if (active.value >= 0 && profile != active.value) return false
                 select(profile)
             }
             Step.READ -> {
@@ -282,6 +325,25 @@ internal class DenonPerlSession(private val pro: Boolean, private val hasEq: Boo
             Step.PAIR -> {
                 if (data.isNotEmpty()) return false
                 pairRequested = false
+                advance()
+            }
+            Step.PROFILE_PRE -> {
+                val fresh = data.singleOrNull()?.toInt() ?: return false
+                if (fresh == active.value) schedule(Step.PROFILE, value = active.value)
+                else schedule(Step.PROFILE_SET, value = active.value)
+            }
+            Step.PROFILE_SET -> {
+                if (data.isNotEmpty()) return false
+                schedule(Step.PROFILE, value = active.value)
+            }
+            Step.MODE_SET -> {
+                if (data.isNotEmpty()) return false
+                schedule(Step.MODE_CHECK, value = active.value)
+            }
+            Step.MODE_CHECK -> {
+                val mode = data.singleOrNull()?.toInt() ?: return false
+                if (mode != active.value) return false
+                modeByte = mode
                 advance()
             }
             Step.GET -> {
@@ -342,6 +404,8 @@ internal class DenonPerlSession(private val pro: Boolean, private val hasEq: Boo
         slot = -1
         controls = null
         pairRequested = false
+        profileRequested = -1
+        modeRequested = -1
         eq = null
         writing = null
         desired = null

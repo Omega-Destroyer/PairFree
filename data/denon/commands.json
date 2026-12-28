@@ -112,6 +112,8 @@
     {"id":"spatial", "command":378, "set":379, "source":"vendor_app", "evidence":"2.3.4 Get/SetSpatialStateCommand, PerL Pro"},
     {"id":"buttons", "command":371, "set":372, "source":"vendor_app", "evidence":"2.3.4 Get/SetButtonConfigurationCommand, eight actions on NuraPro and NuraTrue >=200219"},
     {"id":"discoverable", "command":190, "source":"vendor_app", "evidence":"2.3.4 EnterDiscoverableCommand (B43080), user-confirmed action only"},
+    {"id":"profile_write", "command":27, "source":"vendor_app", "evidence":"2.3.4 SetCurrentProfileIDCommand constructor 700668, authenticated"},
+    {"id":"mode_write", "command":12, "source":"vendor_app", "evidence":"2.3.4 SetPersonalisedModeCommand constructor 700ca8, authenticated"},
     {"id":"pro_eq", "command":385, "set":386, "source":"vendor_app", "evidence":"2.3.4 GetProEqCommand and SetProEqCommand, authenticated, PerL Pro >=450203"},
     {"id":"headset_indication", "command":14, "source":"vendor_app", "evidence":"2.3.4 IndicationFromHeadset.parse (receive only)"},
     {"id":"features", "feature":"basic", "command":1, "source":"vendor_app", "evidence":"2.3.4 command.raw, GAIA Basic; PerL Pro 450215 reply 0101"},

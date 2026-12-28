@@ -1,8 +1,9 @@
 # Denon devices
 
 **PerL and PerL Pro** show firmware, battery levels for each earbud and the case when available, the primary earbud
-and the connection between the earbuds. These readings work without a key. Use Denon Headphones for noise control,
-hearing profile creation, Immersion and touch assignments. Close it before connecting with PairFree.
+and the connection between the earbuds. These readings work without a key. PairFree can change Immersion, the touch
+assignments, the active listening profile and Personalised mode once unlocked. Use Denon Headphones for noise control
+and hearing profile creation. Close it before connecting with PairFree.
 
 ## PerL Pro equaliser
 

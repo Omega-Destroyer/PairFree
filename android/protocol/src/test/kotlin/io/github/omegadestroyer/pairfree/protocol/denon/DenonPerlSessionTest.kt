@@ -258,6 +258,33 @@ class DenonPerlSessionTest {
     }
 
     @Test
+    fun profileSwitchReadsFreshSlotBeforeWritingAndVerifiesReadBack() {
+        start()
+        deviceReads()
+        val choice = SettingChange.Choice("denon_profile", "profile_3")
+        assertNull(s.change(SettingChange.Choice("denon_profile", "profile_9")))
+        assertEquals("profile_2", (row("profile") as Setting.Choice).value)
+        val ids = s.change(choice)!!
+        assertNull(s.change(choice))
+        exchange("0041", "01", ids)
+        exchange("001b02", "")
+        exchange("0041", "02")
+        assertEquals("profile_3", info("eq_profile"))
+        assertEquals("profile_3", (row("profile") as Setting.Choice).value)
+    }
+
+    @Test
+    fun personalisedToggleWritesModeAndVerifiesReadBack() {
+        start()
+        deviceReads()
+        val toggle = row("personalised") as Setting.Toggle
+        val ids = s.change(SettingChange.Toggle(toggle.key, !toggle.on))!!
+        exchange("000c0%d".format(if (toggle.on) 1 else 0), "", ids)
+        exchange("0042", if (toggle.on) "01" else "00")
+        assertEquals(!toggle.on, (row("personalised") as Setting.Toggle).on)
+    }
+
+    @Test
     fun pairingRequiresExplicitActionAndDoesNotRepeat() {
         val press = SettingChange.Press("denon_pair")
         assertNull(s.change(press))

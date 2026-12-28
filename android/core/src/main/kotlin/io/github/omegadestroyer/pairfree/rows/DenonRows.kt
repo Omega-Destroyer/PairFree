@@ -23,7 +23,9 @@ object DenonRows {
             "denon_pair" to "setting_denon_pair",
             "denon_pause" to "setting_denon_pause",
             "denon_peer" to "setting_denon_peer",
+            "denon_personalised" to "setting_denon_personalised",
             "denon_primary" to "setting_denon_primary",
+            "denon_profile" to "setting_denon_profile",
             "denon_prompt" to "setting_denon_prompt",
             "denon_rename" to "setting_denon_rename",
             "denon_right_double" to "gesture_double",
@@ -130,6 +132,7 @@ object DenonRows {
             "denon_pause" to "denon_pause_choices",
             "denon_peer" to "denon_link",
             "denon_primary" to "denon_sides",
+            "denon_profile" to "denon_profiles",
             "denon_prompt" to "denon_prompt_levels",
         ),
         optionPrefixes = mapOf(

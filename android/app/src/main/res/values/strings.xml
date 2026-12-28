@@ -3420,10 +3420,12 @@
     <string name="setting_denon_pause_one">When either earbud is removed</string>
     <string name="setting_denon_peer">Other earbud</string>
     <string name="setting_denon_perl_note">Open Sound to unlock earbud settings with your device key.</string>
+    <string name="setting_denon_personalised">Personalised mode</string>
     <string name="setting_denon_playback">Playback</string>
     <string name="setting_denon_primary">Primary earbud</string>
     <string name="setting_denon_pro_eq">PerL settings</string>
     <string name="setting_denon_pro_eq_note">Use the device key provisioned for this pair outside PairFree. PairFree works offline and forgets the key when you disconnect. Never include it in a report.</string>
+    <string name="setting_denon_profile">Listening profile</string>
     <string name="setting_denon_profile_1">Profile 1</string>
     <string name="setting_denon_profile_2">Profile 2</string>
     <string name="setting_denon_profile_3">Profile 3</string>

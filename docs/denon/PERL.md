@@ -54,6 +54,13 @@ PairFree checks the authenticated acknowledgement and never repeats the request 
 Personalised controls use slot `p` (0–2). Read the mode and active slot again before editing.
 Headset indications trigger authenticated reads; their payloads never authorise writes.
 
+Switching the listening profile re-reads the active slot first (`0041`), then writes it (`001B`, one slot byte) and
+verifies with another `0041`. The official wrapper `700344` gates on a non-zero device type, firmware and profile and
+only sends the temporary ANC restore `00BA` when its cached per-profile ANC state exists; PairFree has no cached ANC
+state, so it sends `001B` alone, which is the wrapper's null-cache branch. `SetCurrentProfileIDCommand` is `700668`.
+Turning Personalised mode off sends `000C` with one byte (0 personalised, 1 neutral, `SetPersonalisedModeCommand`
+`700ca8`, wrapper `700c48`, supported while a hearing profile exists, `700d94`) and verifies with `0042`.
+
 | Get → set | GET body → result | SET body | App evidence (`libapp.so`) |
 |---|---|---|---|
 | `011E` → `011D` | `p` → level (0–6), enabled (0/1) | `p`, level, 1; `p`, `FF`, enabled to toggle without changing level | `6FD7B8`, `9A7FBC`, `6FD308`, `6FD294`, `6FDDF0`, `CEA414` |

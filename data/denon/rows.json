@@ -55,6 +55,8 @@
     "setting_denon_less_immersion": "Decrease Immersion",
     "setting_denon_transparency_pause": "Toggle transparency and pause",
     "setting_denon_eq": "Equaliser",
+    "setting_denon_profile": "Listening profile",
+    "setting_denon_personalised": "Personalised mode",
     "setting_denon_multipoint": "Multi-point",
     "setting_denon_takeover": "Music Takeover",
     "setting_denon_takeover_note": "Start playing on a second device to switch audio without pausing the first one.",
@@ -84,6 +86,8 @@
     "denon_prompt": "setting_denon_prompt",
     "denon_touch": "setting_denon_touch",
     "denon_eq": "setting_denon_eq",
+    "denon_profile": "setting_denon_profile",
+    "denon_personalised": "setting_denon_personalised",
     "denon_immersion": "setting_denon_immersion",
     "denon_immersion_level": "setting_denon_immersion_level",
     "denon_spatial": "setting_spatial_audio",
@@ -150,7 +154,7 @@
     }
   },
   "option_keys": {
-    "denon_eq_status":"denon_access", "denon_eq_profile":"denon_profiles",
+    "denon_eq_status":"denon_access", "denon_eq_profile":"denon_profiles", "denon_profile":"denon_profiles",
     "denon_pause":"denon_pause_choices", "denon_prompt":"denon_prompt_levels",
     "denon_primary":"denon_sides", "denon_peer":"denon_link",
     "denon_multipoint":"denon_switch", "denon_le_audio":"denon_switch"

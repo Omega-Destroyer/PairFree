@@ -11,6 +11,8 @@ follow PairFree. The APK's Flutter bridge passes values between Dart and the And
 | Device | Primary earbud, Other earbud, Signal between earbuds | `6872:0162`, event `000E` identifier `0A` | Left or right, connected or disconnected, RSSI in dBm when available |
 | Home | Battery | `001D:1A00`, `1A01` | Left, right and case percentages as available |
 | Sound | PerL Pro equaliser | `6872:0002`, `0003`, `0006` | PerL Pro ≥450203. User-supplied device key; active slot from `0042` and `0041`. [Read `0181`, save `0182`](PERL.md). |
+| Sound | Listening profile | `0041` → `001B` | Slot 0–2, fresh `0041` before the write and after it. |
+| Sound | Personalised mode | `0042` → `000C` | 0 personalised, 1 neutral, verified by `0042`. Hearing profile required. |
 | Sound | Equaliser, band gains | Active slot PS key | Bypass word 0: 0 on, 1 off. Five gains from −6 to +6 dB in 0.1 dB steps. |
 
 For both products, the `nuratrue` and `nurapro` resources describe a fit test, personal hearing profiles,
@@ -20,7 +22,8 @@ These screens depend on Dart and the authenticated device path. `IndicationFromH
 changes for generic mode, cable, audio prompt, profile, Immersion, button press, ANC parameters and level,
 touch dial, Immersion level, peer, spatial audio, focus, remote devices and codec (IDs 0 through 14 in order).
 PairFree refreshes peer information on a peer event and reloads an unlocked Pro EQ on a mode or profile event.
-It does not change the user's hearing profile or listening mode.
+It can switch the active listening profile and Personalised mode itself; it does not create, delete or rename
+hearing profiles.
 
 The shared English resources also name High-gain mode, Gaming Mode (reduced latency), Low Power, Voice prompt
 volume and Enable EU volume limiter. `button_*` includes track and call controls, volume, mute, voice assistant,

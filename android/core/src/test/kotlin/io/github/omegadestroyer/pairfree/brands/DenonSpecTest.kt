@@ -54,6 +54,17 @@ class DenonSpecTest {
         assertTrue(Rows.words.confirmsAction("denon_pair", false))
     }
 
+    @Test
+    fun changingOutputGainAlwaysRequiresTheHearingWarning() {
+        val key = "denon_output"
+        assertTrue(Rows.words.confirmsChoice(key))
+        for (option in listOf("limited", "normal", "high")) {
+            assertEquals("setting_denon_output_$option", Rows.words.option(key, option)?.single()?.name)
+            assertEquals("setting_denon_output_confirm", Rows.words.choiceConfirmBody(key, option)?.name)
+        }
+        assertEquals("setting_denon_apply", Rows.words.choiceConfirmLabel(key)?.name)
+    }
+
     private class TestEnv(val le: Boolean, val serialFails: Boolean) : OpenEnv, Transport {
         val steps = mutableListOf<String>()
         val frames = mutableListOf<String>()

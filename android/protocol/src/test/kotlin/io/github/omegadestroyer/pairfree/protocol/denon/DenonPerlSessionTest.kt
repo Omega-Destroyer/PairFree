@@ -493,6 +493,22 @@ class DenonPerlSessionTest {
     }
 
     @Test
+    fun failedSecondNoiseWriteDropsTheNextEditWithoutRetrying() {
+        start()
+        profileReads()
+        checkProfile(s.set(Command.ANC_MODE, 2)!!)
+        noiseReads("00", "06")
+        exchange("011a0101", "")
+        noiseReads("01", "06", verify = true)
+        assertTrue(s.set(Command.ANC_MODE, 0)!!.isEmpty())
+        exchange("01010100", "", status = 1)
+        assertEquals("failed", info("eq_status"))
+        assertFalse(s.state.supports(Command.ANC_MODE))
+        assertTrue(s.takeOutbox().isEmpty())
+        assertNull(s.set(Command.ANC_MODE, 1))
+    }
+
+    @Test
     fun noiseChangesAreDroppedOnProfileEventsEvenBetweenWrites() {
         start()
         profileReads()

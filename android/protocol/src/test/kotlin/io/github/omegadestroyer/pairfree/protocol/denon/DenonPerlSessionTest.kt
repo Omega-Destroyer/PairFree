@@ -282,6 +282,32 @@ class DenonPerlSessionTest {
     }
 
     @Test
+    fun buttonMappingsPreserveOtherGesturesAndRespectTheModelAndHoldRestrictions() {
+        start()
+        deviceReads()
+        exchange("011e01", "0300")
+        exchange("017a01", "00")
+        val original = "0812130b0d0c0000"
+        exchange("017301", original)
+        val left = row("left_tap_hold") as Setting.Choice
+        assertEquals("down", left.value)
+        assertFalse("spatial" in left.options)
+        assertNull(s.change(SettingChange.Choice(left.key, "spatial")))
+        assertNull(s.change(SettingChange.Choice("denon_right_triple", "gaming")))
+        val spatial = SettingChange.Choice("denon_right_triple", "spatial")
+        assertNull(DenonPerlButtons(false).edit(original.hexBytes(), spatial))
+        checkProfile(s.change(spatial)!!)
+        // A separate tap changed since the first read. Keep it in the full-map write.
+        exchange("017301", "0212130b0d0c0000")
+        exchange("0174010212130b0d0c0018", "")
+        exchange("017301", "0212130b0d0c0018")
+        assertEquals("spatial", (row("right_triple") as Setting.Choice).value)
+        assertEquals("play_pause", (row("left_tap") as Setting.Choice).value)
+        assertFalse(DenonPerlButtons(true).valid("0812130b0d0c00ff".hexBytes()))
+        assertFalse(DenonPerlButtons(true).valid("0812130b0d0c".hexBytes()))
+    }
+
+    @Test
     fun profileChangesDiscardUnsentImmersionWrites() {
         start()
         deviceReads()

@@ -54,9 +54,17 @@ Headset indications trigger authenticated reads; their payloads never authorise 
 |---|---|---|---|
 | `011E` → `011D` | `p` → level (0–6), enabled (0/1) | `p`, level, 1; `p`, `FF`, enabled to toggle without changing level | `6FD7B8`, `9A7FBC`, `6FD308`, `6FD294`, `6FDDF0`, `CEA414` |
 | `017A` → `017B` | `p` → enabled (0/1) | `p`, enabled; PerL Pro only | `6F95E8`, `9A965C`, `6F9470`, `6F977C`, `AA51F0` |
+| `0173` → `0174` | `p` → eight touch actions | `p` and the refreshed map with one action replaced | `6F4D18`, `9A57D8`, `6F4870`, `6F4BD8`, `A8A5B4` |
 
 Immersion changes use indications `04` and `09`; spatial audio uses `0B`. The app handles possible
 A2DP route changes around spatial audio. PairFree leaves audio routing to the host.
+
+Touch actions alternate left/right in this order: tap, double tap, tap and hold, triple tap.
+The Denon firmware ranges satisfy the eight-byte gate (`6F4B60`). Picker `D2EA04`, gates `D2EF80`
+and labels `D307E0` match the action array at `300542`: `00` none, `01` media and answer/end,
+`02` media, `03` Immersion, `08` Transparency, `0A/0B` previous/next, `0C/0D` volume up/down,
+`12` media and answer, `13` assistant, `15` Transparency with pause, `16/17` Immersion up/down,
+`18` spatial audio (Pro, excluding hold). An unknown assignment disables editing the map.
 
 ## Active profile and curve
 

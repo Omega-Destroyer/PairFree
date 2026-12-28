@@ -3402,6 +3402,10 @@
     <string name="setting_denon_key_use">Unlock</string>
     <string name="setting_denon_le_audio">LE Audio</string>
     <string name="setting_denon_le_confirm">Changing LE Audio disconnects the earbuds. You may need to forget them in Bluetooth settings and pair them again.</string>
+    <string name="setting_denon_less_immersion">Decrease Immersion</string>
+    <string name="setting_denon_media_answer">Play or pause and answer calls</string>
+    <string name="setting_denon_media_calls">Play or pause, answer or end calls</string>
+    <string name="setting_denon_more_immersion">Increase Immersion</string>
     <string name="setting_denon_multipoint">Multi-point</string>
     <string name="setting_denon_multipoint_confirm">Turning off Multi-point disconnects all devices, including this one. Reconnect in Bluetooth settings.</string>
     <string name="setting_denon_name">Bluetooth name</string>
@@ -3434,7 +3438,10 @@
     <string name="setting_denon_spatial_note">Changing spatial audio may briefly interrupt playback.</string>
     <string name="setting_denon_takeover">Music Takeover</string>
     <string name="setting_denon_takeover_note">Start playing on a second device to switch audio without pausing the first one.</string>
+    <string name="setting_denon_tap_hold">Tap and hold</string>
+    <string name="setting_denon_toggle_immersion">Turn Immersion on or off</string>
     <string name="setting_denon_touch">Touch controls</string>
+    <string name="setting_denon_transparency_pause">Toggle transparency and pause</string>
     <string name="setting_edifier_ai_agent_microphone">AI agent microphone</string>
     <string name="setting_edifier_ai_agent_role">AI agent role</string>
     <string name="setting_edifier_ai_intercom_call_record_start">Start call recording</string>

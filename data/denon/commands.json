@@ -109,6 +109,7 @@
     {"id":"perl_multipoint", "command":389, "set":388, "source":"vendor_app", "evidence":"2.3.4 Get/SetMultipointConfigurationCommand, PerL Pro"},
     {"id":"immersion", "command":286, "set":285, "source":"vendor_app", "evidence":"2.3.4 Get/SetKickitStateCommand, personalised slots"},
     {"id":"spatial", "command":378, "set":379, "source":"vendor_app", "evidence":"2.3.4 Get/SetSpatialStateCommand, PerL Pro"},
+    {"id":"buttons", "command":371, "set":372, "source":"vendor_app", "evidence":"2.3.4 Get/SetButtonConfigurationCommand, eight actions on NuraPro and NuraTrue >=200219"},
     {"id":"pro_eq", "command":385, "set":386, "source":"vendor_app", "evidence":"2.3.4 GetProEqCommand and SetProEqCommand, authenticated, PerL Pro >=450203"},
     {"id":"headset_indication", "command":14, "source":"vendor_app", "evidence":"2.3.4 IndicationFromHeadset.parse (receive only)"},
     {"id":"features", "feature":"basic", "command":1, "source":"vendor_app", "evidence":"2.3.4 command.raw, GAIA Basic; PerL Pro 450215 reply 0101"},

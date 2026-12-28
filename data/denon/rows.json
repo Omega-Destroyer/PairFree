@@ -47,6 +47,13 @@
     "setting_denon_spatial_note": "Changing spatial audio may briefly interrupt playback.",
     "setting_denon_bluetooth": "Bluetooth",
     "setting_denon_touch": "Touch controls",
+    "setting_denon_tap_hold": "Tap and hold",
+    "setting_denon_media_calls": "Play or pause, answer or end calls",
+    "setting_denon_media_answer": "Play or pause and answer calls",
+    "setting_denon_toggle_immersion": "Turn Immersion on or off",
+    "setting_denon_more_immersion": "Increase Immersion",
+    "setting_denon_less_immersion": "Decrease Immersion",
+    "setting_denon_transparency_pause": "Toggle transparency and pause",
     "setting_denon_eq": "Equaliser",
     "setting_denon_multipoint": "Multi-point",
     "setting_denon_takeover": "Music Takeover",
@@ -90,10 +97,12 @@
     "denon_left_double": "gesture_double",
     "denon_left_triple": "gesture_triple",
     "denon_left_hold": "gesture_hold",
+    "denon_left_tap_hold": "setting_denon_tap_hold",
     "denon_right_tap": "gesture_tap",
     "denon_right_double": "gesture_double",
     "denon_right_triple": "gesture_triple",
-    "denon_right_hold": "gesture_hold"
+    "denon_right_hold": "gesture_hold",
+    "denon_right_tap_hold": "setting_denon_tap_hold"
   },
   "title_prefixes": {},
   "notes": {
@@ -133,7 +142,11 @@
     "denon_gestures": {
       "none":"action_none", "play_pause":"action_play_pause", "next":"action_next", "previous":"action_previous",
       "up":"action_volume_up", "down":"action_volume_down", "anc":"action_noise_cancelling", "transparency":"anc_transparency",
-      "cycle":"action_anc_cycle", "assistant":"action_voice_assistant"
+      "cycle":"action_anc_cycle", "assistant":"action_voice_assistant",
+      "media_calls":"setting_denon_media_calls", "media_answer":"setting_denon_media_answer",
+      "immersion":"setting_denon_toggle_immersion", "more_immersion":"setting_denon_more_immersion",
+      "less_immersion":"setting_denon_less_immersion", "transparency_pause":"setting_denon_transparency_pause",
+      "spatial":"action_spatial_audio"
     }
   },
   "option_keys": {

@@ -13,18 +13,21 @@ internal class DenonPerlControls(pro: Boolean, val slot: Int) {
         MULTIPOINT(DenonCommands.PERL_MULTIPOINT),
         IMMERSION(DenonCommands.IMMERSION, true),
         SPATIAL(DenonCommands.SPATIAL, true),
+        BUTTONS(DenonCommands.BUTTONS, true),
     }
 
     /** A SET need not have the same layout as the GET that confirms it. */
     class Edit(val field: Field, val payload: ByteArray, val expected: ByteArray)
 
     private val values = mutableMapOf<Field, ByteArray>()
+    private val buttons = DenonPerlButtons(pro)
     private val pending = linkedMapOf<String, SettingChange>()
     private val reads = linkedSetOf(Field.PAUSE, Field.PROMPT).apply {
         if (pro) add(Field.MULTIPOINT)
         if (slot in 0 until DenonWire.PRO_EQ_GENERIC) {
             add(Field.IMMERSION)
             if (pro) add(Field.SPATIAL)
+            add(Field.BUTTONS)
         }
     }
     private val supported = reads.toSet()
@@ -54,6 +57,7 @@ internal class DenonPerlControls(pro: Boolean, val slot: Int) {
             Field.MULTIPOINT -> data.size == 3 && data.all { it.toInt() in 0..1 }
             Field.IMMERSION -> data.size == 2 && data[0].toInt() in 0..DenonWire.IMMERSION_MAX && data[1].toInt() in 0..1
             Field.SPATIAL -> data.singleOrNull()?.toInt() in 0..1
+            Field.BUTTONS -> buttons.valid(data)
         }
         if (valid) values[field] = data
         return valid
@@ -70,6 +74,7 @@ internal class DenonPerlControls(pro: Boolean, val slot: Int) {
                 values[Field.SPATIAL]?.let { add(Setting.Toggle("denon_spatial", it[0].toInt() == 1)) }
             }
             if (sound.isNotEmpty()) add(SettingGroup("denon_sound", SettingTab.SOUND, sound))
+            values[Field.BUTTONS]?.let { addAll(buttons.groups(it)) }
             val playback = buildList {
                 values[Field.PAUSE]?.let { add(Setting.Choice("denon_pause", pauses[it[0].toInt()], pauses)) }
                 values[Field.PROMPT]?.let { add(Setting.Choice("denon_prompt", prompts[it[3].toInt()], prompts.values.toList())) }
@@ -142,7 +147,11 @@ internal class DenonPerlControls(pro: Boolean, val slot: Int) {
                 }
                 Edit(Field.MULTIPOINT, updated, updated)
             }
-            else -> null
+            else -> {
+                val original = values[Field.BUTTONS] ?: return null
+                val updated = buttons.edit(original, change) ?: return null
+                Edit(Field.BUTTONS, readParams(Field.BUTTONS) + updated, updated)
+            }
         }
     }
 

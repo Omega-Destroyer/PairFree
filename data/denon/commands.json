@@ -111,6 +111,7 @@
     {"id":"battery_levels", "feature":"battery", "command":1, "notification":1, "source":"vendor_app", "evidence":"2.3.4 command.raw, GAIA Battery; PerL Pro 450215 reply 1B01"},
     {"id":"race_model", "feature":32, "command":11395, "source":"vendor_app", "evidence":"2.3.4 NuraBluetoothManager.getModelName, CustomCmdListenerToGetModelName"},
     {"id":"race_status", "feature":34, "command":11395, "source":"vendor_app", "evidence":"2.3.4 BluetoothCommunicator.getAllAirohaAPIStatus"},
+    {"id":"race_pause", "feature":2, "command":11395, "set":11394, "source":"vendor_app", "evidence":"2.3.4 BluetoothCommunicator.changeAutoPauseBehaviour, libapp.so B44910 and B3DA50"},
     {"id":"race_multipoint", "feature":16, "command":11395, "set":11394, "source":"vendor_app", "evidence":"2.3.4 BluetoothCommunicator.multiPointStatusRead, multiPointSwitch"},
     {"id":"race_takeover", "feature":28, "command":11395, "set":11394, "source":"vendor_app", "evidence":"2.3.4 BluetoothCommunicator.musicTakeoverStatusRead, musicTakeoverSwitch"},
     {"id":"race_codec", "feature":25, "command":11395, "source":"vendor_app", "evidence":"2.3.4 RaceCommands.COMMAND_CONFIG_TYPE_CODEC_TYPE and combined status listener"},

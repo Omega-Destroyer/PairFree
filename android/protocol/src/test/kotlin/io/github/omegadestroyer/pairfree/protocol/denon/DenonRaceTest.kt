@@ -100,6 +100,30 @@ class DenonRaceTest {
     }
 
     @Test
+    fun pauseNeedsTwoBudsAndAValidSelectorAndWaitsForReadback() {
+        val change = SettingChange.Choice("denon_pause", "both")
+        startup()
+        assertEquals("one", (row("pause") as Setting.Choice).value)
+        assertNull(s.change(change.copy(option = "sometimes")))
+        assertFalse(s.allowed(RacePacket.configSet(2, 3)))
+        val write = s.change(change)!!.single()
+        checkTx("pause_both", write)
+        assertTrue(s.answers(write, s.feed(rx("pause_both")).answers.single()))
+        assertEquals("one", (row("pause") as Setting.Choice).value)
+        val read = s.takeReadBacks().single()
+        checkTx("pause_read", read)
+        assertTrue(s.answers(read, s.feed(rx("pause_read")).answers.single()))
+        assertEquals("both", (row("pause") as Setting.Choice).value)
+        s.feed(rx("pause_read").apply { this[lastIndex] = 3 })
+        assertNull(row("pause"))
+        assertFalse(s.allowed(write))
+        s.feed(rx("pause_read") + "055b0200000d".hexBytes())
+        assertNull(row("pause"))
+        assertNull(s.change(change))
+        assertFalse(s.allowed(write))
+    }
+
+    @Test
     fun readOnlyAssignmentsAndCurveAndVerifiedNameChange() {
         startup()
         assertEquals("play_pause", (row("right_tap") as Setting.Information).value)

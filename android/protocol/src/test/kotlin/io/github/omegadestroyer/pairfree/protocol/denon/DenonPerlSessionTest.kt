@@ -227,9 +227,7 @@ class DenonPerlSessionTest {
     /** Continue the fixed EQ transcript with a simulated, authenticated peer. Assert every inner request. */
     private var tx = 5
     private var rx = 11
-    private fun exchange(
-        expected: String, response: String, messages: List<String> = s.takeOutbox(), status: Byte = 0, delay: Long = 0,
-    ) {
+    private fun sendInner(expected: String, messages: List<String> = s.takeOutbox(), delay: Long = 0): String {
         val id = messages.single()
         assertEquals(delay, s.delayBeforeMs(id))
         val frame = s.bytes(id)
@@ -239,6 +237,13 @@ class DenonPerlSessionTest {
         )!!
         assertEquals(expected, plain.toHexString())
         tx += 1 + plain.size / 16
+        return id
+    }
+
+    private fun exchange(
+        expected: String, response: String, messages: List<String> = s.takeOutbox(), status: Byte = 0, delay: Long = 0,
+    ) {
+        val id = sendInner(expected, messages, delay)
         val data = response.hexBytes()
         val answer = reply(rx, data, status)
         if (response.isEmpty() && status.toInt() == 0) answer[6] = 0xa0.toByte()
@@ -257,31 +262,157 @@ class DenonPerlSessionTest {
         exchange("0041", "01")
     }
 
-    @Test
-    fun profileSwitchReadsFreshSlotBeforeWritingAndVerifiesReadBack() {
-        start()
+    private val present = "01" + "61".repeat(32)
+    private val empty = "00".repeat(33)
+    private val third = SettingChange.Choice("denon_profile", "profile_3")
+    private val turnOff = SettingChange.Toggle("denon_personalised", false)
+    private val event = "ff0300036872000e000302".hexBytes()
+
+    private fun profileReads(slot: Int = 1, first: String = empty, second: String = present, last: String = present) {
         deviceReads()
-        val choice = SettingChange.Choice("denon_profile", "profile_3")
-        assertNull(s.change(SettingChange.Choice("denon_profile", "profile_9")))
-        assertEquals("profile_2", (row("profile") as Setting.Choice).value)
-        val ids = s.change(choice)!!
-        assertNull(s.change(choice))
-        exchange("0041", "01", ids)
-        exchange("001b02", "")
-        exchange("0041", "02")
-        assertEquals("profile_3", info("eq_profile"))
-        assertEquals("profile_3", (row("profile") as Setting.Choice).value)
+        if (slot != 3) {
+            exchange("011e0$slot", "0301")
+            exchange("017a0$slot", "00")
+            exchange("01730$slot", "0812130b0d0c0000")
+        }
+        exchange("001a00", first)
+        exchange("001a01", second)
+        exchange("001a02", last)
     }
 
     @Test
-    fun personalisedToggleWritesModeAndVerifiesReadBack() {
+    fun switchChecksAnOccupiedSlotAndReloadsTheWholeProfileDespiteItsOwnIndications() {
         start()
-        deviceReads()
-        val toggle = row("personalised") as Setting.Toggle
-        val ids = s.change(SettingChange.Toggle(toggle.key, !toggle.on))!!
-        exchange("000c0%d".format(if (toggle.on) 1 else 0), "", ids)
-        exchange("0042", if (toggle.on) "01" else "00")
-        assertEquals(!toggle.on, (row("personalised") as Setting.Toggle).on)
+        val previous = s.bandEq!!
+        assertNull(s.change(third))
+        profileReads()
+        assertEquals(listOf("profile_2", "profile_3"), (row("profile") as Setting.Choice).options)
+        for (bad in listOf("3", "profile_03", "profile_1", "profile_2", "profile_9")) {
+            assertNull(s.change(third.copy(option = bad)))
+        }
+        assertFalse(s.groups.toString().contains("aaaa"))
+        exchange("001a02", present, s.change(third)!!)
+        assertNull(s.change(third))
+        assertNull(s.change(enable))
+        assertNull(s.change(SettingChange.Toggle("denon_immersion", false)))
+        exchange("0042", "00")
+        exchange("0041", "01")
+        val sent = sendInner("001b02")
+        s.feed(event)
+        assertTrue(s.takeOutbox().isEmpty())
+        receive(sent, reply(rx++, byteArrayOf()))
+        s.feed(event)
+        exchange("0042", "00", delay = 600)
+        exchange("0041", "02")
+        assertNull(s.bandEq)
+        assertNull(row("immersion"))
+        assertNull(row("left_tap"))
+        exchange("018102", original.toHexString())
+        assertNull(s.eqMessages(previous.eqCustomFramesDb(edited, 0)!!))
+        profileReads(slot = 2)
+        assertEquals("profile_3", (row("profile") as Setting.Choice).value)
+        assertEquals("ready", info("eq_status"))
+        assertTrue(s.takeOutbox().isEmpty())
+    }
+
+    @Test
+    fun neutralAndPersonalisedHaveSeparateCurvesAndControls() {
+        start()
+        profileReads()
+        for (off in listOf(true, false)) {
+            val before = if (off) "00" else "01"
+            val after = if (off) "01" else "00"
+            assertNull(s.change(turnOff.copy(on = off)))
+            exchange("001a01", present, s.change(turnOff.copy(on = !off))!!)
+            exchange("0042", before)
+            exchange("0041", "01")
+            exchange("000c$after", "")
+            exchange("0042", after, delay = 600)
+            exchange("0041", "01")
+            val slot = if (off) 3 else 1
+            assertNull(s.bandEq)
+            assertNull(row("personalised"))
+            exchange("01810$slot", original.toHexString())
+            profileReads(slot)
+            if (off) {
+                assertNull(row("profile"))
+                assertNull(row("immersion"))
+                assertNull(s.change(third))
+                assertEquals("neutral", info("eq_profile"))
+                exchange("0041", "01")
+            } else {
+                assertEquals("profile_2", (row("profile") as Setting.Choice).value)
+                assertEquals(Setting.Toggle("denon_immersion", true), row("immersion"))
+            }
+            assertEquals(Setting.Toggle("denon_personalised", !off), row("personalised"))
+            assertTrue(s.takeOutbox().isEmpty())
+        }
+    }
+
+    @Test
+    fun missingAndMalformedProfilesDoNotPermitSwitchesOrDisableOtherSettings() {
+        start()
+        profileReads(first = "01", second = empty, last = "02" + "00".repeat(32))
+        assertNull(row("profile"))
+        assertNull(row("personalised"))
+        assertNull(s.change(turnOff))
+        assertNull(s.change(third))
+        assertEquals("ready", info("eq_status"))
+        assertEquals("one", (row("pause") as Setting.Choice).value)
+    }
+
+    @Test
+    fun aDeletedDestinationNeverProducesAWrite() {
+        start()
+        profileReads()
+        exchange("001a02", empty, s.change(third)!!)
+        assertEquals("failed", info("eq_status"))
+        assertTrue(s.takeOutbox().isEmpty())
+    }
+
+    @Test
+    fun aChangedSourceSlotStopsTheModeWrite() {
+        start()
+        profileReads()
+        exchange("001a01", present, s.change(turnOff)!!)
+        exchange("0042", "00")
+        exchange("0041", "02")
+        assertEquals("failed", info("eq_status"))
+        assertTrue(s.takeOutbox().isEmpty())
+    }
+
+    @Test
+    fun externalProfileEventCancelsAnUnsentSwitch() {
+        start()
+        profileReads()
+        exchange("001a02", present, s.change(third)!!)
+        exchange("0042", "00")
+        exchange("0041", "01")
+        val pending = s.takeOutbox().single()
+        s.feed(event)
+        assertFalse(s.allowed(pending))
+        assertNull(row("personalised"))
+        exchange("0042", "00")
+        exchange("0041", "02")
+        exchange("018102", original.toHexString())
+        assertNull(s.change(turnOff))
+    }
+
+    @Test
+    fun successfulSwitchAckWithoutAnActualProfileChangeFailsClosed() {
+        start()
+        profileReads()
+        exchange("001a02", present, s.change(third)!!)
+        exchange("0042", "00")
+        exchange("0041", "01")
+        exchange("001b02", "")
+        s.feed(event)
+        exchange("0042", "00", delay = 600)
+        exchange("0041", "01")
+        assertEquals("failed", info("eq_status"))
+        assertNull(row("personalised"))
+        assertNull(s.change(third))
+        assertTrue(s.takeOutbox().isEmpty())
     }
 
     @Test

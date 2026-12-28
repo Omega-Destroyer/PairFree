@@ -105,6 +105,7 @@
     {"id":"encrypted_reply", "command":10, "source":"vendor_app", "evidence":"2.3.4 GAIACommandID.ResponseAppEncryptedAuthenticated (receive only)"},
     {"id":"personalised", "command":66, "source":"vendor_app", "evidence":"2.3.4 GetPersonalisedModeCommand, authenticated"},
     {"id":"current_profile", "command":65, "source":"vendor_app", "evidence":"2.3.4 GetCurrentProfileIDCommand, authenticated"},
+    {"id":"profile_info", "command":26, "source":"vendor_app", "evidence":"2.3.4 GetProfileNameCommand 700AB4, parser 9A8CBC; use only the occupied flag"},
     {"id":"head_detection", "command":358, "set":359, "source":"vendor_app", "evidence":"2.3.4 Get/SetNuraTrueHeadDetectionParamsCommand, authenticated"},
     {"id":"prompt_gain", "command":135, "set":374, "source":"vendor_app", "evidence":"2.3.4 GetBalanceAndEUAttenuationCommand (four-byte form), SetVoicePromptGainCommand"},
     {"id":"perl_multipoint", "command":389, "set":388, "source":"vendor_app", "evidence":"2.3.4 Get/SetMultipointConfigurationCommand, PerL Pro"},

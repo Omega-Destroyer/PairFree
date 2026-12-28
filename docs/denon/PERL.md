@@ -47,6 +47,10 @@ the complete expected state with another read. A failed verification clears the 
 These GETs have empty bodies. Turning off Multi-point can disconnect the control link before verification.
 PairFree asks for confirmation and reads fresh values on the next unlock.
 
+After explicit confirmation, `enterDiscoverableMode` (`B42FB4`) uses `EnterDiscoverableCommand`
+(`B43080`): `00BE 0078` requests a 120-second pairing window. This action has no state read-back.
+PairFree checks the authenticated acknowledgement and never repeats the request automatically.
+
 Personalised controls use slot `p` (0–2). Read the mode and active slot again before editing.
 Headset indications trigger authenticated reads; their payloads never authorise writes.
 
@@ -58,6 +62,9 @@ Headset indications trigger authenticated reads; their payloads never authorise 
 
 Immersion changes use indications `04` and `09`; spatial audio uses `0B`. The app handles possible
 A2DP route changes around spatial audio. PairFree leaves audio routing to the host.
+Firmware 450215 can still return the previous Immersion level just after a successful SET.
+Wait 600 ms before verifying Immersion and spatial changes. Recheck that the profile is still valid
+before sending the delayed GET.
 
 Touch actions alternate left/right in this order: tap, double tap, tap and hold, triple tap.
 The Denon firmware ranges satisfy the eight-byte gate (`6F4B60`). Picker `D2EA04`, gates `D2EF80`

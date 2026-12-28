@@ -80,13 +80,14 @@ internal class DenonPerlControls(pro: Boolean, val slot: Int) {
                 values[Field.PROMPT]?.let { add(Setting.Choice("denon_prompt", prompts[it[3].toInt()], prompts.values.toList())) }
             }
             if (playback.isNotEmpty()) add(SettingGroup("denon_playback", SettingTab.DEVICE, playback))
-            values[Field.MULTIPOINT]?.let {
-                val enabled = it[0].toInt() == 1
-                add(SettingGroup("denon_bluetooth", SettingTab.DEVICE, buildList {
+            add(SettingGroup("denon_bluetooth", SettingTab.DEVICE, buildList {
+                values[Field.MULTIPOINT]?.let {
+                    val enabled = it[0].toInt() == 1
                     add(Setting.Choice("denon_multipoint", if (enabled) "on" else "off", listOf("off", "on")))
                     if (enabled) add(Setting.Toggle("denon_takeover", it[2].toInt() == 1))
-                }))
-            }
+                }
+                add(Setting.Action("denon_pair"))
+            }))
         }
 
     fun enqueue(change: SettingChange): Boolean {

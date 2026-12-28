@@ -258,6 +258,24 @@ class DenonPerlSessionTest {
     }
 
     @Test
+    fun pairingRequiresExplicitActionAndDoesNotRepeat() {
+        val press = SettingChange.Press("denon_pair")
+        assertNull(s.change(press))
+        start()
+        assertEquals(Setting.Action("denon_pair"), row("pair"))
+        assertNull(s.change(SettingChange.Toggle("denon_pair", true)))
+        val action = s.change(press)!!
+        assertNull(s.change(press))
+        exchange("00be0078", "", action)
+        assertEquals("ready", info("eq_status"))
+        deviceReads()
+        val queued = s.change(press)!!.single()
+        s.change(forget)
+        assertFalse(s.allowed(queued))
+        assertNull(s.change(press))
+    }
+
+    @Test
     fun immersionAndSpatialWritesAreCheckedAgainstTheActiveProfile() {
         start()
         deviceReads()

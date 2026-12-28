@@ -12,7 +12,7 @@ import kotlin.uuid.Uuid
 
 /** Optional authenticated part of [DenonSession]. One request at a time: encrypted replies carry no inner command ID. */
 internal class DenonPerlSession(private val pro: Boolean, private val hasEq: Boolean, private val newNonce: () -> ByteArray) {
-    private enum class Step { CHALLENGE, VALIDATE, MODE, PROFILE, READ, SAVE, GET, CHECK, SET, VERIFY }
+    private enum class Step { CHALLENGE, VALIDATE, MODE, PROFILE, READ, SAVE, GET, CHECK, SET, VERIFY, PAIR }
     private enum class Status { LOCKED, INVALID, CHECKING, REJECTED, LOADING, READY, SAVING, FAILED, TIMEOUT }
 
     private class Request(val step: Step, val id: String, val field: Field?, val change: SettingChange?, val edit: Edit?) {
@@ -26,7 +26,7 @@ internal class DenonPerlSession(private val pro: Boolean, private val hasEq: Boo
             val reply = if (command == DenonCommands.ENCRYPTED) DenonCommands.ENCRYPTED_REPLY else command
             val ack = DenonWire.ACK or denonCommand(reply).get
             // Firmware 450215 sets bit 13 on the authenticated save acknowledgement.
-            val write = step == Step.SAVE || step == Step.SET
+            val write = step == Step.SAVE || step == Step.SET || step == Step.PAIR
             return sent && (word == ack || (write && word == (ack or DenonWire.SAVE_ACK_FLAG)))
         }
     }
@@ -43,6 +43,7 @@ internal class DenonPerlSession(private val pro: Boolean, private val hasEq: Boo
     private var refresh = false
     private var slot = -1
     private var controls: DenonPerlControls? = null
+    private var pairRequested = false
     private var desired: DenonProEq.Curve? = null
     private var writing: DenonProEq.Curve? = null
     var eq: DenonProEq? = null
@@ -81,6 +82,10 @@ internal class DenonPerlSession(private val pro: Boolean, private val hasEq: Boo
             emptyList()
         }
         change is SettingChange.Toggle && change.key == "denon_eq" -> desired?.let { edit(it.copy(enabled = change.on)) }
+        change == SettingChange.Press("denon_pair") && status == Status.READY && !pairRequested -> {
+            pairRequested = true
+            startEdits()
+        }
         controls?.enqueue(change) == true -> startEdits()
         else -> null
     }
@@ -138,6 +143,11 @@ internal class DenonPerlSession(private val pro: Boolean, private val hasEq: Boo
             else schedule(Step.CHECK, edit.field, settings.pop())
             return
         }
+        if (pairRequested) {
+            status = Status.SAVING
+            schedule(Step.PAIR)
+            return
+        }
         status = Status.READY
         settings.nextRead?.let { schedule(Step.GET, it) }
     }
@@ -168,6 +178,10 @@ internal class DenonPerlSession(private val pro: Boolean, private val hasEq: Boo
             }
             Step.MODE -> seal(denonCommand(DenonCommands.PERSONALISED).get)
             Step.PROFILE -> seal(denonCommand(DenonCommands.CURRENT_PROFILE).get)
+            Step.PAIR -> {
+                val seconds = DenonWire.DISCOVERABLE_SECONDS
+                seal(denonCommand(DenonCommands.DISCOVERABLE).get, byteArrayOf((seconds shr 8).toByte(), seconds.toByte()))
+            }
             Step.READ -> seal(proEq.get, byteArrayOf(slot.toByte()))
             Step.SAVE -> {
                 val curve = checkNotNull(desired)
@@ -265,6 +279,11 @@ internal class DenonPerlSession(private val pro: Boolean, private val hasEq: Boo
                 if (data.isNotEmpty()) return false
                 schedule(Step.READ)
             }
+            Step.PAIR -> {
+                if (data.isNotEmpty()) return false
+                pairRequested = false
+                advance()
+            }
             Step.GET -> {
                 checkNotNull(controls).receive(checkNotNull(active.field), data.takeIf { success })
                 advance()
@@ -322,6 +341,7 @@ internal class DenonPerlSession(private val pro: Boolean, private val hasEq: Boo
         status = Status.LOADING
         slot = -1
         controls = null
+        pairRequested = false
         eq = null
         writing = null
         desired = null

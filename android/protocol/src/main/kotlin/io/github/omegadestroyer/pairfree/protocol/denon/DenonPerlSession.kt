@@ -81,11 +81,15 @@ internal class DenonPerlSession(private val pro: Boolean, private val hasEq: Boo
             emptyList()
         }
         change is SettingChange.Toggle && change.key == "denon_eq" -> desired?.let { edit(it.copy(enabled = change.on)) }
-        controls?.enqueue(change) == true -> {
-            if (request == null || (request?.step == Step.GET && request?.sent == false)) advance()
-            takeOutbox()
-        }
+        controls?.enqueue(change) == true -> startEdits()
         else -> null
+    }
+
+    private fun startEdits(): List<String> {
+        val pending = request
+        if (pending != null && (pending.step != Step.GET || pending.sent)) return emptyList()
+        advance()
+        return takeOutbox()
     }
 
     fun eqMessages(frames: List<ByteArray>): List<String>? {
@@ -104,7 +108,7 @@ internal class DenonPerlSession(private val pro: Boolean, private val hasEq: Boo
             request = null
             outbox = null
             advance()
-        }
+        } else return emptyList()
         return takeOutbox()
     }
 

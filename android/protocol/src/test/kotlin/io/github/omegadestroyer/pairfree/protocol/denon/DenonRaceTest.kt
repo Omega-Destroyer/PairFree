@@ -159,7 +159,7 @@ class DenonRaceTest {
         val check = startNameChange()
         assertTrue(s.answers(check, s.feed(rx("destinations").apply { this[lastIndex]++ }).answers.single()))
         assertNull(row("rename"))
-        assertTrue(s.takeOutbox().all { it == RacePacket.of(0x0cd6, 1) })
+        assertEquals(setOf(RacePacket.of(0x0cd6, 1), RacePacket.configGet(2)), s.takeOutbox().toSet())
         assertFalse(s.allowed(RacePacket(0x0a01, byteArrayOf(3, 0xf2.toByte()) + "Denon Studio".encodeToByteArray())))
     }
 

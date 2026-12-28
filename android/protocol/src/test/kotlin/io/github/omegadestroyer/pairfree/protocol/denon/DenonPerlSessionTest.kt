@@ -251,6 +251,56 @@ class DenonPerlSessionTest {
         exchange("0185", "010100")
     }
 
+    private fun checkProfile(messages: List<String>) {
+        exchange("0042", "00", messages)
+        exchange("0041", "01")
+    }
+
+    @Test
+    fun immersionAndSpatialWritesAreCheckedAgainstTheActiveProfile() {
+        start()
+        deviceReads()
+        exchange("011e01", "0300")
+        exchange("017a01", "00")
+        val level = SettingChange.Level("denon_immersion_level", 5)
+        assertNull(s.change(level))
+        checkProfile(s.change(SettingChange.Toggle("denon_immersion", true))!!)
+        exchange("011e01", "0300")
+        exchange("011d01ff01", "")
+        exchange("011e01", "0301")
+        assertNull(s.change(level.copy(value = 7)))
+        checkProfile(s.change(level)!!)
+        exchange("011e01", "0301")
+        exchange("011d010501", "")
+        exchange("011e01", "0501")
+        assertEquals(Setting.Level(level.key, 5, 0, 6), row("immersion_level"))
+        checkProfile(s.change(SettingChange.Toggle("denon_spatial", true))!!)
+        exchange("017a01", "00")
+        exchange("017b0101", "")
+        exchange("017a01", "01")
+        assertEquals(Setting.Toggle("denon_spatial", true), row("spatial"))
+    }
+
+    @Test
+    fun profileChangesDiscardUnsentImmersionWrites() {
+        start()
+        deviceReads()
+        exchange("011e01", "0201")
+        val change = SettingChange.Level("denon_immersion_level", 4)
+        checkProfile(s.change(change)!!)
+        exchange("011e01", "0201")
+        val queued = s.takeOutbox().single()
+        s.feed("ff0300036872000e000302".hexBytes())
+        assertFalse(s.allowed(queued))
+        assertNull(s.change(change))
+        assertNull(row("immersion"))
+        exchange("0042", "01")
+        exchange("018103", original.toHexString())
+        deviceReads()
+        assertNull(row("immersion"))
+        assertNull(row("spatial"))
+    }
+
     @Test
     fun standardPerlAndEarlierProHaveControlsWithoutProEq() {
         for (identity in listOf("ff030009687280010001c9c3800003d090", "ff0300096872800100042c1d800006de9a")) {

@@ -7,10 +7,12 @@ import io.github.omegadestroyer.pairfree.protocol.SettingTab
 
 /** One authenticated connection and listening profile. Dropping this object also drops all queued UI edits. */
 internal class DenonPerlControls(pro: Boolean, val slot: Int) {
-    enum class Field(val id: String) {
+    enum class Field(val id: String, val perProfile: Boolean = false) {
         PAUSE(DenonCommands.HEAD_DETECTION),
         PROMPT(DenonCommands.PROMPT_GAIN),
         MULTIPOINT(DenonCommands.PERL_MULTIPOINT),
+        IMMERSION(DenonCommands.IMMERSION, true),
+        SPATIAL(DenonCommands.SPATIAL, true),
     }
 
     /** A SET need not have the same layout as the GET that confirms it. */
@@ -20,24 +22,38 @@ internal class DenonPerlControls(pro: Boolean, val slot: Int) {
     private val pending = linkedMapOf<String, SettingChange>()
     private val reads = linkedSetOf(Field.PAUSE, Field.PROMPT).apply {
         if (pro) add(Field.MULTIPOINT)
+        if (slot in 0 until DenonWire.PRO_EQ_GENERIC) {
+            add(Field.IMMERSION)
+            if (pro) add(Field.SPATIAL)
+        }
     }
+    private val supported = reads.toSet()
     val nextRead: Field? get() = reads.firstOrNull()
     val nextChange: SettingChange? get() = pending.values.firstOrNull()
 
-    fun readParams(field: Field): ByteArray = when (field) {
-        Field.PAUSE, Field.PROMPT, Field.MULTIPOINT -> byteArrayOf()
+    fun readParams(field: Field): ByteArray = if (field.perProfile) byteArrayOf(slot.toByte()) else byteArrayOf()
+
+    fun changed(identifier: Int) {
+        val field = when (identifier) {
+            DenonWire.IMMERSION_CHANGED, DenonWire.IMMERSION_LEVEL_CHANGED -> Field.IMMERSION
+            DenonWire.SPATIAL_CHANGED -> Field.SPATIAL
+            else -> return
+        }
+        if (field in supported) reads.add(field)
     }
 
     /** An unsupported optional read leaves just that control unavailable. Never invent a default. */
     fun receive(field: Field, data: ByteArray?): Boolean {
         reads.remove(field)
         values.remove(field)
-        if (data == null) return false
+        if (field !in supported || data == null) return false
         val valid = when (field) {
             Field.PAUSE -> data.size == 4 && data[0].toInt() in pauses.indices &&
                 data[1].toInt() in 0..2 && data[2].toInt() in 0..2 && data[3].toInt() in 0..1
             Field.PROMPT -> data.size == 4 && data[3].toInt() in prompts
             Field.MULTIPOINT -> data.size == 3 && data.all { it.toInt() in 0..1 }
+            Field.IMMERSION -> data.size == 2 && data[0].toInt() in 0..DenonWire.IMMERSION_MAX && data[1].toInt() in 0..1
+            Field.SPATIAL -> data.singleOrNull()?.toInt() in 0..1
         }
         if (valid) values[field] = data
         return valid
@@ -45,6 +61,15 @@ internal class DenonPerlControls(pro: Boolean, val slot: Int) {
 
     val groups: List<SettingGroup>
         get() = buildList {
+            val sound = buildList {
+                values[Field.IMMERSION]?.let {
+                    val enabled = it[1].toInt() == 1
+                    add(Setting.Toggle("denon_immersion", enabled))
+                    add(Setting.Level("denon_immersion_level", it[0].toInt(), 0, DenonWire.IMMERSION_MAX, enabled))
+                }
+                values[Field.SPATIAL]?.let { add(Setting.Toggle("denon_spatial", it[0].toInt() == 1)) }
+            }
+            if (sound.isNotEmpty()) add(SettingGroup("denon_sound", SettingTab.SOUND, sound))
             val playback = buildList {
                 values[Field.PAUSE]?.let { add(Setting.Choice("denon_pause", pauses[it[0].toInt()], pauses)) }
                 values[Field.PROMPT]?.let { add(Setting.Choice("denon_prompt", prompts[it[3].toInt()], prompts.values.toList())) }
@@ -71,6 +96,26 @@ internal class DenonPerlControls(pro: Boolean, val slot: Int) {
     fun edit(change: SettingChange): Edit? {
         val option = (change as? SettingChange.Choice)?.option
         return when (change.key) {
+            "denon_immersion", "denon_immersion_level" -> {
+                val updated = values[Field.IMMERSION]?.copyOf() ?: return null
+                val level = change.key == "denon_immersion_level"
+                if (level) {
+                    if (change !is SettingChange.Level || updated[1].toInt() != 1 ||
+                        change.value !in 0..DenonWire.IMMERSION_MAX) return null
+                    updated[0] = change.value.toByte()
+                } else {
+                    if (change !is SettingChange.Toggle) return null
+                    updated[1] = if (change.on) 1 else 0
+                }
+                // SetKickitStateCommand sends FF for an unchanged level on an enable/disable request.
+                val payload = byteArrayOf(slot.toByte(), if (level) updated[0] else -1, updated[1])
+                Edit(Field.IMMERSION, payload, updated)
+            }
+            "denon_spatial" -> {
+                if (change !is SettingChange.Toggle || Field.SPATIAL !in values) return null
+                val expected = byteArrayOf(if (change.on) 1 else 0)
+                Edit(Field.SPATIAL, readParams(Field.SPATIAL) + expected, expected)
+            }
             "denon_pause" -> {
                 val index = pauses.indexOf(option).takeIf { it >= 0 } ?: return null
                 val updated = values[Field.PAUSE]?.copyOf() ?: return null

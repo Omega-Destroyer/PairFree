@@ -82,7 +82,7 @@ internal class DenonPerlSession(private val pro: Boolean, private val hasEq: Boo
         }
         change is SettingChange.Toggle && change.key == "denon_eq" -> desired?.let { edit(it.copy(enabled = change.on)) }
         controls?.enqueue(change) == true -> {
-            if (request == null) advance()
+            if (request == null || (request?.step == Step.GET && request?.sent == false)) advance()
             takeOutbox()
         }
         else -> null
@@ -115,7 +115,7 @@ internal class DenonPerlSession(private val pro: Boolean, private val hasEq: Boo
     }
 
     /** Edits take precedence over background reads. Never interleave the check, set and verification of one value. */
-    private fun advance() {
+    private fun advance(profileChecked: Boolean = false) {
         val settings = checkNotNull(controls)
         if (desired != eq?.confirmed) {
             status = Status.SAVING
@@ -123,10 +123,15 @@ internal class DenonPerlSession(private val pro: Boolean, private val hasEq: Boo
             return
         }
         while (settings.nextChange != null) {
-            val change = settings.pop()
-            val edit = settings.edit(change) ?: continue
+            val change = checkNotNull(settings.nextChange)
+            val edit = settings.edit(change)
+            if (edit == null) {
+                settings.pop()
+                continue
+            }
             status = Status.SAVING
-            schedule(Step.CHECK, edit.field, change)
+            if (edit.field.perProfile && !profileChecked) schedule(Step.MODE)
+            else schedule(Step.CHECK, edit.field, settings.pop())
             return
         }
         status = Status.READY
@@ -282,8 +287,14 @@ internal class DenonPerlSession(private val pro: Boolean, private val hasEq: Boo
         when {
             hasEq && eq == null -> schedule(Step.READ)
             desired != eq?.confirmed -> schedule(Step.SAVE)
-            else -> advance()
+            else -> advance(profileChecked = true)
         }
+    }
+
+    fun settingChanged(identifier: Int) {
+        val settings = controls ?: return
+        settings.changed(identifier)
+        if (request == null && settings.nextRead != null) advance()
     }
 
     fun profileChanged() {

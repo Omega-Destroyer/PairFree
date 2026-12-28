@@ -41,6 +41,10 @@
     "setting_denon_prompt_medium": "Medium",
     "setting_denon_prompt_high": "High",
     "setting_denon_sound": "Sound",
+    "setting_denon_immersion": "Immersion",
+    "setting_denon_immersion_level": "Immersion level",
+    "setting_denon_immersion_note": "Boost low and mid-low frequencies for this listening profile.",
+    "setting_denon_spatial_note": "Changing spatial audio may briefly interrupt playback.",
     "setting_denon_bluetooth": "Bluetooth",
     "setting_denon_touch": "Touch controls",
     "setting_denon_eq": "Equaliser",
@@ -73,6 +77,9 @@
     "denon_prompt": "setting_denon_prompt",
     "denon_touch": "setting_denon_touch",
     "denon_eq": "setting_denon_eq",
+    "denon_immersion": "setting_denon_immersion",
+    "denon_immersion_level": "setting_denon_immersion_level",
+    "denon_spatial": "setting_spatial_audio",
     "denon_multipoint": "setting_denon_multipoint",
     "denon_takeover": "setting_denon_takeover",
     "denon_le_audio": "setting_denon_le_audio",
@@ -89,7 +96,10 @@
     "denon_right_hold": "gesture_hold"
   },
   "title_prefixes": {},
-  "notes": {"denon_takeover":"setting_denon_takeover_note", "denon_rename":"setting_denon_name_note"},
+  "notes": {
+    "denon_takeover":"setting_denon_takeover_note", "denon_rename":"setting_denon_name_note",
+    "denon_immersion":"setting_denon_immersion_note", "denon_spatial":"setting_denon_spatial_note"
+  },
   "groups": {
     "denon_connection": "setting_denon_connection",
     "denon_pro_eq": "setting_denon_pro_eq",

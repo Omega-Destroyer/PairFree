@@ -115,6 +115,7 @@ public class DenonSession internal constructor(private val newNonce: () -> ByteA
                 when (p[1].toInt()) {
                     DenonWire.PEER_STATUS -> outbox += DenonCommands.EXTENDED_INFO
                     DenonWire.MODE_CHANGED, DenonWire.PROFILE_CHANGED -> perl?.profileChanged()
+                    else -> perl?.settingChanged(p[1].toInt())
                 }
             }
             return null

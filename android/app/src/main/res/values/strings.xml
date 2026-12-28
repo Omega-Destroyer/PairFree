@@ -3393,6 +3393,9 @@
     <string name="setting_denon_eq_status">Settings access</string>
     <string name="setting_denon_eq_timeout">No reply</string>
     <string name="setting_denon_gains">Band gains</string>
+    <string name="setting_denon_immersion">Immersion</string>
+    <string name="setting_denon_immersion_level">Immersion level</string>
+    <string name="setting_denon_immersion_note">Boost low and mid-low frequencies for this listening profile.</string>
     <string name="setting_denon_key">Enter device key</string>
     <string name="setting_denon_key_hint">32 hex digits or Base64</string>
     <string name="setting_denon_key_remove">Forget key and lock settings</string>
@@ -3428,6 +3431,7 @@
     <string name="setting_denon_save">Save on both earbuds</string>
     <string name="setting_denon_signal">Signal between earbuds (dBm)</string>
     <string name="setting_denon_sound">Sound</string>
+    <string name="setting_denon_spatial_note">Changing spatial audio may briefly interrupt playback.</string>
     <string name="setting_denon_takeover">Music Takeover</string>
     <string name="setting_denon_takeover_note">Start playing on a second device to switch audio without pausing the first one.</string>
     <string name="setting_denon_touch">Touch controls</string>

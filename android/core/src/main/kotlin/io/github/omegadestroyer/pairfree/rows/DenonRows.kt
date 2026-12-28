@@ -9,6 +9,8 @@ object DenonRows {
             "denon_eq_profile" to "setting_denon_eq_profile",
             "denon_eq_status" to "setting_denon_eq_status",
             "denon_gains" to "setting_denon_gains",
+            "denon_immersion" to "setting_denon_immersion",
+            "denon_immersion_level" to "setting_denon_immersion_level",
             "denon_key" to "setting_denon_key",
             "denon_key_remove" to "setting_denon_key_remove",
             "denon_le_audio" to "setting_denon_le_audio",
@@ -28,11 +30,14 @@ object DenonRows {
             "denon_right_tap" to "gesture_tap",
             "denon_right_triple" to "gesture_triple",
             "denon_signal" to "setting_denon_signal",
+            "denon_spatial" to "setting_spatial_audio",
             "denon_takeover" to "setting_denon_takeover",
             "denon_touch" to "setting_denon_touch",
         ),
         notes = mapOf(
+            "denon_immersion" to "setting_denon_immersion_note",
             "denon_rename" to "setting_denon_name_note",
+            "denon_spatial" to "setting_denon_spatial_note",
             "denon_takeover" to "setting_denon_takeover_note",
         ),
         groups = mapOf(

@@ -47,6 +47,17 @@ the complete expected state with another read. A failed verification clears the 
 These GETs have empty bodies. Turning off Multi-point can disconnect the control link before verification.
 PairFree asks for confirmation and reads fresh values on the next unlock.
 
+Personalised controls use slot `p` (0–2). Read the mode and active slot again before editing.
+Headset indications trigger authenticated reads; their payloads never authorise writes.
+
+| Get → set | GET body → result | SET body | App evidence (`libapp.so`) |
+|---|---|---|---|
+| `011E` → `011D` | `p` → level (0–6), enabled (0/1) | `p`, level, 1; `p`, `FF`, enabled to toggle without changing level | `6FD7B8`, `9A7FBC`, `6FD308`, `6FD294`, `6FDDF0`, `CEA414` |
+| `017A` → `017B` | `p` → enabled (0/1) | `p`, enabled; PerL Pro only | `6F95E8`, `9A965C`, `6F9470`, `6F977C`, `AA51F0` |
+
+Immersion changes use indications `04` and `09`; spatial audio uses `0B`. The app handles possible
+A2DP route changes around spatial audio. PairFree leaves audio routing to the host.
+
 ## Active profile and curve
 
 | Opcode | Parameters | Successful result |

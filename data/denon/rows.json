@@ -180,7 +180,7 @@
     "denon_multipoint":"denon_switch", "denon_le_audio":"denon_switch"
   },
   "option_prefixes": {"denon_left_":"denon_gestures", "denon_right_":"denon_gestures"},
-  "action_start": {"denon_pair":"setting_action_start", "denon_key_remove":"setting_denon_key_remove"},
+  "action_start": {"denon_pair":"setting_denon_pair", "denon_key_remove":"setting_denon_key_remove"},
   "action_stop": {},
   "levels": {},
   "links": {},

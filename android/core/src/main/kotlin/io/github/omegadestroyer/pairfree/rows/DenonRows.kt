@@ -67,7 +67,7 @@ object DenonRows {
         ),
         actionStart = mapOf(
             "denon_key_remove" to "setting_denon_key_remove",
-            "denon_pair" to "setting_action_start",
+            "denon_pair" to "setting_denon_pair",
         ),
         options = mapOf(
             "denon_access" to mapOf(

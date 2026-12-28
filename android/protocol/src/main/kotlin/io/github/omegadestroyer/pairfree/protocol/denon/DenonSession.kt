@@ -67,6 +67,7 @@ public class DenonSession internal constructor(private val newNonce: () -> ByteA
     }
 
     override fun describe(message: String): String = message
+    override fun delayBeforeMs(message: String): Long = perl?.delayBeforeMs(message) ?: 0
     override fun answers(sent: String, got: Any): Boolean = got == sent
 
     override fun bytes(message: String): ByteArray {

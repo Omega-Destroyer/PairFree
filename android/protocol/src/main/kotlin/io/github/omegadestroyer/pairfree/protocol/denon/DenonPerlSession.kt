@@ -145,6 +145,16 @@ internal class DenonPerlSession(private val pro: Boolean, private val hasEq: Boo
     fun takeOutbox(): List<String> = listOfNotNull(outbox).also { outbox = null }
     fun allowed(id: String): Boolean = request?.let { it.id == id && !it.sent } == true
 
+    /** Firmware 450215 acknowledges Immersion before the DSP applies it; an immediate GET returns the old value. */
+    fun delayBeforeMs(id: String): Long {
+        val active = request ?: return 0
+        if (active.id != id || active.step != Step.VERIFY) return 0
+        return when (active.field) {
+            Field.IMMERSION, Field.SPATIAL -> 600
+            else -> 0
+        }
+    }
+
     /** Called only at transmission. Dropping or replacing a queued edit must never consume a counter. */
     fun packet(id: String): Gaia3Packet {
         require(allowed(id))

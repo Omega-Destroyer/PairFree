@@ -228,9 +228,10 @@ class DenonPerlSessionTest {
     private var tx = 5
     private var rx = 11
     private fun exchange(
-        expected: String, response: String, messages: List<String> = s.takeOutbox(), status: Byte = 0,
+        expected: String, response: String, messages: List<String> = s.takeOutbox(), status: Byte = 0, delay: Long = 0,
     ) {
         val id = messages.single()
+        assertEquals(delay, s.delayBeforeMs(id))
         val frame = s.bytes(id)
         val plain = DenonPerlGcm.open(
             key, nonce + byteArrayOf(0, 0, 0, tx.toByte()), byteArrayOf(),
@@ -267,17 +268,17 @@ class DenonPerlSessionTest {
         checkProfile(s.change(SettingChange.Toggle("denon_immersion", true))!!)
         exchange("011e01", "0300")
         exchange("011d01ff01", "")
-        exchange("011e01", "0301")
+        exchange("011e01", "0301", delay = 600)
         assertNull(s.change(level.copy(value = 7)))
         checkProfile(s.change(level)!!)
         exchange("011e01", "0301")
         exchange("011d010501", "")
-        exchange("011e01", "0501")
+        exchange("011e01", "0501", delay = 600)
         assertEquals(Setting.Level(level.key, 5, 0, 6), row("immersion_level"))
         checkProfile(s.change(SettingChange.Toggle("denon_spatial", true))!!)
         exchange("017a01", "00")
         exchange("017b0101", "")
-        exchange("017a01", "01")
+        exchange("017a01", "01", delay = 600)
         assertEquals(Setting.Toggle("denon_spatial", true), row("spatial"))
     }
 

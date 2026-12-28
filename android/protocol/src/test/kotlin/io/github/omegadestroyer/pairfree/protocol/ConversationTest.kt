@@ -101,6 +101,7 @@ class ConversationTest {
         private val opening: List<Int> = listOf(1, 2),
         private val never: Set<Int> = emptySet(),
         private val polled: List<Int> = emptyList(),
+        private val delayBefore: Map<Int, Long> = emptyMap(),
     ) : SessionTalk<Int>() {
         var failed = mutableListOf<Int>()
         override val state = EarbudState()
@@ -108,6 +109,7 @@ class ConversationTest {
         override fun start() = opening
         override fun poll() = polled
         override fun allowed(message: Int) = message !in never
+        override fun delayBeforeMs(message: Int) = delayBefore[message] ?: 0L
         override fun bytes(message: Int) = byteArrayOf(message.toByte())
         override fun answers(sent: Int, got: Any) = got == sent
         override fun unanswered(sent: Int): Boolean {
@@ -124,6 +126,19 @@ class ConversationTest {
         val job = backgroundScope.launch { conversation.run() }
         runCurrent()
         return conversation to job
+    }
+
+    @Test
+    fun delayedReadIsRecheckedBeforeEncodingAndSending() = runTest {
+        val wire = Wire(this)
+        val stale = mutableSetOf<Int>()
+        talking(Plain(Pacing(pollMs = 0), listOf(1, 2, 3, 4), stale, delayBefore = mapOf(2 to 600L, 3 to 600L)), wire)
+        advanceTimeBy(601)
+        assertEquals(listOf(1, 2), wire.bytes)
+        stale += 3
+        advanceTimeBy(600)
+        assertEquals(listOf(1, 2, 4), wire.bytes)
+        assertEquals(listOf(0L, 600L, 1200L), wire.times)
     }
 
     @Test

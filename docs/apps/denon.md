@@ -1,11 +1,11 @@
 ---
 layout: page
 title: "Open-source Denon Headphones alternative"
-description: "PairFree is a free, open-source app for Android, Windows and Linux. It supports Denon PerL Pro equaliser adjustments, PerL battery readings and settings on the AH-C500W and AH-C840NCW."
+description: "PairFree is a free, open-source app for Android, Windows and Linux. It supports listening profiles, noise control and touch assignments on Denon PerL and PerL Pro, plus settings on the AH-C500W and AH-C840NCW."
 permalink: /open-source-denon-app/
 ---
 
-PairFree is a free, open-source app for Android, Windows and Linux. It supports Denon PerL Pro equaliser adjustments, PerL battery readings and settings on the AH-C500W and AH-C840NCW.
+PairFree is a free, open-source app for Android, Windows and Linux. It supports listening profiles, noise control and touch assignments on Denon PerL and PerL Pro, plus settings on the AH-C500W and AH-C840NCW.
 
 PairFree does not need Denon Headphones to run, but only one app can hold the control connection to the earbuds at a time, so close Denon Headphones first.
 
@@ -14,8 +14,9 @@ PairFree does not need Denon Headphones to run, but only one app can hold the co
 Each model shows only the settings it has:
 
 - PerL and PerL Pro: check firmware, battery levels, the primary earbud and the connection between the earbuds.
-- PerL Pro firmware 450203 or later: enter your externally provisioned device key on the Sound tab to switch the equaliser on or off and adjust five bands for the active listening profile. PairFree works offline and forgets the key on disconnect.
-- AH-C500W and AH-C840NCW: check the codec, tap assignments and saved equaliser gains, and switch touch controls, the equaliser, Multi-point, Music Takeover and LE Audio on or off where supported.
+- On either PerL model, enter your externally provisioned device key on the Sound tab to switch saved profiles, compare Personalised and Neutral, adjust Immersion and output gain, choose noise control and assign gestures. You can also set ear detection and voice prompt volume. PairFree works offline and forgets the key on disconnect.
+- PerL Pro adds spatial audio, Multi-point and Music Takeover. Firmware 450203 or later also supports the five-band equaliser for the active listening profile.
+- AH-C500W and AH-C840NCW: check the codec, tap assignments and saved equaliser gains, set auto-pause, and switch touch controls, the equaliser, Multi-point, Music Takeover and LE Audio on or off where supported.
 - On the AH models, change noise control when the earbuds report it, enter discoverable mode or rename the pair.
 
 ## On Windows and Linux too
@@ -30,7 +31,7 @@ PairFree for Linux is the same program, drawn with GTK 4 and a system-tray icon.
 
 PairFree knows 4 Denon models. Models that have been tried on real earbuds: Denon PerL Pro.
 
-We verified a PerL Pro equaliser gain change and restored the original curve on firmware 450215 over Windows Bluetooth. The standard PerL is read-only. The AH models have not been tested on hardware yet.
+We verified profile and Personalised mode changes, an equaliser gain edit and restoration on PerL Pro firmware 450215 over Windows Bluetooth. The standard PerL and AH models still need hardware testing.
 
 If your model is not marked as tried, a device report from you adds it: see [how to help](https://github.com/Omega-Destroyer/PairFree#help-add-your-model).
 

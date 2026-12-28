@@ -1,35 +1,42 @@
 # Denon devices
 
 **PerL and PerL Pro** show firmware, battery levels for each earbud and the case when available, the primary earbud
-and the connection between the earbuds. These readings work without a key. PairFree can change Immersion and the touch
-assignments once unlocked, and switches the active listening profile and Personalised mode from the app's own command
-layout; those two await a hardware check on real earbuds. Use Denon Headphones for noise control and hearing profile
-creation. Close it before connecting with PairFree.
+and the connection between the earbuds. These readings work without a key. Close Denon Headphones before connecting.
 
-## PerL Pro equaliser
+## Unlock PerL settings
 
-On **PerL Pro firmware 450203 or later**, you can change the five-band equaliser for the active listening profile.
-You need the 16-byte device key provisioned for your own pair outside PairFree. PairFree has no network access
-and cannot obtain the key for you. Keep it private, including when filing a device report.
+On PerL firmware 250000 or later and PerL Pro firmware 450000 or later, open **Sound → Enter device key**.
+Enter the 16-byte key for this pair as 32 hexadecimal digits or standard padded Base64, then choose **Unlock**.
+PairFree works offline. You must already have the key. Never include it in a report.
 
-1. Connect, open **Sound → Enter device key**, and enter 32 hexadecimal digits or standard padded Base64. Choose **Unlock**.
-2. Check the listening profile shown. Turn **Equaliser** on to hear the changes. Move a band between −6 and +6 dB
-   in 0.1 dB steps. PairFree saves to the earbuds and checks the result after you stop adjusting the curve.
-3. Choose **Forget key and lock equaliser** or disconnect to clear the key. The saved sound stays on the earbuds.
-   Enter the key again after reconnecting. If a save could not be verified, unlock again to read what the earbuds kept.
+- **Home:** Choose Noise cancellation, Off or Transparency for the active personalised profile.
+- **Sound:** Switch between saved profiles, compare Personalised and Neutral, adjust Immersion or change output
+  gain. Turn down playback volume before changing gain. High gain can damage hearing. Use Denon Headphones
+  to create hearing profiles. PairFree shows occupied slots by number and hides the picker if only one is available.
+- **Controls:** Assign tap, double tap, triple tap and tap and hold separately on each side.
+- **Device:** Set auto-pause, auto-resume, deep sleep, transparency when one earbud is removed and voice prompt
+  volume. You can also make the earbuds discoverable for two minutes after confirmation.
+- **PerL Pro:** Spatial audio, Multi-point and Music Takeover are available when supported. From firmware 450203,
+  turn on **Sound → Equaliser** and adjust five bands from −6 to +6 dB in 0.1 dB steps for the active profile.
 
-We verified a gain change, restoration and read-back on **PerL Pro firmware 450215** over Windows Bluetooth.
-The standard PerL has no Pro EQ editor.
+PairFree shows settings as it reads them. Neutral hides profile-specific controls and has its own EQ on supported Pro firmware.
+Changing Multi-point or spatial audio can interrupt the connection. Choose **Forget key and lock settings**
+or disconnect to clear the key. Saved changes stay on the earbuds. If verification fails, unlock again to see
+what the earbuds saved.
+
+On **PerL Pro firmware 450215**, we checked profile switching, Personalised and Neutral modes, an EQ gain
+edit, ANC ↔ Transparency, spatial audio and several other settings over Windows Bluetooth. See the
+[hardware checks](../denon/PERL.md#evidence) for the changes tested and restored.
 
 ## AH-C500W and AH-C840NCW
 
 These models use a different protocol. PairFree checks the model on the connection and shows settings as
-the earbuds report them: battery, firmware, codec, touch controls, equaliser switch, Multi-point, Music Takeover and LE Audio.
+the earbuds report them: battery, firmware, codec, auto-pause, touch controls, equaliser switch, Multi-point, Music Takeover and LE Audio.
 Noise cancellation and transparency depend on the capabilities the earbuds report. PairFree can also show saved band gains
 and tap assignments, enter discoverable mode and change the Bluetooth name when both earbuds are connected.
 
 Changing LE Audio or Multi-point can disconnect the earbuds. PairFree asks before making the change. Editing the EQ curve,
-remapping gestures, auto-pause and Auracast are unavailable on the AH models.
+remapping gestures and Auracast are unavailable on the AH models.
 
 ## Models
 

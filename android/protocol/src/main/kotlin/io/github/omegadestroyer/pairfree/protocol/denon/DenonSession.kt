@@ -37,12 +37,18 @@ public class DenonSession internal constructor(private val newNonce: () -> ByteA
     public var received: Long = 0
         private set
 
-    override val state: EarbudState get() = current
+    override val state: EarbudState
+        get() {
+            val mode = perl?.noiseMode ?: return current
+            return current.copy(values = current.values + (Command.ANC_MODE to Value.Number(mode)), noiseModeValues = listOf(0, 1, 2))
+        }
     override val groups: List<SettingGroup> get() = connection + perl?.groups.orEmpty()
     public val bandEq: BandEq? get() = perl?.eq
     override val eq: Any? get() = bandEq?.let { it to it.eqReport }
     public fun eqMessages(frames: List<ByteArray>): List<String>? = perl?.eqMessages(frames)
     override fun change(change: SettingChange): List<String>? = perl?.change(change)
+    override fun set(command: Command, value: Int): List<String>? =
+        if (command == Command.ANC_MODE) perl?.setNoise(value) else null
     override fun unanswered(sent: String): Boolean = perl?.unanswered(sent) == true
     public fun end() {
         perl?.clear()

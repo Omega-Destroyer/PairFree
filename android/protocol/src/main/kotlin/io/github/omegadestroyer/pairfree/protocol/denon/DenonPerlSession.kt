@@ -50,6 +50,8 @@ internal class DenonPerlSession(private val pro: Boolean, private val hasEq: Boo
     private var slot = -1
     private var controls: DenonPerlControls? = null
     private var pairRequested = false
+    private var noiseRequested: Int? = null
+    val noiseMode: Int? get() = controls?.noiseMode
     // The EQ uses slot 3 in neutral mode. The selected hearing profile is a separate value.
     private var selected: Int? = null
     private val occupied = mutableListOf<Boolean>()
@@ -128,6 +130,12 @@ internal class DenonPerlSession(private val pro: Boolean, private val hasEq: Boo
         return takeOutbox()
     }
 
+    fun setNoise(mode: Int): List<String>? {
+        if (mode !in 0..2 || noiseMode == null || switching != null) return null
+        noiseRequested = mode
+        return startEdits()
+    }
+
     fun eqMessages(frames: List<ByteArray>): List<String>? {
         if (switching != null) return null
         val gains = eq?.takeGains(frames) ?: return null
@@ -161,6 +169,14 @@ internal class DenonPerlSession(private val pro: Boolean, private val hasEq: Boo
         if (desired != eq?.confirmed) {
             status = Status.SAVING
             schedule(Step.MODE)
+            return
+        }
+        noiseRequested?.let { mode ->
+            status = Status.SAVING
+            if (profileChecked) {
+                noiseRequested = null
+                schedule(Step.CHECK, Field.ANC_ENABLED, value = mode)
+            } else schedule(Step.MODE)
             return
         }
         while (settings.nextChange != null) {
@@ -204,7 +220,7 @@ internal class DenonPerlSession(private val pro: Boolean, private val hasEq: Boo
         if (active.step == Step.VERIFY_MODE) return 600
         if (active.step != Step.VERIFY) return 0
         return when (active.field) {
-            Field.IMMERSION, Field.SPATIAL -> 600
+            Field.IMMERSION, Field.SPATIAL, Field.ANC_ENABLED -> 600
             else -> 0
         }
     }
@@ -390,6 +406,7 @@ internal class DenonPerlSession(private val pro: Boolean, private val hasEq: Boo
                 advance()
             }
             Step.CHECK -> {
+                if (active.value >= 0) return noiseReply(active, data)
                 val settings = checkNotNull(controls)
                 val field = checkNotNull(active.field)
                 if (!settings.receive(field, data)) return false
@@ -399,14 +416,39 @@ internal class DenonPerlSession(private val pro: Boolean, private val hasEq: Boo
             }
             Step.SET -> {
                 if (data.isNotEmpty()) return false
-                schedule(Step.VERIFY, active.field, edit = active.edit)
+                if (active.value >= 0) schedule(Step.VERIFY, Field.ANC_ENABLED, edit = active.edit, value = active.value)
+                else schedule(Step.VERIFY, active.field, edit = active.edit)
             }
             Step.VERIFY -> {
+                if (active.value >= 0) return noiseReply(active, data)
                 val edit = checkNotNull(active.edit)
                 if (!data.contentEquals(edit.expected) || !checkNotNull(controls).receive(edit.field, data)) return false
                 advance()
             }
             else -> return false
+        }
+        return true
+    }
+
+    /** Read both ANC registers before editing and after each write. Never retry a write or cycle between them. */
+    private fun noiseReply(active: Request, data: ByteArray): Boolean {
+        val settings = checkNotNull(controls)
+        val field = checkNotNull(active.field)
+        val written = active.edit
+        if (written?.field == field && !data.contentEquals(written.expected)) return false
+        if (!settings.receive(field, data)) return false
+        if (field == Field.ANC_ENABLED) {
+            schedule(active.step, Field.ANC_LEVEL, edit = written, value = active.value)
+            return true
+        }
+        val next = settings.noiseEdit(active.value)
+        if (next == null) {
+            advance()
+        } else {
+            // Enable before choosing a level; reset the level before turning cancellation off.
+            val first = if (active.value == 0) Field.ANC_LEVEL else Field.ANC_ENABLED
+            if (written != null && (written.field != first || next.field == first)) return false
+            schedule(Step.SET, next.field, edit = next, value = active.value)
         }
         return true
     }
@@ -452,6 +494,7 @@ internal class DenonPerlSession(private val pro: Boolean, private val hasEq: Boo
         slot = -1
         controls = null
         pairRequested = false
+        noiseRequested = null
         selected = null
         occupied.clear()
         switching = null

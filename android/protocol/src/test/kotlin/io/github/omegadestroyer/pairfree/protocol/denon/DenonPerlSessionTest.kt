@@ -1,8 +1,10 @@
 package io.github.omegadestroyer.pairfree.protocol.denon
 
+import io.github.omegadestroyer.pairfree.protocol.Command
 import io.github.omegadestroyer.pairfree.protocol.Setting
 import io.github.omegadestroyer.pairfree.protocol.SettingChange
 import io.github.omegadestroyer.pairfree.protocol.SettingTab
+import io.github.omegadestroyer.pairfree.protocol.Value
 import io.github.omegadestroyer.pairfree.protocol.hexBytes
 import io.github.omegadestroyer.pairfree.protocol.str
 import kotlinx.serialization.json.jsonArray
@@ -274,6 +276,8 @@ class DenonPerlSessionTest {
             exchange("011e0$slot", "0301")
             exchange("017a0$slot", "00")
             exchange("01730$slot", "0812130b0d0c0000")
+            exchange("011b0$slot", "01")
+            exchange("01020$slot", "06")
         }
         exchange("001a00", first)
         exchange("001a01", second)
@@ -337,6 +341,7 @@ class DenonPerlSessionTest {
             if (off) {
                 assertNull(row("profile"))
                 assertNull(row("immersion"))
+                assertNull(s.set(Command.ANC_MODE, 1))
                 assertNull(s.change(third))
                 assertEquals("neutral", info("eq_profile"))
                 exchange("0041", "01")
@@ -413,6 +418,96 @@ class DenonPerlSessionTest {
         assertNull(row("personalised"))
         assertNull(s.change(third))
         assertTrue(s.takeOutbox().isEmpty())
+    }
+
+    @Test
+    fun noiseModesRecheckProfileAndVerifyBothRegistersAfterEachWrite() {
+        assertNull(s.set(Command.ANC_MODE, 1))
+        start()
+        profileReads()
+        assertEquals(listOf(0, 1, 2), s.state.noiseModeValues)
+        assertEquals(Value.Number(1), s.state.values[Command.ANC_MODE])
+        assertNull(s.set(Command.ANC_MODE, 3))
+        assertNull(s.set(Command.FIRMWARE_VERSION, 0))
+        checkProfile(s.set(Command.ANC_MODE, 2)!!)
+        noiseReads("01", "06")
+        exchange("01010100", "")
+        noiseReads("01", "00", verify = true)
+        assertEquals(Value.Number(2), s.state.values[Command.ANC_MODE])
+        checkProfile(s.set(Command.ANC_MODE, 0)!!)
+        noiseReads("01", "00")
+        exchange("01010106", "")
+        noiseReads("01", "06", verify = true)
+        exchange("011a0100", "")
+        noiseReads("00", "06", verify = true)
+        assertEquals(Value.Number(0), s.state.values[Command.ANC_MODE])
+        checkProfile(s.set(Command.ANC_MODE, 2)!!)
+        noiseReads("00", "06")
+        exchange("011a0101", "")
+        noiseReads("01", "06", verify = true)
+        exchange("01010100", "")
+        noiseReads("01", "00", verify = true)
+        assertEquals(Value.Number(2), s.state.values[Command.ANC_MODE])
+        assertTrue(s.takeOutbox().isEmpty())
+        s.change(forget)
+        assertFalse(s.state.supports(Command.ANC_MODE))
+        assertNull(s.set(Command.ANC_MODE, 0))
+    }
+
+    private fun noiseReads(enabled: String, level: String, verify: Boolean = false) {
+        exchange("011b01", enabled, delay = if (verify) 600 else 0)
+        exchange("010201", level)
+    }
+
+    @Test
+    fun noiseIndicationsRereadBothBytesAndRejectUnrecognisedLevels() {
+        start()
+        profileReads()
+        val indication = "ff0300036872000e000700".hexBytes()
+        s.feed(indication)
+        assertEquals(Value.Number(1), s.state.values[Command.ANC_MODE])
+        noiseReads("01", "00")
+        assertEquals(Value.Number(2), s.state.values[Command.ANC_MODE])
+        s.feed(indication)
+        noiseReads("01", "03")
+        assertFalse(s.state.supports(Command.ANC_MODE))
+        assertNull(s.set(Command.ANC_MODE, 1))
+        assertEquals("ready", info("eq_status"))
+        s.feed(indication)
+        exchange("011b01", "", status = 1)
+        exchange("010201", "06")
+        assertFalse(s.state.supports(Command.ANC_MODE))
+    }
+
+    @Test
+    fun wrongNoiseReadBackStopsBeforeTheSecondWrite() {
+        start()
+        profileReads()
+        checkProfile(s.set(Command.ANC_MODE, 0)!!)
+        noiseReads("01", "00")
+        exchange("01010106", "")
+        noiseReads("01", "00", verify = true)
+        assertEquals("failed", info("eq_status"))
+        assertTrue(s.takeOutbox().isEmpty())
+        assertFalse(s.state.supports(Command.ANC_MODE))
+    }
+
+    @Test
+    fun noiseChangesAreDroppedOnProfileEventsEvenBetweenWrites() {
+        start()
+        profileReads()
+        checkProfile(s.set(Command.ANC_MODE, 0)!!)
+        noiseReads("01", "00")
+        exchange("01010106", "")
+        noiseReads("01", "06", verify = true)
+        val queued = s.takeOutbox().single()
+        s.feed(event)
+        assertFalse(s.allowed(queued))
+        assertNull(s.set(Command.ANC_MODE, 0))
+        assertFalse(s.state.supports(Command.ANC_MODE))
+        exchange("0042", "00")
+        exchange("0041", "00")
+        exchange("018100", original.toHexString())
     }
 
     @Test

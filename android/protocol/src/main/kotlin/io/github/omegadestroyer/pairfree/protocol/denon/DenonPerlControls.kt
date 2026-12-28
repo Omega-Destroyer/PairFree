@@ -14,6 +14,8 @@ internal class DenonPerlControls(pro: Boolean, val slot: Int) {
         IMMERSION(DenonCommands.IMMERSION, true),
         SPATIAL(DenonCommands.SPATIAL, true),
         BUTTONS(DenonCommands.BUTTONS, true),
+        ANC_ENABLED(DenonCommands.PERL_ANC_ENABLED, true),
+        ANC_LEVEL(DenonCommands.PERL_ANC_LEVEL, true),
     }
 
     /** A SET need not have the same layout as the GET that confirms it. */
@@ -28,11 +30,15 @@ internal class DenonPerlControls(pro: Boolean, val slot: Int) {
             add(Field.IMMERSION)
             if (pro) add(Field.SPATIAL)
             add(Field.BUTTONS)
+            add(Field.ANC_ENABLED)
+            add(Field.ANC_LEVEL)
         }
     }
     private val supported = reads.toSet()
     val nextRead: Field? get() = reads.firstOrNull()
     val nextChange: SettingChange? get() = pending.values.firstOrNull()
+    var noiseMode: Int? = null
+        private set
 
     fun readParams(field: Field): ByteArray = if (field.perProfile) byteArrayOf(slot.toByte()) else byteArrayOf()
 
@@ -40,6 +46,10 @@ internal class DenonPerlControls(pro: Boolean, val slot: Int) {
         val field = when (identifier) {
             DenonWire.IMMERSION_CHANGED, DenonWire.IMMERSION_LEVEL_CHANGED -> Field.IMMERSION
             DenonWire.SPATIAL_CHANGED -> Field.SPATIAL
+            DenonWire.ANC_LEVEL_CHANGED -> {
+                if (Field.ANC_ENABLED in supported) reads.add(Field.ANC_ENABLED)
+                Field.ANC_LEVEL
+            }
             else -> return
         }
         if (field in supported) reads.add(field)
@@ -49,8 +59,7 @@ internal class DenonPerlControls(pro: Boolean, val slot: Int) {
     fun receive(field: Field, data: ByteArray?): Boolean {
         reads.remove(field)
         values.remove(field)
-        if (field !in supported || data == null) return false
-        val valid = when (field) {
+        val valid = field in supported && data != null && when (field) {
             Field.PAUSE -> data.size == 4 && detectionChoices.indices.all { data[it].toInt() in detectionOptions.indices } &&
                 data[3].toInt() in 0..1
             Field.GAIN -> data.size == 4
@@ -58,9 +67,34 @@ internal class DenonPerlControls(pro: Boolean, val slot: Int) {
             Field.IMMERSION -> data.size == 2 && data[0].toInt() in 0..DenonWire.IMMERSION_MAX && data[1].toInt() in 0..1
             Field.SPATIAL -> data.singleOrNull()?.toInt() in 0..1
             Field.BUTTONS -> buttons.valid(data)
+            Field.ANC_ENABLED -> data.singleOrNull()?.toInt() in 0..1
+            Field.ANC_LEVEL -> data.singleOrNull()?.toInt().let { it == 0 || it == DenonWire.ANC_LEVEL_MAX }
         }
         if (valid) values[field] = data
+        // Publish the two reads together. An unknown level must not turn into an editable preset.
+        if (field == Field.ANC_LEVEL || (field == Field.ANC_ENABLED && !valid)) {
+            noiseMode = when {
+                Field.ANC_ENABLED !in values || Field.ANC_LEVEL !in values -> null
+                values.getValue(Field.ANC_ENABLED)[0].toInt() == 0 -> 0
+                values.getValue(Field.ANC_LEVEL)[0].toInt() == DenonWire.ANC_LEVEL_MAX -> 1
+                else -> 2
+            }
+        }
         return valid
+    }
+
+    /** Home uses 0 off, 1 cancellation and 2 transparency. Each command addresses just the current profile. */
+    fun noiseEdit(mode: Int): Edit? {
+        val enabled = values.getValue(Field.ANC_ENABLED)[0].toInt()
+        val level = values.getValue(Field.ANC_LEVEL)[0].toInt()
+        val wanted = if (mode == 2) 0 else DenonWire.ANC_LEVEL_MAX
+        val (field, value) = when {
+            mode != 0 && enabled == 0 -> Field.ANC_ENABLED to 1
+            level != wanted -> Field.ANC_LEVEL to wanted
+            mode == 0 && enabled == 1 -> Field.ANC_ENABLED to 0
+            else -> return null
+        }
+        return Edit(field, byteArrayOf(slot.toByte(), value.toByte()), byteArrayOf(value.toByte()))
     }
 
     val groups: List<SettingGroup>

@@ -36,6 +36,12 @@
     "setting_denon_pause_none": "Never",
     "setting_denon_pause_one": "When either earbud is removed",
     "setting_denon_pause_both": "When both earbuds are removed",
+    "setting_denon_resume": "Auto-resume",
+    "setting_denon_resume_one": "When either earbud is inserted",
+    "setting_denon_resume_both": "When both earbuds are inserted",
+    "setting_denon_sleep": "Deep sleep",
+    "setting_denon_sleep_note": "Choosing Never can shorten battery life.",
+    "setting_denon_removal_transparency": "Transparency when one earbud is removed",
     "setting_denon_prompt": "Voice prompt volume",
     "setting_denon_prompt_low": "Low",
     "setting_denon_prompt_medium": "Medium",
@@ -83,6 +89,9 @@
     "denon_eq_status": "setting_denon_eq_status",
     "denon_eq_profile": "setting_denon_eq_profile",
     "denon_pause": "setting_denon_pause",
+    "denon_resume": "setting_denon_resume",
+    "denon_sleep": "setting_denon_sleep",
+    "denon_removal_transparency": "setting_denon_removal_transparency",
     "denon_prompt": "setting_denon_prompt",
     "denon_touch": "setting_denon_touch",
     "denon_eq": "setting_denon_eq",
@@ -110,6 +119,7 @@
   },
   "title_prefixes": {},
   "notes": {
+    "denon_sleep":"setting_denon_sleep_note",
     "denon_takeover":"setting_denon_takeover_note", "denon_rename":"setting_denon_name_note",
     "denon_immersion":"setting_denon_immersion_note", "denon_spatial":"setting_denon_spatial_note"
   },
@@ -142,6 +152,7 @@
     "denon_link": {"connected":"connected", "disconnected":"disconnected"},
     "denon_switch": {"off":"off", "on":"on"},
     "denon_pause_choices": {"never":"setting_denon_pause_none", "one":"setting_denon_pause_one", "both":"setting_denon_pause_both"},
+    "denon_resume_choices": {"never":"setting_denon_pause_none", "one":"setting_denon_resume_one", "both":"setting_denon_resume_both"},
     "denon_prompt_levels": {"low":"setting_denon_prompt_low", "medium":"setting_denon_prompt_medium", "high":"setting_denon_prompt_high"},
     "denon_gestures": {
       "none":"action_none", "play_pause":"action_play_pause", "next":"action_next", "previous":"action_previous",
@@ -156,6 +167,7 @@
   "option_keys": {
     "denon_eq_status":"denon_access", "denon_eq_profile":"denon_profiles", "denon_profile":"denon_profiles",
     "denon_pause":"denon_pause_choices", "denon_prompt":"denon_prompt_levels",
+    "denon_resume":"denon_resume_choices", "denon_sleep":"denon_pause_choices",
     "denon_primary":"denon_sides", "denon_peer":"denon_link",
     "denon_multipoint":"denon_switch", "denon_le_audio":"denon_switch"
   },

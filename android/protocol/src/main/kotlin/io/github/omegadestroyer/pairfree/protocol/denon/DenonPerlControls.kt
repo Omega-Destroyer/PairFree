@@ -51,8 +51,8 @@ internal class DenonPerlControls(pro: Boolean, val slot: Int) {
         values.remove(field)
         if (field !in supported || data == null) return false
         val valid = when (field) {
-            Field.PAUSE -> data.size == 4 && data[0].toInt() in pauses.indices &&
-                data[1].toInt() in 0..2 && data[2].toInt() in 0..2 && data[3].toInt() in 0..1
+            Field.PAUSE -> data.size == 4 && detectionChoices.indices.all { data[it].toInt() in detectionOptions.indices } &&
+                data[3].toInt() in 0..1
             Field.PROMPT -> data.size == 4 && data[3].toInt() in prompts
             Field.MULTIPOINT -> data.size == 3 && data.all { it.toInt() in 0..1 }
             Field.IMMERSION -> data.size == 2 && data[0].toInt() in 0..DenonWire.IMMERSION_MAX && data[1].toInt() in 0..1
@@ -76,7 +76,12 @@ internal class DenonPerlControls(pro: Boolean, val slot: Int) {
             if (sound.isNotEmpty()) add(SettingGroup("denon_sound", SettingTab.SOUND, sound))
             values[Field.BUTTONS]?.let { addAll(buttons.groups(it)) }
             val playback = buildList {
-                values[Field.PAUSE]?.let { add(Setting.Choice("denon_pause", pauses[it[0].toInt()], pauses)) }
+                values[Field.PAUSE]?.let { record ->
+                    for ((index, key) in detectionChoices.withIndex()) {
+                        add(Setting.Choice(key, detectionOptions[record[index].toInt()], detectionOptions))
+                    }
+                    add(Setting.Toggle("denon_removal_transparency", record[3].toInt() == 1))
+                }
                 values[Field.PROMPT]?.let { add(Setting.Choice("denon_prompt", prompts[it[3].toInt()], prompts.values.toList())) }
             }
             if (playback.isNotEmpty()) add(SettingGroup("denon_playback", SettingTab.DEVICE, playback))
@@ -122,10 +127,15 @@ internal class DenonPerlControls(pro: Boolean, val slot: Int) {
                 val expected = byteArrayOf(if (change.on) 1 else 0)
                 Edit(Field.SPATIAL, readParams(Field.SPATIAL) + expected, expected)
             }
-            "denon_pause" -> {
-                val index = pauses.indexOf(option).takeIf { it >= 0 } ?: return null
+            in detectionChoices, "denon_removal_transparency" -> {
                 val updated = values[Field.PAUSE]?.copyOf() ?: return null
-                updated[0] = index.toByte()
+                if (change.key == "denon_removal_transparency") {
+                    if (change !is SettingChange.Toggle) return null
+                    updated[3] = if (change.on) 1 else 0
+                } else {
+                    val index = detectionOptions.indexOf(option).takeIf { it >= 0 } ?: return null
+                    updated[detectionChoices.indexOf(change.key)] = index.toByte()
+                }
                 Edit(Field.PAUSE, updated, updated)
             }
             "denon_prompt" -> {
@@ -157,7 +167,8 @@ internal class DenonPerlControls(pro: Boolean, val slot: Int) {
     }
 
     private companion object {
-        val pauses = listOf("never", "one", "both")
+        val detectionChoices = listOf("denon_pause", "denon_resume", "denon_sleep")
+        val detectionOptions = listOf("never", "one", "both")
         val prompts = mapOf(-10 to "low", 0 to "medium", 10 to "high")
     }
 }

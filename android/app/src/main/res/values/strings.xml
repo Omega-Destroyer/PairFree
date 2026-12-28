@@ -3433,9 +3433,15 @@
     <string name="setting_denon_prompt_high">High</string>
     <string name="setting_denon_prompt_low">Low</string>
     <string name="setting_denon_prompt_medium">Medium</string>
+    <string name="setting_denon_removal_transparency">Transparency when one earbud is removed</string>
     <string name="setting_denon_rename">Device name</string>
+    <string name="setting_denon_resume">Auto-resume</string>
+    <string name="setting_denon_resume_both">When both earbuds are inserted</string>
+    <string name="setting_denon_resume_one">When either earbud is inserted</string>
     <string name="setting_denon_save">Save on both earbuds</string>
     <string name="setting_denon_signal">Signal between earbuds (dBm)</string>
+    <string name="setting_denon_sleep">Deep sleep</string>
+    <string name="setting_denon_sleep_note">Choosing Never can shorten battery life.</string>
     <string name="setting_denon_sound">Sound</string>
     <string name="setting_denon_spatial_note">Changing spatial audio may briefly interrupt playback.</string>
     <string name="setting_denon_takeover">Music Takeover</string>

@@ -532,6 +532,36 @@ class DenonPerlSessionTest {
     }
 
     @Test
+    fun headDetectionSettingsEditOneByteAtATimeAgainstFreshRecords() {
+        start()
+        deviceReads()
+        val resume = SettingChange.Choice("denon_resume", "both")
+        val sleep = SettingChange.Choice("denon_sleep", "one")
+        val transparency = SettingChange.Toggle("denon_removal_transparency", false)
+        assertEquals("one", (row("resume") as Setting.Choice).value)
+        assertEquals("both", (row("sleep") as Setting.Choice).value)
+        assertEquals(Setting.Toggle(transparency.key, false), row("removal_transparency"))
+        assertNull(s.change(resume.copy(option = "sometimes")))
+        assertNull(s.change(sleep.copy(key = transparency.key)))
+        exchange("0166", "00010201", s.change(resume)!!)
+        assertTrue(s.change(sleep)!!.isEmpty())
+        assertTrue(s.change(transparency)!!.isEmpty())
+        exchange("016700020201", "")
+        exchange("0166", "00020201")
+        exchange("0166", "00020201")
+        exchange("016700020101", "")
+        exchange("0166", "00020101")
+        exchange("0166", "00020101")
+        exchange("016700020100", "")
+        exchange("0166", "00020100")
+        assertEquals("never", (row("pause") as Setting.Choice).value)
+        assertEquals("both", (row("resume") as Setting.Choice).value)
+        assertEquals("one", (row("sleep") as Setting.Choice).value)
+        assertEquals(Setting.Toggle(transparency.key, false), row("removal_transparency"))
+        assertEquals("ready", info("eq_status"))
+    }
+
+    @Test
     fun freshChecksPreserveSiblingFieldsAndQueueUserChanges() {
         val pause = SettingChange.Choice("denon_pause", "both")
         val prompt = SettingChange.Choice("denon_prompt", "low")

@@ -22,7 +22,7 @@ UGREEN's native code carries two generations of earbuds:
   Pro, G3 Air, ClipBuds, HiTune A3, Dots, Max2/Max5/Max5c/Max6, Studio Pro, Studio Max2, Retro3, Studio Plus, H6 Pro/H6 Pro+, LightBuds Pro, H6 Magic, LightBuds
   Magic, S8, ClipBuds Pro (JieLi, 26 models); HiTune S7/S7 Air, FitBuds, T6 Magic, EchoBuds Magic, S6 Magic, S6 Pro, ClipBuds2, ClipBuds Magic, H5 Pro, LightBuds
   (Realtek, 11 models). **22 of the 26 JieLi models are built this pass** (data/completeness.json, `ugreen-legacy-jieli-classic`; `UgreenLegacyJieliSession`,
-  `protocol/ugreen/UgreenLegacyJieli.kt`): battery and firmware only, over JieLi's own RCSP (the same frames and opcodes `RcspFrame`/`RcspParser`,
+  `protocol/ugreen/UgreenLegacyJieli.kt`): battery and firmware, and on the probed Studio Max2 also the JieLi equalizer and key-settings rows, over JieLi's own RCSP (the same frames and opcodes `RcspFrame`/`RcspParser`,
   `protocol/qcy/RcspFrame.kt`, already carry for QCY, HOCO, Goboult, KZ and boAt's JieLi models) on the standard classic RFCOMM SPP channel every current-
   generation model already uses. What settled the transport question the previous pass in this file left open: `com.ugreen.common.BleUUIDs`'s own static
   per-model map (`E:/Builds/ugreen-2026-12-25/jadx-out/sources/com/ugreen/common/BleUUIDs.java`) is read by
@@ -60,7 +60,9 @@ UGREEN's native code carries two generations of earbuds:
   `createRfcommSocketToServiceRecord` is the only transport these use), and `com.ugreen.unisdk.bluetooth.ota.{OtaManagerFactory,JLOTAManager,H5OtaManager,
   OtaImp}` (the OTA path that chains back to the same `BluetoothConnection`). No touch-control, noise-mode or equalizer write was traced to any of the 22
   JieLi or 11 Realtek models from `com.ugreen`'s own code (only the generic JieLi SDK's own attributes, the Realtek reads above, and the generic OTA path
-  reference them), so `UgreenLegacyJieliSession` and `UgreenRealtekSession` send only the reads their own SDKs define; building anything further for these
+  reference them). Hardware probes on a Studio Max2 (HP205) then confirmed the JieLi SDK's own public EQ attribute 4 and key-settings attribute 2, so
+  `UgreenLegacyJieliSession` reads and writes those as well (section 2); the model exposes no ANC, transparency, wear, spatial or LDAC controls, and its
+  other JieLi attributes were not added. `UgreenRealtekSession` still sends only the reads its own SDK defines; building anything further for these
   specific models would need a device report or a capture of the app itself talking to one.
 
 PairFree matches the 14 current-generation names exactly (`UgreenModels.fromName`), the 22 classic-RFCOMM legacy JieLi names exactly
@@ -85,6 +87,30 @@ it strictly. A response's first payload byte is a status (0 success); PairFree d
 `ugreen-red-security-mode`): whether a real current-generation earbud actually demands the encrypted mode, or always accepts plaintext, is not settled by the
 schema alone; a device report (or a connection failure from a real pair) is the only way to know. PairFree's own code was read for this (`ProtocolHandshake.java`,
 `SchemeProtocolChannel.java`) rather than left unchecked.
+
+### Legacy JieLi RCSP: equalizer and physical keys
+
+Hardware probes on a UGREEN Studio Max2 (HP205) (no address or serial recorded) confirmed the stock JieLi RCSP attributes below over the same classic
+RFCOMM channel; they are not in UGREEN's current schema. `UgreenLegacyJieliSession` implements them on the same `RcspFrame`/`RcspParser` framing as the
+other JieLi sessions.
+
+- **Equalizer**: public system information `GET_SYS_INFO` `0x07` with payload `FF 00 00 00 10` (public function byte `0xFF`, bit mask `0x10`) answers with
+  `FF 0C 04 <mode> <10 signed gains>`, i.e. length-type-value attribute `0x04` of 11 bytes. `SET_SYS_INFO` `0x08` writes the same `FF 0C 04 ...` record; the
+  earbuds also send unsolicited `SYS_INFO_AUTO_UPDATE` `0x09` commands (`wantsAnswer=false`) with that record after a write. PairFree reads up to ten fixed bands
+  at 31, 63, 125, 250, 500, 1000, 2000, 4000, 8000 and 16000 Hz, with gains in whole dB on the wire's signed byte range (-128..127), clipped by the session
+  from the UI's -12..+12 dB range. Modes 0..5 are the fixed presets Natural (`0,0,0,0,0,0,0,0,0,0`), Rock (`-2,0,2,4,-2,-2,0,0,4,4`), Pop
+  (`3,1,0,-2,-4,-4,-2,0,1,2`), Classical (`0,8,8,4,0,0,0,0,2,2`), Jazz (`0,0,0,4,4,4,0,2,3,4`) and Country (`-2,0,0,2,2,0,0,0,4,4`); mode 6 is the user's
+  custom curve and keeps the supplied ten gains. Modes 7..9 fell back to mode 6 and `0xFF` to mode 0 on the device; PairFree ignores anything except modes 0..6
+  with exactly ten gains. The device does not set the dynamic-curve bit (`0x80`), and PairFree treats it as unsupported. The custom curve is not restored on
+  connect, matching the other JieLi sessions.
+- **Physical keys**: `ADV_GET` `0xC1` with mask bit 2 (`00 00 00 04`) answers with attribute `0x02`, a sequence of three-byte triples `side, gesture,
+  function`. The Studio Max2 reported `01 01 05`, `02 01 05`, `01 02 06`, `02 02 06` (side 1/2, single/double, play_pause/answer); it reports only
+  gestures 1 and 2, but PairFree labels the sides "Button 1" and "Button 2" because the side-to-left/right mapping on this headphone was not established.
+  `ADV_SET` `0xC0` writes one triple as length-type-value `04 02 <side> <gesture> <function>` (side 1..2, gesture 1 single, 2 double, 3 triple, 4 long); after a
+  write the earbuds send `0xC4` (`ADV_REQUEST_OPERATION`, flags `0xC0`), which PairFree answers with status 0 and an empty payload and follows with a key read.
+  The stock JieLi function values are: 0 none, 3 previous, 4 next, 5 play/pause, 6 answer, 7 hang up, 8 call back, 9 volume up, 10 volume down, 11 take photo;
+  PairFree offers only the values the earbuds reported and these. Nothing else is sent: no noise-mode/ANC attribute (11), no in-ear/wear attribute (12), no
+  transparency, spatial audio or LDAC, no factory reset, OTA or reboot.
 
 ## 3. queryHeadphoneStatus (`0x01`) and queryFeatureConfiguration (`0xFE`)
 

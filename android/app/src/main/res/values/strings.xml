@@ -4457,6 +4457,14 @@
     <string name="setting_ugreen_group_touch_keys">Touch controls</string>
     <string name="setting_ugreen_healthy_use_reminder">Healthy use reminder</string>
     <string name="setting_ugreen_high_quality_audio">High-resolution audio</string>
+    <string name="setting_ugreen_jieli_key_1_double">Button 1: double press</string>
+    <string name="setting_ugreen_jieli_key_1_long">Button 1: press and hold</string>
+    <string name="setting_ugreen_jieli_key_1_single">Button 1: single press</string>
+    <string name="setting_ugreen_jieli_key_1_triple">Button 1: triple press</string>
+    <string name="setting_ugreen_jieli_key_2_double">Button 2: double press</string>
+    <string name="setting_ugreen_jieli_key_2_long">Button 2: press and hold</string>
+    <string name="setting_ugreen_jieli_key_2_single">Button 2: single press</string>
+    <string name="setting_ugreen_jieli_key_2_triple">Button 2: triple press</string>
     <string name="setting_ugreen_key_anc_double">ANC key: double press</string>
     <string name="setting_ugreen_key_anc_long">ANC key: press and hold</string>
     <string name="setting_ugreen_key_anc_single">ANC key: single press</string>
@@ -4483,6 +4491,9 @@
     <string name="setting_ugreen_o_healthy_3h">Every 3 hours</string>
     <string name="setting_ugreen_o_healthy_4h">Every 4 hours</string>
     <string name="setting_ugreen_o_healthy_off">Off</string>
+    <string name="setting_ugreen_o_jieli_key_answer">Answer call</string>
+    <string name="setting_ugreen_o_jieli_key_hang_up">Hang up</string>
+    <string name="setting_ugreen_o_jieli_key_take_photo">Take photo</string>
     <string name="setting_ugreen_o_key_ai_continuous_chat">AI continuous chat</string>
     <string name="setting_ugreen_o_key_ai_conversation">AI conversation (hold to talk)</string>
     <string name="setting_ugreen_o_key_ai_recording">AI recording</string>

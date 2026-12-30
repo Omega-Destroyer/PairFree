@@ -11,6 +11,10 @@ import kotlin.concurrent.atomics.AtomicInt
 import kotlin.time.TimeMark
 import kotlin.time.TimeSource
 import kotlinx.cinterop.addressOf
+import kotlinx.cinterop.alloc
+import kotlinx.cinterop.convert
+import kotlinx.cinterop.memScoped
+import kotlinx.cinterop.ptr
 import kotlinx.cinterop.usePinned
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
@@ -22,13 +26,20 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.io.IOException
+import platform.posix.EAGAIN
+import platform.posix.EINTR
+import platform.posix.EWOULDBLOCK
 import platform.posix.MSG_NOSIGNAL
+import platform.posix.POLLIN
+import platform.posix.POLLOUT
 import platform.posix.SHUT_RDWR
 import platform.posix.close as closeSocket
+import platform.posix.errno
+import platform.posix.poll
+import platform.posix.pollfd
 import platform.posix.recv
 import platform.posix.send
 import platform.posix.shutdown
-import platform.posix.errno
 
 /**
  * The classic serial channel, over BlueZ's `org.bluez.Profile1` mechanism ([LinuxProfile]): BlueZ itself opens the
@@ -83,9 +94,7 @@ internal class LinuxRfcommLink(
             while (sent < frame.size) {
                 if (!beginIo(fd)) throw IOException("RFCOMM channel closed")
                 val count = try {
-                    frame.usePinned {
-                        send(fd, it.addressOf(sent), (frame.size - sent).toULong(), MSG_NOSIGNAL)
-                    }
+                    sendReady(fd, frame, sent)
                 } finally {
                     endIo()
                 }
@@ -111,7 +120,7 @@ internal class LinuxRfcommLink(
             if (fd < 0) throw IOException("RFCOMM channel closed")
             if (!beginIo(fd)) throw IOException("RFCOMM channel closed")
             val count = try {
-                buffer.usePinned { recv(fd, it.addressOf(0), buffer.size.toULong(), 0) }
+                receiveReady(fd, buffer)
             } finally {
                 endIo()
             }
@@ -126,18 +135,62 @@ internal class LinuxRfcommLink(
             if (fd == CLOSED) return
             if (descriptor.compareAndSet(fd, CLOSED)) {
                 if (fd >= 0) {
-                    // Wakes a blocked recv() (returns 0) and a blocked send() (fails) at once, without yet freeing
-                    // the fd number for the kernel to reuse.
+                    // Wakes a blocked recv() (returns 0), a blocked send() (fails) and a poll() at once, without yet
+                    // freeing the fd number for the kernel to reuse.
                     shutdown(fd, SHUT_RDWR)
-                    // Every send()/reads() syscall checks descriptor against its own fd before running one; this
-                    // waits for whichever are already past that check (and so still own a use of this fd) to finish,
-                    // which shutdown() above makes prompt, before the fd number is actually freed by closeSocket.
+                    // Every read/write checks descriptor against its own fd before running one; this waits for
+                    // whichever are already past that check (and so still own a use of this fd) to finish, which
+                    // shutdown() above makes prompt, before the fd number is actually freed by closeSocket.
                     while (inFlight.load() > 0) Unit
                     closeSocket(fd)
                 }
                 return
             }
         }
+    }
+
+    /**
+     * BlueZ hands the RFCOMM descriptor over non-blocking, just as it does GATT's descriptors ([LinuxGatt]);
+     * a `recv()` that finds nothing waiting is [EAGAIN], not the end of the channel. Wait with `poll` and try again.
+     * Runs inside [beginIo]/[endIo] so [close]'s shutdown wakes the wait and its fd cannot be reused underneath us.
+     */
+    private fun receiveReady(fd: Int, buffer: ByteArray): Long = memScoped {
+        val waiting = alloc<pollfd>()
+        waiting.fd = fd
+        waiting.events = POLLIN.convert()
+        waiting.revents = 0
+        while (true) {
+            val count = buffer.usePinned { recv(fd, it.addressOf(0), buffer.size.toULong(), 0) }
+            if (count >= 0L) return@memScoped count
+            val failure = errno
+            if (failure == EINTR) continue
+            if (failure != EAGAIN && failure != EWOULDBLOCK) return@memScoped -1L
+            waiting.revents = 0
+            val ready = poll(waiting.ptr, 1.convert(), -1)
+            if (ready < 0 && errno != EINTR) return@memScoped -1L
+        }
+        @Suppress("UNREACHABLE_CODE")
+        0L
+    }
+
+    /** The send side of [receiveReady]: wait for room when the non-blocking socket's buffer is full. */
+    private fun sendReady(fd: Int, frame: ByteArray, offset: Int): Long = memScoped {
+        val waiting = alloc<pollfd>()
+        waiting.fd = fd
+        waiting.events = POLLOUT.convert()
+        waiting.revents = 0
+        while (true) {
+            val count = frame.usePinned { send(fd, it.addressOf(offset), (frame.size - offset).toULong(), MSG_NOSIGNAL) }
+            if (count >= 0L) return@memScoped count
+            val failure = errno
+            if (failure == EINTR) continue
+            if (failure != EAGAIN && failure != EWOULDBLOCK) return@memScoped -1L
+            waiting.revents = 0
+            val ready = poll(waiting.ptr, 1.convert(), -1)
+            if (ready < 0 && errno != EINTR) return@memScoped -1L
+        }
+        @Suppress("UNREACHABLE_CODE")
+        0L
     }
 
     private companion object {

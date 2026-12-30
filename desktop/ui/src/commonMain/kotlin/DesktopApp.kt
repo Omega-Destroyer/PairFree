@@ -10,6 +10,7 @@ import io.github.omegadestroyer.pairfree.eq.EqOpener
 import io.github.omegadestroyer.pairfree.eq.Equalizer
 import io.github.omegadestroyer.pairfree.protocol.Command
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
+import io.github.omegadestroyer.pairfree.protocol.Form
 import io.github.omegadestroyer.pairfree.brands.ReportInfo
 import io.github.omegadestroyer.pairfree.brands.SoundcoreDriver
 import io.github.omegadestroyer.pairfree.brands.SoundpeatsDriver
@@ -553,8 +554,14 @@ class DesktopApp(
     }
 
     private fun batteryLine(state: EarbudState): String? {
+        val form = device?.let { modelOf(it, state)?.form }
         fun part(prefix: String, v: Int?) = v?.let { "$prefix ${strings.text("percent", it)}" }
-        return listOfNotNull(part("L", state.batteryLeft), part("R", state.batteryRight), part("C", state.batteryCase)).takeIf { it.isNotEmpty() }?.joinToString("  ")
+        val parts = if (form == Form.HEADPHONES || form == Form.SPEAKER) {
+            listOfNotNull(state.batteryLeft?.let { strings.text("percent", it) }, part("C", state.batteryCase))
+        } else {
+            listOfNotNull(part("L", state.batteryLeft), part("R", state.batteryRight), part("C", state.batteryCase))
+        }
+        return parts.takeIf { it.isNotEmpty() }?.joinToString("  ")
     }
 
     private data class ContentKey(

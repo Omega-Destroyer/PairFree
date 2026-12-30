@@ -27,7 +27,8 @@ import io.github.omegadestroyer.pairfree.protocol.ugreen.UgreenSession
  * RFCOMM dispatch and the same standard SPP UUID), get the same two reads through [UgreenRealtekSession]. The rest
  * (two BLE JieLi models, two on a bespoke BLE module) are not covered here (data/completeness.json's
  * `ugreen-legacy-chip-models`). Recognised by the model names of the app's device-registration files and, as a
- * fallback, by the brand word, so an unlisted product still gets what its features offer. Not tried on any device.
+ * fallback, by the brand word, so an unlisted product still gets what its features offer. Battery and firmware reads were checked on a Studio Max2
+ * (firmware 0.1.4); other devices are untried.
  */
 object UgreenSpec : BrandSpec(Brand.UGREEN) {
     override val officialApp = "UGREEN Audio"
@@ -53,12 +54,15 @@ object UgreenSpec : BrandSpec(Brand.UGREEN) {
         return Paired(address, name, brand, null, known?.name ?: legacy ?: bbpro)
     }
 
-    override fun model(device: Paired, state: EarbudState): Model = Model(
-        code = product(device)?.name ?: legacyJieli(device) ?: realtek(device) ?: "UGREEN",
-        names = listOf(device.name),
-        family = "ugreen",
-        form = Form.EARBUDS,
-    )
+    override fun model(device: Paired, state: EarbudState): Model {
+        val legacy = legacyJieli(device)
+        return Model(
+            code = product(device)?.name ?: legacy ?: realtek(device) ?: "UGREEN",
+            names = listOf(device.name),
+            family = "ugreen",
+            form = if (legacy != null && UgreenLegacyJieliModels.isHeadphones(legacy)) Form.HEADPHONES else Form.EARBUDS,
+        )
+    }
 
     override fun driver(device: Paired, host: DriverHost): BrandDriver {
         legacyJieli(device)?.let { return UgreenJieliDriver(host, it) }

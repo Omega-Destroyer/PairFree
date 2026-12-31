@@ -121,3 +121,50 @@ boundaries and the configuration matched from the vendor source.
 - Physical testing of the added controls and the discovery-dependent GATT
   layouts remains open. The [command reference](COMMANDS.md) records the
   APK and public catalogue evidence.
+
+## Bass BC1
+
+The [BC1 quick guide](https://www.manualslib.com/manual/4015521/Baseus-Bass-Bc1.html?page=15)
+lists low latency, three spatial modes and bass boost. The static layout in
+`catalogue.json` omits them. Keep the APK evidence intact. Only the exact
+direct RFCOMM product uses `BaseusBc1` in the catalogue session.
+
+* Read `23`, `42` and `53` once on connect. Only a binary `23` enables
+  `24`. A missing answer times out after 800 ms. Silence cannot establish that
+  firmware lacks a feature.
+* On firmware **3.0.15**, use the reported mapping below. Skip the queued
+  `55` query once the firmware is known. Ignore saved calibration without
+  changing it. Each control still needs a valid live reading.
+* Other firmware also queries `55`. Label one observation per connection in Device after changing the official
+  app settings. Three distinct observed spatial IDs in 0–2 map to Normal,
+  Music and Cinema. Only the observed Normal ID permits EQ once mapped.
+* Compare the two Normal readings with just bass changed. Exactly one of
+  `53` and `55` must change from zero to one, while the other stays constant
+  or absent. Send only the matching `54` or `56` flag, never both.
+* The local calibration is keyed by device and firmware. Clearing it sends
+  nothing. There are no assumed defaults. The report includes read outcomes
+  and the last write result. Only acknowledgement 01 plus a matching new
+  read counts as confirmed.
+
+### Owner report on firmware 3.0.15
+
+The owner tested low latency, notification buttons, bass boost and all
+three spatial modes with the calibration build. The PairFree 0.45.0-dev
+Android report from 2026-12-31 identifies a direct RFCOMM Bass BC1.
+
+| Read or acknowledgement | Payload | Meaning |
+|---|---|---|
+| 19 | 00 30 0F 30 0F | Firmware 3.0.15 |
+| 23 | 00 | Low latency off |
+| 42, 43 | 00, 01 | Normal, with successful write and matching readback |
+| 53, 54 | 01, 01 | Bass boost on and write acknowledged |
+| 55 | No reply | Timed out on this connection |
+| 30 | 0A | Acoustic preset |
+
+The four labelled observations mapped Normal to 0, Music to 1 and Cinema
+to 2 and selected the 53/54 pair. The report contains the final Normal
+reading. The owner then confirmed the automatic build worked without
+calibration, the settings persisted after reconnecting and changes synced
+in both directions with the Baseus app. Replay tests also cover first use
+without saved samples. EQ interaction was not separately confirmed on
+hardware.

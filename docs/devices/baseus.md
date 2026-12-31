@@ -10,6 +10,16 @@ require service discovery connect when the device exposes a known Baseus command
 service. See the [implementation and verification notes](../baseus/IMPLEMENTATION.md)
 and [APK model catalogue](../baseus/MODELS.md).
 
+An owner of the standard **Bass BC1** confirmed low latency, notification
+buttons, bass boost and all three spatial modes (Normal, Music and Cinema).
+**Firmware 3.0.15** needs no calibration. The controls appear after valid
+replies from the earbuds. On other firmware, use **Device → BC1 sound
+calibration** for spatial sound and bass boost. Set one
+combination in the Baseus app, close it, reconnect in PairFree and record it.
+Repeat for Normal with bass off, Normal with bass on, Music and Cinema.
+The four readings stay local to that pair and firmware. Conflicting readings
+leave the affected control unavailable. [Protocol and test notes](../baseus/IMPLEMENTATION.md#bass-bc1).
+
 Where a model takes a custom curve, each band's frequency and Q (width) can also be changed. Not yet tried on
 headphones or earbuds.
 
@@ -31,7 +41,7 @@ headphones or earbuds.
 | Baseus AS01 | BA/AA over RFCOMM | Battery and firmware, multipoint and saved devices, custom EQ, button assignments | App-derived |
 | Baseus AS01 Air | 78 9C over RFCOMM | Battery and firmware, spatial modes, multipoint and saved devices, custom EQ, button assignments | App-derived |
 | Baseus Bass 1+ | BA/AA over RFCOMM | Battery and firmware, custom EQ, presets, button assignments | App-derived |
-| Baseus Bass BC1 | BA/AA over RFCOMM | Battery and firmware, multipoint and saved devices, custom EQ, presets, button assignments | App-derived |
+| Baseus Bass BC1 | BA/AA over RFCOMM | Battery and firmware, multipoint and saved devices, custom EQ, presets, button assignments, find earbuds, low latency, spatial modes and bass boost (automatic on 3.0.15) | Tried on hardware |
 | Baseus Bass BC1 Lite | 78 9C over RFCOMM | Battery and firmware, spatial modes, multipoint and saved devices, custom EQ, presets, button assignments | App-derived |
 | Baseus Bass BC1 星光版 | 78 9C over RFCOMM | Battery and firmware, spatial modes, multipoint and saved devices, custom EQ, button assignments | App-derived |
 | Baseus Bass BC2 | 78 9C over RFCOMM | Battery and firmware, spatial modes, multipoint and saved devices, custom EQ, button assignments | App-derived |

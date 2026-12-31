@@ -228,7 +228,10 @@ class StatusService : Service() {
     /** What button [n] is set to for these earbuds (issue 72): the noise modes, a switch, or nothing. */
     private fun runButton(n: Int) {
         val earbuds = device ?: return
-        when (val action = StatusSettings(hub.prefs).button(earbuds.address, n)) {
+        val connection = hub.connection
+        if ((connection.status.value as? LinkStatus.Connected)?.device?.address != earbuds.address) return
+        val live = ToggleKeys.offered(connection.state.value, connection.settings.value) { true }.toMap().keys
+        when (val action = StatusSettings(hub.prefs).buttons(earbuds, live)[n - 1]) {
             StatusSettings.NOISE -> nextNoise(earbuds)
             StatusSettings.NONE -> Unit
             else -> flip(action, earbuds)
@@ -393,9 +396,9 @@ internal object StatusNotification {
         }
         // What the two buttons do for these earbuds (issue 72): the noise modes, a switch the earbuds offer, or nothing.
         val settings = StatusSettings(hub.prefs)
-        val first = device?.let { settings.button(it.address, 1) } ?: StatusSettings.NOISE
-        val second = device?.let { settings.button(it.address, 2) } ?: ToggleKeys.keyOf(Command.GAME_MODE)
         val switches = if (connected) ToggleKeys.offered(state, groups) { true }.toMap() else emptyMap()
+        val (first, second) = device?.let { settings.buttons(it, switches.keys) }
+            ?: listOf(StatusSettings.NONE, StatusSettings.NONE)
         fun switchLabel(key: String): String? = switches[key]?.let { on -> getString(if (on) R.string.status_toggle_on else R.string.status_toggle_off, WidgetLabels.toggle(context, key)) }
         val noiseName = noiseName(state)?.takeIf { connected && state.supports(Command.ANC_MODE) }
         val noise = when (first) {
@@ -419,12 +422,12 @@ internal object StatusNotification {
         val small = RemoteViews(packageName, R.layout.status_notification).apply {
             setTextViewText(R.id.status_title, title)
             setTextViewText(R.id.status_battery, line)
-            noiseButton(this, noise, nextNoise, noise ?: "")
+            firstButton(this, noise, nextNoise, first == StatusSettings.NOISE, expanded = false)
         }
         val big = RemoteViews(packageName, R.layout.status_notification_big).apply {
             setTextViewText(R.id.status_title, title)
             setTextViewText(R.id.status_battery, line)
-            noiseButton(this, noise, nextNoise, if (first == StatusSettings.NOISE) getString(R.string.status_noise_button, noise ?: "") else noise ?: "")
+            firstButton(this, noise, nextNoise, first == StatusSettings.NOISE, expanded = true)
             if (game == null) {
                 setViewVisibility(R.id.status_game, View.GONE)
             } else if (gameBlocked) {
@@ -468,15 +471,14 @@ internal object StatusNotification {
 
     private const val DIMMED = 0.45f
 
-    /** The noise mode as a button that steps to the next mode, or nothing on earbuds without noise control. */
-    private fun Context.noiseButton(views: RemoteViews, noise: String?, next: PendingIntent, label: String) {
-        if (noise == null) {
+    private fun Context.firstButton(views: RemoteViews, text: String?, next: PendingIntent, isNoise: Boolean, expanded: Boolean) {
+        if (text == null) {
             views.setViewVisibility(R.id.status_noise, View.GONE)
             return
         }
         views.setViewVisibility(R.id.status_noise, View.VISIBLE)
-        views.setTextViewText(R.id.status_noise, label)
-        views.setContentDescription(R.id.status_noise, getString(R.string.status_noise_description, noise))
+        views.setTextViewText(R.id.status_noise, if (isNoise && expanded) getString(R.string.status_noise_button, text) else text)
+        views.setContentDescription(R.id.status_noise, if (isNoise) getString(R.string.status_noise_description, text) else text)
         views.setOnClickPendingIntent(R.id.status_noise, next)
     }
 

@@ -5,7 +5,29 @@
     "baseus_"
   ],
   "complete": true,
+  "strings": {
+    "bc1_setup": "BC1 sound calibration",
+    "bc1_note": "Set one combination in Baseus, close it, then reconnect here and record that combination. Repeat for all four. This only labels readings on this device.",
+    "bc1_sample": "Record the current Baseus settings",
+    "bc1_off": "Normal · Bass boost off",
+    "bc1_on": "Normal · Bass boost on",
+    "bc1_count": "Combinations recorded",
+    "bc1_clear": "Clear local calibration",
+    "bc1_timeout": "No reply",
+    "bc1_unknown": "Unrecognized value",
+    "bc1_unconfirmed": "Write unconfirmed",
+    "bc1_conflict": "Readings conflict. Check the settings and repeat calibration."
+  },
   "titles": {
+    "baseus_bc1_sample": "bc1_sample",
+    "baseus_bc1_count": "bc1_count",
+    "baseus_bc1_clear": "bc1_clear",
+    "baseus_bc1_spatial": "setting_spatial_audio",
+    "baseus_bc1_status_23": "setting_sh_low_latency",
+    "baseus_bc1_status_42": "setting_spatial_audio",
+    "baseus_bc1_status_53": "setting_bass_boost",
+    "baseus_bc1_status_55": "setting_baseus_low_frequency",
+    "baseus_bc1_status_conflict": "bc1_setup",
     "baseus_alarm_count": "setting_baseus_alarm_count",
     "baseus_alarm_enabled": "setting_baseus_alarm_enabled",
     "baseus_alarm_friday": "setting_baseus_alarm_friday",
@@ -56,15 +78,19 @@
     "baseus_volume_limit": "setting_hearing_protection"
   },
   "group_notes": {
+    "baseus_bc1": "bc1_note",
     "baseus_peers": "setting_baseus_pair_note"
   },
   "groups": {
+    "baseus_bc1": "bc1_setup",
+    "baseus_bc1_readback": "setting_group_sound_effects",
     "baseus_alarm_editor": "setting_baseus_alarm_editor",
     "baseus_alarms": "setting_baseus_alarms",
     "baseus_lamp": "setting_baseus_lighting",
     "baseus_peers": "setting_baseus_peers"
   },
   "action_start": {
+    "baseus_bc1_clear": "bc1_clear",
     "baseus_alarm_cancel": "cancel",
     "baseus_alarm_delete": "setting_baseus_alarm_delete",
     "baseus_alarm_new": "setting_baseus_alarm_new",
@@ -79,6 +105,19 @@
     "baseus_pair_device": "setting_baseus_pair_stop"
   },
   "options": {
+    "bc1_status": {
+      "timeout": "bc1_timeout",
+      "unsupported_value": "bc1_unknown",
+      "unconfirmed": "bc1_unconfirmed",
+      "conflict": "bc1_conflict"
+    },
+    "bc1_modes": {
+      "normal_off": "bc1_off",
+      "normal_on": "bc1_on",
+      "normal": "setting_baseus_scene_normal",
+      "music": "setting_sound_mode_music",
+      "cinema": "setting_upmix_option_cinema"
+    },
     "t_baseus_alarm_snooze": {
       "#": [
         "jb_fixed_min({o})"
@@ -323,6 +362,8 @@
     }
   },
   "option_keys": {
+    "baseus_bc1_sample": "bc1_modes",
+    "baseus_bc1_spatial": "bc1_modes",
     "baseus_alarm_snooze": "t_baseus_alarm_snooze",
     "baseus_alarm_sound": "t_baseus_alarm_sound",
     "baseus_anc_scene": "t_baseus_anc_scene",
@@ -341,7 +382,9 @@
     "baseus_triple_press": "t_baseus_double_press",
     "baseus_volume_limit": "t_baseus_volume_limit"
   },
+  "information_word_prefixes": ["baseus_bc1_status_"],
   "option_prefixes": {
+    "baseus_bc1_status_": "bc1_status",
     "baseus_gesture_": "t_baseus_gesture_"
   },
   "title_prefixes": {
@@ -363,6 +406,7 @@
     }
   },
   "confirm": {
+    "harmless": ["baseus_bc1_clear"],
     "actions": {
       "baseus_alarm_delete": {
         "body": "setting_baseus_alarm_delete_body"

@@ -32,6 +32,7 @@ import io.github.omegadestroyer.pairfree.protocol.Models
 import io.github.omegadestroyer.pairfree.protocol.RecordingReport
 import io.github.omegadestroyer.pairfree.protocol.ReportDetail
 import io.github.omegadestroyer.pairfree.protocol.SettingChange
+import io.github.omegadestroyer.pairfree.protocol.widget.ToggleKeys
 import io.github.omegadestroyer.pairfree.protocol.VendorRecording
 import io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreButtons
 import io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreTouch
@@ -43,6 +44,7 @@ import io.github.omegadestroyer.pairfree.status.StatusService
 import io.github.omegadestroyer.pairfree.status.StatusSettings
 import io.github.omegadestroyer.pairfree.status.StatusUi
 import io.github.omegadestroyer.pairfree.status.canNotify
+import io.github.omegadestroyer.pairfree.status.isBassBc1
 import io.github.omegadestroyer.pairfree.ui.CaptureActions
 import io.github.omegadestroyer.pairfree.ui.EarbudsActions
 import io.github.omegadestroyer.pairfree.brands.modelOf
@@ -51,8 +53,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.net.URLEncoder
@@ -105,9 +107,11 @@ class AppViewModel(app: Application) : AndroidViewModel(app), EarbudsActions, Ca
                 }
             }
         }
-        // A SOUNDPEATS model is known for sure once its firmware answers; noise control and game mode are the buttons' defaults.
+        // Switches can arrive after firmware or change when calibration finishes.
         viewModelScope.launch {
-            connection.state.map { Triple(it.firmware?.code, it.supports(Command.ANC_MODE), it.supports(Command.GAME_MODE)) }.distinctUntilChanged().collect { connectedDevice()?.let(::refreshStatus) }
+            combine(connection.state, connection.settings) { state, groups ->
+                Triple(state.firmware?.code, state.supports(Command.ANC_MODE), ToggleKeys.offered(state, groups) { true }.map { it.first })
+            }.distinctUntilChanged().collect { connectedDevice()?.let(::refreshStatus) }
         }
     }
 
@@ -136,7 +140,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app), EarbudsActions, Ca
     private fun refreshStatus(device: Paired) {
         val app = getApplication<Application>()
         val fastPair = statusSettings.fastPair(device, modelOf(device, connection.state.value))
-        val toggles = io.github.omegadestroyer.pairfree.widget.WidgetToggles.load(hub.prefs, device.address).map { it.first }
+        val live = ToggleKeys.offered(connection.state.value, connection.settings.value) { true }.toMap().keys
+        val toggles = if (device.isBassBc1) live.toList() else io.github.omegadestroyer.pairfree.widget.WidgetToggles.load(hub.prefs, device.address).map { it.first }
         val hasNoise = connection.state.value.supports(Command.ANC_MODE) || io.github.omegadestroyer.pairfree.widget.WidgetCache.load(hub.prefs, device.address)?.noise == true
         _statusUi.value = StatusUi(
             device.address,
@@ -145,9 +150,11 @@ class AppViewModel(app: Application) : AndroidViewModel(app), EarbudsActions, Ca
             fastPair == true,
             canNotify(app),
             CompanionLink.isAssociated(app, device.address),
-            listOf(1, 2).map { StatusSettings.shown(statusSettings.button(device.address, it), connection.state.value, toggles, hasNoise) },
+            // The BC1's buttons are resolved from its live switches; other earbuds show No button for what they lack.
+            statusSettings.buttons(device, live).map { if (device.isBassBc1) it else StatusSettings.shown(it, connection.state.value, toggles, hasNoise) },
             toggles,
             hasNoise,
+            isBassBc1 = device.isBassBc1,
         )
     }
 

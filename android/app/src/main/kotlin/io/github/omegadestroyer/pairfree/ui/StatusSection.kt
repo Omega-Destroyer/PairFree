@@ -70,7 +70,7 @@ internal fun StatusSection(status: StatusUi, actions: EarbudsActions) {
         if (status.choice == StatusChoice.PAIRFREE) {
             Label(stringResource(R.string.status_buttons_title))
             for (n in 1..2) StatusButton(n, status, actions)
-            Text(stringResource(R.string.status_buttons_note), style = Look.type.small, color = c.secondaryText)
+            Text(stringResource(if (status.isBassBc1) R.string.status_buttons_bc1 else R.string.status_buttons_note), style = Look.type.small, color = c.secondaryText)
         }
         // PairFree cannot hide Google's notification; it can only open where the user turns it off.
         if (status.fastPair && status.choice != StatusChoice.FAST_PAIR) {
@@ -86,12 +86,7 @@ private fun StatusButton(n: Int, status: StatusUi, actions: EarbudsActions) {
     val context = LocalContext.current
     var open by remember { mutableStateOf(false) }
     val current = status.buttons.getOrElse(n - 1) { StatusSettings.NONE }
-    val options = buildList {
-        if (status.hasNoise) add(StatusSettings.NOISE)
-        add(StatusSettings.NONE)
-        addAll(status.toggles)
-        if (current !in this) add(current)
-    }
+    val options = status.buttonOptions(current)
     val noiseName = stringResource(R.string.status_button_noise)
     val noneName = stringResource(R.string.status_button_none)
     fun name(action: String): String = when (action) {

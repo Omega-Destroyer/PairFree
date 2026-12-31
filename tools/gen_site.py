@@ -216,7 +216,7 @@ BRANDS = [
             "Eight-band custom EQ, presets, spatial audio and bass boost.",
             "Button assignments, sleep mode, volume limit and connection settings.",
         ],
-        notes="Baseus coverage comes from the Android 2.18.0 app and public configuration. Bowie MH1 and Bowie MC2 NC have virtual test results. The supported-device table records which models still need service discovery or physical tests.",
+        notes="Baseus coverage comes from the Android 2.18.0 app and public configuration. A Bass BC1 owner verified low latency, notification buttons, bass boost and spatial modes on firmware 3.0.15. That version now uses the reported mapping without calibration. Bowie MH1 and Bowie MC2 NC have virtual test results.",
     ),
     dict(
         slug="dell", page="dell", name="Dell Audio", app="Dell Audio",

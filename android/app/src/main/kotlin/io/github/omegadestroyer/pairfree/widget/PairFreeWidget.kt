@@ -18,6 +18,7 @@ import io.github.omegadestroyer.pairfree.R
 import io.github.omegadestroyer.pairfree.bluetooth.LinkStatus
 import io.github.omegadestroyer.pairfree.bluetooth.Paired
 import io.github.omegadestroyer.pairfree.hub
+import io.github.omegadestroyer.pairfree.protocol.Command
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
 import io.github.omegadestroyer.pairfree.protocol.Setting
 import io.github.omegadestroyer.pairfree.protocol.widget.BatteryNote
@@ -42,6 +43,8 @@ object WidgetLabels {
      */
     fun toggle(context: Context, key: String): String {
         val command = io.github.omegadestroyer.pairfree.protocol.widget.ToggleKeys.commandOf(key)
+        if (command == Command.FIND_LEFT) return context.getString(R.string.setting_sh_find_left)
+        if (command == Command.FIND_RIGHT) return context.getString(R.string.setting_sh_find_right)
         val name = if (command != null) command.name.lowercase() else "setting_$key"
         val id = context.resources.getIdentifier(name, "string", context.packageName)
         if (id != 0) return context.getString(id)

@@ -1,8 +1,12 @@
 package io.github.omegadestroyer.pairfree.brands
 
+import io.github.omegadestroyer.pairfree.eq.TextStore
+import io.github.omegadestroyer.pairfree.protocol.ReportPrivacy
 import io.github.omegadestroyer.pairfree.bluetooth.Brand
 import io.github.omegadestroyer.pairfree.bluetooth.ControlLink
 import io.github.omegadestroyer.pairfree.bluetooth.Paired
+import io.github.omegadestroyer.pairfree.eq.BandEqTarget
+import io.github.omegadestroyer.pairfree.eq.EqSource
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
 import io.github.omegadestroyer.pairfree.protocol.Form
 import io.github.omegadestroyer.pairfree.protocol.Identify
@@ -23,6 +27,7 @@ object DenonSpec : BrandSpec(Brand.DENON) {
     override val officialApp = "Denon Headphones"
     override val rows get() = io.github.omegadestroyer.pairfree.rows.DenonRows.data
     override val offersRecording: Boolean get() = false
+    override fun mayHaveEq(device: Paired): Boolean = product(device)?.chip == "NuraPro"
     override val mayHaveNoise: Boolean get() = true
     override fun noiseOffline(device: Paired): List<NoiseChoice>? = if (airoha(device)) null else emptyList()
 
@@ -49,7 +54,7 @@ object DenonSpec : BrandSpec(Brand.DENON) {
         device.service.equals(DenonWire.RACE_SPP, true) || product(device)?.chip == "Airoha"
 
     override fun driver(device: Paired, host: DriverHost): BrandDriver =
-        if (airoha(device)) DenonRaceDriver(host) else PerLDriver(host)
+        if (airoha(device)) DenonRaceDriver(host) else PerLDriver(host, device.address)
 
     override suspend fun open(env: OpenEnv, device: Paired, driver: BrandDriver): ControlLink {
         val transport = env.transport
@@ -105,8 +110,47 @@ private abstract class DenonDriver<M, T : Talk<M>>(host: DriverHost) : TalkDrive
     }
 }
 
-private class PerLDriver(host: DriverHost) : DenonDriver<String, DenonSession>(host) {
-    override fun talk(opened: ControlLink): DenonSession = DenonSession()
+/**
+ * The PerL device keys the user typed, one per pair of earbuds. PairFree ships none and fetches none: the user finds their own. Kept on this device only
+ * and never put in a report, as realme's key is ([WmKeys]).
+ */
+object DenonKeys {
+    private const val NAME = "denon_perl_key_"
+
+    /** Set by the app at start; without it no key is kept. */
+    var store: TextStore? = null
+
+    fun get(address: String): String = store?.get(NAME + address).orEmpty().also { if (it.isNotEmpty()) ReportPrivacy.addSecret(it) }
+
+    /** Keeps [key], or forgets it when it is empty. */
+    fun put(address: String, key: String) {
+        if (key.isNotEmpty()) ReportPrivacy.addSecret(key)
+        store?.put(NAME + address, key)
+    }
+}
+
+private class PerLDriver(host: DriverHost, private val address: String) : DenonDriver<String, DenonSession>(host) {
+    override fun talk(opened: ControlLink): DenonSession = DenonSession(DenonKeys.get(address), { DenonKeys.put(address, it) })
+    override val followsEqReports: Boolean get() = true
+
+    override fun ended(talk: DenonSession) {
+        talk.end()
+        if (host.link === link) publish(talk)
+    }
+
+    override fun eqSource(device: Paired, model: Model?): EqSource? {
+        val eq = talk?.bandEq ?: return null
+        val target = BandEqTarget(eq)
+        return EqSource(eq, target.layout, target) { current -> eq.eqReport?.let { target.reportedAs(it, current) } }
+    }
+
+    override fun sendEq(frames: List<ByteArray>) {
+        val session = talk ?: return
+        if (!host.connected) return
+        val messages = session.eqMessages(frames) ?: return
+        // The session merges edits with the switch, including those made during a read-back.
+        if (send(session, messages)) publish(session)
+    }
 }
 
 private class DenonRaceDriver(host: DriverHost) : DenonDriver<RacePacket, DenonRaceSession>(host) {

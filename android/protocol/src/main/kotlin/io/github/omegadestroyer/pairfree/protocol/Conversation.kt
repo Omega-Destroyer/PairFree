@@ -82,6 +82,12 @@ public class Conversation<M>(
                         item.kind?.let { kind -> waiting[kind]?.let { left -> left.remove(item); if (left.isEmpty()) waiting.remove(kind) } }
                         val message = item.message
                         if (!talk.allowed(message)) continue
+                        val waitBefore = talk.delayBeforeMs(message)
+                        if (waitBefore > 0) {
+                            delay(waitBefore)
+                            // A profile change or disconnect can invalidate this read during the delay.
+                            if (!talk.allowed(message)) continue
+                        }
                         val frame = talk.bytes(message)
                         if (log != null) talk.describe(message)?.let { log.invoke("send $it") }
                         val wait = talk.replyMs(message)

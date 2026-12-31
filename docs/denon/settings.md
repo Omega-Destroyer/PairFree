@@ -5,11 +5,24 @@ follow PairFree. The APK's Flutter bridge passes values between Dart and the And
 
 ## PerL and PerL Pro
 
-| Screen | Label | Read | Meaning |
+| Screen | Label | Commands | Meaning |
 |---|---|---|---|
 | Device | Firmware | `6872:0001`, `0162` | Decimal firmware number |
 | Device | Primary earbud, Other earbud, Signal between earbuds | `6872:0162`, event `000E` identifier `0A` | Left or right, connected or disconnected, RSSI in dBm when available |
 | Home | Battery | `001D:1A00`, `1A01` | Left, right and case percentages as available |
+| Sound | Enter device key | `6872:0002`, `0003`, `0006` | [User-supplied key](PERL.md#authentication) on PerL ≥250000 and PerL Pro ≥450000. |
+| Sound | Listening profile | `001A`, `0041` → `001B` | Occupied slots 0–2, identified by number. Check mode and slot before and after a switch. |
+| Sound | Personalised mode | `0042` → `000C` | 0 personalised, 1 neutral. Selected hearing profile required. |
+| Sound | Equaliser, band gains | `0181` → `0182` | PerL Pro ≥450203. Active slot PS key, bypass word 0: 0 on, 1 off. Five gains from −6 to +6 dB in 0.1 dB steps. |
+| Home | Noise cancellation, Off, Transparency | `011B` → `011A`, `0102` → `0101` | Per personalised profile. Global enable and level 6 or 0. |
+| Sound | Immersion, Immersion level | `011E` → `011D` | Per personalised profile, level 0–6. |
+| Sound | Spatial audio | `017A` → `017B` | PerL Pro only, per personalised profile. |
+| Sound | Output gain | `0087` → `0088` | EU limiter, normal or high gain. Confirm first. |
+| Controls | Left and right earbud | `0173` → `0174` | Eight alternating actions. [Options and hold restrictions](PERL.md#per-profile-settings). |
+| Device | Auto-pause, auto-resume, deep sleep, removal transparency | `0166` → `0167` | Edit one field of the refreshed four-byte record. |
+| Device | Voice prompt volume | `0087` → `0176` | −10, 0 or +10 dB. |
+| Device | Multi-point, Music Takeover | `0185` → `0184` | PerL Pro only. Multi-point must be on for Takeover. |
+| Device | Enter discoverable mode | `00BE 0078` | User-confirmed 120-second window. |
 
 For both products, the `nuratrue` and `nurapro` resources describe a fit test, personal hearing profiles,
 Immersion, noise cancellation, Transparency, touch button assignments, auto-pause, voice language, pairing
@@ -17,14 +30,13 @@ and a paired-device list. Spatial Audio, a sound profile and codec settings also
 These screens depend on Dart and the authenticated device path. `IndicationFromHeadset.Identifier` lists
 changes for generic mode, cable, audio prompt, profile, Immersion, button press, ANC parameters and level,
 touch dial, Immersion level, peer, spatial audio, focus, remote devices and codec (IDs 0 through 14 in order).
-Only the peer status values have a matching Android `PeerStatus` enum. PairFree refreshes the peer information
-on that event and leaves all settings to Denon Headphones.
+PairFree refreshes peer information on a peer event. It reloads settings on mode or profile changes and
+refreshes individual controls for Immersion, spatial and ANC level events. It does not create, delete
+or rename hearing profiles.
 
-The shared English resources also name High-gain mode, Gaming Mode (reduced latency), Low Power, Voice prompt
-volume and Enable EU volume limiter. `button_*` includes track and call controls, volume, mute, voice assistant,
-Immersion level, toggles for Spatial Audio and Transparency, and a combined transparency and pause action. These
-are labels in a shared resource bundle. The APK does not establish a per-ear selection menu or wire binding
-for the PerL family. We found no public timer or find-my-earbuds control in the Android command dispatch.
+The shared English resources mention Gaming Mode and Low Power. The labels alone do not establish
+that either option is available for these models. We found no public timer or find-my-earbuds control
+in the Android command dispatch.
 
 ## AH-C500W and AH-C840NCW
 
@@ -37,6 +49,7 @@ Multi-point and LE Audio warnings and the pairing prompt are reflected in the sh
 | Device | Firmware | `1C07` | Agent version string |
 | Device | Audio Codec | `2C83:0019` or `0022` | 0 SBC, 1 LC3, 2 AAC from the combined parser. The individual parser passes the byte to Dart. |
 | Controls | Touch Control On/Off | `2C83:001F` → `2C82:001F` | 0 on, 1 off |
+| Device | Auto-pause | `2C83:0002` → `2C82:0002` | 0 never, 1 either removed, 2 both removed. Both earbuds required. |
 | Sound | Equaliser | `2C83:0021` → `2C82:0021` | 0 off, 1 on. Independent of curve editing. |
 | Device | Multi-point | `2C83:0010` → `2C82:0010` | 0 off, 1 on. Turning it off disconnects active devices. |
 | Device | Music Takeover | `2C83:001C` → `2C82:001C` | 0 pause the first source before switching, 1 let the second source take over. Multi-point must be on. AH-C500W ≥3.0.6; AH-C840NCW ≥3.0.61. |
@@ -68,11 +81,10 @@ does not identify a user selection.
 `EquilizerAiroha.setEqSettings` builds category 101 with five bands: 400, 1000, 2200, 5000 and 10000 Hz.
 Q values are 1, 1.8, 1.8, 1.6 and 0.707. The first four use band-pass type `02`, the last high-shelf `04`.
 Sample rates are 44100, 48000, 88200 and 96000 Hz (mask `66`). `PEQControl.UserInputConstraint` bounds
-gains to ±12 dB in the SDK. The Dart slider step and limits are absent. PairFree reads saved gains only.
+gains to ±12 dB in the SDK. The AH slider step and limits remain unverified. PairFree reads saved AH gains only.
 
 ### Other app screens
 
-Auto-pause behaviour lists Never auto-pause, Pause when one ear bud removed and Pause when both ear buds
-removed. `0002` carries one of three values (0, 1 or 2). The resources do not bind them to particular choices.
+The auto-pause binding follows `changeAutoPauseBehaviour` and the ARM64 callbacks at `B44910` and `B3DA50`.
 Connected devices (`9009`) forwards an opaque list. Auracast passes scan and source selections through Dart.
 These screens remain unavailable; see [OPEN.md](OPEN.md).

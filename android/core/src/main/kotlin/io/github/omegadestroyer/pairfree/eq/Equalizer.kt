@@ -268,6 +268,8 @@ class Equalizer(
         if (this.address == address && _state.value?.model == model) return
         keepRestore()
         pending?.cancel()
+        // A new source (for example, another listening profile) needs its first report even just after a send.
+        sentAt = null
         this.address = address
         val zeros = List(layout.bands.size) { 0.0 }
         val saved = loadSetting(address, layout)

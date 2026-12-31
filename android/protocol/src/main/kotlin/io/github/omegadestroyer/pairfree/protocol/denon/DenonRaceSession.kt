@@ -28,6 +28,7 @@ public class DenonRaceSession(private val gatt: Boolean = false) : SessionTalk<R
     private val readBacks = linkedSetOf<RacePacket>()
     private val switches = mutableMapOf<DenonCommand, Boolean>()
     private var codec: String? = null
+    private var autoPause: String? = null
     private var right: Boolean? = null
     private var peerId: Byte? = null
     private var statusRequested = false
@@ -44,6 +45,9 @@ public class DenonRaceSession(private val gatt: Boolean = false) : SessionTalk<R
     override val groups: List<SettingGroup> get() = buildList {
         if (!matched) return@buildList
         codec?.let { add(CodecInUse.group(it)) }
+        if (peerId != null) autoPause?.let {
+            add(SettingGroup("denon_playback", SettingTab.DEVICE, listOf(Setting.Choice("denon_pause", it, pauseOptions))))
+        }
         switches[eqSwitch]?.let {
             add(SettingGroup("denon_sound", SettingTab.SOUND, listOf(Setting.Toggle("denon_eq", it))))
         }
@@ -113,6 +117,9 @@ public class DenonRaceSession(private val gatt: Boolean = false) : SessionTalk<R
         if (message == battery(DenonWire.RACE_AGENT) || message == battery(DenonWire.RACE_CASE)) return true
         if (message == battery(DenonWire.RACE_PARTNER)) return peerId != null
         if (message == combined.read()) return hasCombined
+        if (message.id == pause.set && message.module == pause.feature) {
+            return peerId != null && autoPause != null && pauseOptions.indices.any { message == RacePacket.configSet(pause.feature, it) }
+        }
         if (settings.any { message == it.read() && (it !== takeover || hasTakeover) }) return true
         return switches.keys.any { cmd ->
             (cmd !== takeover || hasTakeover && switches[multipoint] == true) && (message == write(cmd, false) || message == write(cmd, true))
@@ -137,6 +144,12 @@ public class DenonRaceSession(private val gatt: Boolean = false) : SessionTalk<R
     override fun change(change: SettingChange): List<RacePacket>? {
         if (!matched) return null
         if (change == SettingChange.Press("denon_pair")) return listOf(pair)
+        if (change is SettingChange.Choice && change.key == "denon_pause") {
+            val index = pauseOptions.indexOf(change.option)
+            if (index < 0 || peerId == null || autoPause == null) return null
+            readBacks += pause.read()
+            return listOf(RacePacket.configSet(pause.feature, index))
+        }
         if (change.key == "denon_rename" && change is SettingChange.Choice && peerId != null) {
             return memory?.rename(change.option)?.let { listOf(it) }
         }
@@ -198,7 +211,9 @@ public class DenonRaceSession(private val gatt: Boolean = false) : SessionTalk<R
                 val id = at?.let { bytes[it + 1] }
                 if (id != peerId) {
                     forgetMemory()
+                    autoPause = null
                     peerId = id
+                    if (id != null && statusRequested) outbox += pause.read()
                     right?.let { put(if (it) Command.BATTERY_LEFT else Command.BATTERY_RIGHT, null) }
                 }
             }
@@ -287,6 +302,7 @@ public class DenonRaceSession(private val gatt: Boolean = false) : SessionTalk<R
         forgetMemory()
         right = null
         peerId = null
+        autoPause = null
         modern = false
         noise.capabilities(byteArrayOf())
         current = current.copy(noiseModeValues = emptyList())
@@ -360,9 +376,10 @@ public class DenonRaceSession(private val gatt: Boolean = false) : SessionTalk<R
                         individualReads()
                         return true
                     }
-                    // Skip the 13-byte serial and the auto-pause value whose label table is in the missing Flutter split.
+                    // Skip the 13-byte serial.
                     update(touch, data[13].toInt())
                     update(codecType, data[14].toInt())
+                    update(pause, data[15].toInt())
                     update(eqSwitch, data[16].toInt())
                     update(multipoint, data[17].toInt())
                     update(takeover, data[18].toInt())
@@ -384,7 +401,9 @@ public class DenonRaceSession(private val gatt: Boolean = false) : SessionTalk<R
     }
 
     private fun update(setting: DenonCommand, value: Int, combinedReply: Boolean = false) {
-        if (setting === codecType) {
+        if (setting === pause) {
+            autoPause = pauseOptions.getOrNull(value).takeIf { peerId != null }
+        } else if (setting === codecType) {
             codec = when (value) {
                 DenonWire.CODEC_SBC -> "SBC"
                 DenonWire.CODEC_LC3 -> "LC3"
@@ -401,13 +420,15 @@ public class DenonRaceSession(private val gatt: Boolean = false) : SessionTalk<R
     private companion object {
         val model = denonCommand(DenonCommands.RACE_MODEL)
         val combined = denonCommand(DenonCommands.RACE_STATUS)
+        val pause = denonCommand(DenonCommands.RACE_PAUSE)
+        val pauseOptions = listOf("never", "one", "both")
         val touch = denonCommand(DenonCommands.RACE_TOUCH)
         val codecType = denonCommand(DenonCommands.RACE_CODEC)
         val multipoint = denonCommand(DenonCommands.RACE_MULTIPOINT)
         val takeover = denonCommand(DenonCommands.RACE_TAKEOVER)
         val eqSwitch = denonCommand(DenonCommands.RACE_EQ)
         val leAudio = denonCommand(DenonCommands.RACE_LE_AUDIO)
-        val settings = listOf(multipoint, takeover, leAudio, touch, eqSwitch, codecType)
+        val settings = listOf(multipoint, takeover, leAudio, touch, eqSwitch, codecType, pause)
         val side = RacePacket(denonCommand(DenonCommands.RACE_SIDE).get)
         val destinations = RacePacket(denonCommand(DenonCommands.RACE_DESTINATIONS).get)
         val role = RacePacket(denonCommand(DenonCommands.RACE_ROLE).get)

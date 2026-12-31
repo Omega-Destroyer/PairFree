@@ -1,0 +1,21 @@
+Denon PerL Pro — authenticated EQ check, Windows SPP, 2026-12-26
+PairFree DenonSession and shared band editor interface, firmware 450215
+
+The user supplied the device key separately. All identities, key material,
+authentication payloads, profile ID and personal curve values are omitted.
+
+Public identification and battery reads completed before authentication.
+Challenge and mutual proof: 8002 and 8003, status 0, device proof verified.
+Personalised mode, current profile and Pro EQ: 800A, both statuses 0.
+EQ body: 102 bytes, 24 words. Five bands at 400, 1000, 2200, 5000 and
+8500 Hz (shown as 10000 Hz). Filter types 13, 13, 13, 13, 11.
+
+Lowered the 400 Hz band by 0.1 dB. The first save returned A00A, which
+the initial implementation missed. Reconnected and verified that only
+the intended gain changed. Added A00A handling for a pending save.
+Restored the original gain: A00A, outer status 0, tag verified, inner
+status 0. Immediate 0181 read-back matched all 102 original bytes.
+Reconnected again and verified the original slot and all 102 bytes.
+
+This checks saved settings. No listening test, bypass toggle, neutral
+profile change, Android hardware test or Linux hardware test.

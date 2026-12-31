@@ -35,6 +35,9 @@ public interface Talk<M> {
     /** False for a message that must never go out (each brand's never-send list). */
     public fun allowed(message: M): Boolean = true
 
+    /** Extra settling time before a specific request, e.g. a read after an asynchronously applied DSP write. */
+    public fun delayBeforeMs(message: M): Long = 0
+
     /** The message as bytes for the channel. Called once per message, just before it first goes out. */
     public fun bytes(message: M): ByteArray
 

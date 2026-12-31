@@ -134,6 +134,7 @@ class Hub(private val app: Application) {
     init { io.github.omegadestroyer.pairfree.brands.WalkersPresets.store = PrefsTextStore(prefs) }
     init { io.github.omegadestroyer.pairfree.brands.HonorStrengths.store = PrefsTextStore(prefs) }
     init { io.github.omegadestroyer.pairfree.brands.BaseusSpec.store = PrefsTextStore(prefs) }
+    init { io.github.omegadestroyer.pairfree.brands.DenonKeys.store = PrefsTextStore(prefs) }
     val equalizer = Equalizer(PrefsTextStore(prefs), scope, { frames -> connection.sendEq(frames) }, { app.getString(R.string.eq_imported_name) })
 
     /** Opens [equalizer] for the connected earbuds of any brand; the Sound tab and the home screen widget share it. */

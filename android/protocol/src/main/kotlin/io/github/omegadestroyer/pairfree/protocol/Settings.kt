@@ -7,8 +7,9 @@ public enum class SettingTab { HOME, SOUND, CONTROLS, DEVICE }
  * Settings a brand's earbuds offer beyond the ones the screens know by [Command]: the screens draw
  * them as rows (a switch, a choice, a level or a button) under the heading [key] names, on [tab].
  * Each brand's session builds its groups from the earbuds' state, and only with what the model has.
+ * [eqSetup] marks the Sound controls needed to open the editor, shown above it or in place of the unavailable note.
  */
-public data class SettingGroup(val key: String, val tab: SettingTab, val settings: List<Setting>)
+public data class SettingGroup(val key: String, val tab: SettingTab, val settings: List<Setting>, val eqSetup: Boolean = false)
 
 /** One row of a [SettingGroup]. [key] names it for the screens' words and for the change that sets it. */
 public sealed interface Setting {
@@ -34,8 +35,9 @@ public sealed interface Setting {
 
     /**
      * A line of text the user types (a broadcast code), at most [maxLength] characters. The screens send it as a [SettingChange.Choice] whose option is the text.
+     * For [secret] input leave [value] empty and mask the dialog. The entered text stays out of the published rows.
      */
-    public data class Text(override val key: String, val value: String, val maxLength: Int) : Setting
+    public data class Text(override val key: String, val value: String, val maxLength: Int, val secret: Boolean = false) : Setting
 
     /** A read-only device value, such as a sensor reading. */
     public data class Information(override val key: String, val value: String) : Setting

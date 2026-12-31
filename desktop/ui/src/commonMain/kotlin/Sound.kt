@@ -135,12 +135,16 @@ internal class SoundScreen(
         return Panel(Column(rows, 10f))
     }
 
-    fun build(): Widget {
+    fun build(setup: List<Widget> = emptyList()): Widget {
         val title = Label(s.text("tab_sound"), theme.title)
-        if (eq == null) return Column(listOf(title, Label(s.text("eq_none"), theme.body, theme.secondaryText)), 16f)
+        val parts = mutableListOf<Widget>(title)
+        parts += setup
+        if (eq == null) {
+            if (setup.isEmpty()) parts += Label(s.text("eq_none"), theme.body, theme.secondaryText)
+            return Column(parts, 16f)
+        }
         val gains = eq.setting.gains
         val selected = band.coerceIn(gains.indices)
-        val parts = mutableListOf<Widget>(title)
 
         val names = eq.profiles.map(::profileName) + if (eq.target.hasCustom) listOf(s.text("eq_new")) else emptyList()
         val on = eq.profiles.indexOf(eq.selected)

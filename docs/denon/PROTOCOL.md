@@ -41,13 +41,21 @@ tested Pro answered both with GAIA 3. The shared `Gaia3Parser` accepts version 1
    Keep unique IDs `01` left, `02` right, `03` case. `FF 04 02 00 03 00 1D 1A 01 01 02 03` →
    `FF 03 00 06 00 1D 1B 01 01 4B 02 46 03 FF`: 75%, 70%, case unavailable. Accept only advertised
    components and levels 0–100; the `FF` sentinel clears a stale reading. Merge partial level events.
-5. Refresh extended information and battery levels every 30 seconds where discovery succeeded. There is no
-   background write, subscription, authentication attempt or raw packet entry point.
+5. Refresh extended information and battery levels every 30 seconds where discovery succeeded. Opening and
+   polling never authenticate, write settings or subscribe to events.
 
-`NuraBluetoothPlugin.manager.connect.proceed` normally passes device-specific credentials to
-`NuraBluetoothDevice.proceedWithConnection`. The app hands its settings session to `NativeWrapper`.
-Only the public reads above are implemented. The raw transport in the base APK does not contain the Flutter
-caller's Qualcomm operation table; the feature and battery layouts were checked against the physical device.
+### Unlocking settings
+
+In Denon Headphones, `NuraBluetoothPlugin` handles `manager.connect.proceed` and passes the key and nonce
+to `NuraBluetoothDevice.proceedWithConnection`. `NativeWrapper` calls `libnura-crypto.so` for the
+authentication exchange. PairFree has no account or key provisioning client. It generates a fresh nonce
+locally and requires the owner to supply the key for this pair.
+
+On a verified PerL or PerL Pro, entering the key in Sound starts the
+[authenticated settings session](PERL.md) on this same channel. Pro EQ requires Pro firmware ≥450203.
+Encrypted reads answer with `800A`; firmware 450215 answered writes with `800A` or `A00A`. Accept the
+latter only for an outstanding write. Check the tag and both statuses. Read back every edited setting;
+entering discoverable mode is a confirmed action with only an acknowledgement.
 
 ## AH-C500W and AH-C840NCW: RACE
 
@@ -85,7 +93,7 @@ the request; `05 5A 04 00 83 2C 1F 00` → `05 5B 06 00 83 2C 00 1F 00 01` confi
 `airohaCommonBlock` uses a text comparison against `3.3.3` or `3.3.31`. The second term adds nothing to
 the first. For example, `3.3.10` uses individual reads. On eligible firmware selector `0022` returns
 `00 22 00`, 13 private serial bytes, touch, codec, auto-pause, EQ, Multi-point, Music Takeover and LE Audio
-in that order. Discard the serial and unlabelled auto-pause byte. Fall back to individual reads on failure.
+in that order. Discard the serial. Accept auto-pause values 0–2. Fall back to individual reads on failure.
 Music Takeover has its own **numeric** version check. See [settings.md](settings.md) for each selector and value.
 
 On `0901` notifications the module precedes status: `65 00`, `66 00`, `67 00` give single battery updates,
@@ -130,4 +138,4 @@ AB1565/1568 or remaining MT use `1001` byte 0 > 1 to select it. An unknown branc
 ## Never send
 
 See [OPEN.md](OPEN.md) for the exclusions. Both sessions check a closed set of requests at serialization time.
-Device reports omit the Bluetooth name, pair number, serials, raw replies, user names and connected hosts.
+Device reports omit the Bluetooth name, pair number, serials, raw replies, keys, authentication data, user names and connected hosts.

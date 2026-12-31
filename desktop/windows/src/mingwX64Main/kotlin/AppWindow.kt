@@ -293,6 +293,28 @@ private fun onClose(window: HWND?) {
     }
 }
 
+private fun clipboardText(window: HWND?, limit: Int): String? {
+    if (OpenClipboard(window) == 0) return null
+    try {
+        val memory = GetClipboardData(13u /* CF_UNICODETEXT */) ?: return null
+        val count = minOf(GlobalSize(memory) / 2uL, (limit + 1).toULong()).toInt()
+        val source = GlobalLock(memory)?.reinterpret<UShortVar>() ?: return null
+        try {
+            val text = StringBuilder()
+            for (i in 0 until count) {
+                val c = source[i].toInt().toChar()
+                if (c == '\u0000') return text.toString()
+                text.append(c)
+            }
+            return null
+        } finally {
+            GlobalUnlock(memory)
+        }
+    } finally {
+        CloseClipboard()
+    }
+}
+
 private fun windowProc(window: HWND?, message: UInt, w: WPARAM, l: LPARAM): LRESULT {
     val app = State.app
     when (message) {
@@ -366,7 +388,11 @@ private fun windowProc(window: HWND?, message: UInt, w: WPARAM, l: LPARAM): LRES
             }
             return 0
         }
-        WM_CHAR.toUInt() -> { app?.keyChar(w.toInt().toChar()); return 0 }
+        WM_CHAR.toUInt() -> {
+            if (w.toInt() == 0x16) app?.paste { limit -> clipboardText(window, limit) } // Ctrl+V
+            else app?.keyChar(w.toInt().toChar())
+            return 0
+        }
         WM_KEYDOWN.toUInt() -> {
             val key = when (w.toInt()) {
                 VK_BACK -> Key.BACKSPACE

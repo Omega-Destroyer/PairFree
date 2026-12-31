@@ -4,7 +4,9 @@ import io.github.omegadestroyer.pairfree.bluetooth.ControlLink
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
 import io.github.omegadestroyer.pairfree.protocol.ReportPrivacy
 import io.github.omegadestroyer.pairfree.protocol.Setting
+import io.github.omegadestroyer.pairfree.protocol.SettingChange
 import io.github.omegadestroyer.pairfree.protocol.SettingGroup
+import io.github.omegadestroyer.pairfree.protocol.SettingTab
 import io.github.omegadestroyer.pairfree.protocol.denon.DenonWire
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblModel
 import io.github.omegadestroyer.pairfree.rows.Rows
@@ -12,6 +14,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import kotlinx.io.IOException
@@ -49,6 +52,17 @@ class DenonSpecTest {
         assertTrue(Rows.words.confirmsChoice("denon_le_audio"))
         assertTrue(Rows.words.confirmsChoice("denon_multipoint"))
         assertTrue(Rows.words.confirmsAction("denon_pair", false))
+    }
+
+    @Test
+    fun changingOutputGainAlwaysRequiresTheHearingWarning() {
+        val key = "denon_output"
+        assertTrue(Rows.words.confirmsChoice(key))
+        for (option in listOf("limited", "normal", "high")) {
+            assertEquals("setting_denon_output_$option", Rows.words.option(key, option)?.single()?.name)
+            assertEquals("setting_denon_output_confirm", Rows.words.choiceConfirmBody(key, option)?.name)
+        }
+        assertEquals("setting_denon_apply", Rows.words.choiceConfirmLabel(key)?.name)
     }
 
     private class TestEnv(val le: Boolean, val serialFails: Boolean) : OpenEnv, Transport {
@@ -136,7 +150,7 @@ class DenonSpecTest {
         override val settings = MutableStateFlow(emptyList<SettingGroup>())
         override val extra = MutableStateFlow<Any?>(null)
         override val connected = true
-        override val link = null
+        override var link: ControlLink? = null
         override fun launch(block: suspend CoroutineScope.() -> Unit) = null
         override fun eq(event: EqEvent) = Unit
         override fun assistantIsGoogle() = false
@@ -167,6 +181,7 @@ class DenonSpecTest {
             override fun reads() = incoming.receiveAsFlow()
             override fun close() { incoming.close() }
         }
+        host.link = wire
         withTimeout(3_000) { driver.serve(wire) }
         assertEquals(75, host.state.value.batteryLeft)
         val group = host.settings.value.single()
@@ -181,6 +196,57 @@ class DenonSpecTest {
         assertTrue(report.contains("75/70/-"))
         for (secret in listOf("042c1d80", "70000000", "private address", "123")) {
             assertFalse((report + host.lines).contains(secret, ignoreCase = true))
+        }
+    }
+
+    @Test
+    fun keyAndHandshakeStayOutOfReportsAndOnlyLastForThisChannel() = runBlocking {
+        val host = Host()
+        val device = DenonSpec.paired("address", "Denon PerL Pro", emptyList())!!
+        val driver = DenonSpec.driver(device, host)
+        val key = "000102030405060708090a0b0c0d0e0f"
+        val challenge = "101112131415161718191a1b1c1d1e1f"
+        val tx = Channel<String>(Channel.UNLIMITED)
+        val rx = Channel<ByteArray>(Channel.UNLIMITED)
+        val wire = object : ControlLink {
+            override suspend fun connect() = Unit
+            override suspend fun send(frame: ByteArray) { tx.send(frame.toHexString()) }
+            override fun reads() = rx.receiveAsFlow()
+            override fun close() { rx.close() }
+        }
+        host.link = wire
+        withTimeout(3_000) {
+            val running = launch { driver.serve(wire) }
+            assertEquals("ff01000068720001", tx.receive())
+            rx.send("ff0300096872800100042c1d800006dea7".hexToByteArray())
+            assertEquals("ff01000068720162", tx.receive())
+            rx.send("ff0300016872816201".hexToByteArray())
+            assertEquals("ff04020000001d0001", tx.receive())
+            rx.send("ff030001001d010100".hexToByteArray())
+            val group = host.settings.value.single { it.tab == SettingTab.SOUND }
+            assertNotNull(Rows.words.group(group.key))
+            assertNotNull(Rows.words.groupNote(group.key))
+            assertTrue(group.settings.filterIsInstance<Setting.Text>().single().secret)
+            assertNotNull(Rows.words.textDialog("denon_key"))
+            for (status in listOf("locked", "checking", "rejected", "invalid", "timeout", "loading", "ready", "failed", "saving")) {
+                assertNotNull(Rows.words.option("denon_eq_status", status))
+            }
+            driver.changeSetting(SettingChange.Choice("denon_key", key))
+            assertEquals("ff01000068720002", tx.receive())
+            rx.send(("ff0300116872800200" + challenge).hexToByteArray())
+            val proof = tx.receive()
+            assertTrue(proof.startsWith("ff01001c68720003"))
+            assertEquals(72, proof.length)
+            val report = driver.report(ReportInfo(device, "test", "today", "issues", host.platform))!!
+            for (secret in listOf(key, challenge, proof.substring(16, 40), proof.substring(40))) {
+                assertFalse((report + host.lines + host.settings.value).contains(secret, ignoreCase = true))
+            }
+            assertNull(driver.eqSource(device, null))
+            wire.close()
+            running.join()
+            assertTrue(host.settings.value.none { it.tab == SettingTab.SOUND })
+            driver.changeSetting(SettingChange.Choice("denon_key", key))
+            assertFalse(tx.tryReceive().isSuccess)
         }
     }
 }

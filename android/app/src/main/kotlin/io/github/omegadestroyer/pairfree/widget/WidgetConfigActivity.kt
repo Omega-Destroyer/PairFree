@@ -36,6 +36,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import io.github.omegadestroyer.pairfree.MainActivity
 import io.github.omegadestroyer.pairfree.R
+import io.github.omegadestroyer.pairfree.brands.BoseSpec
 import io.github.omegadestroyer.pairfree.bluetooth.Paired
 import io.github.omegadestroyer.pairfree.hub
 import io.github.omegadestroyer.pairfree.protocol.widget.WidgetGrid
@@ -137,15 +138,20 @@ class WidgetConfigActivity : ComponentActivity() {
     /** One pair's eight buttons. A pair with none yet starts with a noise toggle and an EQ toggle where the earbuds have them. */
     @Composable
     private fun Buttons(context: Context, device: Paired, saved: List<WidgetSlot>, onChange: (List<WidgetSlot>) -> Unit, onBack: () -> Unit) {
-        val options = remember(device) { WidgetOptions.of(context, device) }
-        val slots = WidgetStore.padded(saved.ifEmpty { defaults(options) })
+        val boseQce = BoseSpec.isQce(device)
+        val options = remember(device) {
+            val choices = WidgetOptions.of(context, device)
+            if (boseQce) choices.copy(needsConnection = choices.noise.isEmpty()) else choices
+        }
+        val slots = WidgetStore.padded(saved.ifEmpty { options.defaultSlots(boseQce) })
         var editing by remember { mutableStateOf<Int?>(null) }
         Text(device.shownName, style = Look.type.heading)
         if (options.needsConnection) Text(stringResource(R.string.widget_connect_once), color = Look.colors.secondaryText)
         if (options.noise.isEmpty() && options.eq.isEmpty() && !options.battery) {
             if (!options.needsConnection) Text(stringResource(R.string.widget_nothing_to_offer), color = Look.colors.secondaryText)
         } else {
-            Text(stringResource(R.string.widget_size_hint), color = Look.colors.secondaryText)
+            val defaults = boseQce && slots == WidgetStore.padded(options.defaultSlots(boseQce))
+            Text(stringResource(if (defaults) R.string.bose_qce_widget_hint else R.string.widget_size_hint), color = Look.colors.secondaryText)
             for (row in 0 until 2) {
                 Panel {
                     for (i in row * WidgetGrid.PER_ROW until (row + 1) * WidgetGrid.PER_ROW) {
@@ -157,7 +163,7 @@ class WidgetConfigActivity : ComponentActivity() {
                         ) {
                             Label("${i + 1}", Modifier.padding(end = 4.dp))
                             Column(Modifier.weight(1f)) {
-                                Text(describe(context, slot, options), color = if (slot == WidgetSlot.Empty) Look.colors.label else Look.colors.text)
+                                Text(describe(context, slot, options, boseQce), color = if (slot == WidgetSlot.Empty) Look.colors.label else Look.colors.text)
                                 kindName(slot)?.let { Label(stringResource(it)) }
                             }
                         }
@@ -165,20 +171,15 @@ class WidgetConfigActivity : ComponentActivity() {
                 }
             }
         }
-        AppButton(stringResource(R.string.widget_done), onBack, Modifier.fillMaxWidth(), primary = true)
+        AppButton(stringResource(R.string.widget_done), {
+            if (boseQce && saved.isEmpty() && options.noise.isNotEmpty()) onChange(slots)
+            onBack()
+        }, Modifier.fillMaxWidth(), primary = true)
         editing?.let { index ->
-            SlotDialog(context, options, slots[index], onDismiss = { editing = null }) { slot ->
+            SlotDialog(context, options, boseQce, slots[index], onDismiss = { editing = null }) { slot ->
                 onChange(slots.toMutableList().also { it[index] = slot })
                 editing = null
             }
-        }
-    }
-
-    private fun defaults(options: WidgetChoices): List<WidgetSlot> {
-        val noise = options.noise.filter { it.sub == null }
-        return buildList {
-            add(if (noise.size >= 2) WidgetSlot.NoiseCycle(noise) else WidgetSlot.Empty)
-            add(if (options.eq.size >= 2) WidgetSlot.EqCycle(options.eq.take(3).map { it.first }) else WidgetSlot.Empty)
         }
     }
 
@@ -193,13 +194,13 @@ class WidgetConfigActivity : ComponentActivity() {
         is WidgetSlot.Toggle -> R.string.widget_type_toggle
     }
 
-    private fun describe(context: Context, slot: WidgetSlot, options: WidgetChoices): String {
+    private fun describe(context: Context, slot: WidgetSlot, options: WidgetChoices, boseQce: Boolean): String {
         val eq = options.eq.toMap()
         fun profile(id: String) = eq[id] ?: context.getString(R.string.widget_profile_missing)
         return when (slot) {
             WidgetSlot.Empty -> context.getString(R.string.widget_empty_slot)
-            is WidgetSlot.Noise -> WidgetLabels.noise(context, slot.choice)
-            is WidgetSlot.NoiseCycle -> slot.choices.joinToString(" → ") { WidgetLabels.noise(context, it) }
+            is WidgetSlot.Noise -> WidgetLabels.noise(context, slot.choice, boseQce)
+            is WidgetSlot.NoiseCycle -> slot.choices.joinToString(" → ") { WidgetLabels.noise(context, it, boseQce) }
             is WidgetSlot.Eq -> profile(slot.profileId)
             is WidgetSlot.EqCycle -> slot.profileIds.joinToString(" → ") { profile(it) }
             WidgetSlot.UseForSound -> context.getString(R.string.widget_type_use_for_sound)
@@ -221,7 +222,7 @@ class WidgetConfigActivity : ComponentActivity() {
 
     /** Edits one button: its kind, then the choice, or for a toggle the choices to step through in the order ticked. */
     @Composable
-    private fun SlotDialog(context: Context, options: WidgetChoices, slot: WidgetSlot, onDismiss: () -> Unit, onPick: (WidgetSlot) -> Unit) {
+    private fun SlotDialog(context: Context, options: WidgetChoices, boseQce: Boolean, slot: WidgetSlot, onDismiss: () -> Unit, onPick: (WidgetSlot) -> Unit) {
         val kinds = Kind.entries.filter {
             when (it) {
                 Kind.EMPTY, Kind.USE_FOR_SOUND, Kind.BATTERY -> true
@@ -244,7 +245,7 @@ class WidgetConfigActivity : ComponentActivity() {
                 },
             )
         }
-        val noiseLabels = options.noise.map { WidgetLabels.noise(context, it) }
+        val noiseLabels = options.noise.map { WidgetLabels.noise(context, it, boseQce) }
         val eqLabels = options.eq.map { it.second }
         // The ticked choices, as indices in the order they were ticked.
         var ticked by remember {

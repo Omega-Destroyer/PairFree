@@ -74,11 +74,8 @@ class WidgetService : Service() {
 
     private suspend fun work() {
         while (true) {
-            val tap = taps.tryReceive().getOrNull() ?: run {
-                // Nothing waiting: give the last write time to reach the earbuds, then let go unless another tap came.
-                delay(LET_GO_MS)
-                taps.tryReceive().getOrNull()
-            } ?: break
+            // Stay available for readback without delaying the next tap by the entire idle window.
+            val tap = withTimeoutOrNull(LET_GO_MS) { taps.receive() } ?: break
             try {
                 apply(tap)
             } catch (_: RuntimeException) {
@@ -131,14 +128,14 @@ class WidgetService : Service() {
             } ?: return
         }
         when (slot) {
-            is WidgetSlot.Noise -> setNoise(slot.choice)
+            is WidgetSlot.Noise -> setNoise(device, slot.choice)
             is WidgetSlot.NoiseCycle -> {
                 // Which choice is next depends on where the earbuds are now, and they say so a moment after the channel
                 // opens: choosing before that finds no choice active and starts the cycle over every time.
                 withTimeoutOrNull(STATE_MS) { connection.state.first { it.supports(Command.ANC_MODE) } } ?: return
                 awaitSubModes(slot.choices)
                 val rows = connection.settings.value.flatMap { it.settings }
-                setNoise(WidgetCycle.nextNoise(slot.choices, connection.state.value, rows))
+                setNoise(device, WidgetCycle.nextNoise(slot.choices, connection.state.value, rows))
             }
             is WidgetSlot.Eq -> selectEq(device, slot.profileId, null)
             is WidgetSlot.EqCycle -> selectEq(device, null, slot.profileIds)
@@ -207,9 +204,11 @@ class WidgetService : Service() {
         return false
     }
 
-    private suspend fun setNoise(choice: NoiseChoice) {
+    private suspend fun setNoise(device: Paired, choice: NoiseChoice) {
         val connection = hub.connection
         withTimeoutOrNull(STATE_MS) { connection.state.first { it.supports(Command.ANC_MODE) } } ?: return
+        // The user could have switched devices while this tap waited for a live mode.
+        if ((connection.status.value as? LinkStatus.Connected)?.device?.address != device.address) return
         if (connection.state.value.number(Command.ANC_MODE) != choice.modeValue) {
             connection.set(Command.ANC_MODE, choice.modeValue)
             withTimeoutOrNull(STATE_MS) { connection.state.first { it.number(Command.ANC_MODE) == choice.modeValue } }

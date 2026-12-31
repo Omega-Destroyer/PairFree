@@ -10,6 +10,8 @@ import android.service.quicksettings.TileService
 import io.github.omegadestroyer.pairfree.MainActivity
 import io.github.omegadestroyer.pairfree.R
 import io.github.omegadestroyer.pairfree.bluetooth.LinkStatus
+import io.github.omegadestroyer.pairfree.brands.BoseSpec
+import io.github.omegadestroyer.pairfree.ui.NoiseMode
 import io.github.omegadestroyer.pairfree.hub
 import io.github.omegadestroyer.pairfree.protocol.Command
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
@@ -86,7 +88,7 @@ class NoiseTileService : TileService() {
         val choices = target?.let { WidgetOptions.noiseChoicesOrNull(this, it) }
         val state = NoiseTile.state(target != null, if (connected != null) live else null, cached, choices)
         tile.icon = Icon.createWithResource(this, R.drawable.ic_status)
-        tile.label = NoiseTile.labelText(this, state.mode, state.target, state.supports)
+        tile.label = NoiseTile.labelText(this, state.mode, state.target, state.supports, target != null && BoseSpec.isQce(target))
         tile.subtitle = target?.shownName
         tile.state = if (NoiseTile.active(state.mode, state.target, state.supports)) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
         tile.contentDescription = getString(NoiseTile.description(state.mode, state.target, state.supports))
@@ -129,9 +131,9 @@ internal object NoiseTile {
         else -> R.string.status_noise_button
     }
 
-    fun labelText(context: android.content.Context, mode: Int, target: Boolean, supports: Boolean): CharSequence =
+    fun labelText(context: android.content.Context, mode: Int, target: Boolean, supports: Boolean, boseQce: Boolean = false): CharSequence =
         if (label(mode, target, supports) == R.string.status_noise_button) {
-            context.getString(R.string.status_noise_button, context.getString(modeWord(mode)))
+            context.getString(R.string.status_noise_button, context.getString(modeWord(mode, boseQce)))
         } else {
             context.getString(label(mode, target, supports))
         }
@@ -147,11 +149,8 @@ internal object NoiseTile {
 
     fun canCycle(choices: List<NoiseChoice>?): Boolean = choices != null && choices.count { it.sub == null } >= 2
 
-    fun modeWord(mode: Int): Int = when (modeName(mode)) {
-        "anc" -> R.string.anc_cancelling
-        "transparency" -> R.string.anc_transparency
-        else -> R.string.anc_off
-    }
+    fun modeWord(mode: Int, boseQce: Boolean = false): Int =
+        NoiseMode.of(modeName(mode))?.label(boseQce) ?: if (boseQce) R.string.unknown else R.string.anc_off
 
     private fun modeName(mode: Int): String? = Command.ANC_MODE.labels[mode]
 }

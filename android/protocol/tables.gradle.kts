@@ -766,7 +766,7 @@ val generateSonyTables = tasks.register<GenerateSonyTables>("generateSonyTables"
     outputDir = layout.buildDirectory.dir("generated/sony")
 }
 
-/** Writes Bose's BMAP functions and models from data/bose. */
+/** Writes Bose's BMAP functions, QCE wire constants and models from data/bose. */
 abstract class GenerateBoseTables : DefaultTask() {
     @get:InputFile
     @get:PathSensitive(PathSensitivity.NONE)
@@ -797,6 +797,16 @@ abstract class GenerateBoseTables : DefaultTask() {
         val out = StringBuilder()
         out.appendLine("// Generated from data/bose by the generateBoseTables task. Do not edit.")
         out.appendLine("package ${packageName.get()}")
+        out.appendLine()
+        @Suppress("UNCHECKED_CAST")
+        val qce = commands.getValue("qce") as Map<String, Any?>
+        out.appendLine("/** Bragi services and fields for QuietComfort Earbuds (2024). */")
+        out.appendLine("public object BoseQceWire {")
+        for ((name, value) in qce) {
+            val definition = if (value is String) "String = ${str(value)}" else "Int = ${int(value)}"
+            out.appendLine("    public const val $name: $definition")
+        }
+        out.appendLine("}")
         out.appendLine()
         @Suppress("UNCHECKED_CAST")
         val operators = commands.getValue("operators") as Map<String, Any?>

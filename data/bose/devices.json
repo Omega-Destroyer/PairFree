@@ -23,6 +23,6 @@
     {"product_id": "4062", "name": "Bose QC Ultra 2 Earbuds", "codename": "edith", "kind": "earbuds", "bosectl": "tested"},
     {"product_id": "4089", "name": "Bose Ultra Open 2 Earbuds", "codename": "aubrey", "kind": "earbuds"},
     {"product_id": "4097", "name": "Bose Sport Open Earbuds", "codename": "spice", "kind": "earbuds"},
-    {"product_id": "0023", "name": "Bose QuietComfort Earbuds", "codename": "brussels", "kind": "earbuds"}
+    {"product_id": "0023", "name": "Bose QuietComfort Earbuds (2024)", "codename": "brussels", "kind": "earbuds", "reports": ["data/bose/reports/0023_1.3.3.txt"]}
   ]
 }

@@ -31,7 +31,7 @@ class BoseTable(unittest.TestCase):
     def test_summary(self):
         s = gen.summary()
         self.assertEqual(len(self.data["devices"]), s["models"])
-        self.assertEqual(["QC Ultra 2 HP", "QuietComfort Headphones"], s["tested"], "the two with a saved device report: the Ultra 2 over USB-C (#82), the QuietComfort Headphones (#106)")
+        self.assertEqual(["QC Ultra 2 HP", "QuietComfort Earbuds (2024)", "QuietComfort Headphones"], s["tested"])
 
     def test_rows(self):
         self.assertEqual({"Model": '<a href="../../data/bose/reports/4082_10.12.14_usb.txt">QC Ultra 2 HP</a>', "Product": "<code>4082</code>", "Type": "Headphones", "Status": "Tested"},

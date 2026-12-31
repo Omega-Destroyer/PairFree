@@ -1,6 +1,7 @@
 package io.github.omegadestroyer.pairfree.ui
 
 import android.content.Context
+import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -14,6 +15,23 @@ import io.github.omegadestroyer.pairfree.protocol.soundcore.TouchPress
 
 /** The value of [name] in [command]'s table, for example `anc` in ANC mode. */
 fun numberOf(command: Command, name: String): Int = command.labels.entries.first { it.value == name }.key
+
+/** Keep the shared ANC keys and use the QCE app's names and order for Brussels only. */
+internal enum class NoiseMode(val key: String, @StringRes val title: Int, @StringRes val qceTitle: Int = title) {
+    OFF("off", R.string.anc_off),
+    CANCELLING("anc", R.string.anc_cancelling, R.string.bose_qce_quiet),
+    TRANSPARENCY("transparency", R.string.anc_transparency, R.string.bose_qce_aware),
+    ;
+
+    val value: Int get() = numberOf(Command.ANC_MODE, key)
+
+    @StringRes fun label(boseQce: Boolean): Int = if (boseQce) qceTitle else title
+
+    companion object {
+        val qceOrder = listOf(CANCELLING, TRANSPARENCY, OFF)
+        fun of(key: String?): NoiseMode? = entries.firstOrNull { it.key == key }
+    }
+}
 
 /** A noise-cancelling scene. The official app shows `normal` (0x11) with its adaptive label (docs/soundpeats/PROTOCOL.md 3.1). */
 /**

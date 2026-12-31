@@ -66,6 +66,7 @@ import io.github.omegadestroyer.pairfree.protocol.apple.AppleModels
 import io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreState
 import io.github.omegadestroyer.pairfree.protocol.soundcore.SoundcoreTouch
 import io.github.omegadestroyer.pairfree.brands.Brands
+import io.github.omegadestroyer.pairfree.brands.BoseSpec
 import io.github.omegadestroyer.pairfree.brands.OwnHearingTest
 import io.github.omegadestroyer.pairfree.protocol.blockedByLdac
 import io.github.omegadestroyer.pairfree.status.StatusUi
@@ -198,8 +199,12 @@ internal fun ConnectedScreen(
                 Tab.HOME -> HomeScreen(device, state, model, actions, live, eq, settings) { tab = Tab.SOUND }
                 // With no equalizer to offer yet, a recording from the official app adds it.
                 Tab.SOUND -> SoundScreen(
-                    eq, eqActions, if (Brands[device.brand].offersRecording) actions::openCapture else null, settings, actions::changeSetting,
-                    unavailableNote = Brands[device.brand].eqNote(device).text,
+                    eq, eqActions, if (Brands[device.brand].offersRecording && !BoseSpec.isQce(device)) actions::openCapture else null, settings, actions::changeSetting,
+                    unavailableNote = when {
+                        !BoseSpec.isQce(device) -> Brands[device.brand].eqNote(device).text
+                        settings.none { it.tab == SettingTab.SOUND } -> R.string.reading
+                        else -> null
+                    },
                     onHearingTest = if (samsungHearing || qcyHearing != null || jblPersonifi != null || soundcoreHearing != null || soundcoreHearId5 != null || oneplusTest != null || hearing != null) ({ hearingTest = true }) else null,
                     onFinder = if (eq != null && eq.target.hasCustom) ({ finder = true }) else null,
                 )
@@ -255,6 +260,7 @@ private fun HomeScreen(
     onOpenSound: () -> Unit,
 ) {
     val form = model?.form ?: Form.EARBUDS
+    val boseQce = BoseSpec.isQce(device)
     val art = remember(state.firmware?.code, device.name, form) { deviceArt(state.firmware?.code, device.name, form) }
     TabContent {
         // Model name and connection state, and a button to switch earbuds.
@@ -308,7 +314,7 @@ private fun HomeScreen(
             // The older Beats (BCD) have no battery or noise control that PairFree reads: say so instead of waiting for ever.
             if (AppleModels.bcd(device.name) != null) Label(stringResource(R.string.beats_bcd_home))
             else if (state.pairing == 0) Label(stringResource(R.string.waiting_pairing))
-            else if (!reportOnly) Label(stringResource(R.string.reading))
+            else if (!reportOnly && !(boseQce && state.supports(Command.ANC_MODE))) Label(stringResource(R.string.reading))
         } else {
             Panel {
                 Label(stringResource(R.string.battery))
@@ -321,7 +327,7 @@ private fun HomeScreen(
             }
         }
 
-        if (state.supports(Command.ANC_MODE) && model?.code != "A3954") NoiseControl(state, actions)
+        if (state.supports(Command.ANC_MODE) && model?.code != "A3954") NoiseControl(state, actions, boseQce)
         SettingGroups(settings, SettingTab.HOME, actions::changeSetting)
         eq?.let { SoundCard(it, onOpenSound) }
         QuickSwitches(state, model, actions)
@@ -374,23 +380,14 @@ private fun BatteryItem(battery: Battery, modifier: Modifier = Modifier) = Readi
     }
 }
 
-/** The three noise modes, in the order docs/DESIGN.md gives. Their numbers come from data/soundpeats/commands.json. */
-private enum class NoiseMode(val key: String, @StringRes val title: Int) {
-    OFF("off", R.string.anc_off),
-    CANCELLING("anc", R.string.anc_cancelling),
-    TRANSPARENCY("transparency", R.string.anc_transparency),
-    ;
-
-    val value: Int get() = numberOf(Command.ANC_MODE, key)
-}
-
 /**
  * Off, Cancelling, Transparency. Under Cancelling, the scenes the earbuds report; under
  * Transparency, the levels they report. Modes outside these three select nothing.
  */
 @Composable
-private fun NoiseControl(state: EarbudState, actions: EarbudsActions) {
-    val modes = NoiseMode.entries.filter { state.noiseModeValues?.contains(it.value) != false }
+private fun NoiseControl(state: EarbudState, actions: EarbudsActions, boseQce: Boolean) {
+    val order = if (boseQce) NoiseMode.qceOrder else NoiseMode.entries
+    val modes = order.filter { state.noiseModeValues?.contains(it.value) != false }
     val mode = modes.firstOrNull { it.value == state.number(Command.ANC_MODE) }
     val levels = when (mode) {
         NoiseMode.CANCELLING -> Command.ANC_LEVEL
@@ -400,7 +397,7 @@ private fun NoiseControl(state: EarbudState, actions: EarbudsActions) {
     val choices = levels?.let(state::levels).orEmpty()
     Panel {
         Label(stringResource(R.string.noise_control))
-        Segmented(modes, mode, { stringResource(it.title) }, { actions.set(Command.ANC_MODE, it.value) })
+        Segmented(modes, mode, { stringResource(it.label(boseQce)) }, { actions.set(Command.ANC_MODE, it.value) })
         if (levels != null && choices.isNotEmpty()) {
             Label(stringResource(if (levels == Command.ANC_LEVEL) R.string.scene else R.string.transparency_level))
             Segmented(

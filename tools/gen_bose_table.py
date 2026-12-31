@@ -62,8 +62,8 @@ def table():
     return "\n".join([
         START,
         f"{len(devices)} models, by the names and product ids Bose's own app gives them. Each device reports its "
-        "product id when PairFree connects and answers only for the settings it has, so a Bose model missing here "
-        "works the same way.",
+        "available settings when PairFree connects. The 2024 QuietComfort Earbuds use a separate Bluetooth "
+        "protocol and are identified by their services and model name.",
         "",
         f"<b>Tested</b> ({len(tested)}): tried with PairFree. <b>bosectl</b> ({len(bosectl)}): "
         f'<a href="{BOSECTL}">bosectl</a> (commit <code>{escape(data["bosectl_commit"][:7])}</code>) was tried on it, '

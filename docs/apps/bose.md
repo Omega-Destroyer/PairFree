@@ -28,18 +28,18 @@ PairFree for Linux is the same program, drawn with GTK 4 and a system-tray icon.
 
 ## Bose models
 
-PairFree knows 22 Bose models. Models that have been tried on real earbuds: QC Ultra 2 HP, QuietComfort Headphones.
+PairFree knows 22 Bose models. Models that have been tried on real earbuds: QC Ultra 2 HP, QuietComfort Earbuds (2024), QuietComfort Headphones.
 
-Bose support is built from Bose's own app and checked against an open-source project that was used with seven Bose models. It has not been tried on Bose headphones with PairFree yet.
+Bose support is built from Bose's own app and checked against an open-source project that was used with seven Bose models. QuietComfort Earbuds (2024), which use the separate Bose QC Earbuds app, have been tested on Android with Quiet, Aware and Off, factory EQ presets, sidetone, low latency and tap shortcuts.
 
 If your model is not marked as tried, a device report from you adds it: see [how to help](https://github.com/Omega-Destroyer/PairFree#help-add-your-model).
 
 ## What works on each Bose model
 
 <div style="overflow-x:auto">
-22 models, by the names and product ids Bose's own app gives them. Each device reports its product id when PairFree connects and answers only for the settings it has, so a Bose model missing here works the same way.
+22 models, by the names and product ids Bose's own app gives them. Each device reports its available settings when PairFree connects. The 2024 QuietComfort Earbuds use a separate Bluetooth protocol and are identified by their services and model name.
 
-<b>Tested</b> (2): tried with PairFree. <b>bosectl</b> (6): <a href="https://github.com/aaronsb/bosectl">bosectl</a> (commit <code>70570b2</code>) was tried on it, with the messages PairFree sends; its notes do not say which QC35 it was, so both are marked. <b>Not tested</b>: from Bose's app alone. A device report from any model helps (<a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Help add your model</a>).
+<b>Tested</b> (3): tried with PairFree. <b>bosectl</b> (6): <a href="https://github.com/aaronsb/bosectl">bosectl</a> (commit <code>70570b2</code>) was tried on it, with the messages PairFree sends; its notes do not say which QC35 it was, so both are marked. <b>Not tested</b>: from Bose's app alone. A device report from any model helps (<a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Help add your model</a>).
 
 <table>
 <tr><th>Model</th><th>Product</th><th>Type</th><th>Status</th></tr>
@@ -61,7 +61,7 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <tr><td>QC Ultra 2 Earbuds</td><td><code>4062</code></td><td>Earbuds</td><td>bosectl</td></tr>
 <tr><td>Ultra Open 2 Earbuds</td><td><code>4089</code></td><td>Earbuds</td><td>Not tested</td></tr>
 <tr><td>Sport Open Earbuds</td><td><code>4097</code></td><td>Earbuds</td><td>Not tested</td></tr>
-<tr><td>QuietComfort Earbuds</td><td><code>0023</code></td><td>Earbuds</td><td>Not tested</td></tr>
+<tr><td><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/data/bose/reports/0023_1.3.3.txt">QuietComfort Earbuds (2024)</a></td><td><code>0023</code></td><td>Earbuds</td><td>Tested</td></tr>
 <tr><td>SoundSport</td><td><code>4012</code></td><td>Neckband</td><td>Not tested</td></tr>
 <tr><td>SoundSport Pulse</td><td><code>4013</code></td><td>Neckband</td><td>Not tested</td></tr>
 <tr><td>QuietControl 30</td><td><code>4014</code></td><td>Neckband</td><td>Not tested</td></tr>

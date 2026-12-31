@@ -40,6 +40,8 @@ import io.github.omegadestroyer.pairfree.protocol.SettingChange
 import io.github.omegadestroyer.pairfree.protocol.widget.ToggleKeys
 import io.github.omegadestroyer.pairfree.widget.WidgetLabels
 import io.github.omegadestroyer.pairfree.ui.numberOf
+import io.github.omegadestroyer.pairfree.ui.NoiseMode
+import io.github.omegadestroyer.pairfree.brands.BoseSpec
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -400,7 +402,7 @@ internal object StatusNotification {
         val (first, second) = device?.let { settings.buttons(it, switches.keys) }
             ?: listOf(StatusSettings.NONE, StatusSettings.NONE)
         fun switchLabel(key: String): String? = switches[key]?.let { on -> getString(if (on) R.string.status_toggle_on else R.string.status_toggle_off, WidgetLabels.toggle(context, key)) }
-        val noiseName = noiseName(state)?.takeIf { connected && state.supports(Command.ANC_MODE) }
+        val noiseName = noiseName(state, device != null && BoseSpec.isQce(device))?.takeIf { connected && state.supports(Command.ANC_MODE) }
         val noise = when (first) {
             StatusSettings.NOISE -> noiseName
             StatusSettings.NONE -> null
@@ -491,10 +493,6 @@ internal object StatusNotification {
         return listOfNotNull(battery.left, battery.case, battery.right).joinToString("  ").ifEmpty { null }
     }
 
-    private fun Context.noiseName(state: EarbudState): String? = when (state.number(Command.ANC_MODE)) {
-        numberOf(Command.ANC_MODE, "off") -> getString(R.string.anc_off)
-        numberOf(Command.ANC_MODE, "anc") -> getString(R.string.anc_cancelling)
-        numberOf(Command.ANC_MODE, "transparency") -> getString(R.string.anc_transparency)
-        else -> null
-    }
+    private fun Context.noiseName(state: EarbudState, boseQce: Boolean): String? =
+        NoiseMode.entries.firstOrNull { it.value == state.number(Command.ANC_MODE) }?.let { getString(it.label(boseQce)) }
 }

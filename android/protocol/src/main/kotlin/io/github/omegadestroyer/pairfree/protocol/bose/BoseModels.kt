@@ -32,7 +32,8 @@ public object BoseModels {
         // A QuietComfort 45 renamed by its owner (issue #324) lists Bose's BMAP record next to a service of its own, and neither is in Bose's app (it finds products by
         // their advertised FEBE, FDD2 or Bragi service and by connecting): the pair of them decides, since BMAP's record alone is a Qualcomm default other brands leave in.
         val qc45 = BMAP in lower && QC45_SERVICE in lower
-        return qc45 || lower.any { l -> l.startsWith(BOSE_SHORT_1) || l.startsWith(BOSE_SHORT_2) || l.startsWith(BRAGI) }
+        return qc45 || BoseService.hasQceProfile(lower) ||
+            lower.any { l -> l.startsWith(BOSE_SHORT_1) || l.startsWith(BOSE_SHORT_2) || l.startsWith(BRAGI) }
     }
 
     /**

@@ -3,6 +3,7 @@ package io.github.omegadestroyer.pairfree.protocol.ugreen
 import io.github.omegadestroyer.pairfree.protocol.Command
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
 import io.github.omegadestroyer.pairfree.protocol.Fed
+import io.github.omegadestroyer.pairfree.protocol.Form
 import io.github.omegadestroyer.pairfree.protocol.Pacing
 import io.github.omegadestroyer.pairfree.protocol.SessionTalk
 import io.github.omegadestroyer.pairfree.protocol.SettingGroup
@@ -36,8 +37,16 @@ public object UgreenLegacyJieliModels {
     /** `ISBLE=true` in the same table (2), and the bespoke `h6magic` BLE module (2): not classic RFCOMM, not built here. */
     public val REMAINING_BLE: List<String> = listOf("UGREEN HiTune Max6", "UGREEN HiTune S8", "UGREEN HiTune H6 Magic", "UGREEN LightBuds Magic")
 
+    /** The classic-RFCOMM JieLi models that are over-ear headphones: one battery, not separate left/right/case cells. */
+    public val HEADPHONES: Set<String> = setOf(
+        "UGREEN HiTune Max2", "UGREEN HiTune Max5", "UGREEN HiTune Max5c",
+        "UGREEN Studio Pro", "UGREEN Studio Max2", "UGREEN Studio Plus",
+    )
+
     /** An exact match of the Bluetooth name the app's own tables give each model; PairFree does not guess a legacy model from a partial name. */
     public fun fromName(name: String): String? = CLASSIC.firstOrNull { it.equals(name, ignoreCase = true) }
+
+    public fun isHeadphones(name: String): Boolean = HEADPHONES.any { it.equals(name, ignoreCase = true) }
 }
 
 /**
@@ -47,7 +56,7 @@ public object UgreenLegacyJieliModels {
  * in com.ugreen's own app (beyond the generic JieLi SDK's connect dispatch already read) was found that sends any
  * further UGREEN-specific command to these particular models (no touch-control, noise-mode or equalizer write was
  * traced to them; docs/ugreen/PROTOCOL.md section 2), so nothing else is sent. Factory reset, OTA and JieLi's reboot
- * are never sent. Not tried on any device.
+ * are never sent. Battery and firmware reads were checked on a Studio Max2 (firmware 0.1.4); the other models remain untried.
  */
 public class UgreenLegacyJieliSession(public val model: String?) : SessionTalk<ByteArray>() {
     private var current: EarbudState = EarbudState()
@@ -109,14 +118,18 @@ public class UgreenLegacyJieliSession(public val model: String?) : SessionTalk<B
         publish(Command.FIRMWARE_VERSION, Value.Text(version))
     }
 
-    /** Left, right, case: a level with the top bit set while charging (`HocoJieli.takeAdvBattery`'s same layout). */
+    /** Left, right, case: a level with the top bit set while charging (`HocoJieli.takeAdvBattery`'s same layout; 0 and over 100 are unknown). */
     private fun takeAdv(payload: ByteArray) {
         kept["adv"] = payload.copyOf()
         val v = RcspFrame.attributes(payload)[ADV_BATTERY] ?: return
-        for ((i, command) in listOf(Command.BATTERY_LEFT, Command.BATTERY_RIGHT, Command.BATTERY_CASE).withIndex()) {
-            val byte = v.getOrNull(i)?.toInt()?.and(0xFF) ?: continue
-            val percent = byte and 0x7F
-            if (percent in 0..100) publish(command, Value.Number(percent))
+        fun level(i: Int): Int? = v.getOrNull(i)?.let { (it.toInt() and 0x7F).takeIf { p -> p in 1..100 } }
+        if (model?.let(UgreenLegacyJieliModels::isHeadphones) == true) {
+            // A headphone has one battery; JieLi may put it in either of the first two bytes.
+            (level(0) ?: level(1))?.let { publish(Command.BATTERY_LEFT, Value.Number(it)) }
+        } else {
+            for ((i, command) in listOf(Command.BATTERY_LEFT, Command.BATTERY_RIGHT, Command.BATTERY_CASE).withIndex()) {
+                level(i)?.let { publish(command, Value.Number(it)) }
+            }
         }
     }
 

@@ -61,7 +61,9 @@ UGREEN's native code carries two generations of earbuds:
   OtaImp}` (the OTA path that chains back to the same `BluetoothConnection`). No touch-control, noise-mode or equalizer write was traced to any of the 22
   JieLi or 11 Realtek models from `com.ugreen`'s own code (only the generic JieLi SDK's own attributes, the Realtek reads above, and the generic OTA path
   reference them), so `UgreenLegacyJieliSession` and `UgreenRealtekSession` send only the reads their own SDKs define; building anything further for these
-  specific models would need a device report or a capture of the app itself talking to one.
+  specific models would need a device report or a capture of the app itself talking to one. Checked on a Studio Max2 (firmware 0.1.4): its `ADV_GET`
+  battery answer is `[100, 0, 0]`. Because it is an over-ear headphone with one battery, the two zero bytes are unknown cells, not 0%; the over-ear legacy
+  models publish only `BATTERY_LEFT`, and 0 (like over 100) is treated as unknown for the other legacy JieLi models too.
 
 PairFree matches the 14 current-generation names exactly (`UgreenModels.fromName`), the 22 classic-RFCOMM legacy JieLi names exactly
 (`UgreenLegacyJieliModels.fromName`), and the 11 classic-RFCOMM Realtek names exactly (`UgreenRealtekModels.fromName`), and falls back to the word "UGREEN"

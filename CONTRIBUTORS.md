@@ -110,6 +110,12 @@ The project's own readings come from its owner's SOUNDPEATS H3 and Air5 Pro+ and
 | A contributor who wishes to remain anonymous | Baseus Bowie MH1 | Captures of the Baseus app with the headphones and a utility that controls them, which settled the Bowie MH1's serial route, replies and equalizer |
 | [@Strange-IPmart](https://github.com/Strange-IPmart) | The crash on the SOUNDPEATS H3's equalizer in 0.31.0, with the stack trace that showed a list changed while it was read ([#493](https://github.com/Omega-Destroyer/PairFree/issues/493)) |
 | [@linuxtopia](https://github.com/linuxtopia) | The cause of the Linux app losing classic Bluetooth connections, and its fix ([#577](https://github.com/Omega-Destroyer/PairFree/pull/577)) |
+| [@linuxtopia](https://github.com/linuxtopia) | The Linux tray menu, UGREEN's Studio Max2 equalizer and keys, and one battery on its over-ear headphones ([#577](https://github.com/Omega-Destroyer/PairFree/pull/577), [#580](https://github.com/Omega-Destroyer/PairFree/pull/580), [#578](https://github.com/Omega-Destroyer/PairFree/pull/578)) |
+| [@ivenos](https://github.com/ivenos) | A battery button for the widget, HONOR's noise strength kept between connections, and three fixes to what the screens offer ([#538](https://github.com/Omega-Destroyer/PairFree/pull/538), [#539](https://github.com/Omega-Destroyer/PairFree/pull/539), [#541](https://github.com/Omega-Destroyer/PairFree/pull/541), [#542](https://github.com/Omega-Destroyer/PairFree/pull/542), [#543](https://github.com/Omega-Destroyer/PairFree/pull/543)) |
+| [@xianzai588](https://github.com/xianzai588) | Low latency, spatial audio and bass boost for the Baseus Bass BC1, tried on their own pair ([#601](https://github.com/Omega-Destroyer/PairFree/pull/601)) |
+| [@Happydish](https://github.com/Happydish) | Bose QuietComfort Earbuds (2024), tried on their own pair ([#600](https://github.com/Omega-Destroyer/PairFree/pull/600)) |
+| [@a0x14D](https://github.com/a0x14D) | boAt Airdopes Stride, tried on their own pair ([#557](https://github.com/Omega-Destroyer/PairFree/pull/557)) |
+| [@huulme](https://github.com/huulme) | Denon PerL and PerL Pro settings with the user's own device key, tried on PerL Pro ([#519](https://github.com/Omega-Destroyer/PairFree/pull/519)) |
 
 ## Translations
 

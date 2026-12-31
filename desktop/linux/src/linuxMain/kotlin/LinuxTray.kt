@@ -24,11 +24,13 @@ import io.github.omegadestroyer.pairfree.linux.gio.g_dbus_node_info_new_for_xml
 import io.github.omegadestroyer.pairfree.linux.gio.g_dbus_node_info_unref
 import io.github.omegadestroyer.pairfree.linux.gio.g_error_free
 import io.github.omegadestroyer.pairfree.linux.gio.g_variant_builder_add_value
+import io.github.omegadestroyer.pairfree.linux.gio.g_variant_builder_clear
 import io.github.omegadestroyer.pairfree.linux.gio.g_variant_builder_end
 import io.github.omegadestroyer.pairfree.linux.gio.g_variant_builder_init
 import io.github.omegadestroyer.pairfree.linux.gio.g_variant_get_child_value
 import io.github.omegadestroyer.pairfree.linux.gio.g_variant_get_int32
 import io.github.omegadestroyer.pairfree.linux.gio.g_variant_get_string
+import io.github.omegadestroyer.pairfree.linux.gio.g_variant_n_children
 import io.github.omegadestroyer.pairfree.linux.gio.g_variant_new_array
 import io.github.omegadestroyer.pairfree.linux.gio.g_variant_type_free
 import io.github.omegadestroyer.pairfree.linux.gio.g_variant_type_new
@@ -252,16 +254,29 @@ internal class LinuxTray(
                 out[1] = layout
                 g_dbus_method_invocation_return_value(invocation, g_variant_new_tuple(out, 2u))
             }
-            "GetGroupProperties" -> replyEmptyArray(invocation, "(ia{sv})")
+            "GetGroupProperties" -> memScoped {
+                val out = allocArray<CPointerVar<GVariant>>(1)
+                out[0] = buildGroupProperties(intArray(params, 0uL), stringArray(params, 1uL)) ?: emptyArrayOf("(ia{sv})")
+                g_dbus_method_invocation_return_value(invocation, g_variant_new_tuple(out, 1u))
+            }
             "Event" -> {
                 handleEvent(params)
                 g_dbus_method_invocation_return_value(invocation, g_variant_new_tuple(null, 0u))
             }
-            "EventGroup" -> replyEmptyArray(invocation, "i")
+            "EventGroup" -> {
+                handleEventGroup(params)
+                replyEmptyArray(invocation, "i")
+            }
             "AboutToShow" -> memScoped {
                 val out = allocArray<CPointerVar<GVariant>>(1)
                 out[0] = g_variant_new_boolean(0)
                 g_dbus_method_invocation_return_value(invocation, g_variant_new_tuple(out, 1u))
+            }
+            "AboutToShowGroup" -> memScoped {
+                val out = allocArray<CPointerVar<GVariant>>(2)
+                out[0] = emptyArrayOf("i")
+                out[1] = emptyArrayOf("i")
+                g_dbus_method_invocation_return_value(invocation, g_variant_new_tuple(out, 2u))
             }
             else -> g_dbus_method_invocation_return_value(invocation, g_variant_new_tuple(null, 0u))
         }
@@ -281,71 +296,171 @@ internal class LinuxTray(
         g_dbus_method_invocation_return_value(invocation, g_variant_new_tuple(out, 1u))
     }
 
-    private fun buildLayout(): CPointer<GVariant>? {
+    private class MenuRow(
+        val id: Int,
+        val label: String,
+        val enabled: Boolean,
+        val checked: Boolean,
+        val toggle: Boolean,
+        val separator: Boolean,
+        val submenu: Boolean,
+        val action: (() -> Unit)?,
+        val children: List<MenuRow> = emptyList(),
+    )
+
+    /** One ID assignment for both Layout and GroupProperties, so the IDs the client gets back match the tree it asked for. */
+    private fun menuRows(): MenuRow {
         val items = itemsProvider()
-        val actionMap = mutableMapOf<Int, () -> Unit>()
         var nextId = 1
 
-        fun buildItem(item: TrayItem): CPointer<GVariant>? {
+        fun actionRow(a: TrayItem.Action): MenuRow {
             val id = nextId++
-            return when (item) {
-                is TrayItem.Action -> {
-                    actionMap[id] = item.run
-                    menuItem(id, item.text, enabled = item.enabled, checked = item.checked, toggle = item.checked, children = null)
-                }
-                is TrayItem.Submenu -> {
-                    val childVariants = item.items.mapNotNull { sub ->
-                        when (sub) {
-                            is TrayItem.Action -> {
-                                val sid = nextId++
-                                actionMap[sid] = sub.run
-                                menuItem(sid, sub.text, enabled = sub.enabled, checked = sub.checked, toggle = sub.checked, children = null)
-                            }
-                            else -> null
-                        }
-                    }
-                    menuItem(id, item.text, enabled = true, checked = false, toggle = false, children = childVariants)
-                }
-                is TrayItem.Info -> menuItem(id, item.text, enabled = false, checked = false, toggle = false, children = null)
-                TrayItem.Separator -> menuItem(id, "", enabled = true, checked = false, toggle = false, separator = true, children = null)
-            }
+            return MenuRow(id, a.text, a.enabled, a.checked, a.checked, false, false, a.run)
         }
 
-        val children = items.mapNotNull { buildItem(it) }
-        actions.value = actionMap
-        return menuItem(0, "", enabled = true, checked = false, toggle = false, children = children)
+        val children = items.map { item ->
+            when (item) {
+                is TrayItem.Action -> actionRow(item)
+                is TrayItem.Submenu -> {
+                    val id = nextId++
+                    val sub = item.items.map { actionRow(it) }
+                    MenuRow(id, item.text, enabled = true, checked = false, toggle = false, separator = false, submenu = true, action = null, children = sub)
+                }
+                is TrayItem.Info -> MenuRow(nextId++, item.text, enabled = false, checked = false, toggle = false, separator = false, submenu = false, action = null)
+                TrayItem.Separator -> MenuRow(nextId++, "", enabled = true, checked = false, toggle = false, separator = true, submenu = false, action = null)
+            }
+        }
+        return MenuRow(0, "", enabled = true, checked = false, toggle = false, separator = false, submenu = false, action = null, children = children)
     }
 
-    private fun menuItem(id: Int, label: String, enabled: Boolean, checked: Boolean, toggle: Boolean, separator: Boolean = false, children: List<CPointer<GVariant>?>?): CPointer<GVariant>? = memScoped {
-        // properties: a{sv}
+    private fun flattenRows(row: MenuRow, out: MutableList<MenuRow>) {
+        out += row
+        row.children.forEach { flattenRows(it, out) }
+    }
+
+    private fun buildLayout(): CPointer<GVariant>? {
+        val root = menuRows()
+        val actionMap = mutableMapOf<Int, () -> Unit>()
+        fun layout(row: MenuRow): CPointer<GVariant>? {
+            row.action?.let { actionMap[row.id] = it }
+            val children = if (row.children.isEmpty()) null else row.children.mapNotNull(::layout)
+            return menuItem(row.id, menuProperties(row, emptySet()), children)
+        }
+        val result = layout(root)
+        actions.value = actionMap
+        return result
+    }
+
+    private fun buildGroupProperties(ids: List<Int>, names: Set<String>): CPointer<GVariant>? = memScoped {
+        val all = mutableListOf<MenuRow>()
+        flattenRows(menuRows(), all)
+        val byId = all.associateBy { it.id }
+        actions.value = all.mapNotNull { row -> row.action?.let { row.id to it } }.toMap()
+        val chosen = if (ids.isEmpty()) all else ids.mapNotNull { byId[it] }
+        val builder = alloc<GVariantBuilder>()
+        val type = g_variant_type_new("a(ia{sv})")
+        g_variant_builder_init(builder.ptr, type)
+        for (row in chosen) {
+            val tupleItems = allocArray<CPointerVar<GVariant>>(2)
+            tupleItems[0] = g_variant_new_int32(row.id)
+            tupleItems[1] = menuProperties(row, names)
+            g_variant_builder_add_value(builder.ptr, g_variant_new_tuple(tupleItems, 2u))
+        }
+        val result = g_variant_builder_end(builder.ptr)
+        g_variant_builder_clear(builder.ptr)
+        g_variant_type_free(type)
+        result
+    }
+
+    private fun menuProperties(row: MenuRow, names: Set<String>): CPointer<GVariant>? = memScoped {
         val bProps = alloc<GVariantBuilder>()
         g_variant_builder_init(bProps.ptr, G_VARIANT_TYPE_VARDICT)
         fun add(name: String, v: CPointer<GVariant>?) {
-            if (v != null) g_variant_builder_add_value(bProps.ptr, g_variant_new_dict_entry(g_variant_new_string(name), g_variant_new_variant(v)))
+            if (v == null) return
+            if (names.isNotEmpty() && name !in names) {
+                g_variant_unref(v)
+                return
+            }
+            g_variant_builder_add_value(bProps.ptr, g_variant_new_dict_entry(g_variant_new_string(name), g_variant_new_variant(v)))
         }
-        if (label.isNotEmpty()) add("label", g_variant_new_string(label.replace("_", "__")))
-        add("enabled", g_variant_new_boolean(if (enabled) 1 else 0))
+        if (row.label.isNotEmpty()) add("label", g_variant_new_string(row.label.replace("_", "__")))
+        add("enabled", g_variant_new_boolean(if (row.enabled) 1 else 0))
         add("visible", g_variant_new_boolean(1))
-        if (separator) add("type", g_variant_new_string("separator"))
-        if (toggle) {
+        if (row.separator) add("type", g_variant_new_string("separator"))
+        if (row.toggle) {
             add("toggle-type", g_variant_new_string("checkmark"))
-            add("toggle-state", g_variant_new_int32(if (checked) 1 else 0))
+            add("toggle-state", g_variant_new_int32(if (row.checked) 1 else 0))
         }
-        val props = g_variant_builder_end(bProps.ptr)
+        if (row.submenu) add("children-display", g_variant_new_string("submenu"))
+        val result = g_variant_builder_end(bProps.ptr)
+        g_variant_builder_clear(bProps.ptr)
+        result
+    }
 
+    private fun menuItem(id: Int, props: CPointer<GVariant>?, children: List<CPointer<GVariant>?>?): CPointer<GVariant>? = memScoped {
+        if (props == null) return@memScoped null
         // children: av
         val bChildren = alloc<GVariantBuilder>()
-        g_variant_builder_init(bChildren.ptr, g_variant_type_new_array(G_VARIANT_TYPE_VARIANT))
+        val childType = g_variant_type_new_array(G_VARIANT_TYPE_VARIANT)
+        g_variant_builder_init(bChildren.ptr, childType)
         children?.forEach { child ->
             if (child != null) g_variant_builder_add_value(bChildren.ptr, g_variant_new_variant(child))
         }
         val childArray = g_variant_builder_end(bChildren.ptr)
+        g_variant_builder_clear(bChildren.ptr)
+        g_variant_type_free(childType)
 
         val tupleItems = allocArray<CPointerVar<GVariant>>(3)
         tupleItems[0] = g_variant_new_int32(id)
-        tupleItems[1] = props!!
-        tupleItems[2] = childArray!!
+        tupleItems[1] = props
+        tupleItems[2] = childArray
         g_variant_new_tuple(tupleItems, 3u)
+    }
+
+    private fun intArray(params: CPointer<GVariant>, index: ULong): List<Int> {
+        val array = g_variant_get_child_value(params, index) ?: return emptyList()
+        try {
+            val count = g_variant_n_children(array)
+            val out = ArrayList<Int>(count.toInt())
+            var i = 0uL
+            while (i < count) {
+                val child = g_variant_get_child_value(array, i)
+                if (child != null) {
+                    try {
+                        out += g_variant_get_int32(child)
+                    } finally {
+                        g_variant_unref(child)
+                    }
+                }
+                i++
+            }
+            return out
+        } finally {
+            g_variant_unref(array)
+        }
+    }
+
+    private fun stringArray(params: CPointer<GVariant>, index: ULong): Set<String> {
+        val array = g_variant_get_child_value(params, index) ?: return emptySet()
+        try {
+            val count = g_variant_n_children(array)
+            val out = HashSet<String>()
+            var i = 0uL
+            while (i < count) {
+                val child = g_variant_get_child_value(array, i)
+                if (child != null) {
+                    try {
+                        g_variant_get_string(child, null)?.toKString()?.let(out::add)
+                    } finally {
+                        g_variant_unref(child)
+                    }
+                }
+                i++
+            }
+            return out
+        } finally {
+            g_variant_unref(array)
+        }
     }
 
     private fun handleEvent(params: CPointer<GVariant>) {
@@ -360,6 +475,28 @@ internal class LinuxTray(
             if (event == "clicked") {
                 actions.value[id]?.invoke()
             }
+        }
+    }
+
+    private fun handleEventGroup(params: CPointer<GVariant>) {
+        // (a(isvu)): the same event structs as Event, in one call.
+        val events = g_variant_get_child_value(params, 0u) ?: return
+        try {
+            val count = g_variant_n_children(events)
+            var i = 0uL
+            while (i < count) {
+                val event = g_variant_get_child_value(events, i)
+                if (event != null) {
+                    try {
+                        handleEvent(event)
+                    } finally {
+                        g_variant_unref(event)
+                    }
+                }
+                i++
+            }
+        } finally {
+            g_variant_unref(events)
         }
     }
 
@@ -407,6 +544,11 @@ internal class LinuxTray(
     <method name="AboutToShow">
       <arg name="id" type="i" direction="in"/>
       <arg name="needUpdate" type="b" direction="out"/>
+    </method>
+    <method name="AboutToShowGroup">
+      <arg name="ids" type="ai" direction="in"/>
+      <arg name="updatesNeeded" type="ai" direction="out"/>
+      <arg name="idErrors" type="ai" direction="out"/>
     </method>
     <property name="Version" type="u" access="read"/>
     <property name="TextDirection" type="s" access="read"/>

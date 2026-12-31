@@ -215,6 +215,33 @@ class BoatTest {
     @Test
     fun boatsNameInFrontStillFindsTheProduct() {
         assertEquals("Airdopes 800", BoatModels.fromName("boAt Airdopes 800")?.name)
+        assertEquals("Airdopes Stride", BoatModels.fromName("boAt Airdopes Stride")?.name)
+    }
+
+    @Test
+    fun fastPairMessagesAreToldFromBluetrumsOwnFrames() {
+        val reader = BoatBluetrumFrame.Reader()
+        fun push(vararg b: Int) = reader.push(ByteArray(b.size) { b[it].toByte() })
+        // A model ID and an address are dropped; the battery is read.
+        assertTrue(push(3, 1, 0, 3, 0x11, 0x22, 0x33).isEmpty())
+        assertTrue(push(3, 2, 0, 6, 1, 2, 3, 4, 5, 6).isEmpty())
+        assertEquals(0x27, push(3, 3, 0, 3, 80, 90, 65).single().command)
+        // Bluetrum's own frame with sequence number 3 stays what it is.
+        val own = push(3, 0x28, 3, 0, 3, 1, 1, 50).single()
+        assertEquals(0x28, own.command)
+        assertEquals(3, own.type)
+    }
+
+    @Test
+    fun boatAirdopesStrideSupported() {
+        val model = BoatModels.fromName("boAt Airdopes Stride")
+        assertEquals("Airdopes Stride", model?.name)
+        assertEquals("bluetrum", model?.transport)
+        assertEquals("eq,game,spatial,find,multipoint", model?.chip)
+        assertEquals("earbuds", model?.kind)
+
+        val t = BoatBluetrumTalk(model)
+        for (m in t.start()) assertTrue(t.allowed(m), m.hex())
     }
 
     @Test

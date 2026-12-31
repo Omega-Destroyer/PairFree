@@ -27,7 +27,7 @@ PairFree for Linux is the same program, drawn with GTK 4 and a system-tray icon.
 
 ## boAt models
 
-PairFree knows 79 boAt models. Models that have been tried on real earbuds: Airdopes 800.
+PairFree knows 80 boAt models. Models that have been tried on real earbuds: Airdopes 800.
 
 boAt support is read from the boAt Hearables app. It has not been tried with PairFree on any product yet.
 
@@ -110,6 +110,7 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <tr><td>Airdopes Prime 700 ANC</td><td>bluetrum</td><td>Awaiting hardware test</td></tr>
 <tr><td>Airdopes Prime 702 ANC</td><td>bluetrum</td><td>Awaiting hardware test</td></tr>
 <tr><td>Airdopes ProClip</td><td>bluetrum</td><td>Awaiting hardware test</td></tr>
+<tr><td>Airdopes Stride</td><td>bluetrum</td><td>Awaiting hardware test</td></tr>
 <tr><td>Nirvana Crown</td><td>bluetrum</td><td>Awaiting hardware test</td></tr>
 <tr><td>Nirvana Eutopia 2 ANC</td><td>bluetrum</td><td>Awaiting hardware test</td></tr>
 <tr><td>Nirvana Ion V2</td><td>bluetrum</td><td>Awaiting hardware test</td></tr>

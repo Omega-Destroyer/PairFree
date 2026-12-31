@@ -19,13 +19,35 @@ public object BoatBluetrumFrame {
 
     /** Cuts frames out of the stream and puts fragments together. */
     public class Reader {
+        private fun u8(bytes: ByteArray, at: Int): Int = bytes[at].toInt() and 0xFF
+
+        private companion object {
+            const val FAST_PAIR_DEVICE = 3
+            const val FAST_PAIR_BATTERY = 3
+            const val DEVICE_INFO_COMMAND = 0x27
+            const val POWER_TAG = 1
+        }
+
         private var buffer = ByteArray(0)
         private val parts = HashMap<Int, ByteArray>()
 
         public fun push(bytes: ByteArray): List<Packet> {
             buffer += bytes
             val out = ArrayList<Packet>()
-            while (buffer.size >= 5) {
+            while (buffer.size >= 4) {
+                // Google Fast Pair's message stream on the same channel: group, code, length (two bytes). A frame of Bluetrum's own
+                // has its type (1 to 3) in the third byte, never 0. Of these only the battery (group 3, code 3) is read.
+                if (u8(buffer, 0) == FAST_PAIR_DEVICE && u8(buffer, 2) == 0) {
+                    val length = u8(buffer, 3)
+                    if (buffer.size < 4 + length) break
+                    if (u8(buffer, 1) == FAST_PAIR_BATTERY) {
+                        val data = buffer.copyOfRange(4, 4 + length)
+                        out.add(Packet(DEVICE_INFO_COMMAND, RESPONSE, byteArrayOf(POWER_TAG.toByte(), length.toByte()) + data))
+                    }
+                    buffer = buffer.copyOfRange(4 + length, buffer.size)
+                    continue
+                }
+                if (buffer.size < 5) break
                 val type = buffer[2].toInt() and 0xFF
                 if (type !in REQUEST..NOTIFY) {
                     buffer = buffer.copyOfRange(1, buffer.size)
@@ -76,6 +98,12 @@ public class BoatBluetrumTalk(model: BoatModel?) : BoatTalk(model) {
     private val reader = BoatBluetrumFrame.Reader()
     private var seq = 0
 
+    /**
+     * Airdopes Stride, as its owner tried it (pull request #557): it answers on Fast Pair's channel and did not take a write followed by a read, and
+     * its rows are offered before it has reported them. No other model is treated so.
+     */
+    private val stride = model?.name == "Airdopes Stride"
+
     override val eqBandsHz: List<Int> = BoatEq.BLUETRUM_HZ
     override val eqRangeDb: Int = 6
     private val presets = BoatEq.bluetrumPresets(model?.name)
@@ -90,7 +118,23 @@ public class BoatBluetrumTalk(model: BoatModel?) : BoatTalk(model) {
 
     private fun infoRequest(): ByteArray = message(DEVICE_INFO, *TAGS.flatMap { listOf(it, 0) }.toIntArray())
 
-    override fun start(): List<ByteArray> = listOf(infoRequest())
+    private fun offerDefaultKeys() {
+        for ((press, side) in KEY_TYPES) {
+            val key = BoatRowsKeys.key(side, press)
+            val options = buttonOptions("bluetrum", side, press) ?: continue
+            choice(key, null, options)
+        }
+    }
+
+    override fun start(): List<ByteArray> {
+        if (stride) {
+            presets.firstOrNull()?.let { holdEq(it.name, it.gains) }
+            offerDefaultKeys()
+            toggle(BoatRowsKeys.GAME, false)
+            toggle(BoatRowsKeys.SPATIAL, false)
+        }
+        return listOf(infoRequest())
+    }
 
     override fun poll(): List<ByteArray> = listOf(message(DEVICE_INFO, TAG_POWER, 0))
 
@@ -108,7 +152,8 @@ public class BoatBluetrumTalk(model: BoatModel?) : BoatTalk(model) {
         }
     }
 
-    override fun answers(sent: ByteArray, got: Any): Boolean = got == u8(sent, 1)
+    override fun answers(sent: ByteArray, got: Any): Boolean =
+        got == u8(sent, 1) || stride && (got == DEVICE_INFO || got == NOTIFY_COMMAND)
 
     override fun feed(bytes: ByteArray): Fed {
         received += bytes.size
@@ -215,7 +260,9 @@ public class BoatBluetrumTalk(model: BoatModel?) : BoatTalk(model) {
 
     override fun write(key: String, value: Any?): List<ByteArray>? {
         val on = if (value == true) 1 else 0
-        fun back(tag: Int) = readBack(message(DEVICE_INFO, tag, 0))
+        fun back(tag: Int) {
+            if (!stride) readBack(message(DEVICE_INFO, tag, 0))
+        }
         return when (key) {
             BoatRowsKeys.ANC_STRENGTH -> {
                 val level = LEVELS[value] ?: return null
@@ -241,12 +288,12 @@ public class BoatBluetrumTalk(model: BoatModel?) : BoatTalk(model) {
     override fun presetFrames(name: String): List<ByteArray>? {
         val index = presets.indexOfFirst { it.name == name }
         if (index < 0) return null
-        readBack(message(DEVICE_INFO, TAG_EQ, 0))
+        if (!stride) readBack(message(DEVICE_INFO, TAG_EQ, 0))
         return listOf(message(EQ, 10, index, *presets[index].gains.toIntArray()))
     }
 
     override fun customFrames(gains: List<Int>): List<ByteArray> {
-        readBack(message(DEVICE_INFO, TAG_EQ, 0))
+        if (!stride) readBack(message(DEVICE_INFO, TAG_EQ, 0))
         val wire = if (narrow) gains.map { (it / NARROW_STEP.toDouble()).roundToInt().coerceIn(-2, 2) } else gains
         return listOf(message(EQ, 10, CUSTOM, *wire.toIntArray()))
     }

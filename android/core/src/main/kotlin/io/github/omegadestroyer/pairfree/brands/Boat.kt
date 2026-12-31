@@ -110,14 +110,23 @@ object BoatSpec : BrandSpec(Brand.BOAT) {
             return link
         }
         if (family != "bluetrum") return serial(listed)
-        return try {
-            serial(BoatWire.SPP_UUID)
-        } catch (e: IOException) {
-            if (transport.notPermitted(e)) throw e
-            env.note("the serial service did not open; trying Bluetrum's own")
-            currentCoroutineContext().ensureActive()
-            serial(BoatWire.BLUETRUM_UUID)
+        // Airdopes Stride's standard serial service opens but stays silent; its owner reached it in this order (pull request #557).
+        val uuidsToTry = if (product?.name == STRIDE) {
+            listOf(BoatWire.BLUETRUM_UUID, BoatWire.FAST_PAIR_UUID, BoatWire.SPP_UUID)
+        } else {
+            listOf(BoatWire.SPP_UUID, BoatWire.BLUETRUM_UUID)
         }
+        for ((index, uuid) in uuidsToTry.withIndex()) {
+            try {
+                return serial(uuid)
+            } catch (e: IOException) {
+                if (transport.notPermitted(e)) throw e
+                if (index == uuidsToTry.lastIndex) throw e
+                env.note("the serial service $uuid did not open; trying next")
+                currentCoroutineContext().ensureActive()
+            }
+        }
+        error("unreachable: the last service either opens or throws")
     }
 
     /** The charging case's own LE link, or null where none is found; the earbuds' channel never depends on it. */
@@ -139,6 +148,7 @@ object BoatSpec : BrandSpec(Brand.BOAT) {
     private val caseSpec = GattSpec(GattUuids(BoatCaseAdvert.SERVICE, BoatCaseAdvert.NOTIFY, BoatCaseAdvert.WRITE, CASE_MTU))
 
     private const val CROWN = "Nirvana Crown"
+    private const val STRIDE = "Airdopes Stride"
     private const val CASE_MTU = 517
 }
 

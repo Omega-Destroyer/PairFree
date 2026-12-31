@@ -166,7 +166,7 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [Walker's](docs/devices/walkers.md) | 15 | Suppressor |
 | [EPOS](docs/devices/epos.md) | 22 | C20 |
 | [HONOR](docs/devices/honor.md) | 91 | HONOR Earbuds 3 Pro |
-| [boAt](docs/devices/boat.md) | 79 | Airdopes 800 |
+| [boAt](docs/devices/boat.md) | 80 | Airdopes 800 |
 | [GOBOULT](docs/devices/goboult.md) | 30 | — |
 | [Technics](docs/devices/technics.md) | 9 | — |
 | [HOCO](docs/devices/hoco.md) | 39 | — |

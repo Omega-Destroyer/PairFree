@@ -6,6 +6,7 @@
   "airoha_uuid": "00000000-0000-0000-0099-aabbccddeeff",
   "spp_uuid": "00001101-0000-1000-8000-00805f9b34fb",
   "bluetrum_uuid": "b6632277-0642-458b-a7a0-23fb1dc92c93",
+  "fast_pair_uuid": "df21fe2c-2515-4fdb-8886-f12c4d67927c",
   "case_service": "0000fae0-0000-1000-8000-00805f9b34fb"
  },
  "families": {
@@ -1661,6 +1662,16 @@
    "bluetooth_names": [
     "Airdopes ProClip",
     "boAt Airdopes ProClip"
+   ]
+  },
+  {
+   "name": "Airdopes Stride",
+   "transport": "bluetrum",
+   "chip": "eq,game,spatial,find,multipoint",
+   "kind": "earbuds",
+   "bluetooth_names": [
+    "Airdopes Stride",
+    "boAt Airdopes Stride"
    ]
   },
   {

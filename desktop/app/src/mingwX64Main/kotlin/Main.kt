@@ -62,6 +62,7 @@ fun main(args: Array<String>) {
         val connection = EarbudsConnection(scope, transport, WindowsTransport.platform)
         io.github.omegadestroyer.pairfree.brands.WmKeys.store = settings
         io.github.omegadestroyer.pairfree.brands.WalkersPresets.store = settings
+        io.github.omegadestroyer.pairfree.brands.HonorStrengths.store = settings
         val equalizer = Equalizer(settings, scope, { frames -> connection.sendEq(frames) }, { DesktopStrings(settings.language).text("eq_imported_name") })
         val opener = EqOpener(connection, equalizer, scope)
         val app = DesktopApp(connection, equalizer, settings, host, ::windowsColors, invalidate) { block -> scope.launch { block() } }

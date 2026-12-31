@@ -5,6 +5,7 @@ import io.github.omegadestroyer.pairfree.bluetooth.ControlLink
 import io.github.omegadestroyer.pairfree.bluetooth.Paired
 import io.github.omegadestroyer.pairfree.eq.BandEqTarget
 import io.github.omegadestroyer.pairfree.eq.EqSource
+import io.github.omegadestroyer.pairfree.eq.TextStore
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
 import io.github.omegadestroyer.pairfree.protocol.Model
 import io.github.omegadestroyer.pairfree.protocol.Wire
@@ -26,7 +27,7 @@ object HonorSpec : BrandSpec(Brand.HONOR) {
 
     override fun model(device: Paired, state: EarbudState): Model? = product(device)?.model
 
-    override fun driver(device: Paired, host: DriverHost): BrandDriver = HonorDriver(host, checkNotNull(product(device)))
+    override fun driver(device: Paired, host: DriverHost): BrandDriver = HonorDriver(host, checkNotNull(product(device)), device.address)
 
     override val mayHaveNoise = true
 
@@ -38,8 +39,27 @@ object HonorSpec : BrandSpec(Brand.HONOR) {
     private fun product(device: Paired): HonorProduct? = HonorModels.of(device.model) ?: HonorModels.fromName(device.name) ?: HonorModels.unknown(device.name)
 }
 
-private class HonorDriver(host: DriverHost, private val product: HonorProduct) : TalkDriver<HonorMessage, HonorTalk>(host) {
-    override fun talk(opened: ControlLink): HonorTalk = HonorTalk(product)
+/** The noise cancelling strength each pair of HONOR earbuds last had: the Earbuds 3 Pro don't report it while noise cancelling is off. */
+object HonorStrengths {
+    private const val KEY = "honor_strength_"
+
+    /** Set by the app at start; without it no strength is kept. */
+    var store: TextStore? = null
+
+    fun get(address: String): Int? = store?.get(KEY + address)?.toIntOrNull()
+
+    fun put(address: String, strength: Int) {
+        if (get(address) != strength) store?.put(KEY + address, strength.toString())
+    }
+}
+
+private class HonorDriver(host: DriverHost, private val product: HonorProduct, private val address: String) : TalkDriver<HonorMessage, HonorTalk>(host) {
+    override fun talk(opened: ControlLink): HonorTalk = HonorTalk(product, HonorStrengths.get(address))
+
+    override fun publish(talk: HonorTalk) {
+        super.publish(talk)
+        talk.strength?.let { HonorStrengths.put(address, it) }
+    }
 
     override val followsEqReports: Boolean get() = true
 

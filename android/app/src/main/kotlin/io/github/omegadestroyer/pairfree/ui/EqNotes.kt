@@ -9,6 +9,7 @@ import io.github.omegadestroyer.pairfree.brands.EqNote
 val EqNote.text: Int
     get() = when (this) {
         EqNote.UNAVAILABLE -> R.string.eq_unavailable
+        EqNote.NONE -> R.string.eq_none
         EqNote.BASEUS -> R.string.eq_baseus
         EqNote.APPLE -> R.string.eq_apple
         EqNote.BEATS -> R.string.eq_beats

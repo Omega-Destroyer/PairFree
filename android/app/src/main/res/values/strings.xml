@@ -158,6 +158,7 @@
     <string name="eq_unconfirmed">Not yet tried on this model: PairFree sends the equalizer as OpenSCQ30\'s code gives it. If the sound does not change as shown, a recording of the official app setting it fixes it for everyone.</string>
     <string name="eq_unavailable">PairFree does not support the equalizer for these earbuds yet. If you want to change EQ settings, you can contribute to the project by tapping the button below. It takes a few minutes with the earbuds\' official app.</string>
     <string name="eq_soundpeats">PairFree does not support the equalizer for these earbuds yet. If you want to change EQ settings, you can contribute to the project by tapping the button below. It takes a few minutes with the official PeatsAudio app.</string>
+    <string name="eq_none">PairFree does not support the equalizer for these earbuds yet.</string>
     <!-- The name an imported EQ profile gets when its file gives none. -->
     <string name="eq_imported_name">Imported</string>
     <string name="eq_stock">Stock</string>

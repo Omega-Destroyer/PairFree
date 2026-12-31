@@ -155,7 +155,8 @@
     <string name="report_only_title">PairFree ne peut pas encore lire ces écouteurs</string>
     <string name="report_only_note">L’application Soundcore liste ce modèle, mais PairFree ne sait pas encore où se trouvent sa batterie et ses paramètres. Copiez le rapport d’appareil dans l’onglet Appareil et envoyez-le : il contient ce que les écouteurs ont répondu, et les ajoute pour tout le monde.</string>
     <string name="eq_unconfirmed">Pas encore essayé sur ce modèle : PairFree envoie l’égaliseur tel que le code d’OpenSCQ30 le fournit. Si le son ne change pas comme indiqué, un enregistrement de l’application officielle le réglant corrige cela pour tout le monde.</string>
-    <string name="eq_unavailable">PairFree ne prend pas encore en charge l’égaliseur pour ces écouteurs. Si vous voulez modifier les réglages d’égaliseur, vous pouvez contribuer au projet en appuyant sur le bouton ci-dessous. Cela prend quelques minutes avec l’application officielle PeatsAudio.</string>
+    <string name="eq_unavailable">PairFree ne prend pas encore en charge l’égaliseur pour ces écouteurs. Si vous voulez modifier les réglages d’égaliseur, vous pouvez contribuer au projet en appuyant sur le bouton ci-dessous. Cela prend quelques minutes avec l’application officielle des écouteurs.</string>
+    <string name="eq_none">PairFree ne prend pas encore en charge l’égaliseur pour ces écouteurs.</string>
     <!-- The name an imported EQ profile gets when its file gives none. -->
     <string name="eq_imported_name">Importé</string>
     <string name="eq_stock">Original</string>

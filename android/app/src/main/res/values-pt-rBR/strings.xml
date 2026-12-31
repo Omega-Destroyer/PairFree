@@ -154,7 +154,8 @@
     <string name="report_only_title">O PairFree ainda não consegue ler estes fones</string>
     <string name="report_only_note">O app Soundcore lista este modelo, mas o PairFree ainda não sabe onde ficam a bateria e as configurações dele. Copie o relatório do dispositivo na aba Dispositivo e envie: ele contém o que os fones responderam e os adiciona para todos.</string>
     <string name="eq_unconfirmed">Ainda não testado neste modelo: o PairFree envia o equalizador como o código do OpenSCQ30 o descreve. Se o som não mudar como mostrado, uma gravação do app oficial configurando-o resolve para todos.</string>
-    <string name="eq_unavailable">O PairFree ainda não é compatível com o equalizador destes fones. Se quiser alterar as configurações do EQ, você pode contribuir com o projeto tocando no botão abaixo. Leva alguns minutos com o app oficial PeatsAudio.</string>
+    <string name="eq_unavailable">O PairFree ainda não é compatível com o equalizador destes fones. Se quiser alterar as configurações do EQ, você pode contribuir com o projeto tocando no botão abaixo. Leva alguns minutos com o app oficial dos fones.</string>
+    <string name="eq_none">O PairFree ainda não é compatível com o equalizador destes fones.</string>
     <!-- The name an imported EQ profile gets when its file gives none. -->
     <string name="eq_imported_name">Importado</string>
     <string name="eq_stock">Original</string>

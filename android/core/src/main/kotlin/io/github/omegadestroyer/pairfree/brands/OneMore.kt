@@ -21,6 +21,7 @@ import io.github.omegadestroyer.pairfree.protocol.widget.Sub
 /** 1MORE (docs/1more/PROTOCOL.md). */
 object OneMoreSpec : BrandSpec(Brand.ONEMORE) {
     override val officialApp = "1MORE"
+    override val offersRecording: Boolean get() = false
 
     override fun eqNote(device: Paired): EqNote = EqNote.ONEMORE
 

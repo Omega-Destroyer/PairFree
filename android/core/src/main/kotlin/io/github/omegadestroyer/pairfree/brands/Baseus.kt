@@ -34,7 +34,7 @@ object BaseusSpec : BrandSpec(Brand.BASEUS) {
     private fun product(device: Paired): BaseusProduct? = BaseusModels.fromName(device.model ?: device.name)
     override fun needsScan(device: Paired): Boolean = product(device)?.transport == BaseusTransport.GATT
 
-    override fun eqNote(device: Paired): EqNote = if (BaseusMh1Talk.matches(device.name)) EqNote.BASEUS else EqNote.UNAVAILABLE
+    override fun eqNote(device: Paired): EqNote = if (BaseusMh1Talk.matches(device.name)) EqNote.BASEUS else super.eqNote(device)
 
     override fun paired(address: String, name: String, uuids: List<String>): Paired? =
         BaseusModels.fromName(name)?.takeIf { it.supported }?.let { product ->

@@ -137,7 +137,7 @@ internal class SoundScreen(
 
     fun build(): Widget {
         val title = Label(s.text("tab_sound"), theme.title)
-        if (eq == null) return Column(listOf(title, Label(s.text("eq_unavailable"), theme.body, theme.secondaryText)), 16f)
+        if (eq == null) return Column(listOf(title, Label(s.text("eq_none"), theme.body, theme.secondaryText)), 16f)
         val gains = eq.setting.gains
         val selected = band.coerceIn(gains.indices)
         val parts = mutableListOf<Widget>(title)

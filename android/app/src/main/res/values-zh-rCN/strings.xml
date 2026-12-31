@@ -154,7 +154,8 @@
     <string name="report_only_title">PairFree 还不能读取这些耳机</string>
     <string name="report_only_note">Soundcore App 列出了这个型号，但 PairFree 还不知道它的电量和设置在哪里。在「设备」页复制设备报告并发送：其中包含耳机的应答，能为所有人加上支持。</string>
     <string name="eq_unconfirmed">尚未在此型号上验证：PairFree 按 OpenSCQ30 的代码给出的方式发送均衡器。如果声音没有像界面那样变化，录制官方 App 设置的过程即可为所有人修复。</string>
-    <string name="eq_unavailable">PairFree 暂不支持这些耳机的均衡器。若想修改 EQ 设置，可点击下方按钮为项目做贡献。用官方 PeatsAudio App 操作只需几分钟。</string>
+    <string name="eq_unavailable">PairFree 暂不支持这些耳机的均衡器。若想修改 EQ 设置，可点击下方按钮为项目做贡献。用耳机的官方 App 操作只需几分钟。</string>
+    <string name="eq_none">PairFree 暂不支持这些耳机的均衡器。</string>
     <!-- The name an imported EQ profile gets when its file gives none. -->
     <string name="eq_imported_name">已导入</string>
     <string name="eq_stock">原厂</string>

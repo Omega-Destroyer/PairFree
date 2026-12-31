@@ -21,6 +21,7 @@ import kotlin.time.Clock
 /** Huawei AI Life and Audio Connect. HONOR's earbuds are a brand of their own (brands/Honor.kt). */
 object HuaweiSpec : BrandSpec(Brand.HUAWEI) {
     override val officialApp = "HUAWEI AI Life"
+    override val offersRecording: Boolean get() = false
 
     override val rows get() = io.github.omegadestroyer.pairfree.rows.HuaweiRows.data
 

@@ -35,6 +35,7 @@ import kotlinx.coroutines.ensureActive
 /** JBL (docs/jbl/PROTOCOL.md). */
 object JblSpec : BrandSpec(Brand.JBL) {
     override val officialApp = "JBL Headphones"
+    override val offersRecording: Boolean get() = false
 
 
 

@@ -19,6 +19,7 @@ import io.github.omegadestroyer.pairfree.protocol.widget.Sub
 /** EarFun (docs/earfun/PROTOCOL.md). */
 object EarfunSpec : BrandSpec(Brand.EARFUN) {
     override val officialApp = "EarFun Audio"
+    override val offersRecording: Boolean get() = false
 
     // EarFun's app finds an earbud whose name was changed by its advert (docs/earfun/PROTOCOL.md section 2); the scan runs only when the user asks for it on the connect screen (EarFun's channel itself is serial and needs none).
     override val placeByAdvert get() = io.github.omegadestroyer.pairfree.protocol.earfun.EarfunAdvertRule

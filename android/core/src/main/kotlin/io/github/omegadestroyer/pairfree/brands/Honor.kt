@@ -17,6 +17,7 @@ import io.github.omegadestroyer.pairfree.protocol.widget.NoiseChoice
 /** HONOR's earbuds and headphones, from HONOR AI Space. Recognised by the names in the app's product lists, else as an unknown product that is only read. */
 object HonorSpec : BrandSpec(Brand.HONOR) {
     override val officialApp = "HONOR AI Space"
+    override val offersRecording: Boolean get() = false
 
     override val rows get() = io.github.omegadestroyer.pairfree.rows.HonorRows.data
 

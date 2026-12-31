@@ -154,7 +154,8 @@
     <string name="report_only_title">PairFreeはこのイヤホンの情報をまだ読み取れません</string>
     <string name="report_only_note">Soundcoreアプリにはこのモデルが掲載されていますが、PairFreeではバッテリーや設定の読み取り方がまだ分かっていません。「デバイス」タブでデバイスレポートをコピーして送ってください。イヤホンからの応答が含まれており、対応の追加に役立ちます。</string>
     <string name="eq_unconfirmed">このモデルでは未確認です。PairFreeはOpenSCQ30のコードに基づいてイコライザーを送信します。表示どおりに音が変わらない場合は、公式アプリで設定する操作の記録が改善に役立ちます。</string>
-    <string name="eq_unavailable">PairFreeはこのイヤホンのイコライザーにまだ対応していません。EQ設定を変更したい場合は、下のボタンから対応の追加に協力できます。公式PeatsAudioアプリを使い、数分で操作を記録できます。</string>
+    <string name="eq_unavailable">PairFreeはこのイヤホンのイコライザーにまだ対応していません。EQ設定を変更したい場合は、下のボタンから対応の追加に協力できます。イヤホンの公式アプリを使い、数分で操作を記録できます。</string>
+    <string name="eq_none">PairFreeはこのイヤホンのイコライザーにまだ対応していません。</string>
     <!-- The name an imported EQ profile gets when its file gives none. -->
     <string name="eq_imported_name">インポート済み</string>
     <string name="eq_stock">標準設定</string>

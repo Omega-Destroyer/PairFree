@@ -11,6 +11,7 @@ import android.util.SizeF
 import android.view.View
 import android.widget.RemoteViews
 import io.github.omegadestroyer.pairfree.R
+import io.github.omegadestroyer.pairfree.brands.BoseSpec
 import io.github.omegadestroyer.pairfree.bluetooth.LinkStatus
 import io.github.omegadestroyer.pairfree.bluetooth.Paired
 import io.github.omegadestroyer.pairfree.hub
@@ -21,6 +22,7 @@ import io.github.omegadestroyer.pairfree.protocol.widget.Sub
 import io.github.omegadestroyer.pairfree.protocol.widget.WidgetGrid
 import io.github.omegadestroyer.pairfree.protocol.widget.WidgetSlot
 import io.github.omegadestroyer.pairfree.ui.optionLabel
+import io.github.omegadestroyer.pairfree.ui.NoiseMode
 import io.github.omegadestroyer.pairfree.ui.sceneLabel
 import io.github.omegadestroyer.pairfree.ui.transparencyLabel
 import kotlinx.coroutines.CoroutineScope
@@ -42,14 +44,8 @@ object WidgetLabels {
         return humanize(if (command != null) command.name.lowercase() else key.substringAfter('_', key))
     }
 
-    fun noise(context: Context, c: NoiseChoice): String {
-        val mode = context.getString(
-            when (c.mode) {
-                "off" -> R.string.anc_off
-                "anc" -> R.string.anc_cancelling
-                else -> R.string.anc_transparency
-            },
-        )
+    fun noise(context: Context, c: NoiseChoice, boseQce: Boolean = false): String {
+        val mode = context.getString(NoiseMode.of(c.mode)?.label(boseQce) ?: R.string.unknown)
         val sub = when (val s = c.sub) {
             null -> return mode
             is Sub.Level -> if (s.command.name == "ANC_LEVEL") context.sceneLabel(s.code) else context.transparencyLabel(s.code)
@@ -127,17 +123,20 @@ class PairFreeWidget : AppWidgetProvider() {
             val manager = AppWidgetManager.getInstance(context)
             val hub = context.hub
             val devices = if (hub.hasPermission()) hub.pairedEarbuds() else emptyList()
-            for (id in ids) manager.updateAppWidget(id, build(context, id, devices))
+            for (id in ids) {
+                val sizes = buildSizes(context, id, devices)
+                manager.updateAppWidget(id, if (sizes == null) setupViews(context, id) else RemoteViews(sizes))
+            }
         }
 
         private const val REFRESH_DELAY_MS = 300L
         private const val DIMMED = 0.45f
 
-        private fun build(context: Context, id: Int, devices: List<Paired>): RemoteViews {
+        private fun buildSizes(context: Context, id: Int, devices: List<Paired>): Map<SizeF, RemoteViews>? {
             val hub = context.hub
             val config = WidgetStore.load(hub.prefs, id)
             val shown = config?.let { shownDevice(context, it) }
-            if (config == null || shown == null) return setupViews(context, id)
+            if (config == null || shown == null) return null
             val (address, live) = shown
             val device = devices.firstOrNull { it.address == address }
             val slots = WidgetStore.padded(config.devices[address].orEmpty())
@@ -148,15 +147,16 @@ class PairFreeWidget : AppWidgetProvider() {
             val (state, rows) = WidgetNoise.load(hub.prefs, address)?.asState() ?: (EarbudState() to emptyList())
             val selectedEq = hub.equalizer.profileOf(address)
             val toggles = WidgetToggles.load(hub.prefs, address).toMap()
-            val views = buildMap {
+            val boseQce = device?.let(BoseSpec::isQce) == true
+            val qceDefaults = boseQce && choices != null && slots == WidgetStore.padded(choices.defaultSlots(boseQce))
+            return buildMap {
                 for (c in 1..WidgetGrid.PER_ROW) for (r in 1..2) {
                     put(
                         SizeF(WidgetGrid.minWidthDp(c), WidgetGrid.minHeightDp(r)),
-                        sizeViews(context, id, address, slots, c, r, live, rows, state, selectedEq, names, toggles),
+                        sizeViews(context, id, address, slots, c, r, live, rows, state, selectedEq, names, toggles, boseQce, qceDefaults),
                     )
                 }
             }
-            return RemoteViews(views)
         }
 
         /** Which earbuds' buttons to show: the connected pair, else one the phone has connected for sound, else the last one shown. */
@@ -204,19 +204,23 @@ class PairFreeWidget : AppWidgetProvider() {
             selectedEq: String?,
             eqNames: Map<String, String>,
             toggles: Map<String, Boolean>,
+            boseQce: Boolean,
+            qceDefaults: Boolean,
         ): RemoteViews {
             val views = RemoteViews(context.packageName, R.layout.widget)
             val look = WidgetLook(context)
             look.fill(views, R.id.widget_root) { it.panel }
             views.setViewVisibility(R.id.widget_row_2, if (rows >= 2) View.VISIBLE else View.GONE)
             val visible = WidgetGrid.visibleSlots(cols, rows)
+            val indices = slotIndices(cols, rows, qceDefaults)
             for (i in 0 until WidgetGrid.SLOTS) {
-                val slot = slots[i]
                 val cell = CELLS[i]
                 if (i !in visible) {
                     views.setViewVisibility(cell[0], View.GONE)
                     continue
                 }
+                val source = indices[visible.indexOf(i)]
+                val slot = slots[source]
                 views.setViewVisibility(cell[0], View.VISIBLE)
                 var caption = ""
                 var label = ""
@@ -225,13 +229,14 @@ class PairFreeWidget : AppWidgetProvider() {
                     WidgetSlot.Empty -> Unit
                     is WidgetSlot.Noise -> {
                         caption = context.getString(R.string.widget_caption_noise)
-                        label = WidgetLabels.noise(context, slot.choice)
+                        label = WidgetLabels.noise(context, slot.choice, boseQce)
                         active = slot.choice.isActive(state, settings)
                     }
                     is WidgetSlot.NoiseCycle -> {
-                        caption = context.getString(R.string.widget_caption_noise)
+                        caption = context.getString(if (boseQce) R.string.bose_qce_cycle else R.string.widget_caption_noise)
                         val now = slot.choices.firstOrNull { it.sub != null && it.isActive(state, settings) } ?: slot.choices.firstOrNull { it.isActive(state, settings) }
-                        label = WidgetLabels.noise(context, now ?: slot.choices.first())
+                        label = if (boseQce && now == null) context.getString(R.string.unknown)
+                            else WidgetLabels.noise(context, now ?: slot.choices.first(), boseQce)
                         active = now != null
                     }
                     is WidgetSlot.Eq -> {
@@ -267,7 +272,7 @@ class PairFreeWidget : AppWidgetProvider() {
                     views.setContentDescription(cell[0], context.getString(R.string.widget_slot_description, caption, label))
                     // Earbuds that are not connected: the button is dimmed, and a tap does nothing but redraw (WidgetService checks).
                     // It keeps its tap: a dimmed widget that cannot be tapped has no way to wake once Android says the earbuds are back.
-                    views.setOnClickPendingIntent(cell[0], WidgetService.tapIntent(context, id, i, address))
+                    views.setOnClickPendingIntent(cell[0], WidgetService.tapIntent(context, id, source, address))
                 }
             }
             return views

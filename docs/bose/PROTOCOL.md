@@ -1,4 +1,61 @@
-# Bose protocol (BMAP)
+# Bose protocols
+
+## QuietComfort Earbuds (2024) — Brussels
+
+The 2024 model and the 2020 model share their Bluetooth name. The 2024 model uses
+the separate Bose QC Earbuds app (`com.bose.app.android.brussels`, tested with 3.0.4).
+Its catalog entry is `0023`. The Bluetooth device reports `QuietComfort Earbuds` over
+Bragi BOS-RPC. The older model (`402F`) still uses BMAP.
+
+The Brussels profile in the official app and the phone's connected services agree on
+three RFCOMM records. Match the combination before the BMAP fallback, even when the
+earbuds have been renamed. Open each socket by UUID. Channel numbers can change.
+
+| Service | UUID | Use |
+| --- | --- | --- |
+| Bose RPC | `5550f4bf-c9c6-4375-ab7d-8e5bb1173048` | Model, battery, noise control, sound, shortcuts |
+| Bose RACE | `2d064aa9-32b5-4970-865c-643742bd2862` | Optional factory EQ presets |
+| Bose audio | `e5d1f1ee-ca3b-4400-a273-e6be6de9aee6` | Identification only |
+
+[Bragi framing](../skullcandy/PROTOCOL.md) is shared. The messages below follow the Bose
+app's device and hearing schemas. Only protocol facts are used. Start with device info
+(2.1), hearing capabilities (4.3), a subscribed mode read (4.1) and batteries (2.3).
+Confirm the model and both capabilities before enabling changes. Ignore unknown modes.
+Secure frames and access refusals do not authorize changes. Never retain raw identity
+responses in reports.
+
+For hearing mode 4.2 send mode in field 1 and activate in field 2. Leave gain and
+preset unset. Off is 1, Quiet is 2 and Aware is 3. State can arrive before the status.
+The app and widget use the actual 4.1 result. A later read verifies the change.
+See the [Android test report](../../data/bose/reports/0023_1.3.3.txt) and the synthetic
+frames in `data/bose/qce_test_vectors.json`.
+
+### Sound and controls
+
+The optional settings are discovered after a verified mode read, so a failed
+secondary service leaves noise control usable. Hearing 4.12 gives the maximum
+sidetone level. Read enabled and volume with 4.10 and configure one field at a
+time with 4.11. For low latency use 8.1 and 8.2. Normal is 1 and temporary is
+4. If the user already had persistent low latency (3), preserve that choice
+when re-enabling it. Read each setting back before publishing a change.
+
+On the RACE service, reuse the Airoha AB158x music-path and preset-group
+reader. Firmware 1.3.3 returned groups 1–5 for Flat, Bass Boost, Bass Reducer,
+Treble Boost and Treble Reducer, respectively. ID 101 maps to custom group 6.
+Require this layout before offering the preset selector, and only offer it
+when a factory group is selected. Use MMI_SET followed by MMI_GET on the music
+path. This changes the active group and leaves the custom coefficients intact.
+
+Button info (3.7) lists left and right configurations and the power key's
+click, click2, click3 and hold_up gestures. Read each binding using 3.2 on
+mapper 1 (user). An empty result calls for a second read on mapper 0
+(factory). Write only an advertised, recognized action with 3.3, preserving
+the other action in its original position. On this pair, companions were
+`telephony.take`, `telephony.reject_end` and `device.app_launch`. Verify the
+result with a user-mapper read. Setting a factory action creates an explicit
+assignment. Unknown or ambiguous bindings are excluded from editing.
+
+## BMAP
 
 How PairFree talks to Bose headphones and earbuds. The messages come from Bose's own app, Bose
 (`com.bose.bosemusic`) 13.3.4, read on 2026-10-14 outside the repo; none of its code is in it.
@@ -20,7 +77,14 @@ and the error codes), `devices.json` (the models by product id) and `test_vector
 Classic Bluetooth serial on the standard SPP UUID `00001101-0000-1000-8000-00805F9B34FB`, which
 is what Bose's app opens (`SppConnectionManager`); the phone's service lookup leads it to the
 right channel (bosectl saw channel 2 on newer models and 8 on older ones).
-The QuietComfort Earbuds (product `402F`, tried with bosectl) list no standard serial port, only Bose's BMAP service `00000000-deca-fade-deca-deafdecacaff`, which bosectl names as the SDP record to look for (and `5550f4bf-...`, `2d064aa9-...`, `e5d1f1ee-...`, which Bose's app 13.3.4 does not mention); PairFree opens the BMAP service for a device that lists it and no standard port (`BoseService`, issue #69, a connection report from 0.14.0); the earbuds then stayed silent in 0.17.2 ("Reading the earbuds..."), and bosectl notes that several channels accept a connection and say nothing and puts BMAP on RFCOMM channel 8 for these earbuds (`qc_earbuds.py`, `FALLBACK_CHANNELS` 2, 8, 9), so `SppLink` sends a firmware read after opening by the service record and, if nothing comes back in 2.5 s, tries channels 8, 2 and 9 the same way (unverified on earbuds). checked: Bose's app `SppConnectionManager` (the standard UUID only), a search of the decompiled app for the BMAP UUID and the three others (no hits), bosectl's `catalog.py` (`BMAP_UUID`) and `architecture.md` (discovery by that UUID); not tried on earbuds.
+The 2020 QuietComfort Earbuds (product `402F`, tested with bosectl) have the
+same name as Brussels. For Bose devices without a standard serial port, PairFree
+tries the BMAP service `00000000-deca-fade-deca-deafdecacaff` when advertised.
+The exception is the three-service Brussels signature above. Issue #69 reported
+all three services alongside the BMAP UUID. Opening the latter left PairFree on
+"Reading the earbuds..." even though RFCOMM connected. For BMAP, `SppLink` still
+tries a firmware read and after 2.5 s without a reply falls back to channels 8,
+2 and 9 (bosectl's `qc_earbuds.py`, unverified here).
 
 Bose's app knows a device as Bose's by its services (`BluetoothService.isBoseDevice`): a 16-bit
 UUID `FEBE` or `FDD2`, or a UUID starting `F4C93A79-D04F-4565` ("Bragi"). PairFree uses the

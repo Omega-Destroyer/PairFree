@@ -52,7 +52,7 @@ BRANDS = [
             "Tone control (bass, mid and treble) and immersive audio.",
             "What the shortcut button does, the auto-off timer, two devices at once, and pause when taken off.",
         ],
-        notes="Bose support is built from Bose's own app and checked against an open-source project that was used with seven Bose models. It has not been tried on Bose headphones with PairFree yet.",
+        notes="Bose support is built from Bose's own app and checked against an open-source project that was used with seven Bose models. QuietComfort Earbuds (2024), which use the separate Bose QC Earbuds app, have been tested on Android with Quiet, Aware and Off, factory EQ presets, sidetone, low latency and tap shortcuts.",
     ),
     dict(
         slug="jbl", page="jbl", name="JBL", app="the JBL Headphones app",

@@ -40,6 +40,20 @@ object BoseRows {
             "bose_peer_connect" to "setting_bose_peer_connect",
             "bose_peer_delete" to "setting_sh_peer_delete",
             "bose_peer_disconnect" to "setting_bose_peer_disconnect",
+            "bose_qce_left_double" to "gesture_double",
+            "bose_qce_left_double_hold" to "setting_touch_double_hold",
+            "bose_qce_left_hold" to "gesture_hold",
+            "bose_qce_left_single" to "gesture_tap",
+            "bose_qce_left_triple" to "gesture_triple",
+            "bose_qce_low_latency" to "setting_le_low_latency",
+            "bose_qce_preset" to "setting_eq_preset",
+            "bose_qce_right_double" to "gesture_double",
+            "bose_qce_right_double_hold" to "setting_touch_double_hold",
+            "bose_qce_right_hold" to "gesture_hold",
+            "bose_qce_right_single" to "gesture_tap",
+            "bose_qce_right_triple" to "gesture_triple",
+            "bose_qce_sidetone" to "setting_sk_sidetone",
+            "bose_qce_sidetone_level" to "setting_sk_sidetone_level",
             "bose_teams_button" to "setting_bose_teams_button",
             "bose_touch_controls" to "touch_controls",
             "bose_volume" to "setting_bose_volume",
@@ -65,11 +79,31 @@ object BoseRows {
         ),
         groups = mapOf(
             "bose_modes" to "setting_group_bose_modes",
+            "bose_qce_eq" to "setting_group_sound_effects",
+            "bose_qce_left" to "setting_group_touch_left",
+            "bose_qce_right" to "setting_group_touch_right",
         ),
         groupNotes = mapOf(
             "bose_modes" to "setting_bose_modes_note",
         ),
         options = mapOf(
+            "bose_qce_gestures" to mapOf(
+                "noise_cycle" to listOf("action_anc_cycle"),
+                "none" to listOf("action_none"),
+                "play_pause" to listOf("action_play_pause"),
+                "track_back" to listOf("action_previous"),
+                "track_forward" to listOf("action_next"),
+                "voice_assistant" to listOf("action_voice_assistant"),
+                "volume_down" to listOf("action_volume_down"),
+                "volume_up" to listOf("action_volume_up"),
+            ),
+            "bose_qce_presets" to mapOf(
+                "bass_boost" to listOf("vendor_bass_boost"),
+                "bass_reducer" to listOf("vendor_bass_reducer"),
+                "flat" to listOf("vendor_flat"),
+                "treble_boost" to listOf("vendor_treble_boost"),
+                "treble_reducer" to listOf("vendor_treble_reducer"),
+            ),
             "t_bose_button_" to mapOf(
                 "*" to listOf("setting_bose_action_other"),
                 "@any" to listOf("{any}"),
@@ -118,15 +152,19 @@ object BoseRows {
         optionKeys = mapOf(
             "bose_mode_new" to "t_bose_mode_names",
             "bose_mode_rename" to "t_bose_mode_names",
+            "bose_qce_preset" to "bose_qce_presets",
             "bose_teams_button" to "t_bose_teams_button",
             "bose_volume_control" to "t_bose_volume_control",
         ),
         optionPrefixes = mapOf(
             "bose_button_" to "t_bose_button_",
+            "bose_qce_left_" to "bose_qce_gestures",
+            "bose_qce_right_" to "bose_qce_gestures",
         ),
         choiceConfirms = mapOf(
             "bose_mode_delete" to ChoiceConfirm("setting_bose_mode_delete_body({o})", "setting_bose_mode_delete_confirm"),
             "bose_peer_delete" to ChoiceConfirm("setting_sh_peer_delete_body({o})", "setting_sh_peer_delete_confirm"),
         ),
+        informationWordPrefixes = listOf("bose_qce_left_", "bose_qce_right_"),
     )
 }

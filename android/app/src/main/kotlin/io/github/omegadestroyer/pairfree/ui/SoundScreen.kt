@@ -88,7 +88,7 @@ internal fun SoundScreen(
     onRecord: (() -> Unit)? = {},
     settings: List<SettingGroup> = emptyList(),
     onSetting: (SettingChange) -> Unit = {},
-    unavailableNote: Int = R.string.eq_unavailable,
+    unavailableNote: Int? = R.string.eq_unavailable,
     /** Opens the brand's hearing test, where PairFree has one for the model. */
     onHearingTest: (() -> Unit)? = null,
     /** Opens the A/B sound finder (PairFree's own), for earbuds with a custom curve. */
@@ -97,7 +97,7 @@ internal fun SoundScreen(
     if (eq == null) {
         TabContent {
             Text(stringResource(R.string.tab_sound), style = Look.type.title)
-            Text(stringResource(unavailableNote), color = Look.colors.secondaryText)
+            if (unavailableNote != null) Text(stringResource(unavailableNote), color = Look.colors.secondaryText)
             if (onRecord != null) AppButton(stringResource(R.string.capture_open), onRecord, Modifier.fillMaxWidth(), primary = true)
             SettingGroups(settings, SettingTab.SOUND, onSetting)
         }

@@ -1,0 +1,21 @@
+{
+  "_about": "Synthetic Brussels BOS-RPC test vectors based on Bose QC Earbuds 3.0.4 field definitions. No hardware capture or device identifiers.",
+  "opening": [
+    "7eff809400062d1002010008005480",
+    "7eff80940004ce100403015fe0",
+    "7eff809400062d100401020801cb29",
+    "7eff80940004ce10020303aa2b"
+  ],
+  "replies": {
+    "device": "7eff80940010d51402010022084272757373656c736000aa7a",
+    "capabilities": "7eff80940008c7140403010a001200fa7d",
+    "quiet": "7eff809400062d140401020802e91e",
+    "aware": "7eff809400062d140401020803f897",
+    "off": "7eff809400062d140401020801db85",
+    "battery": "7eff80940010d5140203030a04080110490a0408021058ecd2"
+  },
+  "change_aware": "7eff80940008c710040204080310013af7",
+  "ack_aware": "7eff809400055f180402040045f9",
+  "read_back": "7eff809400062d10040105080056a5",
+  "read_back_aware": "7eff809400062d1404010508037492"
+}

@@ -3,18 +3,22 @@ package io.github.omegadestroyer.pairfree.widget
 import android.content.Context
 import io.github.omegadestroyer.pairfree.bluetooth.Brand
 import io.github.omegadestroyer.pairfree.brands.Brands
+import io.github.omegadestroyer.pairfree.brands.BoseSpec
 import io.github.omegadestroyer.pairfree.bluetooth.Paired
 import io.github.omegadestroyer.pairfree.eq.EqTarget
 import io.github.omegadestroyer.pairfree.R
 import io.github.omegadestroyer.pairfree.eq.EqProfile
 import io.github.omegadestroyer.pairfree.eq.Equalizer
 import io.github.omegadestroyer.pairfree.ui.presetLabel
+import io.github.omegadestroyer.pairfree.ui.NoiseMode
 import io.github.omegadestroyer.pairfree.hub
 import io.github.omegadestroyer.pairfree.protocol.Command
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
 import io.github.omegadestroyer.pairfree.protocol.EqLayout
 import io.github.omegadestroyer.pairfree.protocol.widget.NoiseChoice
 import io.github.omegadestroyer.pairfree.protocol.widget.Sub
+import io.github.omegadestroyer.pairfree.protocol.widget.WidgetGrid
+import io.github.omegadestroyer.pairfree.protocol.widget.WidgetSlot
 import io.github.omegadestroyer.pairfree.brands.modelOf
 
 /**
@@ -60,6 +64,7 @@ object WidgetOptions {
             listOf(NoiseChoice("transparency")) + transparency.map { NoiseChoice("transparency", it) }
 
     private fun fromCache(device: Paired, cache: WidgetCache): List<NoiseChoice> {
+        if (BoseSpec.isQce(device)) return NoiseMode.qceOrder.map { NoiseChoice(it.key) }
         // Scenes are known as ANC_LEVEL and TRANSPARENCY_LEVEL codes on SOUNDPEATS only.
         val levels = device.brand == Brand.SOUNDPEATS
         return three(
@@ -89,6 +94,27 @@ object WidgetOptions {
     } catch (_: RuntimeException) {
         null
     }
+}
+
+/** The first cell cycles all modes even at 1×1. Larger QCE widgets can also select a mode directly. */
+internal fun WidgetChoices.defaultSlots(boseQce: Boolean): List<WidgetSlot> {
+    val modes = noise.filter { it.sub == null }
+    return buildList {
+        add(if (modes.size >= 2) WidgetSlot.NoiseCycle(modes) else WidgetSlot.Empty)
+        if (boseQce) {
+            for (choice in modes) add(WidgetSlot.Noise(choice))
+        } else {
+            add(if (eq.size >= 2) WidgetSlot.EqCycle(eq.take(3).map { it.first }) else WidgetSlot.Empty)
+        }
+    }
+}
+
+/** Pack the four QCE defaults into a narrow widget. A three-cell strip can show all three direct modes.
+ * A custom layout always keeps the user's slot positions and the original button indices for taps. */
+internal fun slotIndices(cols: Int, rows: Int, qceDefaults: Boolean): List<Int> {
+    val visible = WidgetGrid.visibleSlots(cols, rows)
+    if (!qceDefaults) return visible
+    return if (visible.size == 3) listOf(1, 2, 3) else visible.indices.toList()
 }
 
 /** Which paired earbuds the quick settings tile acts on: the ones connected for sound, else the last pair used. */

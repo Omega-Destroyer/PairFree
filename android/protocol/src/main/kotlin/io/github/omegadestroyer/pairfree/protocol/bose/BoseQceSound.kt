@@ -17,7 +17,7 @@ import io.github.omegadestroyer.pairfree.protocol.skullcandy.fields
  * before offering changes. A refusal disables just that feature for this connection.
  * The 2024 model's EQ travels separately over Airoha, so no PEQ requests belong here.
  */
-internal class BoseQceSound(private val tag: () -> Int, private val canWrite: () -> Boolean) {
+internal class BoseQceSound(private val tag: () -> Int, private val canWrite: () -> Boolean, private val hasSpatial: () -> Boolean) {
     private class Request(val message: BragiRpc) {
         val body = message.body.copyOf()
         var sent = false
@@ -32,18 +32,22 @@ internal class BoseQceSound(private val tag: () -> Int, private val canWrite: ()
     private var maximum: Int? = null
     private var side: Pair<Boolean, Int>? = null
     private var latency: Int? = null
+    // Whether spatial audio is usable now (both earbuds in the ears), and the mode: OFF, FIXED_TO_HEAD or FIXED_TO_ROOM.
+    private var spatialAvailable: Boolean? = null
+    private var spatialMode: Int? = null
     // Restore a previously reported permanent setting. New activations are session-only.
     private var previousLowLatency = Q.LATENCY_TEMPORARY
 
     val diagnostic: String
         get() = buildString {
-            append("side=${side?.first ?: "?"}/${side?.second ?: "?"}/${maximum ?: "?"} latency=${latency ?: "?"}")
+            append("side=${side?.first ?: "?"}/${side?.second ?: "?"}/${maximum ?: "?"} latency=${latency ?: "?"} spatial=${spatialAvailable ?: "?"}/${spatialMode ?: "?"}")
             for ((key, result) in outcomes) append(" ${key.first}.${key.second}=$result")
         }
 
     fun owns(r: BragiRpc): Boolean = when (r.service) {
         BosRpc.HEARING -> r.method in SIDETONE_METHODS
         BosRpc.LOW_LATENCY -> r.method == Q.LATENCY_GET || r.method == Q.LATENCY_SET
+        BosRpc.SPATIAL -> r.method == BosRpc.SPATIAL_INFO || r.method == BosRpc.SPATIAL_SET
         else -> false
     }
 
@@ -55,11 +59,18 @@ internal class BoseQceSound(private val tag: () -> Int, private val canWrite: ()
 
     private fun sideRead(): BragiRpc = request(BosRpc.HEARING, BosRpc.SIDETONE_READ, BragiProto.bool(Q.SUBSCRIBE_FIELD, false))
 
+    private fun spatialRead(): BragiRpc = request(BosRpc.SPATIAL, BosRpc.SPATIAL_INFO, BragiProto.bool(Q.SUBSCRIBE_FIELD, false))
+
     fun start(): List<BragiRpc> {
         if (started) return emptyList()
         started = true
-        return listOf(request(BosRpc.HEARING, BosRpc.SIDETONE_INFO), sideRead(), request(BosRpc.LOW_LATENCY, Q.LATENCY_GET))
+        return listOf(request(BosRpc.HEARING, BosRpc.SIDETONE_INFO), sideRead(), request(BosRpc.LOW_LATENCY, Q.LATENCY_GET)) +
+            if (hasSpatial()) listOf(spatialRead()) else emptyList()
     }
+
+    /** Spatial audio comes and goes with the earbuds being in the ears, so it is asked again with the battery. */
+    fun poll(): List<BragiRpc> =
+        if (started && hasSpatial() && BosRpc.SPATIAL !in blocked && BosRpc.SPATIAL !in pending) listOf(spatialRead()) else emptyList()
 
     fun allowed(r: BragiRpc): Boolean {
         if (!owns(r) || r.service in blocked || !BosRpc.isAllowed(r) || !r.final) return false
@@ -68,6 +79,7 @@ internal class BoseQceSound(private val tag: () -> Int, private val canWrite: ()
         return when (r.service to r.method) {
             BosRpc.HEARING to BosRpc.SIDETONE_CONFIGURE -> canWrite() && sideReady
             BosRpc.LOW_LATENCY to Q.LATENCY_SET -> canWrite() && latency != null
+            BosRpc.SPATIAL to BosRpc.SPATIAL_SET -> canWrite() && spatialAvailable == true && spatialMode != null
             else -> true
         }
     }
@@ -127,6 +139,16 @@ internal class BoseQceSound(private val tag: () -> Int, private val canWrite: ()
                 if (mode != Q.LATENCY_NORMAL) previousLowLatency = mode
                 pending -= r.service
             }
+            BosRpc.SPATIAL to BosRpc.SPATIAL_INFO -> {
+                // proto3 leaves out a false flag.
+                val flags = fields.fields(Q.SPATIAL_AVAILABLE)
+                val available = if (flags.isEmpty()) false else flags.singleOrNull()?.bool() ?: return false
+                val mode = if (fields.fields(Q.SPATIAL_AUDIO_MODE).isEmpty()) null
+                else fields.uint(Q.SPATIAL_AUDIO_MODE)?.takeIf { it in SPATIAL_MODES.values } ?: return false
+                spatialAvailable = available
+                spatialMode = mode
+                pending -= r.service
+            }
             // The current setting comes exclusively from the following read, even for a successful status.
             else -> return true
         }
@@ -157,8 +179,17 @@ internal class BoseQceSound(private val tag: () -> Int, private val canWrite: ()
                         enabled = canWrite() && BosRpc.LOW_LATENCY !in pending))
                 }
             }
-            return if (rows.isEmpty()) emptyList() else listOf(SettingGroup("sound", SettingTab.SOUND, rows))
+            val spatial = if (BosRpc.SPATIAL in blocked) null else spatialRow()
+            val all = if (spatial == null) rows else rows + spatial
+            return if (all.isEmpty()) emptyList() else listOf(SettingGroup("sound", SettingTab.SOUND, all))
         }
+
+    private fun spatialRow(): Setting? {
+        if (spatialAvailable == false) return Setting.Information(SPATIAL, SPATIAL_UNAVAILABLE)
+        val mode = spatialMode ?: return null
+        val name = SPATIAL_MODES.entries.firstOrNull { it.value == mode }?.key ?: return null
+        return Setting.Choice(SPATIAL, name, SPATIAL_MODES.keys.toList())
+    }
 
     fun change(change: SettingChange): List<BragiRpc>? {
         if (!canWrite()) return null
@@ -170,6 +201,14 @@ internal class BoseQceSound(private val tag: () -> Int, private val canWrite: ()
             val write = request(BosRpc.LOW_LATENCY, Q.LATENCY_SET, BragiProto.unsigned(Q.LATENCY_MODE, mode.toULong()))
             pending += BosRpc.LOW_LATENCY
             reads += request(BosRpc.LOW_LATENCY, Q.LATENCY_GET)
+            return listOf(write)
+        }
+        if (change is SettingChange.Choice && change.key == SPATIAL) {
+            val mode = SPATIAL_MODES[change.option] ?: return null
+            if (spatialAvailable != true || spatialMode == mode || BosRpc.SPATIAL in blocked || BosRpc.SPATIAL in pending) return null
+            val write = request(BosRpc.SPATIAL, BosRpc.SPATIAL_SET, BragiProto.unsigned(Q.SPATIAL_SET_MODE, mode.toULong()))
+            pending += BosRpc.SPATIAL
+            reads += spatialRead()
             return listOf(write)
         }
         val (on, volume) = side?.takeIf { sideReady && BosRpc.HEARING !in pending } ?: return null
@@ -190,6 +229,9 @@ internal class BoseQceSound(private val tag: () -> Int, private val canWrite: ()
         const val SIDE_SWITCH = "bose_qce_sidetone"
         const val SIDE_LEVEL = "bose_qce_sidetone_level"
         const val LOW_LATENCY = "bose_qce_low_latency"
+        const val SPATIAL = "bose_qce_spatial"
+        private const val SPATIAL_UNAVAILABLE = "unavailable"
+        private val SPATIAL_MODES = linkedMapOf("off" to Q.SPATIAL_OFF, "head" to Q.SPATIAL_HEAD, "room" to Q.SPATIAL_ROOM)
         private val SIDETONE_METHODS = setOf(BosRpc.SIDETONE_INFO, BosRpc.SIDETONE_READ, BosRpc.SIDETONE_CONFIGURE)
         private val LATENCY_MODES = setOf(Q.LATENCY_NORMAL, Q.LATENCY_TEMPORARY, Q.LATENCY_PERMANENT)
     }

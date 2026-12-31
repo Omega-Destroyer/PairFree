@@ -33,7 +33,11 @@ internal class JblAirohaEq private constructor(
     private class Step(val relay: Boolean, val build: () -> RacePacket?, val answer: (RacePacket) -> Boolean)
 
     /** Airoha vendors may set a payload ID, a bitmask of rates, and their own rescale flag. */
-    internal data class UiFields(val payloadId: Int = 0, val ratesMask: Int? = null, val autoRescale: Boolean = true)
+    internal data class UiFields(
+        val payloadId: Int = 0, val ratesMask: Int? = null, val autoRescale: Boolean = true,
+        /** The extra data's sample-rate field where it is not the mask (Bragi's SDK apps write the rate itself, 44100). */
+        val rateField: Int? = null,
+    )
 
     private val steps = ArrayDeque<Step>()
     private var waiting: Step? = null
@@ -193,7 +197,7 @@ internal class JblAirohaEq private constructor(
 
     /** PeqUiExtDataStru: category, payload id, sample-rate field, band count and master gain in hundredths. */
     private fun uiExtData(): ByteArray =
-        int(airohaCategory) + int(uiFields.payloadId) + int(uiFields.ratesMask ?: 48000) +
+        int(airohaCategory) + int(uiFields.payloadId) + int(uiFields.rateField ?: uiFields.ratesMask ?: 48000) +
             byteArrayOf(bands.size.toByte(), (bands.size shr 8).toByte()) + int((masterDb.toDouble() * 100.0).toInt())
 
     private val peak100: Int by lazy { (AirohaPeq.peakDb(enabled, masterDb.toDouble(), library) * 100.0).toInt() }
@@ -345,19 +349,12 @@ internal class JblAirohaEq private constructor(
                 held = Held(r.category, false, emptyList())
             } else {
                 steps += Step(false, { nvRead(JblRace.PEQ_UI_DATA + r.offset) }) { q ->
-                    val d = q.data
-                    val out = ArrayList<JblEqBand>()
-                    var at = 5
-                    while (at + 18 <= d.size) {
-                        if (d[at].toInt() == 1) out += JblEqBand(d[at + 1].toInt() and 0xFF, i32(d, at + 2) / 100f, i32(d, at + 6) / 100f, i32(d, at + 14) / 100f)
-                        at += 18
-                    }
+                    val out = uiBandsOf(q.data)
                     held = Held(r.category, true, out)
                     // The extra data (PeqStageLoadUiExtData, EF10 plus the slot): the category the curve was written under (a preset on the chips that keep every curve in slot 0),
                     // the payload id, the sample rate, the band count and the master gain in hundredths of a dB.
                     if (readsExt) steps += Step(false, { nvRead(JblRace.PEQ_UI_EXT + r.offset) }) { e ->
-                        val x = e.data
-                        if (x.size >= UI_EXT_SIZE) held = Held(i32(x, 0), true, out, i32(x, UI_EXT_GAIN_AT) / 100f)
+                        uiExtOf(e.data)?.let { (category, gain) -> held = Held(category, true, out, gain) }
                         true
                     }
                     true
@@ -366,9 +363,6 @@ internal class JblAirohaEq private constructor(
             true
         }
     }
-
-    private fun i32(d: ByteArray, at: Int): Int =
-        (d[at].toInt() and 0xFF) or ((d[at + 1].toInt() and 0xFF) shl 8) or ((d[at + 2].toInt() and 0xFF) shl 16) or ((d[at + 3].toInt() and 0xFF) shl 24)
 
     /** The first frames: the sync of the curve with the firmware (no answer awaited) and the first step. */
     fun start(): List<RacePacket> {
@@ -465,6 +459,23 @@ internal class JblAirohaEq private constructor(
         private const val RATE_882 = 5
         private const val RATE_96 = 6
         private val ALL_RATES = listOf(RATE_441 to 44100.0, RATE_48 to 48000.0, RATE_882 to 88200.0, RATE_96 to 96000.0)
+
+        /** The enabled bands of a curve's UI data key (PeqUiDataStru). */
+        fun uiBandsOf(d: ByteArray): List<JblEqBand> {
+            val out = ArrayList<JblEqBand>()
+            var at = 5
+            while (at + 18 <= d.size) {
+                if (d[at].toInt() == 1) out += JblEqBand(d[at + 1].toInt() and 0xFF, i32(d, at + 2) / 100f, i32(d, at + 6) / 100f, i32(d, at + 14) / 100f)
+                at += 18
+            }
+            return out
+        }
+
+        /** The category and the master gain in dB of a curve's extra data key; null when it is too short. */
+        fun uiExtOf(d: ByteArray): Pair<Int, Float>? = if (d.size < UI_EXT_SIZE) null else i32(d, 0) to i32(d, UI_EXT_GAIN_AT) / 100f
+
+        private fun i32(d: ByteArray, at: Int): Int =
+            (d[at].toInt() and 0xFF) or ((d[at + 1].toInt() and 0xFF) shl 8) or ((d[at + 2].toInt() and 0xFF) shl 16) or ((d[at + 3].toInt() and 0xFF) shl 24)
 
         /**
          * The write of [bands] under JBL's [category] with the master gain [masterDb] (the curve's left gain) on [chip];

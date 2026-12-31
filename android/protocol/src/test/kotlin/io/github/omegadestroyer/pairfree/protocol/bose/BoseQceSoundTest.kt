@@ -15,9 +15,9 @@ import org.junit.jupiter.api.Test
 
 /** Synthetic RPC bodies from the Bose QCE hearing and low-latency schemas. */
 class BoseQceSoundTest {
-    private class Session(var writes: Boolean = true) {
+    private class Session(var writes: Boolean = true, val spatial: Boolean = false) {
         private var tag = 0
-        val sound = BoseQceSound({ tag++ }) { writes }
+        val sound = BoseQceSound({ tag++ }, { writes }, { spatial })
         val reads = sound.start().onEach(sound::sent)
         val sideInfo = reads[0]
         val sideState = reads[1]
@@ -33,6 +33,33 @@ class BoseQceSoundTest {
         }
 
         fun rows() = sound.groups.flatMap { it.settings }
+    }
+
+    @Test
+    fun spatialAudioIsReadOnlyOnModelsWithItAndSetOnlyWhileAvailable() {
+        val s = Session(spatial = true).apply { ready() }
+        val info = s.reads[3]
+        assertEquals(17 to 1, info.service to info.method)
+        assertArrayEquals("0800".hexBytes(), info.body)
+        // Not usable: both earbuds must be in the ears.
+        s.response(info, "1001")
+        fun row() = s.rows().single { it.key == BoseQceSound.SPATIAL }
+        assertEquals(Setting.Information(BoseQceSound.SPATIAL, "unavailable"), row())
+        assertNull(s.sound.change(SettingChange.Choice(BoseQceSound.SPATIAL, "head")))
+        val again = s.sound.poll().single().also(s.sound::sent)
+        s.response(again, "08011001")
+        assertEquals(Setting.Choice(BoseQceSound.SPATIAL, "off", listOf("off", "head", "room")), row())
+        val write = s.sound.change(SettingChange.Choice(BoseQceSound.SPATIAL, "room"))!!.single()
+        assertEquals(17 to 2, write.service to write.method)
+        assertArrayEquals("0803".hexBytes(), write.body)
+        assertTrue(s.sound.allowed(write))
+        s.sound.sent(write)
+        s.response(write, "00", SkullcandyRpc.STATUS)
+        assertEquals("off", (row() as Setting.Choice).value)
+        val read = s.sound.takeReadBacks().single().also(s.sound::sent)
+        s.response(read, "08011003")
+        assertEquals("room", (row() as Setting.Choice).value)
+        assertTrue(Session().sound.poll().isEmpty())
     }
 
     @Test

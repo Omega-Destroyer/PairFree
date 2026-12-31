@@ -1,6 +1,11 @@
 package io.github.omegadestroyer.pairfree.brands
 
 import io.github.omegadestroyer.pairfree.bluetooth.ControlLink
+import io.github.omegadestroyer.pairfree.bluetooth.Paired
+import io.github.omegadestroyer.pairfree.eq.BandEqTarget
+import io.github.omegadestroyer.pairfree.eq.EqSource
+import io.github.omegadestroyer.pairfree.protocol.Model
+import io.github.omegadestroyer.pairfree.protocol.bose.BoseQceBandEq
 import io.github.omegadestroyer.pairfree.protocol.Conversation
 import io.github.omegadestroyer.pairfree.protocol.SettingChange
 import io.github.omegadestroyer.pairfree.protocol.TalkWire
@@ -85,7 +90,7 @@ internal class BoseQceDriver(host: DriverHost, private val allowWrites: Boolean)
         try {
             side.connect()
             if (!current() || !rpc.canWrite) return
-            val eq = BoseQceEq(allowWrites = allowWrites)
+            val eq = BoseQceEq(allowWrites = allowWrites, model = rpc.qceModel ?: return)
             val wire = object : TalkWire {
                 override suspend fun send(frame: ByteArray) = side.send(frame)
                 override fun reads() = side.reads()
@@ -116,10 +121,25 @@ internal class BoseQceDriver(host: DriverHost, private val allowWrites: Boolean)
     override fun publish(talk: BoseQceTalk) {
         val presets = equalizer?.takeIf { talk.canWrite }?.groups.orEmpty()
         show(talk.state, presets + talk.groups)
+        eqIs(equalizer?.let { BoseQceBandEq(it).let { band -> band.eqBandsHz to band.eqReport } })
+    }
+
+    override fun eqSource(device: Paired, model: Model?): EqSource? {
+        val eq = equalizer?.takeIf { talk?.canWrite == true && it.bandsHz.isNotEmpty() } ?: return null
+        val band = BoseQceBandEq(eq)
+        val target = BandEqTarget(band)
+        return EqSource(eq to band.eqBandsHz, target.layout, target) { current -> band.eqReport?.let { target.reportedAs(it, current) } }
+    }
+
+    override fun sendEq(frames: List<ByteArray>) {
+        val eq = equalizer ?: return
+        val running = eqConversation ?: return
+        if (!host.connected) return
+        running.send(eq.takeWrite())
     }
 
     override fun changeSetting(change: SettingChange) {
-        if (change.key != BoseQceEq.PRESET) return super.changeSetting(change)
+        if (change.key != BoseQceEq.PRESET && change.key != BoseQceEq.MULTIPOINT) return super.changeSetting(change)
         val eq = equalizer ?: return
         val running = eqConversation ?: return
         val rpc = talk ?: return
@@ -134,7 +154,7 @@ internal class BoseQceDriver(host: DriverHost, private val allowWrites: Boolean)
             reportHead(info, bluetoothName = false)
             appendLine("Brand:           Bose")
             appendLine("Transport:       Bose QCE BOS-RPC over RFCOMM")
-            appendLine("Model:           ${if (session.confirmedModel) BoseSpec.QCE_MODEL_CODE else "unconfirmed"}")
+            appendLine("Model:           ${session.qceModel?.code ?: "unconfirmed"}")
             appendLine("State:           ${session.diagnostic}")
             equalizer?.let { appendLine("Equalizer:       ${it.diagnostic}") }
             reportTraffic()

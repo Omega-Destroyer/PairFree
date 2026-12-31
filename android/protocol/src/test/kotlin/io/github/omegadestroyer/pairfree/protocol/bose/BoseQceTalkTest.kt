@@ -149,7 +149,7 @@ class BoseQceTalkTest {
     fun identityAndAccessChecksFailClosedAndNeverLogDeviceInfo() {
         val secret = "private-serial"
         for (bad in listOf(
-            BragiProto.text(4, "Bose QC Earbuds II"),
+            BragiProto.text(4, "Bose QC Ultra Earbuds"),
             BragiProto.text(4, "Lando"),
             BragiProto.text(4, "Brussels") + BragiProto.bool(12, true),
             BragiProto.text(4, "Brussels") + "6002".hexBytes(),

@@ -14,7 +14,7 @@ earbuds have been renamed. Open each socket by UUID. Channel numbers can change.
 | Service | UUID | Use |
 | --- | --- | --- |
 | Bose RPC | `5550f4bf-c9c6-4375-ab7d-8e5bb1173048` | Model, battery, noise control, sound, shortcuts |
-| Bose RACE | `2d064aa9-32b5-4970-865c-643742bd2862` | Optional factory EQ presets |
+| Bose RACE | `2d064aa9-32b5-4970-865c-643742bd2862` | Equalizer presets, custom curve, multipoint |
 | Bose audio | `e5d1f1ee-ca3b-4400-a273-e6be6de9aee6` | Identification only |
 
 [Bragi framing](../skullcandy/PROTOCOL.md) is shared. The messages below follow the Bose
@@ -33,9 +33,43 @@ frames in `data/bose/qce_test_vectors.json`.
 Checked against Bose QC Earbuds 3.0.4 (77) on 2026-12-31: the three UUIDs and the model names are in its Bose config
 (Airoha AB1585), its own `bos_*.proto` files give the service, method, field and enum numbers above, `ancat.toggle` is
 among its actions, and its strings show the five factory presets as Flat, Bass Boost, Bass Reducer, Treble Boost and
-Treble Reducer. The app also writes custom equalizer curves (Airoha, preset indexes from 100) and is configured for
-spatial audio and multipoint on this model. PairFree builds none of the three yet (open in `data/completeness.json`;
-checked: the app's device config, `AirohaEqDataProvider` and strings).
+Treble Reducer.
+
+### The app's three models
+
+The app's Bose config (`device/config/Bose.java`) holds three Airoha AB1585 models with the same three services. PairFree
+takes them by the name each reports over RPC; a Bose QC Earbuds II or NC 700 on the Bose Music firmware lists none of
+these services and stays on BMAP below.
+
+| Config | Reports as | PairFree's model | Spatial audio | Second earbud |
+| --- | --- | --- | --- | --- |
+| Brussels | Brussels, QuietComfort Earbuds | Bose QuietComfort Earbuds (2024) | yes | yes |
+| Stromae | Stromae, Bose QC 2 Earbuds | Bose QC Earbuds II | yes | yes |
+| NC700 | NC700 | Bose NC 700 Headphones | no | no |
+
+Only the Brussels model has been tried on real earbuds, and only for what the report below holds. Stromae and NC700
+are built from the config alone.
+
+### Spatial audio, multipoint and the custom curve
+
+Read 2026-12-31; none of the three has been tried on real earbuds.
+
+**Spatial audio** is BOS-RPC service 17. Method 1 (subscribe in field 1) answers with whether it is usable (field 1;
+the app says both earbuds must be charged and in the ears) and the mode (field 2: 1 off, 2 fixed to the head, "Motion",
+3 fixed to the room, "Still"). Method 2 takes the mode in field 1. PairFree reads it again with the battery and offers
+the choice only while it is usable.
+
+**Multipoint** is Airoha's common config 16 on the RACE channel (`AirohaMultipointDataProvider`, the app's choice for
+a multipoint feature over Airoha): `2C83` with `10 00` answers `status 10 00 value`, `2C82` with `10 00 01` or
+`10 00 00` sets it. A change may drop the connection, so PairFree asks first.
+
+**The custom curve** (`AirohaEqDataProvider.changePreset`): category 101, the custom slot. The bands, their frequencies
+and Q are the ones the slot holds (NV key `EF00`, with the master gain in `EF10`); the app changes gains only, within
+-6 to +6 dB, and so does PairFree. The write is Airoha's PEQ save (JBL's doc, section 11.2) with the values this app's
+SDK gives: payload id 106 (101 plus the five factory presets), coefficients for 44.1 and 48 kHz, 44100 in the extra
+data's rate field, no rescale. Its `libnative-peq.so` is byte for byte Skullcandy's, so the coefficients are the ones
+PairFree already computes. Only the equalizer's NV keys are written. A slot holding any band type but the peak is left
+alone.
 
 ### Sound and controls
 
@@ -49,9 +83,9 @@ when re-enabling it. Read each setting back before publishing a change.
 On the RACE service, reuse the Airoha AB158x music-path and preset-group
 reader. Firmware 1.3.3 returned groups 1–5 for Flat, Bass Boost, Bass Reducer,
 Treble Boost and Treble Reducer, respectively. ID 101 maps to custom group 6.
-Require this layout before offering the preset selector, and only offer it
-when a factory group is selected. Use MMI_SET followed by MMI_GET on the music
-path. This changes the active group and leaves the custom coefficients intact.
+Require this layout before offering the preset selector. Use MMI_SET followed
+by MMI_GET on the music path to pick a preset or the custom curve; picking one
+leaves the custom coefficients intact.
 
 Button info (3.7) lists left and right configurations and the power key's
 click, click2, click3 and hold_up gestures. Read each binding using 3.2 on

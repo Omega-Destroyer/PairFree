@@ -7,6 +7,8 @@
   "complete": true,
   "titles": {
     "bose_qce_preset": "setting_eq_preset",
+    "bose_qce_multipoint": "setting_multipoint",
+    "bose_qce_spatial": "setting_spatial_audio",
     "bose_qce_low_latency": "setting_le_low_latency",
     "bose_qce_sidetone": "setting_sk_sidetone",
     "bose_qce_sidetone_level": "setting_sk_sidetone_level",
@@ -81,7 +83,14 @@
       "bass_boost": "vendor_bass_boost",
       "bass_reducer": "vendor_bass_reducer",
       "treble_boost": "vendor_treble_boost",
-      "treble_reducer": "vendor_treble_reducer"
+      "treble_reducer": "vendor_treble_reducer",
+      "custom": "setting_eq_custom"
+    },
+    "bose_qce_spatial_modes": {
+      "off": "off",
+      "head": "setting_bose_spatial_head",
+      "room": "setting_bose_spatial_room",
+      "unavailable": "setting_bose_qce_spatial_unavailable"
     },
     "bose_qce_gestures": {
       "play_pause": "action_play_pause",
@@ -212,6 +221,7 @@
   },
   "option_keys": {
     "bose_qce_preset": "bose_qce_presets",
+    "bose_qce_spatial": "bose_qce_spatial_modes",
     "bose_teams_button": "t_bose_teams_button",
     "bose_volume_control": "t_bose_volume_control",
     "bose_mode_new": "t_bose_mode_names",
@@ -222,12 +232,16 @@
     "bose_qce_right_": "bose_qce_gestures",
     "bose_button_": "t_bose_button_"
   },
-  "information_word_prefixes": ["bose_qce_left_", "bose_qce_right_"],
+  "information_word_prefixes": ["bose_qce_left_", "bose_qce_right_", "bose_qce_spatial"],
   "title_prefixes": {
     "bose_button_": "setting_bose_button_shortcut"
   },
   "confirm": {
     "choices": {
+      "bose_qce_multipoint": {
+        "body": "setting_bose_qce_multipoint_confirm",
+        "confirm": "setting_bose_qce_multipoint_confirm_button"
+      },
       "bose_peer_delete": {
         "body": "setting_sh_peer_delete_body({o})",
         "confirm": "setting_sh_peer_delete_confirm"
@@ -240,6 +254,9 @@
   },
   "strings": {
     "setting_group_bose_modes": "Modes",
+    "setting_bose_qce_spatial_unavailable": "Needs both earbuds charged and in your ears",
+    "setting_bose_qce_multipoint_confirm": "Changing this may disconnect the earbuds, and you may have to reconnect them yourself.",
+    "setting_bose_qce_multipoint_confirm_button": "Change",
     "setting_bose_modes_note": "Add a mode, give the current one another name, or clear one you made. Quiet and Aware cannot be changed this way.",
     "setting_bose_mode_new": "Add a mode",
     "setting_bose_mode_new_note": "Sets up an empty place for a mode with the name you pick, at noise cancelling level 5, and switches to it.",

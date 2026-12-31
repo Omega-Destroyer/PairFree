@@ -9,6 +9,7 @@ import io.github.omegadestroyer.pairfree.protocol.Form
 import io.github.omegadestroyer.pairfree.protocol.Model
 import io.github.omegadestroyer.pairfree.protocol.bose.BoseModels
 import io.github.omegadestroyer.pairfree.protocol.bose.BosePacket
+import io.github.omegadestroyer.pairfree.protocol.bose.BoseQceModel
 import io.github.omegadestroyer.pairfree.protocol.bose.BoseQceWire
 import io.github.omegadestroyer.pairfree.protocol.bose.BoseService
 import io.github.omegadestroyer.pairfree.protocol.bose.BoseSession
@@ -38,7 +39,9 @@ object BoseSpec : BrandSpec(Brand.BOSE) {
 
     /** By the product the device reports, which names the firmware line; before then, its name. */
     override fun model(device: Paired, state: EarbudState): Model? =
-        if (isQce(device)) BoseModels.model(QCE_MODEL_CODE, Form.EARBUDS)
+        if (isQce(device)) BoseQceModel.of(state.modelName).let { qce ->
+            BoseModels.model(qce?.code ?: QCE_MODEL_CODE, if (qce?.earbuds == false) Form.HEADPHONES else Form.EARBUDS)
+        }
         else BoseModels.model(
             state.firmware?.code ?: BoseModels.of(device.model?.toIntOrNull(16))?.name ?: device.name,
             if (state.supports(Command.BATTERY_RIGHT)) Form.EARBUDS else Form.HEADPHONES,

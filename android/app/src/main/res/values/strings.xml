@@ -3226,6 +3226,9 @@
     <string name="setting_bose_name_walk">Walk</string>
     <string name="setting_bose_name_work">Work</string>
     <string name="setting_bose_name_workout">Workout</string>
+    <string name="setting_bose_qce_multipoint_confirm">Changing this may disconnect the earbuds, and you may have to reconnect them yourself.</string>
+    <string name="setting_bose_qce_multipoint_confirm_button">Change</string>
+    <string name="setting_bose_qce_spatial_unavailable">Needs both earbuds charged and in your ears</string>
     <string name="setting_bose_self_voice">Self voice</string>
     <string name="setting_by_active_call">Active call</string>
     <string name="setting_by_adaptive">Adaptive</string>

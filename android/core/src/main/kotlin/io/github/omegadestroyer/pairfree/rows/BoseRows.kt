@@ -46,6 +46,7 @@ object BoseRows {
             "bose_qce_left_single" to "gesture_tap",
             "bose_qce_left_triple" to "gesture_triple",
             "bose_qce_low_latency" to "setting_le_low_latency",
+            "bose_qce_multipoint" to "setting_multipoint",
             "bose_qce_preset" to "setting_eq_preset",
             "bose_qce_right_double" to "gesture_double",
             "bose_qce_right_double_hold" to "setting_touch_double_hold",
@@ -54,6 +55,7 @@ object BoseRows {
             "bose_qce_right_triple" to "gesture_triple",
             "bose_qce_sidetone" to "setting_sk_sidetone",
             "bose_qce_sidetone_level" to "setting_sk_sidetone_level",
+            "bose_qce_spatial" to "setting_spatial_audio",
             "bose_teams_button" to "setting_bose_teams_button",
             "bose_touch_controls" to "touch_controls",
             "bose_volume" to "setting_bose_volume",
@@ -100,9 +102,16 @@ object BoseRows {
             "bose_qce_presets" to mapOf(
                 "bass_boost" to listOf("vendor_bass_boost"),
                 "bass_reducer" to listOf("vendor_bass_reducer"),
+                "custom" to listOf("setting_eq_custom"),
                 "flat" to listOf("vendor_flat"),
                 "treble_boost" to listOf("vendor_treble_boost"),
                 "treble_reducer" to listOf("vendor_treble_reducer"),
+            ),
+            "bose_qce_spatial_modes" to mapOf(
+                "head" to listOf("setting_bose_spatial_head"),
+                "off" to listOf("off"),
+                "room" to listOf("setting_bose_spatial_room"),
+                "unavailable" to listOf("setting_bose_qce_spatial_unavailable"),
             ),
             "t_bose_button_" to mapOf(
                 "*" to listOf("setting_bose_action_other"),
@@ -153,6 +162,7 @@ object BoseRows {
             "bose_mode_new" to "t_bose_mode_names",
             "bose_mode_rename" to "t_bose_mode_names",
             "bose_qce_preset" to "bose_qce_presets",
+            "bose_qce_spatial" to "bose_qce_spatial_modes",
             "bose_teams_button" to "t_bose_teams_button",
             "bose_volume_control" to "t_bose_volume_control",
         ),
@@ -164,7 +174,8 @@ object BoseRows {
         choiceConfirms = mapOf(
             "bose_mode_delete" to ChoiceConfirm("setting_bose_mode_delete_body({o})", "setting_bose_mode_delete_confirm"),
             "bose_peer_delete" to ChoiceConfirm("setting_sh_peer_delete_body({o})", "setting_sh_peer_delete_confirm"),
+            "bose_qce_multipoint" to ChoiceConfirm("setting_bose_qce_multipoint_confirm", "setting_bose_qce_multipoint_confirm_button"),
         ),
-        informationWordPrefixes = listOf("bose_qce_left_", "bose_qce_right_"),
+        informationWordPrefixes = listOf("bose_qce_left_", "bose_qce_right_", "bose_qce_spatial"),
     )
 }

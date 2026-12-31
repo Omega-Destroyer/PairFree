@@ -30,7 +30,7 @@ public class BoseQceTalk(
 ) : SessionTalk<BragiRpc>() {
     override val pacing: Pacing = Pacing(replyMs = 1350, gapMs = 100)
     private val controls = BoseQceControls(::tag) { allowSettings && canWrite }
-    private val sound = BoseQceSound(::tag) { allowSettings && canWrite }
+    private val sound = BoseQceSound(::tag, { allowSettings && canWrite }, { qceModel?.spatial == true })
     private var exploring = false
 
     override val groups: List<SettingGroup>
@@ -77,6 +77,9 @@ public class BoseQceTalk(
 
     public var active: Int? = null
         private set
+
+    /** Which of the app's three models the device reported; null until it has. */
+    public val qceModel: BoseQceModel? get() = BoseQceModel.of(model)
 
     /** Model reported over the Bose RPC service. Never decide from the Bluetooth name. */
     public val confirmedModel: Boolean
@@ -125,7 +128,8 @@ public class BoseQceTalk(
     override fun poll(): List<BragiRpc> {
         if (!confirmedModel || denied) return emptyList()
         val battery = BragiReads.battery(tag())
-        return if (pending == null) listOf(readMode(), battery) else listOf(battery)
+        val spatial = if (exploring && canWrite) sound.poll() else emptyList()
+        return (if (pending == null) listOf(readMode(), battery) else listOf(battery)) + spatial
     }
 
     private fun configure(mode: Int): ByteArray =
@@ -292,7 +296,7 @@ public class BoseQceTalk(
         // Unknown field values can contain arbitrary text. Only allow known product labels into diagnostics.
         val receivedModel = m.fields(BoseQceWire.MODEL_FIELD).singleOrNull()?.text()?.trim()
         modelReceived = receivedModel != null
-        model = receivedModel?.takeIf { it.lowercase() in QCE_MODELS }
+        model = receivedModel?.takeIf { BoseQceModel.of(it) != null }
         val receivedNumber = m.fields(BoseQceWire.MODEL_NUMBER_FIELD).singleOrNull()?.text()?.trim()
         number = when (receivedNumber) {
             null, "" -> null
@@ -313,7 +317,7 @@ public class BoseQceTalk(
                 val side = when (entry.fields(SkullcandyCommand.GENDER_FIELD).singleOrNull()?.unsigned()) {
                     BoseQceWire.RIGHT.toULong() -> Command.BATTERY_RIGHT
                     BoseQceWire.LEFT.toULong() -> Command.BATTERY_LEFT
-                    else -> continue
+                    else -> if (qceModel?.earbuds == false) Command.BATTERY_LEFT else continue
                 }
                 put(side, Value.Number(level.toInt()))
             }
@@ -321,7 +325,6 @@ public class BoseQceTalk(
     }
 
     private companion object {
-        val QCE_MODELS = setOf("brussels", "bose quietcomfort earbuds", "quietcomfort earbuds")
         val MODES = mapOf(BoseQceWire.MODE_ANC to "anc", BoseQceWire.MODE_TRANSPARENCY to "transparency", BoseQceWire.MODE_OFF to "off")
     }
 }

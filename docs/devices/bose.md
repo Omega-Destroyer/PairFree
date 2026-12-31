@@ -12,11 +12,17 @@ add the PairFree widget. A single button cycles Quiet → Aware → Off. At 3×1
 widget shows separate buttons for the three modes. At 4×1 or 2×2 it shows both.
 The earbuds report the left and right battery levels separately.
 
-**Sound** offers Flat, Bass Boost, Bass Reducer, Treble Boost and Treble
-Reducer. If you use a custom curve, select a factory preset in the Bose QC
-Earbuds app first to enable preset switching here. PairFree leaves custom
-curves alone. You can also change sidetone and its volume for calls, and
-switch low latency on for the current session.
+**Sound** offers Flat, Bass Boost, Bass Reducer, Treble Boost, Treble
+Reducer and your custom curve, with a slider for each of the custom curve's
+bands. You can also change spatial audio (Off, Motion or Still; both earbuds
+in your ears), sidetone and its volume for calls, and switch low latency on
+for the current session. **Device** has two devices at once. The custom curve,
+spatial audio and two devices at once have not been tried on real earbuds yet:
+a report from you would help.
+
+The Bose QC Earbuds app also covers a QC Earbuds II and an NC 700 that run its
+firmware. PairFree treats them the same way (no spatial audio on the NC 700);
+neither has been tried.
 
 **Controls** shows each earbud's tap, double tap, triple tap and press and
 hold. Choosing an action saves a user assignment. To change it back, choose

@@ -125,7 +125,13 @@ internal class SettingRows(
                 val body = Rows.words.blockedNote(setting.key)?.let { words.rowText(it) } ?: s.text("needs_ldac_off")
                 call.notice(words.settingTitle(setting.key), body)
             } else {
-                call.change(SettingChange.Toggle(setting.key, !setting.on))
+                val change = SettingChange.Toggle(setting.key, !setting.on)
+                if (!Rows.words.confirmsChoice(setting.key)) call.change(change)
+                else {
+                    val body = Rows.words.choiceConfirmBody(setting.key, if (change.on) "on" else "off")?.let { words.rowText(it) } ?: s.text("setting_restart_body")
+                    call.confirm(words.settingTitle(setting.key), body,
+                        Rows.words.choiceConfirmLabel(setting.key)?.let { words.rowText(it) } ?: s.text("setting_sh_peer_delete_confirm")) { call.change(change) }
+                }
             }
         }
         is Setting.Choice -> choice(setting)

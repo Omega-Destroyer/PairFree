@@ -8,49 +8,84 @@ import io.github.omegadestroyer.pairfree.protocol.Setting
 import io.github.omegadestroyer.pairfree.protocol.SettingChange
 import io.github.omegadestroyer.pairfree.protocol.SettingGroup
 import io.github.omegadestroyer.pairfree.protocol.SettingTab
+import io.github.omegadestroyer.pairfree.protocol.airoha.AirohaPeq
 import io.github.omegadestroyer.pairfree.protocol.bose.BoseQceWire as Q
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblAirohaEq
+import io.github.omegadestroyer.pairfree.protocol.jbl.JblEqBand
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblRace
 import io.github.omegadestroyer.pairfree.protocol.jbl.RaceChip
 import io.github.omegadestroyer.pairfree.protocol.jbl.RacePacket
 import io.github.omegadestroyer.pairfree.protocol.jbl.RaceParser
 
 /**
- * The Bose QC Earbuds (2024) AB1585 EQ channel, opened only after RPC identification.
- * Read the Airoha music path and its group table once. Only the five existing factory
- * groups can be selected. Never read or write user curves, create groups or save data.
+ * The Airoha (RACE) channel of the models Bose QC Earbuds 3.0.4 configures, opened only after RPC identification: the
+ * equalizer and two-device connection (docs/bose/PROTOCOL.md). It reads the music path and its group table first and
+ * offers nothing unless they are exactly the five factory presets and the one custom slot the app uses. Then it reads
+ * multipoint (common config 16) and the custom curve's bands. A custom curve is written as the app's SDK writes it
+ * ([JblAirohaEq]): the bands' frequencies and Q stay as the earbuds hold them, only the gains change, as in the app.
  */
-public class BoseQceEq(private val allowWrites: Boolean = false) : SessionTalk<RacePacket>() {
+public class BoseQceEq(private val allowWrites: Boolean = false, private val model: BoseQceModel = BoseQceModel.BRUSSELS) :
+    SessionTalk<RacePacket>() {
     public companion object {
         public const val PRESET: String = "bose_qce_preset"
+        public const val MULTIPOINT: String = "bose_qce_multipoint"
+        private const val CUSTOM = "custom"
+        private const val MAX_BANDS = 10
         private val presets = mapOf(
             Q.EQ_FLAT to "flat", Q.EQ_BASS_BOOST to "bass_boost", Q.EQ_BASS_REDUCER to "bass_reducer",
             Q.EQ_TREBLE_BOOST to "treble_boost", Q.EQ_TREBLE_REDUCER to "treble_reducer",
         )
     }
 
+    /** The optional reads, after the group table. */
+    private enum class Extra { MULTIPOINT, BANDS, EXT }
+
     override val pacing: Pacing = Pacing(replyMs = 1800, gapMs = 150, pollMs = 0)
     override val state: EarbudState = EarbudState()
     private val parser = RaceParser()
-    private val reader = JblAirohaEq.readBack(RaceChip.AB158X, true, null, strictReadPaths = true)
+    private val reader = JblAirohaEq.readBack(RaceChip.AB158X, model.earbuds, null, strictReadPaths = true)
     private var stage = "new"
     private var group: Int? = null
-    private var queued: RacePacket? = null
+    private val expected = ArrayDeque<RacePacket>()
     private var waiting: RacePacket? = null
-    private var outbox: RacePacket? = null
+    private val outbox = ArrayList<RacePacket>()
+    private val extras = ArrayDeque(Extra.entries)
 
-    public val canWrite: Boolean get() = allowWrites && group?.let { it in presets } == true
+    private var multipoint: Boolean? = null
+    private var bandsRead: List<JblEqBand>? = null
+    private var masterDb: Float? = null
+    private var writer: JblAirohaEq? = null
+    private var staged: List<Double>? = null
+
+    public val canWrite: Boolean get() = allowWrites && group?.let { it in presets || it == Q.EQ_CUSTOM } == true
+
+    /** The custom curve's bands, once both of its keys have been read. */
+    private val bands: List<JblEqBand>? get() = bandsRead?.takeIf { masterDb != null }
+
+    /** The custom curve's frequencies in Hz; empty until it has been read, or where it cannot be written. */
+    public val bandsHz: List<Int> get() = if (canWrite) bands?.map { (it.hz + 0.5f).toInt() }.orEmpty() else emptyList()
+
+    /** The custom curve's gains in dB, as the earbuds hold them; a newer curve still waiting to be written stands in for them. */
+    public val gainsDb: List<Double> get() = bands?.let { held -> staged ?: held.map { it.gainDb.toDouble() } }.orEmpty()
+
     public val diagnostic: String
-        get() = "step=$stage group=${group ?: "?"} presets=${reader.presetGroups} custom=${reader.customGroups} canWrite=$canWrite"
+        get() = "step=$stage group=${group ?: "?"} presets=${reader.presetGroups} custom=${reader.customGroups} canWrite=$canWrite" +
+            " multipoint=${multipoint ?: "?"} bands=${bands?.size ?: "?"}"
 
     override val groups: List<SettingGroup>
         get() {
             if (!canWrite) return emptyList()
-            val row = Setting.Choice(PRESET, group?.let { presets[it] }, presets.values.toList())
-            return listOf(SettingGroup("bose_qce_eq", SettingTab.SOUND, listOf(row)))
+            val custom = group == Q.EQ_CUSTOM
+            val options = presets.values.toList() + if (custom || bands != null) listOf(CUSTOM) else emptyList()
+            val row = Setting.Choice(PRESET, if (custom) CUSTOM else presets[group], options)
+            val eq = SettingGroup("bose_qce_eq", SettingTab.SOUND, listOf(row))
+            val on = multipoint ?: return listOf(eq)
+            return listOf(eq, SettingGroup("connection", SettingTab.DEVICE, listOf(Setting.Toggle(MULTIPOINT, on))))
         }
 
     override fun describe(message: RacePacket): String = "Bose QCE EQ $stage"
+
+    override fun replyMs(message: RacePacket): Long = if (message.id == JblRace.PEQ_SYNC_UI) 0 else pacing.replyMs
 
     // Keep the expected payload separate from the mutable bytes passed to callers.
     private fun copy(p: RacePacket): RacePacket = RacePacket(p.id, p.payload.copyOf(), p.type)
@@ -59,34 +94,83 @@ public class BoseQceEq(private val allowWrites: Boolean = false) : SessionTalk<R
         if (stage != "new") return emptyList()
         val first = reader.start().single()
         stage = "path"
-        queued = first
+        expected += first
         return listOf(copy(first))
     }
 
-    override fun change(change: SettingChange): List<RacePacket>? {
-        if (change !is SettingChange.Choice || change.key != PRESET || !canWrite || stage != "ready") return null
-        val target = presets.entries.singleOrNull { it.value == change.option }?.key ?: return null
-        if (target == group) return null
-        val request = RacePacket.of(JblRace.MMI_SET, 0, 0, target)
-        stage = "select"
-        queued = request
-        return listOf(copy(request))
+    private fun request(next: String, packet: RacePacket): List<RacePacket> {
+        stage = next
+        expected.clear()
+        expected += packet
+        return listOf(copy(packet))
     }
 
-    override fun takeOutbox(): List<RacePacket> = listOfNotNull(outbox?.let(::copy)).also { outbox = null }
+    override fun change(change: SettingChange): List<RacePacket>? {
+        if (!canWrite || stage != "ready") return null
+        if (change is SettingChange.Toggle && change.key == MULTIPOINT) {
+            if (multipoint == null || change.on == multipoint) return null
+            return request("multipoint-set", RacePacket.configSet(Q.MULTIPOINT_CONFIG, if (change.on) 1 else 0))
+        }
+        if (change !is SettingChange.Choice || change.key != PRESET) return null
+        val target = if (change.option == CUSTOM) Q.EQ_CUSTOM.takeIf { bands != null } else presets.entries.singleOrNull { it.value == change.option }?.key
+        if (target == null || target == group) return null
+        return request("select", RacePacket.of(JblRace.MMI_SET, 0, 0, target))
+    }
 
-    override fun allowed(message: RacePacket): Boolean =
-        waiting == null && message == queued && message.type == JblRace.TYPE_COMMAND && when (message.id) {
-            JblRace.NV_READ -> stage == "path" || stage == "subset"
+    /** Keeps [gains] in dB, one per band, for [takeWrite]; false when there is no curve to write them to. */
+    public fun stageCustom(gains: List<Double>): Boolean {
+        val held = bands ?: return false
+        if (!canWrite || gains.size != held.size) return false
+        staged = gains.map { it.coerceIn(-Q.EQ_GAIN_RANGE.toDouble(), Q.EQ_GAIN_RANGE.toDouble()) }
+        return true
+    }
+
+    /** The first messages of the staged curve's write; empty while another message is out, and then it follows on its own. */
+    public fun takeWrite(): List<RacePacket> = if (stage == "ready") beginWrite() else emptyList()
+
+    private fun beginWrite(): List<RacePacket> {
+        val gains = staged ?: return emptyList()
+        staged = null
+        val held = bands ?: return emptyList()
+        val master = masterDb ?: return emptyList()
+        if (!canWrite) return emptyList()
+        val curve = held.mapIndexed { i, b -> JblEqBand(b.type, b.hz, gains[i].toFloat(), b.q) }
+        val w = JblAirohaEq.of(
+            RaceChip.AB158X, model.earbuds, null, Q.EQ_CUSTOM_ID, curve, master, AirohaPeq.Library.SERIALIZE,
+            uiFields = JblAirohaEq.UiFields(Q.EQ_CUSTOM_PAYLOAD, Q.EQ_RATE_MASK, false, Q.EQ_RATE_FIELD),
+        ) ?: return emptyList()
+        val first = w.start()
+        if (first.isEmpty()) return emptyList()
+        writer = w
+        // Shown at once; the earbuds' own copy is read again when the write ends.
+        bandsRead = curve
+        stage = "write"
+        expected.clear()
+        expected.addAll(first)
+        return first.map(::copy)
+    }
+
+    override fun takeOutbox(): List<RacePacket> = outbox.map(::copy).also { outbox.clear() }
+
+    override fun allowed(message: RacePacket): Boolean {
+        if (waiting != null || message != expected.firstOrNull()) return false
+        if (stage == "write") return canWrite && writer?.sent?.contains(message) == true
+        if (message.type != JblRace.TYPE_COMMAND) return false
+        return when (message.id) {
+            JblRace.NV_READ -> stage == "path" || stage == "subset" || stage == "bands" || stage == "ext"
             JblRace.MMI_GET -> stage == "group" && message == RacePacket.mmiGet(0)
             JblRace.MMI_SET -> stage == "select" && canWrite
+            JblRace.CONFIG_GET -> stage == "multipoint" && message == RacePacket.configGet(Q.MULTIPOINT_CONFIG)
+            JblRace.CONFIG_SET -> stage == "multipoint-set" && canWrite
             else -> false
         }
+    }
 
     override fun bytes(message: RacePacket): ByteArray {
         require(allowed(message))
-        waiting = message
-        queued = null
+        expected.removeFirst()
+        // The curve's sync has no answer; the message behind it is the one waited for.
+        if (message.id != JblRace.PEQ_SYNC_UI) waiting = message
         return message.bytes()
     }
 
@@ -95,9 +179,24 @@ public class BoseQceEq(private val allowWrites: Boolean = false) : SessionTalk<R
     override fun unanswered(sent: RacePacket): Boolean {
         if (sent !== waiting) return false
         waiting = null
-        if (sent.id == JblRace.MMI_SET) readGroup() else {
-            group = null
-            stage += "-timeout"
+        when (stage) {
+            "select" -> readGroup()
+            "multipoint-set" -> readMultipoint()
+            "write" -> endWrite()
+            "multipoint" -> {
+                multipoint = null
+                nextExtra()
+            }
+            "bands", "ext" -> {
+                bandsRead = null
+                masterDb = null
+                extras.clear()
+                nextExtra()
+            }
+            else -> {
+                group = null
+                stage += "-timeout"
+            }
         }
         return true
     }
@@ -105,16 +204,41 @@ public class BoseQceEq(private val allowWrites: Boolean = false) : SessionTalk<R
     override fun feed(bytes: ByteArray): Fed {
         for (reply in parser.feed(bytes)) {
             val sent = waiting ?: continue
+            if (stage == "write") {
+                val w = writer ?: continue
+                val taken = w.receive(reply) { next ->
+                    expected += next
+                    outbox += next
+                }
+                if (!taken) continue
+                waiting = null
+                if (w.done || w.failed) endWrite()
+                return Fed(true, listOf(sent))
+            }
             if (reply.id != sent.id || reply.type !in listOf(JblRace.TYPE_RESPONSE, JblRace.TYPE_INDICATION)) continue
-            if (reply.id != JblRace.NV_READ && reply.module != 0) continue
+            if ((reply.id == JblRace.MMI_GET || reply.id == JblRace.MMI_SET) && reply.module != 0) continue
+            if (reply.id == JblRace.CONFIG_GET && reply.module != Q.MULTIPOINT_CONFIG) continue
             waiting = null
-            when (reply.id) {
-                JblRace.NV_READ -> if (!advance(reply)) stage += "-invalid"
+            when (stage) {
+                "path", "subset" -> if (!advance(reply)) stage += "-invalid"
                 // An acknowledgement alone is never proof of a change. Also refresh on rejection or timeout.
-                JblRace.MMI_SET -> readGroup()
-                JblRace.MMI_GET -> {
+                "select" -> readGroup()
+                "multipoint-set" -> readMultipoint()
+                "group" -> {
                     group = reply.data.singleOrNull()?.toInt()?.takeIf { reply.status == 0 && (it in presets || it == Q.EQ_CUSTOM) }
-                    stage = if (group == null) "group-invalid" else "ready"
+                    if (group == null) stage = "group-invalid" else nextExtra()
+                }
+                "multipoint" -> {
+                    multipoint = reply.data.singleOrNull()?.takeIf { reply.status == 0 }?.let { it.toInt() != 0 }
+                    nextExtra()
+                }
+                "bands" -> {
+                    bandsRead = curve(reply.data)
+                    nextExtra()
+                }
+                "ext" -> {
+                    masterDb = JblAirohaEq.uiExtOf(reply.data)?.takeIf { it.first == Q.EQ_CUSTOM_ID }?.second
+                    nextExtra()
                 }
             }
             return Fed(true, listOf(sent))
@@ -122,10 +246,41 @@ public class BoseQceEq(private val allowWrites: Boolean = false) : SessionTalk<R
         return Fed(false)
     }
 
-    private fun readGroup() {
-        stage = "group"
-        queued = RacePacket.mmiGet(0)
-        outbox = queued
+    /** The custom slot's bands, only where every one is the peak type PairFree can compute and in the app's limits. */
+    private fun curve(data: ByteArray): List<JblEqBand>? = JblAirohaEq.uiBandsOf(data).takeIf { found ->
+        found.size in 1..MAX_BANDS && found.all { it.type == Q.EQ_BAND_TYPE && it.hz in 20f..48000f && it.q > 0f && it.gainDb in -12f..12f }
+    }
+
+    private fun send(next: String, packet: RacePacket) {
+        request(next, packet)
+        outbox += packet
+    }
+
+    private fun readGroup() = send("group", RacePacket.mmiGet(0))
+
+    private fun readMultipoint() = send("multipoint", RacePacket.configGet(Q.MULTIPOINT_CONFIG))
+
+    private fun nextExtra() {
+        // The custom slot is number 0 of the earbuds' custom curves (category 101).
+        when (extras.removeFirstOrNull()) {
+            Extra.MULTIPOINT -> readMultipoint()
+            Extra.BANDS -> send("bands", RacePacket.nvRead(JblRace.PEQ_UI_DATA, JblRace.PEQ_READ_LENGTH))
+            Extra.EXT -> send("ext", RacePacket.nvRead(JblRace.PEQ_UI_EXT, JblRace.PEQ_READ_LENGTH))
+            null -> {
+                stage = "ready"
+                outbox += beginWrite()
+            }
+        }
+    }
+
+    /** After a write, however it ended: ask which group runs and what the custom slot now holds. */
+    private fun endWrite() {
+        writer = null
+        expected.clear()
+        outbox.clear()
+        extras.clear()
+        extras += listOf(Extra.BANDS, Extra.EXT)
+        readGroup()
     }
 
     private fun advance(reply: RacePacket): Boolean {
@@ -139,13 +294,11 @@ public class BoseQceEq(private val allowWrites: Boolean = false) : SessionTalk<R
             if (count !in 1..(data.size - 2) / 4) return false
             val music = (0 until count).singleOrNull { u16(data, 2 + it * 4) == 0 } ?: return false
             val key = u16(data, 4 + music * 4)
+            val wanted = next ?: return false
             if (key !in JblRace.PEQ_GROUP_BASE_V3 until JblRace.PEQ_COEF_BASE_V3 ||
-                next != RacePacket.nvRead(key, JblRace.PEQ_READ_LENGTH)) return false
-            stage = "subset"
-            queued = next
-            outbox = next
+                wanted != RacePacket.nvRead(key, JblRace.PEQ_READ_LENGTH)) return false
+            send("subset", wanted)
         } else {
-            // The custom group is deliberately excluded, even when selected in the Bose app.
             if (!completeSubset(data) || reader.customGroups != mapOf(Q.EQ_CUSTOM_ID to Q.EQ_CUSTOM) ||
                 presets.keys.any { reader.presetGroups[it] != it } || next != RacePacket.mmiGet(0)) return false
             readGroup()

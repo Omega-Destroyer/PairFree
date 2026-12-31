@@ -14483,9 +14483,11 @@
      "id": "bose-qce-custom-eq",
      "brand": "bose",
      "models": [
-      "Bose QuietComfort Earbuds (2024)"
+      "Bose QuietComfort Earbuds (2024)",
+      "Bose QC Earbuds II",
+      "Bose NC 700 Headphones"
      ],
-     "status": "open",
+     "status": "built",
      "what": "Custom equalizer: the app writes user curves through Airoha's PEQ (AirohaEqDataProvider.changePreset, setEQSetting, custom preset indexes from 100); PairFree only selects the five factory groups.",
      "reported": "audit 2026-12-31 (PR #600)"
     },
@@ -14493,9 +14495,10 @@
      "id": "bose-qce-spatial-audio",
      "brand": "bose",
      "models": [
-      "Bose QuietComfort Earbuds (2024)"
+      "Bose QuietComfort Earbuds (2024)",
+      "Bose QC Earbuds II"
      ],
-     "status": "open",
+     "status": "built",
      "what": "Spatial audio: CONFIG_BRUSSELS lists SPATIAL_AUDIO over BOS-RPC (bos_spatial_audio.proto); PairFree has no switch or mode.",
      "reported": "audit 2026-12-31 (PR #600)"
     },
@@ -14503,9 +14506,11 @@
      "id": "bose-qce-multipoint",
      "brand": "bose",
      "models": [
-      "Bose QuietComfort Earbuds (2024)"
+      "Bose QuietComfort Earbuds (2024)",
+      "Bose QC Earbuds II",
+      "Bose NC 700 Headphones"
      ],
-     "status": "open",
+     "status": "built",
      "what": "Multipoint switch: CONFIG_BRUSSELS lists MULTIPOINT over Airoha RACE, and the app has an Enable multipoint screen; PairFree has none.",
      "reported": "audit 2026-12-31 (PR #600)"
     },
@@ -14513,10 +14518,12 @@
      "id": "bose-qce-app-audit",
      "brand": "bose",
      "models": [
-      "Bose QuietComfort Earbuds (2024)"
+      "Bose QuietComfort Earbuds (2024)",
+      "Bose QC Earbuds II",
+      "Bose NC 700 Headphones"
      ],
      "status": "open",
-     "what": "The rest of Bose QC Earbuds 3.0.4 is not yet gone through screen by screen for this model (CONFIG_BRUSSELS also lists VOICE, CALIBRATION, ANC_FILTER, VOLUME_CONTROL and SYSTEM): find which have settings and build them.",
+     "what": "The rest of Bose QC Earbuds 3.0.4 is not yet gone through screen by screen for its three models (the configs also list VOICE, CALIBRATION, ANC_FILTER, VOLUME_CONTROL and SYSTEM; Stromae also AURACAST_RECEIVER and SYSTEM_SOUND_ICONS): find which have settings and build them.",
      "reported": "audit 2026-12-31 (PR #600)"
     }
   ]

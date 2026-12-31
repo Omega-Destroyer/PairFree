@@ -130,7 +130,7 @@ object DenonKeys {
 }
 
 private class PerLDriver(host: DriverHost, private val address: String) : DenonDriver<String, DenonSession>(host) {
-    override fun talk(opened: ControlLink): DenonSession = DenonSession(DenonKeys.get(address), { DenonKeys.put(address, it) })
+    override fun talk(opened: ControlLink): DenonSession = DenonSession({ DenonKeys.put(address, it) }, DenonKeys.get(address))
     override val followsEqReports: Boolean get() = true
 
     override fun ended(talk: DenonSession) {

@@ -25,7 +25,7 @@ public class DenonSession internal constructor(
     private val storedKey: String,
     private val keepKey: (String) -> Unit,
     private val newNonce: () -> ByteArray) : SessionTalk<String>() {
-    public constructor(storedKey: String = "", keepKey: (String) -> Unit = {}) : this(storedKey, keepKey, { DenonPerlSession.freshNonce() })
+    public constructor(keepKey: (String) -> Unit = {}, storedKey: String = "") : this(storedKey, keepKey, { DenonPerlSession.freshNonce() })
 
     internal constructor(newNonce: () -> ByteArray) : this("", {}, newNonce)
 

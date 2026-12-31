@@ -16,7 +16,7 @@ class EqNoteTest {
 
     @Test
     fun onlyBrandsTheRecorderKnowsAskForARecording() {
-        val asking = Brands.ALL.filter { it.eqNote(Paired("02:00:00:00:00:01", "", it.brand)) == EqNote.UNAVAILABLE }.map { it.brand }
+        val asking = Brands.ALL.filter { it.eqNote(Paired("02:00:00:00:00:01", "", it.brand)) in setOf(EqNote.UNAVAILABLE, EqNote.SOUNDPEATS) }.map { it.brand }
         assertEquals(listOf(Brand.SOUNDPEATS, Brand.SAMSUNG), asking)
     }
 

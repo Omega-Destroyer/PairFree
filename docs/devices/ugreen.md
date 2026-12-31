@@ -22,7 +22,7 @@ Bluetooth name and show whatever they answer, which may be nothing.
 <tr><th>Model</th><th>Control link</th><th>Status</th></tr>
 <tr><td>UGREEN HiTune T8</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
 <tr><td>UGREEN HiTune X8</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
-<tr><td>UGREEN ClipBuds Pro2</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
+<tr><td>UGREEN ClipBuds Pro2</td><td>Classic RFCOMM</td><td>Hardware tested</td></tr>
 <tr><td>UGREEN HiTune S3 Air</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
 <tr><td>UGREEN EchoBuds Plus</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
 <tr><td>UGREEN HiTune Max5s</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>

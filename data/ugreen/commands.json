@@ -55,9 +55,9 @@
   "models": [
     { "name": "UGREEN HiTune T8", "transport": "Classic RFCOMM", "chip": "UG3 standard", "kind": "earbuds" },
     { "name": "UGREEN HiTune X8", "transport": "Classic RFCOMM", "chip": "UG3 standard", "kind": "earbuds" },
-    { "name": "UGREEN ClipBuds Pro2", "transport": "Classic RFCOMM", "chip": "UG3 standard", "kind": "earbuds" },
+    { "name": "UGREEN ClipBuds Pro2", "transport": "Classic RFCOMM", "chip": "UG3 standard", "kind": "earbuds", "tested": true, "reports": ["data/ugreen/reports/ClipBuds_Pro2_issue561.txt"] },
     { "name": "UGREEN HiTune S3 Air", "transport": "Classic RFCOMM", "chip": "UG3 standard", "kind": "earbuds" },
-    { "name": "UGREEN EchoBuds Plus", "transport": "Classic RFCOMM", "chip": "UG3 standard", "kind": "earbuds" },
+    { "name": "UGREEN EchoBuds Plus", "transport": "Classic RFCOMM", "chip": "UG3 standard", "kind": "earbuds", "reports": ["data/ugreen/reports/EchoBuds_Plus_0.45.0_issue197.txt"] },
     { "name": "UGREEN HiTune Max5s", "transport": "Classic RFCOMM", "chip": "UG3 standard", "kind": "earbuds" },
     { "name": "UGREEN Studio Max5s", "transport": "Classic RFCOMM", "chip": "UG3 standard", "kind": "earbuds" },
     { "name": "UGREEN EchoBuds T9", "transport": "Classic RFCOMM", "chip": "UG3 standard", "kind": "earbuds" },

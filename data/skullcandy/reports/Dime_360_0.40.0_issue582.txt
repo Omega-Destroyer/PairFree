@@ -1,0 +1,95 @@
+From GitHub issue #582 (@bhgit177).
+
+PairFree device report
+Paste this whole report into a new issue at
+https://github.com/Omega-Destroyer/PairFree/issues to help check
+this model. It holds no serial number, address or other personal data.
+
+Bluetooth name:  DIME 360
+Brand:           Skullcandy (Airoha RACE)
+Model:           Dime 360
+Chip family:     airoha
+App:             PairFree 0.40.0
+OS:              Android 17 (API 37)
+Captured:        2026-12-30 16:45 UTC
+
+Connection log (last 72 lines, milliseconds since the attempt began; no message contents):
+  +272 send (contents not recorded)
+  +370 send (contents not recorded)
+  +472 send (contents not recorded)
+  +473 send (contents not recorded)
+  +629 send (contents not recorded)
+  +630 send (contents not recorded)
+  +832 send (contents not recorded)
+  +833 send (contents not recorded)
+  +1007 send (contents not recorded)
+  +1009 send (contents not recorded)
+  +1166 send (contents not recorded)
+  +1168 send (contents not recorded)
+  +1318 send (contents not recorded)
+  +1320 send (contents not recorded)
+  +1470 send (contents not recorded)
+  +1471 send (contents not recorded)
+  +1705 send (contents not recorded)
+  +1708 send (contents not recorded)
+  +1861 send (contents not recorded)
+  +1862 send (contents not recorded)
+  +2005 send (contents not recorded)
+  +2006 send (contents not recorded)
+  +2170 send (contents not recorded)
+  +2172 send (contents not recorded)
+  +2374 send (contents not recorded)
+  +2376 send (contents not recorded)
+  +2516 send (contents not recorded)
+  +2518 send (contents not recorded)
+  +30273 send (contents not recorded)
+  +30275 send (contents not recorded)
+  +30438 send (contents not recorded)
+  +30439 send (contents not recorded)
+  +60287 send (contents not recorded)
+  +60294 send (contents not recorded)
+  +60553 send (contents not recorded)
+  +60555 send (contents not recorded)
+  +90296 send (contents not recorded)
+  +90298 send (contents not recorded)
+  +90880 send (contents not recorded)
+  +90882 send (contents not recorded)
+  +120299 send (contents not recorded)
+  +120301 send (contents not recorded)
+  +120903 send (contents not recorded)
+  +120905 send (contents not recorded)
+  +150301 send (contents not recorded)
+  +150304 send (contents not recorded)
+  +150887 send (contents not recorded)
+  +150889 send (contents not recorded)
+  +180307 send (contents not recorded)
+  +180310 send (contents not recorded)
+  +180902 send (contents not recorded)
+  +180906 send (contents not recorded)
+  +210320 send (contents not recorded)
+  +210329 send (contents not recorded)
+  +210887 send (contents not recorded)
+  +210889 send (contents not recorded)
+  +240344 send (contents not recorded)
+  +240362 send (contents not recorded)
+  +240533 send (contents not recorded)
+  +240534 send (contents not recorded)
+  +270387 send (contents not recorded)
+  +270410 send (contents not recorded)
+  +270886 send (contents not recorded)
+  +270887 send (contents not recorded)
+  +300405 send (contents not recorded)
+  +300408 send (contents not recorded)
+  +300899 send (contents not recorded)
+  +300901 send (contents not recorded)
+  +330411 send (contents not recorded)
+  +330414 send (contents not recorded)
+  +330889 send (contents not recorded)
+  +330891 send (contents not recorded)
+
+```
+
+```
+
+**Anything you tried with `--set`, and what happened:**
+N/A

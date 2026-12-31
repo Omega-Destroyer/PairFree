@@ -1115,7 +1115,8 @@
    "five_band": false,
    "colour_id": 4,
    "transport": "Classic Bluetooth RFCOMM (SPP fc9d9fe0-4899-11ee-be56-0242ac120002); BLE GATT (kmp_ble) not built",
-   "tested": false
+   "tested": false,
+   "reports": ["data/motorola/reports/moto_buds_bass_0.45.0_issue559.txt"]
   },
   {
    "name": "Moto Buds +",

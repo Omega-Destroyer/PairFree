@@ -2823,7 +2823,8 @@
       "amaAlexa"
      ]
     }
-   ]
+   ],
+   "reports": ["data/jabra/reports/9421_01-68_2.0.0_issue560.txt"]
   },
   {
    "name": "Jabra Elite Active 45e",

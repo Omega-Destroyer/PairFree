@@ -1,0 +1,39 @@
+From GitHub issue #551 (@dandiazmojica22-sys).
+
+PairFree connection report
+Paste this whole report into a new issue at
+https://github.com/Omega-Destroyer/PairFree/issues to help find out why
+PairFree could not reach these earbuds. It holds no serial number or full address.
+
+Bluetooth name:  Redmi Buds 6 Lite
+App:             PairFree 0.45.0
+Brand:           xiaomi
+Model:           Redmi Buds 6 Lite
+Service:         the brand's default
+Failure:         lost
+Device:          classic, paired
+Its services:    00001101-0000-1000-8000-00805f9b34fb, 0000110b-0000-1000-8000-00805f9b34fb, 0000110e-0000-1000-8000-00805f9b34fb, 0000111e-0000-1000-8000-00805f9b34fb, 8a482a08-5507-42ac-b673-a88df48b3fc7, df21fe2c-2515-4fdb-8886-f12c4d67927c
+Phone:           samsung SM-A135M, Android 14 (API 34), build UP1A.231005.007
+
+What PairFree tried, in order (milliseconds since it began):
+  +3 Xiaomi serial channel 0000fd2d-0000-1000-8000-00805f9b34fb
+  +597 open
+  +6154 closed after 5 s (162 bytes sent, 355 received)
+  +7249 Xiaomi serial channel 0000fd2d-0000-1000-8000-00805f9b34fb
+  +9011 open
+  +15508 closed after 6 s (162 bytes sent, 355 received)
+  +17783 Xiaomi serial channel 0000fd2d-0000-1000-8000-00805f9b34fb
+  +18479 open
+  +24642 closed after 6 s (162 bytes sent, 355 received)
+  +27709 Xiaomi serial channel 0000fd2d-0000-1000-8000-00805f9b34fb
+  +28343 open
+  +34443 closed after 6 s (162 bytes sent, 355 received)
+  +39548 Xiaomi serial channel 0000fd2d-0000-1000-8000-00805f9b34fb
+  +40207 open
+  +46287 closed after 6 s (162 bytes sent, 355 received)
+  +54350 Xiaomi serial channel 0000fd2d-0000-1000-8000-00805f9b34fb
+  +55181 open
+  +61249 closed after 6 s (162 bytes sent, 355 received)
+
+
+I connect my earbuds and they keep disconnecting all the time after 5 or 10 seconds

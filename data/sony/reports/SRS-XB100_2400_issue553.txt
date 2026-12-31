@@ -1,0 +1,20 @@
+From GitHub issue #553 (@GiosiGiova125).
+
+PairFree report of a paired device it does not list
+Paste this whole report into a new issue at
+https://github.com/Omega-Destroyer/PairFree/issues to help find out why, or to ask for the model.
+It holds no serial number or full address.
+
+Bluetooth name:  SRS-XB100
+Address:         A8:E6:E8:XX:XX:XX
+Android class:   audio/video (0x0414)
+Type:            classic
+Its services:    00000000-deca-fade-deca-deafdecacaff, 0000110a-0000-1000-8000-00805f9b34fb, 0000110b-0000-1000-8000-00805f9b34fb, 0000110e-0000-1000-8000-00805f9b34fb, 0000111e-0000-1000-8000-00805f9b34fb, b9b213ce-eeab-49e4-8fd9-aa478ed1b26b, df21fe2c-2515-4fdb-8886-f12c4d67927c
+Why not listed:  no brand recognised from its name or services
+Scan:            not run
+App:             PairFree 0.45.0
+Phone:           samsung SM-A566B, Android 17 (API 37)
+
+```
+
+**Anything you tried with `--set`, and what happened:**

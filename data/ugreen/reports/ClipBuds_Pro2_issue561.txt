@@ -1,0 +1,16 @@
+From GitHub issue #561 (@sidife).
+
+PairFree report of a paired device it does not list
+Paste this whole report into a new issue at
+https://github.com/Omega-Destroyer/PairFree/issues to help find out why, or to ask for the model.
+It holds no serial number or full address.
+
+Bluetooth name:  UGREEN ClipBuds Pro2
+Address:         EC:1A:C3:XX:XX:XX
+Android class:   audio/video (0x0404)
+Type:            classic and LE
+Its services:    00001101-0000-1000-8000-00805f9b34fb, 0000110b-0000-1000-8000-00805f9b34fb, 0000110e-0000-1000-8000-00805f9b34fb, 0000111e-0000-1000-8000-00805f9b34fb, 66666666-6666-6666-6666-666666666666, 99999999-9999-9999-9999-999999999999
+Why not listed:  no brand recognised from its name or services
+Scan:            scanned for renamed earbuds: 41 adverts from 5 senders, sizes [62], per brand earfun 41
+App:             PairFree 0.31.0
+Phone:           OnePlus CPH2747, Android 16 (API 36)

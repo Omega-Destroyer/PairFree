@@ -1,0 +1,76 @@
+From GitHub issue #564 (@maiihnf).
+
+Bluetooth name:  EDIFIER X2s
+Brand:           Edifier
+Model:           unknown
+Kind:            unknown
+V1 frame model:  false
+Battery:         100
+Shared values:   BATTERY_LEFT
+Settings read:   edifier_bluetooth_name, edifier_bluetooth_address, edifier_eq_preset, edifier_tap_left_double, edifier_tap_left_triple, edifier_tap_left_long, edifier_tap_right_double, edifier_tap_right_triple, edifier_tap_right_long, edifier_auto_power_off_minutes, edifier_auto_power_off_choice, edifier_ai_intercom_casual_start, edifier_ai_intercom_casual_stop, edifier_ai_intercom_cycling_start, edifier_ai_intercom_cycling_stop, edifier_ai_intercom_call_record_start, edifier_ai_intercom_call_record_stop, edifier_meeting_recording_start, edifier_meeting_recording_stop, edifier_disconnect, power_off
+App:             PairFree 0.45.0
+OS:              Android 16 (API 36)
+Captured:        2026-12-28 21:05 UTC
+
+Connection log (last 61 lines, milliseconds since the attempt began; no message contents):
+  +299 send (contents not recorded)
+  +1853 send (contents not recorded)
+  +3405 send (contents not recorded)
+  +5034 send (contents not recorded)
+  +6605 send (contents not recorded)
+  +8173 send (contents not recorded)
+  +9741 send (contents not recorded)
+  +11321 send (contents not recorded)
+  +12894 send (contents not recorded)
+  +14465 send (contents not recorded)
+  +16033 send (contents not recorded)
+  +17611 send (contents not recorded)
+  +19188 send (contents not recorded)
+  +20764 send (contents not recorded)
+  +22336 send (contents not recorded)
+  +23906 send (contents not recorded)
+  +25477 send (contents not recorded)
+  +27045 send (contents not recorded)
+  +28641 send (contents not recorded)
+  +30214 send (contents not recorded)
+  +31786 send (contents not recorded)
+  +33356 send (contents not recorded)
+  +34928 send (contents not recorded)
+  +36505 send (contents not recorded)
+  +38074 send (contents not recorded)
+  +39646 send (contents not recorded)
+  +41224 send (contents not recorded)
+  +42803 send (contents not recorded)
+  +44370 send (contents not recorded)
+  +45945 send (contents not recorded)
+  +47518 send (contents not recorded)
+  +49089 send (contents not recorded)
+  +50679 send (contents not recorded)
+  +52279 send (contents not recorded)
+  +53865 send (contents not recorded)
+  +55454 send (contents not recorded)
+  +57067 send (contents not recorded)
+  +58682 send (contents not recorded)
+  +60257 send (contents not recorded)
+  +61826 send (contents not recorded)
+  +90271 send (contents not recorded)
+  +120319 send (contents not recorded)
+  +150318 send (contents not recorded)
+  +180327 send (contents not recorded)
+  +210342 send (contents not recorded)
+  +240350 send (contents not recorded)
+  +270359 send (contents not recorded)
+  +300372 send (contents not recorded)
+  +330379 send (contents not recorded)
+  +360387 send (contents not recorded)
+  +390401 send (contents not recorded)
+  +420406 send (contents not recorded)
+  +450424 send (contents not recorded)
+  +480420 send (contents not recorded)
+  +510427 send (contents not recorded)
+  +540437 send (contents not recorded)
+  +570446 send (contents not recorded)
+  +600479 send (contents not recorded)
+  +630488 send (contents not recorded)
+  +660510 send (contents not recorded)
+  +690547 send (contents not recorded)

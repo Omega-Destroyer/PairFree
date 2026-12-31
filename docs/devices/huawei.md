@@ -42,7 +42,7 @@ addresses.
 <tr><td>HUAWEI Eyewear</td><td>Battery, Gestures, Device settings</td><td>Bundled APK</td><td>Awaiting PairFree hardware test</td></tr>
 <tr><td>HUAWEI Eyewear II</td><td>Battery, Gestures, Device settings</td><td>Bundled APK</td><td>Awaiting PairFree hardware test</td></tr>
 <tr><td>FreeBuds 4i</td><td>Battery, Noise control, Gestures, Device settings</td><td>Public research</td><td>Awaiting PairFree hardware test</td></tr>
-<tr><td>FreeBuds 5i</td><td>Battery, Noise control, Gestures, EQ presets, Device settings</td><td>Public research</td><td>Awaiting PairFree hardware test</td></tr>
+<tr><td><a href="../../data/huawei/reports/HUAWEI_FreeBuds_5i_2.1.0.218_issue591.txt">FreeBuds 5i</a></td><td>Battery, Noise control, Gestures, EQ presets, Device settings</td><td>Public research</td><td>Tested</td></tr>
 <tr><td>FreeBuds 6i</td><td>Battery, Noise control, Gestures, EQ presets, Custom EQ, Device settings</td><td>Public research</td><td>Awaiting PairFree hardware test</td></tr>
 <tr><td>FreeBuds Pro</td><td>Battery, Noise control, Gestures, Device settings</td><td>Bundled APK and public research</td><td>Awaiting PairFree hardware test</td></tr>
 <tr><td>FreeBuds Pro 2</td><td>Battery, Noise control, Gestures, EQ presets, Custom EQ, Device settings</td><td>Public research</td><td>Awaiting PairFree hardware test</td></tr>

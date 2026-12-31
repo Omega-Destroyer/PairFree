@@ -1,0 +1,45 @@
+From GitHub issue #581 (@Nima-TL).
+
+PairFree device report
+Paste this whole report into a new issue at
+https://github.com/Omega-Destroyer/PairFree/issues to help check
+this model. It holds no serial number, address or other personal data.
+
+Bluetooth name:  Philips TAT3509
+Brand:           Philips (Philips TAT3509)
+Firmware:        V2.0.5.8
+Battery:         10/10/5
+Settings read:   philips_side_tone, philips_low_latency, philips_noise_control
+Channel:         168 bytes sent, 181 received
+App:             PairFree 0.45.0
+OS:              Android 16 (API 36)
+Captured:        2026-12-28 05:31 UTC
+
+Connection log (last 21 lines, milliseconds since the attempt began; no message contents):
+  +112 send (contents not recorded)
+  +191 send (contents not recorded)
+  +241 send (contents not recorded)
+  +366 send (contents not recorded)
+  +440 send (contents not recorded)
+  +490 send (contents not recorded)
+  +579 send (contents not recorded)
+  +631 send (contents not recorded)
+  +703 send (contents not recorded)
+  +779 send (contents not recorded)
+  +837 send (contents not recorded)
+  +901 send (contents not recorded)
+  +3933 send (contents not recorded)
+  +4017 send (contents not recorded)
+  +4068 send (contents not recorded)
+  +7102 send (contents not recorded)
+  +7169 send (contents not recorded)
+  +7238 send (contents not recorded)
+  +7376 send (contents not recorded)
+  +7441 send (contents not recorded)
+  +7528 send (contents not recorded)
+
+-----------------------------------------------------
+Noise control shows awareness,ANC and off but clicking them doesn't change anything. The battery amount is also shown wrong.
+Control section also says that these earbuds did not report any touch controls.
+Dynamic Bass button works.
+Also thanks for adding Philips Headphones.

@@ -1,0 +1,49 @@
+From GitHub issue #531 (@dandiazmojica22-sys).
+
+PairFree device report
+Brand:           Xiaomi Earbuds
+Model:           Redmi Buds 6 Lite
+Name reported:   Redmi Buds 6 Lite
+Product id:      2717:508b
+Firmware:        1.0.4.7
+Handshake:       answered correctly
+Shared values:   FIRMWARE_VERSION, BATTERY_LEFT, BATTERY_RIGHT, ANC_MODE
+Settings read:   xiaomi_auto_noise, xiaomi_sound_effect, xiaomi_eq_reset, xiaomi_auto_answer, xiaomi_gesture_single_left, xiaomi_gesture_single_right, xiaomi_gesture_double_left, xiaomi_gesture_double_right, xiaomi_gesture_triple_left, xiaomi_gesture_triple_right, xiaomi_gesture_long_left, xiaomi_gesture_long_right, xiaomi_cycle_left_off, xiaomi_cycle_left_noise, xiaomi_cycle_left_transparency, xiaomi_cycle_right_off, xiaomi_cycle_right_noise, xiaomi_cycle_right_transparency, xiaomi_notify_sound, xiaomi_serial, xiaomi_left_state, xiaomi_right_state, xiaomi_find_left, xiaomi_find_right, xiaomi_find_both
+App:             PairFree 0.40.0
+OS:              Android 14 (API 34)
+Captured:        2026-12-26 17:08 UTC
+
+Connection log (last 33 lines, milliseconds since the attempt began; no message contents):
+  +896 send (contents not recorded)
+  +1011 send (contents not recorded)
+  +1046 send (contents not recorded)
+  +1062 send (contents not recorded)
+  +1131 send (contents not recorded)
+  +1132 send (contents not recorded)
+  +1241 send (contents not recorded)
+  +1247 send (contents not recorded)
+  +1316 send (contents not recorded)
+  +1318 send (contents not recorded)
+  +1391 send (contents not recorded)
+  +9256 send (contents not recorded)
+  +9264 send (contents not recorded)
+  +9351 send (contents not recorded)
+  +9355 send (contents not recorded)
+  +9441 send (contents not recorded)
+  +9444 send (contents not recorded)
+  +9584 send (contents not recorded)
+  +9596 send (contents not recorded)
+  +9660 send (contents not recorded)
+  +9666 send (contents not recorded)
+  +9771 send (contents not recorded)
+  +17299 send (contents not recorded)
+  +17316 send (contents not recorded)
+  +17531 send (contents not recorded)
+  +17535 send (contents not recorded)
+  +17686 send (contents not recorded)
+  +17688 send (contents not recorded)
+  +17939 send (contents not recorded)
+  +17947 send (contents not recorded)
+  +17998 send (contents not recorded)
+  +18202 send (contents not recorded)
+  +18207 send (contents not recorded)

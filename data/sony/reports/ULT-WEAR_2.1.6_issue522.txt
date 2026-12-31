@@ -1,0 +1,175 @@
+From GitHub issue #522 (@Devil360559).
+
+PairFree device report
+Paste this whole report into a new issue at
+https://github.com/Omega-Destroyer/PairFree/issues to help check
+this model. It holds no serial number, address or other personal data.
+
+Bluetooth name:  ULT WEAR
+Brand:           Sony
+Model:           ULT WEAR
+Firmware:        2.1.6
+Table set:       2 (service 956C7B26-D49A-4BA8-B03F-B17D393CB6E2)
+App:             PairFree 0.31.0
+OS:              Android 17 (API 37)
+Captured:        2026-12-26 09:24 UTC
+
+Functions the earbuds list (data/sony/functions.json):
+  10 CONCIERGE_DATA
+  12 CODEC_INDICATOR
+  13 UPSCALING_INDICATOR
+  14 BLE_SETUP
+  15 TUTORIAL_CONTENTS_SELECT_ON_CONCIERGE
+  20 BATTERY_LEVEL_INDICATOR
+  23 POWER_OFF
+  25 AUTO_POWER_OFF_WITH_WEARING_DETECTION
+  27 TANDEM_KEEP_ALIVE
+  32 FW_UPDATE_MTK_TRANSFER_WITHOUT_DISCONNECTION
+  53 PRESET_EQ_AND_ULT_MODE
+  69 AMBIENT_SOUND_CONTROL_MODE_SELECT
+  6b MODE_NC_ASM_NOISE_CANCELLING_DUAL_AMBIENT_SOUND_MODE_LEVEL_ADJUSTMENT
+  70 AUTO_NCASM
+  90 FIXED_MESSAGE
+  93 VOICE_ASSISTANT_ALERT_NOTIFICATION
+  a1 PLAYBACK_CONTROLLER_WITH_CALL_VOLUME_ADJUSTMENT
+  b2 GATT_CONNECTABLE
+  b7 HEAD_TRACKER_ACCEL_TYPE
+  c1 ACTION_LOG_NOTIFIER
+  c2 TIME_SERIES_OPERATIONLOG_NOTIFIER
+  d1 GENERAL_SETTING_1
+  d2 GENERAL_SETTING_2
+  d3 GENERAL_SETTING_3
+  e2 UPSCALING_AUTO_OFF
+  e3 CONNECTION_MODE_SOUND_QUALITY_SOUND_WITH_LDAC_STATUS_QUALITY_CONNECTION_QUALITY
+  f1 PLAYBACK_CONTROL_BY_WEARING_REMOVING_HEADPHONE_ON_OFF
+  f4 VOICE_ASSISTANT_SETTINGS
+  f9 RESET_SETTINGS
+  fd QUICK_ACCESS
+
+The last message of each kind they sent (table, command, type: payload as hex):
+  1 01 00: 01 00 03 00 20 02 00 00
+  1 05 01: 05 01 08 55 4c 54 20 57 45 41 52
+  1 05 02: 05 02 05 32 2e 31 2e 36
+  1 07 00: 07 00 1e 10 ff 12 ff 13 ff 14 ff 15 ff 20 ff 23 ff 25 10 27 ff 32 13 53 04 69 0c 6b 03 70 01 93 ff f4 09 90 ff a1 05 f1 11 b2 16 b7 ff c1 ff c2 ff d1 08 d2 0b d3 0d e3 06 e2 07 f9 14 fd 0f
+  2 07 00: 07 00 03 42 12 50 ff f2 ff
+  1 13 02: 13 02 10
+  1 23 00: 23 00 3a 00
+  1 67 17: 67 17 01 00 01 01 14
+  1 51 03: 51 03 06 15 0a 0c 00 00 10 00 11 00 12 00 13 00 14 00 15 00 16 00 17 00 a0 00 a1 00 a2 00
+  1 5b 03: 5b 03 06 10 00 01 01 01 90 01 03 e8 01 09 c4 01 18 9c 01 3e 80
+  1 57 03: 57 03 a0 02 06 14 14 0e 12 08 0e
+  1 e7 01: e7 01 01
+  1 f7 01: f7 01 01
+  1 21 05: 21 05 02 10 11
+  1 27 05: 27 05 11 10
+  1 e7 02: e7 02 00
+  1 d1 d1: d1 d1 00 01 12 4d 55 4c 54 49 50 4f 49 4e 54 5f 53 45 54 54 49 4e 47 1a 4d 55 4c 54 49 50 4f 49 4e 54 5f 53 45 54 54 49 4e 47 5f 53 55 4d 4d 41 52 59
+  1 d1 d2: d1 d2 00 01 13 54 4f 55 43 48 5f 50 41 4e 45 4c 5f 53 45 54 54 49 4e 47 00
+  1 d1 d3: d1 d3 00 01 10 53 49 44 45 54 4f 4e 45 5f 53 45 54 54 49 4e 47 18 53 49 44 45 54 4f 4e 45 5f 53 45 54 54 49 4e 47 5f 53 55 4d 4d 41 52 59
+  2 47 01: 47 01 00 01
+  2 47 20: 47 20 01
+  1 d7 d1: d7 d1 00 01
+  1 d7 d2: d7 d2 00 00
+  1 d7 d3: d7 d3 00 00
+
+Connection log (last 96 lines, milliseconds since the attempt began; no message contents):
+  +1791 send (contents not recorded)
+  +1872 recv (contents not recorded)
+  +1879 recv (contents not recorded)
+  +1880 send (contents not recorded)
+  +1931 send (contents not recorded)
+  +2014 recv (contents not recorded)
+  +2014 recv (contents not recorded)
+  +2015 send (contents not recorded)
+  +2067 send (contents not recorded)
+  +2070 recv (contents not recorded)
+  +2118 send (contents not recorded)
+  +2126 recv (contents not recorded)
+  +2170 send (contents not recorded)
+  +2183 recv (contents not recorded)
+  +2224 send (contents not recorded)
+  +2254 recv (contents not recorded)
+  +2275 send (contents not recorded)
+  +2339 recv (contents not recorded)
+  +2340 send (contents not recorded)
+  +2373 recv (contents not recorded)
+  +2392 send (contents not recorded)
+  +2404 recv (contents not recorded)
+  +2443 send (contents not recorded)
+  +2480 recv (contents not recorded)
+  +2494 send (contents not recorded)
+  +2530 recv (contents not recorded)
+  +2546 send (contents not recorded)
+  +2582 recv (contents not recorded)
+  +2598 send (contents not recorded)
+  +2632 recv (contents not recorded)
+  +2648 send (contents not recorded)
+  +2684 recv (contents not recorded)
+  +2699 send (contents not recorded)
+  +2700 recv (contents not recorded)
+  +2750 send (contents not recorded)
+  +2779 recv (contents not recorded)
+  +2801 send (contents not recorded)
+  +2811 recv (contents not recorded)
+  +2853 send (contents not recorded)
+  +2859 recv (contents not recorded)
+  +2904 send (contents not recorded)
+  +2904 recv (contents not recorded)
+  +2955 send (contents not recorded)
+  +2993 recv (contents not recorded)
+  +3005 send (contents not recorded)
+  +3015 recv (contents not recorded)
+  +3057 send (contents not recorded)
+  +3066 recv (contents not recorded)
+  +3106 send (contents not recorded)
+  +3108 recv (contents not recorded)
+  +3157 send (contents not recorded)
+  +3425 recv (contents not recorded)
+  +3426 send (contents not recorded)
+  +3427 recv (contents not recorded)
+  +3477 send (contents not recorded)
+  +3511 recv (contents not recorded)
+  +3528 send (contents not recorded)
+  +3564 recv (contents not recorded)
+  +3580 send (contents not recorded)
+  +3676 recv (contents not recorded)
+  +3677 send (contents not recorded)
+  +3735 recv (contents not recorded)
+  +3736 send (contents not recorded)
+  +3737 recv (contents not recorded)
+  +3788 send (contents not recorded)
+  +3820 recv (contents not recorded)
+  +3840 send (contents not recorded)
+  +3841 recv (contents not recorded)
+  +3884 recv (contents not recorded)
+  +3891 send (contents not recorded)
+  +3944 send (contents not recorded)
+  +4005 recv (contents not recorded)
+  +4006 send (contents not recorded)
+  +4007 recv (contents not recorded)
+  +4059 send (contents not recorded)
+  +4071 recv (contents not recorded)
+  +4111 send (contents not recorded)
+  +4121 recv (contents not recorded)
+  +4162 send (contents not recorded)
+  +4162 recv (contents not recorded)
+  +4215 send (contents not recorded)
+  +4275 recv (contents not recorded)
+  +4277 send (contents not recorded)
+  +4304 recv (contents not recorded)
+  +4329 send (contents not recorded)
+  +4414 recv (contents not recorded)
+  +4415 send (contents not recorded)
+  +4436 recv (contents not recorded)
+  +4466 send (contents not recorded)
+  +4524 recv (contents not recorded)
+  +4525 send (contents not recorded)
+  +4526 recv (contents not recorded)
+  +4588 recv (contents not recorded)
+  +4589 send (contents not recorded)
+  +4677 recv (contents not recorded)
+  +4679 send (contents not recorded)
+
+```
+
+**Anything you tried with `--set`, and what happened:**

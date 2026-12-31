@@ -1,0 +1,55 @@
+From GitHub issue #558 (@mongojarle).
+
+PairFree device report
+Paste this whole report into a new issue at
+https://github.com/Omega-Destroyer/PairFree/issues to help check
+this model. It holds no serial number, address or other personal data.
+
+Bluetooth name:  WH-1000XM2
+Brand:           Sony
+Model:           WH-1000XM2
+Firmware:        4.5.2
+Table set:       1 (service 96CC203E-5068-46ad-B32D-E316F5E069BA)
+App:             PairFree 0.45.0
+OS:              Android 17 (API 37)
+Captured:        2026-12-28 12:23 UTC
+
+Functions the earbuds list (data/sony/functions.json):
+  11 BATTERY_LEVEL
+  12 UPSCALING_INDICATOR
+  13 CODEC_INDICATOR
+  30 FW_UPDATE
+  41 VPT
+  42 SOUND_POSITION
+  51 PRESET_EQ
+  62 NOISE_CANCELLING_AND_AMBIENT_SOUND_MODE
+  71 AUTO_NC_ASM
+  81 NC_OPTIMIZER
+  a1 PLAYBACK_CONTROLLER
+  d1 GENERAL_SETTING1
+  e1 CONNECTION_MODE
+  e2 UPSCALING
+
+The last message of each kind they sent (table, command, type: payload as hex):
+  1 01 00: 01 00 40 00
+  1 05 01: 05 01 0a 57 48 2d 31 30 30 30 58 4d 32
+  1 05 02: 05 02 05 34 2e 35 2e 32
+  1 07 00: 07 00 0e 71 62 81 42 41 51 a1 e1 e2 d1 11 12 13 30
+  1 19 00: 19 00 20
+  1 11 00: 11 00 46 00
+  1 67 02: 67 02 01 02 02 01 00 00
+  1 51 01: 51 01 06 15 0c 00 00 10 00 11 00 12 00 13 00 14 00 15 00 16 00 17 00 a0 00 a1 00 a2 00
+  1 5b 01: 5b 01 06 10 00 01 01 01 90 01 03 e8 01 09 c4 01 18 9c 01 3e 80
+  1 57 01: 57 01 00 06 0a 0a 0a 0a 0a 0a
+  1 e7 02: e7 02 00 01
+  1 e7 01: e7 01 00 00
+  1 d1 d1: d1 d1 02 16 41 53 53 49 47 4e 41 42 4c 45 5f 4b 45 59 5f 53 45 54 54 49 4e 47 00 02 03 02 19 41 53 53 49 47 4e 41 42 4c 45 5f 4b 45 59 5f 45 4c 45 4d 5f 4e 43 41 53 4d 00 02 24 41 53 53 49 47 4e 41 42 4c 45 5f 4b 45 59 5f 45 4c 45 4d 5f 47 4f 4f 47 4c 45 5f 41 53 53 49 53 54 41 4e 54 2c 41 53 53 49 47 4e 41 42 4c 45 5f 4b 45 59 5f 45 4c 45 4d 5f 47 4f 4f 47 4c 45 5f 41 53 53 49 53 54 41 4e 54 5f 53 55 4d 4d 41 52 59 02 20 41 53 53 49 47 4e 41 42 4c 45 5f 4b 45 59 5f 45 4c 45 4d 5f 41 4d 41 5a 4f 4e 5f 41 4c 45 58 41 28 41 53 53 49 47 4e 41 42 4c 45 5f 4b 45 59 5f 45 4c 45 4d 5f 41 4d 41 5a 4f 4e 5f 41 4c 45 58 41 5f 53 55 4d 4d 41 52 59
+  1 a9 01: a9 01 20 09
+  1 a5 01: a5 01 00 01
+  1 85 01: 85 01 00 00
+  1 65 02: 65 02 00
+  1 89 01: 89 01 01 01 01 0a
+  1 69 02: 69 02 01 02 02 01 00 00
+  1 99 01: 99 01 01 01
+  1 e9 02: e9 02 00 01
+  1 17 00: 17 00 00 02

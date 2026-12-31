@@ -1,0 +1,41 @@
+From GitHub issue #536 (@Speedy-Cuber).
+
+PairFree device report
+Paste this whole report into a new issue at
+https://github.com/Omega-Destroyer/PairFree/issues to help check
+this model. It holds no serial number, address or other personal data.
+
+Bluetooth name:  Suppressor
+Brand:           Walker's
+Model:           Suppressor
+Protocol family: bluetrum
+Firmware:        0.2.5
+Battery:         100/100/100
+Settings read:   walkers_volume, walkers_listening, walkers_volume_left, walkers_volume_right, walkers_auto_off
+Bytes received:  587
+Channel:         473 bytes sent, 587 received
+
+The last answer to each read PairFree made (family and command: bytes as hex):
+  bt 3: 646464
+  bt 4: 000205
+  bt 6: 0e0e
+  bt 2: f000
+  bt 8: 00
+  bt 7: 01
+  bt 9: 00
+App:             PairFree 0.40.0
+OS:              Android 17 (API 37)
+Captured:        2026-12-26 21:03 UTC
+
+Connection log (last 5 lines, milliseconds since the attempt began; no message contents):
+  +10019 scan found the product
+  +10318 gatt: link up (bond state not bonded)
+  +10458 mtu 512 (status 0)
+  +11791 gatt: 2 services (status 0)
+  +11793 gatt: service 436f756e-7472-796d-6174-(hex withheld), notify 436f756e-7472-796d-6174-(hex withheld), write 436f756e-7472-796d-6174-(hex withheld) (properties 12), mtu 512
+
+```
+
+```
+
+I changed the listening mode, the ambient volume, the ear balance, and changing the auto off feature.

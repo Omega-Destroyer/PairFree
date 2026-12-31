@@ -1,0 +1,22 @@
+From GitHub issue #559 (@mongojarle).
+
+PairFree device report
+Paste this whole report into a new issue at
+https://github.com/Omega-Destroyer/PairFree/issues to help check
+this model. It holds no serial number, address or other personal data.
+
+Bluetooth name:  moto buds bass
+Brand:           Motorola
+Model:           moto buds bass
+Protocol:        Motorola MIPP PDU (HEAD/TAIL frames)
+Firmware:        unknown
+Battery:         -/-
+Settings read:   motorola_eq_reset, motorola_gesture_left_double_tap, motorola_gesture_right_double_tap, motorola_gesture_left_triple_tap, motorola_gesture_right_triple_tap, motorola_gesture_left_long_press, motorola_gesture_right_long_press, motorola_gesture_tutorial, motorola_find_left, motorola_find_right
+Channel:         418 bytes sent, 698 received
+App:             PairFree 0.45.0
+OS:              Android 17 (API 37)
+Captured:        2026-12-28 12:42 UTC
+
+
+Home screen in app stuck at "Reading the earbuds".
+Eq controls works, touch/gesture configuration works.

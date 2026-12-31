@@ -1361,7 +1361,8 @@
         "halve_custom_until": "4.2.0",
         "lib": "airoha",
         "rates": [44100, 48000, 88200, 96000]
-      }
+      },
+      "reports": ["data/jbl/reports/2101_4.8.0_issue550.txt"]
     },
     {
       "name": "JBL Live 775NC",

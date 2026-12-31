@@ -1216,7 +1216,9 @@
     "limiter",
     "prompts_voice_tone",
     "auto_off"
-   ]
+   ],
+   "tested": true,
+   "reports": ["data/epos/reports/EPOS_C20_1.5.2_issue571.txt"]
   },
   {
    "name": "C50",

@@ -1,0 +1,104 @@
+From GitHub issue #591 (@ammardev11).
+
+PairFree device report
+Paste this whole report into a new issue at
+https://github.com/Omega-Destroyer/PairFree/issues to help check
+this model. It holds no serial number, address or other personal data.
+
+Brand:           Huawei AI Life
+Model:           FreeBuds 5i
+Firmware:        2.1.0.218
+App:             PairFree 0.45.0
+OS:              Android 17 (API 37)
+Captured:        2026-12-30 18:11 UTC
+
+The last answer to each of PairFree's reads (service and command, then tag=bytes in hex):
+  0108: 01=23 02=23002d 03=000000 04=140a
+  0107: 02= 03= 07=4861726d6f6e794f5320322e312e302e3231382846303031 09= 0a= 0f= 18= 19=
+  2b2a: 01=0000
+  0120: 01=01 02=01 03=01070200ff 04=00 06=00ff
+  0126: 01=07 02=02 03=0702ff
+  2b17: 01=0a 02=0a 03=000102030405060708090a0e0f 04=00 06=00ff
+  2b1f: 01=00 03=00ff
+  2b38: 7f=000186a3
+  2b11: 01=01
+  2b6c: 02=00
+  2ba3: 01=01 02=01
+  2b2f: 01=01
+  2b5e: 02=0001
+  0c02: 03=7a682d434e2c656e2d4742 04=01
+  2b4a: 01=01 02=01 03=01020309 04=01
+  0127: 01=23 02=23002d 03=000000 04=140a
+
+Connection log (last 19 lines, milliseconds since the attempt began; no message contents):
+  +847 send (contents not recorded)
+  +957 send (contents not recorded)
+  +1069 send (contents not recorded)
+  +1337 send (contents not recorded)
+  +1632 send (contents not recorded)
+  +1745 send (contents not recorded)
+  +1856 send (contents not recorded)
+  +1968 send (contents not recorded)
+  +2069 send (contents not recorded)
+  +2237 send (contents not recorded)
+  +2371 send (contents not recorded)
+  +2477 send (contents not recorded)
+  +3167 send (contents not recorded)
+  +3290 send (contents not recorded)
+  +3640 send (contents not recorded)
+  +4328 send (contents not recorded)
+  +4432 send (contents not recorded)
+  +4538 send (contents not recorded)
+  +30816 send (contents not recorded)
+```
+
+<details>
+<summary>PairFree 0.40.0 device report (Linux)</summary>
+
+```text
+PairFree device report
+Paste this whole report into a new issue at
+https://github.com/Omega-Destroyer/PairFree/issues to help check
+this model. It holds no serial number, address or other personal data.
+
+Brand:           Huawei AI Life
+Model:           FreeBuds 5i
+Firmware:        2.1.0.218
+App:             PairFree 0.40.0
+OS:              Linux
+Captured:        2026-12-30 18:40 UTC
+
+The last answer to each of PairFree's reads (service and command, then tag=bytes in hex):
+  0108: 01=1e 02=1e4b28 03=000000 04=140a
+  0107: 02= 03= 07=4861726d6f6e794f5320322e312e302e3231382846303031 09= 0a= 0f= 18= 19=
+  2b2a: 01=0202
+  0120: 01=01 02=01 03=01070200ff 04=00 06=00ff
+  0126: 01=07 02=02 03=0702ff
+  2b17: 01=0a 02=0a 03=000102030405060708090a0e0f 04=00 06=00ff
+  2b1f: 01=00 03=00ff
+  2b38: 7f=000186a3
+  2b11: 01=01
+  2b6c: 02=00
+  2ba3: 01=01 02=01
+  2b2f: 01=01
+  2b5e: 02=0101
+  0127: 01=1e 02=1e4b28 03=000000 04=140a
+  0c02: 03=7a682d434e2c656e2d4742 04=01
+  2b4a: 01=01 02=01 03=01020309 04=01
+```
+
+</details>
+
+**Anything you tried with `--set`, and what happened:**
+
+Tested through the app (since `--set` is SOUNDPEATS-only):
+- **Battery levels (L, R, case)** and **firmware version (`2.1.0.218`)**: match AI Life.
+- **Noise control**: Off, Awareness, Noise cancelling (Cozy, General, Ultra, Dynamic) all work.
+- **EQ presets**: Default, Bass boost, Treble boost, Voices work.
+- **Controls/gestures** (swipe, triple tap, etc.) and **wear detection** (pause when removed): work.
+- **Find earbuds**: each earbud beeps independently and works. Small UI issue: both buttons say "Make the earbuds beep" ("Stop beeping") without showing Left vs Right (`HuaweiRows.kt` maps both `hw_ring_left` and `hw_ring_right` to the same strings, and `SettingRows.kt` only shows the button text).
+- **Voice prompt language**: shows CN and EN and works (AI Life didn't even show this option).
+- **Dual connection / paired devices**: toggle works, connects/disconnects, preferred device, stop auto-connecting, and all device names display properly.
+- **Prioritize sound quality**: off defaults to AAC, on switches to LDAC (confirmed in Android Developer Options).
+- **Low latency**: works; resets to off after putting the buds back in the case and reopening (matches AI Life). Not sure if low latency and prioritize sound quality are supposed to stay enabled together.
+- **Fit test**: neither Android nor Linux played the same sound as AI Life. On Android it played briefly, then returned both earbuds as "Not tested" with: *"No result came back. Check that both earbuds are connected and in your ears, then try again."* (screenshot attached). On Linux 0.40.0 it only asked two questions and reported good seal.

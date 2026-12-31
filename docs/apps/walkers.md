@@ -28,7 +28,7 @@ PairFree for Linux is the same program, drawn with GTK 4 and a system-tray icon.
 
 ## Walker's models
 
-PairFree knows 15 Walker's models. No model of this brand has been tried on real earbuds with PairFree yet; support comes from the brand's own app and reports.
+PairFree knows 15 Walker's models. Models that have been tried on real earbuds: Suppressor.
 
 Walker's support is read from the Walker's Link app (6.0.4): the Razor, Firemax BT, Recon BT and XCel muffs, the walkie-talkie muffs, the Silencer BT, Silencer BT 2.0, Razor XV 3.0, ATACS, Raptor, Restrictor BT, Disrupter and Suppressor earbuds. The Shotsync wristband, the Bullseye cameras and the walkie-talkie radio are not covered, and firmware update and restore defaults are never sent. It has not been tried with PairFree on any product yet.
 
@@ -53,7 +53,7 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <tr><td>Raptor</td><td>Raptor</td><td>GAIA over Bluetooth LE</td><td>Battery, ambient volume, Listening Mode, Auto Off</td><td>Awaiting hardware test</td></tr>
 <tr><td>Restrictor BT</td><td>Restrictor BT</td><td>GAIA over Bluetooth LE</td><td>Battery, ambient volume, Listening Mode, Auto Off</td><td>Awaiting hardware test</td></tr>
 <tr><td>Disrupter</td><td>Disrupter</td><td>Serial channel (AudioWise)</td><td>Battery, ambient volume, ear balance, Listening Mode, Listening Focus, Max Protection or Life Style, noise cancelling, equalizer</td><td>Awaiting hardware test</td></tr>
-<tr><td>Suppressor</td><td>Suppressor / Supressor</td><td>Bluetooth LE (Bluetrum)</td><td>Battery, ambient volume, ear balance, Listening Mode, Auto Off</td><td>Awaiting hardware test</td></tr>
+<tr><td>Suppressor</td><td>Suppressor / Supressor</td><td>Bluetooth LE (Bluetrum)</td><td>Battery, ambient volume, ear balance, Listening Mode, Auto Off</td><td>Hardware tested</td></tr>
 </table>
 </div>
 

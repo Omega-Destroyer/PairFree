@@ -104,6 +104,6 @@
     {"id": "Raptor", "name": "Raptor", "family": "gaia", "classic_names": ["Raptor"], "le_names": ["Raptor"], "guesses": [], "volume_max": 14, "balance": false, "listening_hidden_in_app": true, "battery": "millivolt"},
     {"id": "Restrictor", "name": "Restrictor BT", "family": "gaia", "classic_names": ["Restrictor BT"], "le_names": ["Restrictor BT_BLE"], "guesses": [], "volume_max": 14, "balance": false, "battery": "millivolt"},
     {"id": "Disrupter", "name": "Disrupter", "family": "audiowise", "classic_names": ["Disrupter"], "le_names": [], "guesses": [], "volume_max": 15, "balance": true},
-    {"id": "Suppressor", "name": "Suppressor", "family": "bluetrum", "classic_names": ["Suppressor", "Supressor"], "le_names": ["LE-Suppressor", "LE-Supressor"], "guesses": [], "volume_max": 14, "balance": true}
+    {"id": "Suppressor", "name": "Suppressor", "family": "bluetrum", "classic_names": ["Suppressor", "Supressor"], "le_names": ["LE-Suppressor", "LE-Supressor"], "guesses": [], "volume_max": 14, "balance": true, "tested": true, "reports": ["data/walkers/reports/Suppressor_0.2.5_issue536.txt"]}
   ]
 }

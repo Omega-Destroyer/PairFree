@@ -28,7 +28,7 @@ PairFree for Linux is the same program, drawn with GTK 4 and a system-tray icon.
 
 ## UGREEN models
 
-PairFree knows 14 UGREEN models. No model of this brand has been tried on real earbuds with PairFree yet; support comes from the brand's own app and reports.
+PairFree knows 14 UGREEN models. Models that have been tried on real earbuds: UGREEN ClipBuds Pro2.
 
 UGREEN support is read from the UGREEN app's own bundled protocol schema. It has not been tried with PairFree on any product yet.
 
@@ -41,7 +41,7 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <tr><th>Model</th><th>Control link</th><th>Status</th></tr>
 <tr><td>UGREEN HiTune T8</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
 <tr><td>UGREEN HiTune X8</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
-<tr><td>UGREEN ClipBuds Pro2</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
+<tr><td>UGREEN ClipBuds Pro2</td><td>Classic RFCOMM</td><td>Hardware tested</td></tr>
 <tr><td>UGREEN HiTune S3 Air</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
 <tr><td>UGREEN EchoBuds Plus</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>
 <tr><td>UGREEN HiTune Max5s</td><td>Classic RFCOMM</td><td>Awaiting hardware test</td></tr>

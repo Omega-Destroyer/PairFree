@@ -137,9 +137,9 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [SOUNDPEATS](docs/devices/soundpeats.md) | 88 | Air4 Pro, Air5 Pro+, Aura Nebula, C30, Clip1, H3, POP Clip2, T3 Pro, TRUEFREE Clip C10 |
 | [Soundcore (Anker)](docs/devices/soundcore.md) | 83 | AeroClip, Liberty 4 NC, Life Note 3i, Note 3i, Life Tune, Tune, Life Tune XR, Motion+, P30i, R50i NC, Q20I, Sleep A20, Space A40, soundcore H30i, soundcore P42i |
 | [Samsung Galaxy Buds](docs/devices/samsung.md) | 16 | Buds FE, Buds3 Pro |
-| [Sony](docs/devices/sony.md) | 24 | WF-1000XM5, WF-1000XM6, WF-C500, WH-1000XM4 |
+| [Sony](docs/devices/sony.md) | 25 | ULT WEAR, WF-1000XM5, WF-1000XM6, WF-C500, WH-1000XM2, WH-1000XM4, WH-XB910N, WI-C100 |
 | [Bose](docs/devices/bose.md) | 22 | QC Ultra 2 HP, QuietComfort Headphones |
-| [JBL](docs/devices/jbl.md) | 112 | Endurance Peak 4, Live Buds 3, TUNE BUDS, Tour Pro 3, Wave Beam 2, Wave Buds 2 |
+| [JBL](docs/devices/jbl.md) | 112 | Endurance Peak 4, Live Buds 3, TUNE BUDS, Tour One M3, Tour Pro 3, Wave Beam 2, Wave Buds 2 |
 | [AirPods and Beats](docs/devices/apple.md) | 30 | AirPods Max 2, AirPods Pro 2 (USB-C), AirPods Pro 3 |
 | [Nothing and CMF](docs/devices/nothing.md) | 26 | CMF Buds 2a, CMF Buds Neo, CMF Buds Pro 2, Nothing Ear, Nothing Ear (3) (B201), Nothing Ear (open), Nothing Headphone (1), Nothing Headphone (a) |
 | [Google Pixel Buds](docs/devices/pixel.md) | 5 | Pixel Buds Pro |
@@ -149,9 +149,9 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [Cambridge Audio](docs/devices/cambridge.md) | 8 | — |
 | [OnePlus, OPPO and realme](docs/devices/oneplus.md) | 119 | OPPO Enco Buds2 Pro, OnePlus Buds 4, OnePlus Nord Buds 3 Pro, realme Buds Air7, realme Buds T200 Lite, realme Buds T300, realme Buds T310 |
 | [Sennheiser](docs/devices/sennheiser.md) | 29 | Momentum 4 Wireless, Momentum 5 Wireless |
-| [Jabra](docs/devices/jabra.md) | 34 | Jabra Elite 7 Active, Jabra Elite Active 75t |
+| [Jabra](docs/devices/jabra.md) | 34 | Jabra Elite 7 Active, Jabra Elite 85t, Jabra Elite Active 75t |
 | [Skullcandy](docs/devices/skullcandy.md) | 56 | — |
-| [Huawei](docs/devices/huawei.md) | 49 | HUAWEI Eyewear 2 |
+| [Huawei](docs/devices/huawei.md) | 49 | FreeBuds 5i, HUAWEI Eyewear 2 |
 | [Baseus](docs/devices/baseus.md) | 140 | — |
 | [Dell Audio](docs/devices/dell.md) | 9 | EB525 |
 | [Fairphone](docs/devices/fairbuds.md) | 5 | — |
@@ -163,8 +163,8 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [KZ](docs/devices/kz.md) | 2 | — |
 | [Xiaomi](docs/devices/xiaomi.md) | 36 | — |
 | [TOZO](docs/devices/tozo.md) | 189 | — |
-| [Walker's](docs/devices/walkers.md) | 15 | — |
-| [EPOS](docs/devices/epos.md) | 22 | — |
+| [Walker's](docs/devices/walkers.md) | 15 | Suppressor |
+| [EPOS](docs/devices/epos.md) | 22 | C20 |
 | [HONOR](docs/devices/honor.md) | 91 | HONOR Earbuds 3 Pro |
 | [boAt](docs/devices/boat.md) | 79 | Airdopes 800 |
 | [GOBOULT](docs/devices/goboult.md) | 30 | — |
@@ -172,12 +172,12 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [HOCO](docs/devices/hoco.md) | 39 | — |
 | [Lenovo](docs/devices/lenovo.md) | 16 | — |
 | [Shokz](docs/devices/shokz.md) | 25 | — |
-| [Philips](docs/devices/philips.md) | 93 | — |
-| [UGREEN](docs/devices/ugreen.md) | 14 | — |
+| [Philips](docs/devices/philips.md) | 93 | Philips TAT3509 |
+| [UGREEN](docs/devices/ugreen.md) | 14 | UGREEN ClipBuds Pro2 |
 | [Edifier](docs/devices/edifier.md) | 231 | — |
 | [Vivo](docs/devices/vivo.md) | 21 | — |
 | [Denon](docs/devices/denon.md) | 4 | Denon PerL Pro |
-| **Total: 43 brands** | **2175** | **71 tried** |
+| **Total: 43 brands** | **2176** | **82 tried** |
 <!-- devices-summary:end -->
 
 ## Help add your model

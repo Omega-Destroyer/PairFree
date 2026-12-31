@@ -27,7 +27,7 @@ PairFree for Linux is the same program, drawn with GTK 4 and a system-tray icon.
 
 ## Jabra models
 
-PairFree knows 34 Jabra models. Models that have been tried on real earbuds: Jabra Elite 7 Active, Jabra Elite Active 75t.
+PairFree knows 34 Jabra models. Models that have been tried on real earbuds: Jabra Elite 7 Active, Jabra Elite 85t, Jabra Elite Active 75t.
 
 Jabra support is read from Jabra Sound+ 5.22.0. It has not been tried with PairFree on any product yet.
 
@@ -58,7 +58,7 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <tr><td>Jabra Elite 8 Active</td><td>earbuds</td><td>11847</td><td>battery, noise control, noise levels, modes on the button, equalizer, sidetone, button functions, automatic switch-off, pause music when taken off, on-head detection, voice prompts, voice language, call sound, mute reminder, mute when taken off, answer when put on, Spotify one tap, spatial sound</td><td>Not tested</td></tr>
 <tr><td>Jabra Elite 8 Active Gen 2</td><td>earbuds</td><td>11866</td><td>battery, noise control, noise levels, modes on the button, equalizer, sidetone, button functions, automatic switch-off, pause music when taken off, on-head detection, voice prompts, voice language, call sound, mute reminder, mute when taken off, answer when put on, wind noise reduction, automatic volume adjustment, HearThrough with one earbud, Spotify one tap, spatial sound</td><td>Not tested</td></tr>
 <tr><td>Jabra Elite 85h</td><td>headset</td><td>9355</td><td>battery, noise control, equalizer, sidetone, automatic switch-off, pause music when taken off, on-head detection, voice prompts, voice language, call sound, mute reminder, mute when taken off, answer when put on</td><td>Not tested</td></tr>
-<tr><td>Jabra Elite 85t</td><td>earbuds</td><td>9421</td><td>battery, noise control, noise levels, modes on the button, equalizer, sidetone, button functions, automatic switch-off, voice prompts, voice language, call sound, mute reminder</td><td>Not tested</td></tr>
+<tr><td>Jabra Elite 85t</td><td>earbuds</td><td>9421</td><td>battery, noise control, noise levels, modes on the button, equalizer, sidetone, button functions, automatic switch-off, voice prompts, voice language, call sound, mute reminder</td><td>Tested</td></tr>
 <tr><td>Jabra Elite Active 45e</td><td>neckband</td><td>9362</td><td>battery, equalizer, sidetone, voice prompts, voice language, call sound</td><td>Not tested</td></tr>
 <tr><td>Jabra Elite Active 65t</td><td>earbuds</td><td>9353</td><td>battery, HearThrough, equalizer, sidetone, voice prompts, voice language, call sound, announce the caller</td><td>Not tested</td></tr>
 <tr><td>Jabra Elite Active 75t</td><td>earbuds</td><td>9420</td><td>battery, noise control, noise levels, modes on the button, equalizer, sidetone, button functions, automatic switch-off, voice prompts, voice language, call sound, mute reminder</td><td>Tested</td></tr>

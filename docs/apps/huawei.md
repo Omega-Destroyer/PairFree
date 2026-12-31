@@ -28,7 +28,7 @@ PairFree for Linux is the same program, drawn with GTK 4 and a system-tray icon.
 
 ## Huawei models
 
-PairFree knows 49 Huawei models. Models that have been tried on real earbuds: HUAWEI Eyewear 2.
+PairFree knows 49 Huawei models. Models that have been tried on real earbuds: FreeBuds 5i, HUAWEI Eyewear 2.
 
 Huawei support is read from Huawei's own apps (HUAWEI Audio Connect 2.0.7.390, and AI Life 11.0.2.305 for the oldest models), checked against LibreBuds, HuaweiPods and OpenFreebuds. A HUAWEI Eyewear 2 has been tried with PairFree on Linux (reads and device report); the other models have not been tried yet.
 
@@ -46,7 +46,7 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <tr><td>HUAWEI Eyewear</td><td>Battery, Gestures, Device settings</td><td>Bundled APK</td><td>Awaiting PairFree hardware test</td></tr>
 <tr><td>HUAWEI Eyewear II</td><td>Battery, Gestures, Device settings</td><td>Bundled APK</td><td>Awaiting PairFree hardware test</td></tr>
 <tr><td>FreeBuds 4i</td><td>Battery, Noise control, Gestures, Device settings</td><td>Public research</td><td>Awaiting PairFree hardware test</td></tr>
-<tr><td>FreeBuds 5i</td><td>Battery, Noise control, Gestures, EQ presets, Device settings</td><td>Public research</td><td>Awaiting PairFree hardware test</td></tr>
+<tr><td><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/data/huawei/reports/HUAWEI_FreeBuds_5i_2.1.0.218_issue591.txt">FreeBuds 5i</a></td><td>Battery, Noise control, Gestures, EQ presets, Device settings</td><td>Public research</td><td>Tested</td></tr>
 <tr><td>FreeBuds 6i</td><td>Battery, Noise control, Gestures, EQ presets, Custom EQ, Device settings</td><td>Public research</td><td>Awaiting PairFree hardware test</td></tr>
 <tr><td>FreeBuds Pro</td><td>Battery, Noise control, Gestures, Device settings</td><td>Bundled APK and public research</td><td>Awaiting PairFree hardware test</td></tr>
 <tr><td>FreeBuds Pro 2</td><td>Battery, Noise control, Gestures, EQ presets, Custom EQ, Device settings</td><td>Public research</td><td>Awaiting PairFree hardware test</td></tr>

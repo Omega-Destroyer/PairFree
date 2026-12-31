@@ -467,7 +467,9 @@
     {
       "name": "Philips TAT3509",
       "kind": "earbuds",
-      "transport": "classic"
+      "transport": "classic",
+      "tested": true,
+      "reports": ["data/philips/reports/TAT3509_V2.0.5.8_issue581.txt"]
     },
     {
       "name": "Philips TAT3519",

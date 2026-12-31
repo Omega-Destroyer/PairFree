@@ -1,0 +1,171 @@
+From GitHub issue #565 (@WveedeeTee).
+
+PairFree device report
+Paste this whole report into a new issue at
+https://github.com/Omega-Destroyer/PairFree/issues to help check
+this model. It holds no serial number, address or other personal data.
+
+Bluetooth name:  WH-XB910N
+Brand:           Sony
+Model:           WH-XB910N
+Firmware:        1.3.1
+Table set:       2 (service 956C7B26-D49A-4BA8-B03F-B17D393CB6E2)
+App:             PairFree 0.31.0
+OS:              Android 15 (API 35)
+Captured:        2026-12-28 21:10 UTC
+
+Functions the earbuds list (data/sony/functions.json):
+  10 CONCIERGE_DATA
+  12 CODEC_INDICATOR
+  13 UPSCALING_INDICATOR
+  14 BLE_SETUP
+  20 BATTERY_LEVEL_INDICATOR
+  23 POWER_OFF
+  24 AUTO_POWER_OFF
+  27 TANDEM_KEEP_ALIVE
+  32 FW_UPDATE_MTK_TRANSFER_WITHOUT_DISCONNECTION
+  50 PRESET_EQ
+  69 AMBIENT_SOUND_CONTROL_MODE_SELECT
+  6a MODE_NC_ASM_NOISE_CANCELLING_DUAL_SINGLE_AMBIENT_SOUND_MODE_LEVEL_ADJUSTMENT
+  70 AUTO_NCASM
+  90 FIXED_MESSAGE
+  93 VOICE_ASSISTANT_ALERT_NOTIFICATION
+  a1 PLAYBACK_CONTROLLER_WITH_CALL_VOLUME_ADJUSTMENT
+  c1 ACTION_LOG_NOTIFIER
+  d1 GENERAL_SETTING_1
+  d2 GENERAL_SETTING_2
+  e1 CONNECTION_MODE_SOUND_QUALITY_CONNECTION_QUALITY
+  e2 UPSCALING_AUTO_OFF
+  f4 VOICE_ASSISTANT_SETTINGS
+  f9 RESET_SETTINGS
+
+The last message of each kind they sent (table, command, type: payload as hex):
+  1 01 00: 01 00 02 00 00 01 00 00
+  1 05 01: 05 01 09 57 48 2d 58 42 39 31 30 4e
+  1 05 02: 05 02 05 31 2e 33 2e 31
+  1 07 00: 07 00 17 10 ff 12 ff 13 ff 14 ff 23 ff 24 16 20 ff 27 ff d1 12 32 19 50 08 6a 04 70 01 90 ff a1 09 c1 ff e1 0a e2 0b f4 0e 93 ff 69 13 d2 0c f9 1a
+  2 07 00: 07 00 02 41 18 30 02
+  1 13 02: 13 02 02
+  1 23 00: 23 00 2e 00
+  1 67 16: 67 16 01 01 00 01 01 14
+  1 51 00: 51 00 06 15 0c 00 00 10 00 11 00 12 00 13 00 14 00 15 00 16 00 17 00 a0 00 a1 00 a2 00
+  1 5b 00: 5b 00 06 10 00 01 01 01 90 01 03 e8 01 09 c4 01 18 9c 01 3e 80
+  1 57 00: 57 00 a0 06 0a 0a 0a 0a 0a 0a
+  1 e7 01: e7 01 01
+  1 21 04: 21 04 05 04 01 02 03 11
+  1 27 04: 27 04 04 04
+  1 e7 00: e7 00 00
+  1 d1 d1: d1 d1 00 01 13 54 4f 55 43 48 5f 50 41 4e 45 4c 5f 53 45 54 54 49 4e 47 00
+  1 d1 d2: d1 d2 00 01 12 4d 55 4c 54 49 50 4f 49 4e 54 5f 53 45 54 54 49 4e 47 1a 4d 55 4c 54 49 50 4f 49 4e 54 5f 53 45 54 54 49 4e 47 5f 53 55 4d 4d 41 52 59
+  2 47 01: 47 01 00 01
+  1 d7 d1: d7 d1 00 00
+  1 d7 d2: d7 d2 00 00
+  1 a5 01: a5 01 00 02 00
+  1 25 00: 25 00 2e 00
+  1 a9 01: (media titles removed)
+
+Connection log (last 100 lines, milliseconds since the attempt began; no message contents):
+  +3122674 recv (contents not recorded)
+  +3122676 send (contents not recorded)
+  +3153049 send (contents not recorded)
+  +3153478 recv (contents not recorded)
+  +3153481 recv (contents not recorded)
+  +3153483 send (contents not recorded)
+  +3183053 send (contents not recorded)
+  +3183455 recv (contents not recorded)
+  +3183456 recv (contents not recorded)
+  +3183458 send (contents not recorded)
+  +3213056 send (contents not recorded)
+  +3213204 recv (contents not recorded)
+  +3213212 recv (contents not recorded)
+  +3213214 send (contents not recorded)
+  +3243059 send (contents not recorded)
+  +3243424 recv (contents not recorded)
+  +3243447 recv (contents not recorded)
+  +3243449 send (contents not recorded)
+  +3273061 send (contents not recorded)
+  +3273327 recv (contents not recorded)
+  +3273328 recv (contents not recorded)
+  +3273330 send (contents not recorded)
+  +3303063 send (contents not recorded)
+  +3303578 recv (contents not recorded)
+  +3303614 recv (contents not recorded)
+  +3303617 send (contents not recorded)
+  +3333070 send (contents not recorded)
+  +3333090 recv (contents not recorded)
+  +3333090 recv (contents not recorded)
+  +3333119 send (contents not recorded)
+  +3363070 send (contents not recorded)
+  +3363287 recv (contents not recorded)
+  +3363288 recv (contents not recorded)
+  +3363291 send (contents not recorded)
+  +3393071 send (contents not recorded)
+  +3393513 recv (contents not recorded)
+  +3393574 recv (contents not recorded)
+  +3393576 send (contents not recorded)
+  +3423071 send (contents not recorded)
+  +3423148 recv (contents not recorded)
+  +3423148 recv (contents not recorded)
+  +3423150 send (contents not recorded)
+  +3453072 send (contents not recorded)
+  +3453517 recv (contents not recorded)
+  +3453518 recv (contents not recorded)
+  +3453520 send (contents not recorded)
+  +3470361 recv (contents not recorded)
+  +3470379 send (contents not recorded)
+  +3483074 send (contents not recorded)
+  +3483331 recv (contents not recorded)
+  +3483331 recv (contents not recorded)
+  +3483333 send (contents not recorded)
+  +3513076 send (contents not recorded)
+  +3513501 recv (contents not recorded)
+  +3513502 recv (contents not recorded)
+  +3513504 send (contents not recorded)
+  +3543076 send (contents not recorded)
+  +3543162 recv (contents not recorded)
+  +3543163 recv (contents not recorded)
+  +3543164 send (contents not recorded)
+  +3573077 send (contents not recorded)
+  +3573096 recv (contents not recorded)
+  +3573099 recv (contents not recorded)
+  +3573126 send (contents not recorded)
+  +3603077 send (contents not recorded)
+  +3603344 recv (contents not recorded)
+  +3603350 recv (contents not recorded)
+  +3603352 send (contents not recorded)
+  +3633079 send (contents not recorded)
+  +3633598 recv (contents not recorded)
+  +3633634 recv (contents not recorded)
+  +3633636 send (contents not recorded)
+  +3663079 send (contents not recorded)
+  +3663103 recv (contents not recorded)
+  +3663104 recv (contents not recorded)
+  +3663131 send (contents not recorded)
+  +3693079 send (contents not recorded)
+  +3693102 recv (contents not recorded)
+  +3693102 recv (contents not recorded)
+  +3693129 send (contents not recorded)
+  +3723079 send (contents not recorded)
+  +3723119 recv (contents not recorded)
+  +3723119 recv (contents not recorded)
+  +3723130 send (contents not recorded)
+  +3753080 send (contents not recorded)
+  +3753113 recv (contents not recorded)
+  +3753114 recv (contents not recorded)
+  +3753131 send (contents not recorded)
+  +3783082 send (contents not recorded)
+  +3783565 recv (contents not recorded)
+  +3783565 recv (contents not recorded)
+  +3783567 send (contents not recorded)
+  +3813087 send (contents not recorded)
+  +3813291 recv (contents not recorded)
+  +3813321 recv (contents not recorded)
+  +3813324 send (contents not recorded)
+  +3843084 send (contents not recorded)
+  +3843589 recv (contents not recorded)
+  +3843590 recv (contents not recorded)
+  +3843592 send (contents not recorded)
+
+```
+
+**Anything you tried with `--set`, and what happened:**

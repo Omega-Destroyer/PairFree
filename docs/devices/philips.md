@@ -48,7 +48,7 @@ Not yet covered:
 <tr><td>Philips TAH4209</td><td>classic</td><td>Awaiting hardware test</td></tr>
 <tr><td>Philips TAT2139</td><td>classic</td><td>Awaiting hardware test</td></tr>
 <tr><td>Philips TAH5209</td><td>classic</td><td>Awaiting hardware test</td></tr>
-<tr><td>Philips TAT3509</td><td>classic</td><td>Awaiting hardware test</td></tr>
+<tr><td>Philips TAT3509</td><td>classic</td><td>Hardware tested</td></tr>
 <tr><td>Philips TAT3519</td><td>classic</td><td>Awaiting hardware test</td></tr>
 <tr><td>Philips TAT2149</td><td>classic</td><td>Awaiting hardware test</td></tr>
 <tr><td>Philips TAT2159</td><td>classic</td><td>Awaiting hardware test</td></tr>

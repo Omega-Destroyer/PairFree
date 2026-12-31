@@ -13,7 +13,7 @@ class HuaweiTable(unittest.TestCase):
     def test_summary(self):
         s = gen.summary()
         self.assertEqual(len(gen.products()), s["models"])
-        self.assertEqual(["HUAWEI Eyewear 2"], s["tested"])
+        self.assertEqual(["FreeBuds 5i", "HUAWEI Eyewear 2"], s["tested"])
 
     def test_reported_model_links_its_report(self):
         rows = gen.table().splitlines()

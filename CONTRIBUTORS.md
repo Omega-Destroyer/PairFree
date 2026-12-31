@@ -109,6 +109,7 @@ The project's own readings come from its owner's SOUNDPEATS H3 and Air5 Pro+ and
 | [@spandandas1993](https://github.com/spandandas1993) | moto buds 2 | A device report from 0.30.0 showing the connection, the battery and 18 settings read ([#315](https://github.com/Omega-Destroyer/PairFree/issues/315)) |
 | A contributor who wishes to remain anonymous | Baseus Bowie MH1 | Captures of the Baseus app with the headphones and a utility that controls them, which settled the Bowie MH1's serial route, replies and equalizer |
 | [@Strange-IPmart](https://github.com/Strange-IPmart) | The crash on the SOUNDPEATS H3's equalizer in 0.31.0, with the stack trace that showed a list changed while it was read ([#493](https://github.com/Omega-Destroyer/PairFree/issues/493)) |
+| [@linuxtopia](https://github.com/linuxtopia) | The cause of the Linux app losing classic Bluetooth connections, and its fix ([#577](https://github.com/Omega-Destroyer/PairFree/pull/577)) |
 
 ## Translations
 
@@ -184,6 +185,21 @@ A language is one file ([docs/TRANSLATING.md](docs/TRANSLATING.md)). Translators
 | [@MirceaMx](https://github.com/MirceaMx) | Technics EAH-AZ80 and EAH-AZ100 | The request for Technics ([#431](https://github.com/Omega-Destroyer/PairFree/issues/431)) |
 | [@ivenos](https://github.com/ivenos) | HONOR Earbuds 3 Pro, Tribit StormBox Micro 2 | The first HONOR device report on real hardware with a fit test fix and two other pull requests ([#513](https://github.com/Omega-Destroyer/PairFree/issues/513), [#514](https://github.com/Omega-Destroyer/PairFree/pull/514), [#515](https://github.com/Omega-Destroyer/PairFree/pull/515), [#516](https://github.com/Omega-Destroyer/PairFree/pull/516)), a Tribit speaker recording that showed it borrows Soundcore's service UUID ([#517](https://github.com/Omega-Destroyer/PairFree/issues/517)), a CI pull request ([#526](https://github.com/Omega-Destroyer/PairFree/pull/526)), and the Linux installer's openSUSE/zypper support ([#529](https://github.com/Omega-Destroyer/PairFree/pull/529)) |
 | [@tempneq2000](https://github.com/tempneq2000) | Galaxy Buds FE | A device report ([#528](https://github.com/Omega-Destroyer/PairFree/issues/528)) |
+| [@WveedeeTee](https://github.com/WveedeeTee) | Sony WH-XB910N | A device report and a recording of Sony's app, which added the model ([#565](https://github.com/Omega-Destroyer/PairFree/issues/565), [#566](https://github.com/Omega-Destroyer/PairFree/issues/566)) |
+| [@bin-da](https://github.com/bin-da) | Sony WI-C100 | A device report: battery, buttons and equalizer work ([#576](https://github.com/Omega-Destroyer/PairFree/issues/576)) |
+| [@mongojarle](https://github.com/mongojarle) | Sony WH-1000XM2, Jabra Elite 85t, moto buds bass | Device reports, with a Linux connection failure and a home screen that stays on reading ([#558](https://github.com/Omega-Destroyer/PairFree/issues/558), [#559](https://github.com/Omega-Destroyer/PairFree/issues/559), [#560](https://github.com/Omega-Destroyer/PairFree/issues/560)) |
+| [@Devil360559](https://github.com/Devil360559) | Sony ULT WEAR | A device report and screenshots of the settings in Sony's app ([#522](https://github.com/Omega-Destroyer/PairFree/issues/522)) |
+| [@Speedy-Cuber](https://github.com/Speedy-Cuber) | Walker's Suppressor | The first device report of PairFree's Walker's support on real hardware ([#536](https://github.com/Omega-Destroyer/PairFree/issues/536)) |
+| [@tempneq2000](https://github.com/tempneq2000) | JBL Tour One M3 | A device report ([#550](https://github.com/Omega-Destroyer/PairFree/issues/550)) |
+| [@Auserwithitches](https://github.com/Auserwithitches) | EPOS C20 | A device report ([#571](https://github.com/Omega-Destroyer/PairFree/issues/571)) |
+| [@ammardev11](https://github.com/ammardev11) | HUAWEI FreeBuds 5i | A thorough test on Android and Linux, with the fit test and find button problems ([#591](https://github.com/Omega-Destroyer/PairFree/issues/591)) |
+| [@Nima-TL](https://github.com/Nima-TL) | Philips TAT3509 | A device report that showed the battery and noise control problems ([#581](https://github.com/Omega-Destroyer/PairFree/issues/581)) |
+| [@maiihnf](https://github.com/maiihnf) | Edifier X2s | A device report ([#564](https://github.com/Omega-Destroyer/PairFree/issues/564)) |
+| [@sidife](https://github.com/sidife) | UGREEN ClipBuds Pro2 | A report that the earbuds are recognised, with what is still missing ([#561](https://github.com/Omega-Destroyer/PairFree/issues/561)) |
+| [@muhammadjunaidi7799-spec](https://github.com/muhammadjunaidi7799-spec) | UGREEN EchoBuds Plus | A device report showing the settings do not answer ([#197](https://github.com/Omega-Destroyer/PairFree/issues/197)) |
+| [@dandiazmojica22-sys](https://github.com/dandiazmojica22-sys) | Redmi Buds 6 Lite | Device and connection reports of the dropping connection ([#531](https://github.com/Omega-Destroyer/PairFree/issues/531), [#551](https://github.com/Omega-Destroyer/PairFree/issues/551)) |
+| [@bhgit177](https://github.com/bhgit177) | Skullcandy Dime 360 | A report of the right earbud not being detected ([#582](https://github.com/Omega-Destroyer/PairFree/issues/582)) |
+| [@GiosiGiova125](https://github.com/GiosiGiova125) | Sony SRS-XB100 | A report of the speaker, and the Flatpak that does not start ([#553](https://github.com/Omega-Destroyer/PairFree/issues/553), [#570](https://github.com/Omega-Destroyer/PairFree/issues/570)) |
 
 ## And the projects PairFree learns from
 

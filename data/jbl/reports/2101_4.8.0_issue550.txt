@@ -1,0 +1,176 @@
+From GitHub issue #550 (@tempneq2000).
+
+PairFree device report
+Paste this whole report into a new issue at
+https://github.com/Omega-Destroyer/PairFree/issues to help check
+this model. It holds no serial number, address or other personal data.
+
+Bluetooth name:  JBL Tour One M3
+Brand:           JBL
+Model:           JBL Tour One M3 (product 2101, Bluetooth LE)
+Firmware:        4.8.0
+Pairing status:  1 (JBL's feature 46; 1 when the earbuds take commands)
+Asked for:       p4.0004 p4.000c p4.000d p4.0018 p4.0019 p4.001a p4.0012 p4.002a p4.0c80 p4.0c81 p4.0c82 p4.0c83 p4.0c84 p4.1f04 p4.1f05 p4.1f08 p4.1f07 p4.1f06 p4.1f12 p4.1f0b p4.1f0f p4.1f0a p4.1f0c p4.1f01 p4.1f0e p4.1f11 p4.1f80 p4.1f81 p4.1f82 p4.1f83 p4.1f84 p4.1f85 p4.1f86 p4.1f87 p4.1f88 p4.1f89 p4.1f8a p4.1f8b p4.1f8c p4.1f8d p4.1f8e p4.1f8f p4.1f90 p4.1f91 p4.1f92 p4.1f93 p4.1f94 p4.100f p4.0c40 p4.0015 p4.0023 p4.0025 p4.0029 p4.0027 p4.002b p4.0028 p4.001b p4.0024 p4.0020 p4.1e00 p4.1e01 p4.1e02 p4.1e03 p4.1e04 p4.0f04 p4.0f05 p4.0f07 p4.0f08 p4.0f09 p4.0f0c p4.0ba0 p4.0049
+App:             PairFree 0.40.0
+OS:              Android 17 (API 37)
+Captured:        2026-12-28 06:22 UTC
+
+The last answer to each of PairFree's reads (command, with the status type or feature id:
+payload as hex; the device info's name and address are blanked):
+  p4.002e: 01
+  p4.0004: 01 21
+  p4.000c: 04 08 00
+  p4.000d: 50
+  p4.0018: 07
+  p4.0019: 07
+  p4.001a: 06
+  p4.0012: 08 87
+  p4.002a: 7f
+  p4.0c80: 7f
+  p4.0c81: 32
+  p4.0c82: 01
+  p4.100f: 00 01 35 00 82 00 e6 00
+  p4.0c40: 00
+  p4.0015: 32
+  p4.0023: 82
+  p4.0025: 7f
+  p4.0029: 81
+  p4.0027: 00
+  p4.002b: 8f
+  p4.0028: ff
+  p4.001b: ff
+  p4.0024: 00
+  p4.0020: ff
+  p4.1e00: 7f
+  p4.1e01: 7f
+  p4.1e04: ff ff ff ff
+  p4.0f04: 0b
+  p4.0f05: 04
+  p4.0f07: 08
+  p4.0f08: 05
+  p4.0f09: 06
+  p4.0f0c: a1
+  p4.0ba0: 00
+  p4.0e02: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+
+Connection log (last 116 lines, milliseconds since the attempt began; no message contents):
+  +1 LE memory: public, 1 min old; bonded
+  +3 scanning for JBL Tour One M3
+  +94 gatt: link up (bond state bonded)
+  +110 mtu 512 (status 0)
+  +283 gatt: 8 services (status 0)
+  +284 gatt: service 65786365-6c70-6f69-6e74-(hex withheld), notify 65786365-6c70-6f69-6e74-(hex withheld), write 65786365-6c70-6f69-6e74-(hex withheld) (properties 12), mtu 512
+  +288 mtu 512 (status 0)
+  +384 scan found the earbuds (1 Harman adverts seen, 1 with this model's product id)
+  +386 scan found the earbuds before the remembered address answered
+  +386 scanned LE address type: public
+  +393 gatt: closed
+  +398 gatt: link up (bond state bonded)
+  +400 mtu 512 (status 0)
+  +404 gatt: 8 services (status 0)
+  +404 gatt: service 65786365-6c70-6f69-6e74-(hex withheld), notify 65786365-6c70-6f69-6e74-(hex withheld), write 65786365-6c70-6f69-6e74-(hex withheld) (properties 12), mtu 512
+  +407 mtu 512 (status 0)
+  +65025 send (contents not recorded)
+  +65128 send (contents not recorded)
+  +65128 send (contents not recorded)
+  +65220 send (contents not recorded)
+  +65220 send (contents not recorded)
+  +65275 send (contents not recorded)
+  +68031 send (contents not recorded)
+  +68098 send (contents not recorded)
+  +69099 send (contents not recorded)
+  +69179 send (contents not recorded)
+  +69179 send (contents not recorded)
+  +69240 send (contents not recorded)
+  +69240 send (contents not recorded)
+  +69330 send (contents not recorded)
+  +70740 send (contents not recorded)
+  +70813 send (contents not recorded)
+  +70813 send (contents not recorded)
+  +70937 send (contents not recorded)
+  +70937 send (contents not recorded)
+  +70995 send (contents not recorded)
+  +71996 send (contents not recorded)
+  +72059 send (contents not recorded)
+  +72059 send (contents not recorded)
+  +72177 send (contents not recorded)
+  +72177 send (contents not recorded)
+  +72249 send (contents not recorded)
+  +73249 send (contents not recorded)
+  +73317 send (contents not recorded)
+  +74318 send (contents not recorded)
+  +74368 send (contents not recorded)
+  +75370 send (contents not recorded)
+  +75436 send (contents not recorded)
+  +75437 send (contents not recorded)
+  +75497 send (contents not recorded)
+  +75497 send (contents not recorded)
+  +75563 send (contents not recorded)
+  +76565 send (contents not recorded)
+  +76636 send (contents not recorded)
+  +77637 send (contents not recorded)
+  +77698 send (contents not recorded)
+  +78700 send (contents not recorded)
+  +78766 send (contents not recorded)
+  +78767 send (contents not recorded)
+  +78826 send (contents not recorded)
+  +78827 send (contents not recorded)
+  +78883 send (contents not recorded)
+  +80263 send (contents not recorded)
+  +80326 send (contents not recorded)
+  +87901 send (contents not recorded)
+  +87956 send (contents not recorded)
+  +88956 send (contents not recorded)
+  +89010 send (contents not recorded)
+  +90639 send (contents not recorded)
+  +90705 send (contents not recorded)
+  +91707 send (contents not recorded)
+  +91772 send (contents not recorded)
+  +92774 send (contents not recorded)
+  +92849 send (contents not recorded)
+  +93851 send (contents not recorded)
+  +93917 send (contents not recorded)
+  +94918 send (contents not recorded)
+  +94994 send (contents not recorded)
+  +95997 send (contents not recorded)
+  +96072 send (contents not recorded)
+  +97074 send (contents not recorded)
+  +97139 send (contents not recorded)
+  +98142 send (contents not recorded)
+  +98186 send (contents not recorded)
+  +99189 send (contents not recorded)
+  +99238 send (contents not recorded)
+  +120647 send (contents not recorded)
+  +120723 send (contents not recorded)
+  +150657 send (contents not recorded)
+  +150739 send (contents not recorded)
+  +180674 send (contents not recorded)
+  +180718 send (contents not recorded)
+  +210682 send (contents not recorded)
+  +210772 send (contents not recorded)
+  +240702 send (contents not recorded)
+  +240748 send (contents not recorded)
+  +270707 send (contents not recorded)
+  +270770 send (contents not recorded)
+  +300719 send (contents not recorded)
+  +300787 send (contents not recorded)
+  +330727 send (contents not recorded)
+  +330813 send (contents not recorded)
+  +360734 send (contents not recorded)
+  +360787 send (contents not recorded)
+  +390746 send (contents not recorded)
+  +390801 send (contents not recorded)
+  +420755 send (contents not recorded)
+  +420822 send (contents not recorded)
+  +450767 send (contents not recorded)
+  +450835 send (contents not recorded)
+  +480774 send (contents not recorded)
+  +480838 send (contents not recorded)
+  +510790 send (contents not recorded)
+  +510851 send (contents not recorded)
+  +540797 send (contents not recorded)
+  +540896 send (contents not recorded)
+
+```
+
+Everything works as far as I have tested.

@@ -352,7 +352,7 @@
     {
       "id": "linux-arm64-build",
       "brand": "all",
-      "what": "A Linux build for aarch64 (Fedora Asahi): Kotlin/Native has no aarch64 host, so it needs cross compiling from an x86_64 CI job with an aarch64 sysroot and GTK 4, BlueZ, GIO and cairo headers; the reporter offers to test a workflow_dispatch build (issue #388). A diag binary would smoke test SDP and RFCOMM.",
+      "what": "A Linux build for aarch64 (Fedora Asahi): Kotlin/Native has no aarch64 host, so it needs cross compiling from an x86_64 CI job with an aarch64 sysroot and GTK 4, BlueZ, GIO and cairo headers; the reporter offers to test a workflow_dispatch build (issue #388). A diag binary would smoke test SDP and RFCOMM. A second tester offered on 2026-12-26 (Arch Linux ARM on a phone).",
       "reported": "issue #388"
     },
     {
@@ -492,6 +492,18 @@
       "brand": "boat",
       "what": "boAt Stone and Aavante speakers and soundbars in boAt Hearables: held with every brand's speakers.",
       "reported": "boAt integration, 2026-12-24"
+    },
+    {
+      "id": "spigen-earbuds",
+      "brand": "spigen",
+      "what": "Spigen earbuds (SA-TW S10; app Spigen Audio, which the reporter says is QCY's app, vendor id 4779, QCY's items over JieLi RCSP). The reporter has a local build that reads it. App not read.",
+      "reported": "issue #549"
+    },
+    {
+      "id": "hci-log-only-own-device",
+      "brand": "all",
+      "what": "Leave other Bluetooth devices' traffic out of a recording made from the phone's HCI log, so a reporter need not share an unfiltered log.",
+      "reported": "issue #305, comment of 2026-12-26"
     }
   ]
 }

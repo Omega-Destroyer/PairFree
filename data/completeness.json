@@ -5210,7 +5210,7 @@
         "JBL Wave Buds 2 (2100)"
       ],
       "status": "needs-report",
-      "what": "Issue #325 (Tune 520BT, Xiaomi 2201116TG, Android 13, 0.24.1): the GATT attempt on the classic address got no answer for 10 s and the scan found nothing; the JBL app was closed. Issue #327 (Wave Buds 2, Xiaomi 2602EPTC0G, Android 16, 0.23.1): scan found the earbuds, link up, no MTU answer, closed after 10 s. Same shape as the Peak 4 on a Xiaomi (issue #96, registry jbl-peak4-no-answer-over-le) and the Skullcandy Crusher Evo on a Xiaomi (issue #140): three of the four reports are Xiaomi phones. Not read: how JBL's app opens the LE link for these models (a bond first, a connect call, the transport, a delay) compared with GattLink, and whether the Tune 520BT is reached over LE or classic RFCOMM in the app (its table says connect BLE, platform Rtk). To do: read JBL's connect code for the Rtk and Bes LE models. | BUILT 2026-12-11: read JBL 5.37.10's two LE openings (BleDevice for the BES models, Airoha's GattController) and its scanner (qi.n): both discover the services first and ask for the connection priority and the MTU after (PairFree asked for the MTU first), Airoha repeats a silent task after 5 s twice, and the scanner falls back to an unfiltered scan when the filtered one fails. GattLink now follows that order for the JBL models (GattSpec.discoverFirst), gives the link and the rest of the opening their own budgets (10 s and 15 s) instead of one of 10 s, asks for the discovery again after 5 s of silence (the second time after a cache refresh) and retries a status 133 for every brand, logs the bond state at link up; JblFinder scans again with no filters after a failure or 4 s with no Harman advert and logs how many adverts it saw. None of it is seen to cure a phone: the reports show links that never come up (#325, #96), come up and stay silent (#327, #140), or came right later with no change (#96 worked again on 0.22.0), and no recording of JBL's app on these phones exists. The next reports show the new log lines (bond state, discovery retries, adverts seen). | 2026-12-15 (issue #325 and its duplicate #395, PairFree 0.24.2, Xiaomi 2201116TG, Android 13): the Tune 520BT still fails after the 0.24.2 reordering: the GATT attempt on the classic address ends after 10 s ('closed', 'no answer over LE'), the scan finds 57 Harman adverts and none with this model's product id, 'not found over LE', while JBL Headphones connects to the same earbuds on the same phone. The pair's services hold 6a24eeab-4b65-4693-986b-3c26c352264f and df21fe2c-2515-4fdb-8886-f12c4d67927c, and no code or doc of PairFree names 6a24eeab. The Wave Buds 2 (#327, #368) connects on 0.24.2 and is faster, but still takes 20 to 30 s. Not read: whether the Tune 520BT is reached over LE at all in JBL's app (its table says connect BLE, platform Rtk), or over the classic address with the 6a24eeab service; what the Harman advert of a connected Tune 520BT looks like. | [fix/jbl-huawei] 2026-12-15 (issues #325 and #395, Tune 520BT): read JBL Headphones 5.37.10 for how it reaches the model (product list: connectType BLE, platform Rtk, control class Tune520BTControl on BesBasicControl; ids 20B3 and 20F7 under one name): LiveManager finds it by its LE advert (qi.n: manufacturer data of company 3787, product id from the first two bytes) and connects BleDevice over GATT, transport LE (BluetoothDevice.connectGatt transport 2; transport 1, BR/EDR, only for the protocol 4 models whose preferred protocol is GATT_BR_EDR, HmProtocol4BaseControl); the RFCOMM paths (SppDevice, BesSdkConstants.BES_SPP_CONNECT) are for connectType BT. The two services in the pair's list (6a24eeab-4b65-4693-986b-3c26c352264f, df21fe2c-2515-4fdb-8886-f12c4d67927c) appear nowhere in the app: searched every file of every split of the 5.37.10 bundle (dex, native libraries, assets, resources; ASCII and UTF-16): no hit, so the app does not use them. Cause found in PairFree: the paired device's name finds the first of the two entries (JblModels.fromName: 20B3), and the scan and its count took only that entry's product id, so a Tune 520BT with id 20F7 was reported as '0 with this model's product id' whatever it advertised; the same for the Tune 530BT (2162, 2189) and the Endurance Peak 3. Built: JblAdvert.score and JblFinder take the ids of every entry of the name (JblModels.sameName); test in JblTest. Not confirmed: that the reporter's unit is 20F7 (the report lists 57 adverts and no id). The Wave Buds 2 (#327): see jbl-wave-buds-2-slow-connect. Peak 4 (#96) and the Skullcandy Crusher Evo (#140) are other models and remain as they were. | 2026-12-17: root cause of the 10 s silence and the slow scan found by reading the reports against JBL's app: PairFree tried the classic address first (JblSpec.open) for 10 s on every open, while JBL's LiveManager finds the LE side by scanning and connects to the advertised address (qi.n.I, gn/f0.onFound setting BleAddress from the scanned ScanResult, BleDevice.connectGatt transport 2); and JblFinder waited the full 10 s scan for an advert matching only the phone's name CRC, while qi.n.I accepts any CRC match (the phone's name's included) at once and stops the scan. Built: JblSpec.open scans first when allowed, with the classic address as fallback; JblScan/JblFinder accept the first match at once; JblLeOpenTest and JblTest. Still not confirmed on the reporter's phone: a connection report from this build shows the scan time and whether the Tune 520BT advertises 20F7 with a phone-name CRC. The scan-first fix is in 0.31.0 (782cc498); #325 was asked on 2026-12-24 to retest.",
+      "what": "Issue #325 (Tune 520BT, Xiaomi 2201116TG, Android 13, 0.24.1): the GATT attempt on the classic address got no answer for 10 s and the scan found nothing; the JBL app was closed. Issue #327 (Wave Buds 2, Xiaomi 2602EPTC0G, Android 16, 0.23.1): scan found the earbuds, link up, no MTU answer, closed after 10 s. Same shape as the Peak 4 on a Xiaomi (issue #96, registry jbl-peak4-no-answer-over-le) and the Skullcandy Crusher Evo on a Xiaomi (issue #140): three of the four reports are Xiaomi phones. Not read: how JBL's app opens the LE link for these models (a bond first, a connect call, the transport, a delay) compared with GattLink, and whether the Tune 520BT is reached over LE or classic RFCOMM in the app (its table says connect BLE, platform Rtk). To do: read JBL's connect code for the Rtk and Bes LE models. | BUILT 2026-12-11: read JBL 5.37.10's two LE openings (BleDevice for the BES models, Airoha's GattController) and its scanner (qi.n): both discover the services first and ask for the connection priority and the MTU after (PairFree asked for the MTU first), Airoha repeats a silent task after 5 s twice, and the scanner falls back to an unfiltered scan when the filtered one fails. GattLink now follows that order for the JBL models (GattSpec.discoverFirst), gives the link and the rest of the opening their own budgets (10 s and 15 s) instead of one of 10 s, asks for the discovery again after 5 s of silence (the second time after a cache refresh) and retries a status 133 for every brand, logs the bond state at link up; JblFinder scans again with no filters after a failure or 4 s with no Harman advert and logs how many adverts it saw. None of it is seen to cure a phone: the reports show links that never come up (#325, #96), come up and stay silent (#327, #140), or came right later with no change (#96 worked again on 0.22.0), and no recording of JBL's app on these phones exists. The next reports show the new log lines (bond state, discovery retries, adverts seen). | 2026-12-15 (issue #325 and its duplicate #395, PairFree 0.24.2, Xiaomi 2201116TG, Android 13): the Tune 520BT still fails after the 0.24.2 reordering: the GATT attempt on the classic address ends after 10 s ('closed', 'no answer over LE'), the scan finds 57 Harman adverts and none with this model's product id, 'not found over LE', while JBL Headphones connects to the same earbuds on the same phone. The pair's services hold 6a24eeab-4b65-4693-986b-3c26c352264f and df21fe2c-2515-4fdb-8886-f12c4d67927c, and no code or doc of PairFree names 6a24eeab. The Wave Buds 2 (#327, #368) connects on 0.24.2 and is faster, but still takes 20 to 30 s. Not read: whether the Tune 520BT is reached over LE at all in JBL's app (its table says connect BLE, platform Rtk), or over the classic address with the 6a24eeab service; what the Harman advert of a connected Tune 520BT looks like. | [fix/jbl-huawei] 2026-12-15 (issues #325 and #395, Tune 520BT): read JBL Headphones 5.37.10 for how it reaches the model (product list: connectType BLE, platform Rtk, control class Tune520BTControl on BesBasicControl; ids 20B3 and 20F7 under one name): LiveManager finds it by its LE advert (qi.n: manufacturer data of company 3787, product id from the first two bytes) and connects BleDevice over GATT, transport LE (BluetoothDevice.connectGatt transport 2; transport 1, BR/EDR, only for the protocol 4 models whose preferred protocol is GATT_BR_EDR, HmProtocol4BaseControl); the RFCOMM paths (SppDevice, BesSdkConstants.BES_SPP_CONNECT) are for connectType BT. The two services in the pair's list (6a24eeab-4b65-4693-986b-3c26c352264f, df21fe2c-2515-4fdb-8886-f12c4d67927c) appear nowhere in the app: searched every file of every split of the 5.37.10 bundle (dex, native libraries, assets, resources; ASCII and UTF-16): no hit, so the app does not use them. Cause found in PairFree: the paired device's name finds the first of the two entries (JblModels.fromName: 20B3), and the scan and its count took only that entry's product id, so a Tune 520BT with id 20F7 was reported as '0 with this model's product id' whatever it advertised; the same for the Tune 530BT (2162, 2189) and the Endurance Peak 3. Built: JblAdvert.score and JblFinder take the ids of every entry of the name (JblModels.sameName); test in JblTest. Not confirmed: that the reporter's unit is 20F7 (the report lists 57 adverts and no id). The Wave Buds 2 (#327): see jbl-wave-buds-2-slow-connect. Peak 4 (#96) and the Skullcandy Crusher Evo (#140) are other models and remain as they were. | 2026-12-17: root cause of the 10 s silence and the slow scan found by reading the reports against JBL's app: PairFree tried the classic address first (JblSpec.open) for 10 s on every open, while JBL's LiveManager finds the LE side by scanning and connects to the advertised address (qi.n.I, gn/f0.onFound setting BleAddress from the scanned ScanResult, BleDevice.connectGatt transport 2); and JblFinder waited the full 10 s scan for an advert matching only the phone's name CRC, while qi.n.I accepts any CRC match (the phone's name's included) at once and stops the scan. Built: JblSpec.open scans first when allowed, with the classic address as fallback; JblScan/JblFinder accept the first match at once; JblLeOpenTest and JblTest. Still not confirmed on the reporter's phone: a connection report from this build shows the scan time and whether the Tune 520BT advertises 20F7 with a phone-name CRC. The scan-first fix is in 0.31.0 (782cc498); #325 was asked on 2026-12-24 to retest. | 2026-12-30 (#597): a JBL Tune Flex 2 (210E) on a moto g85, Android 16, 0.40.0, sometimes opens first time and sometimes not: link up on both addresses, then no answer to service discovery, so not only Xiaomi phones.",
       "reported": "issues #325, #327",
       "needs": "A connection report from the build with this fix: it prints how many Harman adverts the scan saw and how many carried the model's product id; if the earbuds are found the Tune 520BT works, if not, an HCI snoop log (Developer options, Bluetooth HCI snoop log) of JBL Headphones connecting to the earbuds on the same phone, which shows the address and the adverts it connects to.",
       "read": [
@@ -14207,6 +14207,237 @@
           "expect": "some"
         }
       ]
+    },
+    {
+      "id": "linux-rfcomm-nonblocking-descriptor",
+      "brand": "all",
+      "models": [
+        "Linux app 0.45.0, classic Bluetooth"
+      ],
+      "status": "built",
+      "what": "2026-12-30 The Linux app cannot keep a classic channel open. LinuxRfcommLink.kt (Profile1 route, new in 0.45.0, commit 0cef4469) treats any recv() of 0 or less as a closed channel and any short send as a failure; pull request #577 says BlueZ hands the descriptor over non-blocking, so an empty recv() returns EAGAIN. Read: LinuxRfcommLink.kt as released, and #577's diff. Not reproduced here (the commit says it was never tried against a real bluetoothd). To do: review and merge #577, or the same poll() fix. Fixed with pull request #577's poll() change (LinuxRfcommLink); compiled and the Linux tests pass, not tried against a real bluetoothd.",
+      "reported": "pull request #577; issues #558 (comment), #591"
+    },
+    {
+      "id": "linux-flatpak-app-id-mismatch",
+      "brand": "all",
+      "models": [
+        "Flatpak bundle 0.45.0"
+      ],
+      "status": "built",
+      "what": "2026-12-30 The Flatpak installs but opens no window: 'failed to register: ... ServiceUnknown'. Read: the manifest's app-id is io.github.omega_destroyer.PairFree, AppWindow.kt calls gtk_application_new(\"io.github.omegadestroyer.PairFree\"), and a sandboxed app may only own its own app-id on the session bus. To do: use the manifest's id there when running in Flatpak (and check the tray's bus name), then start the built bundle. Fixed: AppWindow.kt registers FLATPAK_ID when set; compiled, the bundle not yet started. The tray cannot own its name in the sandbox (manifest comment), unchanged.",
+      "reported": "issue #570"
+    },
+    {
+      "id": "vivo-serial-service-not-used",
+      "brand": "vivo",
+      "models": [
+        "every vivo and iQOO model"
+      ],
+      "status": "built",
+      "what": "2026-12-30 PairFree opens the plain serial service (00001101) on vivo and iQOO earbuds, not the GAIA service its own notes and tables give (00001107-d102-..., VivoTables.SPP_SERVICE): VivoSpec overrides neither open() nor the Paired service, so BrandSpec.open falls back to Wire.SPP_UUID. The iQOO Buds in #548 fail with 'could not open'. Their service list holds neither 1101 nor 1107 (it has 00000837-d102 and 8486eb04-d102), so also read how the app reaches these models. Fixed: VivoSpec opens VivoWire.SPP_SERVICE (EdifierVivoSpecTest). The iQOO Buds in #548 do not list it, so that report may still fail.",
+      "reported": "issue #548"
+    },
+    {
+      "id": "philips-battery-scale-of-ten",
+      "brand": "philips",
+      "models": [
+        "TAT3509 and every model but TAA6219"
+      ],
+      "status": "built",
+      "what": "2026-12-30 Battery shows a tenth of the real level (10/10/5 on a TAT3509). Read: PhilipsSession.read takes the GET_80E1/E2/E3 byte as a percent; Philips Headphones' MyHome.updateBatIcon caps it at 10 and shows i * 10 percent, and only TAA6219 has its own percent path (SdkApi.Get_LeftEar_Battery_Level_Value). docs/philips/PROTOCOL.md section 3 says 'one percent byte' and is wrong. Fixed in PhilipsSession.batteryPercent, after MyHome.updateBatIcon and Get_LeftEar_Battery_Level_Value.",
+      "reported": "issue #581"
+    },
+    {
+      "id": "philips-tat3509-noise-and-touch",
+      "brand": "philips",
+      "models": [
+        "TAT3509"
+      ],
+      "status": "open",
+      "what": "2026-12-30 Noise control shows noise cancelling, awareness and off, but choosing one changes nothing; no touch controls are offered. Partly read: PairFree always writes SET_8022; the app's HeadPhoneSdkController picks between SET_AMB_STATUS, the SET_HW_ANC/AMBIENT commands and SET_AWN_VALUE from the model's device-support bits, and NoiseControlDlgT3508 (which TAT3509 uses) sends its own values. Which applies to this model is not traced, nor its key settings.",
+      "reported": "issue #581"
+    },
+    {
+      "id": "xiaomi-redmi-buds-6-lite-drops-after-opening",
+      "brand": "xiaomi",
+      "models": [
+        "Redmi Buds 6 Lite"
+      ],
+      "status": "open",
+      "what": "2026-12-30 The channel (0000fd2d) opens, the handshake is answered and settings are read, then it closes after 5 or 6 s, every time (162 bytes sent, 355 received; 0.45.0, Samsung SM-A135M, Android 14). Cause not known. Read: XiaomiSession.start sends the auth result without waiting for the earbuds' answer. To do: compare the order and what the app sends in its first seconds; an HCI snoop log of Xiaomi Earbuds would settle it.",
+      "reported": "issues #531, #551"
+    },
+    {
+      "id": "motorola-moto-buds-bass-home-stuck-reading",
+      "brand": "motorola",
+      "models": [
+        "moto buds bass"
+      ],
+      "status": "open",
+      "what": "2026-12-30 The Home tab stays on 'Reading the earbuds' although equalizer and gestures work (0.45.0; battery -/-, firmware unknown in the report). To do: see which answers Home waits for and how the app reads battery on this model.",
+      "reported": "issue #559"
+    },
+    {
+      "id": "ugreen-echobuds-plus-no-answers",
+      "brand": "ugreen",
+      "models": [
+        "UGREEN EchoBuds Plus (WS222)"
+      ],
+      "status": "open",
+      "what": "2026-12-30 Connects, but no setting works: 18 bytes sent, 9 received, one empty answer to command 01; the touch rows listed are not backed by replies. To do: check the frame PairFree sends against UGREEN Audio's schema path for this model.",
+      "reported": "issue #197, comment of 2026-12-30"
+    },
+    {
+      "id": "ugreen-clipbuds-pro2-eq-missing",
+      "brand": "ugreen",
+      "models": [
+        "UGREEN ClipBuds Pro2"
+      ],
+      "status": "open",
+      "what": "2026-12-30 The equalizer and some settings UGREEN's app has are not offered (0.45.0). To do: compare the app's per-model feature list with what UgreenSpec offers.",
+      "reported": "issue #561"
+    },
+    {
+      "id": "sony-wh-1000xm4-speak-to-chat-toggle-missing",
+      "brand": "sony",
+      "models": [
+        "WH-1000XM4"
+      ],
+      "status": "open",
+      "what": "2026-12-30 No speak-to-chat switch, while the headset pauses on speech. Read: the XM4 answers GET 05 with 'f7 05 00 01' (data/sony/reports/WH-1000XM4_3.0.1.txt), and SonySession takes the value only when the third byte is 1, so the switch is never offered. To do: read Sony's set 1 SmartTalkingMode parameter layout for that byte.",
+      "reported": "issue #444, comment of 2026-12-26"
+    },
+    {
+      "id": "skullcandy-dime-360-right-earbud",
+      "brand": "skullcandy",
+      "models": [
+        "Dime 360"
+      ],
+      "status": "open",
+      "what": "2026-12-30 The reporter says the right earbud is not detected (0.40.0); the report holds no readings. To do: read how the app reads the two sides' battery on this model; a screenshot and a current report would help.",
+      "reported": "issue #582"
+    },
+    {
+      "id": "huawei-freebuds-5i-fit-test-no-result",
+      "brand": "huawei",
+      "models": [
+        "FreeBuds 5i"
+      ],
+      "status": "open",
+      "what": "2026-12-30 The fit test plays briefly, then says both earbuds were not tested (Android, 0.45.0); the sound is not AI Life's. To do: see whether AI Life plays its sound from the phone for this model, as with the HONOR Earbuds 3 Pro (#513).",
+      "reported": "issue #591"
+    },
+    {
+      "id": "huawei-find-buttons-same-label",
+      "brand": "huawei",
+      "models": [
+        "every model with find"
+      ],
+      "status": "open",
+      "what": "2026-12-30 Both find buttons read 'Make the earbuds beep' (data/huawei/rows.json, action_start and action_stop), so left and right cannot be told apart. HONOR had the same and was fixed in 0.45.0.",
+      "reported": "issue #591"
+    },
+    {
+      "id": "soundcore-a3927-life-a1-no-serial-service",
+      "brand": "soundcore",
+      "models": [
+        "Soundcore Life A1 (A3927)"
+      ],
+      "status": "open",
+      "what": "2026-12-30 Could not open: PairFree tries 00001101 three times; the earbuds list only 110b, 110e and 111e. To do: read how the Soundcore app reaches this model (LE, or a channel it does not list).",
+      "reported": "issue #583"
+    },
+    {
+      "id": "boat-airdopes-141-anc-not-listed",
+      "brand": "boat",
+      "models": [
+        "boAt Airdopes 141 ANC"
+      ],
+      "status": "open",
+      "what": "2026-12-30 Not listed (name 'Airdopes 141 ANC', services 00001101 and fe010000-1234-5678-abcd-00805f9b34fb). To do: look it up in boAt Hearables and the saved server list.",
+      "reported": "issue #592"
+    },
+    {
+      "id": "boat-airdopes-ace-gen-2-not-listed",
+      "brand": "boat",
+      "models": [
+        "boAt Airdopes Ace Gen 2"
+      ],
+      "status": "open",
+      "what": "2026-12-30 Asked for; not in data/boat/commands.json. To do: look it up in boAt Hearables and the saved server list.",
+      "reported": "discussion #425, comment 20806717"
+    },
+    {
+      "id": "1more-stylish-tws-not-listed",
+      "brand": "1more",
+      "models": [
+        "1MORE Stylish TWS L-I"
+      ],
+      "status": "open",
+      "what": "2026-12-30 Recognised as 1MORE but not in the model table (services 00001101 and 0000eb03-d102-...). To do: look it up in both 1MORE apps.",
+      "reported": "issue #579"
+    },
+    {
+      "id": "realme-techlife-studio-h1-not-listed",
+      "brand": "oneplus",
+      "models": [
+        "realme TechLife Studio H1"
+      ],
+      "status": "open",
+      "what": "2026-12-30 Recognised as OnePlus's family but not in the model tables (data/oneplus/realme.json). To do: look it up in realme Link.",
+      "reported": "issue #545"
+    },
+    {
+      "id": "lenovo-thinkplus-xt53-le302-not-listed",
+      "brand": "lenovo",
+      "models": [
+        "thinkplus XT53",
+        "Lenovo LE302"
+      ],
+      "status": "open",
+      "what": "2026-12-30 Two Lenovo names PairFree does not list (XT53 has 00001101; LE302 only audio services). To do: look them up in the three Lenovo apps, as was done for the GM2 Pro (docs/lenovo/PROTOCOL.md; #563 asks for that one again).",
+      "reported": "issues #595, #572"
+    },
+    {
+      "id": "advert-scan-summary-counts-every-advert-as-earfun",
+      "brand": "all",
+      "models": [
+        "Android app, Find renamed earbuds"
+      ],
+      "status": "open",
+      "what": "2026-12-30 The report line 'Scan: ... per brand earfun N' counts every Bluetooth LE advert heard, not EarFun ones: EarfunAdvertRule reads whole records (raw), so AdvertPlacer.take counts each advert under EarFun whether or not it holds a paired address. Unrelated devices (Sonos Ace, Surface Headphones, LG TONE) all show hundreds of 'earfun'. It misled triage into calling #509 and #520 rebranded EarFun. To do: count a raw rule only when it carries a paired address.",
+      "reported": "issues #509, #520, #574, #575"
+    },
+    {
+      "id": "edifier-model-not-matched-with-brand-prefix",
+      "brand": "edifier",
+      "models": [
+        "every model named 'EDIFIER <model>'"
+      ],
+      "status": "built",
+      "what": "2026-12-30 The model is unknown on real Edifier devices: the Bluetooth name is 'EDIFIER X2s' but the table holds 'X2s' and EdifierModels.fromName takes exact names only. The brand word lists the device, then EdifierSpec.model returns null (report: Model unknown, one battery). Read: EdifierTables.fromName, brands/Edifier.kt, data/edifier/commands.json. Fixed in brands/Edifier.kt (EdifierVivoSpecTest).",
+      "reported": "issues #564, #552, #556"
+    },
+    {
+      "id": "boat-airdopes-800-dolby-and-beast-mode",
+      "brand": "boat",
+      "models": [
+        "Airdopes 800"
+      ],
+      "status": "open",
+      "what": "2026-12-30 Dolby does not switch on (stays on the signature sound), and the Beast Mode boAt Hearables has is not offered. To do: read the app's Dolby write and the model's feature list.",
+      "reported": "issue #521"
+    },
+    {
+      "id": "status-notification-crash-loop-wh-ch520",
+      "brand": "all",
+      "models": [
+        "Android app 0.45.0; WH-CH520 on a Galaxy S23 FE"
+      ],
+      "status": "open",
+      "what": "2026-12-30 Once notification permission is granted in the app, PairFree crashes a few seconds after opening, in a loop, until the permission is removed (WH-CH520 1.0.6, Android 16, One UI 8.5). Cause not looked for. StatusService changed in 0.45.0 (pull request #524 and the second-button change), which is a place to start, not a finding. A crash trace would settle it.",
+      "reported": "issue #598"
     }
   ]
 }

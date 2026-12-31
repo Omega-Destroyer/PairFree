@@ -1,0 +1,162 @@
+From GitHub issue #576 (@bin-da).
+
+PairFree device report
+Paste this whole report into a new issue at
+https://github.com/Omega-Destroyer/PairFree/issues to help check
+this model. It holds no serial number, address or other personal data.
+
+Bluetooth name:  WI-C100
+Brand:           Sony
+Model:           WI-C100
+Firmware:        1.0.5
+Table set:       2 (service 956C7B26-D49A-4BA8-B03F-B17D393CB6E2)
+App:             PairFree 0.40.0
+OS:              Android 17 (API 37)
+Captured:        2026-12-29 23:33 UTC
+
+Functions the earbuds list (data/sony/functions.json):
+  10 CONCIERGE_DATA
+  12 CODEC_INDICATOR
+  13 UPSCALING_INDICATOR
+  14 BLE_SETUP
+  20 BATTERY_LEVEL_INDICATOR
+  23 POWER_OFF
+  27 TANDEM_KEEP_ALIVE
+  32 FW_UPDATE_MTK_TRANSFER_WITHOUT_DISCONNECTION
+  50 PRESET_EQ
+  90 FIXED_MESSAGE
+  a1 PLAYBACK_CONTROLLER_WITH_CALL_VOLUME_ADJUSTMENT
+  c1 ACTION_LOG_NOTIFIER
+  e1 CONNECTION_MODE_SOUND_QUALITY_CONNECTION_QUALITY
+  e2 UPSCALING_AUTO_OFF
+
+The last message of each kind they sent (table, command, type: payload as hex):
+  1 01 00: 01 00 03 00 00 01 00 00
+  1 05 01: 05 01 07 57 49 2d 43 31 30 30
+  1 05 02: 05 02 05 31 2e 30 2e 35
+  1 07 00: 07 00 0e 10 00 12 01 13 02 14 03 20 05 23 04 27 06 32 07 50 08 90 09 a1 0a c1 0b e1 0c e2 0d
+  2 07 00: 07 00 01 41 0f
+  1 13 02: 13 02 02
+  1 23 00: 23 00 64 00
+  1 51 00: 51 00 06 15 0c 00 00 10 00 11 00 12 00 13 00 14 00 15 00 16 00 17 00 a0 00 a1 00 a2 00
+  1 5b 00: 5b 00 06 10 00 01 01 01 90 01 03 e8 01 09 c4 01 18 9c 01 3e 80
+  1 57 00: 57 00 16 06 11 0a 0a 0a 0a 0a
+  1 e7 01: e7 01 00
+  1 e7 00: e7 00 00
+  2 47 01: 47 01 00 01
+
+Connection log (last 102 lines, milliseconds since the attempt began; no message contents):
+  +233 socket attempt 1 failed: IOException: read failed, socket might closed or timeout, read ret: -1
+  +1706 opened on socket attempt 2
+  +2301 recv (contents not recorded)
+  +2304 send (contents not recorded)
+  +2357 send (contents not recorded)
+  +2358 recv (contents not recorded)
+  +2411 send (contents not recorded)
+  +2412 recv (contents not recorded)
+  +2463 send (contents not recorded)
+  +2464 recv (contents not recorded)
+  +2516 send (contents not recorded)
+  +2523 recv (contents not recorded)
+  +2569 send (contents not recorded)
+  +2570 recv (contents not recorded)
+  +2622 send (contents not recorded)
+  +2644 recv (contents not recorded)
+  +2674 recv (contents not recorded)
+  +2678 send (contents not recorded)
+  +2731 send (contents not recorded)
+  +2731 recv (contents not recorded)
+  +2784 send (contents not recorded)
+  +2841 recv (contents not recorded)
+  +2842 send (contents not recorded)
+  +2916 recv (contents not recorded)
+  +2919 send (contents not recorded)
+  +2993 recv (contents not recorded)
+  +2995 send (contents not recorded)
+  +3007 recv (contents not recorded)
+  +3045 send (contents not recorded)
+  +3048 recv (contents not recorded)
+  +3098 send (contents not recorded)
+  +3104 recv (contents not recorded)
+  +3151 send (contents not recorded)
+  +3154 recv (contents not recorded)
+  +3203 send (contents not recorded)
+  +3208 recv (contents not recorded)
+  +3245 recv (contents not recorded)
+  +3256 send (contents not recorded)
+  +31774 send (contents not recorded)
+  +31958 recv (contents not recorded)
+  +31996 recv (contents not recorded)
+  +32000 send (contents not recorded)
+  +61777 send (contents not recorded)
+  +61965 recv (contents not recorded)
+  +61966 recv (contents not recorded)
+  +61969 send (contents not recorded)
+  +91780 send (contents not recorded)
+  +91934 recv (contents not recorded)
+  +91935 recv (contents not recorded)
+  +91936 send (contents not recorded)
+  +106178 send (contents not recorded)
+  +106179 recv (contents not recorded)
+  +106179 recv (contents not recorded)
+  +106230 send (contents not recorded)
+  +106284 send (contents not recorded)
+  +106334 recv (contents not recorded)
+  +106334 recv (contents not recorded)
+  +106336 send (contents not recorded)
+  +106388 send (contents not recorded)
+  +106505 recv (contents not recorded)
+  +106506 recv (contents not recorded)
+  +106508 send (contents not recorded)
+  +106562 send (contents not recorded)
+  +106658 recv (contents not recorded)
+  +106659 recv (contents not recorded)
+  +106659 send (contents not recorded)
+  +106711 send (contents not recorded)
+  +106735 recv (contents not recorded)
+  +106762 recv (contents not recorded)
+  +106762 send (contents not recorded)
+  +106815 send (contents not recorded)
+  +106817 recv (contents not recorded)
+  +106868 send (contents not recorded)
+  +106869 recv (contents not recorded)
+  +106920 send (contents not recorded)
+  +106926 recv (contents not recorded)
+  +106953 recv (contents not recorded)
+  +106970 send (contents not recorded)
+  +107021 send (contents not recorded)
+  +107030 recv (contents not recorded)
+  +107059 recv (contents not recorded)
+  +107071 send (contents not recorded)
+  +107123 send (contents not recorded)
+  +107123 recv (contents not recorded)
+  +107174 send (contents not recorded)
+  +107231 recv (contents not recorded)
+  +107233 send (contents not recorded)
+  +107302 recv (contents not recorded)
+  +107305 send (contents not recorded)
+  +107342 recv (contents not recorded)
+  +107358 send (contents not recorded)
+  +107381 recv (contents not recorded)
+  +107407 recv (contents not recorded)
+  +107410 send (contents not recorded)
+  +107462 send (contents not recorded)
+  +107468 recv (contents not recorded)
+  +107514 recv (contents not recorded)
+  +107515 send (contents not recorded)
+  +107569 send (contents not recorded)
+  +107600 recv (contents not recorded)
+  +107612 recv (contents not recorded)
+  +107618 send (contents not recorded)
+
+```
+
+**Anything you tried with `--set`, and what happened:**
+
+- Battery Level works
+- Buttons work - doesn't have touch.
+- EQ works.
+
+Everything fine so far.
+
+Thank you!

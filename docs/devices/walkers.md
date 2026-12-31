@@ -37,6 +37,6 @@ The [protocol notes](../walkers/PROTOCOL.md) describe the frames and the evidenc
 <tr><td>Raptor</td><td>Raptor</td><td>GAIA over Bluetooth LE</td><td>Battery, ambient volume, Listening Mode, Auto Off</td><td>Awaiting hardware test</td></tr>
 <tr><td>Restrictor BT</td><td>Restrictor BT</td><td>GAIA over Bluetooth LE</td><td>Battery, ambient volume, Listening Mode, Auto Off</td><td>Awaiting hardware test</td></tr>
 <tr><td>Disrupter</td><td>Disrupter</td><td>Serial channel (AudioWise)</td><td>Battery, ambient volume, ear balance, Listening Mode, Listening Focus, Max Protection or Life Style, noise cancelling, equalizer</td><td>Awaiting hardware test</td></tr>
-<tr><td>Suppressor</td><td>Suppressor / Supressor</td><td>Bluetooth LE (Bluetrum)</td><td>Battery, ambient volume, ear balance, Listening Mode, Auto Off</td><td>Awaiting hardware test</td></tr>
+<tr><td>Suppressor</td><td>Suppressor / Supressor</td><td>Bluetooth LE (Bluetrum)</td><td>Battery, ambient volume, ear balance, Listening Mode, Auto Off</td><td>Hardware tested</td></tr>
 </table>
 <!-- walkers-table:end -->

@@ -27,7 +27,7 @@ PairFree for Linux is the same program, drawn with GTK 4 and a system-tray icon.
 
 ## EPOS models
 
-PairFree knows 22 EPOS models. No model of this brand has been tried on real earbuds with PairFree yet; support comes from the brand's own app and reports.
+PairFree knows 22 EPOS models. Models that have been tried on real earbuds: C20.
 
 EPOS support is read from the EPOS Connect app (2.5.0): the ADAPT, IMPACT and MB 660 headsets, the ADAPT E1 earbuds and the C20 and C50. Speakerphones are not covered, and factory reset, pairing list changes and firmware update are never sent. It has not been tried with PairFree on any product yet.
 
@@ -55,7 +55,7 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <tr><td>ADAPT 360</td><td>LE EPOS ADAPT 360 / LE-EPOS ADAPT 360 / EPOS ADAPT 360 / ADAPT 360 / LE-ADAPT 360</td><td>Battery, noise cancelling switch and amount, sidetone, audio limiter, voice prompts, auto power off</td><td>Awaiting hardware test</td></tr>
 <tr><td>ADAPT 460</td><td>LE EPOS ADAPT 460 / LE EPOS ADAPT 460T / LE-EPOS ADAPT 460 / EPOS ADAPT 460 / EPOS ADAPT 460T / ADAPT 460 / LE-ADAPT 460</td><td>Battery, noise cancelling switch and amount, sidetone, audio limiter, voice prompts, auto power off</td><td>Awaiting hardware test</td></tr>
 <tr><td>ADAPT 560</td><td>LE EPOS ADAPT 560 / LE-EPOS ADAPT 560 / EPOS ADAPT 560 / ADAPT 560 / LE-ADAPT 560</td><td>Battery, noise cancelling switch and amount, sidetone, audio limiter, voice prompts, auto power off</td><td>Awaiting hardware test</td></tr>
-<tr><td>C20</td><td>EPOS C20 / LE-EPOS C20 / LE EPOS C20 / EPOS ADAPT C20 / C20 / LE-C20</td><td>Battery, sidetone, audio limiter, voice prompts, auto power off</td><td>Awaiting hardware test</td></tr>
+<tr><td>C20</td><td>EPOS C20 / LE-EPOS C20 / LE EPOS C20 / EPOS ADAPT C20 / C20 / LE-C20</td><td>Battery, sidetone, audio limiter, voice prompts, auto power off</td><td>Hardware tested</td></tr>
 <tr><td>C50</td><td>LE-EPOS C50 / LE EPOS C50 / EPOS ADAPT C50 / C50 / LE-C50 / EPOS C50</td><td>Battery, noise cancelling switch and amount, sidetone, audio limiter, voice prompts, auto power off</td><td>Awaiting hardware test</td></tr>
 <tr><td>IMPACT 500</td><td>EPOS IMPACT 560T / EPOS IMPACT 560 / EPOS IMPACT 500 / EPOS IMPACT 500T</td><td>Battery, noise cancelling and TalkThrough, sidetone, audio limiter, call and boom arm settings, voice prompts, busylight, auto power off</td><td>Awaiting hardware test</td></tr>
 <tr><td>IMPACT 400</td><td>EPOS IMPACT 400</td><td>Battery, noise cancelling and TalkThrough, sidetone, audio limiter, busylight</td><td>Awaiting hardware test</td></tr>

@@ -28,7 +28,7 @@ PairFree for Linux is the same program, drawn with GTK 4 and a system-tray icon.
 
 ## JBL models
 
-PairFree knows 112 JBL models. Models that have been tried on real earbuds: Endurance Peak 4, Live Buds 3, TUNE BUDS, Tour Pro 3, Wave Beam 2, Wave Buds 2.
+PairFree knows 112 JBL models. Models that have been tried on real earbuds: Endurance Peak 4, Live Buds 3, TUNE BUDS, Tour One M3, Tour Pro 3, Wave Beam 2, Wave Buds 2.
 
 JBL support is read from JBL's own app. A user's Live Buds 3 has been tried with PairFree.
 
@@ -39,7 +39,7 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <div style="overflow-x:auto">
 112 models, by the names and product ids JBL's own app gives them, with the settings it shows for each. <b>Bluetooth LE</b> models may need PairFree to look for them nearby (see above).
 
-<b>Tested</b> (6): tried with PairFree. <b>JblTray</b> or <b>FajkPes</b> (2): an open-source project used the same commands on it. <b>Not tested</b>: from JBL's app alone. A device report from any model helps (<a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Help add your model</a>).
+<b>Tested</b> (7): tried with PairFree. <b>JblTray</b> or <b>FajkPes</b> (2): an open-source project used the same commands on it. <b>Not tested</b>: from JBL's app alone. A device report from any model helps (<a href="https://github.com/Omega-Destroyer/PairFree/blob/main/README.md#help-add-your-model">Help add your model</a>).
 
 <table>
 <tr><th>Model</th><th>Product</th><th>Type</th><th>Connection</th><th>Settings</th><th>Status</th></tr>
@@ -60,7 +60,7 @@ If your model is not marked as tried, a device report from you adds it: see [how
 <tr><td>Junior 320BT</td><td><code>2106</code></td><td>Headphones</td><td>Bluetooth LE</td><td>auto power-off, Smart Audio &amp; Video, voice prompts, equalizer</td><td>Not tested</td></tr>
 <tr><td>Junior 470NC</td><td><code>2105</code></td><td>Headphones</td><td>Bluetooth LE</td><td>noise cancelling, auto power-off, Smart Audio &amp; Video, voice prompts, equalizer</td><td>Not tested</td></tr>
 <tr><td>Quantum 360</td><td><code>2113</code></td><td>Headphones</td><td>Serial</td><td>auto power-off, dials and microphone button, equalizer</td><td>Not tested</td></tr>
-<tr><td>Tour One M3</td><td><code>2101</code></td><td>Headphones</td><td>Bluetooth LE</td><td>noise cancelling, Ambient Aware, TalkThru, auto power-off, pause when taken off, Smart Audio &amp; Video, voice prompts, balance, VoiceAware, SafeSound, sound effect, audio limiter, speak to chat, Hi-Res audio, adaptive noise cancelling, auto compensation, low volume EQ, personal sound amplification, the smart case&#x27;s pages, the smart case&#x27;s brightness, the smart case&#x27;s message notifications, the smart case&#x27;s screen saver (time and picture), the smart case&#x27;s language, the smart case&#x27;s quick wake-up, the smart case&#x27;s version, the smart case&#x27;s clock, PersoniFi (the hearing test and its switch), LE Audio switch, find my case, the smart case&#x27;s unlock indicator, noise cancelling level, Ambient Aware level, touch controls, equalizer</td><td>Not tested</td></tr>
+<tr><td><a href="https://github.com/Omega-Destroyer/PairFree/blob/main/data/jbl/reports/2101_4.8.0_issue550.txt">Tour One M3</a></td><td><code>2101</code></td><td>Headphones</td><td>Bluetooth LE</td><td>noise cancelling, Ambient Aware, TalkThru, auto power-off, pause when taken off, Smart Audio &amp; Video, voice prompts, balance, VoiceAware, SafeSound, sound effect, audio limiter, speak to chat, Hi-Res audio, adaptive noise cancelling, auto compensation, low volume EQ, personal sound amplification, the smart case&#x27;s pages, the smart case&#x27;s brightness, the smart case&#x27;s message notifications, the smart case&#x27;s screen saver (time and picture), the smart case&#x27;s language, the smart case&#x27;s quick wake-up, the smart case&#x27;s version, the smart case&#x27;s clock, PersoniFi (the hearing test and its switch), LE Audio switch, find my case, the smart case&#x27;s unlock indicator, noise cancelling level, Ambient Aware level, touch controls, equalizer</td><td>Tested</td></tr>
 <tr><td>Live 775NC</td><td><code>2124</code></td><td>Headphones</td><td>Bluetooth LE</td><td>noise cancelling, Ambient Aware, TalkThru, auto power-off, pause when taken off, Smart Audio &amp; Video, voice prompts, balance, VoiceAware, SafeSound, 3D spatial sound, low volume EQ, touch controls, personal sound amplification, PersoniFi (the hearing test and its switch), Ambient Aware level, function button, touch panel tap and hold, voice assistant, equalizer</td><td>Not tested</td></tr>
 <tr><td>Tune 527BT</td><td><code>2122</code></td><td>Headphones</td><td>Bluetooth LE</td><td>auto power-off, Smart Audio &amp; Video, voice prompts, balance, VoiceAware, SafeSound, function button, touch panel tap and hold, equalizer</td><td>Not tested</td></tr>
 <tr><td>Tune 135BT</td><td><code>2135</code></td><td>Headphones</td><td>Bluetooth LE</td><td>auto power-off, Smart Audio &amp; Video, voice prompts, balance, VoiceAware, SafeSound, equalizer</td><td>Not tested</td></tr>

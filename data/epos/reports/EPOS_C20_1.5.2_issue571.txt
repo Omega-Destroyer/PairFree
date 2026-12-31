@@ -1,0 +1,44 @@
+From GitHub issue #571 (@Auserwithitches).
+
+PairFree device report
+
+Bluetooth name:  EPOS C20
+Brand:           EPOS
+Model:           C20
+Firmware:        1.5.2
+Battery:         100/-/-
+Settings read:   epos_sidetone, epos_limiter, epos_prompts, epos_charging, epos_auto_off
+Bytes received:  254
+Channel:         238 bytes sent, 254 received
+App:             PairFree 0.40.0
+OS:              Android 15 (API 35)
+Captured:        2026-12-29 09:02 UTC
+
+The last answer to each read PairFree made (name: the answer's bytes as hex):
+  charging: 00 00
+  firmware: 01 00 05 00 02 00
+  sidetone: 51 00
+  limiter: 00 00 00 00
+  prompts: 02 00
+  auto_off: 01 00
+  auto_off_minutes: 3c 00
+  percent: 64 00
+
+Connection log (last 14 lines, milliseconds since the attempt began; no message contents):
+  +113 send (contents not recorded)
+  +1661 send (contents not recorded)
+  +1743 send (contents not recorded)
+  +1839 send (contents not recorded)
+  +1908 send (contents not recorded)
+  +1993 send (contents not recorded)
+  +2075 send (contents not recorded)
+  +2149 send (contents not recorded)
+  +30118 send (contents not recorded)
+  +30205 send (contents not recorded)
+  +60121 send (contents not recorded)
+  +60202 send (contents not recorded)
+  +90127 send (contents not recorded)
+  +90190 send (contents not recorded)
+
+Notes:
+The headset is now recognized by Pairfree, showing correct values, such as charging status and battery level. So far this looks quite promising.

@@ -1,0 +1,26 @@
+From GitHub issue #197 (@muhammadjunaidi7799-spec).
+
+PairFree device report
+Paste this whole report into a new issue at
+https://github.com/Omega-Destroyer/PairFree/issues to help check
+this model. It holds no serial number, address or other personal data.
+
+Bluetooth name: UGREEN EchoBuds Plus
+Brand: UGREEN
+Model: UGREEN EchoBuds Plus
+Firmware: unknown
+Battery: -/-/-
+Settings read: ugreen_factory_reset, ugreen_touch_left_single, ugreen_touch_right_single, ugreen_touch_left_double, ugreen_touch_right_double, ugreen_touch_left_triple, ugreen_touch_right_triple, ugreen_touch_left_long, ugreen_touch_right_long
+Channel: 18 bytes sent, 9 received
+
+The last answer to each command PairFree asked (cmdType: bytes as hex):
+CMD 01:
+App: PairFree 0.45.0
+OS: Android 16 (API 36)
+Captured: 2026-12-28 10:21 UTC
+
+Connection log (last 2 lines, milliseconds since the attempt began; no message contents):
++1166 send (contents not recorded)
++2703 send (contents not recorded) 
+
+Earbuds can connect but no setting work

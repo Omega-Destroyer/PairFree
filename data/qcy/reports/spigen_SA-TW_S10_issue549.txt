@@ -1,0 +1,12 @@
+From GitHub issue #549 (@sourello666-glitch).
+
+**Notes:**
+- The original PairFree 0.45.0 does not list or connect to the Spigen SA-TW S10.
+- This report is from a local build with Spigen support added (Spigen Audio is QCY's app; the S10 uses vendor id 0x4779 under company id 0x522C and QCY's items over JieLi RCSP).
+- Android APK not tried; this is a Windows report.
+
+PairFree device report Paste this whole report into a new issue at https://github.com/Omega-Destroyer/PairFree/issues to help check this model. It holds no serial number, address or other personal data.
+
+Bluetooth name:  SA-TW S10 Brand:           Spigen Model:           Spigen SA-TW S10 (vendor id 4779) Firmware:        0.3.4.13 App:             PairFree 0.45.0 OS:              Windows Captured:        2026-12-28 04:31 UTC
+
+The last value of each item and characteristic PairFree read (item or name: value as hex): target 5: 03 4d sys read status 0: ff adv 2: 01 01 01 02 01 01 01 02 7f 02 02 7f 01 03 7f 02 03 7f 01 04 00 02 04 00 01 05 06 02 05 05 01 81 80 02 81 80 01 82 80 02 82 80 01 83 80 02 83 80 01 84 80 02 84 80 01 85 80 02 85 80 adv 10: 01 adv 5: 01 adv 12: 32 adv 11: 02 00 e0 33 07 93 2b 50 adv 0: 00 5a 00 version: 30 2e 33 2e 34 2e 31 33 20: 7e 00 00 3c 00 90 01 28 00 dc 00 c8 00 78 00 f4 01 00 00 96 00 e8 03 00 00 96 00 d0 07 64 00 78 00 c4 09 2c 01 50 00 88 13 90 01 78 00 4c 1d c8 00 78 00 e0 2e 64 00 78 00 80 3e 00 00 78 00 battery: 00 5a 00 2B: 01 01 02 01 03 00 04 00 05 00 06 00 07 00 08 00 09 06 0a 05 10: 01 09: 02 16: 32 17: 02 00 00

@@ -180,7 +180,8 @@
           0,
           255
         ]
-      }
+      },
+      "reports": ["data/huawei/reports/HUAWEI_FreeBuds_5i_2.1.0.218_issue591.txt"]
     },
     {
       "name": "FreeBuds 6i",

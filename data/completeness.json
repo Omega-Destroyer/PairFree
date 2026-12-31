@@ -14478,6 +14478,46 @@
       "status": "open",
       "what": "2026-12-30 Once notification permission is granted in the app, PairFree crashes a few seconds after opening, in a loop, until the permission is removed (WH-CH520 1.0.6, Android 16, One UI 8.5). Cause not looked for. StatusService changed in 0.45.0 (pull request #524 and the second-button change), which is a place to start, not a finding. A crash trace would settle it.",
       "reported": "issue #598"
+    },
+    {
+     "id": "bose-qce-custom-eq",
+     "brand": "bose",
+     "models": [
+      "Bose QuietComfort Earbuds (2024)"
+     ],
+     "status": "open",
+     "what": "Custom equalizer: the app writes user curves through Airoha's PEQ (AirohaEqDataProvider.changePreset, setEQSetting, custom preset indexes from 100); PairFree only selects the five factory groups.",
+     "reported": "audit 2026-12-31 (PR #600)"
+    },
+    {
+     "id": "bose-qce-spatial-audio",
+     "brand": "bose",
+     "models": [
+      "Bose QuietComfort Earbuds (2024)"
+     ],
+     "status": "open",
+     "what": "Spatial audio: CONFIG_BRUSSELS lists SPATIAL_AUDIO over BOS-RPC (bos_spatial_audio.proto); PairFree has no switch or mode.",
+     "reported": "audit 2026-12-31 (PR #600)"
+    },
+    {
+     "id": "bose-qce-multipoint",
+     "brand": "bose",
+     "models": [
+      "Bose QuietComfort Earbuds (2024)"
+     ],
+     "status": "open",
+     "what": "Multipoint switch: CONFIG_BRUSSELS lists MULTIPOINT over Airoha RACE, and the app has an Enable multipoint screen; PairFree has none.",
+     "reported": "audit 2026-12-31 (PR #600)"
+    },
+    {
+     "id": "bose-qce-app-audit",
+     "brand": "bose",
+     "models": [
+      "Bose QuietComfort Earbuds (2024)"
+     ],
+     "status": "open",
+     "what": "The rest of Bose QC Earbuds 3.0.4 is not yet gone through screen by screen for this model (CONFIG_BRUSSELS also lists VOICE, CALIBRATION, ANC_FILTER, VOLUME_CONTROL and SYSTEM): find which have settings and build them.",
+     "reported": "audit 2026-12-31 (PR #600)"
     }
   ]
 }

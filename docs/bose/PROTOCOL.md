@@ -30,11 +30,12 @@ The app and widget use the actual 4.1 result. A later read verifies the change.
 See the [Android test report](../../data/bose/reports/0023_1.3.3.txt) and the synthetic
 frames in `data/bose/qce_test_vectors.json`.
 
-The Bose QC Earbuds app is not among PairFree's reference apps, and Bose's main app (13.3.4) holds none of this
-(checked 2026-12-31: every split searched for the three UUIDs and the schema and action names). The service, method,
-field and enum numbers for the device, hearing, low latency and button messages were checked against the same Bragi
-schemas as Skullcandy's app ships, and all match. The UUIDs, the action strings and the EQ group numbers rest on the
-test report.
+Checked against Bose QC Earbuds 3.0.4 (77) on 2026-12-31: the three UUIDs and the model names are in its Bose config
+(Airoha AB1585), its own `bos_*.proto` files give the service, method, field and enum numbers above, `ancat.toggle` is
+among its actions, and its strings show the five factory presets as Flat, Bass Boost, Bass Reducer, Treble Boost and
+Treble Reducer. The app also writes custom equalizer curves (Airoha, preset indexes from 100) and is configured for
+spatial audio and multipoint on this model. PairFree builds none of the three yet (open in `data/completeness.json`;
+checked: the app's device config, `AirohaEqDataProvider` and strings).
 
 ### Sound and controls
 

@@ -140,10 +140,10 @@
       "id": "Baseus Bass BC1",
       "name": "Baseus Bass BC1",
       "transport": "BA/AA over RFCOMM",
-      "controls": "Battery and firmware, multipoint and saved devices, custom EQ, presets, button assignments",
-      "virtual_test": false,
-      "hardware_test": false,
-      "verification": "apk"
+      "controls": "Battery and firmware, multipoint and saved devices, custom EQ, presets, button assignments, find earbuds, low latency, spatial modes and bass boost (automatic on 3.0.15)",
+      "virtual_test": true,
+      "hardware_test": true,
+      "verification": "device_report"
     },
     {
       "id": "Baseus Bass BC1 Lite",

@@ -152,7 +152,7 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [Jabra](docs/devices/jabra.md) | 34 | Jabra Elite 7 Active, Jabra Elite Active 75t |
 | [Skullcandy](docs/devices/skullcandy.md) | 56 | — |
 | [Huawei](docs/devices/huawei.md) | 49 | HUAWEI Eyewear 2 |
-| [Baseus](docs/devices/baseus.md) | 140 | — |
+| [Baseus](docs/devices/baseus.md) | 140 | Baseus Bass BC1 |
 | [Dell Audio](docs/devices/dell.md) | 9 | EB525 |
 | [Fairphone](docs/devices/fairbuds.md) | 5 | — |
 | [Moondrop](docs/devices/moondrop.md) | 80 | Space Travel 2, MOONDROP PILL |
@@ -177,7 +177,7 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [Edifier](docs/devices/edifier.md) | 231 | — |
 | [Vivo](docs/devices/vivo.md) | 21 | — |
 | [Denon](docs/devices/denon.md) | 4 | Denon PerL Pro |
-| **Total: 43 brands** | **2175** | **71 tried** |
+| **Total: 43 brands** | **2175** | **72 tried** |
 <!-- devices-summary:end -->
 
 ## Help add your model

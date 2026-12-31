@@ -20,9 +20,11 @@ import android.os.Looper
 import androidx.annotation.RequiresPermission
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
+import io.github.omegadestroyer.pairfree.bluetooth.Brand
 import io.github.omegadestroyer.pairfree.bluetooth.Paired
 import io.github.omegadestroyer.pairfree.protocol.Command
 import io.github.omegadestroyer.pairfree.protocol.Model
+import io.github.omegadestroyer.pairfree.protocol.baseus.BaseusModels
 import io.github.omegadestroyer.pairfree.protocol.widget.ToggleKeys
 import java.util.UUID
 import java.util.concurrent.Executor
@@ -46,11 +48,41 @@ data class StatusUi(
     val fastPair: Boolean,
     val canNotify: Boolean,
     val linked: Boolean,
-    /** What the notification's two buttons do for these earbuds ([StatusSettings.button]), and the switches they can be set to (issue 72). */
-    val buttons: List<String> = listOf(StatusSettings.NOISE, ToggleKeys.keyOf(Command.GAME_MODE)),
+    /** The resolved actions and the switches the editor can offer. */
+    val buttons: List<String>,
     val toggles: List<String> = emptyList(),
     val hasNoise: Boolean = false,
-)
+    val isBassBc1: Boolean = false,
+) {
+    fun buttonOptions(current: String): List<String> = buildList {
+        if (hasNoise || current == StatusSettings.NOISE) add(StatusSettings.NOISE)
+        add(StatusSettings.NONE)
+        addAll(toggles)
+        if (current !in this) add(current)
+    }
+}
+
+internal val Paired.isBassBc1: Boolean get() =
+    brand == Brand.BASEUS && BaseusModels.fromName(model ?: name)?.name == "Baseus Bass BC1"
+
+/** Use the same actions in the editor, notification and click handler. Never auto-assign a ring or connection switch. */
+internal fun resolveStatusButtons(device: Paired, live: Set<String>, first: String?, second: String?): List<String> {
+    val game = ToggleKeys.keyOf(Command.GAME_MODE)
+    if (!device.isBassBc1) return listOf(first ?: StatusSettings.NOISE, second ?: game)
+
+    // Older builds offered noise and game as placeholders. BC1 reports low latency as a brand row.
+    // Keep explicit choices (including None) in preferences even when their replies have not arrived yet.
+    val saved = listOf(first, second).map { it?.takeUnless { key -> key == StatusSettings.NOISE || key == game } }
+    val defaults = listOf("sh_low_latency", "bass_boost").filter { it in live && it !in saved }
+    val available = defaults.iterator()
+    return saved.map { key ->
+        when {
+            key != null -> key.takeIf { it in live } ?: StatusSettings.NONE
+            available.hasNext() -> available.next()
+            else -> StatusSettings.NONE
+        }
+    }
+}
 
 /** What the notification needs from Android, asked once by itself the first time earbuds connect. */
 enum class StatusPrompt { NOTIFICATIONS, LINK }
@@ -83,12 +115,11 @@ class StatusSettings(private val prefs: SharedPreferences) {
     fun options(fastPair: Boolean?): List<StatusChoice> =
         if (fastPair == true) StatusChoice.entries else listOf(StatusChoice.PAIRFREE, StatusChoice.NONE)
 
-    /**
-     * What the notification's button [n] (1 the one on the collapsed notification too, 2 the one shown expanded) does for the earbuds at [address] (issue 72):
-     * [NOISE] steps through the noise modes the model has, [NONE] hides the button, else a switch's key ([ToggleKeys]). By default the first steps the noise mode, the second turns game mode on or off.
-     */
-    fun button(address: String, n: Int): String =
-        prefs.getString(KEY_BUTTON + n + "_" + address, null) ?: if (n == 1) NOISE else ToggleKeys.keyOf(Command.GAME_MODE)
+    fun buttons(device: Paired, live: Set<String>): List<String> = resolveStatusButtons(
+        device, live,
+        prefs.getString(KEY_BUTTON + "1_" + device.address, null),
+        prefs.getString(KEY_BUTTON + "2_" + device.address, null),
+    )
 
     fun chooseButton(address: String, n: Int, action: String) = prefs.edit { putString(KEY_BUTTON + n + "_" + address, action) }
 

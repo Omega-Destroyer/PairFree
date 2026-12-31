@@ -6,9 +6,11 @@ import io.github.omegadestroyer.pairfree.bluetooth.ControlLink
 import io.github.omegadestroyer.pairfree.bluetooth.Paired
 import io.github.omegadestroyer.pairfree.eq.BandEqTarget
 import io.github.omegadestroyer.pairfree.eq.EqSource
+import io.github.omegadestroyer.pairfree.eq.TextStore
 import io.github.omegadestroyer.pairfree.protocol.BandEq
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
 import io.github.omegadestroyer.pairfree.protocol.Model
+import io.github.omegadestroyer.pairfree.protocol.SettingChange
 import io.github.omegadestroyer.pairfree.protocol.Talk
 import io.github.omegadestroyer.pairfree.protocol.Wire
 import io.github.omegadestroyer.pairfree.protocol.baseus.BaseusMh1Talk
@@ -18,11 +20,13 @@ import io.github.omegadestroyer.pairfree.protocol.baseus.BaseusProduct
 import io.github.omegadestroyer.pairfree.protocol.baseus.BaseusSleepTalk
 import io.github.omegadestroyer.pairfree.protocol.baseus.BaseusTalk
 import io.github.omegadestroyer.pairfree.protocol.baseus.BaseusTransport
+import io.github.omegadestroyer.pairfree.protocol.baseus.Bc1Store
 import io.github.omegadestroyer.pairfree.protocol.widget.NoiseChoice
 import kotlinx.io.IOException
 import kotlin.time.Instant
 
 object BaseusSpec : BrandSpec(Brand.BASEUS) {
+    var store: TextStore? = null
     override val officialApp = "Baseus"
 
     override val rows get() = io.github.omegadestroyer.pairfree.rows.BaseusRows.data
@@ -45,7 +49,7 @@ object BaseusSpec : BrandSpec(Brand.BASEUS) {
     override fun model(device: Paired, state: EarbudState): Model? =
         if (BaseusMh1Talk.matches(device.name)) BaseusMh1Talk.MODEL else product(device)?.model
 
-    override fun driver(device: Paired, host: DriverHost): BrandDriver = BaseusDriver(host, product(device))
+    override fun driver(device: Paired, host: DriverHost): BrandDriver = BaseusDriver(host, product(device), device.address)
     override fun mayHaveEq(device: Paired): Boolean = product(device)?.hasEq == true
     override fun noiseOffline(device: Paired): List<NoiseChoice>? =
         if (BaseusMh1Talk.matches(device.name)) three() else if (product(device)?.hasNoise == true) null else emptyList()
@@ -100,7 +104,14 @@ object BaseusSpec : BrandSpec(Brand.BASEUS) {
     }
 }
 
-private class BaseusDriver(host: DriverHost, private val product: BaseusProduct?) : TalkDriver<ByteArray, Talk<ByteArray>>(host) {
+private class Bc1Samples(private val store: TextStore, address: String) : Bc1Store {
+    private val prefix = "bc1_" + address.filter(Char::isLetterOrDigit)
+    private fun key(firmware: String, sample: String) = "${prefix}_${firmware.replace('.', '_')}_$sample"
+    override fun load(firmware: String, sample: String): String? = store.get(key(firmware, sample))
+    override fun save(firmware: String, sample: String, value: String) = store.put(key(firmware, sample), value)
+}
+
+private class BaseusDriver(host: DriverHost, private val product: BaseusProduct?, private val address: String) : TalkDriver<ByteArray, Talk<ByteArray>>(host) {
     override val followsEqReports = true
 
     override fun talk(opened: ControlLink): Talk<ByteArray>? = product?.let {
@@ -113,8 +124,20 @@ private class BaseusDriver(host: DriverHost, private val product: BaseusProduct?
                     Instant.parse("${date}T${time}Z").epochSeconds
                 }
             })
-            else -> BaseusTalk(it, if (opened is GattChannel) opened.mtu - 3 else Int.MAX_VALUE, { Clock.System.now().epochSeconds })
+            else -> BaseusTalk(it, if (opened is GattChannel) opened.mtu - 3 else Int.MAX_VALUE,
+                if (it.name == "Baseus Bass BC1") BaseusSpec.store?.let { store -> Bc1Samples(store, address) } else null,
+            ) { Clock.System.now().epochSeconds }
         }
+    }
+
+    override fun changeSetting(change: SettingChange) {
+        if (product?.name != "Baseus Bass BC1" || change.key !in setOf("sh_low_latency", "baseus_bc1_spatial", "bass_boost")) {
+            return super.changeSetting(change)
+        }
+        val active = talk ?: return
+        val frames = active.change(change) ?: return
+        // Replace only queued writes. Once a write leaves, the session waits for its own readback.
+        send(active, frames, replaces = change.key)
     }
 
     override fun sendEq(frames: List<ByteArray>) {
@@ -146,6 +169,7 @@ private class BaseusDriver(host: DriverHost, private val product: BaseusProduct?
             appendLine("Firmware:        ${active.state.firmware?.text ?: "unknown"}")
             appendLine("Battery:         ${active.state.batteryLeft ?: "unknown"}")
             appendLine("EQ:              ${active.eq ?: "unknown"}")
+            (active as? BaseusTalk)?.bc1Report?.let { appendLine(it) }
             for (group in active.groups.filterNot { it.key in setOf("baseus_alarms", "baseus_alarm_editor", "baseus_peers") }) for (setting in group.settings) appendLine(setting.toString())
             val replies = when (active) {
                 is BaseusTalk -> active.replies

@@ -22,6 +22,15 @@ object BaseusRows {
             "baseus_anc_test_state" to "setting_baseus_anc_test_state",
             "baseus_auto_power_off_minutes" to "setting_baseus_auto_power_off_minutes",
             "baseus_auto_sides" to "setting_baseus_auto_sides",
+            "baseus_bc1_clear" to "bc1_clear",
+            "baseus_bc1_count" to "bc1_count",
+            "baseus_bc1_sample" to "bc1_sample",
+            "baseus_bc1_spatial" to "setting_spatial_audio",
+            "baseus_bc1_status_23" to "setting_sh_low_latency",
+            "baseus_bc1_status_42" to "setting_spatial_audio",
+            "baseus_bc1_status_53" to "setting_bass_boost",
+            "baseus_bc1_status_55" to "setting_baseus_low_frequency",
+            "baseus_bc1_status_conflict" to "bc1_setup",
             "baseus_break_reminder" to "setting_baseus_break_reminder",
             "baseus_desktop_mode" to "setting_baseus_desktop_mode",
             "baseus_double_press" to "setting_baseus_double_press",
@@ -64,10 +73,13 @@ object BaseusRows {
         groups = mapOf(
             "baseus_alarm_editor" to "setting_baseus_alarm_editor",
             "baseus_alarms" to "setting_baseus_alarms",
+            "baseus_bc1" to "bc1_setup",
+            "baseus_bc1_readback" to "setting_group_sound_effects",
             "baseus_lamp" to "setting_baseus_lighting",
             "baseus_peers" to "setting_baseus_peers",
         ),
         groupNotes = mapOf(
+            "baseus_bc1" to "bc1_note",
             "baseus_peers" to "setting_baseus_pair_note",
         ),
         actionStart = mapOf(
@@ -77,6 +89,7 @@ object BaseusRows {
             "baseus_alarm_preview" to "setting_baseus_alarm_preview",
             "baseus_alarm_save" to "setting_baseus_alarm_save",
             "baseus_anc_test" to "setting_baseus_anc_test",
+            "baseus_bc1_clear" to "bc1_clear",
             "baseus_pair_device" to "setting_baseus_pair_device",
             "baseus_tip_reset" to "setting_baseus_tip_reset",
         ),
@@ -92,6 +105,19 @@ object BaseusRows {
             "baseus_alarm_edit_" to "{title}",
         ),
         options = mapOf(
+            "bc1_modes" to mapOf(
+                "cinema" to listOf("setting_upmix_option_cinema"),
+                "music" to listOf("setting_sound_mode_music"),
+                "normal" to listOf("setting_baseus_scene_normal"),
+                "normal_off" to listOf("bc1_off"),
+                "normal_on" to listOf("bc1_on"),
+            ),
+            "bc1_status" to mapOf(
+                "conflict" to listOf("bc1_conflict"),
+                "timeout" to listOf("bc1_timeout"),
+                "unconfirmed" to listOf("bc1_unconfirmed"),
+                "unsupported_value" to listOf("bc1_unknown"),
+            ),
             "t_baseus_alarm_snooze" to mapOf(
                 "#" to listOf("jb_fixed_min({o})"),
                 "*" to listOf("{o}"),
@@ -199,6 +225,8 @@ object BaseusRows {
             "baseus_alarm_snooze" to "t_baseus_alarm_snooze",
             "baseus_alarm_sound" to "t_baseus_alarm_sound",
             "baseus_anc_scene" to "t_baseus_anc_scene",
+            "baseus_bc1_sample" to "bc1_modes",
+            "baseus_bc1_spatial" to "bc1_modes",
             "baseus_double_press" to "t_baseus_double_press",
             "baseus_dynamic_sound" to "t_baseus_dynamic_sound",
             "baseus_hold" to "t_baseus_double_press",
@@ -215,6 +243,7 @@ object BaseusRows {
             "baseus_volume_limit" to "t_baseus_volume_limit",
         ),
         optionPrefixes = mapOf(
+            "baseus_bc1_status_" to "bc1_status",
             "baseus_gesture_" to "t_baseus_gesture_",
         ),
         actionConfirms = mapOf(
@@ -227,5 +256,7 @@ object BaseusRows {
         textDialogs = mapOf(
             "baseus_alarm_time" to TextDialog(hint = "setting_baseus_alarm_time_hint", confirm = "setting_baseus_alarm_save", initialValue = true),
         ),
+        harmless = setOf("baseus_bc1_clear"),
+        informationWordPrefixes = listOf("baseus_bc1_status_"),
     )
 }

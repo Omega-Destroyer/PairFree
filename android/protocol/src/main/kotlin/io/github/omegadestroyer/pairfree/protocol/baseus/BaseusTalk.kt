@@ -22,11 +22,14 @@ import io.github.omegadestroyer.pairfree.protocol.Value
 public class BaseusTalk(
     private val product: BaseusProduct,
     private val maxWrite: Int = Int.MAX_VALUE,
+    bc1Store: Bc1Store? = null,
     /** The Unix time in seconds, for the headphones with a screen. */
     private val epochSeconds: () -> Long? = { null },
 ) : SessionTalk<ByteArray>(), BandEq {
     /** Quick call, the hearing break reminder, personalised cancelling and the high-resolution codec read: BaseusExtras.kt. */
     private val extras = BaseusExtras(product)
+    private val bc1 = if (product.name == "Baseus Bass BC1") BaseusBc1(bc1Store) else null
+    public val bc1Report: String? get() = bc1?.report
 
     private val flags = mutableMapOf<Int, Int>()
     private val childChoices = mutableMapOf<Triple<Int, Int, Int>, List<Int>>()
@@ -73,7 +76,8 @@ public class BaseusTalk(
     override val pacing: Pacing = Pacing(gapMs = 120)
     public val eqAvailable: Boolean get() = eqReady && (eqBandsHz.isNotEmpty() || eqPresetNames.isNotEmpty())
     private val eqReady: Boolean get() =
-        eqId != null && eqChannel == 0 && !extras.highResolution && ("Spatial audio" !in product.controls || spatial == 0)
+        eqId != null && eqChannel == 0 && !extras.highResolution && bc1?.eqAllowed != false &&
+            ("Spatial audio" !in product.controls || spatial == 0)
 
     override val eq: Any? get() = if (eqAvailable) eqReport ?: true else null
     override val eqBandsHz: List<Int> get() = if (product.eqMode != BaseusEqMode.FILTER_ROWS || maxWrite < 67) emptyList()
@@ -134,11 +138,13 @@ public class BaseusTalk(
         if (product.name in CLOCK) epochSeconds()?.let { t -> add(ba(0x63, *IntArray(4) { ((t shr (8 * it)) and 0xFF).toInt() })) }
         if ("Hearing protection" in product.controls) add(ba(0x93))
         product.gestures.filter { it.button == null && !v2 }.forEach { add(ba(0x21, it.slot)) }
+        bc1?.let { addAll(it.reads) }
     }
 
     override fun poll(): List<ByteArray> = listOf(ba(0x02)) + if (product.model.form == Form.EARBUDS) listOf(ba(0x27)) else emptyList()
 
     override fun bytes(message: ByteArray): ByteArray {
+        bc1?.sent(message)
         peers?.sent(message)
         soundFit?.sent(message)
         if (message[1].u8() == 0x31) pendingCurve = customGains(message)
@@ -152,6 +158,7 @@ public class BaseusTalk(
     }
 
     override fun unanswered(sent: ByteArray): Boolean {
+        if (bc1?.timeout(sent[1].u8()) == true) return true
         if (sent[1].u8() == 0x31) pendingCurve = null
         soundFit?.unanswered(sent)
         return peers?.unanswered(sent) == true
@@ -160,7 +167,7 @@ public class BaseusTalk(
     override fun replyMs(message: ByteArray): Long = when (message[1].u8()) {
         0x3c, 0x3d -> 6000
         in WRITE_IDS -> 800
-        else -> 0
+        else -> if (bc1?.isRead(message[1].u8()) == true) 800 else 0
     }
 
     override fun answers(sent: ByteArray, got: Any): Boolean =
@@ -182,7 +189,7 @@ public class BaseusTalk(
             val payload = message.copyOfRange(2, message.size)
             keep(opcode, payload)
             if (opcode == 0x3d) BaseusPeers.answer(payload)?.let(answers::add)
-            else if (opcode in WRITE_IDS) answers.add(opcode)
+            else if (opcode in WRITE_IDS || bc1?.isRead(opcode) == true) answers.add(opcode)
             read(opcode, payload)
         }
         return Fed(state != before || groups != oldGroups || eqId != oldEq, answers)
@@ -199,12 +206,17 @@ public class BaseusTalk(
 
     private fun read(opcode: Int, payload: ByteArray) {
         val value = payload[0].u8()
+        if (bc1 != null && (bc1.isRead(opcode) || bc1.isWrite(opcode))) {
+            bc1.receive(opcode, value)
+            return
+        }
         if (extras.receive(opcode, payload, outbox)) return
         when (opcode) {
             0x02 -> battery(payload)
             0x19 -> if (payload.size >= 5) {
                 val version = if (value <= 1 || payload.be16(1) != 0) payload.be16(1) else payload.be16(3)
                 if (version != 0) publish(Command.FIRMWARE_VERSION, Value.Text("${version shr 12}.${(version shr 8) and 15}.${version and 255}"))
+                state.firmware?.text?.let { bc1?.firmware(it) }
             }
             0x21 -> if (!v2 && payload.size == 3) {
                 val button = product.gestures.firstOrNull { it.button == null && it.slot == value } ?: return
@@ -273,6 +285,8 @@ public class BaseusTalk(
     }
 
     private fun replySize(bytes: ByteArray, offset: Int, code: Int): Int? {
+        // A truncated one-byte BC1 flag must not consume the next AA header.
+        if (bc1 != null && (bc1.isRead(code) || bc1.isWrite(code)) && bytes.getOrNull(offset)?.u8() == 0xaa) return null
         extras.replySize(code)?.let { return it }
         if (peers != null && code in PEER_REPLIES) return BaseusPeers.replySize(bytes, offset, code)
         if (code in BaseusSoundFit.REPLIES && soundFit != null) return 1
@@ -359,6 +373,7 @@ public class BaseusTalk(
         }
         if (noise.isNotEmpty()) add(SettingGroup("noise", SettingTab.HOME, noise))
         val sound = switches.filter { it.tab == SettingTab.SOUND }.mapNotNull(::toggle).toMutableList<Setting>()
+        bc1?.settings?.filterTo(sound) { it.key != "sh_low_latency" }
         spatial?.let { sound.add(Setting.Choice("baseus_spatial_mode", SPATIAL[it], SPATIAL.keys.filter { it != 3 || it == spatial }.map(SPATIAL::getValue))) }
         hearingLimit?.let { sound.add(Setting.Choice("baseus_volume_limit", it.toString(), LIMITS.map(Int::toString))) }
         balance?.let { sound.add(Setting.Level("balance", it, BALANCE_RANGE.first, BALANCE_RANGE.last)) }
@@ -369,7 +384,8 @@ public class BaseusTalk(
         }
         if (sound.isNotEmpty()) add(SettingGroup("sound_effects", SettingTab.SOUND, sound))
         addAll(extras.groups)
-        val device = switches.filter { it.tab == SettingTab.DEVICE }.mapNotNull(::toggle)
+        val device = switches.filter { it.tab == SettingTab.DEVICE }.mapNotNull(::toggle).toMutableList<Setting>()
+        bc1?.settings?.filterTo(device) { it.key == "sh_low_latency" }
         tipSeconds?.let { seconds ->
             add(SettingGroup("baseus_tips", SettingTab.DEVICE, listOf(
                 Setting.Information("baseus_tip_time", "${seconds / 3600} h ${seconds / 60 % 60} min"),
@@ -377,6 +393,7 @@ public class BaseusTalk(
             )))
         }
         if (device.isNotEmpty()) add(SettingGroup("connection", SettingTab.DEVICE, device))
+        bc1?.setup?.takeIf { it.settings.isNotEmpty() }?.let(::add)
         peers?.group(flags[0x96] == 1)?.let(::add)
         lamp?.group?.let(::add)
         val buttons = gestureRows()
@@ -430,6 +447,7 @@ public class BaseusTalk(
     }
 
     override fun change(change: SettingChange): List<ByteArray>? {
+        bc1?.change(change)?.let { return it }
         if (change is SettingChange.Press && change.key == "baseus_tip_reset" && tipSeconds != null) {
             return listOf(ba(0x6b, 1), ba(0x6a))
         }
@@ -526,6 +544,7 @@ public class BaseusTalk(
 
     override fun allowed(message: ByteArray): Boolean {
         if (message.size < 2 || message.size > maxWrite || message[0].u8() != 0xba) return false
+        if (bc1 != null && bc1.isWrite(message[1].u8())) return bc1.allowed(message)
         if ((start() + poll()).any { it.contentEquals(message) }) return true
         // Ringing: either side, on or off, once the earbuds have answered.
         if (hasFind && message.size == 4 && message[1].u8() == 0x10) {
@@ -548,6 +567,7 @@ public class BaseusTalk(
             presets().any { preset -> presetFrames(preset).any(message::contentEquals) }
         if (anc != null && Command.ANC_MODE.labels.keys.any { set(Command.ANC_MODE, it)?.any(message::contentEquals) == true }) return true
         return groups.asSequence().flatMap { it.settings.asSequence() }.any { setting ->
+            if (setting.key.startsWith("baseus_bc1_")) return@any false
             val options = when (setting) {
                 is Setting.Toggle -> listOf(true, false).map { SettingChange.Toggle(setting.key, it) }
                 is Setting.Choice -> setting.options.map { SettingChange.Choice(setting.key, it) }

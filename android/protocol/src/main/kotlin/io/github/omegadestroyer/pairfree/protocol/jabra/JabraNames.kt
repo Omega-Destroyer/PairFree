@@ -22,7 +22,7 @@ public fun JabraModels.fromName(name: String): JabraModel? {
 
 /** The shared screens' model for a Jabra product: earbuds, headphones or neckbands. */
 public fun JabraModels.model(name: String): Model? = fromName(name)?.let { m ->
-    Model(m.name, listOf(m.name), "Jabra", fitKeepsAnc = false, form = if (m.kind == "headset") Form.HEADPHONES else Form.EARBUDS)
+    Model(m.name, listOf(m.name), "Jabra", form = if (m.kind == "headset") Form.HEADPHONES else Form.EARBUDS)
 }
 
 /** Which noise modes a variant's firmware snapshot offers: cancelling and HearThrough. */

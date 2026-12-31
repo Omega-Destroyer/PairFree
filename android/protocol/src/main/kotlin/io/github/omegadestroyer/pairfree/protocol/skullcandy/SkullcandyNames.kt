@@ -59,5 +59,5 @@ public val SkullcandyProduct.form: Form get() = if (enumName in SPEAKERS) Form.S
 
 /** The shared screens' model for a Skullcandy product. */
 public fun SkullcandyModels.model(name: String): Model? = fromName(name)?.let { p ->
-    Model(p.name, listOf(p.name) + p.alternateNames, "Skullcandy", fitKeepsAnc = false, form = p.form)
+    Model(p.name, listOf(p.name) + p.alternateNames, "Skullcandy", form = p.form)
 }

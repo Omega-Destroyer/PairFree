@@ -10,8 +10,8 @@ package io.github.omegadestroyer.pairfree.protocol
  * @property ldacOrMultipoint LDAC and multipoint are one either-or setting: turning one off turns the other on.
  * @property eq the EQ layout the official app writes to this model, when it is known.
  * @property confirmed commands marked per_model that the official app offers on this model.
- * @property fitKeepsAnc the official app leaves the noise mode alone during the fit test;
- *   on other models it turns ANC off first.
+ * @property fitKeepsAnc the noise mode stays as it is during the fit test; false only for
+ *   SOUNDPEATS, whose app turns ANC off first on most models.
  * @property form what the product is, for its battery label and drawing.
  * @property fastPair whether the phone shows Google's Fast Pair battery notification for the
  *   model, as an owner saw it (`fast_pair` in the brand's devices.json); null when not known.
@@ -24,7 +24,7 @@ public data class Model(
     val ldacOrMultipoint: Boolean = false,
     val eq: EqLayout? = null,
     val confirmed: Set<Command> = emptySet(),
-    val fitKeepsAnc: Boolean = false,
+    val fitKeepsAnc: Boolean = true,
     /** SOUNDPEATS 2.5.3's `TouchInversionUtil` shows the touch-disable switch inverted on these firmware codes (and, for its own switch to work, writes it inverted): 1 on the wire means touch is ON. */
     val touchInverted: Boolean = false,
     val form: Form = Form.EARBUDS,

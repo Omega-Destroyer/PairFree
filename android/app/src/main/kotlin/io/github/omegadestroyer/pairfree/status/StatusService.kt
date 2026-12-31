@@ -30,7 +30,6 @@ import io.github.omegadestroyer.pairfree.R
 import io.github.omegadestroyer.pairfree.bluetooth.LinkStatus
 import io.github.omegadestroyer.pairfree.bluetooth.Paired
 import io.github.omegadestroyer.pairfree.hub
-import io.github.omegadestroyer.pairfree.protocol.BatteryLevel
 import io.github.omegadestroyer.pairfree.protocol.Command
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
 import io.github.omegadestroyer.pairfree.protocol.blockedByLdac
@@ -484,21 +483,10 @@ internal object StatusNotification {
     private fun action(context: Context, action: String): PendingIntent =
         PendingIntent.getService(context, action.hashCode(), Intent(context, StatusService::class.java).setAction(action), PendingIntent.FLAG_IMMUTABLE)
 
-    /** Left, case and right, as the earbuds report them: percent, or steps such as 3/5. One battery shows alone. */
     private fun Context.batteryLine(state: EarbudState): String? {
-        fun text(level: BatteryLevel?): String? {
-            val l = level?.level ?: return null
-            return if (level.isPercent) "$l%" else "$l/${level.levels}"
-        }
-        val left = text(state.battery(Command.BATTERY_LEFT))
-        val case = text(state.battery(Command.BATTERY_CASE))
-        val right = text(state.battery(Command.BATTERY_RIGHT))
-        if (right == null && case == null) return left?.let { getString(R.string.status_battery_one, it) }
-        return listOfNotNull(
-            left?.let { getString(R.string.status_battery_left, it) },
-            case?.let { getString(R.string.status_battery_case, it) },
-            right?.let { getString(R.string.status_battery_right, it) },
-        ).joinToString("  ").ifEmpty { null }
+        val battery = BatteryTexts.of(this, state)
+        if (battery.right == null && battery.case == null) return battery.only?.let { getString(R.string.status_battery_one, it) }
+        return listOfNotNull(battery.left, battery.case, battery.right).joinToString("  ").ifEmpty { null }
     }
 
     private fun Context.noiseName(state: EarbudState): String? = when (state.number(Command.ANC_MODE)) {

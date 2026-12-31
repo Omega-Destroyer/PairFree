@@ -9,6 +9,7 @@ import io.github.omegadestroyer.pairfree.protocol.EarbudState
 import io.github.omegadestroyer.pairfree.protocol.Level
 import io.github.omegadestroyer.pairfree.protocol.Setting
 import io.github.omegadestroyer.pairfree.protocol.Value
+import io.github.omegadestroyer.pairfree.protocol.widget.BatteryNote
 import io.github.omegadestroyer.pairfree.protocol.widget.NoiseChoice
 import io.github.omegadestroyer.pairfree.protocol.widget.Sub
 import io.github.omegadestroyer.pairfree.protocol.widget.WidgetGrid
@@ -57,6 +58,7 @@ object WidgetStore {
         is WidgetSlot.Eq -> JSONObject().put("type", "eq").put("profile", slot.profileId)
         is WidgetSlot.EqCycle -> JSONObject().put("type", "eq_cycle").put("profiles", JSONArray(slot.profileIds))
         WidgetSlot.UseForSound -> JSONObject().put("type", "use_for_sound")
+        WidgetSlot.Battery -> JSONObject().put("type", "battery")
         is WidgetSlot.Toggle -> JSONObject().put("type", "toggle").put("key", slot.key)
     }
 
@@ -105,6 +107,7 @@ object WidgetStore {
                 if (ids.size >= 2) WidgetSlot.EqCycle(ids) else WidgetSlot.Empty
             }
             "use_for_sound" -> WidgetSlot.UseForSound
+            "battery" -> WidgetSlot.Battery
             "toggle" -> o.optString("key").takeIf { it.isNotEmpty() }?.let { WidgetSlot.Toggle(it) } ?: WidgetSlot.Empty
             else -> WidgetSlot.Empty
         }
@@ -215,6 +218,22 @@ object WidgetToggles {
 
     /** The state one switch was last seen in; null when the earbuds never showed it. */
     fun stateOf(prefs: SharedPreferences, address: String, key: String): Boolean? = load(prefs, address).firstOrNull { it.first == key }?.second
+}
+
+/** The battery levels the earbuds last reported ([BatteryNote]), kept for the widget's battery button. */
+object WidgetBattery {
+    private const val KEY = "widget_battery_"
+
+    fun load(prefs: SharedPreferences, address: String): String? = prefs.getString(KEY + address, null)
+
+    /** Keeps the levels in [state]; true when they are new. */
+    fun record(prefs: SharedPreferences, address: String, state: EarbudState): Boolean {
+        val kept = load(prefs, address)
+        val note = BatteryNote.of(state, kept)
+        if (note == kept) return false
+        prefs.edit { putString(KEY + address, note) }
+        return true
+    }
 }
 
 /**

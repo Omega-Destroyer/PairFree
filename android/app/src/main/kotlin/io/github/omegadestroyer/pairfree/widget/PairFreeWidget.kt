@@ -7,6 +7,10 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.content.SharedPreferences
+import android.text.SpannableString
+import android.text.Spanned
+import android.text.style.RelativeSizeSpan
 import android.util.SizeF
 import android.view.View
 import android.widget.RemoteViews
@@ -16,10 +20,12 @@ import io.github.omegadestroyer.pairfree.bluetooth.Paired
 import io.github.omegadestroyer.pairfree.hub
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
 import io.github.omegadestroyer.pairfree.protocol.Setting
+import io.github.omegadestroyer.pairfree.protocol.widget.BatteryNote
 import io.github.omegadestroyer.pairfree.protocol.widget.NoiseChoice
 import io.github.omegadestroyer.pairfree.protocol.widget.Sub
 import io.github.omegadestroyer.pairfree.protocol.widget.WidgetGrid
 import io.github.omegadestroyer.pairfree.protocol.widget.WidgetSlot
+import io.github.omegadestroyer.pairfree.status.BatteryTexts
 import io.github.omegadestroyer.pairfree.ui.optionLabel
 import io.github.omegadestroyer.pairfree.ui.sceneLabel
 import io.github.omegadestroyer.pairfree.ui.transparencyLabel
@@ -101,6 +107,22 @@ class PairFreeWidget : AppWidgetProvider() {
             val ids = AppWidgetManager.getInstance(context).getAppWidgetIds(ComponentName(context, PairFreeWidget::class.java))
             return ids.any { id -> WidgetStore.load(context.hub.prefs, id)?.devices?.get(address)?.any { it != WidgetSlot.Empty } == true }
         }
+
+        /** True when some widget has a battery button. */
+        fun showsBattery(context: Context, prefs: SharedPreferences): Boolean {
+            val ids = AppWidgetManager.getInstance(context).getAppWidgetIds(ComponentName(context, PairFreeWidget::class.java))
+            return ids.any { id -> WidgetStore.load(prefs, id)?.devices?.values?.any { WidgetSlot.Battery in it } == true }
+        }
+
+        /** The kept levels for a button, one part a line and the case smaller, as its name is the longest; a dash when none was ever reported. */
+        internal fun battery(texts: BatteryTexts): CharSequence {
+            if (texts.right == null && texts.case == null) return texts.only ?: "-"
+            val lines = listOfNotNull(texts.left, texts.right, texts.case).joinToString("\n") { it.replace(' ', '\u00A0') }
+            val case = texts.case ?: return lines
+            return SpannableString(lines).apply { setSpan(RelativeSizeSpan(CASE_SIZE), length - case.length, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE) }
+        }
+
+        private const val CASE_SIZE = 0.8f
 
         /**
          * Draws the widgets again a few times over the next seconds. When earbuds connect, the Bluetooth link comes first and
@@ -208,6 +230,8 @@ class PairFreeWidget : AppWidgetProvider() {
             val views = RemoteViews(context.packageName, R.layout.widget)
             val look = WidgetLook(context)
             look.fill(views, R.id.widget_root) { it.panel }
+            views.setViewVisibility(R.id.widget_setup, View.GONE)
+            views.setViewVisibility(R.id.widget_row_1, View.VISIBLE)
             views.setViewVisibility(R.id.widget_row_2, if (rows >= 2) View.VISIBLE else View.GONE)
             val visible = WidgetGrid.visibleSlots(cols, rows)
             for (i in 0 until WidgetGrid.SLOTS) {
@@ -219,7 +243,7 @@ class PairFreeWidget : AppWidgetProvider() {
                 }
                 views.setViewVisibility(cell[0], View.VISIBLE)
                 var caption = ""
-                var label = ""
+                var label: CharSequence = ""
                 var active = false
                 when (slot) {
                     WidgetSlot.Empty -> Unit
@@ -243,6 +267,10 @@ class PairFreeWidget : AppWidgetProvider() {
                         caption = context.getString(R.string.widget_caption_sound)
                         label = context.getString(R.string.widget_type_use_for_sound)
                     }
+                    WidgetSlot.Battery -> {
+                        caption = context.getString(if (live) R.string.battery else R.string.disconnected)
+                        label = battery(BatteryTexts.of(context, BatteryNote.state(WidgetBattery.load(context.hub.prefs, address))))
+                    }
                     is WidgetSlot.Toggle -> {
                         caption = context.getString(R.string.widget_caption_toggle)
                         label = WidgetLabels.toggle(context, slot.key)
@@ -255,16 +283,25 @@ class PairFreeWidget : AppWidgetProvider() {
                         active = now != null
                     }
                 }
-                views.setTextViewText(cell[1], caption)
-                views.setTextViewText(cell[2], label)
+                val text = RemoteViews(context.packageName, R.layout.widget_text)
+                text.setTextViewText(R.id.widget_caption, caption)
+                text.setTextViewText(R.id.widget_label, label)
+                if (slot == WidgetSlot.Battery) text.setInt(R.id.widget_label, "setMaxLines", label.lines().size)
                 // The chosen button is filled with the accent; the others are a raised fill inside a hairline edge.
                 look.fill(views, cell[0]) { if (active) it.accent else it.outline }
-                look.fill(views, cell[3]) { if (active) it.accent else it.raised }
-                look.text(views, cell[2]) { if (active) it.onAccent else it.text }
-                look.text(views, cell[1]) { if (active) it.onAccent else it.secondaryText }
+                look.fill(views, cell[1]) { if (active) it.accent else it.raised }
+                look.text(text, R.id.widget_label) { if (active) it.onAccent else it.text }
+                look.text(text, R.id.widget_caption) { if (active) it.onAccent else it.secondaryText }
+                views.removeAllViews(cell[1])
+                views.addView(cell[1], text)
                 views.setFloat(cell[0], "setAlpha", if (live || slot == WidgetSlot.Empty || slot == WidgetSlot.UseForSound) 1f else DIMMED)
                 if (slot != WidgetSlot.Empty) {
-                    views.setContentDescription(cell[0], context.getString(R.string.widget_slot_description, caption, label))
+                    val description = if (slot == WidgetSlot.Battery) {
+                        listOfNotNull(context.getString(R.string.battery), caption.takeUnless { live }, label.lines().joinToString(" ")).joinToString(", ")
+                    } else {
+                        context.getString(R.string.widget_slot_description, caption, label)
+                    }
+                    views.setContentDescription(cell[0], description)
                     // Earbuds that are not connected: the button is dimmed, and a tap does nothing but redraw (WidgetService checks).
                     // It keeps its tap: a dimmed widget that cannot be tapped has no way to wake once Android says the earbuds are back.
                     views.setOnClickPendingIntent(cell[0], WidgetService.tapIntent(context, id, i, address))
@@ -273,16 +310,16 @@ class PairFreeWidget : AppWidgetProvider() {
             return views
         }
 
-        /** The ids of each slot's cell (its edge), caption, label and fill in the layout. */
+        /** The ids of each slot's cell (its edge) and fill in the layout. */
         private val CELLS = listOf(
-            intArrayOf(R.id.widget_slot_0, R.id.widget_caption_0, R.id.widget_label_0, R.id.widget_fill_0),
-            intArrayOf(R.id.widget_slot_1, R.id.widget_caption_1, R.id.widget_label_1, R.id.widget_fill_1),
-            intArrayOf(R.id.widget_slot_2, R.id.widget_caption_2, R.id.widget_label_2, R.id.widget_fill_2),
-            intArrayOf(R.id.widget_slot_3, R.id.widget_caption_3, R.id.widget_label_3, R.id.widget_fill_3),
-            intArrayOf(R.id.widget_slot_4, R.id.widget_caption_4, R.id.widget_label_4, R.id.widget_fill_4),
-            intArrayOf(R.id.widget_slot_5, R.id.widget_caption_5, R.id.widget_label_5, R.id.widget_fill_5),
-            intArrayOf(R.id.widget_slot_6, R.id.widget_caption_6, R.id.widget_label_6, R.id.widget_fill_6),
-            intArrayOf(R.id.widget_slot_7, R.id.widget_caption_7, R.id.widget_label_7, R.id.widget_fill_7),
+            intArrayOf(R.id.widget_slot_0, R.id.widget_fill_0),
+            intArrayOf(R.id.widget_slot_1, R.id.widget_fill_1),
+            intArrayOf(R.id.widget_slot_2, R.id.widget_fill_2),
+            intArrayOf(R.id.widget_slot_3, R.id.widget_fill_3),
+            intArrayOf(R.id.widget_slot_4, R.id.widget_fill_4),
+            intArrayOf(R.id.widget_slot_5, R.id.widget_fill_5),
+            intArrayOf(R.id.widget_slot_6, R.id.widget_fill_6),
+            intArrayOf(R.id.widget_slot_7, R.id.widget_fill_7),
         )
     }
 }

@@ -22,8 +22,9 @@ import io.github.omegadestroyer.pairfree.protocol.ugreen.UgreenSession
  * app's device-registration data lists only SPP/CLASSIC for every current headphone model; no BLE). The app also bundles
  * two older chip SDKs (JieLi, Realtek) for about 37 earlier models that do not speak this schema at all. 22 of the
  * JieLi-chip ones speak JieLi's own RCSP over the same classic RFCOMM channel (`com.ugreen.common.BleUUIDs`'s own
- * per-model table, docs/ugreen/PROTOCOL.md section 2); PairFree reads their battery and firmware through
- * [UgreenLegacyJieliSession]. Eleven more, on Realtek's BBPro chip (the app's own `abMate` family, same classic
+ * per-model table, docs/ugreen/PROTOCOL.md section 2); PairFree reads their battery, firmware and, on a Studio Max2
+ * where the hardware was probed, their JieLi equalizer and key-settings rows through [UgreenLegacyJieliSession].
+ * Eleven more, on Realtek's BBPro chip (the app's own `abMate` family, same classic
  * RFCOMM dispatch and the same standard SPP UUID), get the same two reads through [UgreenRealtekSession]. The rest
  * (two BLE JieLi models, two on a bespoke BLE module) are not covered here (data/completeness.json's
  * `ugreen-legacy-chip-models`). Recognised by the model names of the app's device-registration files and, as a
@@ -38,7 +39,7 @@ object UgreenSpec : BrandSpec(Brand.UGREEN) {
 
     override val offersRecording: Boolean get() = false
 
-    override fun mayHaveEq(device: Paired): Boolean = legacyJieli(device) == null && realtek(device) == null
+    override fun mayHaveEq(device: Paired): Boolean = realtek(device) == null
 
     private fun product(device: Paired): UgreenModel? = UgreenModels.ALL.firstOrNull { it.name == device.model } ?: UgreenModels.fromName(device.name)
 
@@ -106,9 +107,22 @@ private class UgreenDriver(host: DriverHost, private val product: UgreenModel?) 
     }
 }
 
-/** The 22 classic-RFCOMM legacy JieLi models (`UgreenLegacyJieliModels.CLASSIC`): battery and firmware only, read above. */
+/** The 22 classic-RFCOMM legacy JieLi models (`UgreenLegacyJieliModels.CLASSIC`): battery, firmware, EQ and key rows on the probed models. */
 private class UgreenJieliDriver(host: DriverHost, private val model: String) : TalkDriver<ByteArray, UgreenLegacyJieliSession>(host) {
     override fun talk(opened: ControlLink): UgreenLegacyJieliSession = UgreenLegacyJieliSession(model)
+
+    /** The equalizer, once the earbuds have reported attribute 4. */
+    override fun eqSource(device: Paired, model: Model?): EqSource? {
+        val eq = talk?.takeIf { it.eqKnown } ?: return null
+        val target = BandEqTarget(eq)
+        return EqSource(eq.eqPresetNames to eq.eqBandsHz, target.layout, target) { existing -> eq.eqReport?.let { target.reportedAs(it, existing) } }
+    }
+
+    override fun sendEq(frames: List<ByteArray>) {
+        val current = talk ?: return
+        if (!host.connected) return
+        if (send(current, frames, replaces = EQ_WRITE)) publish(current)
+    }
 
     override fun report(info: ReportInfo): String? {
         val current = talk ?: return null
@@ -119,6 +133,7 @@ private class UgreenJieliDriver(host: DriverHost, private val model: String) : T
             appendLine("Model:           $model (legacy JieLi, classic RFCOMM; not the current schema protocol)")
             appendLine("Firmware:        ${current.state.firmware?.text ?: "unknown"}")
             appendLine("Battery:         ${current.state.batteryLeft ?: "-"}/${current.state.batteryRight ?: "-"}/${current.state.batteryCase ?: "-"}")
+            appendLine("Settings read:   ${current.groups.flatMap { it.settings }.joinToString { it.key }}")
             reportTraffic()
             appendLine()
             appendLine("The last answer to each command PairFree asked:")

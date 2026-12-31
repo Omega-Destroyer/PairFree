@@ -87,7 +87,18 @@
     "setting_ugreen_o_key_ai_conversation": "AI conversation (hold to talk)",
     "setting_ugreen_o_key_ai_continuous_chat": "AI continuous chat",
     "setting_ugreen_o_key_ai_recording": "AI recording",
-    "setting_ugreen_o_key_music_mode": "Music mode (classic, bass boost, spatial)"
+    "setting_ugreen_o_key_music_mode": "Music mode (classic, bass boost, spatial)",
+    "setting_ugreen_jieli_key_1_single": "Button 1: single press",
+    "setting_ugreen_jieli_key_1_double": "Button 1: double press",
+    "setting_ugreen_jieli_key_1_triple": "Button 1: triple press",
+    "setting_ugreen_jieli_key_1_long": "Button 1: press and hold",
+    "setting_ugreen_jieli_key_2_single": "Button 2: single press",
+    "setting_ugreen_jieli_key_2_double": "Button 2: double press",
+    "setting_ugreen_jieli_key_2_triple": "Button 2: triple press",
+    "setting_ugreen_jieli_key_2_long": "Button 2: press and hold",
+    "setting_ugreen_o_jieli_key_answer": "Answer call",
+    "setting_ugreen_o_jieli_key_hang_up": "Hang up",
+    "setting_ugreen_o_jieli_key_take_photo": "Take photo"
   },
   "titles": {
     "ugreen_game_mode": "setting_ugreen_game_mode",
@@ -131,7 +142,15 @@
     "ugreen_touch_left_triple": "setting_ugreen_touch_left_triple",
     "ugreen_touch_right_triple": "setting_ugreen_touch_right_triple",
     "ugreen_touch_left_long": "setting_ugreen_touch_left_long",
-    "ugreen_touch_right_long": "setting_ugreen_touch_right_long"
+    "ugreen_touch_right_long": "setting_ugreen_touch_right_long",
+    "ugreen_jieli_key_1_single": "setting_ugreen_jieli_key_1_single",
+    "ugreen_jieli_key_1_double": "setting_ugreen_jieli_key_1_double",
+    "ugreen_jieli_key_1_triple": "setting_ugreen_jieli_key_1_triple",
+    "ugreen_jieli_key_1_long": "setting_ugreen_jieli_key_1_long",
+    "ugreen_jieli_key_2_single": "setting_ugreen_jieli_key_2_single",
+    "ugreen_jieli_key_2_double": "setting_ugreen_jieli_key_2_double",
+    "ugreen_jieli_key_2_triple": "setting_ugreen_jieli_key_2_triple",
+    "ugreen_jieli_key_2_long": "setting_ugreen_jieli_key_2_long"
   },
   "title_prefixes": {},
   "notes": {},
@@ -189,6 +208,18 @@
       "ai_continuous_chat": "setting_ugreen_o_key_ai_continuous_chat",
       "ai_recording": "setting_ugreen_o_key_ai_recording",
       "music_mode": "setting_ugreen_o_key_music_mode"
+    },
+    "ugreen_jieli_key_actions": {
+      "none": "setting_ugreen_o_key_none",
+      "previous": "setting_ugreen_o_key_previous_track",
+      "next": "setting_ugreen_o_key_next_track",
+      "play_pause": "setting_ugreen_o_key_play_pause",
+      "answer": "setting_ugreen_o_jieli_key_answer",
+      "hang_up": "setting_ugreen_o_jieli_key_hang_up",
+      "call_back": "setting_ugreen_o_key_redial",
+      "volume_up": "setting_ugreen_o_key_volume_up",
+      "volume_down": "setting_ugreen_o_key_volume_down",
+      "take_photo": "setting_ugreen_o_jieli_key_take_photo"
     }
   },
   "option_keys": {
@@ -200,7 +231,8 @@
   },
   "option_prefixes": {
     "ugreen_key_": "ugreen_key_actions",
-    "ugreen_touch_": "ugreen_key_actions"
+    "ugreen_touch_": "ugreen_key_actions",
+    "ugreen_jieli_key_": "ugreen_jieli_key_actions"
   },
   "action_start": {
     "ugreen_factory_reset": "setting_ugreen_factory_reset",

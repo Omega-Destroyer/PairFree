@@ -28,6 +28,17 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
+/** One reading for headphones, or each available side and the case for earbuds. */
+internal fun widgetBatteryText(state: EarbudState, live: Boolean, left: String, right: String, case: String): String {
+    if (!live) return "—"
+    fun level(n: Int?) = n?.takeIf { it in 0..100 }?.let { "$it%" }
+    val l = level(state.batteryLeft)
+    val r = level(state.batteryRight)
+    val c = level(state.batteryCase)
+    val buds = if (r == null) l else listOfNotNull(l?.let { left.format(it) }, right.format(r)).joinToString(if (c == null) "\n" else "  ")
+    return listOfNotNull(buds, c?.let { case.format(it) }).joinToString("\n").ifEmpty { "—" }
+}
+
 /** The words on a widget button, for the widget and for its setup screen. */
 object WidgetLabels {
     /**
@@ -223,6 +234,11 @@ class PairFreeWidget : AppWidgetProvider() {
                 var active = false
                 when (slot) {
                     WidgetSlot.Empty -> Unit
+                    WidgetSlot.Battery -> {
+                        caption = context.getString(R.string.battery)
+                        label = widgetBatteryText(state, live, context.getString(R.string.status_battery_left),
+                            context.getString(R.string.status_battery_right), context.getString(R.string.status_battery_case))
+                    }
                     is WidgetSlot.Noise -> {
                         caption = context.getString(R.string.widget_caption_noise)
                         label = WidgetLabels.noise(context, slot.choice)
@@ -255,6 +271,7 @@ class PairFreeWidget : AppWidgetProvider() {
                         active = now != null
                     }
                 }
+                views.setViewVisibility(cell[1], if (slot == WidgetSlot.Battery && '\n' in label) View.GONE else View.VISIBLE)
                 views.setTextViewText(cell[1], caption)
                 views.setTextViewText(cell[2], label)
                 // The chosen button is filled with the accent; the others are a raised fill inside a hairline edge.

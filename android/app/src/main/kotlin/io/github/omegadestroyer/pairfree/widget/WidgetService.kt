@@ -142,6 +142,9 @@ class WidgetService : Service() {
             is WidgetSlot.Eq -> selectEq(device, slot.profileId, null)
             is WidgetSlot.EqCycle -> selectEq(device, null, slot.profileIds)
             is WidgetSlot.Toggle -> flip(slot.key, device)
+            WidgetSlot.Battery -> withTimeoutOrNull(STATE_MS) {
+                connection.state.first { it.batteryLeft != null || it.batteryRight != null || it.batteryCase != null }
+            }
             WidgetSlot.Empty, WidgetSlot.UseForSound -> Unit
         }
     }

@@ -35,6 +35,7 @@ public data class NoiseChoice(val mode: String, val sub: Sub? = null) {
 /** What one of a widget's eight buttons does. */
 public sealed interface WidgetSlot {
     public data object Empty : WidgetSlot
+    public data object Battery : WidgetSlot
     public data class Noise(val choice: NoiseChoice) : WidgetSlot
     public data class NoiseCycle(val choices: List<NoiseChoice>) : WidgetSlot
     public data class Eq(val profileId: String) : WidgetSlot

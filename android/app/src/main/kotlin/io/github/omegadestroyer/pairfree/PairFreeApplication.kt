@@ -76,10 +76,12 @@ private data class WidgetInputs(
     val eq: io.github.omegadestroyer.pairfree.eq.EqState?,
 )
 
-/** The state values the widget cache and its switches read; battery and other updates must not redraw it. */
+/** The state values the widget cache and its switches read; exclude updates unrelated to widget content. */
 private val WIDGET_COMMANDS: Set<Command> = buildSet {
     add(Command.FIRMWARE_VERSION)
+    add(Command.BATTERY_LEFT)
     add(Command.BATTERY_RIGHT)
+    add(Command.BATTERY_CASE)
     add(Command.ANC_MODE)
     add(Command.ANC_LEVEL)
     add(Command.TRANSPARENCY_LEVEL)

@@ -140,9 +140,10 @@ class WidgetConfigActivity : ComponentActivity() {
         val options = remember(device) { WidgetOptions.of(context, device) }
         val slots = WidgetStore.padded(saved.ifEmpty { defaults(options) })
         var editing by remember { mutableStateOf<Int?>(null) }
+        val hasBattery = remember(device) { WidgetNoise.load(context.hub.prefs, device.address)?.hasBattery == true }
         Text(device.shownName, style = Look.type.heading)
         if (options.needsConnection) Text(stringResource(R.string.widget_connect_once), color = Look.colors.secondaryText)
-        if (options.noise.isEmpty() && options.eq.isEmpty()) {
+        if (options.noise.isEmpty() && options.eq.isEmpty() && !hasBattery && WidgetSlot.Battery !in slots) {
             Text(stringResource(R.string.widget_nothing_to_offer), color = Look.colors.secondaryText)
         } else {
             Text(stringResource(R.string.widget_size_hint), color = Look.colors.secondaryText)
@@ -167,7 +168,7 @@ class WidgetConfigActivity : ComponentActivity() {
         }
         AppButton(stringResource(R.string.widget_done), onBack, Modifier.fillMaxWidth(), primary = true)
         editing?.let { index ->
-            SlotDialog(context, options, slots[index], onDismiss = { editing = null }) { slot ->
+            SlotDialog(context, options, slots[index], hasBattery, onDismiss = { editing = null }) { slot ->
                 onChange(slots.toMutableList().also { it[index] = slot })
                 editing = null
             }
@@ -183,6 +184,7 @@ class WidgetConfigActivity : ComponentActivity() {
     }
 
     private fun kindName(slot: WidgetSlot): Int? = when (slot) {
+        WidgetSlot.Battery -> null
         WidgetSlot.Empty -> null
         is WidgetSlot.Noise -> R.string.widget_type_noise
         is WidgetSlot.NoiseCycle -> R.string.widget_type_noise_cycle
@@ -196,6 +198,7 @@ class WidgetConfigActivity : ComponentActivity() {
         val eq = options.eq.toMap()
         fun profile(id: String) = eq[id] ?: context.getString(R.string.widget_profile_missing)
         return when (slot) {
+            WidgetSlot.Battery -> context.getString(R.string.battery)
             WidgetSlot.Empty -> context.getString(R.string.widget_empty_slot)
             is WidgetSlot.Noise -> WidgetLabels.noise(context, slot.choice)
             is WidgetSlot.NoiseCycle -> slot.choices.joinToString(" → ") { WidgetLabels.noise(context, it) }
@@ -208,6 +211,7 @@ class WidgetConfigActivity : ComponentActivity() {
 
     private enum class Kind(val label: Int) {
         EMPTY(R.string.widget_type_empty),
+        BATTERY(R.string.battery),
         NOISE(R.string.widget_type_noise),
         NOISE_CYCLE(R.string.widget_type_noise_cycle),
         EQ(R.string.widget_type_eq),
@@ -218,9 +222,10 @@ class WidgetConfigActivity : ComponentActivity() {
 
     /** Edits one button: its kind, then the choice, or for a toggle the choices to step through in the order ticked. */
     @Composable
-    private fun SlotDialog(context: Context, options: WidgetChoices, slot: WidgetSlot, onDismiss: () -> Unit, onPick: (WidgetSlot) -> Unit) {
+    private fun SlotDialog(context: Context, options: WidgetChoices, slot: WidgetSlot, hasBattery: Boolean, onDismiss: () -> Unit, onPick: (WidgetSlot) -> Unit) {
         val kinds = Kind.entries.filter {
             when (it) {
+                Kind.BATTERY -> hasBattery || slot == WidgetSlot.Battery
                 Kind.EMPTY, Kind.USE_FOR_SOUND -> true
                 Kind.NOISE, Kind.NOISE_CYCLE -> options.noise.isNotEmpty()
                 Kind.EQ, Kind.EQ_CYCLE -> options.eq.isNotEmpty()
@@ -230,6 +235,7 @@ class WidgetConfigActivity : ComponentActivity() {
         var kind by remember {
             mutableStateOf(
                 when (slot) {
+                    WidgetSlot.Battery -> Kind.BATTERY
                     WidgetSlot.Empty -> Kind.EMPTY
                     is WidgetSlot.Noise -> Kind.NOISE
                     is WidgetSlot.NoiseCycle -> Kind.NOISE_CYCLE
@@ -251,7 +257,7 @@ class WidgetConfigActivity : ComponentActivity() {
                     is WidgetSlot.Eq -> listOfNotNull(options.eq.indexOfFirst { it.first == slot.profileId }.takeIf { it >= 0 })
                     is WidgetSlot.EqCycle -> slot.profileIds.mapNotNull { id -> options.eq.indexOfFirst { it.first == id }.takeIf { it >= 0 } }
                     is WidgetSlot.Toggle -> listOfNotNull(options.toggles.indexOf(slot.key).takeIf { it >= 0 })
-                    WidgetSlot.Empty, WidgetSlot.UseForSound -> emptyList()
+                    WidgetSlot.Empty, WidgetSlot.Battery, WidgetSlot.UseForSound -> emptyList()
                 },
             )
         }
@@ -260,10 +266,10 @@ class WidgetConfigActivity : ComponentActivity() {
             Kind.NOISE, Kind.NOISE_CYCLE -> noiseLabels
             Kind.EQ, Kind.EQ_CYCLE -> eqLabels
             Kind.TOGGLE -> options.toggles.map { WidgetLabels.toggle(context, it) }
-            Kind.EMPTY, Kind.USE_FOR_SOUND -> emptyList()
+            Kind.EMPTY, Kind.BATTERY, Kind.USE_FOR_SOUND -> emptyList()
         }
         val valid = when (kind) {
-            Kind.EMPTY, Kind.USE_FOR_SOUND -> true
+            Kind.EMPTY, Kind.BATTERY, Kind.USE_FOR_SOUND -> true
             Kind.NOISE, Kind.EQ, Kind.TOGGLE -> ticked.size == 1
             else -> ticked.size >= 2
         }
@@ -302,6 +308,7 @@ class WidgetConfigActivity : ComponentActivity() {
                         onPick(
                             when (kind) {
                                 Kind.EMPTY -> WidgetSlot.Empty
+                                Kind.BATTERY -> WidgetSlot.Battery
                                 Kind.USE_FOR_SOUND -> WidgetSlot.UseForSound
                                 Kind.NOISE -> WidgetSlot.Noise(options.noise[ticked.single()])
                                 Kind.NOISE_CYCLE -> WidgetSlot.NoiseCycle(ticked.map { options.noise[it] })

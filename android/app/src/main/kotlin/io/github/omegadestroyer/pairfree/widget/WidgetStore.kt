@@ -51,6 +51,7 @@ object WidgetStore {
     private fun slotsOf(a: JSONArray?): List<WidgetSlot> = padded(List(a?.length() ?: 0) { slotFrom(a!!.optJSONObject(it)) })
 
     private fun slotJson(slot: WidgetSlot): JSONObject = when (slot) {
+        WidgetSlot.Battery -> JSONObject().put("type", "battery")
         WidgetSlot.Empty -> JSONObject().put("type", "empty")
         is WidgetSlot.Noise -> choiceJson(slot.choice).put("type", "noise")
         is WidgetSlot.NoiseCycle -> JSONObject().put("type", "noise_cycle").put("choices", JSONArray(slot.choices.map(::choiceJson)))
@@ -104,6 +105,7 @@ object WidgetStore {
                 val ids = List(a?.length() ?: 0) { a!!.optString(it) }.filter { it.isNotEmpty() }
                 if (ids.size >= 2) WidgetSlot.EqCycle(ids) else WidgetSlot.Empty
             }
+            "battery" -> WidgetSlot.Battery
             "use_for_sound" -> WidgetSlot.UseForSound
             "toggle" -> o.optString("key").takeIf { it.isNotEmpty() }?.let { WidgetSlot.Toggle(it) } ?: WidgetSlot.Empty
             else -> WidgetSlot.Empty
@@ -124,10 +126,18 @@ data class WidgetNoise(
     val transparencyLevel: Int?,
     val choices: List<Pair<String, String>>,
     val steps: List<Pair<String, Int>>,
+    val left: Int? = null,
+    val right: Int? = null,
+    val caseLevel: Int? = null,
 ) {
+    val hasBattery: Boolean get() = left != null || right != null || caseLevel != null
+
     /** The state and rows [io.github.omegadestroyer.pairfree.protocol.widget.NoiseChoice.isActive] reads. */
     fun asState(): Pair<EarbudState, List<Setting>> {
         val values = buildMap<Command, Value> {
+            left?.let { put(Command.BATTERY_LEFT, Value.Number(it)) }
+            caseLevel?.let { put(Command.BATTERY_CASE, Value.Number(it)) }
+            right?.let { put(Command.BATTERY_RIGHT, Value.Number(it)) }
             mode?.let { put(Command.ANC_MODE, Value.Number(it)) }
             ancLevel?.let { put(Command.ANC_LEVEL, Value.Levels(listOf(Level(it, true)))) }
             transparencyLevel?.let { put(Command.TRANSPARENCY_LEVEL, Value.Levels(listOf(Level(it, true)))) }
@@ -155,6 +165,9 @@ data class WidgetNoise(
                     o.optInt("transparency_level", -1).takeIf { it >= 0 },
                     pairs("choices").map { it.getString(0) to it.getString(1) },
                     pairs("steps").map { it.getString(0) to it.getInt(1) },
+                    o.optInt("left", -1).takeIf { it in 0..100 },
+                    o.optInt("right", -1).takeIf { it in 0..100 },
+                    o.optInt("case", -1).takeIf { it in 0..100 },
                 )
             }
         } catch (_: JSONException) {
@@ -177,9 +190,13 @@ data class WidgetNoise(
                 // A key the earbuds report now replaces its old values; one they do not show (its mode is off) keeps them.
                 (old?.choices.orEmpty().filter { (k, _) -> k !in choices.map { it.first } } + choices),
                 (old?.steps.orEmpty().filter { (k, _) -> k !in steps.map { it.first } } + steps),
+                state.batteryLeft ?: old?.left,
+                state.batteryRight ?: old?.right,
+                state.batteryCase ?: old?.caseLevel,
             )
-            if (new == old || (new.mode == null && old == null)) return
+            if (new == old || (new.mode == null && !new.hasBattery && old == null)) return
             val o = JSONObject()
+                .put("case", new.caseLevel).put("left", new.left).put("right", new.right)
                 .put("mode", new.mode ?: -1).put("anc_level", new.ancLevel ?: -1).put("transparency_level", new.transparencyLevel ?: -1)
                 .put("choices", JSONArray(new.choices.map { (k, v) -> JSONArray().put(k).put(v) }))
                 .put("steps", JSONArray(new.steps.map { (k, v) -> JSONArray().put(k).put(v) }))

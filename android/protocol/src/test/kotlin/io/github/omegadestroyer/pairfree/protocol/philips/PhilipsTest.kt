@@ -63,11 +63,11 @@ class PhilipsTest {
     fun batteryAndFirmwareFeedPublishTheSharedCommands() {
         val session = PhilipsSession(PhilipsModels.fromName("Philips TAT2139"))
         session.feed(reply(0x8012, *"S1_V1.2.3".toByteArray().map { it.toInt() }.toIntArray()))
-        session.feed(reply(0x80E2, 55))
-        session.feed(reply(0x80E1, 60))
-        session.feed(reply(0x80E3, 70))
+        session.feed(reply(0x80E2, 5))
+        session.feed(reply(0x80E1, 6))
+        session.feed(reply(0x80E3, 7))
         assertEquals("S1_V1.2.3", session.state.firmware?.text)
-        assertEquals(55, session.state.batteryLeft)
+        assertEquals(50, session.state.batteryLeft)
         assertEquals(60, session.state.batteryRight)
         assertEquals(70, session.state.batteryCase)
     }

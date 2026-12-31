@@ -51,7 +51,7 @@ are the brand's own rows (`data/philips/rows.json`), since `Command.DYNAMIC_BASS
 in the generated enum but are not drawn by any shared screen (checked: no reference to either in
 `android/app/src/main/kotlin`), so using them would have shown nothing.
 
-Battery: `GET_LEFTEAR_BATTERY_LEVEL`/`GET_RIGHTEAR_BATTERY_LEVEL`/`GET_CHARGEBOX_BATTERY_LEVEL`, one percent byte
+Battery: `GET_LEFTEAR_BATTERY_LEVEL`/`GET_RIGHTEAR_BATTERY_LEVEL`/`GET_CHARGEBOX_BATTERY_LEVEL`, one byte counting in tens (`MyHome.updateBatIcon` shows it times ten, capped at 100; TAA6219 alone sends a percentage as a second byte)
 each; headphones (one earpiece, no case) only ask the first. Firmware and the chipset vendor string
 (`GET_FW_VERSION`, `GET_CHIPSET_VENDOR`) are plain UTF-8 text, null-padded, decoded the same way the app's own
 `getChipsetVersion`/`getChipsetVendor` do (`Tool.bytesToString`, trimmed). `GET_BATTERY_CHARGE_STATUS` (0x80E0) is a

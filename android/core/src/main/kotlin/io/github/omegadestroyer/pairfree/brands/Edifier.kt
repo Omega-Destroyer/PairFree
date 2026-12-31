@@ -33,10 +33,16 @@ object EdifierSpec : BrandSpec(Brand.EDIFIER) {
 
     override val offersRecording: Boolean get() = false
 
-    private fun product(device: Paired): EdifierModel? = EdifierModels.ALL.firstOrNull { it.name == device.model } ?: EdifierModels.fromName(device.name)
+    private fun product(device: Paired): EdifierModel? = EdifierModels.ALL.firstOrNull { it.name == device.model } ?: fromName(device.name)
+
+    /** The catalogue names a product without the brand ("X2s"); the earbuds report it with it ("EDIFIER X2s", issue #564). */
+    private fun fromName(name: String): EdifierModel? =
+        EdifierModels.fromName(name) ?: EdifierModels.fromName(name.trim().replaceFirst(BRAND_PREFIX, ""))
+
+    private val BRAND_PREFIX = Regex("^edifier\\s+", RegexOption.IGNORE_CASE)
 
     override fun paired(address: String, name: String, uuids: List<String>): Paired? {
-        val known = EdifierModels.fromName(name)
+        val known = fromName(name)
         if (known == null && !name.contains("Edifier", ignoreCase = true)) return null
         return Paired(address, name, brand, EdifierWire.SPP_UUID, known?.name)
     }

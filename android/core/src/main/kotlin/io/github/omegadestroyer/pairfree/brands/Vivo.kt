@@ -9,6 +9,7 @@ import io.github.omegadestroyer.pairfree.protocol.Model
 import io.github.omegadestroyer.pairfree.protocol.vivo.VivoModel
 import io.github.omegadestroyer.pairfree.protocol.vivo.VivoModels
 import io.github.omegadestroyer.pairfree.protocol.vivo.VivoSession
+import io.github.omegadestroyer.pairfree.protocol.vivo.VivoWire
 
 /**
  * vivo and iQOO (and JOVI-branded) TWS earbuds, from com.vivo.vivotws 2.2.41.9 (docs/vivo/PROTOCOL.md). Recognised by the model names of tws_config.json and,
@@ -28,7 +29,7 @@ object VivoSpec : BrandSpec(Brand.VIVO) {
     override fun paired(address: String, name: String, uuids: List<String>): Paired? {
         val known = VivoModels.fromName(name)
         if (known == null && !BRAND_WORDS.any { name.contains(it, ignoreCase = true) }) return null
-        return Paired(address, name, brand, null, known?.name)
+        return Paired(address, name, brand, VivoWire.SPP_SERVICE, known?.name)
     }
 
     override fun model(device: Paired, state: EarbudState): Model {

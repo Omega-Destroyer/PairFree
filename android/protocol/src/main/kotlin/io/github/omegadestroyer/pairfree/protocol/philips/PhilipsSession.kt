@@ -196,9 +196,9 @@ public class PhilipsSession(public val model: PhilipsModel?) : SessionTalk<ByteA
             GET_8001 -> if (p.size >= 4) deviceFeatureConfig = p
             GET_8010 -> chipsetVendor = p.philipsText()
             GET_8012 -> p.philipsText()?.let { publish(Command.FIRMWARE_VERSION, Value.Text(it)) }
-            GET_80E2 -> p.getOrNull(0)?.u8()?.takeIf { it <= 100 }?.let { publish(Command.BATTERY_LEFT, Value.Number(it)) }
-            GET_80E1 -> p.getOrNull(0)?.u8()?.takeIf { it <= 100 }?.let { publish(Command.BATTERY_RIGHT, Value.Number(it)) }
-            GET_80E3 -> p.getOrNull(0)?.u8()?.takeIf { it <= 100 }?.let { publish(Command.BATTERY_CASE, Value.Number(it)) }
+            GET_80E2 -> batteryPercent(p)?.let { publish(Command.BATTERY_LEFT, Value.Number(it)) }
+            GET_80E1 -> batteryPercent(p)?.let { publish(Command.BATTERY_RIGHT, Value.Number(it)) }
+            GET_80E3 -> batteryPercent(p)?.let { publish(Command.BATTERY_CASE, Value.Number(it)) }
             GET_8020 -> if (p.isNotEmpty()) {
                 val b0 = p[0].u8()
                 ancSupport = (0..5).filter { bit -> (b0 shr bit) and 1 == 1 }.toMutableSet().also { modes ->
@@ -238,6 +238,15 @@ public class PhilipsSession(public val model: PhilipsModel?) : SessionTalk<ByteA
             GET_8025 -> p.getOrNull(0)?.u8()?.let { enhanceVoice = (it and 1) == 1 }
             GET_81E3 -> p.getOrNull(0)?.u8()?.takeIf { it in 0..4 }?.let { psapPreset = it }
         }
+    }
+
+    /**
+     * The byte counts in tens (ui.home.MyHome.updateBatIcon caps it at 10 and shows it times ten; issue #581). TAA6219 alone
+     * sends a percentage, as a second byte (blesdk.SdkApi.Get_LeftEar_Battery_Level_Value); with one byte it counts in tens too.
+     */
+    private fun batteryPercent(p: ByteArray): Int? {
+        if (model?.name == "Philips TAA6219" && p.size >= 2) return p[1].u8().takeIf { it <= 100 }
+        return p.getOrNull(0)?.u8()?.takeIf { it <= 100 }?.let { minOf(it * 10, 100) }
     }
 
     private fun publish(command: Command, value: Value) {

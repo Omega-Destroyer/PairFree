@@ -11,6 +11,10 @@ import kotlin.concurrent.atomics.AtomicInt
 import kotlin.time.TimeMark
 import kotlin.time.TimeSource
 import kotlinx.cinterop.addressOf
+import kotlinx.cinterop.alloc
+import kotlinx.cinterop.convert
+import kotlinx.cinterop.memScoped
+import kotlinx.cinterop.ptr
 import kotlinx.cinterop.usePinned
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
@@ -22,13 +26,20 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.io.IOException
+import platform.posix.EAGAIN
+import platform.posix.EINTR
+import platform.posix.EWOULDBLOCK
 import platform.posix.MSG_NOSIGNAL
+import platform.posix.POLLIN
+import platform.posix.POLLOUT
 import platform.posix.SHUT_RDWR
 import platform.posix.close as closeSocket
 import platform.posix.recv
 import platform.posix.send
 import platform.posix.shutdown
 import platform.posix.errno
+import platform.posix.poll
+import platform.posix.pollfd
 
 /**
  * The classic serial channel, over BlueZ's `org.bluez.Profile1` mechanism ([LinuxProfile]): BlueZ itself opens the
@@ -83,8 +94,8 @@ internal class LinuxRfcommLink(
             while (sent < frame.size) {
                 if (!beginIo(fd)) throw IOException("RFCOMM channel closed")
                 val count = try {
-                    frame.usePinned {
-                        send(fd, it.addressOf(sent), (frame.size - sent).toULong(), MSG_NOSIGNAL)
+                    whenReady(fd, POLLOUT) {
+                        frame.usePinned { send(fd, it.addressOf(sent), (frame.size - sent).toULong(), MSG_NOSIGNAL) }
                     }
                 } finally {
                     endIo()
@@ -111,7 +122,7 @@ internal class LinuxRfcommLink(
             if (fd < 0) throw IOException("RFCOMM channel closed")
             if (!beginIo(fd)) throw IOException("RFCOMM channel closed")
             val count = try {
-                buffer.usePinned { recv(fd, it.addressOf(0), buffer.size.toULong(), 0) }
+                whenReady(fd, POLLIN) { buffer.usePinned { recv(fd, it.addressOf(0), buffer.size.toULong(), 0) } }
             } finally {
                 endIo()
             }
@@ -138,6 +149,28 @@ internal class LinuxRfcommLink(
                 return
             }
         }
+    }
+
+    /**
+     * BlueZ hands the RFCOMM descriptor over non-blocking, so a [call] with nothing to do fails with EAGAIN: that is not the
+     * end of the channel (issues #558 and #591; the fix is pull request #577's). Waits with `poll` for [events] and tries
+     * again; returns what [call] returned, or -1 on a real failure. Runs inside [beginIo]/[endIo], so close()'s shutdown
+     * ends the wait and the descriptor cannot be reused underneath it.
+     */
+    private fun whenReady(fd: Int, events: Int, call: () -> Long): Long = memScoped {
+        val waiting = alloc<pollfd>()
+        waiting.fd = fd
+        waiting.events = events.convert()
+        while (true) {
+            val count = call()
+            if (count >= 0L) return@memScoped count
+            val failure = errno
+            if (failure == EINTR) continue
+            if (failure != EAGAIN && failure != EWOULDBLOCK) break
+            waiting.revents = 0
+            if (poll(waiting.ptr, 1.convert(), -1) < 0 && errno != EINTR) break
+        }
+        -1L
     }
 
     private companion object {

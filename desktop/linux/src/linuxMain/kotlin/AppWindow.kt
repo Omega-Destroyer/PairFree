@@ -249,7 +249,9 @@ private fun onCloseRequest(window: CPointer<GtkWidget>?) {
 fun runAppWindow(settings: DesktopSettings, settingsPath: String, create: (Host, invalidate: () -> Unit) -> DesktopApp) {
     State.settings = settings
     State.settingsPath = settingsPath
-    val gtkApp = gtk_application_new("io.github.omegadestroyer.PairFree", G_APPLICATION_FLAGS_NONE) ?: return
+    // A sandboxed app may only own its own app id on the session bus, and the Flatpak's is spelled differently (issue #570).
+    val appId = getenv("FLATPAK_ID")?.toKString() ?: "io.github.omegadestroyer.PairFree"
+    val gtkApp = gtk_application_new(appId, G_APPLICATION_FLAGS_NONE) ?: return
     State.gtkApp = gtkApp
     pendingCreate = create
     connect(gtkApp, "activate", onActivate)

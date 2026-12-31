@@ -761,6 +761,18 @@ class DenonPerlSessionTest {
     }
 
     @Test
+    fun anUnknownCurveHidesOnlyTheEqualizer() {
+        start(3)
+        val read = send(4)
+        receive(read, reply(4, original.copyOf().apply { this[0] = 0x7f }))
+        assertNull(s.bandEq)
+        assertNull(row("eq"))
+        assertEquals("ready", info("eq_status"))
+        assertEquals("profile_2", info("eq_profile"))
+        assertTrue(s.allowed(s.takeOutbox().single()))
+    }
+
+    @Test
     fun rejectUnknownLayoutsAndKeepUntouchedFieldsByteForByte() {
         assertNull(DenonProEq.parse(original.dropLast(1).toByteArray()))
         for (offset in listOf(0, 2, 4, 6, 10, 16, 22, 23, 26, 30, 31)) {

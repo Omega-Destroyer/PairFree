@@ -28,7 +28,8 @@ convention. `J0` is the nonce followed by a big-endian 32-bit counter, with bit 
 Each direction starts at 1. The proofs authenticate empty plaintext with the challenge (app) or the literal
 `Kyle is awesome!` (device) as additional data. Verify the device proof before sending any settings command.
 After the proofs, start each direction at 2, use empty additional data, and advance by `1 + floor(length / 16)`
-for that direction's plaintext length. Seal only when the conversation sends the request. No automatic retries.
+for that direction's plaintext length (`aes_gcm_ae` at `32E8` in `libnura-crypto.so` advances the stored counter
+once for `J0`, then its helper at `34D8` once per full block and not for a partial one; checked 2026-12-31). Seal only when the conversation sends the request. No automatic retries.
 
 ## Authenticated settings
 
@@ -130,6 +131,7 @@ curve. PairFree uses the full save operation. It does not send the separate live
 The PS key is an EQ record, separate from the device credential. Its header is three little-endian u16s:
 `1001`, `0000`, `0018` (24 words). Each 32-bit word stores the high 16 bits first, with each half
 little-endian. Word 0 is bypass (0 on, 1 off), word 1 the processing mode, word 2 the band count.
+If the record does not parse, PairFree leaves the editor out for that profile and keeps the other settings.
 Keep word 3 verbatim. The app's `toData` writes a fixed-point value there; `fromData` reads word 2
 for that value. Both words held 5 on the tested device.
 

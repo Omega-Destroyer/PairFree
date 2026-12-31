@@ -78,6 +78,8 @@ internal class DenonPerlSession(private val pro: Boolean, private val hasEq: Boo
     private var writing: DenonProEq.Curve? = null
     var eq: DenonProEq? = null
         private set
+    // This profile's curve has a layout PairFree does not know: leave the editor out, keep the other settings.
+    private var eqUnknown = false
 
     val groups: List<SettingGroup> get() = listOf(access) + controls?.groups.orEmpty()
 
@@ -370,9 +372,10 @@ internal class DenonPerlSession(private val pro: Boolean, private val hasEq: Boo
             Step.READ -> {
                 val previous = eq
                 if (previous == null) {
-                    val read = DenonProEq.parse(data) ?: return false
+                    val read = DenonProEq.parse(data)
                     eq = read
-                    desired = read.initial
+                    desired = read?.initial
+                    eqUnknown = read == null
                 } else {
                     // Check the complete PS key, including the filter definitions we left untouched.
                     val written = writing ?: return false
@@ -475,7 +478,7 @@ internal class DenonPerlSession(private val pro: Boolean, private val hasEq: Boo
             controls = DenonPerlControls(pro, slot)
         }
         when {
-            hasEq && eq == null -> schedule(Step.READ)
+            hasEq && eq == null && !eqUnknown -> schedule(Step.READ)
             desired != eq?.confirmed -> schedule(Step.SAVE)
             else -> advance(profileChecked = true)
         }
@@ -512,6 +515,7 @@ internal class DenonPerlSession(private val pro: Boolean, private val hasEq: Boo
         occupied.clear()
         switching = null
         eq = null
+        eqUnknown = false
         writing = null
         desired = null
     }

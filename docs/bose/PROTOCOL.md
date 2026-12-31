@@ -30,6 +30,12 @@ The app and widget use the actual 4.1 result. A later read verifies the change.
 See the [Android test report](../../data/bose/reports/0023_1.3.3.txt) and the synthetic
 frames in `data/bose/qce_test_vectors.json`.
 
+The Bose QC Earbuds app is not among PairFree's reference apps, and Bose's main app (13.3.4) holds none of this
+(checked 2026-12-31: every split searched for the three UUIDs and the schema and action names). The service, method,
+field and enum numbers for the device, hearing, low latency and button messages were checked against the same Bragi
+schemas as Skullcandy's app ships, and all match. The UUIDs, the action strings and the EQ group numbers rest on the
+test report.
+
 ### Sound and controls
 
 The optional settings are discovered after a verified mode read, so a failed

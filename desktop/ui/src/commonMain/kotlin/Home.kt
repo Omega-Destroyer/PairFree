@@ -32,7 +32,7 @@ internal class HomeScreen(
     fun build(wide: Boolean, extra: List<Widget> = emptyList()): Widget {
         val header = header()
         val battery = battery()
-        val noise = if (state.supports(Command.ANC_MODE) && model?.code != "A3954") noiseControl() else null
+        val noise = if (state.supports(Command.ANC_MODE) && model?.code != "A3954" && state.noiseModeValues?.isEmpty() != true) noiseControl() else null
         val switches = quickSwitches()
         val left = listOfNotNull(battery)
         val right = listOfNotNull(noise, switches) + extra

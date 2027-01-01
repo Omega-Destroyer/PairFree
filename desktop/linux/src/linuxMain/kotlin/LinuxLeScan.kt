@@ -273,6 +273,94 @@ internal object LinuxLeScan {
         return found?.let(::LinuxLeTarget)
     }
 
+    /** A BlueZ device already known/paired by exact Name or Alias, without scanning for an advert. */
+    suspend fun findKnownLe(names: List<String>, log: (String) -> Unit): LeTarget? = withContext(Dispatchers.IO) {
+        val connection = connect()
+        try {
+            val reply = managedObjects(connection)
+            try {
+                val objects = g_variant_get_child_value(reply, 0u) ?: return@withContext null
+                try {
+                    val iterator = g_variant_iter_new(objects) ?: return@withContext null
+                    try {
+                        while (true) {
+                            val entry = g_variant_iter_next_value(iterator) ?: break
+                            try {
+                                val interfaces = g_variant_get_child_value(entry, 1u)
+                                try {
+                                    val properties = interfaces?.let { g_variant_lookup_value(it, DEVICE.cstr, null) }
+                                    try {
+                                        if (properties != null) {
+                                            val address = stringProperty(properties, "Address")
+                                            val name = stringProperty(properties, "Name")?.takeIf(String::isNotBlank)
+                                                ?: stringProperty(properties, "Alias")?.takeIf(String::isNotBlank)
+                                            if (address != null && name != null && names.any { it.equals(name, ignoreCase = true) }) {
+                                                log("known BlueZ device found: $name")
+                                                return@withContext LinuxLeTarget(address)
+                                            }
+                                        }
+                                    } finally {
+                                        properties?.let(::g_variant_unref)
+                                    }
+                                } finally {
+                                    interfaces?.let(::g_variant_unref)
+                                }
+                            } finally {
+                                g_variant_unref(entry)
+                            }
+                        }
+                    } finally {
+                        g_variant_iter_free(iterator)
+                    }
+                } finally {
+                    g_variant_unref(objects)
+                }
+            } finally {
+                g_variant_unref(reply)
+            }
+            log("no known BlueZ device named $names")
+            null
+        } finally {
+            g_object_unref(connection)
+        }
+    }
+
+    /** Drops a stale/foreign LE connection to the BlueZ device at [address] before a fresh GATT connect. */
+    fun disconnectLe(address: String) {
+        val connection = connect()
+        try {
+            val reply = managedObjects(connection)
+            try {
+                val objects = g_variant_get_child_value(reply, 0u) ?: return
+                try {
+                    val iterator = g_variant_iter_new(objects) ?: return
+                    try {
+                        while (true) {
+                            val entry = g_variant_iter_next_value(iterator) ?: break
+                            try {
+                                val path = g_variant_get_child_value(entry, 0u) ?: continue
+                                val interfaces = g_variant_get_child_value(entry, 1u)
+                                try {
+                                    val properties = interfaces?.let { g_variant_lookup_value(it, DEVICE.cstr, null) }
+                                    try {
+                                        if (properties != null && stringProperty(properties, "Address")?.equals(address, ignoreCase = true) == true) {
+                                            val devicePath = g_variant_get_string(path, null)?.toKString() ?: return
+                                            runCatching { call(connection, devicePath, DEVICE, "Disconnect", g_variant_new("()".cstr), CALL_MS) }
+                                            return
+                                        }
+                                    } finally { properties?.let(::g_variant_unref) }
+                                } finally {
+                                    g_variant_unref(path)
+                                    interfaces?.let(::g_variant_unref)
+                                }
+                            } finally { g_variant_unref(entry) }
+                        }
+                    } finally { g_variant_iter_free(iterator) }
+                } finally { g_variant_unref(objects) }
+            } finally { g_variant_unref(reply) }
+        } finally { g_object_unref(connection) }
+    }
+
     /** Discovery filter: LE only, and repeat adverts so a name or manufacturer data that arrives later is seen. */
     private fun discoveryFilter(): CPointer<GVariant> = memScoped {
         val builder = alloc<GVariantBuilder>()

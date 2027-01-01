@@ -1,0 +1,80 @@
+{
+  "brand": "bang_olufsen",
+  "class": "BangOlufsen",
+  "prefix": [
+    "bang_olufsen_"
+  ],
+  "strings": {
+    "setting_bang_olufsen_adaptive": "Adaptive ANC",
+    "setting_bang_olufsen_adaptive_on": "On",
+    "setting_bang_olufsen_volume": "Volume",
+    "setting_bang_olufsen_tone_x": "Beosonic X: Warm \u2194 Bright",
+    "setting_bang_olufsen_tone_y": "Beosonic Y: Relaxed \u2194 Energetic",
+    "setting_bang_olufsen_tone_z": "Beosonic Z: Bass / low end",
+    "setting_bang_olufsen_wind_noise": "Wind noise reduction",
+    "setting_bang_olufsen_battery_health": "Battery health",
+    "setting_bang_olufsen_battery_remaining": "Battery remaining",
+    "setting_bang_olufsen_battery_charging": "Charging state",
+    "setting_bang_olufsen_auto_standby": "Automatic standby"
+  },
+  "titles": {
+    "bang_olufsen_noise": "noise_control",
+    "bang_olufsen_adaptive": "setting_bang_olufsen_adaptive",
+    "bang_olufsen_volume": "setting_bang_olufsen_volume",
+    "bang_olufsen_tone_x": "setting_bang_olufsen_tone_x",
+    "bang_olufsen_tone_y": "setting_bang_olufsen_tone_y",
+    "bang_olufsen_tone_z": "setting_bang_olufsen_tone_z",
+    "bang_olufsen_wind_noise": "setting_bang_olufsen_wind_noise",
+    "bang_olufsen_battery_health": "setting_bang_olufsen_battery_health",
+    "bang_olufsen_battery_remaining": "setting_bang_olufsen_battery_remaining",
+    "bang_olufsen_battery_charging": "setting_bang_olufsen_battery_charging",
+    "bang_olufsen_auto_standby": "setting_bang_olufsen_auto_standby"
+  },
+  "title_prefixes": {},
+  "notes": {},
+  "groups": {
+    "bang_olufsen_sound": "setting_group_sound",
+    "bang_olufsen_device": "setting_group_other"
+  },
+  "group_notes": {},
+  "options": {
+    "t_bang_olufsen_noise": {
+      "*": [
+        "action_off"
+      ],
+      "anc": [
+        "anc_cancelling"
+      ],
+      "transparency": [
+        "anc_transparency"
+      ]
+    },
+    "t_bang_olufsen_switch": {
+      "off": [
+        "action_off"
+      ],
+      "on": [
+        "setting_bang_olufsen_adaptive_on"
+      ]
+    }
+  },
+  "option_keys": {
+    "bang_olufsen_noise": "t_bang_olufsen_noise",
+    "bang_olufsen_adaptive": "t_bang_olufsen_switch",
+    "bang_olufsen_wind_noise": "t_bang_olufsen_switch",
+    "bang_olufsen_auto_standby": "t_bang_olufsen_switch"
+  },
+  "option_prefixes": {},
+  "action_start": {},
+  "action_stop": {},
+  "levels": {},
+  "links": {},
+  "information_words": [],
+  "behaviours": {},
+  "text_dialogs": {},
+  "confirm": {
+    "choices": {},
+    "actions": {},
+    "harmless": []
+  }
+}

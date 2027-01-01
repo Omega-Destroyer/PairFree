@@ -583,6 +583,7 @@ object Brands {
             EdifierSpec,
             VivoSpec,
             DenonSpec,
+            BangOlufsenSpec,
         )
     }
 

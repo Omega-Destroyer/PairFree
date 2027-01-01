@@ -126,9 +126,10 @@ public class Conversation<M>(
                 }
             } catch (e: CancellationException) {
                 throw e
-            } catch (_: Exception) {
+            } catch (e: Exception) {
                 // A brand's fault (a bad message, a wire failure): close the channel so the reader, EarbudsConnection
                 // and any reconnect schedule notice too, instead of a sender that silently stops sending forever.
+                log?.invoke("sender stopped: ${e.message}")
                 wire.close()
             }
         }

@@ -219,6 +219,10 @@ interface Transport {
     fun propertyGatt(target: LeTarget, aliases: Map<Int, String>, log: (String) -> Unit): PropertyGattChannel =
         throw IOException("GATT property access is unavailable on this system")
 
+    /** Like [propertyGatt], with [notify] false when the caller only reads and must not subscribe to notify characteristics. */
+    fun propertyGatt(target: LeTarget, aliases: Map<Int, String>, log: (String) -> Unit, notify: Boolean): PropertyGattChannel =
+        propertyGatt(target, aliases, log)
+
     /** The AirPods' channel (classic L2CAP), where [opensAppleChannel]. */
     fun appleChannel(address: String, log: (String) -> Unit): ControlLink
 
@@ -245,6 +249,12 @@ interface Transport {
 
     /** Finds the paired address on LE or the single nearby device with an exact name match. */
     suspend fun findNamedLe(names: List<String>, address: String, log: (String) -> Unit): LeTarget?
+
+    /** Finds a device BlueZ already knows (paired/remembered) by an exact name or alias, without requiring an active advert. */
+    suspend fun findKnownLe(names: List<String>, log: (String) -> Unit): LeTarget? = null
+
+    /** Drops an existing LE connection to [target] before a caller starts a fresh GATT connection. */
+    suspend fun disconnectLe(target: LeTarget) {}
 
     /**
      * Scans for the advert of TOZO earbuds paired at [address], which carries that address, and returns the product mark in it with the device that sent it

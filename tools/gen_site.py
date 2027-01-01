@@ -519,6 +519,15 @@ BRANDS = [
         ],
         notes="The shared driver was tested on PerL Pro firmware 450215 over Windows Bluetooth. PerL and PerL Pro are read-only: changing their settings requires authentication through Denon Headphones. The AH models have not been tested on hardware yet.",
     ),
+    dict(
+        slug="bang_olufsen", page="bang_olufsen", name="Bang & Olufsen", app="Bang & Olufsen",
+        title="Open-source Bang & Olufsen alternative",
+        lead="PairFree is a free, open-source Android and Windows app that controls Bang & Olufsen earbuds and headphones without the Bang & Olufsen app: no account, no internet access.",
+        does=[
+            "SCAFFOLD: what PairFree controls for Bang & Olufsen.",
+        ],
+        notes="Bang & Olufsen support is read from the Bang & Olufsen app. It has not been tried with PairFree on any product yet.",
+    ),
 ]
 
 QUESTIONS = [

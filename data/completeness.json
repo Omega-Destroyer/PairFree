@@ -14207,6 +14207,19 @@
           "expect": "some"
         }
       ]
+    },
+    {
+      "id": "bang_olufsen-brand-build",
+      "brand": "bang_olufsen",
+      "models": [
+        "All Bang & Olufsen products"
+      ],
+      "status": "open",
+      "what": "Bang & Olufsen is scaffolded (tools/new_brand.py): the session, the brand and the data are to be written from docs/bang_olufsen/ (docs/ADDING_A_VENDOR.md).",
+      "reported": "research pull request",
+      "needs": "The integration itself; no user input.",
+      "read": [],
+      "evidence": []
     }
   ]
 }

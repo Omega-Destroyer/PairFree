@@ -3095,6 +3095,17 @@
     <string name="option_tech_video">Video</string>
     <string name="option_tech_volume_down">Volume down</string>
     <string name="option_tech_volume_up">Volume up</string>
+    <string name="setting_bang_olufsen_adaptive">Adaptive ANC</string>
+    <string name="setting_bang_olufsen_adaptive_on">On</string>
+    <string name="setting_bang_olufsen_auto_standby">Automatic standby</string>
+    <string name="setting_bang_olufsen_battery_charging">Charging state</string>
+    <string name="setting_bang_olufsen_battery_health">Battery health</string>
+    <string name="setting_bang_olufsen_battery_remaining">Battery remaining</string>
+    <string name="setting_bang_olufsen_tone_x">Beosonic X: Warm ↔ Bright</string>
+    <string name="setting_bang_olufsen_tone_y">Beosonic Y: Relaxed ↔ Energetic</string>
+    <string name="setting_bang_olufsen_tone_z">Beosonic Z: Bass / low end</string>
+    <string name="setting_bang_olufsen_volume">Volume</string>
+    <string name="setting_bang_olufsen_wind_noise">Wind noise reduction</string>
     <string name="setting_boat_anc_profile">Noise cancelling profile</string>
     <string name="setting_boat_anc_strength">Noise cancelling strength</string>
     <string name="setting_boat_case_call_double">Case: tap twice declines a call</string>

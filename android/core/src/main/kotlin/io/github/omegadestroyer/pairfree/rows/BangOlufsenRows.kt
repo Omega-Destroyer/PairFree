@@ -6,6 +6,7 @@ object BangOlufsenRows {
     val data = RowData(
         titles = mapOf(
             "bang_olufsen_adaptive" to "setting_bang_olufsen_adaptive",
+            "bang_olufsen_auto_standby" to "setting_bang_olufsen_auto_standby",
             "bang_olufsen_battery_charging" to "setting_bang_olufsen_battery_charging",
             "bang_olufsen_battery_health" to "setting_bang_olufsen_battery_health",
             "bang_olufsen_battery_remaining" to "setting_bang_olufsen_battery_remaining",
@@ -33,6 +34,7 @@ object BangOlufsenRows {
         ),
         optionKeys = mapOf(
             "bang_olufsen_adaptive" to "t_bang_olufsen_switch",
+            "bang_olufsen_auto_standby" to "t_bang_olufsen_switch",
             "bang_olufsen_noise" to "t_bang_olufsen_noise",
             "bang_olufsen_wind_noise" to "t_bang_olufsen_switch",
         ),

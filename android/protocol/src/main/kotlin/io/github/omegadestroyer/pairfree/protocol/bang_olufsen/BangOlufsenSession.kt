@@ -22,7 +22,7 @@ public object BangOlufsenProperties {
             if (caps.batteryExtended) put(BangOlufsenWire.ALIAS_BATTERY_EXTENDED, BangOlufsenWire.UUID_BATTERY_EXTENDED)
             put(BangOlufsenWire.ALIAS_VOLUME, BangOlufsenWire.UUID_VOLUME)
             if (caps.toneTouchV2) put(BangOlufsenWire.ALIAS_TONE_TOUCH, BangOlufsenWire.UUID_TONE_TOUCH)
-            if (caps.windNoise) put(BangOlufsenWire.ALIAS_HEADPHONE_FUNCTION, BangOlufsenWire.UUID_HEADPHONE_FUNCTION)
+            if (caps.windNoise || caps.automaticStandby) put(BangOlufsenWire.ALIAS_HEADPHONE_FUNCTION, BangOlufsenWire.UUID_HEADPHONE_FUNCTION)
         }
     }
 
@@ -38,6 +38,7 @@ public class BangOlufsenSession(public val model: BangOlufsenModel?) : SessionTa
 
     private var adaptive: Boolean? = null
     private var windNoise: Boolean? = null
+    private var autoStandby: Boolean? = null
     private var gva: ByteArray? = null
     private var volume: Int? = null
     private var toneX: Float? = null
@@ -55,7 +56,7 @@ public class BangOlufsenSession(public val model: BangOlufsenModel?) : SessionTa
             if (caps.batteryExtended) add(BangOlufsenWire.ALIAS_BATTERY_EXTENDED)
             add(BangOlufsenWire.ALIAS_VOLUME)
             if (caps.toneTouchV2) add(BangOlufsenWire.ALIAS_TONE_TOUCH)
-            if (caps.windNoise) add(BangOlufsenWire.ALIAS_HEADPHONE_FUNCTION)
+            if (caps.windNoise || caps.automaticStandby) add(BangOlufsenWire.ALIAS_HEADPHONE_FUNCTION)
         }
 
     override val groups: List<SettingGroup>
@@ -74,13 +75,15 @@ public class BangOlufsenSession(public val model: BangOlufsenModel?) : SessionTa
                 }
             }
             if (sound.isNotEmpty()) add(SettingGroup("bang_olufsen_sound", SettingTab.SOUND, sound))
-            if (caps.batteryExtended) extended?.let { e ->
-                add(SettingGroup("bang_olufsen_device", SettingTab.DEVICE, listOf(
-                    Setting.Information(HEALTH, "${e.health}%"),
-                    Setting.Information(REMAINING, minutesText(e.minutesEmpty)),
-                    Setting.Information(CHARGING, if (e.charging) "Charging" else "On battery"),
-                )))
+            val device = buildList {
+                if (caps.automaticStandby) autoStandby?.let { add(Setting.Toggle(AUTO_STANDBY, it)) }
+                if (caps.batteryExtended) extended?.let { e ->
+                    add(Setting.Information(HEALTH, "${e.health}%"))
+                    add(Setting.Information(REMAINING, minutesText(e.minutesEmpty)))
+                    add(Setting.Information(CHARGING, if (e.charging) "Charging" else "On battery"))
+                }
             }
+            if (device.isNotEmpty()) add(SettingGroup("bang_olufsen_device", SettingTab.DEVICE, device))
         }
 
     override fun start(): List<ByteArray> = buildList {
@@ -89,7 +92,7 @@ public class BangOlufsenSession(public val model: BangOlufsenModel?) : SessionTa
         if (caps.batteryExtended) add(read(BangOlufsenWire.ALIAS_BATTERY_EXTENDED))
         add(read(BangOlufsenWire.ALIAS_VOLUME))
         if (caps.toneTouchV2) add(read(BangOlufsenWire.ALIAS_TONE_TOUCH))
-        if (caps.windNoise) add(read(BangOlufsenWire.ALIAS_HEADPHONE_FUNCTION))
+        if (caps.windNoise || caps.automaticStandby) add(read(BangOlufsenWire.ALIAS_HEADPHONE_FUNCTION))
     }
 
     override fun poll(): List<ByteArray> = listOf(read(BangOlufsenWire.ALIAS_BATTERY), read(BangOlufsenWire.ALIAS_AUDIO_CONTROL))
@@ -109,7 +112,7 @@ public class BangOlufsenSession(public val model: BangOlufsenModel?) : SessionTa
                 BangOlufsenWire.ALIAS_AUDIO_CONTROL -> allowedAudioWrite(out.value)
                 BangOlufsenWire.ALIAS_VOLUME -> out.value.size == 1 && (out.value[0].toInt() and 0xFF) in 0..127
                 BangOlufsenWire.ALIAS_TONE_TOUCH -> caps.toneTouchV2 && out.value.size == 6
-                BangOlufsenWire.ALIAS_HEADPHONE_FUNCTION -> caps.windNoise && out.value.size == 4
+                BangOlufsenWire.ALIAS_HEADPHONE_FUNCTION -> (caps.windNoise || caps.automaticStandby) && out.value.size == 4
                 else -> false
             }
             else -> false
@@ -154,7 +157,12 @@ public class BangOlufsenSession(public val model: BangOlufsenModel?) : SessionTa
             WIND -> if (!caps.windNoise) null else {
                 windNoise = change.on
                 pendingReads += BangOlufsenWire.ALIAS_HEADPHONE_FUNCTION
-                listOf(writeHeadphone(change.on))
+                listOf(writeHeadphone(wind = change.on))
+            }
+            AUTO_STANDBY -> if (!caps.automaticStandby) null else {
+                autoStandby = change.on
+                pendingReads += BangOlufsenWire.ALIAS_HEADPHONE_FUNCTION
+                listOf(writeHeadphone(auto = change.on))
             }
             else -> null
         }
@@ -202,7 +210,7 @@ public class BangOlufsenSession(public val model: BangOlufsenModel?) : SessionTa
                 BangOlufsenWire.ALIAS_BATTERY_EXTENDED -> parseExtended(incoming.value)
                 BangOlufsenWire.ALIAS_VOLUME -> parseVolume(incoming.value)
                 BangOlufsenWire.ALIAS_TONE_TOUCH -> if (caps.toneTouchV2) parseTone(incoming.value)
-                BangOlufsenWire.ALIAS_HEADPHONE_FUNCTION -> if (caps.windNoise) parseHeadphone(incoming.value)
+                BangOlufsenWire.ALIAS_HEADPHONE_FUNCTION -> if (caps.windNoise || caps.automaticStandby) parseHeadphone(incoming.value)
             }
         }
         return Fed(before != (state to groups), answers = listOf(incoming.short))
@@ -278,6 +286,7 @@ public class BangOlufsenSession(public val model: BangOlufsenModel?) : SessionTa
         if (data.size != 4) return
         gva = data.copyOf()
         windNoise = (data[3].toInt() and 0xFF) == 1
+        autoStandby = (data[2].toInt() and 0xFF) == 1
     }
 
     private fun decodeFraction(data: ByteArray, offset: Int): Float {
@@ -305,9 +314,10 @@ public class BangOlufsenSession(public val model: BangOlufsenModel?) : SessionTa
         return GattEnvelope.write(BangOlufsenWire.ALIAS_TONE_TOUCH, x + y + z)
     }
 
-    private fun writeHeadphone(wind: Boolean): ByteArray {
+    private fun writeHeadphone(wind: Boolean? = null, auto: Boolean? = null): ByteArray {
         val base = (gva ?: byteArrayOf(0, 0, 1, 0)).copyOf()
-        base[3] = if (wind) 1 else 0
+        if (wind != null) base[3] = if (wind) 1 else 0
+        if (auto != null) base[2] = if (auto) 1 else 0
         return GattEnvelope.write(BangOlufsenWire.ALIAS_HEADPHONE_FUNCTION, base)
     }
 
@@ -351,6 +361,7 @@ public class BangOlufsenSession(public val model: BangOlufsenModel?) : SessionTa
         const val NOISE = "bang_olufsen_noise"
         const val ADAPTIVE = "bang_olufsen_adaptive"
         const val WIND = "bang_olufsen_wind_noise"
+        const val AUTO_STANDBY = "bang_olufsen_auto_standby"
         const val VOLUME = "bang_olufsen_volume"
         const val TONE_X = "bang_olufsen_tone_x"
         const val TONE_Y = "bang_olufsen_tone_y"

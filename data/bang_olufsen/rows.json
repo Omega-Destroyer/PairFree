@@ -14,7 +14,8 @@
     "setting_bang_olufsen_wind_noise": "Wind noise reduction",
     "setting_bang_olufsen_battery_health": "Battery health",
     "setting_bang_olufsen_battery_remaining": "Battery remaining",
-    "setting_bang_olufsen_battery_charging": "Charging state"
+    "setting_bang_olufsen_battery_charging": "Charging state",
+    "setting_bang_olufsen_auto_standby": "Automatic standby"
   },
   "titles": {
     "bang_olufsen_noise": "noise_control",
@@ -26,7 +27,8 @@
     "bang_olufsen_wind_noise": "setting_bang_olufsen_wind_noise",
     "bang_olufsen_battery_health": "setting_bang_olufsen_battery_health",
     "bang_olufsen_battery_remaining": "setting_bang_olufsen_battery_remaining",
-    "bang_olufsen_battery_charging": "setting_bang_olufsen_battery_charging"
+    "bang_olufsen_battery_charging": "setting_bang_olufsen_battery_charging",
+    "bang_olufsen_auto_standby": "setting_bang_olufsen_auto_standby"
   },
   "title_prefixes": {},
   "notes": {},
@@ -59,7 +61,8 @@
   "option_keys": {
     "bang_olufsen_noise": "t_bang_olufsen_noise",
     "bang_olufsen_adaptive": "t_bang_olufsen_switch",
-    "bang_olufsen_wind_noise": "t_bang_olufsen_switch"
+    "bang_olufsen_wind_noise": "t_bang_olufsen_switch",
+    "bang_olufsen_auto_standby": "t_bang_olufsen_switch"
   },
   "option_prefixes": {},
   "action_start": {},

@@ -3097,6 +3097,7 @@
     <string name="option_tech_volume_up">Volume up</string>
     <string name="setting_bang_olufsen_adaptive">Adaptive ANC</string>
     <string name="setting_bang_olufsen_adaptive_on">On</string>
+    <string name="setting_bang_olufsen_auto_standby">Automatic standby</string>
     <string name="setting_bang_olufsen_battery_charging">Charging state</string>
     <string name="setting_bang_olufsen_battery_health">Battery health</string>
     <string name="setting_bang_olufsen_battery_remaining">Battery remaining</string>

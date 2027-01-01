@@ -68,7 +68,16 @@ object BangOlufsenSpec : BrandSpec(Brand.BANG_OLUFSEN) {
         if (!transport.hasLe) throw IOException("Bluetooth LE unavailable")
         val model = product(device)
         env.note("LE (GATT) service ${BangOlufsenWire.SERVICE}")
-        (driver as? BangOlufsenDriver)?.caseOpener = if (model?.chip == "DE10") ({ openCase(env) }) else null
+        (driver as? BangOlufsenDriver)?.let { d ->
+            d.caseOpener = if (model?.chip == "DE10") ({
+                try {
+                    openCase(env) { d.caseError = it }
+                } catch (e: Exception) {
+                    d.caseError = "open: ${e.message}"
+                    null
+                }
+            }) else null
+        }
         suspend fun openAt(target: LeTarget): ControlLink =
             env.hold(transport.propertyGatt(target, BangOlufsenProperties.aliasesFor(model), env.linkLog)).apply { connect() }
 
@@ -107,9 +116,9 @@ object BangOlufsenSpec : BrandSpec(Brand.BANG_OLUFSEN) {
         throw failure ?: IOException("Bang & Olufsen Play device not found")
     }
 
-    private suspend fun openCase(env: OpenEnv): ControlLink? {
+    private suspend fun openCase(env: OpenEnv, note: (String) -> Unit): ControlLink? {
         val transport = env.transport
-        if (!transport.hasLe) return null
+        if (!transport.hasLe) { note("no LE"); return null }
         suspend fun tryTarget(target: LeTarget): ControlLink? {
             val link = transport.propertyGatt(target, BangOlufsenProperties.caseAliases, env.linkLog)
             return try {
@@ -117,15 +126,18 @@ object BangOlufsenSpec : BrandSpec(Brand.BANG_OLUFSEN) {
                 link
             } catch (e: IOException) {
                 link.close()
+                note("connect ${target.address}: ${e.message}")
                 env.log?.invoke("the charging case's link did not open: ${e.message}")
                 null
             }
         }
-        transport.findKnownLe(listOf("Beoplay EX Case"), env.linkLog)?.let { known ->
-            tryTarget(known)?.let { return it }
-        }
-        if (!transport.mayScan) return null
-        val found = transport.findNamedLe(listOf("Beoplay EX Case"), "", env.linkLog) ?: return null
+        val known = transport.findKnownLe(listOf("Beoplay EX Case"), env.linkLog)
+        note("known=${known != null}")
+        if (known != null) tryTarget(known)?.let { return it }
+        if (!transport.mayScan) { note("no scan"); return null }
+        val found = transport.findNamedLe(listOf("Beoplay EX Case"), "", env.linkLog)
+        note("scan=${found != null}")
+        found ?: return null
         return tryTarget(found)
     }
 
@@ -141,6 +153,7 @@ private class BangOlufsenDriver(
     private var caseConversation: Conversation<ByteArray>? = null
     private var caseJob: Job? = null
     private var lastCaseLevel: Int? = null
+    var caseError: String? = null
 
     override fun talk(opened: ControlLink): BangOlufsenSession {
         caseJob?.cancel()
@@ -209,6 +222,7 @@ private class BangOlufsenDriver(
             appendLine("Case job active: ${caseJob?.isActive == true}")
             appendLine("Case link:       ${caseTalk != null}")
             appendLine("Case last level: ${lastCaseLevel ?: "-"}")
+            appendLine("Case last error: ${caseError ?: "-"}")
             appendLine("Case state:      ${caseTalk?.state?.values ?: "none"}")
             appendLine("Settings read:   ${current.groups.flatMap { it.settings }.joinToString { it.key }}")
             reportApp(info)

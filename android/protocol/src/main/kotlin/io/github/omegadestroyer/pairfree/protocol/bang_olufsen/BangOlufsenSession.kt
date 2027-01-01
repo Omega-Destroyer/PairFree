@@ -36,7 +36,6 @@ public class BangOlufsenSession(public val model: BangOlufsenModel?) : SessionTa
     override val state: EarbudState get() = current
     override val pacing: Pacing = Pacing(replyMs = 3_000L, gapMs = 20L)
 
-    private var noiseMode: String? = null
     private var adaptive: Boolean? = null
     private var windNoise: Boolean? = null
     private var gva: ByteArray? = null
@@ -61,14 +60,11 @@ public class BangOlufsenSession(public val model: BangOlufsenModel?) : SessionTa
 
     override val groups: List<SettingGroup>
         get() = buildList {
-            if (noiseMode != null || adaptive != null || windNoise != null) {
-                val settings = buildList {
-                    noiseMode?.let { add(Setting.Choice(NOISE, it, NOISE_MODES)) }
-                    if (caps.adaptiveAnc) adaptive?.let { add(Setting.Toggle(ADAPTIVE, it)) }
-                    if (caps.windNoise) windNoise?.let { add(Setting.Toggle(WIND, it)) }
-                }
-                add(SettingGroup("noise", SettingTab.HOME, settings))
+            val settings = buildList {
+                if (caps.adaptiveAnc) adaptive?.let { add(Setting.Toggle(ADAPTIVE, it)) }
+                if (caps.windNoise) windNoise?.let { add(Setting.Toggle(WIND, it)) }
             }
+            if (settings.isNotEmpty()) add(SettingGroup("noise", SettingTab.HOME, settings))
             val sound = buildList {
                 volume?.let { add(Setting.Level(VOLUME, it.coerceIn(0, 127), 0, 127)) }
                 if (caps.toneTouchV2 && toneX != null && toneY != null && toneZ != null) {
@@ -329,7 +325,6 @@ public class BangOlufsenSession(public val model: BangOlufsenModel?) : SessionTa
     }
 
     private fun updateNoise(mode: String) {
-        noiseMode = mode
         Command.ANC_MODE.labels.entries.firstOrNull { it.value == mode }?.let { label ->
             current = current.copy(values = current.values + (Command.ANC_MODE to Value.Number(label.key)))
         }
@@ -363,6 +358,5 @@ public class BangOlufsenSession(public val model: BangOlufsenModel?) : SessionTa
         const val HEALTH = "bang_olufsen_battery_health"
         const val REMAINING = "bang_olufsen_battery_remaining"
         const val CHARGING = "bang_olufsen_battery_charging"
-        val NOISE_MODES = listOf("off", "anc", "transparency")
     }
 }

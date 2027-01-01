@@ -49,11 +49,9 @@ class BangOlufsenSessionTest {
         val baseline = session.feed(received(BangOlufsenWire.ALIAS_AUDIO_CONTROL, "audio_control_baseline"))
         assertEquals(mode("anc"), session.state.number(Command.ANC_MODE))
         assertTrue(baseline.answers.contains(BangOlufsenWire.ALIAS_AUDIO_CONTROL))
-        assertTrue(session.groups.single().settings.any { it is Setting.Choice && it.value == "anc" })
 
         session.feed(received(BangOlufsenWire.ALIAS_AUDIO_CONTROL, "audio_control_preset_1"))
         assertEquals(mode("transparency"), session.state.number(Command.ANC_MODE))
-        assertTrue(session.groups.single().settings.any { it is Setting.Choice && it.value == "transparency" })
 
         session.feed(received(BangOlufsenWire.ALIAS_AUDIO_CONTROL, "audio_control_preset_2"))
         assertEquals(mode("off"), session.state.number(Command.ANC_MODE))

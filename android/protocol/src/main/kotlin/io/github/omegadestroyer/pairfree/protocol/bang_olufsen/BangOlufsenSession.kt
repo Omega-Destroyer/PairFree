@@ -11,6 +11,7 @@ import io.github.omegadestroyer.pairfree.protocol.SettingChange
 import io.github.omegadestroyer.pairfree.protocol.SettingGroup
 import io.github.omegadestroyer.pairfree.protocol.SettingTab
 import io.github.omegadestroyer.pairfree.protocol.Value
+import kotlin.math.PI
 import kotlin.math.roundToInt
 
 public object BangOlufsenProperties {
@@ -21,7 +22,7 @@ public object BangOlufsenProperties {
             put(BangOlufsenWire.ALIAS_BATTERY, if (caps.leftRightBattery) BangOlufsenWire.UUID_BATTERY else BangOlufsenWire.UUID_STANDARD_BATTERY)
             if (caps.batteryExtended) put(BangOlufsenWire.ALIAS_BATTERY_EXTENDED, BangOlufsenWire.UUID_BATTERY_EXTENDED)
             put(BangOlufsenWire.ALIAS_VOLUME, BangOlufsenWire.UUID_VOLUME)
-            if (caps.toneTouchV2) put(BangOlufsenWire.ALIAS_TONE_TOUCH, BangOlufsenWire.UUID_TONE_TOUCH)
+            put(BangOlufsenWire.ALIAS_TONE_TOUCH, BangOlufsenWire.UUID_TONE_TOUCH)
             if (caps.windNoise || caps.automaticStandby) put(BangOlufsenWire.ALIAS_HEADPHONE_FUNCTION, BangOlufsenWire.UUID_HEADPHONE_FUNCTION)
         }
     }
@@ -41,7 +42,7 @@ public class BangOlufsenSession(public val model: BangOlufsenModel?) : SessionTa
         if (caps.anc) modeKey("anc")?.let(::add)
         if (caps.transparency) modeKey("transparency")?.let(::add)
     }
-    private var current: EarbudState = EarbudState(noiseModeValues = noiseValues.ifEmpty { null })
+    private var current: EarbudState = EarbudState(noiseModeValues = noiseValues)
     override val state: EarbudState get() = current
     override val pacing: Pacing = Pacing(replyMs = 3_000L, gapMs = 20L)
 
@@ -64,7 +65,7 @@ public class BangOlufsenSession(public val model: BangOlufsenModel?) : SessionTa
             add(BangOlufsenWire.ALIAS_BATTERY)
             if (caps.batteryExtended) add(BangOlufsenWire.ALIAS_BATTERY_EXTENDED)
             add(BangOlufsenWire.ALIAS_VOLUME)
-            if (caps.toneTouchV2) add(BangOlufsenWire.ALIAS_TONE_TOUCH)
+            add(BangOlufsenWire.ALIAS_TONE_TOUCH)
             if (caps.windNoise || caps.automaticStandby) add(BangOlufsenWire.ALIAS_HEADPHONE_FUNCTION)
         }
 
@@ -77,7 +78,7 @@ public class BangOlufsenSession(public val model: BangOlufsenModel?) : SessionTa
             if (settings.isNotEmpty()) add(SettingGroup("noise", SettingTab.HOME, settings))
             val sound = buildList {
                 volume?.let { add(Setting.Level(VOLUME, it.coerceIn(0, 127), 0, 127)) }
-                if (caps.toneTouchV2 && toneX != null && toneY != null && toneZ != null) {
+                if (toneX != null && toneY != null && toneZ != null) {
                     add(Setting.Level(TONE_X, (toneX!! * 100f).roundToInt().coerceIn(-100, 100), -100, 100))
                     add(Setting.Level(TONE_Y, (toneY!! * 100f).roundToInt().coerceIn(-100, 100), -100, 100))
                     add(Setting.Level(TONE_Z, (toneZ!! * 100f).roundToInt().coerceIn(0, 100), 0, 100))
@@ -100,7 +101,7 @@ public class BangOlufsenSession(public val model: BangOlufsenModel?) : SessionTa
         add(read(BangOlufsenWire.ALIAS_BATTERY))
         if (caps.batteryExtended) add(read(BangOlufsenWire.ALIAS_BATTERY_EXTENDED))
         add(read(BangOlufsenWire.ALIAS_VOLUME))
-        if (caps.toneTouchV2) add(read(BangOlufsenWire.ALIAS_TONE_TOUCH))
+        add(read(BangOlufsenWire.ALIAS_TONE_TOUCH))
         if (caps.windNoise || caps.automaticStandby) add(read(BangOlufsenWire.ALIAS_HEADPHONE_FUNCTION))
     }
 
@@ -120,7 +121,7 @@ public class BangOlufsenSession(public val model: BangOlufsenModel?) : SessionTa
             GattEnvelope.WRITE -> when (out.short) {
                 BangOlufsenWire.ALIAS_AUDIO_CONTROL -> allowedAudioWrite(out.value)
                 BangOlufsenWire.ALIAS_VOLUME -> out.value.size == 1 && (out.value[0].toInt() and 0xFF) in 0..127
-                BangOlufsenWire.ALIAS_TONE_TOUCH -> caps.toneTouchV2 && out.value.size == 6
+                BangOlufsenWire.ALIAS_TONE_TOUCH -> out.value.size == if (caps.toneTouchV2) 6 else 24
                 BangOlufsenWire.ALIAS_HEADPHONE_FUNCTION -> (caps.windNoise || caps.automaticStandby) && out.value.size == 4
                 else -> false
             }
@@ -135,7 +136,8 @@ public class BangOlufsenSession(public val model: BangOlufsenModel?) : SessionTa
         return when {
             caps.ancPresets && command == BangOlufsenWire.COMMAND_SELECT_PRESET -> value in 0..2
             caps.adaptiveAnc && command in setOf(BangOlufsenWire.COMMAND_ADAPTIVE_ANC_ON, BangOlufsenWire.COMMAND_ADAPTIVE_ANC_OFF) -> value == 0
-            !caps.ancPresets && command in 4..11 -> value == 0
+            !caps.ancPresets && command in 4..5 -> caps.anc && value == 0
+            !caps.ancPresets && command in 6..11 -> caps.transparency && value == 0
             else -> false
         }
     }
@@ -182,17 +184,17 @@ public class BangOlufsenSession(public val model: BangOlufsenModel?) : SessionTa
                 pendingReads += BangOlufsenWire.ALIAS_VOLUME
                 listOf(GattEnvelope.write(BangOlufsenWire.ALIAS_VOLUME, byteArrayOf(value.toByte())))
             }
-            TONE_X -> if (!caps.toneTouchV2) null else {
+            TONE_X -> {
                 toneX = change.value.coerceIn(-100, 100) / 100f
                 pendingReads += BangOlufsenWire.ALIAS_TONE_TOUCH
                 listOf(writeTone())
             }
-            TONE_Y -> if (!caps.toneTouchV2) null else {
+            TONE_Y -> {
                 toneY = change.value.coerceIn(-100, 100) / 100f
                 pendingReads += BangOlufsenWire.ALIAS_TONE_TOUCH
                 listOf(writeTone())
             }
-            TONE_Z -> if (!caps.toneTouchV2) null else {
+            TONE_Z -> {
                 toneZ = change.value.coerceIn(0, 100) / 100f
                 pendingReads += BangOlufsenWire.ALIAS_TONE_TOUCH
                 listOf(writeTone())
@@ -218,7 +220,7 @@ public class BangOlufsenSession(public val model: BangOlufsenModel?) : SessionTa
                 BangOlufsenWire.ALIAS_BATTERY -> parseBattery(incoming.value)
                 BangOlufsenWire.ALIAS_BATTERY_EXTENDED -> parseExtended(incoming.value)
                 BangOlufsenWire.ALIAS_VOLUME -> parseVolume(incoming.value)
-                BangOlufsenWire.ALIAS_TONE_TOUCH -> if (caps.toneTouchV2) parseTone(incoming.value)
+                BangOlufsenWire.ALIAS_TONE_TOUCH -> parseTone(incoming.value)
                 BangOlufsenWire.ALIAS_HEADPHONE_FUNCTION -> if (caps.windNoise || caps.automaticStandby) parseHeadphone(incoming.value)
             }
         }
@@ -285,10 +287,15 @@ public class BangOlufsenSession(public val model: BangOlufsenModel?) : SessionTa
     }
 
     private fun parseTone(data: ByteArray) {
-        if (data.size != 6) return
-        toneX = decodeFraction(data, 0)
-        toneY = decodeFraction(data, 2)
-        toneZ = decodeFraction(data, 4)
+        if (data.size == 6) {
+            toneX = decodeFraction(data, 0).coerceIn(-1f, 1f)
+            toneY = decodeFraction(data, 2).coerceIn(-1f, 1f)
+            toneZ = decodeFraction(data, 4).coerceIn(0f, 1f)
+        } else if (data.size == 24) {
+            toneX = estimateInputFromG1(decodeFraction(data, 2), decodeFraction(data, 4)).coerceIn(-1f, 1f)
+            toneY = estimateInputFromG1(decodeFraction(data, 6), decodeFraction(data, 8)).coerceIn(-1f, 1f)
+            toneZ = (2f * decodeFraction(data, 10)).coerceIn(0f, 1f)
+        }
     }
 
     private fun parseHeadphone(data: ByteArray) {
@@ -317,10 +324,75 @@ public class BangOlufsenSession(public val model: BangOlufsenModel?) : SessionTa
     }
 
     private fun writeTone(): ByteArray {
-        val x = encodeFraction(toneX ?: 0f)
-        val y = encodeFraction(toneY ?: 0f)
-        val z = encodeFraction(toneZ ?: 0f)
-        return GattEnvelope.write(BangOlufsenWire.ALIAS_TONE_TOUCH, x + y + z)
+        val x = toneX ?: 0f
+        val y = toneY ?: 0f
+        val z = toneZ ?: 0f
+        return if (caps.toneTouchV2) {
+            GattEnvelope.write(BangOlufsenWire.ALIAS_TONE_TOUCH, encodeFraction(x) + encodeFraction(y) + encodeFraction(z))
+        } else {
+            val b = ByteArray(24)
+            b[0] = 0
+            b[1] = 0 // Enabled = true
+            fractionalDataFromFloat(evaluateGainFunction(x), 2).copyInto(b, 2)
+            fractionalDataFromFloat(evaluateGainFunction(-x), 2).copyInto(b, 4)
+            fractionalDataFromFloat(evaluateGainFunction(y), 2).copyInto(b, 6)
+            fractionalDataFromFloat(evaluateGainFunction(-y), 2).copyInto(b, 8)
+            fractionalDataFromFloat(0.5f * z, 2).copyInto(b, 10)
+            val k5 = 1500f * z + 250f
+            val k6 = -100f * z + 250f
+            fractionalDataFromFloat(evaluateKWithF(k5, 44100f), 3).copyInto(b, 12)
+            fractionalDataFromFloat(evaluateKWithF(k5, 48000f), 3).copyInto(b, 15)
+            fractionalDataFromFloat(evaluateKWithF(k6, 44100f), 3).copyInto(b, 18)
+            fractionalDataFromFloat(evaluateKWithF(k6, 48000f), 3).copyInto(b, 21)
+            GattEnvelope.write(BangOlufsenWire.ALIAS_TONE_TOUCH, b)
+        }
+    }
+
+    private fun evaluateGainFunction(value: Float): Float {
+        val x = value.coerceIn(-1f, 1f)
+        return (0.03782749 * x * x * x + 0.49848716 * x * x + 0.46209961 * x - 0.00193403).toFloat()
+    }
+
+    private fun evaluateKWithF(cutoff: Float, sampleRate: Float): Float {
+        val t = PI * cutoff / sampleRate
+        return ((t - 1.0) / (t + 1.0)).toFloat()
+    }
+
+    private fun estimateInputFromG1(g1: Float, g2: Float): Float {
+        var result = 0f
+        var best = 1000f
+        for (i in 0 until 1000) {
+            val candidate = i * 2f / 1000f - 1f
+            val e1 = evaluateGainFunction(candidate)
+            val e2 = evaluateGainFunction(-candidate)
+            val d1 = e1 - g1
+            val d2 = e2 - g2
+            val error = d1 * d1 + d2 * d2
+            if (error < best) { result = candidate; best = error }
+        }
+        return result
+    }
+
+    private fun fractionalDataFromFloat(value: Float, precision: Int): ByteArray {
+        val v = value.coerceIn(-1f, 1f)
+        var bits = 0L
+        var remaining = v
+        for (i in 0 until precision) {
+            for (j in 0 until 8) {
+                val bitIndex = 8 * i + j
+                if (bitIndex == 0 && remaining < 0f) {
+                    bits = bits or 0x80000000L
+                    remaining += 1f
+                    continue
+                }
+                val weight = (1.0 / (1L shl bitIndex)).toFloat()
+                if (remaining >= weight) {
+                    bits = bits or (0x80000000L ushr bitIndex)
+                    remaining -= weight
+                }
+            }
+        }
+        return ByteArray(precision) { k -> ((bits shr ((3 - k) * 8)) and 0xFF).toByte() }
     }
 
     private fun writeHeadphone(wind: Boolean? = null, auto: Boolean? = null): ByteArray {

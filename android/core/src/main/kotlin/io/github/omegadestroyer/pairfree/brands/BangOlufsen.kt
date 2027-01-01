@@ -21,6 +21,7 @@ import io.github.omegadestroyer.pairfree.protocol.widget.NoiseChoice
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.Flow
 import kotlinx.io.IOException
 
@@ -68,10 +69,12 @@ object BangOlufsenSpec : BrandSpec(Brand.BANG_OLUFSEN) {
         if (!transport.hasLe) throw IOException("Bluetooth LE unavailable")
         val model = product(device)
         env.note("LE (GATT) service ${BangOlufsenWire.SERVICE}")
+        val caps = model?.let { BangOlufsenCapabilities.of(it.chip) }
         (driver as? BangOlufsenDriver)?.let { d ->
-            d.caseOpener = if (model?.chip == "DE10") ({
+            val caseNames = BangOlufsenCapabilities.caseNames(model?.chip)
+            d.caseOpener = if (caps?.cleverCase == true && caseNames.isNotEmpty()) ({
                 try {
-                    openCase(env) { d.caseError = it }
+                    openCase(env, caseNames) { d.caseError = it }
                 } catch (e: Exception) {
                     d.caseError = "open: ${e.message}"
                     null
@@ -116,29 +119,30 @@ object BangOlufsenSpec : BrandSpec(Brand.BANG_OLUFSEN) {
         throw failure ?: IOException("Bang & Olufsen Play device not found")
     }
 
-    private suspend fun openCase(env: OpenEnv, note: (String) -> Unit): ControlLink? {
+    private suspend fun openCase(env: OpenEnv, names: List<String>, note: (String) -> Unit): CaseHandle? {
         val transport = env.transport
         if (!transport.hasLe) { note("no LE"); return null }
-        suspend fun tryTarget(target: LeTarget): ControlLink? {
-            transport.disconnectLe(target)
+        suspend fun tryTarget(target: LeTarget): CaseHandle? {
+            try { transport.disconnectLe(target) } catch (_: Exception) {}
             val link = transport.propertyGatt(target, BangOlufsenProperties.caseAliases, env.linkLog, notify = false)
             return try {
                 note("connecting ${target.address}")
                 link.connect()
                 note("connected ${target.address}")
-                link
+                CaseHandle(link, target)
             } catch (e: IOException) {
                 link.close()
+                try { transport.disconnectLe(target) } catch (_: Exception) {}
                 note("connect ${target.address}: ${e.message}")
                 env.log?.invoke("the charging case's link did not open: ${e.message}")
                 null
             }
         }
-        val known = transport.findKnownLe(listOf("Beoplay EX Case"), env.linkLog)
+        val known = transport.findKnownLe(names, env.linkLog)
         note("known=${known != null}")
         if (known != null) tryTarget(known)?.let { return it }
         if (!transport.mayScan) { note("no scan"); return null }
-        val found = transport.findNamedLe(listOf("Beoplay EX Case"), "", env.linkLog)
+        val found = transport.findNamedLe(names, "", env.linkLog)
         note("scan=${found != null}")
         found ?: return null
         return tryTarget(found)
@@ -147,16 +151,18 @@ object BangOlufsenSpec : BrandSpec(Brand.BANG_OLUFSEN) {
     private val NAMES = listOf("LE-Beoplay EX", "Beoplay EX")
 }
 
+private data class CaseHandle(val link: ControlLink, val target: LeTarget)
+
 private class BangOlufsenDriver(
     host: DriverHost,
     private val product: BangOlufsenModel?,
 ) : TalkDriver<ByteArray, BangOlufsenSession>(host) {
-    var caseOpener: (suspend () -> ControlLink?)? = null
+    var caseOpener: (suspend () -> CaseHandle?)? = null
     private var caseTalk: BangOlufsenCaseTalk? = null
     private var caseConversation: Conversation<ByteArray>? = null
     private var caseJob: Job? = null
     private var lastCaseLevel: Int? = null
-    private val caseLog = ArrayDeque<String>()
+    private val caseLog = MutableStateFlow<List<String>>(emptyList())
     var caseError: String? = null
 
     override fun talk(opened: ControlLink): BangOlufsenSession {
@@ -165,9 +171,9 @@ private class BangOlufsenDriver(
         return BangOlufsenSession(product)
     }
 
-    private suspend fun keepCase(open: suspend () -> ControlLink?) {
+    private suspend fun keepCase(open: suspend () -> CaseHandle?) {
         while (true) {
-            val link = try {
+            val handle = try {
                 open()
             } catch (e: CancellationException) {
                 throw e
@@ -175,6 +181,7 @@ private class BangOlufsenDriver(
                 host.log?.invoke("the charging case: ${e.message}")
                 null
             }
+            val link = handle?.link
             if (link != null) {
                 val talk = BangOlufsenCaseTalk()
                 val wire = object : TalkWire {
@@ -183,8 +190,7 @@ private class BangOlufsenDriver(
                     override fun close() = link.close()
                 }
                 val running = Conversation(talk, wire, { line ->
-                    caseLog.addLast(line)
-                    while (caseLog.size > 8) caseLog.removeFirst()
+                    caseLog.value = (caseLog.value + line).takeLast(8)
                     host.log?.invoke(line)
                 }, changed = { showCase() })
                 caseTalk = talk
@@ -197,6 +203,7 @@ private class BangOlufsenDriver(
                     host.log?.invoke("the charging case's link ended: ${e.message}")
                 } finally {
                     link.close()
+                    handle?.let { h -> host.transport?.let { t -> try { t.disconnectLe(h.target) } catch (_: Exception) {} } }
                     caseConversation = null
                     caseTalk = null
                     showCase()
@@ -208,7 +215,7 @@ private class BangOlufsenDriver(
 
     private fun showCase() {
         val current = talk?.state ?: return
-        caseTalk?.state?.number(Command.BATTERY_CASE)?.let { lastCaseLevel = it }
+        caseTalk?.state?.number(Command.BATTERY_CASE)?.let { lastCaseLevel = it; caseError = null }
         val values = lastCaseLevel?.let { current.values + (Command.BATTERY_CASE to Value.Number(it)) } ?: current.values
         host.state.value = current.copy(values = values)
     }
@@ -231,7 +238,7 @@ private class BangOlufsenDriver(
             appendLine("Case link:       ${caseTalk != null}")
             appendLine("Case last level: ${lastCaseLevel ?: "-"}")
             appendLine("Case last error: ${caseError ?: "-"}")
-            appendLine("Case log:        ${caseLog.joinToString(" | ").ifEmpty { "-" }}")
+            appendLine("Case log:        ${caseLog.value.joinToString(" | ").ifEmpty { "-" }}")
             appendLine("Case state:      ${caseTalk?.state?.values ?: "none"}")
             appendLine("Settings read:   ${current.groups.flatMap { it.settings }.joinToString { it.key }}")
             reportApp(info)

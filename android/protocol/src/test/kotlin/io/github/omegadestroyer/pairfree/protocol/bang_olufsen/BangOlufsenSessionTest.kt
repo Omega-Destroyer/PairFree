@@ -143,9 +143,14 @@ class BangOlufsenSessionTest {
     fun nonV2ModelGatesCapabilitiesAndGvaTogglesPreserveEachOther() {
         val h4 = BangOlufsenModels.ALL.first { it.chip == "BeoPlayH4" }
         val old = BangOlufsenSession(h4)
-        assertEquals(3, old.start().size)
-        assertTrue(!old.allowed(GattEnvelope.read(BangOlufsenWire.ALIAS_TONE_TOUCH)))
+        assertEquals(4, old.start().size)
+        assertTrue(old.allowed(GattEnvelope.read(BangOlufsenWire.ALIAS_TONE_TOUCH)))
         assertTrue(!old.allowed(GattEnvelope.write(BangOlufsenWire.ALIAS_AUDIO_CONTROL, byteArrayOf(BangOlufsenWire.COMMAND_SELECT_PRESET.toByte(), 0))))
+        assertEquals(emptyList<Int>(), old.state.noiseModeValues)
+        assertTrue(!old.allowed(GattEnvelope.write(BangOlufsenWire.ALIAS_AUDIO_CONTROL, byteArrayOf(5, 0))))
+        val v1 = old.change(SettingChange.Level("bang_olufsen_tone_x", 50))!!.single()
+        assertEquals(24, GattEnvelope.out(v1)!!.value.size)
+        assertTrue(old.allowed(v1))
         assertTrue(!BangOlufsenCapabilities.of("DE10_WFH_UC").windNoise)
         val ex = BangOlufsenSession(null)
         ex.feed(received(BangOlufsenWire.ALIAS_HEADPHONE_FUNCTION, "headphone_function"))

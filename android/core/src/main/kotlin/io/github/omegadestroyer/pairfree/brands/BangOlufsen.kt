@@ -155,6 +155,7 @@ private class BangOlufsenDriver(
     private var caseConversation: Conversation<ByteArray>? = null
     private var caseJob: Job? = null
     private var lastCaseLevel: Int? = null
+    private val caseLog = ArrayDeque<String>()
     var caseError: String? = null
 
     override fun talk(opened: ControlLink): BangOlufsenSession {
@@ -180,7 +181,11 @@ private class BangOlufsenDriver(
                     override fun reads(): Flow<ByteArray> = link.reads()
                     override fun close() = link.close()
                 }
-                val running = Conversation(talk, wire, host.log, changed = { showCase() })
+                val running = Conversation(talk, wire, { line ->
+                    caseLog.addLast(line)
+                    while (caseLog.size > 8) caseLog.removeFirst()
+                    host.log?.invoke(line)
+                }, changed = { showCase() })
                 caseTalk = talk
                 caseConversation = running
                 try {
@@ -225,6 +230,7 @@ private class BangOlufsenDriver(
             appendLine("Case link:       ${caseTalk != null}")
             appendLine("Case last level: ${lastCaseLevel ?: "-"}")
             appendLine("Case last error: ${caseError ?: "-"}")
+            appendLine("Case log:        ${caseLog.joinToString(" | ").ifEmpty { "-" }}")
             appendLine("Case state:      ${caseTalk?.state?.values ?: "none"}")
             appendLine("Settings read:   ${current.groups.flatMap { it.settings }.joinToString { it.key }}")
             reportApp(info)

@@ -5,6 +5,12 @@
 Bluetooth LE GATT service `0xFE89` (`0000fe89-0000-1000-8000-00805f9b34fb`) with independent characteristics.
 PairFree opens it through `PropertyGattChannel` with the aliases in `data/bang_olufsen/commands.json`.
 
+PairFree's model table contains the 30 Play-stack models from the app (only Beoplay EX is hardware-tested).
+`BangOlufsenCapabilities` gates the rows and writes per model: ANC presets vs simple ANC/Transparency,
+Adaptive ANC, ToneTouch V2, left/right vs standard `0x180F` battery, extended battery, wind noise,
+automatic standby and gesture capability. Models without ToneTouch V2 (older V1 devices) do not show
+ToneTouch rows yet.
+
 ## Characteristics
 
 | Alias | UUID | Use |
@@ -35,3 +41,25 @@ Write `SelectPreset` as `[0x10, preset]`; write adaptive ANC as `[0x0F, 0x00]` (
 Hardware checks on Beoplay EX confirmed the read layout, `SelectPreset` writes for 0/1/2 with audible
 ANC/transparency changes, and `AdaptiveAncOn/Off` writes changing byte 4 bit 7 to 1/0. The baseline was restored.
 No reset, firmware, pairing erase or similar command is ever sent.
+
+
+## Additional Play controls implemented
+
+- `AudioControlAndStatus` mode selection uses `SelectPreset` for models with `SupportsAncPresets`;
+  models without presets use the app's `Anc_On`/`Anc_Off` and `Transparency_Level_0`/`_5`
+  fallback sequence.
+- **Volume**: one byte 0..127, read/write.
+- **ToneTouch V2**: six bytes X/Y/Z, shown as three labelled sliders (Beosonic X/Y/Z); read
+  uses the app's fractional-bit format and write uses big-endian signed 16-bit.
+- **Wind noise** and **automatic standby** use the four-byte `HeadphoneFunctionConfiguration`/GVA value:
+  byte 0 voice assistant status, byte 1 OTA status, byte 2 automatic standby (0 off, 1 automatic,
+  2 always on), byte 3 wind-noise reduction. PairFree reads/writes wind noise and automatic standby
+  while preserving the other bytes.
+- **ANC presets characteristic** (`AncPresetsGuid`): six stored bytes; the app code read exposes
+  reading the list and selecting the active preset through AudioControl, not editing the six values.
+  PairFree therefore does not offer raw preset-table editing; the shared Home noise control selects
+  the active mode.
+- **HardwareUI/gesture customisation** is capability-gated and not enabled on DE10; no gesture UI is
+  offered for Beoplay EX.
+- Not implemented in this pass: ToneTouch V1, prompts/voice language, pairing/action,
+  TrueWireless/peer pairing, power-state writes and OTA/firmware discovery.

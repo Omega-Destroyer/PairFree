@@ -3100,9 +3100,9 @@
     <string name="setting_bang_olufsen_battery_charging">Charging state</string>
     <string name="setting_bang_olufsen_battery_health">Battery health</string>
     <string name="setting_bang_olufsen_battery_remaining">Battery remaining</string>
-    <string name="setting_bang_olufsen_tone_x">Beosonic X</string>
-    <string name="setting_bang_olufsen_tone_y">Beosonic Y</string>
-    <string name="setting_bang_olufsen_tone_z">Beosonic Z</string>
+    <string name="setting_bang_olufsen_tone_x">Beosonic X: Warm ↔ Bright</string>
+    <string name="setting_bang_olufsen_tone_y">Beosonic Y: Relaxed ↔ Energetic</string>
+    <string name="setting_bang_olufsen_tone_z">Beosonic Z: Bass / low end</string>
     <string name="setting_bang_olufsen_volume">Volume</string>
     <string name="setting_bang_olufsen_wind_noise">Wind noise reduction</string>
     <string name="setting_boat_anc_profile">Noise cancelling profile</string>

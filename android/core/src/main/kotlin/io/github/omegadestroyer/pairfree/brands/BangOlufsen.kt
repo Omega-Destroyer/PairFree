@@ -196,4 +196,22 @@ private class BangOlufsenDriver(
         super.publish(talk)
         showCase()
     }
+
+    override fun report(info: ReportInfo): String? {
+        val current = talk ?: return null
+        return buildString {
+            reportHead(info)
+            appendLine("Brand:           Bang & Olufsen")
+            appendLine("Model:           ${product?.chip ?: "unknown"}")
+            appendLine("Battery:         ${current.state.number(Command.BATTERY_LEFT) ?: "-"}/${current.state.number(Command.BATTERY_RIGHT) ?: "-"}/${current.state.number(Command.BATTERY_CASE) ?: "-"}")
+            appendLine("State keys:      ${current.state.values.keys.joinToString()}")
+            appendLine("Case opener:     ${caseOpener != null}")
+            appendLine("Case job active: ${caseJob?.isActive == true}")
+            appendLine("Case link:       ${caseTalk != null}")
+            appendLine("Case last level: ${lastCaseLevel ?: "-"}")
+            appendLine("Case state:      ${caseTalk?.state?.values ?: "none"}")
+            appendLine("Settings read:   ${current.groups.flatMap { it.settings }.joinToString { it.key }}")
+            reportApp(info)
+        }
+    }
 }

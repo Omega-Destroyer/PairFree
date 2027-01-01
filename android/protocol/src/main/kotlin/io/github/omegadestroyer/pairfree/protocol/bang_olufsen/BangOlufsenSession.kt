@@ -17,13 +17,6 @@ public object BangOlufsenProperties {
     public val aliases: Map<Int, String> = mapOf(
         BangOlufsenWire.ALIAS_AUDIO_CONTROL to BangOlufsenWire.UUID_AUDIO_CONTROL,
         BangOlufsenWire.ALIAS_BATTERY to BangOlufsenWire.UUID_BATTERY,
-        BangOlufsenWire.ALIAS_BATTERY_EXTENDED to BangOlufsenWire.UUID_BATTERY_EXTENDED,
-        BangOlufsenWire.ALIAS_VOLUME to BangOlufsenWire.UUID_VOLUME,
-        BangOlufsenWire.ALIAS_TONE_TOUCH to BangOlufsenWire.UUID_TONE_TOUCH,
-        BangOlufsenWire.ALIAS_POWER to BangOlufsenWire.UUID_POWER,
-        BangOlufsenWire.ALIAS_ANC_PRESETS to BangOlufsenWire.UUID_ANC_PRESETS,
-        BangOlufsenWire.ALIAS_ACTION_NOTIFY to BangOlufsenWire.UUID_ACTION_NOTIFY,
-        BangOlufsenWire.ALIAS_TRUE_WIRELESS to BangOlufsenWire.UUID_TRUE_WIRELESS,
     )
 }
 
@@ -55,8 +48,6 @@ public class BangOlufsenSession(public val model: BangOlufsenModel?) : SessionTa
     override fun start(): List<ByteArray> = listOf(
         read(BangOlufsenWire.ALIAS_AUDIO_CONTROL),
         read(BangOlufsenWire.ALIAS_BATTERY),
-        read(BangOlufsenWire.ALIAS_BATTERY_EXTENDED),
-        read(BangOlufsenWire.ALIAS_VOLUME),
     )
 
     override fun poll(): List<ByteArray> = listOf(read(BangOlufsenWire.ALIAS_BATTERY), read(BangOlufsenWire.ALIAS_AUDIO_CONTROL))
@@ -192,13 +183,6 @@ public class BangOlufsenSession(public val model: BangOlufsenModel?) : SessionTa
         val READ_ALIASES = setOf(
             BangOlufsenWire.ALIAS_AUDIO_CONTROL,
             BangOlufsenWire.ALIAS_BATTERY,
-            BangOlufsenWire.ALIAS_BATTERY_EXTENDED,
-            BangOlufsenWire.ALIAS_VOLUME,
-            BangOlufsenWire.ALIAS_TONE_TOUCH,
-            BangOlufsenWire.ALIAS_POWER,
-            BangOlufsenWire.ALIAS_ANC_PRESETS,
-            BangOlufsenWire.ALIAS_ACTION_NOTIFY,
-            BangOlufsenWire.ALIAS_TRUE_WIRELESS,
         )
     }
 }

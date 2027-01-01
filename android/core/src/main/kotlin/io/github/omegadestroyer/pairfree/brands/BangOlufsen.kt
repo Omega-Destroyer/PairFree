@@ -36,7 +36,8 @@ object BangOlufsenSpec : BrandSpec(Brand.BANG_OLUFSEN) {
 
     override fun driver(device: Paired, host: DriverHost): BrandDriver = BangOlufsenDriver(host, product(device))
 
-    override fun noiseOffline(device: Paired): List<io.github.omegadestroyer.pairfree.protocol.widget.NoiseChoice> = three()
+    override fun noiseOffline(device: Paired): List<io.github.omegadestroyer.pairfree.protocol.widget.NoiseChoice> =
+        if (product(device) != null) three() else emptyList()
 
     override suspend fun open(env: OpenEnv, device: Paired, driver: BrandDriver): ControlLink {
         val transport = env.transport
@@ -51,15 +52,17 @@ object BangOlufsenSpec : BrandSpec(Brand.BANG_OLUFSEN) {
             try {
                 return openAt(remembered)
             } catch (e: IOException) {
+                transport.forgetLe(brand, device.address, device.model)
                 failure = e
             }
         }
         if (transport.mayScan) {
             val found = transport.findNamedLe(NAMES, device.address, env.linkLog)
             if (found != null) {
-                transport.rememberLe(brand, device.address, device.model, found)
                 try {
-                    return openAt(found)
+                    val link = openAt(found)
+                    transport.rememberLe(brand, device.address, device.model, found)
+                    return link
                 } catch (e: IOException) {
                     failure = e
                 }

@@ -600,9 +600,7 @@ internal class LinuxPropertyGatt(
                     ?: throw IOException("BlueZ knows no device at $address")
                 onBus { connectDevice(it, device.path) }
                 val found = awaitCharacteristics(device.path)
-                val map = aliases.mapNotNull { (id, uuid) ->
-                    found.chars.firstOrNull { sameUuid(it.uuid, uuid) }?.let { id to it }
-                }.toMap()
+                val map = propertyCharacteristics(found, aliases)
                 if (map.isEmpty()) throw IOException("no compatible control characteristics")
                 characteristics = map
                 val fds = mutableListOf<Pair<Int, Int>>()
@@ -618,6 +616,7 @@ internal class LinuxPropertyGatt(
                 }
                 notifyDescriptors.value = fds
             }
+            if (state.load() == CLOSED) throw IOException("closed")
             val active = CoroutineScope(SupervisorJob() + Dispatchers.IO)
             scope = active
             for ((id, descriptor) in notifyDescriptors.value) {
@@ -668,7 +667,7 @@ internal class LinuxPropertyGatt(
     override fun reads(): Flow<ByteArray> = incoming.receiveAsFlow()
 
     override fun close() {
-        if (state.exchange(CLOSED) == CLOSED) return
+        state.store(CLOSED)
         scope?.cancel()
         scope = null
         val descriptors = notifyDescriptors.value
@@ -1035,6 +1034,10 @@ internal class GattObjects(val services: List<BluezService>, val chars: List<Blu
 
 /** BlueZ writes UUIDs in lowercase; some brands' tables write theirs in capitals. */
 internal fun sameUuid(a: String, b: String): Boolean = a.equals(b, ignoreCase = true)
+
+/** The characteristics of [found] matching the aliases, by alias number. */
+internal fun propertyCharacteristics(found: GattObjects, aliases: Map<Int, String>): Map<Int, BluezCharacteristic> =
+    aliases.mapNotNull { (id, uuid) -> found.chars.firstOrNull { sameUuid(it.uuid, uuid) }?.let { id to it } }.toMap()
 
 private fun closeDescriptor(descriptor: Int) {
     platform.posix.close(descriptor)

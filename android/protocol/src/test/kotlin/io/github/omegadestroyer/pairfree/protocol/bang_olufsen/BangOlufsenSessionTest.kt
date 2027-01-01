@@ -1,0 +1,114 @@
+package io.github.omegadestroyer.pairfree.protocol.bang_olufsen
+
+import io.github.omegadestroyer.pairfree.protocol.Command
+import io.github.omegadestroyer.pairfree.protocol.GattEnvelope
+import io.github.omegadestroyer.pairfree.protocol.Setting
+import io.github.omegadestroyer.pairfree.protocol.SettingChange
+import io.github.omegadestroyer.pairfree.protocol.hexBytes
+import io.github.omegadestroyer.pairfree.protocol.repoFile
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import org.junit.jupiter.api.Assertions.assertArrayEquals
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertTrue
+import org.junit.jupiter.api.Test
+
+class BangOlufsenSessionTest {
+    private val vectors = Json.parseToJsonElement(repoFile("data/bang_olufsen/test_vectors.json").readText()).jsonObject
+
+    private fun read(name: String): ByteArray = vectors.getValue("reads").jsonObject.getValue(name).jsonPrimitive.content.hexBytes()
+    private fun write(name: String): ByteArray = vectors.getValue("writes").jsonObject.getValue(name).jsonPrimitive.content.hexBytes()
+
+    private fun received(alias: Int, name: String): ByteArray = GattEnvelope.received(alias, read(name))
+    private fun mode(name: String): Int = Command.ANC_MODE.labels.entries.first { it.value == name }.key
+
+    @Test
+    fun startAndPollReadOnlyTheAudioControlAndBatteryCharacteristics() {
+        val session = BangOlufsenSession(null)
+        val start = session.start()
+        assertEquals(2, start.size)
+        assertArrayEquals(GattEnvelope.read(BangOlufsenWire.ALIAS_AUDIO_CONTROL), start[0])
+        assertArrayEquals(GattEnvelope.read(BangOlufsenWire.ALIAS_BATTERY), start[1])
+        val poll = session.poll()
+        assertEquals(2, poll.size)
+        assertArrayEquals(GattEnvelope.read(BangOlufsenWire.ALIAS_BATTERY), poll[0])
+        assertArrayEquals(GattEnvelope.read(BangOlufsenWire.ALIAS_AUDIO_CONTROL), poll[1])
+        assertTrue(session.start().all(session::allowed))
+        assertTrue(session.poll().all(session::allowed))
+    }
+
+    @Test
+    fun audioControlRepliesSetTheNoiseModeAndAdaptiveRow() {
+        val session = BangOlufsenSession(null)
+        val baseline = session.feed(received(BangOlufsenWire.ALIAS_AUDIO_CONTROL, "audio_control_baseline"))
+        assertEquals(mode("anc"), session.state.number(Command.ANC_MODE))
+        assertTrue(baseline.answers.contains(BangOlufsenWire.ALIAS_AUDIO_CONTROL))
+        assertTrue(session.groups.single().settings.any { it is Setting.Choice && it.value == "anc" })
+
+        session.feed(received(BangOlufsenWire.ALIAS_AUDIO_CONTROL, "audio_control_preset_1"))
+        assertEquals(mode("transparency"), session.state.number(Command.ANC_MODE))
+        assertTrue(session.groups.single().settings.any { it is Setting.Choice && it.value == "transparency" })
+
+        session.feed(received(BangOlufsenWire.ALIAS_AUDIO_CONTROL, "audio_control_preset_2"))
+        assertEquals(mode("off"), session.state.number(Command.ANC_MODE))
+
+        session.feed(received(BangOlufsenWire.ALIAS_AUDIO_CONTROL, "audio_control_adaptive_on"))
+        assertEquals(true, session.groups.single().settings.filterIsInstance<Setting.Toggle>().single().on)
+    }
+
+    @Test
+    fun leftRightBatteryKeepsTheWireOrder() {
+        val session = BangOlufsenSession(null)
+        session.feed(received(BangOlufsenWire.ALIAS_BATTERY, "left_right_battery"))
+        assertEquals(82, session.state.number(Command.BATTERY_RIGHT))
+        assertEquals(74, session.state.number(Command.BATTERY_LEFT))
+    }
+
+    @Test
+    fun ancAndAdaptiveWritesAreTheConfirmedPlayFrames() {
+        val session = BangOlufsenSession(null)
+        assertArrayEquals(GattEnvelope.write(BangOlufsenWire.ALIAS_AUDIO_CONTROL, write("select_preset_anc")), session.set(Command.ANC_MODE, mode("anc"))!!.single())
+        assertArrayEquals(GattEnvelope.write(BangOlufsenWire.ALIAS_AUDIO_CONTROL, write("select_preset_transparency")), session.set(Command.ANC_MODE, mode("transparency"))!!.single())
+        assertArrayEquals(GattEnvelope.write(BangOlufsenWire.ALIAS_AUDIO_CONTROL, write("select_preset_off")), session.set(Command.ANC_MODE, mode("off"))!!.single())
+        assertArrayEquals(
+            GattEnvelope.write(BangOlufsenWire.ALIAS_AUDIO_CONTROL, write("adaptive_anc_on")),
+            session.change(SettingChange.Toggle("bang_olufsen_adaptive", true))!!.single(),
+        )
+        assertArrayEquals(
+            GattEnvelope.write(BangOlufsenWire.ALIAS_AUDIO_CONTROL, write("adaptive_anc_off")),
+            session.change(SettingChange.Toggle("bang_olufsen_adaptive", false))!!.single(),
+        )
+        val readBacks = session.takeReadBacks()
+        assertEquals(1, readBacks.size)
+        assertArrayEquals(GattEnvelope.read(BangOlufsenWire.ALIAS_AUDIO_CONTROL), readBacks.single())
+        assertTrue(session.takeReadBacks().isEmpty())
+    }
+
+    @Test
+    fun allowedIsAClosedList() {
+        val session = BangOlufsenSession(null)
+        assertTrue(session.allowed(GattEnvelope.write(BangOlufsenWire.ALIAS_AUDIO_CONTROL, write("select_preset_anc"))))
+        assertTrue(session.allowed(GattEnvelope.write(BangOlufsenWire.ALIAS_AUDIO_CONTROL, write("adaptive_anc_on"))))
+        assertTrue(session.allowed(GattEnvelope.write(BangOlufsenWire.ALIAS_AUDIO_CONTROL, write("adaptive_anc_off"))))
+        assertFalse(session.allowed(GattEnvelope.write(BangOlufsenWire.ALIAS_AUDIO_CONTROL, byteArrayOf(0x10, 3))))
+        assertFalse(session.allowed(GattEnvelope.write(BangOlufsenWire.ALIAS_AUDIO_CONTROL, byteArrayOf(0x0F, 1))))
+        assertFalse(session.allowed(GattEnvelope.write(BangOlufsenWire.ALIAS_AUDIO_CONTROL, byteArrayOf(0x04))))
+        assertFalse(session.allowed(GattEnvelope.write(BangOlufsenWire.ALIAS_BATTERY, byteArrayOf(1, 0))))
+        assertFalse(session.allowed(GattEnvelope.read(99)))
+        assertFalse(session.allowed(byteArrayOf()))
+        assertFalse(session.allowed(byteArrayOf(2, 0, 1, 0)))
+    }
+
+    @Test
+    fun malformedRepliesAreDroppedWithoutChangingTheState() {
+        val session = BangOlufsenSession(null)
+        val before = session.state
+        val fed = session.feed(byteArrayOf(0, 1))
+        assertFalse(fed.changed)
+        assertEquals(before, session.state)
+        session.feed(GattEnvelope.received(BangOlufsenWire.ALIAS_AUDIO_CONTROL, byteArrayOf(3, 2)))
+        assertEquals(before, session.state)
+    }
+}

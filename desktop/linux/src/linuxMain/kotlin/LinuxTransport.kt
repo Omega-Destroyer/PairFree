@@ -133,6 +133,8 @@ class LinuxTransport : Transport {
     override suspend fun findKnownLe(names: List<String>, log: (String) -> Unit): LeTarget? =
         LinuxLeScan.findKnownLe(names, log)
 
+    override fun disconnectLe(target: LeTarget) = LinuxLeScan.disconnectLe(target.address)
+
     override suspend fun findTozoAdvert(address: String, log: (String) -> Unit): TozoSighting? = LinuxLeScan.findTozoAdvert(address, log)
 
     override suspend fun findTozoCase(id: String, log: (String) -> Unit): LeTarget? = LinuxLeScan.findTozoCase(id, log)

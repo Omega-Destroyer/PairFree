@@ -120,6 +120,7 @@ object BangOlufsenSpec : BrandSpec(Brand.BANG_OLUFSEN) {
         val transport = env.transport
         if (!transport.hasLe) { note("no LE"); return null }
         suspend fun tryTarget(target: LeTarget): ControlLink? {
+            transport.disconnectLe(target)
             val link = transport.propertyGatt(target, BangOlufsenProperties.caseAliases, env.linkLog, notify = false)
             return try {
                 note("connecting ${target.address}")

@@ -253,6 +253,9 @@ interface Transport {
     /** Finds a device BlueZ already knows (paired/remembered) by an exact name or alias, without requiring an active advert. */
     suspend fun findKnownLe(names: List<String>, log: (String) -> Unit): LeTarget? = null
 
+    /** Drops an existing LE connection to [target] before a caller starts a fresh GATT connection. */
+    fun disconnectLe(target: LeTarget) {}
+
     /**
      * Scans for the advert of TOZO earbuds paired at [address], which carries that address, and returns the product mark in it with the device that sent it
      * (docs/tozo/PROTOCOL.md section 2), or null when none was heard or the system cannot scan. Nothing is kept.

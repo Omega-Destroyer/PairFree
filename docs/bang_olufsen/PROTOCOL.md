@@ -63,3 +63,16 @@ No reset, firmware, pairing erase or similar command is ever sent.
   offered for Beoplay EX.
 - Not implemented in this pass: ToneTouch V1, prompts/voice language, pairing/action,
   TrueWireless/peer pairing, power-state writes and OTA/firmware discovery.
+
+
+## Charging case battery and later fixes
+
+The Beoplay EX charging case is a separate BLE device (`Beoplay EX Case`) with its own Battery Service
+(`0x180F`) and Battery Level characteristic (`0x2A19`). PairFree opens a second, short-lived property-GATT
+channel to that device when the Beoplay EX connects and copies the case percentage into
+`Command.BATTERY_CASE`; the case link is retried every 120 s when not advertising.
+
+Model lookup now uses the unique product type/chip stored when pairing (`LE-Beoplay H4`, for example, maps
+to H4 Mk II rather than the first H4 row). LE scan names include the model's own Bluetooth names. Noise modes
+and transparency are capability-gated, headphone models use the single-battery/headphones layout, and the
+two GVA toggles preserve each other's bytes. ToneTouch V1 for older Play models remains deferred.

@@ -1,7 +1,7 @@
 # Bang & Olufsen devices
 
 PairFree's Bang & Olufsen support covers the Play/PortableAudio protocol for the 30 Play-stack models in
-the app's model table; only Beoplay EX (DE10) has been hardware-tested. The protocol notes and capability
+the app's model table; only Beoplay EX (DE10) has been hardware-tested; the Beoplay EX charging case battery is read over its separate BLE Battery Service. The protocol notes and capability
 gating are in [docs/bang_olufsen/PROTOCOL.md](../bang_olufsen/PROTOCOL.md). Models from other Bang & Olufsen
 protocol families (Baldwin/Amadeus) are not covered yet.
 

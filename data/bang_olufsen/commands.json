@@ -22,14 +22,19 @@
     "uuid_true_wireless": "d5b5e4c2-d2a7-4eec-a2d0-6225033a4caf",
     "command_select_preset": 16,
     "command_adaptive_anc_on": 15,
-    "command_adaptive_anc_off": 14
+    "command_adaptive_anc_off": 14,
+    "alias_headphone_function": 10,
+    "uuid_headphone_function": "eda1e25f-be65-4d3c-ae8a-23bbaa713773"
   },
   "features": {},
   "commands": [],
   "models": [
     {
       "name": "Beoplay EX",
-      "bluetooth_names": ["Beoplay EX", "LE-Beoplay EX"],
+      "bluetooth_names": [
+        "Beoplay EX",
+        "LE-Beoplay EX"
+      ],
       "transport": "Bluetooth LE (0xFE89)",
       "chip": "DE10",
       "kind": "earbuds",

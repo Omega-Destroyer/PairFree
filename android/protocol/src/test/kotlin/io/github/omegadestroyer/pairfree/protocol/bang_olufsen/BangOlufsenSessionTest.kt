@@ -28,9 +28,13 @@ class BangOlufsenSessionTest {
     fun startAndPollReadOnlyTheAudioControlAndBatteryCharacteristics() {
         val session = BangOlufsenSession(null)
         val start = session.start()
-        assertEquals(2, start.size)
+        assertEquals(6, start.size)
         assertArrayEquals(GattEnvelope.read(BangOlufsenWire.ALIAS_AUDIO_CONTROL), start[0])
         assertArrayEquals(GattEnvelope.read(BangOlufsenWire.ALIAS_BATTERY), start[1])
+        assertArrayEquals(GattEnvelope.read(BangOlufsenWire.ALIAS_BATTERY_EXTENDED), start[2])
+        assertArrayEquals(GattEnvelope.read(BangOlufsenWire.ALIAS_VOLUME), start[3])
+        assertArrayEquals(GattEnvelope.read(BangOlufsenWire.ALIAS_TONE_TOUCH), start[4])
+        assertArrayEquals(GattEnvelope.read(BangOlufsenWire.ALIAS_HEADPHONE_FUNCTION), start[5])
         val poll = session.poll()
         assertEquals(2, poll.size)
         assertArrayEquals(GattEnvelope.read(BangOlufsenWire.ALIAS_BATTERY), poll[0])
@@ -111,4 +115,29 @@ class BangOlufsenSessionTest {
         session.feed(GattEnvelope.received(BangOlufsenWire.ALIAS_AUDIO_CONTROL, byteArrayOf(3, 2)))
         assertEquals(before, session.state)
     }
+
+    @Test
+    fun volumeToneExtendedBatteryAndWindNoiseAreDecodedAndWritten() {
+        val session = BangOlufsenSession(null)
+        session.feed(received(BangOlufsenWire.ALIAS_VOLUME, "volume"))
+        assertTrue(session.groups.single { it.key == "bang_olufsen_sound" }.settings.any { it is Setting.Level && it.key == "bang_olufsen_volume" && it.value == 88 })
+        assertArrayEquals(GattEnvelope.write(BangOlufsenWire.ALIAS_VOLUME, write("volume")), session.change(SettingChange.Level("bang_olufsen_volume", 90))!!.single())
+
+        assertEquals(1, session.takeReadBacks().size)
+        session.feed(received(BangOlufsenWire.ALIAS_TONE_TOUCH, "tone_touch"))
+        assertArrayEquals(
+            GattEnvelope.write(BangOlufsenWire.ALIAS_TONE_TOUCH, write("tone_y_half")),
+            session.change(SettingChange.Level("bang_olufsen_tone_y", 50))!!.single(),
+        )
+        assertEquals(1, session.takeReadBacks().size)
+
+        session.feed(received(BangOlufsenWire.ALIAS_BATTERY_EXTENDED, "battery_extended"))
+        val device = session.groups.single { it.key == "bang_olufsen_device" }
+        assertTrue(device.settings.any { it is Setting.Information && it.key == "bang_olufsen_battery_health" && it.value == "82%" })
+
+        session.feed(received(BangOlufsenWire.ALIAS_HEADPHONE_FUNCTION, "headphone_function"))
+        assertArrayEquals(GattEnvelope.write(BangOlufsenWire.ALIAS_HEADPHONE_FUNCTION, write("wind_on")), session.change(SettingChange.Toggle("bang_olufsen_wind_noise", true))!!.single())
+        assertArrayEquals(GattEnvelope.write(BangOlufsenWire.ALIAS_HEADPHONE_FUNCTION, write("wind_off")), session.change(SettingChange.Toggle("bang_olufsen_wind_noise", false))!!.single())
+    }
+
 }

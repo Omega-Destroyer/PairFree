@@ -6,13 +6,21 @@
     "audio_control_preset_1": "0302000008",
     "audio_control_preset_2": "0302000010",
     "audio_control_adaptive_on": "0302000080",
-    "left_right_battery": "524A"
+    "left_right_battery": "524A",
+    "volume": "58",
+    "battery_extended": "011c00100052",
+    "tone_touch": "000000000000",
+    "headphone_function": "00000100"
   },
   "writes": {
     "select_preset_anc": "1000",
     "select_preset_transparency": "1001",
     "select_preset_off": "1002",
     "adaptive_anc_on": "0f00",
-    "adaptive_anc_off": "0e00"
+    "adaptive_anc_off": "0e00",
+    "volume": "5a",
+    "tone_y_half": "00003fff0000",
+    "wind_on": "00000101",
+    "wind_off": "00000100"
   }
 }

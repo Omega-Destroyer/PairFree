@@ -106,6 +106,9 @@ class LinuxTransport : Transport {
     override fun propertyGatt(target: LeTarget, aliases: Map<Int, String>, log: (String) -> Unit): PropertyGattChannel =
         LinuxPropertyGatt(target.address, aliases, log)
 
+    override fun propertyGatt(target: LeTarget, aliases: Map<Int, String>, log: (String) -> Unit, notify: Boolean): PropertyGattChannel =
+        LinuxPropertyGatt(target.address, aliases, log, notify)
+
     override fun envelopeGatt(target: LeTarget, service: String, log: (String) -> Unit): ControlLink =
         throw IOException("this PairFree build cannot open Bluetooth LE services read one characteristic at a time")
 

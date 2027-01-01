@@ -219,6 +219,10 @@ interface Transport {
     fun propertyGatt(target: LeTarget, aliases: Map<Int, String>, log: (String) -> Unit): PropertyGattChannel =
         throw IOException("GATT property access is unavailable on this system")
 
+    /** Like [propertyGatt], with [notify] false when the caller only reads and must not subscribe to notify characteristics. */
+    fun propertyGatt(target: LeTarget, aliases: Map<Int, String>, log: (String) -> Unit, notify: Boolean): PropertyGattChannel =
+        propertyGatt(target, aliases, log)
+
     /** The AirPods' channel (classic L2CAP), where [opensAppleChannel]. */
     fun appleChannel(address: String, log: (String) -> Unit): ControlLink
 

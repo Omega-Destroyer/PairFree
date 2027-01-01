@@ -596,6 +596,7 @@ internal class LinuxPropertyGatt(
     private val address: String,
     private val aliases: Map<Int, String>,
     private val log: ((String) -> Unit)?,
+    private val subscribe: Boolean = true,
 ) : LinuxBlueZ(), PropertyGattChannel {
     override fun isClosed(): Boolean = state.load() == CLOSED
     private val writeLock = Mutex()
@@ -625,7 +626,7 @@ internal class LinuxPropertyGatt(
                 val fds = mutableListOf<Pair<Int, Int>>()
                 onBus { connection ->
                     for ((id, characteristic) in map) {
-                        if (!characteristic.notifying) continue
+                        if (!subscribe || !characteristic.notifying) continue
                         try {
                             fds += id to acquireNotify(connection, characteristic.path).descriptor
                         } catch (e: IOException) {

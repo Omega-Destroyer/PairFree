@@ -1,7 +1,8 @@
 package io.github.omegadestroyer.pairfree.protocol.bang_olufsen
 
 /** Play-stack capability flags read from the B&O app product capability classes. */
-internal data class BangOlufsenCapabilities(
+public data class BangOlufsenCapabilities(
+    val anc: Boolean = false,
     val ancPresets: Boolean = false,
     val adaptiveAnc: Boolean = false,
     val transparency: Boolean = false,
@@ -12,9 +13,9 @@ internal data class BangOlufsenCapabilities(
     val gesture: Boolean = false,
     val automaticStandby: Boolean = false,
 ) {
-    companion object {
-        private val EXT = BangOlufsenCapabilities(ancPresets = true, adaptiveAnc = true, transparency = true, toneTouchV2 = true, leftRightBattery = true, batteryExtended = true, windNoise = true, automaticStandby = true)
-        fun of(chip: String?): BangOlufsenCapabilities = when (chip) {
+    public companion object {
+        private val EXT = BangOlufsenCapabilities(anc = true, ancPresets = true, adaptiveAnc = true, transparency = true, toneTouchV2 = true, leftRightBattery = true, batteryExtended = true, windNoise = true, automaticStandby = true)
+        public fun of(chip: String?): BangOlufsenCapabilities = when (chip) {
             "BeoPlayH4" -> BangOlufsenCapabilities()
             "BeoPlayH4MKII" -> BangOlufsenCapabilities()
             "BeoPlayH4MKIINonGva" -> BangOlufsenCapabilities()
@@ -27,22 +28,22 @@ internal data class BangOlufsenCapabilities(
             "BeoPlayE8MKIII" -> BangOlufsenCapabilities(transparency = true, toneTouchV2 = true, leftRightBattery = true, automaticStandby = true)
             "BeoPlayE8SportRapha" -> BangOlufsenCapabilities(transparency = true, toneTouchV2 = true, leftRightBattery = true, automaticStandby = true)
             "BeoPlayE8Sport" -> BangOlufsenCapabilities(transparency = true, toneTouchV2 = true, leftRightBattery = true, automaticStandby = true)
-            "DE9" -> BangOlufsenCapabilities(ancPresets = true, transparency = true, toneTouchV2 = true, leftRightBattery = true, automaticStandby = true)
-            "DE14" -> BangOlufsenCapabilities(adaptiveAnc = true, transparency = true, toneTouchV2 = true, leftRightBattery = true, automaticStandby = true)
-            "DE10" -> BangOlufsenCapabilities(ancPresets = true, adaptiveAnc = true, transparency = true, toneTouchV2 = true, leftRightBattery = true, batteryExtended = true, windNoise = true, automaticStandby = true)
-            "DE10_WFH_UC" -> BangOlufsenCapabilities(ancPresets = true, adaptiveAnc = true, transparency = true, toneTouchV2 = true, leftRightBattery = true, batteryExtended = true, windNoise = true, automaticStandby = true)
-            "DE10_WFH_MS" -> BangOlufsenCapabilities(ancPresets = true, adaptiveAnc = true, transparency = true, toneTouchV2 = true, leftRightBattery = true, batteryExtended = true, windNoise = true, automaticStandby = true)
-            "DE10_Cisco_950" -> BangOlufsenCapabilities(ancPresets = true, adaptiveAnc = true, transparency = true, toneTouchV2 = true, leftRightBattery = true, batteryExtended = true, windNoise = true, gesture = true, automaticStandby = true)
-            "DE10_Cisco_950_MS" -> BangOlufsenCapabilities(ancPresets = true, adaptiveAnc = true, transparency = true, toneTouchV2 = true, leftRightBattery = true, batteryExtended = true, windNoise = true, gesture = true, automaticStandby = true)
-            "DE11" -> BangOlufsenCapabilities(ancPresets = true, transparency = true, toneTouchV2 = true, leftRightBattery = true, batteryExtended = true, windNoise = true, automaticStandby = true)
+            "DE9" -> BangOlufsenCapabilities(anc = true, ancPresets = true, transparency = true, toneTouchV2 = true, leftRightBattery = true, automaticStandby = true)
+            "DE14" -> BangOlufsenCapabilities(anc = true, adaptiveAnc = true, transparency = true, toneTouchV2 = true, leftRightBattery = true, automaticStandby = true)
+            "DE10" -> BangOlufsenCapabilities(anc = true, ancPresets = true, adaptiveAnc = true, transparency = true, toneTouchV2 = true, leftRightBattery = true, batteryExtended = true, windNoise = true, automaticStandby = true)
+            "DE10_WFH_UC" -> BangOlufsenCapabilities(anc = true, ancPresets = true, adaptiveAnc = true, transparency = true, toneTouchV2 = true, leftRightBattery = true, batteryExtended = true, automaticStandby = true)
+            "DE10_WFH_MS" -> BangOlufsenCapabilities(anc = true, ancPresets = true, adaptiveAnc = true, transparency = true, toneTouchV2 = true, leftRightBattery = true, batteryExtended = true, automaticStandby = true)
+            "DE10_Cisco_950" -> BangOlufsenCapabilities(anc = true, ancPresets = true, adaptiveAnc = true, transparency = true, toneTouchV2 = true, leftRightBattery = true, batteryExtended = true, windNoise = true, gesture = true, automaticStandby = true)
+            "DE10_Cisco_950_MS" -> BangOlufsenCapabilities(anc = true, ancPresets = true, adaptiveAnc = true, transparency = true, toneTouchV2 = true, leftRightBattery = true, batteryExtended = true, windNoise = true, gesture = true, automaticStandby = true)
+            "DE11" -> BangOlufsenCapabilities(anc = true, ancPresets = true, transparency = true, toneTouchV2 = true, leftRightBattery = true, batteryExtended = true, windNoise = true, automaticStandby = true)
             "BeoPlayE8MKIIMotion" -> BangOlufsenCapabilities(transparency = true)
             "BeoPlayDE8" -> BangOlufsenCapabilities()
-            "BeoPlayH8" -> BangOlufsenCapabilities()
-            "BeoPlayH8i" -> BangOlufsenCapabilities(transparency = true)
-            "BeoPlayH9" -> BangOlufsenCapabilities()
-            "BeoPlayH9i" -> BangOlufsenCapabilities(transparency = true)
-            "BeoPlayH93Gen" -> BangOlufsenCapabilities(transparency = true, automaticStandby = true)
-            "BeoPlayH93GenNonGva" -> BangOlufsenCapabilities(transparency = true, automaticStandby = true)
+            "BeoPlayH8" -> BangOlufsenCapabilities(anc = true)
+            "BeoPlayH8i" -> BangOlufsenCapabilities(anc = true, transparency = true)
+            "BeoPlayH9" -> BangOlufsenCapabilities(anc = true)
+            "BeoPlayH9i" -> BangOlufsenCapabilities(anc = true, transparency = true)
+            "BeoPlayH93Gen" -> BangOlufsenCapabilities(anc = true, transparency = true, automaticStandby = true)
+            "BeoPlayH93GenNonGva" -> BangOlufsenCapabilities(anc = true, transparency = true, automaticStandby = true)
             "BeoPlayDH3" -> BangOlufsenCapabilities(windNoise = true, automaticStandby = true)
             "BeoPlayEarSet" -> BangOlufsenCapabilities()
             else -> EXT

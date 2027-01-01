@@ -27,12 +27,21 @@ public object BangOlufsenProperties {
     }
 
     public val aliases: Map<Int, String> get() = aliasesFor(null)
+
+    /** The charging case's standard Battery Service level characteristic. */
+    public val caseAliases: Map<Int, String> = mapOf(BangOlufsenWire.ALIAS_BATTERY to BangOlufsenWire.UUID_STANDARD_BATTERY)
 }
 
 /** Beoplay EX (DE10) and the other Play-stack models over service `0xFE89`. */
 public class BangOlufsenSession(public val model: BangOlufsenModel?) : SessionTalk<ByteArray>() {
     private val caps = BangOlufsenCapabilities.of(model?.chip)
-    private var current: EarbudState = EarbudState()
+    private val noiseValues: List<Int> = buildList {
+        fun modeKey(mode: String): Int? = Command.ANC_MODE.labels.entries.firstOrNull { it.value == mode }?.key
+        if (caps.anc || caps.transparency) modeKey("off")?.let(::add)
+        if (caps.anc) modeKey("anc")?.let(::add)
+        if (caps.transparency) modeKey("transparency")?.let(::add)
+    }
+    private var current: EarbudState = EarbudState(noiseModeValues = noiseValues.ifEmpty { null })
     override val state: EarbudState get() = current
     override val pacing: Pacing = Pacing(replyMs = 3_000L, gapMs = 20L)
 
@@ -286,7 +295,7 @@ public class BangOlufsenSession(public val model: BangOlufsenModel?) : SessionTa
         if (data.size != 4) return
         gva = data.copyOf()
         windNoise = (data[3].toInt() and 0xFF) == 1
-        autoStandby = (data[2].toInt() and 0xFF) == 1
+        autoStandby = (data[2].toInt() and 0xFF) != 0
     }
 
     private fun decodeFraction(data: ByteArray, offset: Int): Float {
@@ -318,6 +327,7 @@ public class BangOlufsenSession(public val model: BangOlufsenModel?) : SessionTa
         val base = (gva ?: byteArrayOf(0, 0, 1, 0)).copyOf()
         if (wind != null) base[3] = if (wind) 1 else 0
         if (auto != null) base[2] = if (auto) 1 else 0
+        gva = base
         return GattEnvelope.write(BangOlufsenWire.ALIAS_HEADPHONE_FUNCTION, base)
     }
 

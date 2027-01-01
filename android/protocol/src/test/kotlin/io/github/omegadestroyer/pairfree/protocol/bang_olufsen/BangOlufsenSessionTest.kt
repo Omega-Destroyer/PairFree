@@ -138,4 +138,21 @@ class BangOlufsenSessionTest {
         assertArrayEquals(GattEnvelope.write(BangOlufsenWire.ALIAS_HEADPHONE_FUNCTION, write("wind_off")), session.change(SettingChange.Toggle("bang_olufsen_wind_noise", false))!!.single())
     }
 
+
+    @Test
+    fun nonV2ModelGatesCapabilitiesAndGvaTogglesPreserveEachOther() {
+        val h4 = BangOlufsenModels.ALL.first { it.chip == "BeoPlayH4" }
+        val old = BangOlufsenSession(h4)
+        assertEquals(3, old.start().size)
+        assertTrue(!old.allowed(GattEnvelope.read(BangOlufsenWire.ALIAS_TONE_TOUCH)))
+        assertTrue(!old.allowed(GattEnvelope.write(BangOlufsenWire.ALIAS_AUDIO_CONTROL, byteArrayOf(BangOlufsenWire.COMMAND_SELECT_PRESET.toByte(), 0))))
+        assertTrue(!BangOlufsenCapabilities.of("DE10_WFH_UC").windNoise)
+        val ex = BangOlufsenSession(null)
+        ex.feed(received(BangOlufsenWire.ALIAS_HEADPHONE_FUNCTION, "headphone_function"))
+        val wind = ex.change(SettingChange.Toggle("bang_olufsen_wind_noise", true))!!.single()
+        assertArrayEquals(GattEnvelope.write(BangOlufsenWire.ALIAS_HEADPHONE_FUNCTION, write("wind_on")), wind)
+        val auto = ex.change(SettingChange.Toggle("bang_olufsen_auto_standby", false))!!.single()
+        assertArrayEquals(GattEnvelope.write(BangOlufsenWire.ALIAS_HEADPHONE_FUNCTION, byteArrayOf(0, 0, 0, 1)), auto)
+    }
+
 }

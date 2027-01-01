@@ -3,16 +3,28 @@ package io.github.omegadestroyer.pairfree.brands
 import io.github.omegadestroyer.pairfree.bluetooth.Brand
 import io.github.omegadestroyer.pairfree.bluetooth.ControlLink
 import io.github.omegadestroyer.pairfree.bluetooth.Paired
+import io.github.omegadestroyer.pairfree.protocol.Command
+import io.github.omegadestroyer.pairfree.protocol.Conversation
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
+import io.github.omegadestroyer.pairfree.protocol.Form
 import io.github.omegadestroyer.pairfree.protocol.Model
+import io.github.omegadestroyer.pairfree.protocol.TalkWire
+import io.github.omegadestroyer.pairfree.protocol.Value
+import io.github.omegadestroyer.pairfree.protocol.bang_olufsen.BangOlufsenCapabilities
+import io.github.omegadestroyer.pairfree.protocol.bang_olufsen.BangOlufsenCaseTalk
 import io.github.omegadestroyer.pairfree.protocol.bang_olufsen.BangOlufsenModel
 import io.github.omegadestroyer.pairfree.protocol.bang_olufsen.BangOlufsenModels
 import io.github.omegadestroyer.pairfree.protocol.bang_olufsen.BangOlufsenProperties
 import io.github.omegadestroyer.pairfree.protocol.bang_olufsen.BangOlufsenSession
 import io.github.omegadestroyer.pairfree.protocol.bang_olufsen.BangOlufsenWire
+import io.github.omegadestroyer.pairfree.protocol.widget.NoiseChoice
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
 import kotlinx.io.IOException
 
-/** Bang & Olufsen, currently the Play/PortableAudio stack and Beoplay EX (DE10). */
+/** Bang & Olufsen Play/PortableAudio stack (30 models; Beoplay EX hardware-tested). */
 object BangOlufsenSpec : BrandSpec(Brand.BANG_OLUFSEN) {
     override val officialApp = "Bang & Olufsen"
 
@@ -23,28 +35,42 @@ object BangOlufsenSpec : BrandSpec(Brand.BANG_OLUFSEN) {
     override val mayHaveNoise: Boolean get() = true
 
     private fun product(device: Paired): BangOlufsenModel? =
-        BangOlufsenModels.ALL.firstOrNull { it.name == device.model } ?: BangOlufsenModels.fromName(device.name)
+        device.model?.let { code -> BangOlufsenModels.ALL.firstOrNull { it.chip == code } }
+            ?: BangOlufsenModels.fromName(device.name)
+            ?: device.model?.let { name -> BangOlufsenModels.ALL.firstOrNull { it.name == name } }
 
     override fun paired(address: String, name: String, uuids: List<String>): Paired? {
-        val known = BangOlufsenModels.fromName(name)
-        if (known == null && !name.contains("Beoplay", ignoreCase = true)) return null
-        return Paired(address, name, brand, null, known?.name)
+        val known = BangOlufsenModels.fromName(name) ?: return null
+        return Paired(address, name, brand, null, known.chip)
     }
 
-    override fun model(device: Paired, state: EarbudState): Model? =
-        product(device)?.let { Model(it.chip, it.names, it.chip) }
+    override fun model(device: Paired, state: EarbudState): Model? {
+        val p = product(device) ?: return null
+        val head = p.kind == "headphones"
+        return Model(p.chip, p.names, p.chip, form = if (head) Form.HEADPHONES else Form.EARBUDS, wholeBattery = head)
+    }
 
     override fun driver(device: Paired, host: DriverHost): BrandDriver = BangOlufsenDriver(host, product(device))
 
-    override fun noiseOffline(device: Paired): List<io.github.omegadestroyer.pairfree.protocol.widget.NoiseChoice> =
-        if (product(device) != null) three() else emptyList()
+    override fun noiseOffline(device: Paired): List<NoiseChoice> {
+        val p = product(device) ?: return emptyList()
+        val caps = BangOlufsenCapabilities.of(p.chip)
+        if (!caps.anc && !caps.transparency) return emptyList()
+        return buildList {
+            add(NoiseChoice("off"))
+            if (caps.anc) add(NoiseChoice("anc"))
+            if (caps.transparency) add(NoiseChoice("transparency"))
+        }
+    }
 
     override suspend fun open(env: OpenEnv, device: Paired, driver: BrandDriver): ControlLink {
         val transport = env.transport
         if (!transport.hasLe) throw IOException("Bluetooth LE unavailable")
+        val model = product(device)
         env.note("LE (GATT) service ${BangOlufsenWire.SERVICE}")
-        suspend fun openAt(target: io.github.omegadestroyer.pairfree.brands.LeTarget): ControlLink =
-            env.hold(transport.propertyGatt(target, BangOlufsenProperties.aliasesFor(product(device)), env.linkLog)).apply { connect() }
+        (driver as? BangOlufsenDriver)?.caseOpener = if (model?.chip == "DE10") ({ openCase(env) }) else null
+        suspend fun openAt(target: LeTarget): ControlLink =
+            env.hold(transport.propertyGatt(target, BangOlufsenProperties.aliasesFor(model), env.linkLog)).apply { connect() }
 
         var failure: IOException? = null
         val remembered = transport.rememberedLe(brand, device.address, device.model)
@@ -57,7 +83,12 @@ object BangOlufsenSpec : BrandSpec(Brand.BANG_OLUFSEN) {
             }
         }
         if (transport.mayScan) {
-            val found = transport.findNamedLe(NAMES, device.address, env.linkLog)
+            val scanNames = buildList {
+                add(device.name)
+                model?.names?.let(::addAll)
+                addAll(NAMES)
+            }.filter { it.isNotBlank() }.distinct()
+            val found = transport.findNamedLe(scanNames, device.address, env.linkLog)
             if (found != null) {
                 try {
                     val link = openAt(found)
@@ -73,7 +104,22 @@ object BangOlufsenSpec : BrandSpec(Brand.BANG_OLUFSEN) {
         } catch (e: IOException) {
             failure = e
         }
-        throw failure ?: IOException("Beoplay EX not found")
+        throw failure ?: IOException("Bang & Olufsen Play device not found")
+    }
+
+    private suspend fun openCase(env: OpenEnv): ControlLink? {
+        val transport = env.transport
+        if (!transport.hasLe || !transport.mayScan) return null
+        val found = transport.findNamedLe(listOf("Beoplay EX Case"), "", env.linkLog) ?: return null
+        val link = transport.propertyGatt(found, BangOlufsenProperties.caseAliases, env.linkLog)
+        try {
+            link.connect()
+        } catch (e: IOException) {
+            link.close()
+            env.log?.invoke("the charging case's link did not open: ${e.message}")
+            return null
+        }
+        return link
     }
 
     private val NAMES = listOf("LE-Beoplay EX", "Beoplay EX")
@@ -83,5 +129,63 @@ private class BangOlufsenDriver(
     host: DriverHost,
     private val product: BangOlufsenModel?,
 ) : TalkDriver<ByteArray, BangOlufsenSession>(host) {
-    override fun talk(opened: ControlLink): BangOlufsenSession = BangOlufsenSession(product)
+    var caseOpener: (suspend () -> ControlLink?)? = null
+    private var caseTalk: BangOlufsenCaseTalk? = null
+    private var caseConversation: Conversation<ByteArray>? = null
+    private var caseJob: Job? = null
+
+    override fun talk(opened: ControlLink): BangOlufsenSession {
+        caseJob?.cancel()
+        caseJob = caseOpener?.let { open -> host.launch { keepCase(open) } }
+        return BangOlufsenSession(product)
+    }
+
+    private suspend fun keepCase(open: suspend () -> ControlLink?) {
+        while (true) {
+            val link = try {
+                open()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                host.log?.invoke("the charging case: ${e.message}")
+                null
+            }
+            if (link != null) {
+                val talk = BangOlufsenCaseTalk()
+                val wire = object : TalkWire {
+                    override suspend fun send(frame: ByteArray) = link.send(frame)
+                    override fun reads(): Flow<ByteArray> = link.reads()
+                    override fun close() = link.close()
+                }
+                val running = Conversation(talk, wire, host.log, changed = { showCase() })
+                caseTalk = talk
+                caseConversation = running
+                try {
+                    running.run()
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    host.log?.invoke("the charging case's link ended: ${e.message}")
+                } finally {
+                    link.close()
+                    caseConversation = null
+                    caseTalk = null
+                    showCase()
+                }
+            }
+            delay(120_000L)
+        }
+    }
+
+    private fun showCase() {
+        val current = talk?.state ?: return
+        val level = caseTalk?.state?.number(Command.BATTERY_CASE)
+        val values = if (level != null) current.values + (Command.BATTERY_CASE to Value.Number(level)) else current.values - Command.BATTERY_CASE
+        host.state.value = current.copy(values = values)
+    }
+
+    override fun publish(talk: BangOlufsenSession) {
+        super.publish(talk)
+        showCase()
+    }
 }

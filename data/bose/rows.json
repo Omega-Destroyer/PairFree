@@ -12,6 +12,19 @@
     "bose_qce_low_latency": "setting_le_low_latency",
     "bose_qce_sidetone": "setting_sk_sidetone",
     "bose_qce_sidetone_level": "setting_sk_sidetone_level",
+    "bose_qce_low_latency_always": "setting_bose_qce_low_latency_always",
+    "bose_qce_reduced_prompts": "setting_bose_qce_reduced_prompts",
+    "bose_qce_battery_prompt": "setting_bose_qce_battery_prompt",
+    "bose_qce_language": "setting_bose_qce_language",
+    "bose_qce_calibrate": "setting_bose_qce_calibrate",
+    "bose_qce_calibrate_down": "setting_bose_qce_calibrate_down",
+    "bose_qce_calibrate_reset": "setting_bose_qce_calibrate_reset",
+    "bose_qce_calibration": "setting_bose_qce_calibration",
+    "bose_qce_bc_source": "setting_bose_qce_bc_source",
+    "bose_qce_bc_subgroup": "setting_bose_qce_bc_subgroup",
+    "bose_qce_bc_code": "setting_bose_qce_bc_code",
+    "bose_qce_bc_receiving": "setting_bose_qce_bc_receiving",
+    "bose_qce_bc_status": "setting_bose_qce_bc_status",
     "bose_qce_left_single": "gesture_tap",
     "bose_qce_left_double": "gesture_double",
     "bose_qce_left_triple": "gesture_triple",
@@ -78,6 +91,18 @@
     "bose_mode_auto": "setting_bose_mode_auto_note"
   },
   "options": {
+    "bose_qce_locales": {"*":["{o}"], "#":["{o}"]},
+    "bose_qce_calibration_words": {
+      "running": "setting_bose_qce_calibration_running",
+      "look_down": "setting_bose_qce_calibration_look_down",
+      "done": "setting_bose_qce_calibration_done",
+      "failed": "setting_bose_qce_calibration_failed",
+      "reset": "setting_bose_qce_calibration_reset_done"
+    },
+    "bose_qce_broadcast": {
+      "bose_qce_bc_on":"option_bose_qce_bc_on", "bose_qce_bc_failed":"option_bose_qce_bc_failed",
+      "bose_qce_bc_wrong_code":"option_bose_qce_bc_wrong_code", "*":["{o}"], "#":["{o}"]
+    },
     "bose_qce_presets": {
       "flat": "vendor_flat",
       "bass_boost": "vendor_bass_boost",
@@ -220,6 +245,10 @@
     }
   },
   "option_keys": {
+    "bose_qce_language": "bose_qce_locales",
+    "bose_qce_calibration": "bose_qce_calibration_words",
+    "bose_qce_bc_receiving": "bose_qce_broadcast", "bose_qce_bc_status": "bose_qce_broadcast",
+    "bose_qce_bc_source": "bose_qce_broadcast", "bose_qce_bc_subgroup": "bose_qce_broadcast",
     "bose_qce_preset": "bose_qce_presets",
     "bose_qce_spatial": "bose_qce_spatial_modes",
     "bose_teams_button": "t_bose_teams_button",
@@ -232,11 +261,24 @@
     "bose_qce_right_": "bose_qce_gestures",
     "bose_button_": "t_bose_button_"
   },
-  "information_word_prefixes": ["bose_qce_left_", "bose_qce_right_", "bose_qce_spatial"],
+  "information_word_prefixes": ["bose_qce_left_", "bose_qce_right_", "bose_qce_spatial", "bose_qce_calibration", "bose_qce_bc_receiving", "bose_qce_bc_status"],
+  "action_start": {
+    "bose_qce_calibrate": "setting_bose_qce_calibrate", "bose_qce_calibrate_down": "setting_bose_qce_calibrate_down",
+    "bose_qce_calibrate_reset": "setting_bose_qce_calibrate_reset",
+    "bose_qce_bc_scan": "setting_bose_qce_bc_scan", "bose_qce_bc_stop": "setting_bose_qce_bc_stop"
+  },
+  "action_stop": {
+    "bose_qce_calibrate": "setting_bose_qce_calibration_running", "bose_qce_calibrate_down": "setting_bose_qce_calibration_running",
+    "bose_qce_bc_scan": "setting_bose_qce_bc_scanning"
+  },
+  "text_dialogs": {
+    "bose_qce_bc_code": {"hint":"setting_bose_qce_bc_code_hint", "confirm":"setting_bose_qce_bc_apply"}
+  },
   "title_prefixes": {
     "bose_button_": "setting_bose_button_shortcut"
   },
   "confirm": {
+    "actions": {"bose_qce_calibrate_reset": {"body":"setting_bose_qce_calibrate_reset_confirm"}},
     "choices": {
       "bose_qce_multipoint": {
         "body": "setting_bose_qce_multipoint_confirm",
@@ -253,6 +295,35 @@
     }
   },
   "strings": {
+    "setting_bose_qce_group_prompts": "System sounds",
+    "setting_bose_qce_low_latency_always": "Keep low latency on",
+    "setting_bose_qce_reduced_prompts": "Event sounds only",
+    "setting_bose_qce_battery_prompt": "Battery level at power on",
+    "setting_bose_qce_language": "Voice prompt language",
+    "setting_bose_qce_calibrate": "Calibrate, looking straight ahead",
+    "setting_bose_qce_calibrate_down": "Calibrate, looking down",
+    "setting_bose_qce_calibrate_reset": "Reset calibration",
+    "setting_bose_qce_calibrate_reset_confirm": "The earbuds go back to the calibration they came with.",
+    "setting_bose_qce_calibration": "Spatial audio calibration",
+    "setting_bose_qce_calibration_running": "Hold still, and wait for the beep",
+    "setting_bose_qce_calibration_look_down": "Now look down and calibrate the second step",
+    "setting_bose_qce_calibration_done": "Calibrated",
+    "setting_bose_qce_calibration_failed": "Calibration failed. Wear both earbuds and keep still",
+    "setting_bose_qce_calibration_reset_done": "Default calibration",
+    "setting_bose_qce_group_broadcast": "Auracast",
+    "setting_bose_qce_bc_scan": "Search for broadcasts",
+    "setting_bose_qce_bc_scanning": "Stop searching",
+    "setting_bose_qce_bc_stop": "Stop receiving",
+    "setting_bose_qce_bc_source": "Broadcast",
+    "setting_bose_qce_bc_subgroup": "Stream",
+    "setting_bose_qce_bc_code": "Broadcast code",
+    "setting_bose_qce_bc_code_hint": "Code of up to 16 characters",
+    "setting_bose_qce_bc_apply": "Apply",
+    "setting_bose_qce_bc_receiving": "Receiving",
+    "setting_bose_qce_bc_status": "Status",
+    "option_bose_qce_bc_on": "A broadcast is playing",
+    "option_bose_qce_bc_failed": "The broadcast could not be played",
+    "option_bose_qce_bc_wrong_code": "Wrong broadcast code",
     "setting_group_bose_modes": "Modes",
     "setting_bose_qce_spatial_unavailable": "Needs both earbuds charged and in your ears",
     "setting_bose_qce_multipoint_confirm": "Changing this may disconnect the earbuds, and you may have to reconnect them yourself.",
@@ -279,6 +350,8 @@
     "setting_bose_name_workout": "Workout"
   },
   "groups": {
+    "bose_qce_prompts": "setting_bose_qce_group_prompts",
+    "bose_qce_broadcast_group": "setting_bose_qce_group_broadcast",
     "bose_qce_eq": "setting_group_sound_effects",
     "bose_qce_left": "setting_group_touch_left",
     "bose_qce_right": "setting_group_touch_right",

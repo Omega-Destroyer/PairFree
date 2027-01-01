@@ -71,6 +71,36 @@ data's rate field, no rescale. Its `libnative-peq.so` is byte for byte Skullcand
 PairFree already computes. Only the equalizer's NV keys are written. A slot holding any band type but the peak is left
 alone.
 
+### System sounds, calibration and Auracast
+
+Read 2027-01-01 from the same app; none of it has been tried on real earbuds.
+
+**Low latency** (service 8): besides the temporary switch (4), the two models whose config has
+`LowLatencySupportsPermanentModeAttribute` (Brussels, Stromae) take 3, which stays on. PairFree's second switch sets 3,
+and 4 when turned off.
+
+**Event sounds and the battery level at power on** (service 22, Stromae alone): get 1 answers the reduced-prompts flag
+(field 1) and the battery prompt flag (field 2), each left out when false. Set 2 takes both, so PairFree always sends
+both.
+
+**Voice prompt language** (service 6): info 1 answers the current locale (field 1) and the others held (field 2), each a
+code in field 1 such as `en-US` followed by the voice pack's own `-x-` suffix. Configure 2 takes a locale in field 1.
+PairFree offers only what the earbuds hold; installing another language is a firmware download, which it never does.
+
+**Motion sensor calibration** (service 18, Brussels and Stromae): info 3 answers one record per sensor with the mode in
+field 3 (1 for two steps). Start 1 takes the phase (field 2), mode (field 3), delay (field 4) and duration (field 5,
+both 2000 ms in the app) and answers with a stream: a status in field 1, left out on success, and 1 to 11 for abort,
+busy, movement, timeouts, a lost second earbud, a wrong phase, the same orientation, unknown gender, failed activation
+and error. Two-step models are calibrated looking straight ahead, then looking down (phase 1, mode 1). Stop is 2,
+reset 4.
+
+**Auracast** (Stromae alone): Airoha's broadcast commands `2200` to `2209` on the RACE channel, the same ones Technics
+and Denon use (the Technics protocol doc, Auracast).
+
+Left out, with what was read, in `data/completeness.json`: voice commands (the app recognises speech on the phone), the
+volume steps (only what a button gesture does) and noise filter levels (the app's Bose configs have no level or filter
+list).
+
 ### Sound and controls
 
 The optional settings are discovered after a verified mode read, so a failed

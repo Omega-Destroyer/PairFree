@@ -139,7 +139,8 @@ internal class BoseQceDriver(host: DriverHost, private val allowWrites: Boolean)
     }
 
     override fun changeSetting(change: SettingChange) {
-        if (change.key != BoseQceEq.PRESET && change.key != BoseQceEq.MULTIPOINT) return super.changeSetting(change)
+        if (change.key != BoseQceEq.PRESET && change.key != BoseQceEq.MULTIPOINT &&
+            !change.key.startsWith(BoseQceEq.BROADCAST_KEYS)) return super.changeSetting(change)
         val eq = equalizer ?: return
         val running = eqConversation ?: return
         val rpc = talk ?: return

@@ -44,6 +44,12 @@ public object BosRpc {
     public const val SPATIAL_INFO: Int = 1
     public const val SPATIAL_SET: Int = 2
     public const val SOUNDS: Int = 22
+    /** The motion sensor's calibration (Bose QC Earbuds 3.0.4; no Skullcandy session builds it). */
+    public const val CALIBRATION: Int = 18
+    public const val CALIBRATION_START: Int = 1
+    public const val CALIBRATION_STOP: Int = 2
+    public const val CALIBRATION_INFO: Int = 3
+    public const val CALIBRATION_RESET: Int = 4
     public const val CRUSHER: Int = 23
     public const val CRUSHER_CONFIG: Int = 1
     public const val CRUSHER_STATE_GET: Int = 2
@@ -67,6 +73,14 @@ public object BosRpc {
     )
 
     public fun isAllowed(rpc: BragiRpc): Boolean = rpc.type == SkullcandyRpc.REQUEST && ((rpc.service to rpc.method) in READABLE || (rpc.service to rpc.method) in WRITABLE)
+
+    private val CALIBRATES = setOf(
+        CALIBRATION to CALIBRATION_START, CALIBRATION to CALIBRATION_STOP, CALIBRATION to CALIBRATION_INFO, CALIBRATION to CALIBRATION_RESET,
+    )
+
+    /** The Bose session's alone: Skullcandy's app has no calibration screen. */
+    public fun isBoseAllowed(rpc: BragiRpc): Boolean =
+        isAllowed(rpc) || rpc.type == SkullcandyRpc.REQUEST && (rpc.service to rpc.method) in CALIBRATES
 }
 
 /**

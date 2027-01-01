@@ -24,6 +24,12 @@ The Bose QC Earbuds app also covers a QC Earbuds II and an NC 700 that run its
 firmware. PairFree treats them the same way (no spatial audio on the NC 700);
 neither has been tried.
 
+**Device** also has the voice prompt language (those the earbuds already hold)
+and, on the 2024 earbuds and the QC Earbuds II, a switch that keeps low latency
+on. The same two models have a spatial audio calibration under **Sound**. The QC
+Earbuds II also gets event sounds only, the battery level at power on, and
+Auracast. None of these have been tried on real earbuds.
+
 **Controls** shows each earbud's tap, double tap, triple tap and press and
 hold. Choosing an action saves a user assignment. To change it back, choose
 the original action. PairFree keeps a paired call or app action in place.

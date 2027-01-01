@@ -14545,9 +14545,91 @@
         "Bose QC Earbuds II",
         "Bose NC 700 Headphones"
       ],
-      "status": "open",
-      "what": "The rest of Bose QC Earbuds 3.0.4 is not yet gone through screen by screen for its three models (the configs also list VOICE, CALIBRATION, ANC_FILTER, VOLUME_CONTROL and SYSTEM; Stromae also AURACAST_RECEIVER and SYSTEM_SOUND_ICONS): find which have settings and build them.",
+      "status": "built",
+      "what": "The rest of Bose QC Earbuds 3.0.4 is not yet gone through screen by screen for its three models (the configs also list VOICE, CALIBRATION, ANC_FILTER, VOLUME_CONTROL and SYSTEM; Stromae also AURACAST_RECEIVER and SYSTEM_SOUND_ICONS): find which have settings and build them. Built 2027-01-01: the lasting low latency switch, voice prompt language, spatial audio calibration, and for the QC Earbuds II the system sound options and Auracast; what is left out is in the three bose-qce items after this one.",
       "reported": "audit 2026-12-31 (PR #600)"
+    },
+    {
+      "id": "bose-qce-voice-commands",
+      "brand": "bose",
+      "models": [
+        "Bose QuietComfort Earbuds (2024)",
+        "Bose QC Earbuds II",
+        "Bose NC 700 Headphones"
+      ],
+      "status": "not-applicable",
+      "what": "Voice control and Voice ID are the app listening on the phone with its own speech recogniser, not a setting of the earbuds.",
+      "reported": "Bose QC Earbuds 3.0.4, 2027-01-01",
+      "read": [
+        {
+          "path": "../Bose-QCE-research/bose-qce-3.0.4/jadx/sources/com/bragi/plugin/stt/SpeechToTextPluginImpl.java",
+          "what": "The app's speech-to-text plugin runs com.bragi.speechtotext on the phone."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "../Bose-QCE-research/bose-qce-3.0.4/jadx/sources/com/bragi/speechtotext",
+          "glob": "\\.java$",
+          "pattern": "Recognizer",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "bose-qce-volume-control",
+      "brand": "bose",
+      "models": [
+        "Bose QuietComfort Earbuds (2024)",
+        "Bose QC Earbuds II",
+        "Bose NC 700 Headphones"
+      ],
+      "status": "not-applicable",
+      "what": "VOLUME_CONTROL has no setting: it is how a button action turns the volume up or down.",
+      "reported": "Bose QC Earbuds 3.0.4, 2027-01-01",
+      "read": [
+        {
+          "path": "../Bose-QCE-research/bose-qce-3.0.4/jadx/sources/com/bragi/sdk/android/api/audio/feature/AudioApiFacade.java",
+          "what": "The volume calls raise and lower the volume by a step; none stores a preference."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "../Bose-QCE-research/bose-qce-3.0.4/jadx/sources/com/bragi/sdk/android/api/audio/data/volumeControl/requestProvider",
+          "glob": "\\.java$",
+          "pattern": "VolumeUp|volumeUp|VOLUME_UP|increase",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "bose-qce-anc-levels",
+      "brand": "bose",
+      "models": [
+        "Bose QuietComfort Earbuds (2024)",
+        "Bose QC Earbuds II",
+        "Bose NC 700 Headphones"
+      ],
+      "status": "not-applicable",
+      "what": "Noise filter and noise cancelling or transparency level controls: the app's Bose configs declare no ANC_GAIN or TRANSPARENCY_GAIN feature and give the filters no names, so it shows none.",
+      "reported": "Bose QC Earbuds 3.0.4, 2027-01-01",
+      "read": [
+        {
+          "path": "../Bose-QCE-research/bose-qce-3.0.4/jadx/sources/com/bragi/sdk/android/device/config/Bose.java",
+          "what": "All three models list ANC, TRANSPARENCY and ANC_FILTER with no attributes, and no gain feature."
+        },
+        {
+          "path": "../Bose-QCE-research/bose-qce-3.0.4/jadx/sources/com/bragi/appkit/enableddevice/EnabledDeviceHearingModesCapabilityProvider.java",
+          "what": "The gain controls are offered only when ANC_GAIN or TRANSPARENCY_GAIN is among the enabled features."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "../Bose-QCE-research/bose-qce-3.0.4/jadx/sources/com/bragi/sdk/android/device/config",
+          "glob": "Bose\\.java$",
+          "pattern": "ANC_GAIN|TRANSPARENCY_GAIN|FilterIdAttribute",
+          "expect": "none"
+        }
+      ]
     }
   ]
 }

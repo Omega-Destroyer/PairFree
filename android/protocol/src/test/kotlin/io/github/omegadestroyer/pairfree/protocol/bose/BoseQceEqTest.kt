@@ -225,6 +225,37 @@ class BoseQceEqTest {
     }
 
     @Test
+    fun theSecondModelReadsAuracastAndKeepsTheChannelForOneThingAtATime() {
+        val t = BoseQceEq(true, BoseQceModel.STROMAE)
+        t.step(t.start().single(), read(0xe401), nv(path))
+        t.step(t.takeOutbox().single(), read(0xe402), nv(subset))
+        t.confirm(1)
+        t.step(t.takeOutbox().single(), RacePacket.configGet(16), config(1))
+        t.step(t.takeOutbox().single(), RacePacket(0x2208), response(0x2208, byteArrayOf(0, 0)))
+        t.step(t.takeOutbox().single(), read(JblRace.PEQ_UI_DATA), nv(uiData))
+        t.step(t.takeOutbox().single(), read(JblRace.PEQ_UI_EXT), nv(uiExt))
+        assertEquals("bose_qce_broadcast_group", t.groups.last().key)
+        val scan = t.change(SettingChange.Press("bose_qce_bc_scan"))!!.single()
+        // Nothing else goes out until the scan is answered, and the curve follows it.
+        assertNull(t.change(choice("bass_boost")))
+        assertTrue(t.stageCustom(List(6) { 0.0 }))
+        assertTrue(t.takeWrite().isEmpty())
+        assertTrue(t.allowed(scan))
+        t.bytes(scan)
+        assertFalse(t.allowed(scan))
+        t.feed(response(scan.id, byteArrayOf(0)))
+        assertTrue(t.diagnostic.startsWith("step=write"))
+        assertTrue(t.takeOutbox().isNotEmpty())
+    }
+
+    @Test
+    fun theFirstModelNeverAsksForAuracast() {
+        val t = open(1)
+        assertNull(t.change(SettingChange.Press("bose_qce_bc_scan")))
+        assertFalse(t.allowed(RacePacket(0x2208)))
+    }
+
+    @Test
     fun lostAckOnlyReadsBackAndMissingConfirmationDisablesFurtherChanges() {
         val t = open(1)
         val frame = t.change(choice("bass_boost"))!!.single()

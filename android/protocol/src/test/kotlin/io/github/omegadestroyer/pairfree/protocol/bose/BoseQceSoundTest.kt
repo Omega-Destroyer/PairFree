@@ -15,9 +15,9 @@ import org.junit.jupiter.api.Test
 
 /** Synthetic RPC bodies from the Bose QCE hearing and low-latency schemas. */
 class BoseQceSoundTest {
-    private class Session(var writes: Boolean = true, val spatial: Boolean = false) {
+    private class Session(var writes: Boolean = true, val spatial: Boolean = false, val model: BoseQceModel? = null) {
         private var tag = 0
-        val sound = BoseQceSound({ tag++ }, { writes }, { spatial })
+        val sound = BoseQceSound({ tag++ }, { writes }, { spatial }, { model })
         val reads = sound.start().onEach(sound::sent)
         val sideInfo = reads[0]
         val sideState = reads[1]
@@ -33,6 +33,85 @@ class BoseQceSoundTest {
         }
 
         fun rows() = sound.groups.flatMap { it.settings }
+    }
+
+    private fun Session.read(service: Int, method: Int) = reads.single { it.service == service && it.method == method }
+
+    private fun Session.value(key: String) = rows().singleOrNull { it.key == key }
+
+    private fun Session.send(change: SettingChange): BragiRpc = sound.change(change)!!.single().also {
+        assertTrue(sound.allowed(it))
+        sound.sent(it)
+    }
+
+    @Test
+    fun eachModelIsAskedOnlyForWhatTheAppGivesIt() {
+        val asked = { m: BoseQceModel -> Session(spatial = m.spatial, model = m).reads.drop(3).map { it.service to it.method } }
+        assertEquals(listOf(17 to 1, 6 to 1, 18 to 3), asked(BoseQceModel.BRUSSELS))
+        assertEquals(listOf(17 to 1, 22 to 1, 6 to 1, 18 to 3), asked(BoseQceModel.STROMAE))
+        assertEquals(listOf(6 to 1), asked(BoseQceModel.NC700))
+    }
+
+    @Test
+    fun systemSoundsAreWrittenTogetherAndReadBack() {
+        val s = Session(spatial = true, model = BoseQceModel.STROMAE).apply { ready() }
+        // Both flags off: proto3 sends an empty body.
+        s.response(s.read(22, 1), "")
+        assertEquals(Setting.Toggle(BoseQceSound.REDUCED_PROMPTS, false), s.value(BoseQceSound.REDUCED_PROMPTS))
+        val write = s.send(SettingChange.Toggle(BoseQceSound.BATTERY_PROMPT, true))
+        assertEquals(22 to 2, write.service to write.method)
+        assertArrayEquals("08001001".hexBytes(), write.body)
+        s.response(write, "00", SkullcandyRpc.STATUS)
+        val read = s.sound.takeReadBacks().single().also(s.sound::sent)
+        s.response(read, "1001")
+        assertEquals(Setting.Toggle(BoseQceSound.BATTERY_PROMPT, true), s.value(BoseQceSound.BATTERY_PROMPT))
+    }
+
+    @Test
+    fun onlyTheEarbudsOwnLanguagesAreOfferedAndWrittenInFull() {
+        val s = Session(model = BoseQceModel.NC700).apply { ready() }
+        fun locale(field: Int, code: String): String {
+            val text = code.encodeToByteArray().joinToString("") { "%02x".format(it) }
+            return "%02x%02x0a%02x".format(field * 8 + 2, code.length + 2, code.length) + text
+        }
+        s.response(s.read(6, 1), locale(1, "en-US-x-a") + locale(2, "de-DE-x-a"))
+        assertEquals(Setting.Choice(BoseQceSound.LANGUAGE, "en-US", listOf("en-US", "de-DE")), s.value(BoseQceSound.LANGUAGE))
+        assertNull(s.sound.change(SettingChange.Choice(BoseQceSound.LANGUAGE, "fr-FR")))
+        val write = s.send(SettingChange.Choice(BoseQceSound.LANGUAGE, "de-DE"))
+        assertArrayEquals(locale(1, "de-DE-x-a").hexBytes(), write.body)
+    }
+
+    @Test
+    fun lowLatencyCanBeKeptOn() {
+        val s = Session(spatial = true, model = BoseQceModel.BRUSSELS).apply { ready() }
+        assertEquals(Setting.Toggle(BoseQceSound.LOW_LATENCY_ALWAYS, false), s.value(BoseQceSound.LOW_LATENCY_ALWAYS))
+        assertArrayEquals("0803".hexBytes(), s.send(SettingChange.Toggle(BoseQceSound.LOW_LATENCY_ALWAYS, true)).body)
+        assertNull(Session().apply { ready() }.value(BoseQceSound.LOW_LATENCY_ALWAYS))
+    }
+
+    @Test
+    fun aTwoStepCalibrationAsksForTheSecondStepOnlyAfterTheFirst() {
+        val s = Session(spatial = true, model = BoseQceModel.BRUSSELS).apply { ready() }
+        assertNull(s.value(BoseQceSound.CALIBRATE))
+        // One record: idle, calibrated, two steps.
+        s.response(s.read(18, 3), "0a041001" + "1801")
+        assertNull(s.value(BoseQceSound.CALIBRATE_DOWN))
+        assertNull(s.sound.change(SettingChange.Press(BoseQceSound.CALIBRATE_DOWN)))
+        val first = s.send(SettingChange.Press(BoseQceSound.CALIBRATE))
+        assertEquals(18 to 1, first.service to first.method)
+        assertArrayEquals("20d00f28d00f".hexBytes(), first.body)
+        assertNull(s.sound.change(SettingChange.Press(BoseQceSound.CALIBRATE)))
+        s.response(first, "00", SkullcandyRpc.STATUS)
+        assertEquals(Setting.Information(BoseQceSound.CALIBRATION, "running"), s.value(BoseQceSound.CALIBRATION))
+        s.response(first, "")
+        assertEquals(Setting.Information(BoseQceSound.CALIBRATION, "look_down"), s.value(BoseQceSound.CALIBRATION))
+        val second = s.send(SettingChange.Press(BoseQceSound.CALIBRATE_DOWN))
+        assertArrayEquals("1001180120d00f28d00f".hexBytes(), second.body)
+        // MOVEMENT
+        s.response(second, "0803")
+        assertEquals(Setting.Information(BoseQceSound.CALIBRATION, "failed"), s.value(BoseQceSound.CALIBRATION))
+        val reset = s.send(SettingChange.Press(BoseQceSound.CALIBRATE_RESET))
+        assertEquals(18 to 4, reset.service to reset.method)
     }
 
     @Test

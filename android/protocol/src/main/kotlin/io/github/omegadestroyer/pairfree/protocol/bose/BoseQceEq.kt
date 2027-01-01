@@ -16,6 +16,7 @@ import io.github.omegadestroyer.pairfree.protocol.jbl.JblRace
 import io.github.omegadestroyer.pairfree.protocol.jbl.RaceChip
 import io.github.omegadestroyer.pairfree.protocol.jbl.RacePacket
 import io.github.omegadestroyer.pairfree.protocol.jbl.RaceParser
+import io.github.omegadestroyer.pairfree.protocol.technics.TechnicsBroadcast
 
 /**
  * The Airoha (RACE) channel of the models Bose QC Earbuds 3.0.4 configures, opened only after RPC identification: the
@@ -29,6 +30,8 @@ public class BoseQceEq(private val allowWrites: Boolean = false, private val mod
     public companion object {
         public const val PRESET: String = "bose_qce_preset"
         public const val MULTIPOINT: String = "bose_qce_multipoint"
+        /** The keys of the Auracast rows start with this. */
+        public const val BROADCAST_KEYS: String = "bose_qce_bc_"
         private const val CUSTOM = "custom"
         private const val MAX_BANDS = 10
         private val presets = mapOf(
@@ -38,7 +41,7 @@ public class BoseQceEq(private val allowWrites: Boolean = false, private val mod
     }
 
     /** The optional reads, after the group table. */
-    private enum class Extra { MULTIPOINT, BANDS, EXT }
+    private enum class Extra { MULTIPOINT, BROADCAST, BANDS, EXT }
 
     override val pacing: Pacing = Pacing(replyMs = 1800, gapMs = 150, pollMs = 0)
     override val state: EarbudState = EarbudState()
@@ -56,6 +59,12 @@ public class BoseQceEq(private val allowWrites: Boolean = false, private val mod
     private var masterDb: Float? = null
     private var writer: JblAirohaEq? = null
     private var staged: List<Double>? = null
+    // Auracast (the QC Earbuds II): Airoha's broadcast sink, and what it has asked to send.
+    private val broadcast = TechnicsBroadcast("bose_qce_")
+    private val asked = mutableListOf<RacePacket>()
+    // Follow-ups that came while the equalizer had the channel.
+    private val later = mutableListOf<RacePacket>()
+    private val idle: Boolean get() = stage == "ready" && waiting == null && expected.isEmpty()
 
     public val canWrite: Boolean get() = allowWrites && group?.let { it in presets || it == Q.EQ_CUSTOM } == true
 
@@ -79,13 +88,18 @@ public class BoseQceEq(private val allowWrites: Boolean = false, private val mod
             val options = presets.values.toList() + if (custom || bands != null) listOf(CUSTOM) else emptyList()
             val row = Setting.Choice(PRESET, if (custom) CUSTOM else presets[group], options)
             val eq = SettingGroup("bose_qce_eq", SettingTab.SOUND, listOf(row))
-            val on = multipoint ?: return listOf(eq)
-            return listOf(eq, SettingGroup("connection", SettingTab.DEVICE, listOf(Setting.Toggle(MULTIPOINT, on))))
+            val auracast = listOfNotNull(if (model.auracast) broadcast.group() else null)
+            val on = multipoint ?: return listOf(eq) + auracast
+            return listOf(eq, SettingGroup("connection", SettingTab.DEVICE, listOf(Setting.Toggle(MULTIPOINT, on)))) + auracast
         }
 
     override fun describe(message: RacePacket): String = "Bose QCE EQ $stage"
 
-    override fun replyMs(message: RacePacket): Long = if (message.id == JblRace.PEQ_SYNC_UI) 0 else pacing.replyMs
+    override fun replyMs(message: RacePacket): Long = when {
+        message.id == JblRace.PEQ_SYNC_UI -> 0
+        message.id in TechnicsBroadcast.IDS -> broadcast.replyMs(message.id)
+        else -> pacing.replyMs
+    }
 
     // Keep the expected payload separate from the mutable bytes passed to callers.
     private fun copy(p: RacePacket): RacePacket = RacePacket(p.id, p.payload.copyOf(), p.type)
@@ -106,7 +120,14 @@ public class BoseQceEq(private val allowWrites: Boolean = false, private val mod
     }
 
     override fun change(change: SettingChange): List<RacePacket>? {
-        if (!canWrite || stage != "ready") return null
+        if (!canWrite || !idle) return null
+        if (change.key.startsWith(BROADCAST_KEYS)) {
+            if (!model.auracast) return null
+            val messages = broadcast.change(change) ?: return null
+            asked += messages
+            expected += messages
+            return messages.map(::copy)
+        }
         if (change is SettingChange.Toggle && change.key == MULTIPOINT) {
             if (multipoint == null || change.on == multipoint) return null
             return request("multipoint-set", RacePacket.configSet(Q.MULTIPOINT_CONFIG, if (change.on) 1 else 0))
@@ -126,7 +147,7 @@ public class BoseQceEq(private val allowWrites: Boolean = false, private val mod
     }
 
     /** The first messages of the staged curve's write; empty while another message is out, and then it follows on its own. */
-    public fun takeWrite(): List<RacePacket> = if (stage == "ready") beginWrite() else emptyList()
+    public fun takeWrite(): List<RacePacket> = if (idle) beginWrite() else emptyList()
 
     private fun beginWrite(): List<RacePacket> {
         val gains = staged ?: return emptyList()
@@ -156,6 +177,9 @@ public class BoseQceEq(private val allowWrites: Boolean = false, private val mod
         if (waiting != null || message != expected.firstOrNull()) return false
         if (stage == "write") return canWrite && writer?.sent?.contains(message) == true
         if (message.type != JblRace.TYPE_COMMAND) return false
+        if (message.id in TechnicsBroadcast.IDS) {
+            return model.auracast && (message in asked || stage == "broadcast" && message == RacePacket(TechnicsBroadcast.GET_STATE))
+        }
         return when (message.id) {
             JblRace.NV_READ -> stage == "path" || stage == "subset" || stage == "bands" || stage == "ext"
             JblRace.MMI_GET -> stage == "group" && message == RacePacket.mmiGet(0)
@@ -169,6 +193,7 @@ public class BoseQceEq(private val allowWrites: Boolean = false, private val mod
     override fun bytes(message: RacePacket): ByteArray {
         require(allowed(message))
         expected.removeFirst()
+        asked.remove(message)
         // The curve's sync has no answer; the message behind it is the one waited for.
         if (message.id != JblRace.PEQ_SYNC_UI) waiting = message
         return message.bytes()
@@ -179,7 +204,12 @@ public class BoseQceEq(private val allowWrites: Boolean = false, private val mod
     override fun unanswered(sent: RacePacket): Boolean {
         if (sent !== waiting) return false
         waiting = null
+        if (sent.id in TechnicsBroadcast.IDS && stage != "broadcast") {
+            follow(broadcast.unanswered(sent))
+            return true
+        }
         when (stage) {
+            "broadcast" -> nextExtra()
             "select" -> readGroup()
             "multipoint-set" -> readMultipoint()
             "write" -> endWrite()
@@ -203,6 +233,10 @@ public class BoseQceEq(private val allowWrites: Boolean = false, private val mod
 
     override fun feed(bytes: ByteArray): Fed {
         for (reply in parser.feed(bytes)) {
+            if (reply.id in TechnicsBroadcast.IDS) {
+                heard(reply)?.let { return it }
+                continue
+            }
             val sent = waiting ?: continue
             if (stage == "write") {
                 val w = writer ?: continue
@@ -246,6 +280,34 @@ public class BoseQceEq(private val allowWrites: Boolean = false, private val mod
         return Fed(false)
     }
 
+    /** A broadcast message: an answer, or one the earbuds send on their own (a found broadcast, what they now receive). */
+    private fun heard(reply: RacePacket): Fed? {
+        if (!model.auracast || reply.type !in listOf(JblRace.TYPE_RESPONSE, JblRace.TYPE_INDICATION)) return null
+        val sent = waiting?.takeIf { it.id == reply.id && broadcast.answers(it, reply) }
+        val more = broadcast.receive(reply)
+        if (sent != null) waiting = null
+        if (stage == "broadcast") {
+            if (sent != null) nextExtra()
+        } else {
+            follow(more.orEmpty())
+        }
+        return if (sent == null && more == null) null else Fed(true, listOfNotNull(sent))
+    }
+
+    /** Sends a broadcast's follow-ups, or a curve that was waiting for the channel. */
+    private fun follow(messages: List<RacePacket>) {
+        later += messages
+        if (stage != "ready") return
+        if (later.isNotEmpty()) {
+            asked += later
+            expected += later
+            outbox += later
+            later.clear()
+        } else if (idle) {
+            outbox += beginWrite()
+        }
+    }
+
     /** The custom slot's bands, only where every one is the peak type PairFree can compute and in the app's limits. */
     private fun curve(data: ByteArray): List<JblEqBand>? = JblAirohaEq.uiBandsOf(data).takeIf { found ->
         found.size in 1..MAX_BANDS && found.all { it.type == Q.EQ_BAND_TYPE && it.hz in 20f..48000f && it.q > 0f && it.gainDb in -12f..12f }
@@ -266,9 +328,10 @@ public class BoseQceEq(private val allowWrites: Boolean = false, private val mod
             Extra.MULTIPOINT -> readMultipoint()
             Extra.BANDS -> send("bands", RacePacket.nvRead(JblRace.PEQ_UI_DATA, JblRace.PEQ_READ_LENGTH))
             Extra.EXT -> send("ext", RacePacket.nvRead(JblRace.PEQ_UI_EXT, JblRace.PEQ_READ_LENGTH))
+            Extra.BROADCAST -> if (model.auracast) send("broadcast", RacePacket(TechnicsBroadcast.GET_STATE)) else nextExtra()
             null -> {
                 stage = "ready"
-                outbox += beginWrite()
+                follow(emptyList())
             }
         }
     }

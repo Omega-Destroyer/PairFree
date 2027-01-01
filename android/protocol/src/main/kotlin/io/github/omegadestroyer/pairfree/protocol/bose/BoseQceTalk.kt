@@ -30,7 +30,7 @@ public class BoseQceTalk(
 ) : SessionTalk<BragiRpc>() {
     override val pacing: Pacing = Pacing(replyMs = 1350, gapMs = 100)
     private val controls = BoseQceControls(::tag) { allowSettings && canWrite }
-    private val sound = BoseQceSound(::tag, { allowSettings && canWrite }, { qceModel?.spatial == true })
+    private val sound = BoseQceSound(::tag, { allowSettings && canWrite }, { qceModel?.spatial == true }, { qceModel })
     private var exploring = false
 
     override val groups: List<SettingGroup>
@@ -119,6 +119,10 @@ public class BoseQceTalk(
             if (!subscribe) latestRead = it
         }
 
+    // A calibration answers only once the user has held still, after the earbuds' own delay and measurement.
+    override fun replyMs(message: BragiRpc): Long =
+        if (message.service == BosRpc.CALIBRATION && message.method == BosRpc.CALIBRATION_START) CALIBRATION_REPLY_MS else pacing.replyMs
+
     override fun start(): List<BragiRpc> = opening
 
     // A fresh connection retries the required reads with EarbudsConnection's bounded backoff.
@@ -136,7 +140,7 @@ public class BoseQceTalk(
         BragiProto.unsigned(BoseQceWire.MODE_FIELD, mode.toULong()) + BragiProto.bool(BoseQceWire.ACTIVATE_FIELD, true)
 
     override fun allowed(message: BragiRpc): Boolean {
-        if (denied || startupTimeout || !BosRpc.isAllowed(message) || !message.final) return false
+        if (denied || startupTimeout || !BosRpc.isBoseAllowed(message) || !message.final) return false
         if (sound.owns(message)) return exploring && canWrite && sound.allowed(message)
         if (controls.owns(message)) return exploring && canWrite && controls.allowed(message)
         return when (message.service to message.method) {
@@ -325,6 +329,7 @@ public class BoseQceTalk(
     }
 
     private companion object {
+        const val CALIBRATION_REPLY_MS = 10_000L
         val MODES = mapOf(BoseQceWire.MODE_ANC to "anc", BoseQceWire.MODE_TRANSPARENCY to "transparency", BoseQceWire.MODE_OFF to "off")
     }
 }

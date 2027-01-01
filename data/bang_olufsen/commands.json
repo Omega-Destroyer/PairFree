@@ -24,7 +24,8 @@
     "command_adaptive_anc_on": 15,
     "command_adaptive_anc_off": 14,
     "alias_headphone_function": 10,
-    "uuid_headphone_function": "eda1e25f-be65-4d3c-ae8a-23bbaa713773"
+    "uuid_headphone_function": "eda1e25f-be65-4d3c-ae8a-23bbaa713773",
+    "uuid_standard_battery": "00002a19-0000-1000-8000-00805f9b34fb"
   },
   "features": {},
   "commands": [],

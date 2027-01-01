@@ -44,7 +44,7 @@ object BangOlufsenSpec : BrandSpec(Brand.BANG_OLUFSEN) {
         if (!transport.hasLe) throw IOException("Bluetooth LE unavailable")
         env.note("LE (GATT) service ${BangOlufsenWire.SERVICE}")
         suspend fun openAt(target: io.github.omegadestroyer.pairfree.brands.LeTarget): ControlLink =
-            env.hold(transport.propertyGatt(target, BangOlufsenProperties.aliases, env.linkLog)).apply { connect() }
+            env.hold(transport.propertyGatt(target, BangOlufsenProperties.aliasesFor(product(device)), env.linkLog)).apply { connect() }
 
         var failure: IOException? = null
         val remembered = transport.rememberedLe(brand, device.address, device.model)

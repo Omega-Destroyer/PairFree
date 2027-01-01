@@ -136,7 +136,7 @@ internal abstract class LinuxBlueZ {
                                 if (properties != null) {
                                     val itsAddress = stringProperty(properties, "Address")
                                     if (itsAddress != null && itsAddress.equals(address, ignoreCase = true)) {
-                                        return BluezDevice(pathString(path), booleanProperty(properties, "Paired"))
+                                        return BluezDevice(pathString(path), booleanProperty(properties, "Paired"), booleanProperty(properties, "ServicesResolved"))
                                     }
                                 }
                             } finally {
@@ -486,7 +486,10 @@ internal class LinuxGatt(
         val started = TimeSource.Monotonic.markNow()
         while (true) {
             if (state.load() == CLOSED) throw IOException("closed")
-            val found = onBus { readGatt(it, path) }
+            val found = onBus { connection ->
+                if (findDevice(connection, address)?.servicesResolved != true) GattObjects(emptyList(), emptyList())
+                else readGatt(connection, path)
+            }
             if (found.chars.any { sameUuid(it.uuid, spec.uuids.notify) }) return found
             if (started.elapsedNow().inWholeMilliseconds > RESOLVE_MS) {
                 throw IOException("no command service over LE at $path")
@@ -700,7 +703,10 @@ internal class LinuxPropertyGatt(
         val started = TimeSource.Monotonic.markNow()
         while (true) {
             if (state.load() == CLOSED) throw IOException("closed")
-            val found = onBus { readGatt(it, devicePath) }
+            val found = onBus { connection ->
+                if (findDevice(connection, address)?.servicesResolved != true) GattObjects(emptyList(), emptyList())
+                else readGatt(connection, devicePath)
+            }
             if (found.chars.any { c -> aliases.values.any { sameUuid(c.uuid, it) } }) return found
             if (started.elapsedNow().inWholeMilliseconds > RESOLVE_MS) {
                 throw IOException("no compatible control characteristic over LE at $devicePath")
@@ -737,7 +743,7 @@ internal class LinuxPropertyGatt(
 }
 
 /** The earbuds BlueZ knows: which object they are, and whether they are paired already. */
-internal class BluezDevice(val path: String, val paired: Boolean)
+internal class BluezDevice(val path: String, val paired: Boolean, val servicesResolved: Boolean = false)
 
 /** One BlueZ GATT object: its path and what it is. */
 internal class BluezService(val path: String, val uuid: String)

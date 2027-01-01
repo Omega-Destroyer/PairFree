@@ -273,6 +273,58 @@ internal object LinuxLeScan {
         return found?.let(::LinuxLeTarget)
     }
 
+    /** A BlueZ device already known/paired by exact Name or Alias, without scanning for an advert. */
+    suspend fun findKnownLe(names: List<String>, log: (String) -> Unit): LeTarget? = withContext(Dispatchers.IO) {
+        val connection = connect()
+        try {
+            val reply = managedObjects(connection)
+            try {
+                val objects = g_variant_get_child_value(reply, 0u) ?: return@withContext null
+                try {
+                    val iterator = g_variant_iter_new(objects) ?: return@withContext null
+                    try {
+                        while (true) {
+                            val entry = g_variant_iter_next_value(iterator) ?: break
+                            try {
+                                val interfaces = g_variant_get_child_value(entry, 1u)
+                                try {
+                                    val properties = interfaces?.let { g_variant_lookup_value(it, DEVICE.cstr, null) }
+                                    try {
+                                        if (properties != null) {
+                                            val address = stringProperty(properties, "Address")
+                                            val name = stringProperty(properties, "Name")?.takeIf(String::isNotBlank)
+                                                ?: stringProperty(properties, "Alias")?.takeIf(String::isNotBlank)
+                                            if (address != null && name != null && names.any { it.equals(name, ignoreCase = true) }) {
+                                                log("known BlueZ device found: $name")
+                                                return@withContext LinuxLeTarget(address)
+                                            }
+                                        }
+                                    } finally {
+                                        properties?.let(::g_variant_unref)
+                                    }
+                                } finally {
+                                    interfaces?.let(::g_variant_unref)
+                                }
+                            } finally {
+                                g_variant_unref(entry)
+                            }
+                        }
+                    } finally {
+                        g_variant_iter_free(iterator)
+                    }
+                } finally {
+                    g_variant_unref(objects)
+                }
+            } finally {
+                g_variant_unref(reply)
+            }
+            log("no known BlueZ device named $names")
+            null
+        } finally {
+            g_object_unref(connection)
+        }
+    }
+
     /** Discovery filter: LE only, and repeat adverts so a name or manufacturer data that arrives later is seen. */
     private fun discoveryFilter(): CPointer<GVariant> = memScoped {
         val builder = alloc<GVariantBuilder>()

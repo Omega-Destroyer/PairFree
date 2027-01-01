@@ -246,6 +246,9 @@ interface Transport {
     /** Finds the paired address on LE or the single nearby device with an exact name match. */
     suspend fun findNamedLe(names: List<String>, address: String, log: (String) -> Unit): LeTarget?
 
+    /** Finds a device BlueZ already knows (paired/remembered) by an exact name or alias, without requiring an active advert. */
+    suspend fun findKnownLe(names: List<String>, log: (String) -> Unit): LeTarget? = null
+
     /**
      * Scans for the advert of TOZO earbuds paired at [address], which carries that address, and returns the product mark in it with the device that sent it
      * (docs/tozo/PROTOCOL.md section 2), or null when none was heard or the system cannot scan. Nothing is kept.

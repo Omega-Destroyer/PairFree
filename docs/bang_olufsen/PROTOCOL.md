@@ -70,7 +70,8 @@ No reset, firmware, pairing erase or similar command is ever sent.
 The Beoplay EX charging case is a separate BLE device (`Beoplay EX Case`) with its own Battery Service
 (`0x180F`) and Battery Level characteristic (`0x2A19`). PairFree opens a second, short-lived property-GATT
 channel to that device when the Beoplay EX connects and copies the case percentage into
-`Command.BATTERY_CASE`; the case link is retried every 120 s when not advertising.
+`Command.BATTERY_CASE`; on Linux it first looks up the paired/known BlueZ `Beoplay EX Case` device by
+name (no active advertisement required), then falls back to an LE scan, and retries every 120 s.
 
 Model lookup now uses the unique product type/chip stored when pairing (`LE-Beoplay H4`, for example, maps
 to H4 Mk II rather than the first H4 row). LE scan names include the model's own Bluetooth names. Noise modes

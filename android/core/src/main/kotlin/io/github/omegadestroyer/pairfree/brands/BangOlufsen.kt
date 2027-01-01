@@ -109,17 +109,24 @@ object BangOlufsenSpec : BrandSpec(Brand.BANG_OLUFSEN) {
 
     private suspend fun openCase(env: OpenEnv): ControlLink? {
         val transport = env.transport
-        if (!transport.hasLe || !transport.mayScan) return null
-        val found = transport.findNamedLe(listOf("Beoplay EX Case"), "", env.linkLog) ?: return null
-        val link = transport.propertyGatt(found, BangOlufsenProperties.caseAliases, env.linkLog)
-        try {
-            link.connect()
-        } catch (e: IOException) {
-            link.close()
-            env.log?.invoke("the charging case's link did not open: ${e.message}")
-            return null
+        if (!transport.hasLe) return null
+        suspend fun tryTarget(target: LeTarget): ControlLink? {
+            val link = transport.propertyGatt(target, BangOlufsenProperties.caseAliases, env.linkLog)
+            return try {
+                link.connect()
+                link
+            } catch (e: IOException) {
+                link.close()
+                env.log?.invoke("the charging case's link did not open: ${e.message}")
+                null
+            }
         }
-        return link
+        transport.findKnownLe(listOf("Beoplay EX Case"), env.linkLog)?.let { known ->
+            tryTarget(known)?.let { return it }
+        }
+        if (!transport.mayScan) return null
+        val found = transport.findNamedLe(listOf("Beoplay EX Case"), "", env.linkLog) ?: return null
+        return tryTarget(found)
     }
 
     private val NAMES = listOf("LE-Beoplay EX", "Beoplay EX")

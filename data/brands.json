@@ -374,5 +374,13 @@
     "page": "docs/devices/denon.md",
     "slug": "denon",
     "table": "gen_denon_table"
+  },
+  "bang_olufsen": {
+    "maker": "BANG_OLUFSEN",
+    "name": "Bang & Olufsen",
+    "class": "BangOlufsen",
+    "page": "docs/devices/bang_olufsen.md",
+    "slug": "bang_olufsen",
+    "table": "gen_bang_olufsen_table"
   }
 }

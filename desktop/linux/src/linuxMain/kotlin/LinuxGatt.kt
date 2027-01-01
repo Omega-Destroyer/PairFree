@@ -8,6 +8,8 @@ package io.github.omegadestroyer.pairfree.linux
 import io.github.omegadestroyer.pairfree.brands.GattChannel
 import io.github.omegadestroyer.pairfree.brands.GattPairing
 import io.github.omegadestroyer.pairfree.brands.GattSpec
+import io.github.omegadestroyer.pairfree.brands.PropertyGattChannel
+import io.github.omegadestroyer.pairfree.protocol.GattEnvelope
 import io.github.omegadestroyer.pairfree.linux.gio.GDBusConnection
 import io.github.omegadestroyer.pairfree.linux.gio.GUnixFDList
 import io.github.omegadestroyer.pairfree.linux.gio.G_BUS_TYPE_SYSTEM
@@ -26,6 +28,7 @@ import io.github.omegadestroyer.pairfree.linux.gio.g_variant_get_handle
 import io.github.omegadestroyer.pairfree.linux.gio.g_variant_get_size
 import io.github.omegadestroyer.pairfree.linux.gio.g_variant_get_string
 import io.github.omegadestroyer.pairfree.linux.gio.g_variant_get_uint16
+import io.github.omegadestroyer.pairfree.linux.gio.g_variant_n_children
 import io.github.omegadestroyer.pairfree.linux.gio.g_variant_iter_free
 import io.github.omegadestroyer.pairfree.linux.gio.g_variant_iter_new
 import io.github.omegadestroyer.pairfree.linux.gio.g_variant_iter_next_value
@@ -53,18 +56,25 @@ import kotlinx.cinterop.set
 import kotlinx.cinterop.toKString
 import kotlinx.cinterop.usePinned
 import kotlinx.cinterop.value
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.merge
+import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.io.IOException
+import kotlin.concurrent.AtomicReference
 import kotlin.concurrent.atomics.AtomicInt
 import kotlin.time.TimeSource
 import platform.posix.EAGAIN
@@ -513,7 +523,7 @@ internal class LinuxGatt(
                                 }
                                 lookup(interfaces, GATT_CHARACTERISTIC)?.let { properties ->
                                     val uuid = stringProperty(properties, "UUID")
-                                    if (uuid != null) chars += BluezCharacteristic(text, uuid, mtuOf(properties))
+                                    if (uuid != null) chars += BluezCharacteristic(text, uuid, mtuOf(properties), characteristicFlags(properties))
                                     g_variant_unref(properties)
                                 }
                             }
@@ -559,14 +569,458 @@ internal class LinuxGatt(
     }
 }
 
+/**
+ * A property GATT channel over BlueZ: a service whose characteristics are each read, written and notified on their own,
+ * carried as [GattEnvelope] frames with the alias numbers in [aliases]. Every characteristic that notifies is subscribed;
+ * reads answer through [reads] like notifications.
+ */
+internal class LinuxPropertyGatt(
+    private val address: String,
+    private val aliases: Map<Int, String>,
+    private val log: ((String) -> Unit)?,
+) : PropertyGattChannel {
+    private val writeLock = Mutex()
+    private val state = AtomicInt(UNOPENED)
+    private val notifyDescriptors = AtomicReference<List<Pair<Int, Int>>>(emptyList())
+    private val incoming = Channel<ByteArray>(Channel.UNLIMITED)
+    private val sentBytes = AtomicInt(0)
+    private val receivedBytes = AtomicInt(0)
+    private var scope: CoroutineScope? = null
+    private var characteristics: Map<Int, BluezCharacteristic> = emptyMap()
+
+    override val readable: Set<Int> get() = characteristics.filterValues { it.readable }.keys
+    override val writable: Set<Int> get() = characteristics.filterValues { it.writable }.keys
+    override val traffic: String get() = "${sentBytes.load()} bytes sent, ${receivedBytes.load()} received"
+
+    override suspend fun connect() {
+        if (!state.compareAndSet(UNOPENED, OPENING)) throw IOException("link is already closed or connected")
+        try {
+            withContext(Dispatchers.IO) {
+                val device = onBus { findDevice(it, address) }
+                    ?: throw IOException("BlueZ knows no device at $address")
+                onBus { connectDevice(it, device.path) }
+                val found = awaitCharacteristics(device.path)
+                val map = aliases.mapNotNull { (id, uuid) ->
+                    found.chars.firstOrNull { sameUuid(it.uuid, uuid) }?.let { id to it }
+                }.toMap()
+                if (map.isEmpty()) throw IOException("no compatible control characteristics")
+                characteristics = map
+                val fds = mutableListOf<Pair<Int, Int>>()
+                onBus { connection ->
+                    for ((id, characteristic) in map) {
+                        if (!characteristic.notifying) continue
+                        try {
+                            fds += id to acquireNotify(connection, characteristic.path)
+                        } catch (e: IOException) {
+                            log?.invoke("gatt: subscribe ${id.toString(16)} refused: ${e.message}")
+                        }
+                    }
+                }
+                notifyDescriptors.value = fds
+            }
+            val active = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+            scope = active
+            for ((id, descriptor) in notifyDescriptors.value) {
+                active.launch {
+                    try {
+                        descriptorFlow(descriptor).collect { value ->
+                            receivedBytes.fetchAndAdd(value.size)
+                            incoming.trySend(GattEnvelope.received(id, value))
+                        }
+                    } catch (e: Throwable) {
+                        if (state.load() != CLOSED) {
+                            log?.invoke("gatt: notification closed: ${e.message}")
+                            incoming.close(IOException("gatt closed"))
+                            close()
+                        }
+                    }
+                }
+            }
+            if (!state.compareAndSet(OPENING, OPENED)) throw IOException("closed")
+        } catch (e: Throwable) {
+            close()
+            throw e
+        }
+    }
+
+    override suspend fun send(frame: ByteArray): Unit = writeLock.withLock {
+        if (state.load() != OPENED) throw IOException("not connected")
+        val out = GattEnvelope.out(frame) ?: throw IOException("not an envelope")
+        val characteristic = characteristics[out.short]
+            ?: throw IOException("no characteristic ${out.short.toString(16)}")
+        if (out.operation == GattEnvelope.READ) {
+            val value = withContext(Dispatchers.IO) {
+                onBus { connection -> readCharacteristic(connection, characteristic.path) }
+            }
+            sentBytes.fetchAndAdd(frame.size)
+            receivedBytes.fetchAndAdd(value.size)
+            incoming.trySend(GattEnvelope.received(out.short, value))
+            log?.invoke("read ${out.short.toString(16).padStart(4, '0')} ${value.hex()}")
+        } else {
+            withContext(Dispatchers.IO) {
+                onBus { connection -> writeValue(connection, characteristic.path, out.value) }
+            }
+            sentBytes.fetchAndAdd(out.value.size)
+            log?.invoke("send ${out.short.toString(16).padStart(4, '0')} ${out.value.hex()}")
+        }
+    }
+
+    override fun reads(): Flow<ByteArray> = incoming.receiveAsFlow()
+
+    override fun close() {
+        if (state.exchange(CLOSED) == CLOSED) return
+        scope?.cancel()
+        scope = null
+        val descriptors = notifyDescriptors.value
+        notifyDescriptors.value = emptyList()
+        for ((_, descriptor) in descriptors) {
+            shutdown(descriptor, SHUT_RDWR)
+            closeDescriptor(descriptor)
+        }
+        characteristics = emptyMap()
+        incoming.close(IOException("closed"))
+    }
+
+    private suspend fun awaitCharacteristics(devicePath: String): GattObjects {
+        val started = TimeSource.Monotonic.markNow()
+        while (true) {
+            if (state.load() == CLOSED) throw IOException("closed")
+            val found = onBus { readGatt(it, devicePath) }
+            if (found.chars.any { c -> aliases.values.any { sameUuid(c.uuid, it) } }) return found
+            if (started.elapsedNow().inWholeMilliseconds > RESOLVE_MS) {
+                throw IOException("no compatible control characteristic over LE at $devicePath")
+            }
+            delay(POLL_MS)
+        }
+    }
+
+    private fun descriptorFlow(descriptor: Int): Flow<ByteArray> = flow {
+        val buffer = ByteArray(MAX_FRAME)
+        while (true) {
+            val count = awaitNotification(descriptor, buffer)
+            if (count <= 0) throw IOException("GATT channel closed")
+            emit(buffer.copyOf(count))
+        }
+    }
+
+    private fun awaitNotification(descriptor: Int, buffer: ByteArray): Int = memScoped {
+        val waiting = alloc<pollfd>()
+        waiting.fd = descriptor
+        waiting.events = POLLIN.convert()
+        waiting.revents = 0
+        var taken = -1
+        while (taken <= 0) {
+            if (state.load() == CLOSED) return@memScoped -1
+            if (poll(waiting.ptr, 1.convert(), -1) < 0) {
+                if (errno != EINTR) return@memScoped -1
+            } else {
+                val count = buffer.usePinned { posixRead(descriptor, it.addressOf(0), buffer.size.convert()) }
+                when {
+                    count > 0L -> taken = count.toInt()
+                    count == 0L -> return@memScoped -1
+                    errno != EAGAIN && errno != EWOULDBLOCK && errno != EINTR -> return@memScoped -1
+                }
+            }
+        }
+        taken
+    }
+
+    private fun <T> onBus(block: (CPointer<GDBusConnection>) -> T): T = memScoped {
+        val error = alloc<CPointerVar<GError>>()
+        error.value = null
+        val connection = g_bus_get_sync(G_BUS_TYPE_SYSTEM, null, error.ptr)
+            ?: throw dbusFailure(error.value, "could not connect to the system D-Bus")
+        try {
+            block(connection)
+        } finally {
+            g_object_unref(connection)
+        }
+    }
+
+    private fun findDevice(connection: CPointer<GDBusConnection>, address: String): BluezDevice? {
+        val reply = enumerate(connection)
+        val map = g_variant_get_child_value(reply, 0u)
+        if (map == null) {
+            g_variant_unref(reply)
+            return null
+        }
+        try {
+            val iterator = g_variant_iter_new(map) ?: return null
+            try {
+                while (true) {
+                    val entry = g_variant_iter_next_value(iterator) ?: break
+                    try {
+                        val path = g_variant_get_child_value(entry, 0u) ?: continue
+                        val interfaces = g_variant_get_child_value(entry, 1u)
+                        try {
+                            val properties = interfaces?.let { lookup(it, DEVICE) }
+                            try {
+                                if (properties != null) {
+                                    val itsAddress = stringProperty(properties, "Address")
+                                    if (itsAddress != null && itsAddress.equals(address, ignoreCase = true)) {
+                                        return BluezDevice(pathString(path), booleanProperty(properties, "Paired"))
+                                    }
+                                }
+                            } finally {
+                                properties?.let(::g_variant_unref)
+                            }
+                        } finally {
+                            g_variant_unref(path)
+                            interfaces?.let(::g_variant_unref)
+                        }
+                    } finally {
+                        g_variant_unref(entry)
+                    }
+                }
+            } finally {
+                g_variant_iter_free(iterator)
+            }
+            return null
+        } finally {
+            g_variant_unref(map)
+            g_variant_unref(reply)
+        }
+    }
+
+    private fun connectDevice(connection: CPointer<GDBusConnection>, path: String) {
+        try {
+            val reply = call(connection, path, DEVICE, "Connect", g_variant_new("()".cstr), CONNECT_MS)
+            g_variant_unref(reply)
+        } catch (e: IOException) {
+            log?.invoke("connect: ${e.message}")
+        }
+    }
+
+    private fun enumerate(connection: CPointer<GDBusConnection>): CPointer<GVariant> = memScoped {
+        val error = alloc<CPointerVar<GError>>()
+        error.value = null
+        g_dbus_connection_call_sync(
+            connection,
+            "org.bluez".cstr,
+            "/".cstr,
+            "org.freedesktop.DBus.ObjectManager".cstr,
+            "GetManagedObjects".cstr,
+            g_variant_new("()".cstr),
+            null,
+            G_DBUS_CALL_FLAGS_NONE,
+            CALL_MS,
+            null,
+            error.ptr,
+        ) ?: throw dbusFailure(error.value, "could not enumerate BlueZ objects")
+    }
+
+    private fun call(
+        connection: CPointer<GDBusConnection>,
+        path: String,
+        iface: String,
+        method: String,
+        parameters: CPointer<GVariant>?,
+        timeout: Int,
+    ): CPointer<GVariant> = memScoped {
+        val error = alloc<CPointerVar<GError>>()
+        error.value = null
+        g_dbus_connection_call_sync(
+            connection,
+            "org.bluez".cstr,
+            path.cstr,
+            iface.cstr,
+            method.cstr,
+            parameters,
+            null,
+            G_DBUS_CALL_FLAGS_NONE,
+            timeout,
+            null,
+            error.ptr,
+        ) ?: throw dbusFailure(error.value, "$method failed")
+    }
+
+    private fun readGatt(connection: CPointer<GDBusConnection>, devicePath: String): GattObjects {
+        val reply = enumerate(connection)
+        val map = g_variant_get_child_value(reply, 0u)
+        if (map == null) {
+            g_variant_unref(reply)
+            return GattObjects(emptyList(), emptyList())
+        }
+        try {
+            val services = mutableListOf<BluezService>()
+            val chars = mutableListOf<BluezCharacteristic>()
+            val iterator = g_variant_iter_new(map) ?: return GattObjects(services, chars)
+            try {
+                while (true) {
+                    val entry = g_variant_iter_next_value(iterator) ?: break
+                    try {
+                        val path = g_variant_get_child_value(entry, 0u) ?: continue
+                        val interfaces = g_variant_get_child_value(entry, 1u)
+                        try {
+                            val text = pathString(path)
+                            if (interfaces != null && text.startsWith("$devicePath/")) {
+                                lookup(interfaces, GATT_SERVICE)?.let { properties ->
+                                    stringProperty(properties, "UUID")?.let { services += BluezService(text, it) }
+                                    g_variant_unref(properties)
+                                }
+                                lookup(interfaces, GATT_CHARACTERISTIC)?.let { properties ->
+                                    val uuid = stringProperty(properties, "UUID")
+                                    if (uuid != null) chars += BluezCharacteristic(text, uuid, mtuOf(properties), characteristicFlags(properties))
+                                    g_variant_unref(properties)
+                                }
+                            }
+                        } finally {
+                            g_variant_unref(path)
+                            interfaces?.let(::g_variant_unref)
+                        }
+                    } finally {
+                        g_variant_unref(entry)
+                    }
+                }
+            } finally {
+                g_variant_iter_free(iterator)
+            }
+            return GattObjects(services, chars)
+        } finally {
+            g_variant_unref(map)
+            g_variant_unref(reply)
+        }
+    }
+
+    private fun acquireNotify(connection: CPointer<GDBusConnection>, path: String): Int = memScoped {
+        val error = alloc<CPointerVar<GError>>()
+        error.value = null
+        val descriptors = alloc<CPointerVar<GUnixFDList>>()
+        descriptors.value = null
+        val reply = g_dbus_connection_call_with_unix_fd_list_sync(
+            connection,
+            "org.bluez".cstr,
+            path.cstr,
+            GATT_CHARACTERISTIC.cstr,
+            "AcquireNotify".cstr,
+            options(),
+            null,
+            G_DBUS_CALL_FLAGS_NONE,
+            CALL_MS,
+            null,
+            descriptors.ptr,
+            null,
+            error.ptr,
+        ) ?: throw dbusFailure(error.value, "could not subscribe on $path")
+        try {
+            val handle = g_variant_get_child_value(reply, 0u)
+            val negotiated = g_variant_get_child_value(reply, 1u)
+            try {
+                if (handle == null || negotiated == null) throw IOException("BlueZ sent a bad subscription reply")
+                val index = g_variant_get_handle(handle)
+                val list = descriptors.value ?: throw IOException("BlueZ sent no file descriptor")
+                if (index < 0 || index >= g_unix_fd_list_get_length(list)) throw IOException("BlueZ sent a bad file descriptor")
+                val fdError = alloc<CPointerVar<GError>>()
+                fdError.value = null
+                val descriptor = g_unix_fd_list_get(list, index, fdError.ptr)
+                if (descriptor < 0) throw dbusFailure(fdError.value, "could not take the notification descriptor")
+                descriptor
+            } finally {
+                handle?.let(::g_variant_unref)
+                negotiated?.let(::g_variant_unref)
+            }
+        } finally {
+            g_variant_unref(reply)
+            descriptors.value?.let(::g_object_unref)
+        }
+    }
+
+    private fun readCharacteristic(connection: CPointer<GDBusConnection>, path: String): ByteArray {
+        val reply = call(connection, path, GATT_CHARACTERISTIC, "ReadValue", options(), CALL_MS)
+        val value = g_variant_get_child_value(reply, 0u)
+        try {
+            if (value == null) throw IOException("empty value")
+            val size = g_variant_get_size(value).toInt()
+            val data = g_variant_get_data(value) ?: throw IOException("empty value")
+            return ByteArray(size) { data.reinterpret<ByteVar>()[it] }
+        } finally {
+            value?.let(::g_variant_unref)
+            g_variant_unref(reply)
+        }
+    }
+
+    private fun writeValue(connection: CPointer<GDBusConnection>, path: String, frame: ByteArray) = memScoped {
+        val error = alloc<CPointerVar<GError>>()
+        error.value = null
+        val byteType = g_variant_type_new("y".cstr)
+        try {
+            frame.usePinned { pinned ->
+                val value = if (frame.isEmpty()) {
+                    g_variant_new_array(byteType, null, 0.convert())
+                } else {
+                    g_variant_new_fixed_array(byteType, pinned.addressOf(0), frame.size.convert(), 1.convert())
+                }
+                val children = allocArray<CPointerVar<GVariant>>(2)
+                children[0] = value
+                children[1] = emptyDictionary()
+                val reply = g_dbus_connection_call_sync(
+                    connection,
+                    "org.bluez".cstr,
+                    path.cstr,
+                    GATT_CHARACTERISTIC.cstr,
+                    "WriteValue".cstr,
+                    g_variant_new_tuple(children, 2.convert()),
+                    null,
+                    G_DBUS_CALL_FLAGS_NONE,
+                    CALL_MS,
+                    null,
+                    error.ptr,
+                ) ?: throw dbusFailure(error.value, "write refused")
+                g_variant_unref(reply)
+            }
+        } finally {
+            g_variant_type_free(byteType)
+        }
+    }
+
+    private companion object {
+        const val DEVICE = "org.bluez.Device1"
+        const val GATT_SERVICE = "org.bluez.GattService1"
+        const val GATT_CHARACTERISTIC = "org.bluez.GattCharacteristic1"
+        const val UNOPENED = 0
+        const val OPENING = 1
+        const val OPENED = 2
+        const val CLOSED = 3
+        const val MAX_FRAME = 4096
+        const val CALL_MS = 10_000
+        const val CONNECT_MS = 15_000
+        const val RESOLVE_MS = 10_000L
+        const val POLL_MS = 250L
+    }
+}
+
 /** The earbuds BlueZ knows: which object they are, and whether they are paired already. */
 private class BluezDevice(val path: String, val paired: Boolean)
 
 /** One BlueZ GATT object: its path and what it is. */
 internal class BluezService(val path: String, val uuid: String)
 
-internal class BluezCharacteristic(val path: String, val uuid: String, val mtu: Int) {
+internal class BluezCharacteristic(val path: String, val uuid: String, val mtu: Int, val flags: Set<String> = emptySet()) {
     fun inService(service: String): Boolean = path.startsWith("$service/")
+    val readable: Boolean get() = "read" in flags
+    val writable: Boolean get() = "write" in flags || "write-without-response" in flags
+    val notifying: Boolean get() = "notify" in flags || "indicate" in flags
+}
+
+internal fun characteristicFlags(properties: CPointer<GVariant>): Set<String> {
+    val value = g_variant_lookup_value(properties, "Flags".cstr, null) ?: return emptySet()
+    return try {
+        buildSet {
+            var index = 0uL
+            val count = g_variant_n_children(value)
+            while (index < count) {
+                val child = g_variant_get_child_value(value, index)
+                try {
+                    g_variant_get_string(child, null)?.toKString()?.let(::add)
+                } finally {
+                    g_variant_unref(child)
+                }
+                index++
+            }
+        }
+    } finally {
+        g_variant_unref(value)
+    }
 }
 
 /** The services and characteristics BlueZ has discovered for one device. */

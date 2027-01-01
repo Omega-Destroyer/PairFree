@@ -3,7 +3,7 @@
 PairFree is a free, open-source app that controls wireless earbuds and headphones of many brands from one place, on **Android, Windows and Linux**. It
 is an alternative to the Soundcore, Bose Music, JBL Headphones, Sony | Sound Connect, Galaxy Wearable, Nothing X, PeatsAudio (SOUNDPEATS), QCY,
 1MORE, EarFun, Melomania (Cambridge Audio), Sennheiser Smart Control, Jabra Sound+, Skullcandy, HUAWEI AI Life, HONOR AI Space, HeyMelody (OnePlus and OPPO), Baseus,
-Dell Audio, Fairbuds, Walker's Link, EPOS Connect, boAt Hearables and Goboult Amp apps, and a way to change AirPods and Pixel Buds settings on Android: noise cancelling, the equalizer, touch controls and more,
+Dell Audio, Fairbuds, Walker's Link, EPOS Connect, boAt Hearables, Goboult Amp and Bang & Olufsen apps, and a way to change AirPods and Pixel Buds settings on Android: noise cancelling, the equalizer, touch controls and more,
 with no account and no internet.
 
 ## Why this project exists
@@ -177,7 +177,8 @@ comes from the brands' own apps, other open-source projects and the reports of p
 | [Edifier](docs/devices/edifier.md) | 231 | — |
 | [Vivo](docs/devices/vivo.md) | 21 | — |
 | [Denon](docs/devices/denon.md) | 4 | Denon PerL Pro |
-| **Total: 43 brands** | **2175** | **71 tried** |
+| [Bang & Olufsen](docs/devices/bang_olufsen.md) | 1 | — |
+| **Total: 44 brands** | **2176** | **71 tried** |
 <!-- devices-summary:end -->
 
 ## Help add your model

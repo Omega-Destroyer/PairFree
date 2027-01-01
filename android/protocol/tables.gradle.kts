@@ -4536,3 +4536,10 @@ val generateDenonTables = tasks.register<GenerateBrandTables>("generateDenonTabl
     packageName = "io.github.omegadestroyer.pairfree.protocol.denon"
     outputDir = layout.buildDirectory.dir("generated/denon")
 }
+
+val generateBangOlufsenTables = tasks.register<GenerateBrandTables>("generateBangOlufsenTables") {
+    commandsJson = rootProject.layout.projectDirectory.file("../data/bang_olufsen/commands.json")
+    brandClass = "BangOlufsen"
+    packageName = "io.github.omegadestroyer.pairfree.protocol.bang_olufsen"
+    outputDir = layout.buildDirectory.dir("generated/bang_olufsen")
+}

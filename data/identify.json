@@ -98,7 +98,8 @@
     "UGREEN": ["UGREEN"],
     "EDIFIER": ["Edifier"],
     "VIVO": ["vivo", "iQOO", "JOVI Buds", "JOVI Headphones"],
-    "DENON": ["Denon"]
+    "DENON": ["Denon"],
+    "BANG_OLUFSEN": ["Beoplay"]
   },
   "weak_brands": ["WALKERS"],
   "not_ours": [

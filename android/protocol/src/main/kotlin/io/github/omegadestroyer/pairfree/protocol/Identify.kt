@@ -1,5 +1,6 @@
 package io.github.omegadestroyer.pairfree.protocol
 
+import io.github.omegadestroyer.pairfree.protocol.bang_olufsen.BangOlufsenModels
 import io.github.omegadestroyer.pairfree.protocol.baseus.BaseusModels
 import io.github.omegadestroyer.pairfree.protocol.beyerdynamic.BeyerModels
 import io.github.omegadestroyer.pairfree.protocol.boat.BoatModels
@@ -58,7 +59,7 @@ import io.github.omegadestroyer.pairfree.protocol.yandex.YandexModels
 import io.github.omegadestroyer.pairfree.protocol.yandex.YandexWire
 
 /** The brands PairFree controls. */
-public enum class Maker { SOUNDPEATS, SOUNDCORE, SAMSUNG, SONY, BOSE, JBL, APPLE, NOTHING, PIXEL, QCY, ONEMORE, EARFUN, CAMBRIDGE, ONEPLUS, SENNHEISER, JABRA, SKULLCANDY, HUAWEI, BASEUS, DELL, FAIRBUDS, MOONDROP, YANDEX, BEYERDYNAMIC, TEUFEL, MOTOROLA, KZ, XIAOMI, TOZO, WALKERS, EPOS, HONOR, BOAT, GOBOULT, TECHNICS, HOCO, LENOVO, SHOKZ, PHILIPS, UGREEN, EDIFIER, VIVO, DENON }
+public enum class Maker { SOUNDPEATS, SOUNDCORE, SAMSUNG, SONY, BOSE, JBL, APPLE, NOTHING, PIXEL, QCY, ONEMORE, EARFUN, CAMBRIDGE, ONEPLUS, SENNHEISER, JABRA, SKULLCANDY, HUAWEI, BASEUS, DELL, FAIRBUDS, MOONDROP, YANDEX, BEYERDYNAMIC, TEUFEL, MOTOROLA, KZ, XIAOMI, TOZO, WALKERS, EPOS, HONOR, BOAT, GOBOULT, TECHNICS, HOCO, LENOVO, SHOKZ, PHILIPS, UGREEN, EDIFIER, VIVO, DENON, BANG_OLUFSEN }
 
 /**
  * Which brand a paired device is, from what Android keeps for it: its Bluetooth name and the services it lists
@@ -126,7 +127,7 @@ public object Identify {
             // Skullcandy's own serial services: the AT one its Airoha earbuds list and Bragi's RPC one (docs/skullcandy/PROTOCOL.md section 9).
             Maker.SKULLCANDY -> SkullcandyServices.AT.lowercase() in list || SkullcandyServices.RPC.lowercase() in list
             Maker.BEYERDYNAMIC -> BeyerModels.ownService(list) != null
-            Maker.SOUNDPEATS, Maker.JBL, Maker.QCY, Maker.ONEMORE, Maker.EARFUN, Maker.CAMBRIDGE, Maker.JABRA, Maker.HUAWEI, Maker.BASEUS, Maker.DELL, Maker.FAIRBUDS, Maker.MOONDROP, Maker.TEUFEL, Maker.MOTOROLA, Maker.KZ, Maker.XIAOMI, Maker.TOZO, Maker.WALKERS, Maker.EPOS, Maker.HONOR, Maker.BOAT, Maker.GOBOULT, Maker.TECHNICS, Maker.HOCO, Maker.LENOVO, Maker.SHOKZ, Maker.PHILIPS, Maker.UGREEN, Maker.EDIFIER, Maker.VIVO, Maker.DENON -> false
+            Maker.SOUNDPEATS, Maker.JBL, Maker.QCY, Maker.ONEMORE, Maker.EARFUN, Maker.CAMBRIDGE, Maker.JABRA, Maker.HUAWEI, Maker.BASEUS, Maker.DELL, Maker.FAIRBUDS, Maker.MOONDROP, Maker.TEUFEL, Maker.MOTOROLA, Maker.KZ, Maker.XIAOMI, Maker.TOZO, Maker.WALKERS, Maker.EPOS, Maker.HONOR, Maker.BOAT, Maker.GOBOULT, Maker.TECHNICS, Maker.HOCO, Maker.LENOVO, Maker.SHOKZ, Maker.PHILIPS, Maker.UGREEN, Maker.EDIFIER, Maker.VIVO, Maker.DENON, Maker.BANG_OLUFSEN -> false
             // Yandex's state service (the same one a Drops earbud lists over GATT on the classic radio, docs/yandex/PROTOCOL.md section 2).
             Maker.YANDEX -> YandexWire.SERVICE.lowercase() in list
         }
@@ -177,6 +178,7 @@ public object Identify {
         Maker.EDIFIER -> EdifierModels.fromName(name) != null
         Maker.VIVO -> VivoModels.fromName(name) != null
         Maker.DENON -> DenonCatalog.fromName(name) != null
+        Maker.BANG_OLUFSEN -> BangOlufsenModels.fromName(name) != null
         Maker.SAMSUNG, Maker.BOSE -> false
     }
 

@@ -8,6 +8,7 @@ import io.github.omegadestroyer.pairfree.brands.TozoSighting
 import io.github.omegadestroyer.pairfree.brands.GattChannel
 import io.github.omegadestroyer.pairfree.brands.GattSpec
 import io.github.omegadestroyer.pairfree.brands.LeTarget
+import io.github.omegadestroyer.pairfree.brands.PropertyGattChannel
 import io.github.omegadestroyer.pairfree.brands.LocalTime
 import io.github.omegadestroyer.pairfree.brands.PlatformInfo
 import io.github.omegadestroyer.pairfree.brands.QcyFound
@@ -101,6 +102,9 @@ class LinuxTransport : Transport {
 
     override fun gatt(target: LeTarget, spec: GattSpec, log: (String) -> Unit): GattChannel =
         LinuxGatt(target.address, spec, log)
+
+    override fun propertyGatt(target: LeTarget, aliases: Map<Int, String>, log: (String) -> Unit): PropertyGattChannel =
+        LinuxPropertyGatt(target.address, aliases, log)
 
     override fun envelopeGatt(target: LeTarget, service: String, log: (String) -> Unit): ControlLink =
         throw IOException("this PairFree build cannot open Bluetooth LE services read one characteristic at a time")

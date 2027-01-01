@@ -1,0 +1,47 @@
+{
+  "brand": "bang_olufsen",
+  "class": "BangOlufsen",
+  "prefix": [
+    "bang_olufsen_"
+  ],
+  "strings": {
+    "setting_bang_olufsen_adaptive": "Adaptive ANC",
+    "setting_bang_olufsen_adaptive_on": "On"
+  },
+  "titles": {
+    "bang_olufsen_noise": "noise_control",
+    "bang_olufsen_adaptive": "setting_bang_olufsen_adaptive"
+  },
+  "title_prefixes": {},
+  "notes": {},
+  "groups": {},
+  "group_notes": {},
+  "options": {
+    "t_bang_olufsen_noise": {
+      "*": ["action_off"],
+      "anc": ["anc_cancelling"],
+      "transparency": ["anc_transparency"]
+    },
+    "t_bang_olufsen_switch": {
+      "off": ["action_off"],
+      "on": ["setting_bang_olufsen_adaptive_on"]
+    }
+  },
+  "option_keys": {
+    "bang_olufsen_noise": "t_bang_olufsen_noise",
+    "bang_olufsen_adaptive": "t_bang_olufsen_switch"
+  },
+  "option_prefixes": {},
+  "action_start": {},
+  "action_stop": {},
+  "levels": {},
+  "links": {},
+  "information_words": [],
+  "behaviours": {},
+  "text_dialogs": {},
+  "confirm": {
+    "choices": {},
+    "actions": {},
+    "harmless": []
+  }
+}

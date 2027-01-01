@@ -1,0 +1,39 @@
+{
+  "_about": "Bang & Olufsen Play/PortableAudio Bluetooth LE GATT constants and model list, from the OneApp 7.9.0 research (work/notes.md, submission/PROTOCOL.md in the research workspace).",
+  "wire": {
+    "service": "0000fe89-0000-1000-8000-00805f9b34fb",
+    "alias_audio_control": 1,
+    "alias_battery": 2,
+    "alias_battery_extended": 3,
+    "alias_volume": 4,
+    "alias_tone_touch": 5,
+    "alias_power": 6,
+    "alias_anc_presets": 7,
+    "alias_action_notify": 8,
+    "alias_true_wireless": 9,
+    "uuid_audio_control": "4446cf5f-12f2-4c1e-afe1-b15797535ba8",
+    "uuid_battery": "2b6dbfdc-e5cd-4e52-868d-6ed971d771ec",
+    "uuid_battery_extended": "49f11702-7daa-44a0-9561-e20004715368",
+    "uuid_volume": "44fa50b2-d0a3-472e-a939-d80cf17638bb",
+    "uuid_tone_touch": "95c09f26-95a4-4597-a798-b8e408f5ca66",
+    "uuid_power": "7dd2f744-16c4-4c58-88a4-0fafecc78343",
+    "uuid_anc_presets": "59d8c3dd-0bce-4183-902a-5fe4eff53e6f",
+    "uuid_action_notify": "4a75c20f-13bd-44a1-b39d-a70f86f607a2",
+    "uuid_true_wireless": "d5b5e4c2-d2a7-4eec-a2d0-6225033a4caf",
+    "command_select_preset": 16,
+    "command_adaptive_anc_on": 15,
+    "command_adaptive_anc_off": 14
+  },
+  "features": {},
+  "commands": [],
+  "models": [
+    {
+      "name": "Beoplay EX",
+      "bluetooth_names": ["Beoplay EX", "LE-Beoplay EX"],
+      "transport": "Bluetooth LE (0xFE89)",
+      "chip": "DE10",
+      "kind": "earbuds",
+      "tested": false
+    }
+  ]
+}

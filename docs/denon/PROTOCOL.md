@@ -130,10 +130,26 @@ AB1565/1568 or remaining MT use `1001` byte 0 > 1 to select it. An unknown branc
 - `AirohaPeqMgr`, `PeqStageReadAudiPath`, `PeqStageReadPeqSubset`: path key `E401` (`F233` older), count u16LE
   then pairs of u16LE path and group key. Accept only path 0 and `E402` (`F234`). Groups are a u16LE count,
   each a u16LE entry count and four bytes per entry. First entry's last u16LE is the coefficient key. Only
-  `E42C` (`F27C`) selects custom category 101. `EF00` stores a five-byte header then 18-byte bands: enabled,
+  `E42C` (`F27C`) selects custom category 101 (a table without it is still written to; the curve is then shown once saved). `EF00` stores a five-byte header then 18-byte bands: enabled,
   type, frequency, gain, bandwidth and Q (four signed i32LE hundredths). `EF10` holds category, payload ID,
   rate mask (i32LE), band count u16LE and master gain i32LE. Require five active bands and matching extension
-  before displaying gains. The gain editor would require verified native coefficient and peak calculations.
+  before displaying gains.
+- Writing the AH curve follows `AirohaPeqMgr.UpdateAndSavePeqData` (the flow in [JBL's notes](../jbl/PROTOCOL.md), section 11.2):
+  the sync frame, real-time coefficients, then `EF00`, `EF10`, `EF20`, `E42C`, the group table and the save status, relayed to the
+  other earbud first, then the custom group is picked. PairFree reads `EF00`/`EF10` again afterwards. Denon differs from JBL in:
+  the peak is written twice (8 bytes) in the sync and in `EF20`; `PeqBandInfo` holds floats, so the library gets their exact values
+  and the stored hundredths are cut, not rounded; payload ID 101, rate mask `0x66`, auto-rescale off, master gain 0. The high shelf
+  (type 4) and the peak were checked against the app's own `libnative-peq.so` (`data/denon/peq_vectors.json`, 30 curves at four
+  rates). Only these equalizer keys are written.
+
+### Connected devices and Auracast
+
+- `9009`, no payload: status, count, then a length byte and a name per host (`get_airoha_connected_device_list` in the Dart
+  snapshot). Read on connecting and with the periodic refresh.
+- Auracast is the Airoha broadcast sink `2200`–`2209` that Technics also uses (`TechnicsBroadcast`). The Java bridge's
+  `joinSelectedAuracastChannel` stops the scan, sets the code, resets the selection, waits a second, selects and plays.
+  `_firmwareVersionCheck` gates it: AH-C500W from firmware 3.3.3, AH-C840NCW from 3.3.31. Scanning, joining and stopping
+  happen only when the user asks; broadcast codes stay out of reports.
 
 ## Never send
 

@@ -11,7 +11,9 @@ follow PairFree. The APK's Flutter bridge passes values between Dart and the And
 | Device | Primary earbud, Other earbud, Signal between earbuds | `6872:0162`, event `000E` identifier `0A` | Left or right, connected or disconnected, RSSI in dBm when available |
 | Home | Battery | `001D:1A00`, `1A01` | Left, right and case percentages as available |
 | Sound | Enter device key | `6872:0002`, `0003`, `0006` | [User-supplied key](PERL.md#authentication) on PerL ≥250000 and PerL Pro ≥450000. |
-| Sound | Listening profile | `001A`, `0041` → `001B` | Occupied slots 0–2, identified by number. Check mode and slot before and after a switch. |
+| Sound | Listening profile | `001A`, `0041` → `001B` | Occupied slots 0–2, shown by number and name. Check mode and slot before and after a switch. |
+| Sound | Delete profile | `001A`, `0042`, `0041` → `0044` | A slot other than the selected one, after confirmation. Read the slot again afterwards. |
+| Device | Connected devices | `017D` | Up to two names and which has calls or music. |
 | Sound | Personalised mode | `0042` → `000C` | 0 personalised, 1 neutral. Selected hearing profile required. |
 | Sound | Equaliser, band gains | `0181` → `0182` | PerL Pro ≥450203. Active slot PS key, bypass word 0: 0 on, 1 off. Five gains from −6 to +6 dB in 0.1 dB steps. |
 | Home | Noise cancellation, Off, Transparency | `011B` → `011A`, `0102` → `0101` | Per personalised profile. Global enable and level 6 or 0. |
@@ -81,10 +83,12 @@ does not identify a user selection.
 `EquilizerAiroha.setEqSettings` builds category 101 with five bands: 400, 1000, 2200, 5000 and 10000 Hz.
 Q values are 1, 1.8, 1.8, 1.6 and 0.707. The first four use band-pass type `02`, the last high-shelf `04`.
 Sample rates are 44100, 48000, 88200 and 96000 Hz (mask `66`). `PEQControl.UserInputConstraint` bounds
-gains to ±12 dB in the SDK. The AH slider step and limits remain unverified. PairFree reads saved AH gains only.
+gains to ±12 dB in the SDK; the app's screen (`ProEqWidget`, shared with PerL Pro, read from `libapp.so` with Blutter) is a
+−6 to +6 dB slider, and `cached.set_preset_eq_airoha` passes the five gains to `EquilizerAiroha.setEqSettings`. PairFree writes the
+curve the same way; see [PROTOCOL.md](PROTOCOL.md#audio-and-storage).
 
 ### Other app screens
 
 The auto-pause binding follows `changeAutoPauseBehaviour` and the ARM64 callbacks at `B44910` and `B3DA50`.
-Connected devices (`9009`) forwards an opaque list. Auracast passes scan and source selections through Dart.
-These screens remain unavailable; see [OPEN.md](OPEN.md).
+Connected devices (`9009`) and Auracast (`2200`–`2209`) are read from the Dart snapshot; see [the protocol](PROTOCOL.md#connected-devices-and-auracast).
+Both are built and untried; gesture editing is not, see [OPEN.md](OPEN.md).

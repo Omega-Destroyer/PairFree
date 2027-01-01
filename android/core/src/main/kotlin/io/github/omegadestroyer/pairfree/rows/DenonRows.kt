@@ -5,10 +5,19 @@ package io.github.omegadestroyer.pairfree.rows
 object DenonRows {
     val data = RowData(
         titles = mapOf(
+            "denon_bc_code" to "setting_denon_bc_code",
+            "denon_bc_receiving" to "setting_denon_bc_receiving",
+            "denon_bc_source" to "setting_denon_bc_source",
+            "denon_bc_status" to "setting_denon_bc_status",
+            "denon_bc_subgroup" to "setting_denon_bc_subgroup",
+            "denon_delete_profile_1" to "setting_denon_delete_profile_1",
+            "denon_delete_profile_2" to "setting_denon_delete_profile_2",
+            "denon_delete_profile_3" to "setting_denon_delete_profile_3",
             "denon_eq" to "setting_denon_eq",
             "denon_eq_profile" to "setting_denon_eq_profile",
             "denon_eq_status" to "setting_denon_eq_status",
             "denon_gains" to "setting_denon_gains",
+            "denon_hosts" to "setting_denon_hosts",
             "denon_immersion" to "setting_denon_immersion",
             "denon_immersion_level" to "setting_denon_immersion_level",
             "denon_key" to "setting_denon_key",
@@ -27,6 +36,7 @@ object DenonRows {
             "denon_personalised" to "setting_denon_personalised",
             "denon_primary" to "setting_denon_primary",
             "denon_profile" to "setting_denon_profile",
+            "denon_profiles" to "setting_denon_profiles",
             "denon_prompt" to "setting_denon_prompt",
             "denon_removal_transparency" to "setting_denon_removal_transparency",
             "denon_rename" to "setting_denon_rename",
@@ -51,9 +61,11 @@ object DenonRows {
         ),
         groups = mapOf(
             "denon_bluetooth" to "setting_denon_bluetooth",
+            "denon_broadcast_group" to "setting_denon_broadcast_group",
             "denon_connection" to "setting_denon_connection",
             "denon_controls" to "setting_denon_touch",
             "denon_curve" to "setting_denon_curve",
+            "denon_hosts_group" to "setting_denon_hosts_group",
             "denon_left" to "left",
             "denon_name" to "setting_denon_name",
             "denon_playback" to "setting_denon_playback",
@@ -66,8 +78,16 @@ object DenonRows {
             "denon_pro_eq" to "setting_denon_pro_eq_note",
         ),
         actionStart = mapOf(
+            "denon_bc_scan" to "setting_denon_bc_scan",
+            "denon_bc_stop" to "setting_denon_bc_stop",
+            "denon_delete_profile_1" to "setting_denon_delete_profile_1",
+            "denon_delete_profile_2" to "setting_denon_delete_profile_2",
+            "denon_delete_profile_3" to "setting_denon_delete_profile_3",
             "denon_key_remove" to "setting_denon_key_remove",
             "denon_pair" to "setting_denon_pair",
+        ),
+        actionStop = mapOf(
+            "denon_bc_scan" to "setting_denon_bc_scanning",
         ),
         options = mapOf(
             "denon_access" to mapOf(
@@ -80,6 +100,13 @@ object DenonRows {
                 "rejected" to listOf("setting_denon_eq_rejected"),
                 "saving" to listOf("setting_denon_eq_saving"),
                 "timeout" to listOf("setting_denon_eq_timeout"),
+            ),
+            "denon_broadcast" to mapOf(
+                "#" to listOf("{o}"),
+                "*" to listOf("{o}"),
+                "denon_bc_failed" to listOf("option_denon_bc_failed"),
+                "denon_bc_on" to listOf("option_denon_bc_on"),
+                "denon_bc_wrong_code" to listOf("option_denon_bc_wrong_code"),
             ),
             "denon_gestures" to mapOf(
                 "anc" to listOf("action_noise_cancelling"),
@@ -140,6 +167,10 @@ object DenonRows {
             ),
         ),
         optionKeys = mapOf(
+            "denon_bc_receiving" to "denon_broadcast",
+            "denon_bc_source" to "denon_broadcast",
+            "denon_bc_status" to "denon_broadcast",
+            "denon_bc_subgroup" to "denon_broadcast",
             "denon_eq_profile" to "denon_profiles",
             "denon_eq_status" to "denon_access",
             "denon_le_audio" to "denon_switch",
@@ -163,12 +194,16 @@ object DenonRows {
             "denon_output" to ChoiceConfirm("setting_denon_output_confirm", "setting_denon_apply"),
         ),
         actionConfirms = mapOf(
+            "denon_delete_profile_1" to ActionConfirm("setting_denon_delete_profile_confirm", false),
+            "denon_delete_profile_2" to ActionConfirm("setting_denon_delete_profile_confirm", false),
+            "denon_delete_profile_3" to ActionConfirm("setting_denon_delete_profile_confirm", false),
             "denon_pair" to ActionConfirm("setting_denon_pair_confirm", false),
         ),
         textDialogs = mapOf(
+            "denon_bc_code" to TextDialog(hint = "setting_denon_bc_code_hint", confirm = "setting_denon_apply"),
             "denon_key" to TextDialog(hint = "setting_denon_key_hint", confirm = "setting_denon_key_use"),
             "denon_rename" to TextDialog(hint = "setting_denon_name_hint", confirm = "setting_denon_save", initialValue = true),
         ),
-        informationWords = setOf("denon_eq_profile", "denon_eq_status", "denon_left_double", "denon_left_hold", "denon_left_tap", "denon_left_triple", "denon_peer", "denon_primary", "denon_right_double", "denon_right_hold", "denon_right_tap", "denon_right_triple"),
+        informationWords = setOf("denon_bc_receiving", "denon_bc_status", "denon_eq_profile", "denon_eq_status", "denon_left_double", "denon_left_hold", "denon_left_tap", "denon_left_triple", "denon_peer", "denon_primary", "denon_profiles", "denon_right_double", "denon_right_hold", "denon_right_tap", "denon_right_triple"),
     )
 }

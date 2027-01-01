@@ -282,7 +282,11 @@ class DenonPerlSessionTest {
         exchange("001a00", first)
         exchange("001a01", second)
         exchange("001a02", last)
+        if (slot != 3) exchange("017d", hosts)
     }
+
+    // Two hosts: the first has the calls, the second the music.
+    private val hosts = "090505" + "50686f6e65" + "4c6170746f"
 
     @Test
     fun switchChecksAnOccupiedSlotAndReloadsTheWholeProfileDespiteItsOwnIndications() {
@@ -294,7 +298,8 @@ class DenonPerlSessionTest {
         for (bad in listOf("3", "profile_03", "profile_1", "profile_2", "profile_9")) {
             assertNull(s.change(third.copy(option = bad)))
         }
-        assertFalse(s.groups.toString().contains("aaaa"))
+        assertEquals("2: " + "a".repeat(32) + "\n3: " + "a".repeat(32), info("profiles"))
+        assertEquals("Phone \u260F\nLapto \u266B", info("hosts"))
         exchange("001a02", present, s.change(third)!!)
         assertNull(s.change(third))
         assertNull(s.change(enable))
@@ -345,6 +350,7 @@ class DenonPerlSessionTest {
                 assertNull(s.change(third))
                 assertEquals("neutral", info("eq_profile"))
                 exchange("0041", "01")
+                exchange("017d", hosts)
             } else {
                 assertEquals("profile_2", (row("profile") as Setting.Choice).value)
                 assertEquals(Setting.Toggle("denon_immersion", true), row("immersion"))
@@ -364,6 +370,28 @@ class DenonPerlSessionTest {
         assertNull(s.change(third))
         assertEquals("ready", info("eq_status"))
         assertEquals("one", (row("pause") as Setting.Choice).value)
+    }
+
+    @Test
+    fun anotherProfileIsDeletedOnlyAfterItsChecksAndTheReadBack() {
+        start()
+        profileReads()
+        // The selected profile (2) is never offered.
+        assertNull(row("delete_profile_2"))
+        assertNull(s.change(SettingChange.Press("denon_delete_profile_2")))
+        val press = SettingChange.Press("denon_delete_profile_3")
+        exchange("001a02", present, s.change(press)!!)
+        assertNull(s.change(press))
+        assertNull(s.change(third))
+        exchange("0042", "00")
+        exchange("0041", "01")
+        val sent = sendInner("004402")
+        receive(sent, reply(rx++, byteArrayOf()))
+        exchange("001a02", empty, delay = 600)
+        assertNull(row("delete_profile_3"))
+        assertEquals("2: " + "a".repeat(32), info("profiles"))
+        assertEquals("ready", info("eq_status"))
+        assertTrue(s.takeOutbox().isEmpty())
     }
 
     @Test

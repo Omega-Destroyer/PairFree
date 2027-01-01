@@ -6,6 +6,8 @@ import io.github.omegadestroyer.pairfree.protocol.Setting
 import io.github.omegadestroyer.pairfree.protocol.SettingGroup
 import io.github.omegadestroyer.pairfree.protocol.SettingTab
 import io.github.omegadestroyer.pairfree.protocol.airoha.AirohaNvJob
+import io.github.omegadestroyer.pairfree.protocol.jbl.JblAirohaEq
+import io.github.omegadestroyer.pairfree.protocol.jbl.JblEqBand
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblRace
 import io.github.omegadestroyer.pairfree.protocol.jbl.RacePacket
 
@@ -14,6 +16,20 @@ internal class DenonMemory(private val right: Boolean, private val paired: Boole
     private val maps = mutableMapOf<Boolean, List<Setting>>()
     private var deviceName: String? = null
     private var curve: String? = null
+    /** The custom curve the earbuds hold; null when unread, or when their table has no custom slot yet. */
+    var held: List<JblEqBand>? = null
+        private set
+    /** True once the PEQ path and group table have been read and can be written. */
+    var eqReady = false
+        private set
+    val idle: Boolean get() = !awaitingReply && job.pending == null
+
+    /** Reads the curve again after a write. */
+    fun rereadCurve() {
+        held = null
+        curve = null
+        if (idle) job = Curve()
+    }
     private var job: AirohaNvJob = Discovery()
     // After a timeout a late, keyless response could satisfy a different read. Keep the lock until reconnect.
     var awaitingReply = false
@@ -61,6 +77,8 @@ internal class DenonMemory(private val right: Boolean, private val paired: Boole
     }
 
     private abstract class Job : AirohaNvJob(true) {
+        fun read(key: Int, accept: (ByteArray) -> Boolean) = readNv(key, false, accept)
+
         fun shortRead(key: Int, peer: Boolean, accept: (ByteArray) -> Boolean) {
             add(RacePacket.nvRead(key, DenonWire.NV_SHORT_READ), peer) { reply ->
                 val data = reply.data
@@ -108,14 +126,30 @@ internal class DenonMemory(private val right: Boolean, private val paired: Boole
                 data.size >= 6 && data.size == 2 + 4 * data.le16(0) &&
                     (2 until data.size step 4).singleOrNull { data.le16(it) == 0 }?.let { data.le16(it + 2) } == group
             }
-            readNv(group) { containsSlot(it, coef + JblRace.PEQ_CUSTOM_OFFSET) }
-            var bands: String? = null
-            readNv(JblRace.PEQ_UI_DATA) { bands = gains(it); bands != null }
-            readNv(JblRace.PEQ_UI_EXT) { data ->
-                if (data.size != 18 || data.le32(0) != DenonWire.EQ_CATEGORY || data.le16(12) != DenonWire.EQ_BANDS) return@readNv false
-                curve = bands
+            readNv(group) { data ->
+                val slot = slot(data, coef + JblRace.PEQ_CUSTOM_OFFSET) ?: return@readNv false
+                eqReady = true
+                if (slot) readCurve()
                 true
             }
+        }
+    }
+
+    private inner class Curve : Job() {
+        init {
+            readCurve()
+            begin()
+        }
+    }
+
+    private fun Job.readCurve() {
+        var bands: List<JblEqBand>? = null
+        read(JblRace.PEQ_UI_DATA) { bands = bandsOf(it); bands != null }
+        read(JblRace.PEQ_UI_EXT) { data ->
+            if (data.size != 18 || data.le32(0) != DenonWire.EQ_CATEGORY || data.le16(12) != DenonWire.EQ_BANDS) return@read false
+            held = bands
+            curve = bands?.joinToString("\n") { "${number(it.hz)} Hz: ${number(it.gainDb)} dB" }
+            true
         }
     }
 
@@ -170,31 +204,30 @@ internal class DenonMemory(private val right: Boolean, private val paired: Boole
             }
         }
 
-        fun containsSlot(data: ByteArray, key: Int): Boolean {
-            if (data.size < 2) return false
+        /** Whether the group table holds [key]; null when it is not a whole table. */
+        fun slot(data: ByteArray, key: Int): Boolean? {
+            if (data.size < 2) return null
             var at = 2
             var found = false
             repeat(data.le16(0)) {
-                if (at + 6 > data.size) return false
+                if (at + 6 > data.size) return null
                 val n = data.le16(at)
-                if (n == 0) return false
+                if (n == 0) return null
                 if (data.le16(at + 4) == key) found = true
                 at += 2 + n * 4
             }
-            return found && at == data.size
+            return found.takeIf { at == data.size }
         }
 
-        fun gains(data: ByteArray): String? {
+        fun number(value: Float) = value.toString().removeSuffix(".0")
+
+        fun bandsOf(data: ByteArray): List<JblEqBand>? {
             if (data.size < 5 || (data.size - 5) % 18 != 0) return null
-            val result = mutableListOf<String>()
-            for (at in 5 until data.size step 18) {
-                if (data[at].toInt() != 1) continue
-                val hz = data.le32(at + 2) / 100.0
-                val gain = data.le32(at + 6) / 100.0
-                if (hz !in 1.0..24_000.0 || gain !in -DenonWire.GAIN_LIMIT.toDouble()..DenonWire.GAIN_LIMIT.toDouble()) return null
-                result += "${hz.toString().removeSuffix(".0")} Hz: ${gain.toString().removeSuffix(".0")} dB"
+            val bands = JblAirohaEq.uiBandsOf(data)
+            val sound = bands.all {
+                it.hz in 1f..24_000f && it.gainDb in -DenonWire.GAIN_LIMIT.toFloat()..DenonWire.GAIN_LIMIT.toFloat() && it.q > 0f && it.q <= 100f
             }
-            return result.takeIf { it.size == DenonWire.EQ_BANDS }?.joinToString("\n")
+            return bands.takeIf { sound && it.size == DenonWire.EQ_BANDS }
         }
     }
 }

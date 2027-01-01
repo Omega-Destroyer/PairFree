@@ -74,6 +74,26 @@
     "setting_denon_le_audio": "LE Audio",
     "setting_denon_pair": "Enter discoverable mode",
     "setting_denon_curve": "Saved equaliser",
+    "setting_denon_hosts_group": "Connected devices",
+    "setting_denon_hosts": "Connected to the earbuds",
+    "setting_denon_broadcast_group": "Auracast",
+    "setting_denon_bc_scan": "Search for broadcasts",
+    "setting_denon_bc_source": "Nearby broadcasts",
+    "setting_denon_bc_subgroup": "Broadcast stream",
+    "setting_denon_bc_code": "Broadcast code",
+    "setting_denon_bc_code_hint": "Code of the broadcast (16 characters at most)",
+    "setting_denon_bc_receiving": "Receiving broadcast",
+    "setting_denon_bc_status": "Broadcast",
+    "setting_denon_bc_scanning": "Stop searching",
+    "setting_denon_profiles": "Profiles",
+    "setting_denon_delete_profile_1": "Delete profile 1",
+    "setting_denon_delete_profile_2": "Delete profile 2",
+    "setting_denon_delete_profile_3": "Delete profile 3",
+    "setting_denon_delete_profile_confirm": "The hearing profile is erased from the earbuds. Making a new one needs Denon Headphones.",
+    "setting_denon_bc_stop": "Stop receiving",
+    "option_denon_bc_on": "A broadcast is playing",
+    "option_denon_bc_failed": "Could not receive the broadcast",
+    "option_denon_bc_wrong_code": "Wrong broadcast code",
     "setting_denon_gains": "Band gains",
     "setting_denon_name": "Bluetooth name",
     "setting_denon_rename": "Device name",
@@ -112,6 +132,16 @@
     "denon_pair": "setting_denon_pair",
     "denon_gains": "setting_denon_gains",
     "denon_rename": "setting_denon_rename",
+    "denon_hosts": "setting_denon_hosts",
+    "denon_profiles": "setting_denon_profiles",
+    "denon_delete_profile_1": "setting_denon_delete_profile_1",
+    "denon_delete_profile_2": "setting_denon_delete_profile_2",
+    "denon_delete_profile_3": "setting_denon_delete_profile_3",
+    "denon_bc_source": "setting_denon_bc_source",
+    "denon_bc_subgroup": "setting_denon_bc_subgroup",
+    "denon_bc_code": "setting_denon_bc_code",
+    "denon_bc_receiving": "setting_denon_bc_receiving",
+    "denon_bc_status": "setting_denon_bc_status",
     "denon_left_tap": "gesture_tap",
     "denon_left_double": "gesture_double",
     "denon_left_triple": "gesture_triple",
@@ -138,11 +168,17 @@
     "denon_playback": "setting_denon_playback",
     "denon_curve": "setting_denon_curve",
     "denon_name": "setting_denon_name",
+    "denon_hosts_group": "setting_denon_hosts_group",
+    "denon_broadcast_group": "setting_denon_broadcast_group",
     "denon_left": "left",
     "denon_right": "right"
   },
   "group_notes": {"denon_connection": "setting_denon_perl_note", "denon_pro_eq": "setting_denon_pro_eq_note"},
   "options": {
+    "denon_broadcast": {
+      "denon_bc_on":"option_denon_bc_on", "denon_bc_failed":"option_denon_bc_failed",
+      "denon_bc_wrong_code":"option_denon_bc_wrong_code", "*":["{o}"], "#":["{o}"]
+    },
     "denon_access": {
       "locked":"setting_denon_eq_locked", "invalid":"setting_denon_eq_invalid",
       "checking":"setting_denon_eq_checking", "rejected":"setting_denon_eq_rejected",
@@ -172,6 +208,8 @@
     }
   },
   "option_keys": {
+    "denon_bc_receiving":"denon_broadcast", "denon_bc_status":"denon_broadcast",
+    "denon_bc_source":"denon_broadcast", "denon_bc_subgroup":"denon_broadcast",
     "denon_eq_status":"denon_access", "denon_eq_profile":"denon_profiles", "denon_profile":"denon_profiles",
     "denon_pause":"denon_pause_choices", "denon_prompt":"denon_prompt_levels",
     "denon_resume":"denon_resume_choices", "denon_sleep":"denon_pause_choices",
@@ -180,17 +218,18 @@
     "denon_multipoint":"denon_switch", "denon_le_audio":"denon_switch"
   },
   "option_prefixes": {"denon_left_":"denon_gestures", "denon_right_":"denon_gestures"},
-  "action_start": {"denon_pair":"setting_denon_pair", "denon_key_remove":"setting_denon_key_remove"},
-  "action_stop": {},
+  "action_start": {"denon_pair":"setting_denon_pair", "denon_delete_profile_1":"setting_denon_delete_profile_1", "denon_delete_profile_2":"setting_denon_delete_profile_2", "denon_delete_profile_3":"setting_denon_delete_profile_3", "denon_bc_scan":"setting_denon_bc_scan", "denon_bc_stop":"setting_denon_bc_stop", "denon_key_remove":"setting_denon_key_remove"},
+  "action_stop": {"denon_bc_scan":"setting_denon_bc_scanning"},
   "levels": {},
   "links": {},
   "information_words": [
-    "denon_primary", "denon_peer", "denon_eq_status", "denon_eq_profile",
+    "denon_primary", "denon_peer", "denon_profiles", "denon_eq_status", "denon_eq_profile", "denon_bc_receiving", "denon_bc_status",
     "denon_left_tap", "denon_left_double", "denon_left_triple", "denon_left_hold",
     "denon_right_tap", "denon_right_double", "denon_right_triple", "denon_right_hold"
   ],
   "behaviours": {},
   "text_dialogs": {
+    "denon_bc_code": {"hint":"setting_denon_bc_code_hint", "confirm":"setting_denon_apply"},
     "denon_key": {"hint":"setting_denon_key_hint", "confirm":"setting_denon_key_use"},
     "denon_rename": {"hint":"setting_denon_name_hint", "confirm":"setting_denon_save", "initial_value":true}
   },
@@ -200,7 +239,7 @@
       "denon_multipoint": {"body":"setting_denon_multipoint_confirm", "confirm":"setting_denon_apply"},
       "denon_le_audio": {"body":"setting_denon_le_confirm", "confirm":"setting_denon_apply"}
     },
-    "actions": {"denon_pair":{"body":"setting_denon_pair_confirm"}},
+    "actions": {"denon_pair":{"body":"setting_denon_pair_confirm"}, "denon_delete_profile_1":{"body":"setting_denon_delete_profile_confirm"}, "denon_delete_profile_2":{"body":"setting_denon_delete_profile_confirm"}, "denon_delete_profile_3":{"body":"setting_denon_delete_profile_confirm"}},
     "harmless": []
   }
 }

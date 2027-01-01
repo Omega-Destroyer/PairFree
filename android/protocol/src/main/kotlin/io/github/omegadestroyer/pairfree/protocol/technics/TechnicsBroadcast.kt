@@ -12,7 +12,10 @@ import io.github.omegadestroyer.pairfree.protocol.jbl.RacePacket
  * Auracast screen uses them (docs/technics/PROTOCOL.md, Auracast). The headphones do the scanning; the phone names the source and the sub-group, and types the
  * broadcast code when they ask for one. The sources' names and addresses are held in memory for this connection only.
  */
-internal class TechnicsBroadcast {
+internal class TechnicsBroadcast(private val prefix: String = "tech_") {
+    /** A row's key or word for the brand showing it (Denon's AH models receive Auracast through the same commands). */
+    private fun k(key: String) = prefix + key.removePrefix("tech_")
+
     private enum class State { IDLE, SCANNING, SELECTING, RECEIVING }
     private class Source(val address: ByteArray, val type: Int, val sid: Int, var name: String)
 
@@ -45,17 +48,17 @@ internal class TechnicsBroadcast {
         val labels = labels()
         val chosen = labels.entries.firstOrNull { it.value === selected }?.key
         val rows = buildList {
-            add(Setting.Action(SCAN, state == State.SCANNING))
-            if (labels.isNotEmpty()) add(Setting.Choice(SOURCE, chosen, labels.keys.toList()))
-            if (subgroups.size > 1) add(Setting.Choice(SUBGROUP, subgroup?.toString(), subgroups.map { it.toString() }))
-            if (state == State.SELECTING && encrypted) add(Setting.Text(CODE, code, CODE_LENGTH))
+            add(Setting.Action(k(SCAN), state == State.SCANNING))
+            if (labels.isNotEmpty()) add(Setting.Choice(k(SOURCE), chosen, labels.keys.toList()))
+            if (subgroups.size > 1) add(Setting.Choice(k(SUBGROUP), subgroup?.toString(), subgroups.map { it.toString() }))
+            if (state == State.SELECTING && encrypted) add(Setting.Text(k(CODE), code, CODE_LENGTH))
             if (state == State.RECEIVING) {
-                add(Setting.Information(RECEIVING_KEY, chosen ?: "tech_bc_on"))
-                add(Setting.Action(STOP))
+                add(Setting.Information(k(RECEIVING_KEY), chosen ?: k("tech_bc_on")))
+                add(Setting.Action(k(STOP)))
             }
-            problem?.let { add(Setting.Information(STATUS, it)) }
+            problem?.let { add(Setting.Information(k(STATUS), k(it))) }
         }
-        return SettingGroup("tech_broadcast_group", SettingTab.DEVICE, rows)
+        return SettingGroup(k("tech_broadcast_group"), SettingTab.DEVICE, rows)
     }
 
     private fun play(): List<RacePacket> {
@@ -81,7 +84,7 @@ internal class TechnicsBroadcast {
 
     fun change(change: SettingChange): List<RacePacket>? = when {
         !known -> null
-        change is SettingChange.Press && change.key == SCAN -> when (state) {
+        change is SettingChange.Press && change.key == k(SCAN) -> when (state) {
             State.SCANNING -> {
                 state = State.IDLE
                 listOf(RacePacket.of(SCAN_SOURCES, 0))
@@ -89,8 +92,8 @@ internal class TechnicsBroadcast {
             State.IDLE -> startScan()
             else -> listOf(RacePacket.of(RESET)) + startScan()
         }
-        change is SettingChange.Press && change.key == STOP -> if (state == State.RECEIVING) listOf(RacePacket.of(STOP_PLAY)) else null
-        change is SettingChange.Choice && change.key == SOURCE -> labels()[change.option]?.let { source ->
+        change is SettingChange.Press && change.key == k(STOP) -> if (state == State.RECEIVING) listOf(RacePacket.of(STOP_PLAY)) else null
+        change is SettingChange.Choice && change.key == k(SOURCE) -> labels()[change.option]?.let { source ->
             selected = source
             subgroups = emptyList()
             subgroup = null
@@ -101,13 +104,13 @@ internal class TechnicsBroadcast {
             state = State.SELECTING
             listOf(RacePacket(SELECT, source.address + techBytes(source.type, source.sid)))
         }
-        change is SettingChange.Choice && change.key == SUBGROUP -> change.option.toIntOrNull()?.takeIf { it in subgroups }?.let { id ->
+        change is SettingChange.Choice && change.key == k(SUBGROUP) -> change.option.toIntOrNull()?.takeIf { it in subgroups }?.let { id ->
             subgroup = id
             plays = 0
             state = State.SELECTING
             if (encrypted && code.isEmpty()) emptyList() else if (encrypted && !asked) listOf(codePacket()) else play()
         }
-        change is SettingChange.Choice && change.key == CODE -> {
+        change is SettingChange.Choice && change.key == k(CODE) -> {
             code = change.option.take(CODE_LENGTH)
             if (state == State.SELECTING && encrypted && code.isNotEmpty()) {
                 if (subgroup == null && subgroups.size == 1) subgroup = subgroups.first()

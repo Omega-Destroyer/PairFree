@@ -72,7 +72,8 @@ Headset indications trigger authenticated reads; their payloads never authorise 
 ### Listening profiles
 
 `GetProfileNameCommand` (`700AB4`, parser `9A8CBC`) sends `001A p`. Only a 33-byte result with first byte
-`01` marks an occupied slot. Discard the 32 name bytes without decoding them. Only show a picker for multiple
+`01` marks an occupied slot. The 32 bytes after it are the profile's name, shown on screen only (reports list
+setting keys, not values). Only show a picker for multiple
 occupied profiles and only allow mode changes with a known selected hearing profile (`6FFD80`, `700D94`).
 Neutral uses EQ slot 3; `0041` still identifies the selected hearing profile on firmware 450215.
 
@@ -83,6 +84,16 @@ override `00BA`. Wait 600 ms after a successful acknowledgement. Verify **both**
 replace the EQ editor, settings and slot list. A profile event before transmission cancels the switch.
 An event during the write cannot replace its verification; an event during read-back permits one fresh
 read of the pair. Never repeat the write.
+
+`DeleteProfileCommand` (`ACD00C`) sends `0044 p`. `DeviceManager.deleteProfile` refuses the selected profile and the
+screen asks for confirmation; PairFree offers only the other slots, checks the slot, mode and selection first and
+reads `001A p` again 600 ms after the acknowledgement. Renaming (`change_filter_name`) and creating a profile go
+through Nura's server, which PairFree does not contact.
+
+### Connected devices
+
+`GetRemoteNamesCommand` (`6F2660`, parser `9A8E70`) sends `017D`. After the status: a flags byte, two name lengths,
+then the names. Bits 0–1 and 2–3 of the flags say what each has (1 calls, 2 music).
 
 ### Per-profile settings
 

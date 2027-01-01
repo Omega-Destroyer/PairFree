@@ -37,6 +37,12 @@ internal class JblAirohaEq private constructor(
         val payloadId: Int = 0, val ratesMask: Int? = null, val autoRescale: Boolean = true,
         /** The extra data's sample-rate field where it is not the mask (Bragi's SDK apps write the rate itself, 44100). */
         val rateField: Int? = null,
+        /** The curve has shelf bands: keep each band's type (2 peak, 3 low shelf, 4 high shelf) instead of writing peaks only. */
+        val bandTypes: Boolean = false,
+        /** The peak is written twice, eight bytes, in the sync and its NV key (Denon Headphones' AirohaPeqMgr). */
+        val twicePeak: Boolean = false,
+        /** The SDK's PeqBandInfo holds floats (Denon Headphones): the library gets their exact values and the NV hundredths are cut, not rounded. */
+        val floatBands: Boolean = false,
     )
 
     private val steps = ArrayDeque<Step>()
@@ -142,11 +148,17 @@ internal class JblAirohaEq private constructor(
     }
 
     /** The SDK's band data (PeqBandInfo): bandwidth = frequency / Q in single precision; the 1568 control enables only the first band of category 1. */
-    private class UiBand(val enable: Boolean, val hz: Float, val gain: Float, val bw: Float) {
+    private class UiBand(
+        val enable: Boolean, val hz: Float, val gain: Float, val bw: Float, val type: Int = 2, private val exact: Boolean = false,
+    ) {
         val q: Float = hz / bw
         /** The library's band: its third value is the bandwidth for [AirohaPeq.Library.PEQ] and the Q itself for [AirohaPeq.Library.SERIALIZE]. */
-        fun native(library: AirohaPeq.Library): AirohaPeqBand =
-            AirohaPeqBand(hz.toString().toDouble(), gain.toString().toDouble(), (if (library == AirohaPeq.Library.SERIALIZE) q else bw).toString().toDouble())
+        fun native(library: AirohaPeq.Library): AirohaPeqBand {
+            fun wide(v: Float): Double = if (exact) v.toDouble() else v.toString().toDouble()
+            return AirohaPeqBand(
+                wide(hz), wide(gain), wide(if (library == AirohaPeq.Library.PEQ) bw else q), lowShelf = type == 3, highShelf = type == 4,
+            )
+        }
     }
 
     private val uiBands: List<UiBand> = List(UI_BANDS) { i ->
@@ -154,7 +166,7 @@ internal class JblAirohaEq private constructor(
         if (b == null) {
             UiBand(false, 0f, 0f, 0f)
         } else {
-            UiBand(chip == RaceChip.AB155X || airohaCategory != 1 || i == 0, b.hz, b.gainDb, b.hz / b.q)
+            UiBand(chip == RaceChip.AB155X || airohaCategory != 1 || i == 0, b.hz, b.gainDb, b.hz / b.q, if (uiFields.bandTypes) b.type else 2, uiFields.floatBands)
         }
     }
 
@@ -189,8 +201,8 @@ internal class JblAirohaEq private constructor(
         out += listOf(0, 0, 0, 0)
         for (b in uiBands) {
             out += (if (b.enable) 1 else 0).toByte()
-            out += 2
-            for (v in listOf(b.hz, b.gain, b.bw, b.q)) out += int(javaRound(v * 100f)).toList()
+            out += b.type.toByte()
+            for (v in listOf(b.hz, b.gain, b.bw, b.q)) out += int(if (uiFields.floatBands) (v * 100f).toInt() else javaRound(v * 100f)).toList()
         }
         return out.toByteArray()
     }
@@ -201,6 +213,8 @@ internal class JblAirohaEq private constructor(
             byteArrayOf(bands.size.toByte(), (bands.size shr 8).toByte()) + int((masterDb.toDouble() * 100.0).toInt())
 
     private val peak100: Int by lazy { (AirohaPeq.peakDb(enabled, masterDb.toDouble(), library) * 100.0).toInt() }
+
+    private fun peakBytes(): ByteArray = if (uiFields.twicePeak) int(peak100) + int(peak100) else int(peak100)
 
     private fun nvWrite(key: Int, data: ByteArray): RacePacket = RacePacket(JblRace.NV_WRITE, byteArrayOf(key.toByte(), (key shr 8).toByte()) + data)
 
@@ -243,7 +257,7 @@ internal class JblAirohaEq private constructor(
         }
         both({ nvWrite(JblRace.PEQ_UI_DATA + offset, uiData()) })
         both({ nvWrite(JblRace.PEQ_UI_EXT + offset, uiExtData()) })
-        both({ nvWrite(JblRace.PEQ_UI_PEAK + offset, int(peak100)) })
+        both({ nvWrite(JblRace.PEQ_UI_PEAK + offset, peakBytes()) })
         readPath(coefKey())
         both({ nvWrite(coefKey(), realtime(coefs)) })
         both({ nvWrite(subsetKey, updatedSubset(coefKey())) })
@@ -369,7 +383,7 @@ internal class JblAirohaEq private constructor(
         val first = advance() ?: return emptyList()
         if (reading) return listOf(first).onEach { sent += it }
         if (presetOnEarbuds) return listOf(first).onEach { sent += it }
-        val sync = RacePacket(JblRace.PEQ_SYNC_UI, uiData() + int(peak100))
+        val sync = RacePacket(JblRace.PEQ_SYNC_UI, uiData() + peakBytes())
         return listOf(sync, first).onEach { sent += it }
     }
 

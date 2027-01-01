@@ -12,10 +12,11 @@ PairFree works offline. You must already have the key. Never include it in a rep
 - **Home:** Choose Noise cancellation, Off or Transparency for the active personalised profile.
 - **Sound:** Switch between saved profiles, compare Personalised and Neutral, adjust Immersion or change output
   gain. Turn down playback volume before changing gain. High gain can damage hearing. Use Denon Headphones
-  to create hearing profiles. PairFree shows occupied slots by number and hides the picker if only one is available.
+  to create or rename hearing profiles. PairFree lists the saved profiles by number and name, hides the picker if only one
+  is available, and can delete a profile other than the one in use after you confirm.
 - **Controls:** Assign tap, double tap, triple tap and tap and hold separately on each side.
 - **Device:** Set auto-pause, auto-resume, deep sleep, transparency when one earbud is removed and voice prompt
-  volume. You can also make the earbuds discoverable for two minutes after confirmation.
+  volume. You can also see which devices are connected and make the earbuds discoverable for two minutes after confirmation.
 - **PerL Pro:** Spatial audio, Multi-point and Music Takeover are available when supported. From firmware 450203,
   turn on **Sound → Equaliser** and adjust five bands from −6 to +6 dB in 0.1 dB steps for the active profile.
 
@@ -32,11 +33,14 @@ edit, ANC ↔ Transparency, spatial audio and several other settings over Window
 
 These models use a different protocol. PairFree checks the model on the connection and shows settings as
 the earbuds report them: battery, firmware, codec, auto-pause, touch controls, equaliser switch, Multi-point, Music Takeover and LE Audio.
-Noise cancellation and transparency depend on the capabilities the earbuds report. PairFree can also show saved band gains
-and tap assignments, enter discoverable mode and change the Bluetooth name when both earbuds are connected.
+Noise cancellation and transparency depend on the capabilities the earbuds report. With both earbuds connected and the equaliser
+switch on, **Sound** has Denon's five-band equaliser, −6 to +6 dB, with each band's frequency and Q adjustable; the curve is saved on
+the earbuds (not yet tried on real ones). PairFree can also show tap assignments, enter discoverable mode and change the Bluetooth
+name when both earbuds are connected. It lists the connected devices, and from AH-C500W firmware 3.3.3 or AH-C840NCW
+firmware 3.3.31 it can search for Auracast broadcasts and play one (not yet tried on real earbuds).
 
-Changing LE Audio or Multi-point can disconnect the earbuds. PairFree asks before making the change. Editing the EQ curve,
-remapping gestures and Auracast are unavailable on the AH models.
+Changing LE Audio or Multi-point can disconnect the earbuds. PairFree asks before making the change. Gestures cannot be
+remapped on the AH models: that means writing the earbuds' stored key map, which PairFree does not do.
 
 ## Models
 

@@ -11,9 +11,14 @@ import io.github.omegadestroyer.pairfree.protocol.SettingChange
 import io.github.omegadestroyer.pairfree.protocol.SettingGroup
 import io.github.omegadestroyer.pairfree.protocol.SettingTab
 import io.github.omegadestroyer.pairfree.protocol.Value
+import io.github.omegadestroyer.pairfree.protocol.airoha.AirohaPeq
+import io.github.omegadestroyer.pairfree.protocol.jbl.JblAirohaEq
+import io.github.omegadestroyer.pairfree.protocol.jbl.JblEqBand
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblRace
+import io.github.omegadestroyer.pairfree.protocol.jbl.RaceChip
 import io.github.omegadestroyer.pairfree.protocol.jbl.RacePacket
 import io.github.omegadestroyer.pairfree.protocol.jbl.RaceParser
+import io.github.omegadestroyer.pairfree.protocol.technics.TechnicsBroadcast
 
 /**
  * Denon AH-C500W and AH-C840NCW. Airoha RACE has the same framing over serial and GATT.
@@ -35,13 +40,35 @@ public class DenonRaceSession(private val gatt: Boolean = false) : SessionTalk<R
     private var roleChecked = !gatt
     private var memory: DenonMemory? = null
     private var memoryCancelled = false
+    // The curve's write: the shared Airoha writer, what it may send next, and the curve asked for while the sender was busy.
+    private var writer: JblAirohaEq? = null
+    // Kept after the write ends, for the answer to its last message.
+    private var written: Set<RacePacket> = emptySet()
+    private val expected = mutableListOf<RacePacket>()
+    private val curveEq = DenonAhEq({ staged ?: writing ?: memory?.held }, ::stageCurve)
+    private var staged: List<JblEqBand>? = null
+    private var hosts: List<String> = emptyList()
+    // Auracast: the broadcast commands, and the ones it has asked for that are not sent yet.
+    private var broadcast = TechnicsBroadcast(PREFIX)
+    private val asked = mutableListOf<RacePacket>()
+    private var writing: List<JblEqBand>? = null
     private var modern = false
     private val matched: Boolean get() = current.modelName != null
     private val hasTakeover get() = DenonCatalog.takeover(current.modelName, current.firmware?.version)
     private val hasCombined get() = current.firmware?.version.orEmpty() >= DenonWire.RACE_COMBINED_SINCE
+    // The app shows Auracast from 3.3.3 on the AH-C500W and from 3.3.31 on the AH-C840NCW.
+    private val hasBroadcast: Boolean get() {
+        val since = if (current.modelName.orEmpty().endsWith("C500W")) DenonWire.RACE_AURACAST_C500 else DenonWire.RACE_AURACAST_C840
+        return matched && current.firmware?.version?.let { atLeast(it, since) } == true
+    }
 
     override val pacing: Pacing = Pacing(replyMs = 2_000, gapMs = 20)
     override val state: EarbudState get() = current
+
+    /** The custom curve's editor: once the PEQ table is read, with both earbuds there and the equalizer not switched off. */
+    public val bandEq: DenonAhEq?
+        get() = curveEq.takeIf { matched && peerId != null && memory?.eqReady == true && switches[eqSwitch] != false }
+    override val eq: Any? get() = bandEq?.let { it to it.eqReport }
     override val groups: List<SettingGroup> get() = buildList {
         if (!matched) return@buildList
         codec?.let { add(CodecInUse.group(it)) }
@@ -61,10 +88,49 @@ public class DenonRaceSession(private val gatt: Boolean = false) : SessionTalk<R
             add(Setting.Action("denon_pair"))
         }
         add(SettingGroup("denon_bluetooth", SettingTab.DEVICE, bluetooth))
-        memory?.let { addAll(it.groups) }
+        if (hosts.isNotEmpty()) add(SettingGroup("denon_hosts_group", SettingTab.DEVICE, listOf(Setting.Information("denon_hosts", hosts.joinToString("\n")))))
+        if (hasBroadcast) broadcast.group()?.let { add(it) }
+        memory?.let { m -> addAll(m.groups.filter { it.key != "denon_curve" || bandEq == null }) }
     }
 
     private fun choice(key: String, on: Boolean) = Setting.Choice(key, if (on) "on" else "off", listOf("off", "on"))
+    private fun stageCurve(curve: List<JblEqBand>): Boolean {
+        if (bandEq == null) return false
+        staged = curve
+        return true
+    }
+
+    /** The first messages of the staged curve's write; empty while the storage is busy, and then it follows on its own. */
+    public fun takeWrite(): List<RacePacket> {
+        val curve = staged ?: return emptyList()
+        val storage = memory ?: return emptyList()
+        if (writer != null || !storage.idle || bandEq == null) return emptyList()
+        staged = null
+        val w = JblAirohaEq.of(
+            if (modern) RaceChip.AB158X else RaceChip.AB1568, true, 1, DenonWire.EQ_CATEGORY, curve, 0f, AirohaPeq.Library.PEQ_Q,
+            uiFields = JblAirohaEq.UiFields(
+                DenonWire.RACE_EQ_PAYLOAD, DenonWire.RACE_EQ_RATES, autoRescale = false, bandTypes = true, twicePeak = true, floatBands = true,
+            ),
+        ) ?: return emptyList()
+        val first = w.start()
+        if (first.isEmpty()) return emptyList()
+        writer = w
+        written = w.sent
+        writing = curve
+        expected += first
+        return first
+    }
+
+    private fun endWrite() {
+        if (writer == null) return
+        writer = null
+        writing = null
+        expected.clear()
+        // Only the earbuds' own copy is shown from here on.
+        memory?.rereadCurve()
+        memory?.pending?.let { outbox += it }
+    }
+
     override fun start(): List<RacePacket> = listOf(if (roleChecked) model.read() else role)
     override fun takeOutbox(): List<RacePacket> = outbox.toList().also { outbox.clear() }
     override fun takeReadBacks(): List<RacePacket> = readBacks.toList().also { readBacks.clear() }
@@ -75,6 +141,7 @@ public class DenonRaceSession(private val gatt: Boolean = false) : SessionTalk<R
         add(battery(DenonWire.RACE_AGENT))
         add(battery(DenonWire.RACE_CASE))
         add(codecType.read())
+        add(connected)
         if (noise.supported) add(noise.read)
     }
 
@@ -85,15 +152,31 @@ public class DenonRaceSession(private val gatt: Boolean = false) : SessionTalk<R
     private fun readSettings() {
         if (statusRequested) return
         statusRequested = true
+        outbox += connected
+        if (hasBroadcast) ask(broadcastState)
         // BluetoothCommunicator compares the firmware as text, including on 3.3.31.
         if (hasCombined) outbox += combined.read()
         else individualReads()
     }
 
+    private fun ask(packet: RacePacket) {
+        asked += packet
+        outbox += packet
+    }
+
+    override fun replyMs(message: RacePacket): Long = if (message.id in TechnicsBroadcast.IDS) broadcast.replyMs(message.id) else pacing.replyMs
+
     override fun unanswered(sent: RacePacket): Boolean {
+        if (sent.id in TechnicsBroadcast.IDS) {
+            val before = broadcast.group()
+            broadcast.unanswered(sent).forEach(::ask)
+            return before != broadcast.group()
+        }
         if (sent == firmware) readSettings()
         if (sent == combined.read()) individualReads()
         if (sent.id == noise.writeId) noise.timeout()
+        // The curve's sync has no answer; any other silence ends the write.
+        if (sent.id != JblRace.PEQ_SYNC_UI && writer?.sent?.contains(sent) == true) endWrite()
         memory?.timeout(sent)
         return false
     }
@@ -109,6 +192,9 @@ public class DenonRaceSession(private val gatt: Boolean = false) : SessionTalk<R
         if (!roleChecked) return message == role
         if (message == model.read()) return true
         if (!matched || message.type != JblRace.TYPE_COMMAND) return false
+        if (writer != null && message == expected.firstOrNull()) return true
+        if (message.id in broadcastIds) return hasBroadcast && message in asked
+        if (message == connected) return true
         if (message.id in storageIds) return memory?.allowed(message) == true
         if (message == side || message == destinations || message == firmware || message == pair) return true
         if (message == noise.features) return modern
@@ -130,6 +216,8 @@ public class DenonRaceSession(private val gatt: Boolean = false) : SessionTalk<R
         require(allowed(message))
         if (message.id == noise.writeId) noise.sending(message)
         memory?.sent(message)
+        if (message == expected.firstOrNull()) expected.removeAt(0)
+        asked.remove(message)
         return message.bytes()
     }
 
@@ -143,6 +231,10 @@ public class DenonRaceSession(private val gatt: Boolean = false) : SessionTalk<R
 
     override fun change(change: SettingChange): List<RacePacket>? {
         if (!matched) return null
+        if (change.key.startsWith("denon_bc_")) {
+            if (!hasBroadcast) return null
+            return broadcast.change(change)?.also { asked += it }
+        }
         if (change == SettingChange.Press("denon_pair")) return listOf(pair)
         if (change is SettingChange.Choice && change.key == "denon_pause") {
             val index = pauseOptions.indexOf(change.option)
@@ -178,6 +270,8 @@ public class DenonRaceSession(private val gatt: Boolean = false) : SessionTalk<R
     override fun answers(sent: RacePacket, got: Any): Boolean {
         val reply = got as? RacePacket ?: return false
         if (reply.id != sent.id) return false
+        if (sent in written) return true
+        if (sent.id in TechnicsBroadcast.IDS) return broadcast.answers(sent, reply)
         return when (sent.id) {
             batteryId, firmware.id -> reply.payload.getOrNull(1) == sent.payload.firstOrNull() ||
                 (reply.payload.size == 1 && reply.status != 0)
@@ -204,6 +298,19 @@ public class DenonRaceSession(private val gatt: Boolean = false) : SessionTalk<R
             }
             if (matched && event(packet)) continue
             if (packet.type != JblRace.TYPE_RESPONSE && packet.type != JblRace.TYPE_INDICATION) continue
+            val w = writer
+            if (w != null && w.receive(packet) { next -> expected += next; outbox += next }) {
+                if (w.done || w.failed) endWrite()
+                answers += RacePacket(packet.id, type = packet.type)
+                continue
+            }
+            if (packet.id in TechnicsBroadcast.IDS) {
+                if (!hasBroadcast) continue
+                // Names and addresses stay in the broadcast list; the sender only needs the id, type and status.
+                broadcast.receive(packet)?.forEach(::ask)
+                answers += RacePacket(packet.id, packet.payload.copyOf(minOf(1, packet.payload.size)), packet.type)
+                continue
+            }
             if (matched && packet.id == destinations.id && packet.payload.size % 2 == 0) {
                 // Recheck the actual destination before a pending job can advance to a write.
                 val bytes = packet.payload
@@ -267,6 +374,8 @@ public class DenonRaceSession(private val gatt: Boolean = false) : SessionTalk<R
             }
             answers += RacePacket(packet.id, key.toByteArray(), packet.type)
         }
+        // A curve asked for while the storage was busy starts once it is free.
+        outbox += takeWrite()
         return Fed(before != current || rows != groups, answers)
     }
 
@@ -292,6 +401,10 @@ public class DenonRaceSession(private val gatt: Boolean = false) : SessionTalk<R
     }
 
     private fun forgetMemory() {
+        writer = null
+        writing = null
+        staged = null
+        expected.clear()
         // NV replies lack a key. After cancelling an outstanding request there is no safe way to
         // distinguish its delayed response from the first one of a new discovery on the same link.
         if (memory?.awaitingReply == true) memoryCancelled = true
@@ -313,6 +426,9 @@ public class DenonRaceSession(private val gatt: Boolean = false) : SessionTalk<R
 
     private fun resetRoles() {
         clearAgent()
+        hosts = emptyList()
+        broadcast = TechnicsBroadcast(PREFIX)
+        asked.clear()
         switches.clear()
         codec = null
         put(Command.FIRMWARE_VERSION, null)
@@ -389,9 +505,35 @@ public class DenonRaceSession(private val gatt: Boolean = false) : SessionTalk<R
                     update(setting, data.singleOrNull()?.toInt() ?: return false)
                 }
             }
+            connected.id -> {
+                if (packet.type != JblRace.TYPE_RESPONSE) return false
+                hosts = hostNames(data) ?: return false
+            }
             noise.writeId -> noise.answered(packet)
             JblRace.CONFIG_SET, pair.id -> Unit // Wait for the read-back before changing the row.
             else -> return false
+        }
+        return true
+    }
+
+    /** The connected hosts: a count, then each name's length and UTF-8 bytes; an empty name keeps its place. */
+    private fun hostNames(data: ByteArray): List<String>? {
+        var at = 1
+        return List(data.getOrNull(0)?.toInt()?.and(255) ?: return null) { i ->
+            val length = data.getOrNull(at)?.toInt()?.and(255) ?: return null
+            if (at + 1 + length > data.size) return null
+            val name = data.copyOfRange(at + 1, at + 1 + length).decodeToString().filterNot(Char::isISOControl).trim()
+            at += 1 + length
+            name.ifEmpty { "#${i + 1}" }
+        }
+    }
+
+    private fun atLeast(version: String, since: String): Boolean {
+        val have = version.split('.').map { it.toIntOrNull() ?: 0 }
+        val want = since.split('.').map(String::toInt)
+        for (i in 0 until maxOf(have.size, want.size)) {
+            val d = have.getOrElse(i) { 0 } - want.getOrElse(i) { 0 }
+            if (d != 0) return d > 0
         }
         return true
     }
@@ -418,6 +560,15 @@ public class DenonRaceSession(private val gatt: Boolean = false) : SessionTalk<R
     }
 
     private companion object {
+        const val PREFIX = "denon_"
+        val connected get() = RacePacket(denonCommand(DenonCommands.RACE_HOSTS).get)
+        val broadcastState get() = RacePacket(TechnicsBroadcast.GET_STATE)
+
+        /** Denon's own table of the broadcast messages; [TechnicsBroadcast] builds no other. */
+        val broadcastIds = listOf(
+            DenonCommands.RACE_BC_SCAN, DenonCommands.RACE_BC_SELECT, DenonCommands.RACE_BC_PLAY, DenonCommands.RACE_BC_STOP,
+            DenonCommands.RACE_BC_RESET, DenonCommands.RACE_BC_STATE, DenonCommands.RACE_BC_CODE,
+        ).map { denonCommand(it).get }.toSet()
         val model = denonCommand(DenonCommands.RACE_MODEL)
         val combined = denonCommand(DenonCommands.RACE_STATUS)
         val pause = denonCommand(DenonCommands.RACE_PAUSE)

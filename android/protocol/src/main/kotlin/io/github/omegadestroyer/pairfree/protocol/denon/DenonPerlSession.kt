@@ -15,6 +15,7 @@ internal class DenonPerlSession(private val pro: Boolean, private val hasEq: Boo
     private enum class Step {
         CHALLENGE, VALIDATE, MODE, PROFILE, READ, SAVE, GET, CHECK, SET, VERIFY, PAIR,
         SLOT_INFO, NEUTRAL_PROFILE, CHECK_SLOT, CHECK_MODE, CHECK_PROFILE, SWITCH, VERIFY_MODE, VERIFY_PROFILE,
+        REMOTES, DELETE, VERIFY_DELETE,
     }
     private enum class Status { LOCKED, INVALID, CHECKING, REJECTED, LOADING, READY, SAVING, FAILED, TIMEOUT }
 
@@ -22,7 +23,8 @@ internal class DenonPerlSession(private val pro: Boolean, private val hasEq: Boo
         val step: Step, val id: String, val field: Field?, val change: SettingChange?, val edit: Edit?, val value: Int = -1,
     ) {
         var sent = false
-        val optional get() = step == Step.GET || step == Step.SLOT_INFO || step == Step.NEUTRAL_PROFILE
+        val optional get() = step == Step.GET || step == Step.SLOT_INFO || step == Step.NEUTRAL_PROFILE ||
+            step == Step.REMOTES || step == Step.VERIFY_DELETE
         val command = when (step) {
             Step.CHALLENGE -> DenonCommands.CHALLENGE
             Step.VALIDATE -> DenonCommands.VALIDATE
@@ -32,7 +34,7 @@ internal class DenonPerlSession(private val pro: Boolean, private val hasEq: Boo
             val reply = if (command == DenonCommands.ENCRYPTED) DenonCommands.ENCRYPTED_REPLY else command
             val ack = DenonWire.ACK or denonCommand(reply).get
             // Firmware 450215 sets bit 13 on the authenticated save acknowledgement.
-            val write = step == Step.SAVE || step == Step.SET || step == Step.PAIR || step == Step.SWITCH
+            val write = step == Step.SAVE || step == Step.SET || step == Step.PAIR || step == Step.SWITCH || step == Step.DELETE
             return sent && (word == ack || (write && word == (ack or DenonWire.SAVE_ACK_FLAG)))
         }
     }
@@ -66,6 +68,11 @@ internal class DenonPerlSession(private val pro: Boolean, private val hasEq: Boo
     // The EQ uses slot 3 in neutral mode. The selected hearing profile is a separate value.
     private var selected: Int? = null
     private val occupied = mutableListOf<Boolean>()
+    private val names = mutableListOf<String>()
+    // Null until read. The app shows who else is connected beside the setting for Multi-point.
+    private var remotes: List<String>? = null
+    private var deleting: Int? = null
+    private val busy get() = switching != null || deleting != null
     private var switching: Switch? = null
     private class Switch(val profile: Int, val neutral: Boolean) {
         var checkAgain = false
@@ -81,7 +88,12 @@ internal class DenonPerlSession(private val pro: Boolean, private val hasEq: Boo
     // This profile's curve has a layout PairFree does not know: leave the editor out, keep the other settings.
     private var eqUnknown = false
 
-    val groups: List<SettingGroup> get() = listOf(access) + controls?.groups.orEmpty()
+    val groups: List<SettingGroup> get() = listOf(access) + controls?.groups.orEmpty() + hostGroup
+
+    private val hostGroup: List<SettingGroup>
+        get() = remotes?.takeIf { it.isNotEmpty() }?.let {
+            listOf(SettingGroup("denon_hosts_group", SettingTab.DEVICE, listOf(Setting.Information("denon_hosts", it.joinToString("\n")))))
+        }.orEmpty()
 
     private val access: SettingGroup
         get() = SettingGroup("denon_pro_eq", SettingTab.SOUND, buildList {
@@ -94,6 +106,13 @@ internal class DenonPerlSession(private val pro: Boolean, private val hasEq: Boo
                     if (canSwitch && !neutral && choices.size > 1) add(Setting.Choice("denon_profile", label, choices))
                     else add(Setting.Information("denon_eq_profile", label))
                     if (canSwitch) add(Setting.Toggle("denon_personalised", !neutral))
+                    val listed = occupied.indices.filter { occupied[it] && names.getOrNull(it)?.isNotEmpty() == true }
+                    if (listed.isNotEmpty()) {
+                        add(Setting.Information("denon_profiles", listed.joinToString("\n") { "${it + 1}: ${names[it]}" }))
+                    }
+                    // Denon Headphones refuses to delete the selected profile, so only the others are offered.
+                    if (canSwitch) occupied.indices.filter { occupied[it] && it != selected }
+                        .forEach { add(Setting.Action("denon_delete_profile_${it + 1}")) }
                 }
                 desired?.let { add(Setting.Toggle("denon_eq", it.enabled)) }
                 add(Setting.Action("denon_key_remove"))
@@ -117,7 +136,13 @@ internal class DenonPerlSession(private val pro: Boolean, private val hasEq: Boo
             keep("")
             emptyList()
         }
-        switching != null -> null
+        busy -> null
+        change is SettingChange.Press && change.key.startsWith("denon_delete_profile_") && status == Status.READY && canSwitch -> {
+            val target = occupied.indices.firstOrNull { occupied[it] && change.key == "denon_delete_profile_${it + 1}" } ?: return null
+            if (target == selected) return null
+            deleting = target
+            startEdits()
+        }
         change is SettingChange.Toggle && change.key == "denon_eq" -> desired?.let { edit(it.copy(enabled = change.on)) }
         change == SettingChange.Press("denon_pair") && status == Status.READY && !pairRequested -> {
             pairRequested = true
@@ -145,13 +170,13 @@ internal class DenonPerlSession(private val pro: Boolean, private val hasEq: Boo
     }
 
     fun setNoise(mode: Int): List<String>? {
-        if (mode !in 0..2 || noiseMode == null || switching != null) return null
+        if (mode !in 0..2 || noiseMode == null || busy) return null
         noiseRequested = mode
         return startEdits()
     }
 
     fun eqMessages(frames: List<ByteArray>): List<String>? {
-        if (switching != null) return null
+        if (busy) return null
         val gains = eq?.takeGains(frames) ?: return null
         return edit((desired ?: return null).copy(gains = gains))
     }
@@ -215,12 +240,18 @@ internal class DenonPerlSession(private val pro: Boolean, private val hasEq: Boo
             schedule(Step.CHECK_SLOT, value = it.profile)
             return
         }
+        deleting?.let {
+            status = Status.SAVING
+            schedule(Step.CHECK_SLOT, value = it)
+            return
+        }
         status = Status.READY
         val next = settings.nextRead
         when {
             next != null -> schedule(Step.GET, next)
             occupied.size < DenonWire.PRO_EQ_GENERIC -> schedule(Step.SLOT_INFO, value = occupied.size)
             neutral && selected == null && occupied.any { it } -> schedule(Step.NEUTRAL_PROFILE)
+            remotes == null -> schedule(Step.REMOTES)
         }
     }
 
@@ -231,7 +262,7 @@ internal class DenonPerlSession(private val pro: Boolean, private val hasEq: Boo
     fun delayBeforeMs(id: String): Long {
         val active = request ?: return 0
         if (active.id != id) return 0
-        if (active.step == Step.VERIFY_MODE) return 600
+        if (active.step == Step.VERIFY_MODE || active.step == Step.VERIFY_DELETE) return 600
         if (active.step != Step.VERIFY) return 0
         return when (active.field) {
             Field.IMMERSION, Field.SPATIAL, Field.ANC_ENABLED -> 600
@@ -253,7 +284,10 @@ internal class DenonPerlSession(private val pro: Boolean, private val hasEq: Boo
             Step.MODE, Step.CHECK_MODE, Step.VERIFY_MODE -> seal(denonCommand(DenonCommands.PERSONALISED).get)
             Step.PROFILE, Step.NEUTRAL_PROFILE, Step.CHECK_PROFILE, Step.VERIFY_PROFILE ->
                 seal(denonCommand(DenonCommands.CURRENT_PROFILE).get)
-            Step.SLOT_INFO, Step.CHECK_SLOT -> seal(denonCommand(DenonCommands.PROFILE_INFO).get, byteArrayOf(active.value.toByte()))
+            Step.SLOT_INFO, Step.CHECK_SLOT, Step.VERIFY_DELETE ->
+                seal(denonCommand(DenonCommands.PROFILE_INFO).get, byteArrayOf(active.value.toByte()))
+            Step.REMOTES -> seal(denonCommand(DenonCommands.REMOTE_NAMES).get)
+            Step.DELETE -> seal(checkNotNull(denonCommand(DenonCommands.PROFILE_DELETE).set), byteArrayOf(active.value.toByte()))
             Step.SWITCH -> {
                 val target = checkNotNull(switching)
                 if (target.neutral != neutral) seal(denonCommand(DenonCommands.MODE_WRITE).get, byteArrayOf(if (target.neutral) 1 else 0))
@@ -341,16 +375,28 @@ internal class DenonPerlSession(private val pro: Boolean, private val hasEq: Boo
                 return true
             }
         }
-        if (active.step == Step.SLOT_INFO || active.step == Step.CHECK_SLOT) {
-            // GetProfileName also carries 32 private bytes. Do not decode or retain them.
+        if (active.step == Step.SLOT_INFO || active.step == Step.CHECK_SLOT || active.step == Step.VERIFY_DELETE) {
+            // GetProfileName: the occupied flag, then the name in 32 bytes. The name is only shown on screen.
             val exists = success && plain.size == 34 && plain[1].toInt() == 1
+            val name = if (exists) text(plain, 2, 32) else ""
             plain.fill(0)
-            if (active.step == Step.SLOT_INFO) {
-                occupied.add(exists)
-                advance()
-            } else {
-                if (!exists) return false
-                schedule(Step.CHECK_MODE)
+            when (active.step) {
+                Step.SLOT_INFO -> {
+                    occupied.add(exists)
+                    names.add(name)
+                    advance()
+                }
+                Step.CHECK_SLOT -> {
+                    if (!exists) return false
+                    schedule(Step.CHECK_MODE)
+                }
+                else -> {
+                    if (exists) return false
+                    occupied[active.value] = false
+                    names[active.value] = ""
+                    deleting = null
+                    advance()
+                }
             }
             return true
         }
@@ -406,7 +452,16 @@ internal class DenonPerlSession(private val pro: Boolean, private val hasEq: Boo
             }
             Step.CHECK_PROFILE -> {
                 if (data.singleOrNull()?.toInt() != selected) return false
-                schedule(Step.SWITCH)
+                val target = deleting
+                if (target == null) schedule(Step.SWITCH) else if (target != selected) schedule(Step.DELETE, value = target) else return false
+            }
+            Step.DELETE -> {
+                if (data.isNotEmpty()) return false
+                schedule(Step.VERIFY_DELETE, value = active.value)
+            }
+            Step.REMOTES -> {
+                remotes = if (success) hostNames(data) else emptyList()
+                advance()
             }
             Step.SWITCH -> {
                 if (data.isNotEmpty()) return false
@@ -496,6 +551,7 @@ internal class DenonPerlSession(private val pro: Boolean, private val hasEq: Boo
         // Retain the expected destination for the authenticated read-back.
         val active = request
         if (active?.step == Step.SWITCH && active.sent) return
+        if (active?.step == Step.DELETE && active.sent || active?.step == Step.VERIFY_DELETE) return
         if (active?.step == Step.VERIFY_MODE || active?.step == Step.VERIFY_PROFILE) {
             if (active.step == Step.VERIFY_PROFILE || active.sent) checkNotNull(switching).checkAgain = true
             return
@@ -513,6 +569,9 @@ internal class DenonPerlSession(private val pro: Boolean, private val hasEq: Boo
         noiseRequested = null
         selected = null
         occupied.clear()
+        names.clear()
+        remotes = null
+        deleting = null
         switching = null
         eq = null
         eqUnknown = false
@@ -534,6 +593,32 @@ internal class DenonPerlSession(private val pro: Boolean, private val hasEq: Boo
         request = null
         refresh = false
         status = reason
+    }
+
+    private fun text(bytes: ByteArray, from: Int, length: Int): String {
+        var end = minOf(bytes.size, from + length)
+        while (end > from && bytes[end - 1] == 0.toByte()) end--
+        return if (end > from) bytes.decodeToString(from, end).trim() else ""
+    }
+
+    /**
+     * GetRemoteNamesCommand (parser 9A8E70): a flags byte, two name lengths, then the two names. Two bits of the flags per
+     * host say which has the earbuds' attention (1 calls, 2 music), marked with the app's own signs.
+     */
+    private fun hostNames(data: ByteArray): List<String> {
+        if (data.size < 3) return emptyList()
+        var at = 3
+        return (0..1).mapNotNull { i ->
+            val length = data[1 + i].toInt() and 255
+            val name = text(data, at, length)
+            at += length
+            val mark = when ((data[0].toInt() shr (2 * i)) and 3) {
+                1 -> " \u260F"
+                2 -> " \u266B"
+                else -> ""
+            }
+            name.takeIf { it.isNotEmpty() }?.let { it + mark }
+        }
     }
 
     private fun j0(counter: Long, deviceToApp: Boolean): ByteArray {

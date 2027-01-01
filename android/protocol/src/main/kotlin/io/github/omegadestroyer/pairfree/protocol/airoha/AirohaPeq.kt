@@ -17,7 +17,7 @@ import kotlin.math.sqrt
  * [AirohaPeq.Library.PEQ], Q itself for the other library variants.
  */
 public data class AirohaPeqBand(
-    val hz: Double, val gainDb: Double, val width: Double, val lowShelf: Boolean = false,
+    val hz: Double, val gainDb: Double, val width: Double, val lowShelf: Boolean = false, val highShelf: Boolean = false,
 )
 
 /**
@@ -89,6 +89,19 @@ public object AirohaPeq {
                     a * (plus - minus * c - slope) / den,
                     -2.0 * (minus + plus * c) / den,
                     (plus + minus * c - slope) / den,
+                )
+            } else if (band.highShelf) {
+                // set_HSF_point, as Denon Headphones' libnative-peq.so does it (data/denon/peq_vectors.json).
+                val minus = a - 1.0
+                val plus = a + 1.0
+                val slope = 2.0 * sqrt(a) * alpha
+                val den = plus - minus * c + slope
+                doubleArrayOf(
+                    a * (plus + minus * c + slope) / den,
+                    -2.0 * a * (minus + plus * c) / den,
+                    a * (plus + minus * c - slope) / den,
+                    2.0 * (minus - plus * c) / den,
+                    (plus - minus * c - slope) / den,
                 )
             } else {
                 val d1 = alpha / a

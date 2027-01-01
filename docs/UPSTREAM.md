@@ -334,6 +334,7 @@ two from the constructed RACE examples. We found no conflict with OpenNura on th
 The ARM64 split in the full 2.3.4 XAPK supplied `libapp.so` (the Flutter caller) and
 `libnura-crypto.so` (the native session library) for static inspection. Its Airoha `libnative-peq.so`
 also has a counterpart in `protocol/airoha/AirohaPeq.kt`; see [the remaining AH checks](denon/OPEN.md).
-[PerL settings](denon/PERL.md) use an owner-supplied key. The ARM64 app provides the command layouts and
+[PerL settings](denon/PERL.md) use an owner-supplied key. Denon Headphones 2.3.4 also has `0044` (delete a hearing
+profile) and `017D` (connected device names), and reads a 32-byte profile name in `001A`. The ARM64 app provides the command layouts and
 model gates. On PerL Pro 450215 we verified a gain edit, switching profiles, changing Personalised mode
 and restoring the starting values over Windows SPP. No provisioning service or credentials are bundled.

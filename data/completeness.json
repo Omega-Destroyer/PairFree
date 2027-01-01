@@ -14148,36 +14148,13 @@
         "AH-C500W",
         "AH-C840NCW"
       ],
-      "status": "needs-report",
-      "what": "The AH per-gesture action menus, connected-device record layout and Auracast scan choices and states still need confirmation. The ARM64 split established the three auto-pause choices.",
+      "status": "built",
+      "what": "The AH connected-device list (RACE 9009) and Auracast search and play (2200 to 2209), from the Dart snapshot and the Java bridge. Not tried on real earbuds.",
       "reported": "Denon Headphones 2.3.4 (base split and full .xapk), 2026-12-26",
-      "needs": "Labelled redacted examples of gesture menus for each side, host record fields and broadcast states. Include model and firmware; omit identifiers and broadcast codes.",
       "read": [
         {
-          "path": "docs/denon/settings.md",
-          "what": "The ARM64 callbacks bind the three pause labels to values. Gesture restore defaults do not specify the choices for each slot."
-        },
-        {
-          "path": "data/denon/research/commands.json",
-          "what": "NuraBluetoothPlugin forwards host records to Dart, and command_race.xml establishes fields but only one Auracast state is interpreted by the Java bridge."
-        },
-        {
-          "path": "docs/denon/OPEN.md",
-          "what": "The ARM64 snapshot retains app method names and constants. The AH SDK default actions and events do not establish every slot's permitted choices, and only one Auracast state has a confirmed meaning."
-        }
-      ],
-      "evidence": [
-        {
-          "root": "data/denon/research",
-          "glob": "controls\\.json$",
-          "pattern": "KeyActionUtility\\.getGeneralKeyStruct",
-          "expect": "some"
-        },
-        {
-          "root": "data/denon/research",
-          "glob": "commands\\.json$",
-          "pattern": "changeAutoPauseBehaviour",
-          "expect": "some"
+          "path": "docs/denon/PROTOCOL.md",
+          "what": "The host record layout, the broadcast join sequence and the firmware thresholds the app applies."
         }
       ]
     },
@@ -14188,36 +14165,13 @@
         "AH-C500W",
         "AH-C840NCW"
       ],
-      "status": "needs-report",
-      "what": "PairFree displays the five saved AH gains. EquilizerAiroha.setEqSettings establishes the five filters and category 101. The storage read path is mapped. The output of the Denon PEQ calculation and the write sequence for both earbuds still need verification.",
+      "status": "built",
+      "what": "The AH five-band equalizer with each band's frequency and Q: coefficients match Denon's libnative-peq.so over 30 curves and four rates, written as AirohaPeqMgr does and read back. Not tried on real earbuds.",
       "reported": "Denon Headphones 2.3.4 (base split and full .xapk), 2026-12-26",
-      "needs": "Denon reference coefficients and peak values at all four sample rates, plus confirmation of the storage writes and save acknowledgements for both earbuds on each model.",
       "read": [
         {
-          "path": "data/denon/research/controls.json",
-          "what": "EquilizerAiroha sets five frequencies and Q values and a high shelf. NativePeq is called by the SDK for the per-rate output."
-        },
-        {
-          "path": "docs/denon/OPEN.md",
-          "what": "The ARM64 split includes libnative-peq.so. EquilizerAiroha.setEqSettings calls AirohaPEQControl.setEQSetting. The SDK stages identify path and group keys for reads, but the Denon shelf and peak results and the complete save sequence are unverified."
-        },
-        {
-          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/airoha/AirohaPeq.kt",
-          "what": "The shared Airoha PEQ coefficient port PairFree already has, usable once the NV write sequence is confirmed."
-        }
-      ],
-      "evidence": [
-        {
-          "root": "data/denon/research",
-          "glob": "commands\\.json$",
-          "pattern": "NativePeq, PeqStageRealTimeUpdate",
-          "expect": "some"
-        },
-        {
-          "root": "docs/denon",
-          "glob": "OPEN\\.md$",
-          "pattern": "libnative-peq\\.so",
-          "expect": "some"
+          "path": "data/denon/peq_vectors.json",
+          "what": "Reference coefficients and peak values from Denon's libnative-peq.so, which PairFree's port matches."
         }
       ]
     },
@@ -14244,6 +14198,75 @@
           "root": "data/denon",
           "glob": "commands\\.json$",
           "pattern": "\"tested\":false",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "denon-airoha-gestures",
+      "brand": "denon",
+      "models": [
+        "AH-C500W",
+        "AH-C840NCW"
+      ],
+      "status": "blocked",
+      "rule": "decision the owner has reserved",
+      "what": "Remapping the AH gestures writes the earbuds' stored key map (NV key F2E7); the owner allows NV writes only for equalizer keys.",
+      "reported": "Denon Headphones 2.3.4, 2027-01-01",
+      "read": [
+        {
+          "path": "../Builds/research/denon-2026-12-26/jadx_out/sources/com/airoha/libmmi/stage/MmiStageSetKeyMap.java",
+          "what": "The app saves a gesture map as a RACE 0A01 NV write of key F2E7 built by KeyActionUtility.genKeyStruct."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "../Builds/research/denon-2026-12-26/jadx_out/sources/com/airoha/libmmi/stage",
+          "glob": "MmiStageSetKeyMap\\.java$",
+          "pattern": "mRaceId = 2561",
+          "expect": "some"
+        }
+      ]
+    },
+    {
+      "id": "denon-perl-profiles",
+      "brand": "denon",
+      "models": [
+        "PerL",
+        "PerL Pro"
+      ],
+      "status": "built",
+      "what": "PerL profile names, deleting a profile other than the selected one, and the connected-device names (001A, 0044, 017D). Not tried on real earbuds.",
+      "reported": "Denon Headphones 2.3.4, 2027-01-01",
+      "read": [
+        {
+          "path": "docs/denon/PERL.md",
+          "what": "The command layouts, the app's refusal to delete the selected profile and its confirmation dialog."
+        }
+      ]
+    },
+    {
+      "id": "denon-perl-profile-server",
+      "brand": "denon",
+      "models": [
+        "PerL",
+        "PerL Pro"
+      ],
+      "status": "blocked",
+      "rule": "server authentication",
+      "what": "Creating and renaming a PerL hearing profile go through Nura's server; the fit test only runs inside profile creation.",
+      "reported": "Denon Headphones 2.3.4, 2027-01-01",
+      "read": [
+        {
+          "path": "../Builds/research/denon-2026-12-26/blutter/asm/nura_flutter_app/logic/device_manager.dart",
+          "what": "renameProfile runs the change_filter_name end-to-end server flow; the seal tests are called from calibration screens only."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "../Builds/research/denon-2026-12-26/blutter/asm/nura_flutter_app/logic",
+          "glob": "device_manager\\.dart$",
+          "pattern": "change_filter_name",
           "expect": "some"
         }
       ]
@@ -14480,51 +14503,51 @@
       "reported": "issue #598"
     },
     {
-     "id": "bose-qce-custom-eq",
-     "brand": "bose",
-     "models": [
-      "Bose QuietComfort Earbuds (2024)",
-      "Bose QC Earbuds II",
-      "Bose NC 700 Headphones"
-     ],
-     "status": "built",
-     "what": "Custom equalizer: the app writes user curves through Airoha's PEQ (AirohaEqDataProvider.changePreset, setEQSetting, custom preset indexes from 100); PairFree only selects the five factory groups.",
-     "reported": "audit 2026-12-31 (PR #600)"
+      "id": "bose-qce-custom-eq",
+      "brand": "bose",
+      "models": [
+        "Bose QuietComfort Earbuds (2024)",
+        "Bose QC Earbuds II",
+        "Bose NC 700 Headphones"
+      ],
+      "status": "built",
+      "what": "Custom equalizer: the app writes user curves through Airoha's PEQ (AirohaEqDataProvider.changePreset, setEQSetting, custom preset indexes from 100); PairFree only selects the five factory groups.",
+      "reported": "audit 2026-12-31 (PR #600)"
     },
     {
-     "id": "bose-qce-spatial-audio",
-     "brand": "bose",
-     "models": [
-      "Bose QuietComfort Earbuds (2024)",
-      "Bose QC Earbuds II"
-     ],
-     "status": "built",
-     "what": "Spatial audio: CONFIG_BRUSSELS lists SPATIAL_AUDIO over BOS-RPC (bos_spatial_audio.proto); PairFree has no switch or mode.",
-     "reported": "audit 2026-12-31 (PR #600)"
+      "id": "bose-qce-spatial-audio",
+      "brand": "bose",
+      "models": [
+        "Bose QuietComfort Earbuds (2024)",
+        "Bose QC Earbuds II"
+      ],
+      "status": "built",
+      "what": "Spatial audio: CONFIG_BRUSSELS lists SPATIAL_AUDIO over BOS-RPC (bos_spatial_audio.proto); PairFree has no switch or mode.",
+      "reported": "audit 2026-12-31 (PR #600)"
     },
     {
-     "id": "bose-qce-multipoint",
-     "brand": "bose",
-     "models": [
-      "Bose QuietComfort Earbuds (2024)",
-      "Bose QC Earbuds II",
-      "Bose NC 700 Headphones"
-     ],
-     "status": "built",
-     "what": "Multipoint switch: CONFIG_BRUSSELS lists MULTIPOINT over Airoha RACE, and the app has an Enable multipoint screen; PairFree has none.",
-     "reported": "audit 2026-12-31 (PR #600)"
+      "id": "bose-qce-multipoint",
+      "brand": "bose",
+      "models": [
+        "Bose QuietComfort Earbuds (2024)",
+        "Bose QC Earbuds II",
+        "Bose NC 700 Headphones"
+      ],
+      "status": "built",
+      "what": "Multipoint switch: CONFIG_BRUSSELS lists MULTIPOINT over Airoha RACE, and the app has an Enable multipoint screen; PairFree has none.",
+      "reported": "audit 2026-12-31 (PR #600)"
     },
     {
-     "id": "bose-qce-app-audit",
-     "brand": "bose",
-     "models": [
-      "Bose QuietComfort Earbuds (2024)",
-      "Bose QC Earbuds II",
-      "Bose NC 700 Headphones"
-     ],
-     "status": "open",
-     "what": "The rest of Bose QC Earbuds 3.0.4 is not yet gone through screen by screen for its three models (the configs also list VOICE, CALIBRATION, ANC_FILTER, VOLUME_CONTROL and SYSTEM; Stromae also AURACAST_RECEIVER and SYSTEM_SOUND_ICONS): find which have settings and build them.",
-     "reported": "audit 2026-12-31 (PR #600)"
+      "id": "bose-qce-app-audit",
+      "brand": "bose",
+      "models": [
+        "Bose QuietComfort Earbuds (2024)",
+        "Bose QC Earbuds II",
+        "Bose NC 700 Headphones"
+      ],
+      "status": "open",
+      "what": "The rest of Bose QC Earbuds 3.0.4 is not yet gone through screen by screen for its three models (the configs also list VOICE, CALIBRATION, ANC_FILTER, VOLUME_CONTROL and SYSTEM; Stromae also AURACAST_RECEIVER and SYSTEM_SOUND_ICONS): find which have settings and build them.",
+      "reported": "audit 2026-12-31 (PR #600)"
     }
   ]
 }

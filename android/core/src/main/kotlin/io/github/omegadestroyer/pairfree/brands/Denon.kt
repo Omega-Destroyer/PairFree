@@ -27,7 +27,7 @@ object DenonSpec : BrandSpec(Brand.DENON) {
     override val officialApp = "Denon Headphones"
     override val rows get() = io.github.omegadestroyer.pairfree.rows.DenonRows.data
     override val offersRecording: Boolean get() = false
-    override fun mayHaveEq(device: Paired): Boolean = product(device)?.chip == "NuraPro"
+    override fun mayHaveEq(device: Paired): Boolean = product(device)?.chip == "NuraPro" || airoha(device)
     override val mayHaveNoise: Boolean get() = true
     override fun noiseOffline(device: Paired): List<NoiseChoice>? = if (airoha(device)) null else emptyList()
 
@@ -155,4 +155,18 @@ private class PerLDriver(host: DriverHost, private val address: String) : DenonD
 
 private class DenonRaceDriver(host: DriverHost) : DenonDriver<RacePacket, DenonRaceSession>(host) {
     override fun talk(opened: ControlLink): DenonRaceSession = DenonRaceSession(gatt = opened is GattChannel)
+    override val followsEqReports: Boolean get() = true
+
+    override fun eqSource(device: Paired, model: Model?): EqSource? {
+        val eq = talk?.bandEq ?: return null
+        val target = BandEqTarget(eq)
+        return EqSource(eq, target.layout, target) { current -> eq.eqReport?.let { target.reportedAs(it, current) } }
+    }
+
+    override fun sendEq(frames: List<ByteArray>) {
+        val session = talk ?: return
+        if (!host.connected) return
+        // The frames only say a curve is staged; the write is the session's own conversation.
+        if (send(session, session.takeWrite())) publish(session)
+    }
 }

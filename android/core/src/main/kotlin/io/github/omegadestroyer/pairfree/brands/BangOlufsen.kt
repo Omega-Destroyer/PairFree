@@ -140,6 +140,7 @@ private class BangOlufsenDriver(
     private var caseTalk: BangOlufsenCaseTalk? = null
     private var caseConversation: Conversation<ByteArray>? = null
     private var caseJob: Job? = null
+    private var lastCaseLevel: Int? = null
 
     override fun talk(opened: ControlLink): BangOlufsenSession {
         caseJob?.cancel()
@@ -180,14 +181,14 @@ private class BangOlufsenDriver(
                     showCase()
                 }
             }
-            delay(120_000L)
+            delay(60_000L)
         }
     }
 
     private fun showCase() {
         val current = talk?.state ?: return
-        val level = caseTalk?.state?.number(Command.BATTERY_CASE)
-        val values = if (level != null) current.values + (Command.BATTERY_CASE to Value.Number(level)) else current.values - Command.BATTERY_CASE
+        caseTalk?.state?.number(Command.BATTERY_CASE)?.let { lastCaseLevel = it }
+        val values = lastCaseLevel?.let { current.values + (Command.BATTERY_CASE to Value.Number(it)) } ?: current.values
         host.state.value = current.copy(values = values)
     }
 

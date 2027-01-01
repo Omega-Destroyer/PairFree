@@ -30,6 +30,154 @@
   "commands": [],
   "models": [
     {
+      "name": "Beoplay H4",
+      "bluetooth_names": [
+        "Beoplay H4"
+      ],
+      "transport": "Bluetooth LE (0xFE89)",
+      "chip": "BeoPlayH4",
+      "kind": "headphones",
+      "tested": false
+    },
+    {
+      "name": "Beoplay H4",
+      "bluetooth_names": [
+        "Beoplay H4",
+        "LE-Beoplay H4"
+      ],
+      "transport": "Bluetooth LE (0xFE89)",
+      "chip": "BeoPlayH4MKII",
+      "kind": "headphones",
+      "tested": false
+    },
+    {
+      "name": "Beoplay H4",
+      "bluetooth_names": [
+        "Beoplay H4",
+        "LE-Beoplay H4"
+      ],
+      "transport": "Bluetooth LE (0xFE89)",
+      "chip": "BeoPlayH4MKIINonGva",
+      "kind": "headphones",
+      "tested": false
+    },
+    {
+      "name": "Beoplay H5",
+      "bluetooth_names": [
+        "Beoplay H5"
+      ],
+      "transport": "Bluetooth LE (0xFE89)",
+      "chip": "BeoPlayH5",
+      "kind": "earbuds",
+      "tested": false
+    },
+    {
+      "name": "Beoplay E6",
+      "bluetooth_names": [
+        "Beoplay E6"
+      ],
+      "transport": "Bluetooth LE (0xFE89)",
+      "chip": "BeoPlayE6",
+      "kind": "earbuds",
+      "tested": false
+    },
+    {
+      "name": "Beoplay E6 Motion",
+      "bluetooth_names": [
+        "Beoplay E6 Motion"
+      ],
+      "transport": "Bluetooth LE (0xFE89)",
+      "chip": "BeoPlayE6Motion",
+      "kind": "earbuds",
+      "tested": false
+    },
+    {
+      "name": "Beoplay H7",
+      "bluetooth_names": [
+        "Beoplay H7"
+      ],
+      "transport": "Bluetooth LE (0xFE89)",
+      "chip": "BeoPlayH7",
+      "kind": "headphones",
+      "tested": false
+    },
+    {
+      "name": "Beoplay E8",
+      "bluetooth_names": [
+        "Beoplay E8"
+      ],
+      "transport": "Bluetooth LE (0xFE89)",
+      "chip": "BeoPlayE8",
+      "kind": "earbuds",
+      "tested": false
+    },
+    {
+      "name": "Beoplay E8 2.0",
+      "bluetooth_names": [
+        "Beoplay E8 2.0",
+        "LE-Beoplay E8 2.0"
+      ],
+      "transport": "Bluetooth LE (0xFE89)",
+      "chip": "BeoPlayE8MKII",
+      "kind": "earbuds",
+      "tested": false
+    },
+    {
+      "name": "Beoplay E8 3rd Gen",
+      "bluetooth_names": [
+        "Beoplay E8 3rd Gen",
+        "Beoplay E8"
+      ],
+      "transport": "Bluetooth LE (0xFE89)",
+      "chip": "BeoPlayE8MKIII",
+      "kind": "earbuds",
+      "tested": false
+    },
+    {
+      "name": "Rapha + B&O E8 Sport",
+      "bluetooth_names": [
+        "Rapha + B&O E8 Sport",
+        "Rapha LE-E8 Sport"
+      ],
+      "transport": "Bluetooth LE (0xFE89)",
+      "chip": "BeoPlayE8SportRapha",
+      "kind": "earbuds",
+      "tested": false
+    },
+    {
+      "name": "Beoplay E8 Sport",
+      "bluetooth_names": [
+        "Beoplay E8 Sport",
+        "LE-E8 Sport"
+      ],
+      "transport": "Bluetooth LE (0xFE89)",
+      "chip": "BeoPlayE8Sport",
+      "kind": "earbuds",
+      "tested": false
+    },
+    {
+      "name": "Beoplay EQ",
+      "bluetooth_names": [
+        "Beoplay EQ",
+        "LE-Beoplay EQ"
+      ],
+      "transport": "Bluetooth LE (0xFE89)",
+      "chip": "DE9",
+      "kind": "earbuds",
+      "tested": false
+    },
+    {
+      "name": "Beoplay EQI",
+      "bluetooth_names": [
+        "Beoplay EQI",
+        "LE-Beoplay EQ"
+      ],
+      "transport": "Bluetooth LE (0xFE89)",
+      "chip": "DE14",
+      "kind": "earbuds",
+      "tested": false
+    },
+    {
       "name": "Beoplay EX",
       "bluetooth_names": [
         "Beoplay EX",
@@ -37,6 +185,165 @@
       ],
       "transport": "Bluetooth LE (0xFE89)",
       "chip": "DE10",
+      "kind": "earbuds",
+      "tested": true
+    },
+    {
+      "name": "Beocom EX UC",
+      "bluetooth_names": [
+        "Beocom EX UC",
+        "LE-Beoplay EX"
+      ],
+      "transport": "Bluetooth LE (0xFE89)",
+      "chip": "DE10_WFH_UC",
+      "kind": "earbuds",
+      "tested": false
+    },
+    {
+      "name": "Beocom EX MS",
+      "bluetooth_names": [
+        "Beocom EX MS",
+        "LE-Beoplay EX"
+      ],
+      "transport": "Bluetooth LE (0xFE89)",
+      "chip": "DE10_WFH_MS",
+      "kind": "earbuds",
+      "tested": false
+    },
+    {
+      "name": "Bang & Olufsen Cisco 950",
+      "bluetooth_names": [
+        "Bang & Olufsen Cisco 950",
+        "LE-B&O Cisco"
+      ],
+      "transport": "Bluetooth LE (0xFE89)",
+      "chip": "DE10_Cisco_950",
+      "kind": "earbuds",
+      "tested": false
+    },
+    {
+      "name": "Bang & Olufsen Cisco 950 MS",
+      "bluetooth_names": [
+        "Bang & Olufsen Cisco 950 MS",
+        "LE-950"
+      ],
+      "transport": "Bluetooth LE (0xFE89)",
+      "chip": "DE10_Cisco_950_MS",
+      "kind": "earbuds",
+      "tested": false
+    },
+    {
+      "name": "Beoplay Eleven",
+      "bluetooth_names": [
+        "Beoplay Eleven",
+        "LE-DE11"
+      ],
+      "transport": "Bluetooth LE (0xFE89)",
+      "chip": "DE11",
+      "kind": "earbuds",
+      "tested": false
+    },
+    {
+      "name": "Beoplay E8 Motion",
+      "bluetooth_names": [
+        "Beoplay E8 Motion",
+        "LE-Beoplay E8 Motion"
+      ],
+      "transport": "Bluetooth LE (0xFE89)",
+      "chip": "BeoPlayE8MKIIMotion",
+      "kind": "earbuds",
+      "tested": false
+    },
+    {
+      "name": "BeoPlay E6 Sport",
+      "bluetooth_names": [
+        "BeoPlay E6 Sport"
+      ],
+      "transport": "Bluetooth LE (0xFE89)",
+      "chip": "BeoPlayDE8",
+      "kind": "earbuds",
+      "tested": false
+    },
+    {
+      "name": "Beoplay H8",
+      "bluetooth_names": [
+        "Beoplay H8"
+      ],
+      "transport": "Bluetooth LE (0xFE89)",
+      "chip": "BeoPlayH8",
+      "kind": "headphones",
+      "tested": false
+    },
+    {
+      "name": "Beoplay H8i",
+      "bluetooth_names": [
+        "Beoplay H8i"
+      ],
+      "transport": "Bluetooth LE (0xFE89)",
+      "chip": "BeoPlayH8i",
+      "kind": "headphones",
+      "tested": false
+    },
+    {
+      "name": "Beoplay H9",
+      "bluetooth_names": [
+        "Beoplay H9"
+      ],
+      "transport": "Bluetooth LE (0xFE89)",
+      "chip": "BeoPlayH9",
+      "kind": "headphones",
+      "tested": false
+    },
+    {
+      "name": "Beoplay H9i",
+      "bluetooth_names": [
+        "Beoplay H9i"
+      ],
+      "transport": "Bluetooth LE (0xFE89)",
+      "chip": "BeoPlayH9i",
+      "kind": "headphones",
+      "tested": false
+    },
+    {
+      "name": "Beoplay H9",
+      "bluetooth_names": [
+        "Beoplay H9",
+        "LE-Beoplay H9"
+      ],
+      "transport": "Bluetooth LE (0xFE89)",
+      "chip": "BeoPlayH93Gen",
+      "kind": "headphones",
+      "tested": false
+    },
+    {
+      "name": "Beoplay H9",
+      "bluetooth_names": [
+        "Beoplay H9",
+        "LE-Beoplay H9"
+      ],
+      "transport": "Bluetooth LE (0xFE89)",
+      "chip": "BeoPlayH93GenNonGva",
+      "kind": "headphones",
+      "tested": false
+    },
+    {
+      "name": "Beoplay H95",
+      "bluetooth_names": [
+        "Beoplay H95",
+        "DH3"
+      ],
+      "transport": "Bluetooth LE (0xFE89)",
+      "chip": "BeoPlayDH3",
+      "kind": "headphones",
+      "tested": false
+    },
+    {
+      "name": "Earset",
+      "bluetooth_names": [
+        "Earset"
+      ],
+      "transport": "Bluetooth LE (0xFE89)",
+      "chip": "BeoPlayEarSet",
       "kind": "earbuds",
       "tested": false
     }

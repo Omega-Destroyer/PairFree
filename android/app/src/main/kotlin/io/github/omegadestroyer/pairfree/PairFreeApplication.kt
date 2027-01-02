@@ -52,6 +52,7 @@ import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
 import io.github.omegadestroyer.pairfree.bluetooth.AdvertScanner
+import io.github.omegadestroyer.pairfree.bluetooth.UsbDongles
 import io.github.omegadestroyer.pairfree.protocol.AdvertPlacement
 import io.github.omegadestroyer.pairfree.protocol.AdvertScanSummary
 import io.github.omegadestroyer.pairfree.protocol.Maker
@@ -133,6 +134,9 @@ class Hub(private val app: Application) {
 
     /** Whether paired earbuds are connected to the phone for sound, for the status notification. */
     val audio = AudioLinks(app, adapter)
+
+    /** The USB dongles plugged into the phone; the screens list them beside [pairedEarbuds]. */
+    val dongles = UsbDongles(app)
 
     /** EQ profiles and the current EQ, kept on the phone; changes go out over [connection]. */
     init { io.github.omegadestroyer.pairfree.brands.WmKeys.store = PrefsTextStore(prefs) }

@@ -222,7 +222,7 @@ Windows is released from 0.16.0 and Linux from 0.23.0. Built and tried on a real
   over USB-C is Windows-only; there is no update check yet. [LINUX.md](LINUX.md) is the users' page.
 - Not yet: AirPods (Windows gives programs no L2CAP, and Linux has no implementation of their settings channel), the A30 sleep upload, the brands'
   touch controls beyond SOUNDPEATS and Soundcore (they come as rows), right-to-left mirroring, the look's own fonts, screen readers on Windows,
-  macOS. On Linux: the LE scan, and therefore QCY, Skullcandy's Qualcomm models and the fallback for JBL, Sennheiser and Baseus, plus Bose over USB-C.
+  macOS. On Linux: the LE scan, and therefore QCY, Skullcandy's Qualcomm models and the fallback for JBL, Sennheiser and Baseus, plus Bose over USB-C and Sennheiser's BTD 700 dongle.
 
 ## Phases (each on its own short branch, merged when it works)
 

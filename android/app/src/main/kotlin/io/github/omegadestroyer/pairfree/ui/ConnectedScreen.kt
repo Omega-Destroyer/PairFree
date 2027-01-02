@@ -275,7 +275,7 @@ private fun HomeScreen(
         }
 
         // The phone is not playing through these earbuds: offer to make it (issue #48).
-        if (live) SoundLinkCard(device.address)
+        if (live && !device.wired) SoundLinkCard(device.address)
 
         // Soundcore earbuds PairFree knows by name and number only: ask for a report rather than show a guess.
         if (model?.reportOnly == true || Brands[device.brand].reportOnlyWhenUnknown && model == null) {
@@ -314,7 +314,7 @@ private fun HomeScreen(
             // The older Beats (BCD) have no battery or noise control that PairFree reads: say so instead of waiting for ever.
             if (AppleModels.bcd(device.name) != null) Label(stringResource(R.string.beats_bcd_home))
             else if (state.pairing == 0) Label(stringResource(R.string.waiting_pairing))
-            else if (!reportOnly && !(boseQce && state.supports(Command.ANC_MODE))) Label(stringResource(R.string.reading))
+            else if (!reportOnly && !(boseQce && state.supports(Command.ANC_MODE)) && settings.none { it.tab == SettingTab.HOME }) Label(stringResource(R.string.reading))
         } else {
             Panel {
                 Label(stringResource(R.string.battery))

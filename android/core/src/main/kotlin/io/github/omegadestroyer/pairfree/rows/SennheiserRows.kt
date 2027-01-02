@@ -18,6 +18,14 @@ object SennheiserRows {
             "sh_battery_protection" to "setting_sh_battery_protection",
             "sh_body_temperature" to "setting_sh_body_temperature",
             "sh_bt_compat" to "setting_sh_bt_compat",
+            "sh_btd_broadcast_code" to "setting_sh_auracast_code_title",
+            "sh_btd_broadcast_encrypted" to "setting_sh_btd_broadcast_encrypted",
+            "sh_btd_broadcast_name" to "setting_sh_btd_broadcast_name",
+            "sh_btd_broadcast_quality" to "setting_sh_btd_broadcast_quality",
+            "sh_btd_codec" to "setting_codec",
+            "sh_btd_link" to "setting_sh_btd_link",
+            "sh_btd_mode" to "setting_sh_btd_mode",
+            "sh_btd_quality" to "setting_sh_btd_quality",
             "sh_call_enhancement" to "setting_sh_call_enhancement",
             "sh_codec" to "setting_sh_codec",
             "sh_comfort_call" to "setting_sh_comfort_call",
@@ -65,11 +73,15 @@ object SennheiserRows {
         ),
         groups = mapOf(
             "sh_auracast" to "setting_group_sh_auracast",
+            "sh_btd" to "setting_sh_btd_group",
+            "sh_btd_broadcast" to "setting_sh_btd_broadcast_group",
             "sh_fit" to "setting_group_sh_fit",
             "sh_sensors" to "setting_group_sh_sensors",
         ),
         groupNotes = mapOf(
             "sh_auracast" to "setting_sh_auracast_note",
+            "sh_btd" to "setting_sh_btd_mode_note",
+            "sh_btd_broadcast" to "setting_sh_btd_broadcast_note",
             "sh_fit" to "setting_sh_fit_note",
         ),
         actionStart = mapOf(
@@ -103,6 +115,28 @@ object SennheiserRows {
                 "01" to listOf("setting_power_off_timer_minutes({n})"),
                 "02" to listOf("setting_power_off_timer_minutes({n})"),
                 "@any" to listOf("{any}"),
+            ),
+            "t_sh_btd_broadcast_quality" to mapOf(
+                "high" to listOf("setting_sh_btd_broadcast_high"),
+                "low" to listOf("setting_sh_btd_broadcast_low"),
+                "standard" to listOf("setting_sh_btd_broadcast_standard"),
+            ),
+            "t_sh_btd_codec" to mapOf(
+                "*" to listOf("{o}"),
+                "@any" to listOf("{any}"),
+            ),
+            "t_sh_btd_link" to mapOf(
+                "audio" to listOf("setting_sh_btd_link_audio"),
+                "broadcasting" to listOf("setting_sh_btd_link_broadcasting"),
+                "call" to listOf("setting_sh_btd_link_call"),
+                "changing" to listOf("setting_sh_btd_link_changing"),
+                "connected" to listOf("setting_sh_btd_link_connected"),
+                "disconnected" to listOf("setting_sh_btd_link_disconnected"),
+            ),
+            "t_sh_btd_mode" to mapOf(
+                "broadcast" to listOf("setting_sh_btd_mode_broadcast"),
+                "gaming" to listOf("setting_sh_btd_mode_gaming"),
+                "standard" to listOf("transparency_standard"),
             ),
             "t_sh_fit_" to mapOf(
                 "*" to listOf("unknown"),
@@ -168,6 +202,10 @@ object SennheiserRows {
         optionKeys = mapOf(
             "sh_auracast_source" to "t_sh_auracast_source",
             "sh_auto_off" to "t_sh_auto_off",
+            "sh_btd_broadcast_quality" to "t_sh_btd_broadcast_quality",
+            "sh_btd_codec" to "t_sh_btd_codec",
+            "sh_btd_link" to "t_sh_btd_link",
+            "sh_btd_mode" to "t_sh_btd_mode",
             "sh_multi_function" to "t_sh_multi_function",
             "sh_nautilus_" to "t_sh_nautilus_",
             "sh_nautilus_0" to "t_sh_nautilus_",
@@ -210,6 +248,7 @@ object SennheiserRows {
             "sh_auracast_source" to "information_pair",
             "sh_fit_test" to "fit_tone",
         ),
+        informationWords = setOf("sh_btd_link"),
         informationWordPrefixes = listOf("sh_fit_", "sh_wear"),
     )
 }

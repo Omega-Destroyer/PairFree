@@ -67,6 +67,7 @@ class AndroidTransport(private val context: Context?, private val adapter: Bluet
     override fun hiddenBySystem(failure: Throwable): Boolean = failure is ConstructorsHidden
 
     override fun deviceFacts(address: String): List<Pair<String, String>> {
+        if (!BluetoothAdapter.checkBluetoothAddress(address)) return listOf("Device" to "USB, ${if (dongles?.mayOpen(address) == true) "allowed" else "unplugged or not allowed"}")
         val remote = adapter?.getRemoteDevice(address)
         fun known(read: () -> String): String = try { read() } catch (e: SecurityException) { "not allowed to read" }
         val type = remote?.let { r ->
@@ -129,6 +130,10 @@ class AndroidTransport(private val context: Context?, private val adapter: Bluet
     override fun at(address: String): LeTarget = Target(remote(address))
 
     override fun serial(address: String, uuid: String, log: (String) -> Unit): ControlLink = SppLink(remote(address), log, uuid)
+
+    private val dongles: UsbDongles? by lazy { context?.let(::UsbDongles) }
+
+    override fun usb(address: String): ControlLink = dongles?.link(address) ?: throw IOException("no context for USB")
 
     override fun gatt(target: LeTarget, spec: GattSpec, log: (String) -> Unit): GattChannel = GattLink(
         contextForLe(),

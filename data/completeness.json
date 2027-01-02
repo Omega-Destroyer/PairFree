@@ -10335,14 +10335,32 @@
     },
     {
       "id": "redmi-buds-3-pro-airoha-service",
-      "status": "open",
+      "status": "needs-report",
       "models": [
         "Redmi Buds 3 Pro"
       ],
       "what": "Issue #470 (2026-12-21): the Redmi Buds 3 Pro lists the Airoha SPP service (`00000000-0000-0000-0099-aabbccddeeff`) and LE, so it may belong to Xiaomi's Airoha route, which PairFree's Xiaomi session may not take. | 2026-12-22: PairFree already lists the Redmi Buds 3 Pro by name (data/xiaomi/research/models.json, status 'inferred': cross-checked with public names, not read from the app) with the FD2D serial route; the report's services show Airoha's 0099 serial service and LE service 32bf2fe6, with no FD2D or AF00, so that route has nothing to open on this pair. | 2026-12-24: the report is from 0.24.2, before PairFree had Xiaomi support (0.31.0), so PairFree has never tried to connect to this pair; calling it a separate Airoha route was not established. Read: the Xiaomi Earbuds app 1.39.0 holds Airoha code for its USB dongle only (usb/dongle/AirohaDongleDevice.java); Gadgetbridge (02d33e3, AGPL, facts only) opens the Redmi Buds 3 Pro on FD2D with the same FE DC BA frames PairFree uses. The reporter reads firmware 1.0.9.9 with a third-party app, My Buds M8.",
       "needs": "A connection report from 0.32.0 or newer (asked 2026-12-24). If it fails: the My Buds M8 APK in the Reference APKs folder, to read which channel it opens.",
       "reported": "triage 2026-12-22",
-      "brand": "xiaomi"
+      "brand": "xiaomi",
+      "read": [
+        {
+          "path": "data/xiaomi/research/models.json",
+          "what": "The Redmi Buds 3 Pro is listed by name with the FD2D serial route (status inferred), the route Gadgetbridge opens it on."
+        },
+        {
+          "path": "android/core/src/main/kotlin/io/github/omegadestroyer/pairfree/brands/Xiaomi.kt",
+          "what": "open() tries the app's service, the older one and SPP, then the Jieli GATT service; the Xiaomi app holds Airoha code for its USB dongle only."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/core/src/main/kotlin/io/github/omegadestroyer/pairfree/brands",
+          "glob": "Xiaomi\\.kt$",
+          "pattern": "RFCOMM_UUID_OLD",
+          "expect": "some"
+        }
+      ]
     },
     {
       "id": "tozo-pr-479-and-follow-ups",
@@ -13839,7 +13857,7 @@
         "Edifier models with the relevant feature"
       ],
       "status": "open",
-      "what": "The equal-loudness switch, hot news playback and bass output's Ratio variant are now built. getHotNewsSettings/CommandParseManager's hot_news_settings_query branch (lines 2556-2585, read in full): write and read both [0, enabled, modeIndex, pushTimeMinutes big-endian] against ProtocolConfigurations.getHotNewsMode()'s fixed 4-entry list (hot_news_settings 8/9, ED app code). getBassOutput/parseBassOutput (CommandPayloadManager lines 3462-3477, CommandParseManager lines 5721-5817, both read in full): the wire's own byte 0 (not getBassOutputFilter's groupIndex parameter, a different numbering space) tells Ratio(0)/HighPass(1)/LowCutoff(2); PairFree sends and reads the Ratio variant only (bass_output 19/20, ED app code) against ProtocolConfigurations.getBassOutputRatio()'s fixed 3-entry list. HighPass and LowCutoff (an 80-120Hz range-checked frequency plus a 4-value slope enum, and for LowCutoff a High/Medium/Low level) are read in full but not sent. getBassOutputFilter(groupIndex)'s own classification is traced (lines 3272-3280: groupIndex 1 is HighPass with no discrete level list, groupIndex 2 is LowCutoff with BassOutputLevel.values()), but getBassOutputFilter itself has no caller anywhere in the app (grepped every .java file) and BassOutputSettings.HighPass/LowCutoff appear only inside the SDK's own bean/manager layer (BassOutputOption.java, BassOutputSettings.java, CommandParseManager.java, CommandPayloadManager.java), never reached by any ViewModel or screen; unlike tap_control, no second, older code path reaches either variant from a live screen. Sending a mode the vendor's own app never exercises is not built this pass; still open, each with its own command pair in CommandIndex.java and CommandManager.java but not read for this pass: multi-device pairing records, the charging case's own settings, TF-card playback, Dolby audio, the dot-matrix pixel screen family (~15 sub-config getters in ProtocolConfigurations), wallpaper, Wi-Fi provisioning, AirPlay naming, and the healthy-usage reminder.",
+      "what": "The equal-loudness switch, hot news playback and bass output's Ratio variant are now built. getHotNewsSettings/CommandParseManager's hot_news_settings_query branch (lines 2556-2585, read in full): write and read both [0, enabled, modeIndex, pushTimeMinutes big-endian] against ProtocolConfigurations.getHotNewsMode()'s fixed 4-entry list (hot_news_settings 8/9, ED app code). getBassOutput/parseBassOutput (CommandPayloadManager lines 3462-3477, CommandParseManager lines 5721-5817, both read in full): the wire's own byte 0 (not getBassOutputFilter's groupIndex parameter, a different numbering space) tells Ratio(0)/HighPass(1)/LowCutoff(2); PairFree sends and reads the Ratio variant only (bass_output 19/20, ED app code) against ProtocolConfigurations.getBassOutputRatio()'s fixed 3-entry list. HighPass and LowCutoff (an 80-120Hz range-checked frequency plus a 4-value slope enum, and for LowCutoff a High/Medium/Low level) are read in full but not sent. getBassOutputFilter(groupIndex)'s own classification is traced (lines 3272-3280: groupIndex 1 is HighPass with no discrete level list, groupIndex 2 is LowCutoff with BassOutputLevel.values()), but getBassOutputFilter itself has no caller anywhere in the app (grepped every .java file) and BassOutputSettings.HighPass/LowCutoff appear only inside the SDK's own bean/manager layer (BassOutputOption.java, BassOutputSettings.java, CommandParseManager.java, CommandPayloadManager.java), never reached by any ViewModel or screen; unlike tap_control, no second, older code path reaches either variant from a live screen. Sending a mode the vendor's own app never exercises is not built this pass; still open, each with its own command pair in CommandIndex.java and CommandManager.java but not read for this pass: the charging case's own settings, TF-card playback, Dolby audio, the dot-matrix pixel screen family (~15 sub-config getters in ProtocolConfigurations), wallpaper, Wi-Fi provisioning, AirPlay naming, and the healthy-usage reminder. | 2027-01-01: the paired devices (pairing_record_query 173, connect 174, disconnect 175, delete 176, offered when device_function_query byte 22 bit 6 is set) are built; untried.",
       "reported": "Edifier integration, 2026-12-25; narrowed 2026-12-26; bass output filter classification traced 2026-12-27",
       "read": [
         {
@@ -14317,9 +14335,24 @@
       "models": [
         "TAT3509"
       ],
-      "status": "open",
-      "what": "2026-12-30 Noise control shows noise cancelling, awareness and off, but choosing one changes nothing; no touch controls are offered. Partly read: PairFree always writes SET_8022; the app's HeadPhoneSdkController picks between SET_AMB_STATUS, the SET_HW_ANC/AMBIENT commands and SET_AWN_VALUE from the model's device-support bits, and NoiseControlDlgT3508 (which TAT3509 uses) sends its own values. Which applies to this model is not traced, nor its key settings.",
-      "reported": "issue #581"
+      "status": "needs-report",
+      "what": "2026-12-30 Noise control shows noise cancelling, awareness and off, but choosing one changes nothing; no touch controls are offered. Partly read: PairFree always writes SET_8022; the app's HeadPhoneSdkController picks between SET_AMB_STATUS, the SET_HW_ANC/AMBIENT commands and SET_AWN_VALUE from the model's device-support bits, and NoiseControlDlgT3508 (which TAT3509 uses) sends its own values. Which applies to this model is not traced, nor its key settings. | 2027-01-01, read: the app has two noise control forms, told by GET_8001's bits; smart-ANC models are switched with 8054 and 8056, and mode-list models take awareness as 8024 with a level. Both built; PairFree had only written 8022. Touch: the app has no key settings command that answered; not traced further.",
+      "reported": "issue #581",
+      "needs": "Whether noise control changes on a TAT3509 in a version after 0.45.0, and a device report from it (it keeps the replies, including 8001).",
+      "read": [
+        {
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/philips/PhilipsSession.kt",
+          "what": "noiseFrames() writes SET_8054/8056 for smart-ANC models and SET_8024 for a mode-list model's awareness, by GET_8001 bits 1 and 2."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/philips",
+          "glob": "PhilipsSession\\.kt$",
+          "pattern": "SET_8054",
+          "expect": "some"
+        }
+      ]
     },
     {
       "id": "xiaomi-redmi-buds-6-lite-drops-after-opening",
@@ -14327,9 +14360,24 @@
       "models": [
         "Redmi Buds 6 Lite"
       ],
-      "status": "open",
-      "what": "2026-12-30 The channel (0000fd2d) opens, the handshake is answered and settings are read, then it closes after 5 or 6 s, every time (162 bytes sent, 355 received; 0.45.0, Samsung SM-A135M, Android 14). Cause not known. Read: XiaomiSession.start sends the auth result without waiting for the earbuds' answer. To do: compare the order and what the app sends in its first seconds; an HCI snoop log of Xiaomi Earbuds would settle it.",
-      "reported": "issues #531, #551"
+      "status": "needs-report",
+      "what": "2026-12-30 The channel (0000fd2d) opens, the handshake is answered and settings are read, then it closes after 5 or 6 s, every time (162 bytes sent, 355 received; 0.45.0, Samsung SM-A135M, Android 14). Cause not known. Read: XiaomiSession.start sends the auth result without waiting for the earbuds' answer. To do: compare the order and what the app sends in its first seconds; an HCI snoop log of Xiaomi Earbuds would settle it. | 2027-01-01, read: the app answers the earbuds' own `AUTH_SEND_CALC_RESULT` (BluetoothAuth.r: version byte 01); PairFree ignored that message. It answers it now. Not tried on earbuds.",
+      "reported": "issues #531, #551",
+      "needs": "Whether the channel stays open in a version after 0.45.0; if not, a connection report from it.",
+      "read": [
+        {
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/xiaomi/XiaomiSession.kt",
+          "what": "receiveCommand() answers the earbuds' challenge and now their result; before, their 0x51 command fell through unanswered."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/xiaomi",
+          "glob": "XiaomiSession\\.kt$",
+          "pattern": "XiaomiFrame\\.AUTH_SEND_RESULT ->",
+          "expect": "some"
+        }
+      ]
     },
     {
       "id": "motorola-moto-buds-bass-home-stuck-reading",
@@ -14337,9 +14385,28 @@
       "models": [
         "moto buds bass"
       ],
-      "status": "open",
-      "what": "2026-12-30 The Home tab stays on 'Reading the earbuds' although equalizer and gestures work (0.45.0; battery -/-, firmware unknown in the report). To do: see which answers Home waits for and how the app reads battery on this model.",
-      "reported": "issue #559"
+      "status": "needs-report",
+      "what": "2026-12-30 The Home tab stays on 'Reading the earbuds' although equalizer and gestures work (0.45.0; battery -/-, firmware unknown in the report). To do: see which answers Home waits for and how the app reads battery on this model. | 2027-01-01, read: MotorolaSession parses the battery and hardware info as the protocol doc gives them, and the report kept no replies, so nothing tells whether the earbuds refused these reads or answered in another form. The report now keeps each read's last answer (type, result, length, first bytes; name and serials left out).",
+      "reported": "issue #559",
+      "needs": "A new device report from a version after 0.45.0, with both earbuds out of the case.",
+      "read": [
+        {
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/motorola/MotorolaSession.kt",
+          "what": "keep() records the last answer to each read, errors included, for the report; handle() takes only response and notification frames."
+        },
+        {
+          "path": "data/motorola/reports/moto_buds_bass_0.45.0_issue559.txt",
+          "what": "Firmware unknown and no battery after 698 bytes received; no reply contents in the report."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/core/src/main/kotlin/io/github/omegadestroyer/pairfree/brands",
+          "glob": "Motorola\\.kt$",
+          "pattern": "current\\.replies",
+          "expect": "some"
+        }
+      ]
     },
     {
       "id": "ugreen-echobuds-plus-no-answers",
@@ -14357,9 +14424,24 @@
       "models": [
         "UGREEN ClipBuds Pro2"
       ],
-      "status": "open",
-      "what": "2026-12-30 The equalizer and some settings UGREEN's app has are not offered (0.45.0). To do: compare the app's per-model feature list with what UgreenSpec offers.",
-      "reported": "issue #561"
+      "status": "needs-report",
+      "what": "2026-12-30 The equalizer and some settings UGREEN's app has are not offered (0.45.0). To do: compare the app's per-model feature list with what UgreenSpec offers. | 2027-01-01: the equalizer and the settings are offered only once the status query answers, and PairFree sent that query in the wrong form (a bare byte where UGREEN's app sends a TLV), which another model answered with nothing (#197). Fixed; not tried on this model.",
+      "reported": "issue #561",
+      "needs": "Whether the equalizer shows in a version after 0.45.0, and if not, a device report from it.",
+      "read": [
+        {
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/ugreen/UgreenSession.kt",
+          "what": "queryStatus() now sends command 01 with TLV 00/00 as the app's HeadCommandBuilder does; eq is null until field EQ mode has been read."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/ugreen",
+          "glob": "UgreenSession\\.kt$",
+          "pattern": "queryStatus",
+          "expect": "some"
+        }
+      ]
     },
     {
       "id": "sony-wh-1000xm4-speak-to-chat-toggle-missing",
@@ -14377,9 +14459,28 @@
       "models": [
         "Dime 360"
       ],
-      "status": "open",
-      "what": "2026-12-30 The reporter says the right earbud is not detected (0.40.0); the report holds no readings. To do: read how the app reads the two sides' battery on this model; a screenshot and a current report would help.",
-      "reported": "issue #582"
+      "status": "needs-report",
+      "what": "2026-12-30 The reporter says the right earbud is not detected (0.40.0); the report holds no readings. To do: read how the app reads the two sides' battery on this model; a screenshot and a current report would help. | 2027-01-01: PairFree asked only the battery of the earbud the phone talks to (`0CD6 00`) and learnt the other one from an unasked push. It now asks role 1 as well, as Airoha's SDK does. Untried.",
+      "reported": "issue #582",
+      "needs": "A new report from a version after 0.45.0 with both earbuds out of the case, saying whether both batteries show.",
+      "read": [
+        {
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/skullcandy/SkullcandyRaceTalk.kt",
+          "what": "start() and poll() read 0CD6 with role 0 and, for earbuds, role 1; battery() places each by which earbud the phone talks to."
+        },
+        {
+          "path": "data/skullcandy/reports/Dime_360_0.40.0_issue582.txt",
+          "what": "The report holds a connection log without message contents and no battery readings."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/skullcandy",
+          "glob": "SkullcandyRaceTalk\\.kt$",
+          "pattern": "JblRace\\.BATTERY, 1",
+          "expect": "some"
+        }
+      ]
     },
     {
       "id": "huawei-freebuds-5i-fit-test-no-result",
@@ -14388,7 +14489,7 @@
         "FreeBuds 5i"
       ],
       "status": "open",
-      "what": "2026-12-30 The fit test plays briefly, then says both earbuds were not tested (Android, 0.45.0); the sound is not AI Life's. To do: see whether AI Life plays its sound from the phone for this model, as with the HONOR Earbuds 3 Pro (#513).",
+      "what": "2026-12-30 The fit test plays briefly, then says both earbuds were not tested (Android, 0.45.0); the sound is not AI Life's. To do: see whether AI Life plays its sound from the phone for this model, as with the HONOR Earbuds 3 Pro (#513). | 2027-01-01, read: AI Life's MermaidFitLevelPresenter waits 2 s, sets the music volume (8, or 15 by the earbuds' fit version), sends `2B 26` tag 1, and only when the earbuds answer 0 plays a clip of its own, detect_music.ogg; it sends tag 3 when the clip ends. PairFree sends the same two messages but plays its QCY-shaped noise at once, so the sound is the likeliest cause. The clip is not in the APK: it is fetched by sl/d.java from a Huawei resource server (servicesupport/updateserver/data/com.huawei.audiodevicemanager_Settings_Config), whose host is the run-time GRS entry 'resource'. To do: follow that lookup, and if it needs no account, measure the clip's spectrum as was done for QCY (the clip itself is not shipped).",
       "reported": "issue #591"
     },
     {
@@ -14566,9 +14667,24 @@
       "models": [
         "Airdopes 800"
       ],
-      "status": "open",
-      "what": "2026-12-30 Dolby does not switch on (stays on the signature sound), and the Beast Mode boAt Hearables has is not offered. To do: read the app's Dolby write and the model's feature list.",
-      "reported": "issue #521"
+      "status": "needs-report",
+      "what": "2026-12-30 Dolby does not switch on (stays on the signature sound), and the Beast Mode boAt Hearables has is not offered. To do: read the app's Dolby write and the model's feature list. | 2027-01-01, read: boAt Hearables (x70.java) switches Dolby with command 14 `02 1/2` and its profile with `03 1/2`, and Beast Mode with command 81 `0/1`, read with `FF`: the same bytes PairFree sends. Beast Mode is offered (\"Beast Mode (low latency)\") once the earbuds answer its read; the report shows no such setting, so they did not answer it in a form PairFree takes.",
+      "reported": "issue #521",
+      "needs": "A device report from 0.45.0 or newer, copied after switching Dolby on once: it keeps the earbuds' last answer to commands 14 and 81.",
+      "read": [
+        {
+          "path": "android/protocol/src/main/kotlin/io/github/omegadestroyer/pairfree/protocol/boat/BoatBesTalk.kt",
+          "what": "write() sends DOLBY 2 on/off and DOLBY 3 profile, reads GAME with FF, and keeps every reply in answered for the report."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/core/src/main/kotlin/io/github/omegadestroyer/pairfree/brands",
+          "glob": "Boat\\.kt$",
+          "pattern": "current\\.answered",
+          "expect": "some"
+        }
+      ]
     },
     {
       "id": "status-notification-crash-loop-wh-ch520",

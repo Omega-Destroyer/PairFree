@@ -134,6 +134,12 @@ public class EdifierSession(
     private val touchAssignments = mutableMapOf<String, Pair<Int, Int?>>()
     private val pendingOutbox = mutableListOf<ByteArray>()
 
+    /** A device in the earbuds' pairing record (`pairing_record_query`): its name and address, and whether it is connected. */
+    private class Peer(val name: String, val mac: ByteArray, val connected: Boolean)
+
+    private var peers: List<Peer> = emptyList()
+    private var peersAsked = false
+
     override fun start(): List<ByteArray> = listOf(
         ec(batteryCommand.get),
         ec(cmd(EdifierCommands.BLUETOOTH_NAME).get),
@@ -284,6 +290,10 @@ public class EdifierSession(
                 bassVolumeDb = (payload[0].toInt() and 0xFF) - 6
             }
             cmd(EdifierCommands.DEVICE_FUNCTION_QUERY).get -> readDeviceFunction(payload)
+            cmd(EdifierCommands.PAIRING_RECORD).get -> readPeers(payload)
+            // The earbuds answer a connect, disconnect or delete with a status; the list is read again either way.
+            cmd(EdifierCommands.PAIRING_CONNECT).get, cmd(EdifierCommands.PAIRING_DISCONNECT).get, cmd(EdifierCommands.PAIRING_DELETE).get ->
+                pendingOutbox.add(ec(cmd(EdifierCommands.PAIRING_RECORD).get))
             cmd(EdifierCommands.ANC).get, cmd(EdifierCommands.ANC).set -> readAnc(payload)
             cmd(EdifierCommands.EQ).get -> readEq(payload)
             cmd(EdifierCommands.POWER_ON_VOLUME_MEMORY).get, cmd(EdifierCommands.POWER_ON_VOLUME_MEMORY).set -> readPowerOnVolume(payload)
@@ -345,6 +355,52 @@ public class EdifierSession(
     /** BleNameRectifyUtil.parseName: UTF-8 text; PairFree's UTF-8 decoder substitutes a replacement character for a malformed byte instead of dropping it. */
     private fun decodeName(payload: ByteArray): String = if (payload.isEmpty()) "" else payload.decodeToString()
 
+    /** CommandParseManager's pairing_record_query branch: the count, how many of the first ones are connected, then `length, name, address (6)` for each. */
+    private fun readPeers(p: ByteArray) {
+        if (p.isEmpty()) return
+        val connected = if (p.size > 1) p[1].toInt() and 0xFF else 0
+        val list = ArrayList<Peer>()
+        var at = 2
+        while (at < p.size) {
+            val length = p[at].toInt() and 0xFF
+            if (length <= MAC || at + 1 + length > p.size) break
+            val name = p.copyOfRange(at + 1, at + 1 + length - MAC).decodeToString().trim { it <= ' ' || it == '\u0000' }
+            list.add(Peer(name, p.copyOfRange(at + 1 + length - MAC, at + 1 + length), list.size < connected))
+            at += length + 1
+        }
+        peers = list
+    }
+
+    /** The name a device is listed by; the end of its address tells two of one name apart, and stands in for a missing name. */
+    private fun peerLabel(p: Peer): String {
+        val tail = p.mac.takeLast(2).joinToString("") { (it.toInt() and 0xFF).toString(16).padStart(2, '0').uppercase() }
+        return when {
+            p.name.isEmpty() -> "?? $tail"
+            peers.count { it.name == p.name } > 1 -> "${p.name} ($tail)"
+            else -> p.name
+        }
+    }
+
+    private fun peerRows(): List<Setting> {
+        val off = peers.filter { !it.connected }.map(::peerLabel)
+        val on = peers.filter { it.connected }.map(::peerLabel)
+        return buildList {
+            if (off.isNotEmpty()) add(Setting.Choice(PEER_CONNECT, null, off))
+            if (on.isNotEmpty()) add(Setting.Choice(PEER_DISCONNECT, null, on))
+            if (peers.isNotEmpty()) add(Setting.Choice(PEER_DELETE, null, peers.map(::peerLabel)))
+        }
+    }
+
+    private fun peerChange(key: String, label: String): List<ByteArray>? {
+        val target = peers.firstOrNull { peerLabel(it) == label } ?: return null
+        val command = when (key) {
+            PEER_CONNECT -> EdifierCommands.PAIRING_CONNECT
+            PEER_DISCONNECT -> EdifierCommands.PAIRING_DISCONNECT
+            else -> EdifierCommands.PAIRING_DELETE
+        }
+        return listOf(ec(cmd(command).get, *IntArray(MAC) { target.mac[it].toInt() and 0xFF }))
+    }
+
     /** DeviceFunctionQueryResponse's constructor: byte 0 bits 0-3 the noise-control groupIndex, byte 9 the auto power-off timer's, byte 13 the equalizer's, byte 16 the touch-control groupIndex (`this.tap = payload[16] & 255`). */
     private fun readDeviceFunction(p: ByteArray) {
         if (p.isNotEmpty()) {
@@ -355,6 +411,11 @@ public class EdifierSession(
         if (p.size >= 14) {
             val eqGroup = p[13].toInt() and 0xFF
             eqGroupIndex = if (eqGroup > 0) eqGroup else null
+        }
+        // Byte 22 bit 6: the model keeps a pairing record (isSupportBluetoothPairRecord).
+        if (p.size >= 23 && (p[22].toInt() shr 6) and 1 == 1 && !peersAsked) {
+            peersAsked = true
+            pendingOutbox.add(ec(cmd(EdifierCommands.PAIRING_RECORD).get))
         }
         if (p.size >= 17) {
             val tapGroup = (p[16].toInt() and 0xFF).takeIf { it > 0 }
@@ -732,6 +793,7 @@ public class EdifierSession(
             add(Setting.Action(DISCONNECT))
         }
         if (device.isNotEmpty()) add(SettingGroup("connection", SettingTab.DEVICE, device))
+        peerRows().takeIf { it.isNotEmpty() }?.let { add(SettingGroup("edifier_peers", SettingTab.DEVICE, it)) }
         add(SettingGroup(PowerActions.GROUP, SettingTab.DEVICE, listOf(Setting.Action(PowerActions.POWER_OFF))))
     }
 
@@ -750,6 +812,7 @@ public class EdifierSession(
     }
 
     override fun change(change: SettingChange): List<ByteArray>? {
+        if (change is SettingChange.Choice && change.key in PEER_KEYS) return peerChange(change.key, change.option)
         if (change is SettingChange.Toggle) {
             if (change.key == MIC_SENSITIVITY_ENHANCED) {
                 if (change.key !in flags) return null
@@ -1006,6 +1069,8 @@ public class EdifierSession(
         val index = message[1].toInt() and 0xFF
         if (index == cmd(EdifierCommands.FACTORY_RESET).get) return false
         if (start().any { it.contentEquals(message) }) return true
+        if (peersAsked && message.contentEquals(ec(cmd(EdifierCommands.PAIRING_RECORD).get))) return true
+        if (PEER_KEYS.any { key -> peers.any { p -> peerChange(key, peerLabel(p))?.any { it.contentEquals(message) } == true } }) return true
         if (message.size == 2 && (index == cmd(EdifierCommands.POWER_OFF).get || index == cmd(EdifierCommands.DISCONNECT).get)) return true
         if (message.size == 2 && index == cmd(EdifierCommands.AUTO_POWER_OFF_CANCEL).get && autoOffMinutes != null) return true
         if (message.contentEquals(ec(cmd(EdifierCommands.MEETING_RECORDING_CONTROL).get, 1))) return true
@@ -1198,6 +1263,11 @@ public class EdifierSession(
         const val MEETING_RECORDING_START = "edifier_meeting_recording_start"
         const val MEETING_RECORDING_STOP = "edifier_meeting_recording_stop"
         const val DISCONNECT = "edifier_disconnect"
+        const val PEER_CONNECT = "edifier_peer_connect"
+        const val PEER_DISCONNECT = "edifier_peer_disconnect"
+        const val PEER_DELETE = "edifier_peer_delete"
+        val PEER_KEYS = setOf(PEER_CONNECT, PEER_DISCONNECT, PEER_DELETE)
+        const val MAC = 6
         const val BASS_VOLUME_MIN = -6
         const val BASS_VOLUME_MAX = 6
 

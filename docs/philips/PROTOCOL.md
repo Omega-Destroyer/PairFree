@@ -63,6 +63,16 @@ GOBOULT use for their case-charging rows.
 
 ## 4. Noise control
 
+The app has two forms, told by `GET_8001`'s first byte (`SdkApi`: bit 1 `AncModeUISupport`, bit 2 `SmartAncUISupport`; `HeadPhoneSdkController`):
+
+- **A list of modes** (bit 1): `GET_8021`/`SET_8022` for off and the noise cancelling modes; awareness is written as `SET_8024` with a level and `00`
+  (`setAwareness`), its level read with `GET_8023`.
+- **Smart ANC** (bit 2 without bit 1): noise cancelling `GET_8053`/`SET_8054` (0 off, 1 on, the low two bits when read), awareness `GET_8055`/`SET_8056`
+  (level and `00`; level 0 off). PairFree offers off, noise cancelling and awareness, and turns awareness off with `8056 00 00` before off or noise
+  cancelling. Until 2027-01-01 PairFree wrote `SET_8022` to every model, which a TAT3509 ignores (issue #581); untried on earbuds.
+
+The mode list below is the first form.
+
 One `AMB_STATUS` value (`GET_8021`/`SET_8022`), not the shared `Command.ANC_MODE` (Philips has six selectable modes
 that do not map cleanly onto that enum's five labels, and the choice is model-dependent in which of them exist).
 Values, cross-checked across `choice/NoiseControlDlg.java`, `choice/NoiseControlDlgT3508.java`, `ui/home/MyHome.java`,

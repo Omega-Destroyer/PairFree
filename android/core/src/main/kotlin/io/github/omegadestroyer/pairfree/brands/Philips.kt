@@ -154,6 +154,7 @@ private class PhilipsDriver(host: DriverHost, private val product: PhilipsModel?
                     "${current.state.battery(Command.BATTERY_CASE)?.percent ?: "-"}",
             )
             appendLine("Settings read:   ${current.groups.flatMap { it.settings }.joinToString { it.key }}")
+            current.replies.forEach { (command, reply) -> appendLine("Reply ${command.toString(16)}:      $reply") }
             reportTraffic()
             reportApp(info)
         }

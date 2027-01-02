@@ -75,7 +75,8 @@
     "setting_edifier_tap_single": "Tap",
     "setting_edifier_tap_call_only_double": "Double-tap during a call",
     "setting_edifier_tap_call_only_triple": "Triple-tap during a call",
-    "setting_edifier_tap_call_only_long": "Long press during a call"
+    "setting_edifier_tap_call_only_long": "Long press during a call",
+    "setting_edifier_peer_disconnect_body": "Disconnect %1$s? If it is this phone, PairFree loses its connection to the earbuds."
   },
   "titles": {
     "edifier_bluetooth_name": "setting_edifier_bluetooth_name",
@@ -148,7 +149,10 @@
     "edifier_tap_single": "setting_edifier_tap_single",
     "edifier_tap_call_only_double": "setting_edifier_tap_call_only_double",
     "edifier_tap_call_only_triple": "setting_edifier_tap_call_only_triple",
-    "edifier_tap_call_only_long": "setting_edifier_tap_call_only_long"
+    "edifier_tap_call_only_long": "setting_edifier_tap_call_only_long",
+    "edifier_peer_connect": "setting_bose_peer_connect",
+    "edifier_peer_disconnect": "setting_bose_peer_disconnect",
+    "edifier_peer_delete": "setting_sh_peer_delete"
   },
   "title_prefixes": {},
   "notes": {},
@@ -176,7 +180,16 @@
   "behaviours": {},
   "text_dialogs": {},
   "confirm": {
-    "choices": {},
+    "choices": {
+      "edifier_peer_disconnect": {
+        "body": "setting_edifier_peer_disconnect_body({o})",
+        "confirm": "setting_bose_peer_disconnect"
+      },
+      "edifier_peer_delete": {
+        "body": "setting_sh_peer_delete_body({o})",
+        "confirm": "setting_sh_peer_delete_confirm"
+      }
+    },
     "actions": {
       "edifier_auto_power_off_cancel": {
         "body": "setting_edifier_auto_power_off_off"

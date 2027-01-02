@@ -587,6 +587,12 @@ public class XiaomiSession(public val model: XiaomiModel?) : SessionTalk<ByteArr
                 now += send(XiaomiFrame.APP_AUTH, XiaomiFrame.AUTH_SEND_RESULT, byteArrayOf(1, 0))
                 return false
             }
+            // The earbuds' own result, once our answer to their challenge satisfied them: the app answers it with the protocol version
+            // (BluetoothAuth.r). Left unanswered, the Redmi Buds 6 Lite closes the channel after about 5 s (issues #531, #551).
+            XiaomiFrame.AUTH_SEND_RESULT -> {
+                if (frame.app == XiaomiFrame.APP_AUTH && frame.wantsAnswer) now += XiaomiFrame.answer(frame, byteArrayOf(1)).bytes()
+                return false
+            }
             XiaomiFrame.NOTIFY_CONFIG -> {
                 val notified = XiaomiItem.parse(frame.body)
                 val changed = notified.fold(false) { acc, item -> apply(item) || acc }

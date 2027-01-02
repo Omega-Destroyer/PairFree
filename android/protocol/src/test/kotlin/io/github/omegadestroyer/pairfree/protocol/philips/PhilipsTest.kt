@@ -88,6 +88,42 @@ class PhilipsTest {
         assertEquals(2, u8(frames[0][7]))
     }
 
+    private fun command(f: ByteArray): Int = (u8(f[5]) shl 8) or u8(f[6])
+
+    @Test
+    fun aSmartAncModelSwitchesNoiseCancellingAndAwarenessApart() {
+        val session = PhilipsSession(null)
+        session.feed(reply(0x8001, 0x04, 0, 0, 0))
+        session.feed(reply(0x8053, 0))
+        session.feed(reply(0x8055, 0))
+        val choice = rows(session).getValue("philips_noise_control") as Setting.Choice
+        assertEquals("off", choice.value)
+        assertEquals(listOf("off", "high", "awareness"), choice.options)
+        val anc = session.change(SettingChange.Choice("philips_noise_control", "high"))!!
+        assertEquals(0x8054, command(anc[0]))
+        assertEquals(1, u8(anc[0][7]))
+        assertTrue(session.allowed(anc[0]))
+        val awareness = session.change(SettingChange.Choice("philips_noise_control", "awareness"))!!
+        assertEquals(0x8056, command(awareness[0]))
+        assertEquals(20, u8(awareness[0][7]))
+        session.feed(reply(0x8055, 12))
+        assertEquals("awareness", (rows(session).getValue("philips_noise_control") as Setting.Choice).value)
+        val off = session.change(SettingChange.Choice("philips_noise_control", "off"))!!
+        assertEquals(listOf(0x8056, 0x8054), off.take(2).map { command(it) })
+    }
+
+    @Test
+    fun aModeListModelWritesAwarenessAsALevel() {
+        val session = PhilipsSession(null)
+        session.feed(reply(0x8001, 0x02, 0, 0, 0))
+        session.feed(reply(0x8020, 0x23))
+        session.feed(reply(0x8021, 0))
+        session.feed(reply(0x8023, 16))
+        val frames = session.change(SettingChange.Choice("philips_noise_control", "awareness"))!!
+        assertEquals(0x8024, command(frames[0]))
+        assertEquals(16, u8(frames[0][7]))
+    }
+
     @Test
     fun touchLockIsTheSharedToggle() {
         val session = PhilipsSession(null)

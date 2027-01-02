@@ -101,6 +101,7 @@ private class MotorolaDriver(host: DriverHost, private val product: MotorolaMode
             appendLine("Firmware:        ${current.state.firmware?.text ?: "unknown"}")
             appendLine("Battery:         ${current.state.number(Command.BATTERY_LEFT) ?: "-"}/${current.state.number(Command.BATTERY_RIGHT) ?: "-"}${current.state.number(Command.BATTERY_CASE)?.let { "/$it" } ?: ""}")
             appendLine("Settings read:   ${current.groups.flatMap { it.settings }.joinToString { it.key }}")
+            current.replies.forEach { (opcode, reply) -> appendLine("Opcode $opcode: $reply") }
             reportTraffic()
             reportApp(info)
         }

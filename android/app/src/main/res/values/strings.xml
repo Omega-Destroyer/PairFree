@@ -3573,6 +3573,7 @@
     <string name="setting_edifier_mic_sensitivity_enhanced">Enhanced mic sensitivity</string>
     <string name="setting_edifier_microphone_switch">Microphone</string>
     <string name="setting_edifier_no_audio_auto_off">Power off automatically with no audio</string>
+    <string name="setting_edifier_peer_disconnect_body">Disconnect %1$s? If it is this phone, PairFree loses its connection to the earbuds.</string>
     <string name="setting_edifier_power_on_volume_same">Power on at the last volume</string>
     <string name="setting_edifier_smart_light">Status light</string>
     <string name="setting_edifier_step_count">Steps today</string>

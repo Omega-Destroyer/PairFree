@@ -201,6 +201,8 @@ public class SkullcandyRaceTalk(public val product: SkullcandyProduct) : Session
             add(own(RacePacket.of(JblRace.PUSH_STATUS, 1)))
             add(own(RacePacket.of(JblRace.AGENT_CHANNEL)))
             add(own(RacePacket.of(JblRace.BATTERY, 0)))
+            // the other earbud's by role 1, as Airoha's SDK asks for it; without this only a push told it (issue #582)
+            if (product.form != Form.HEADPHONES) add(own(RacePacket.of(JblRace.BATTERY, 1)))
             add(own(RacePacket.of(JblRace.CASE_BATTERY)))
             if (hasNoise) add(own(RacePacket.mmiGet(JblRace.MMI_ANC)))
             if (hasButtons) for (side in 1..2) add(own(packet(RailButtons.readHex(side), "buttons$side")))
@@ -234,7 +236,11 @@ public class SkullcandyRaceTalk(public val product: SkullcandyProduct) : Session
         return packet(SkullcandyRace.GAIN_GET, "gain")
     }
 
-    override fun poll(): List<RacePacket> = if (primary) listOf(own(RacePacket.of(JblRace.BATTERY, 0)), own(RacePacket.of(JblRace.CASE_BATTERY))) else emptyList()
+    override fun poll(): List<RacePacket> = if (!primary) emptyList() else buildList {
+        add(own(RacePacket.of(JblRace.BATTERY, 0)))
+        if (product.form != Form.HEADPHONES) add(own(RacePacket.of(JblRace.BATTERY, 1)))
+        add(own(RacePacket.of(JblRace.CASE_BATTERY)))
+    }
 
     override fun allowed(message: RacePacket): Boolean =
         message == chipRead || message in own || write?.sent?.contains(message) == true || message in airohaButtons.sent || message in extras.sent || (rail && RailButtons.isAllowed(message)) || SkullcandyRace.isAllowed(message.bytes().joinToString(" ") { (it.toInt() and 0xFF).toString(16).padStart(2, '0').uppercase() })

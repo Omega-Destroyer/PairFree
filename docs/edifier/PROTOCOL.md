@@ -395,3 +395,12 @@ what it showed, so each is `open` in `data/completeness.json` (reading can settl
 Factory reset (7), any firmware-update command, and anything else not in `data/edifier/commands.json`'s
 `commands` list: `EdifierSession.allowed` only accepts its own `start()` messages and the few reads/writes built
 above.
+
+## Paired devices
+
+Read from `CommandPayloadManager`, `CommandParseManager` and `DeviceFunctionQueryResponse` (2027-01-01); untried on earbuds. Offered when byte 22 bit 6 of the
+`device_function_query` reply is set (`isSupportBluetoothPairRecord`). `pairing_record_query` (173) answers the number of devices, how many of the first ones are
+connected, then for each a length byte, the name (length less 6 bytes) and the address. Connect (174), disconnect (175) and delete (176) take the 6-byte address;
+PairFree reads the list again after the answer, asks before a disconnect (the list does not say which entry is this phone) and before forgetting. `pairing_record_clear`
+(199) is never sent.
+

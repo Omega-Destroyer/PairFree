@@ -40,6 +40,13 @@ class XiaomiTest {
     }
 
     @Test
+    fun theEarbudsOwnResultIsAnswered() {
+        val theirs = XiaomiFrame.command(1, 0x51, 5, hex("0100"))
+        val sent = XiaomiSession(null).feed(theirs.bytes()).now
+        assertArrayEquals(XiaomiFrame.answer(theirs, hex("01")).bytes(), sent.single())
+    }
+
+    @Test
     fun theTargetInfoAnswerGivesNameVersionAndBatteries() {
         val frame = assertNotNull(XiaomiFrame.parse(hex("fedcba04020020000112005265646d692042756473203620506c61790501202220220407e4e432ef")))
         assertEquals(0, frame.status)

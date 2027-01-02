@@ -287,6 +287,7 @@ public class MotorolaSession(public val model: MotorolaModel?) : SessionTalk<Byt
         val answers = ArrayList<Any>()
         for (frame in frames) {
             guarded {
+                keep(frame)
                 if (frame.type != MotorolaWire.TYPE_RESPONSE_NO_ACK && frame.type != MotorolaWire.TYPE_RESPONSE_ACK &&
                     frame.type != MotorolaWire.TYPE_NOTIFICATION_NO_ACK && frame.type != MotorolaWire.TYPE_NOTIFICATION_ACK
                 ) return@guarded
@@ -297,6 +298,26 @@ public class MotorolaSession(public val model: MotorolaModel?) : SessionTalk<Byt
         val changed = dirty
         dirty = false
         return Fed(changed, answers)
+    }
+
+    /**
+     * The last answer to each read, for the device report: its type, result, length and first bytes. An error answer is kept too (a model
+     * that refuses the battery read shows it here, issue #559). The name and the hardware info's serial numbers are left out.
+     */
+    public val replies: Map<Int, String> get() = kept
+    private val kept = linkedMapOf<Int, String>()
+
+    private fun keep(frame: MotorolaFrame) {
+        if (frame.opcode !in READ_WAIT && frame.opcode !in setOf(MotorolaCommands.BATTERY_LEVEL_CHANGED)) return
+        val p = frame.payload
+        val shown = when (frame.opcode) {
+            MotorolaCommands.GET_DEVICE_NAME -> ""
+            // The model id (bytes 0 to 29) and the versions (87 on); the serial numbers stand between.
+            MotorolaCommands.GET_HARDWARE_INFO ->
+                p.copyOfRange(0, minOf(30, p.size)).hexLine() + " .. " + p.copyOfRange(minOf(87, p.size), minOf(94, p.size)).hexLine()
+            else -> p.copyOfRange(0, minOf(REPORT_BYTES, p.size)).hexLine()
+        }
+        kept[frame.opcode] = "type ${frame.type} result ${frame.result} length ${p.size}: $shown"
     }
 
     private fun handle(frame: MotorolaFrame) {
@@ -1294,6 +1315,7 @@ public class MotorolaSession(public val model: MotorolaModel?) : SessionTalk<Byt
     }
 
     private companion object {
+        const val REPORT_BYTES = 16
         val READ_WAIT: Set<Int> = setOf(
             MotorolaCommands.GET_PROFILE_VERSION,
             MotorolaCommands.GET_SUPPORT_FEATURES,

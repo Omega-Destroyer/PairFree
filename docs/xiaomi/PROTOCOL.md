@@ -27,7 +27,7 @@ phone -> buds : 0x51 command, app 1, payload seq | 01 00
 buds  -> phone: 0x51 answer, status 0
 ```
 
-The earbuds may start their own 0x50 with a challenge; it is answered with the same transform and followed by a 0x51 `01 00`.
+The earbuds may start their own 0x50 with a challenge; it is answered with the same transform and followed by a 0x51 `01 00`. They then send their own 0x51 with their result, which the app answers with status 0 and the byte `01` (`BluetoothAuth.r`). PairFree did not answer it until 2027-01-01; a Redmi Buds 6 Lite that closed the channel after 5 to 6 s (issues #531, #551) is the likely effect; a report will tell.
 
 **The transform needs no secret.** It is Bluetooth's legacy E21 key function (SAFER+ Ar', Core specification Vol 2 Part H 6.2) with the challenge as the key (its last byte xored with 6) and the six placeholder bytes `11 22 33 33 22 11` (never the device's address; `libxm_bluetooth.so` `function_E21` is always given them) repeated to 16 as the plaintext. The library also holds a 16-byte vendor key in its data section, which only feeds `function_E1test`; its result is overwritten before it is returned, so it never reaches the answer. `XiaomiAuth` is written from the specification and the library's disassembly (outside the repository) and `XiaomiTest` checks it against three answers recorded from real earbuds. Nothing from the library is in the repository.
 

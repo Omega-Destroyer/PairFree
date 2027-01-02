@@ -54,6 +54,9 @@ object EdifierRows {
             "edifier_microphone_switch" to "setting_edifier_microphone_switch",
             "edifier_multipoint" to "setting_multipoint",
             "edifier_no_audio_auto_off" to "setting_edifier_no_audio_auto_off",
+            "edifier_peer_connect" to "setting_bose_peer_connect",
+            "edifier_peer_delete" to "setting_sh_peer_delete",
+            "edifier_peer_disconnect" to "setting_bose_peer_disconnect",
             "edifier_power_on_volume_same" to "setting_edifier_power_on_volume_same",
             "edifier_smart_light" to "setting_edifier_smart_light",
             "edifier_step_count" to "setting_edifier_step_count",
@@ -85,6 +88,10 @@ object EdifierRows {
         ),
         optionKeys = mapOf(
             "edifier_auto_power_off_choice" to "edifier_power_off_minutes",
+        ),
+        choiceConfirms = mapOf(
+            "edifier_peer_delete" to ChoiceConfirm("setting_sh_peer_delete_body({o})", "setting_sh_peer_delete_confirm"),
+            "edifier_peer_disconnect" to ChoiceConfirm("setting_edifier_peer_disconnect_body({o})", "setting_bose_peer_disconnect"),
         ),
         actionConfirms = mapOf(
             "edifier_auto_power_off_cancel" to ActionConfirm("setting_edifier_auto_power_off_off", false),

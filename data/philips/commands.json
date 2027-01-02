@@ -54,6 +54,36 @@
       "note": "SET_AMB_STATUS: same values as GET_8021"
     },
     {
+      "id": "GET_8023",
+      "command": 32803,
+      "note": "GET_AWN_VALUE: the awareness level of a model with a noise mode list"
+    },
+    {
+      "id": "SET_8024",
+      "command": 32804,
+      "note": "SET_AWN_VALUE: the awareness level and 0; how the app switches such a model to awareness (HeadPhoneSdkController.setAwareness)"
+    },
+    {
+      "id": "GET_8053",
+      "command": 32851,
+      "note": "GET_HW_NOSIE_CANCELLING_STATUS: noise cancelling on a smart-ANC model, the low two bits"
+    },
+    {
+      "id": "SET_8054",
+      "command": 32852,
+      "note": "SET_HW_ANC_VALUE: 0 off, 1 on (HeadPhoneSdkController.setAncValue)"
+    },
+    {
+      "id": "GET_8055",
+      "command": 32853,
+      "note": "GET_HW_AMBIENT_VALUE: the awareness level of a smart-ANC model, 0 off"
+    },
+    {
+      "id": "SET_8056",
+      "command": 32854,
+      "note": "SET_HW_AMBIENT_VALUE: the level and 0"
+    },
+    {
       "id": "GET_80A0",
       "command": 32928,
       "note": "GET_CUSTOMIZATION_EQ_SUPPORT_LIST: byte0 bits 0-5 are B_BRAND0..5_SUPPORT, one per SoundType slot (0 Bass, 1 Voice, 2 Powerful, 3 Treble, 4 Custom, 5 Custom Plus; SdkApi.Get_Customization_Eq_Support_List, FastConnectCmdUtil.java's matching decode); byte1 bit0 is CustomEqPlusSupport, byte2 is CustomEqPlusBandNumberSupport (the Custom Plus band count, 9 on every model read)"

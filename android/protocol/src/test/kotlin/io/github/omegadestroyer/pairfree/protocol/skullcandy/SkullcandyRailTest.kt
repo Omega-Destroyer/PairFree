@@ -39,6 +39,8 @@ class SkullcandyRailTest {
         assertTrue(start.all { t.allowed(it) })
         assertEquals("05 5A 03 00 06 00 01", hex(start.first().bytes()))
         assertTrue(start.any { it.id == JblRace.MMI_GET && it.module == JblRace.MMI_ANC })
+        // the other earbud's battery is asked for too (role 1)
+        assertTrue(start.any { it == RacePacket.of(JblRace.BATTERY, 1) })
         assertTrue(rail().start().any { it.id == JblRace.MMI_GET })
     }
 
@@ -54,6 +56,9 @@ class SkullcandyRailTest {
         assertEquals(80, t.state.number(Command.BATTERY_RIGHT))
         assertEquals(70, t.state.number(Command.BATTERY_LEFT))
         assertEquals(60, t.state.number(Command.BATTERY_CASE))
+        // an answer to the read of role 1 is the other earbud's too
+        t.feed(response(JblRace.BATTERY, 0, 1, 65))
+        assertEquals(65, t.state.number(Command.BATTERY_LEFT))
         t.feed(response(JblRace.MMI_GET, 5, 0, 0, 2))
         assertEquals("anc", Command.ANC_MODE.labels[t.state.number(Command.ANC_MODE)])
         // the strength of the mode in force is read when the mode is known

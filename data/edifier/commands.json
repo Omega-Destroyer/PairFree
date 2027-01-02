@@ -96,6 +96,34 @@
       "source": "vendor_app"
     },
     {
+      "id": "pairing_record",
+      "what": "the devices the earbuds have paired",
+      "command": 173,
+      "feature": 0,
+      "source": "vendor_app"
+    },
+    {
+      "id": "pairing_connect",
+      "what": "connect one of them, by its address",
+      "command": 174,
+      "feature": 0,
+      "source": "vendor_app"
+    },
+    {
+      "id": "pairing_disconnect",
+      "what": "disconnect one of them",
+      "command": 175,
+      "feature": 0,
+      "source": "vendor_app"
+    },
+    {
+      "id": "pairing_delete",
+      "what": "forget one of them",
+      "command": 176,
+      "feature": 0,
+      "source": "vendor_app"
+    },
+    {
       "id": "no_audio_auto_off",
       "what": "power off automatically with no audio playing",
       "command": 215,

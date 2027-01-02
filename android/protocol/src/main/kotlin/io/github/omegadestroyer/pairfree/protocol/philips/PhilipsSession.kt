@@ -37,6 +37,11 @@ public class PhilipsSession(public val model: PhilipsModel?) : SessionTalk<ByteA
     // and LDAC are the only shared commands the device screens draw generically; everything else is a brand row).
     private var ancSupport: Set<Int> = emptySet()
     private var ancMode: Int? = null
+    // Models with the "smart ANC" bit: noise cancelling is a switch and awareness a level (GET_8053, GET_8055).
+    private var hwAnc: Boolean? = null
+    private var hwAwareness: Int? = null
+    /** The awareness level last seen above 0, which choosing awareness writes again. */
+    private var awarenessLevel = DEFAULT_AWARENESS
     private var sideTone: Boolean? = null
     private var lowLatency: Boolean? = null
     private var dynamicBass: Boolean? = null
@@ -128,6 +133,10 @@ public class PhilipsSession(public val model: PhilipsModel?) : SessionTalk<ByteA
         return BandEqReport(presetName, gains)
     }
 
+    /** What the earbuds said they support and which noise mode is on, by command, for the device report. No name, address or serial is among them. */
+    public val replies: Map<Int, String> get() = kept
+    private val kept = linkedMapOf<Int, String>()
+
     override fun start(): List<ByteArray> = buildList {
         add(frame(GET_8001))
         add(frame(GET_8010))
@@ -139,6 +148,9 @@ public class PhilipsSession(public val model: PhilipsModel?) : SessionTalk<ByteA
         }
         add(frame(GET_8020))
         add(frame(GET_8021))
+        add(frame(GET_8023))
+        add(frame(GET_8053))
+        add(frame(GET_8055))
         add(frame(GET_80A0))
         add(frame(GET_80A1))
         add(frame(GET_80A3))
@@ -186,6 +198,7 @@ public class PhilipsSession(public val model: PhilipsModel?) : SessionTalk<ByteA
             val command = (f[5].u8() shl 8) or f[6].u8()
             val payload = f.copyOfRange(7, f.size - 1)
             answers.add(command)
+            if (command in REPORTED) kept[command] = payload.joinToString(" ") { it.u8().toString(16).padStart(2, '0') }
             read(command, payload)
         }
         return Fed(current != before || groups != oldGroups || eqReport != oldEq, answers)
@@ -206,6 +219,12 @@ public class PhilipsSession(public val model: PhilipsModel?) : SessionTalk<ByteA
                 }
             }
             GET_8021 -> p.getOrNull(0)?.u8()?.takeIf { it in 0..6 }?.let { ancMode = it }
+            GET_8023 -> p.getOrNull(0)?.u8()?.takeIf { it > 0 }?.let { awarenessLevel = it }
+            GET_8053 -> p.getOrNull(0)?.u8()?.let { hwAnc = (it and 3) != 0 }
+            GET_8055 -> p.getOrNull(0)?.u8()?.let { level ->
+                hwAwareness = level
+                if (level > 0) awarenessLevel = level
+            }
             GET_80A0 -> {
                 eqSupported = true
                 p.getOrNull(0)?.u8()?.let { b0 -> eqSlotSupport = (0..5).filter { bit -> (b0 shr bit) and 1 == 1 }.toSet() }
@@ -261,10 +280,7 @@ public class PhilipsSession(public val model: PhilipsModel?) : SessionTalk<ByteA
             spatialAudio?.let { add(Setting.Toggle("philips_spatial_audio", it)) }
             boneMic?.let { add(Setting.Toggle("philips_bone_mic", it)) }
             enhanceVoice?.let { add(Setting.Toggle("philips_enhance_voice", it)) }
-            ancMode?.let { mode ->
-                val options = ancOptionKeys()
-                if (options.isNotEmpty()) add(Setting.Choice("philips_noise_control", MODE_KEYS[mode], options))
-            }
+            noiseChoice()?.let { add(it) }
             psapPreset?.let { add(Setting.Choice("philips_psap_preset", PSAP_OPTIONS.getOrNull(it), PSAP_OPTIONS)) }
         }
         if (sound.isNotEmpty()) add(SettingGroup("philips_sound", SettingTab.SOUND, sound))
@@ -279,6 +295,22 @@ public class PhilipsSession(public val model: PhilipsModel?) : SessionTalk<ByteA
     }
 
     private fun ancOptionKeys(): List<String> = MODE_KEYS.filterIndexed { i, _ -> i in ancSupport }
+
+    /** GET_8001 byte 0: bit 1 a list of noise modes (AncModeUISupport), bit 2 noise cancelling and awareness switched apart (SmartAncUISupport). */
+    private fun featureBit(bit: Int): Boolean = deviceFeatureConfig?.getOrNull(0)?.let { (it.toInt() shr bit) and 1 == 1 } ?: false
+    private val modeList: Boolean get() = featureBit(1)
+    private val smartAnc: Boolean get() = !modeList && featureBit(2)
+
+    private fun noiseChoice(): Setting.Choice? {
+        if (smartAnc) {
+            val anc = hwAnc ?: return null
+            val current = if ((hwAwareness ?: 0) > 0) "awareness" else if (anc) "high" else "off"
+            return Setting.Choice("philips_noise_control", current, SMART_MODES)
+        }
+        val mode = ancMode ?: return null
+        val options = ancOptionKeys()
+        return if (options.isEmpty()) null else Setting.Choice("philips_noise_control", MODE_KEYS[mode], options)
+    }
 
     override fun set(command: Command, value: Int): List<ByteArray>? {
         if (command !in current.values) return null
@@ -319,8 +351,22 @@ public class PhilipsSession(public val model: PhilipsModel?) : SessionTalk<ByteA
 
     private fun noiseFrames(option: String): List<ByteArray>? {
         val mode = MODE_KEYS.indexOf(option)
+        if (smartAnc) return smartNoiseFrames(option)
         if (mode < 0 || mode !in ancSupport) return null
+        // A mode-list model's awareness is a level write of its own (HeadPhoneSdkController.setAwareness), not mode 5.
+        if (modeList && option == "awareness") return listOf(frame(SET_8024, byteArrayOf(awarenessLevel.toByte(), 0)), frame(GET_8021))
         return listOf(frame(SET_8022, byteArrayOf(mode.toByte())), frame(GET_8021))
+    }
+
+    private fun smartNoiseFrames(option: String): List<ByteArray>? {
+        val reads = listOf(frame(GET_8053), frame(GET_8055))
+        val awarenessOff = if ((hwAwareness ?: 0) > 0) listOf(frame(SET_8056, byteArrayOf(0, 0))) else emptyList()
+        return when (option) {
+            "off" -> awarenessOff + frame(SET_8054, byteArrayOf(0)) + reads
+            "high" -> awarenessOff + frame(SET_8054, byteArrayOf(1)) + reads
+            "awareness" -> listOf(frame(SET_8056, byteArrayOf(awarenessLevel.toByte(), 0))) + reads
+            else -> null
+        }
     }
 
     /** choice.AwarenessDlgT6908's onClick: SetPsapEnterHaMode (0 for Natural, 1 for every other preset) then SetPsapPresetValue, in that order. */
@@ -392,6 +438,10 @@ public class PhilipsSession(public val model: PhilipsModel?) : SessionTalk<ByteA
         val STANDARD_HZ_PLUS = listOf(31, 62, 125, 250, 500, 1000, 2000, 4000, 8000)
         /** Index is the AMB_STATUS wire value (choice.NoiseControlDlg, choice.NoiseControlDlgT3508; 7 is PSAP, not offered). */
         val MODE_KEYS = listOf("off", "high", "low", "adaptive", "wind", "awareness", "custom")
+        val REPORTED = setOf(GET_8001, GET_8020, GET_8021, GET_8023, GET_8053, GET_8055, GET_8110, GET_8160)
+        val SMART_MODES = listOf("off", "high", "awareness")
+        /** The level the app writes on a fresh switch to awareness (MyHome: `{20, 1}`), until the earbuds tell theirs. */
+        const val DEFAULT_AWARENESS = 20
         /** Index is SET_PSAP_PRESET_VALUE's byte (choice.AwarenessDlgT6908's onClick); "My Hearing" (byte 4) is left out, since it needs a completed
          * on-phone hearing test and PsapPresetActivity's native-coded fine tuning that this pass could not finish reading (philips-psap-fine-tuning). */
         val PSAP_OPTIONS = listOf("natural", "balance", "vocals", "brightness")
@@ -407,6 +457,12 @@ public class PhilipsSession(public val model: PhilipsModel?) : SessionTalk<ByteA
         const val GET_8020 = 0x8020
         const val GET_8021 = 0x8021
         const val SET_8022 = 0x8022
+        const val GET_8023 = 0x8023
+        const val SET_8024 = 0x8024
+        const val GET_8053 = 0x8053
+        const val SET_8054 = 0x8054
+        const val GET_8055 = 0x8055
+        const val SET_8056 = 0x8056
         const val GET_80A0 = 0x80A0
         const val GET_80A1 = 0x80A1
         const val SET_80A2 = 0x80A2

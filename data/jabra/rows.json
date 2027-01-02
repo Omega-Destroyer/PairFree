@@ -1,0 +1,45 @@
+{
+  "brand": "jabra",
+  "class": "Jabra",
+  "prefix": [
+    "jabra_link_"
+  ],
+  "complete": true,
+  "titles": {
+    "jabra_link_headset": "setting_jabra_link_headset",
+    "jabra_link_headset_firmware": "setting_jabra_link_headset_firmware"
+  },
+  "groups": {
+    "jabra_link": "setting_jabra_link_group"
+  },
+  "group_notes": {
+    "jabra_link": "setting_jabra_link_note"
+  },
+  "options": {
+    "t_jabra_link_headset": {
+      "none": [
+        "setting_jabra_link_none"
+      ],
+      "unknown": [
+        "setting_jabra_link_unknown"
+      ],
+      "*": [
+        "{o}"
+      ]
+    }
+  },
+  "option_keys": {
+    "jabra_link_headset": "t_jabra_link_headset"
+  },
+  "information_words": [
+    "jabra_link_headset"
+  ],
+  "strings": {
+    "setting_jabra_link_group": "Dongle",
+    "setting_jabra_link_headset": "Headset",
+    "setting_jabra_link_headset_firmware": "Headset firmware",
+    "setting_jabra_link_none": "Not connected",
+    "setting_jabra_link_note": "The settings of the headset appear while it is connected to the dongle. PairFree notices a headset you switch on or off within half a minute.",
+    "setting_jabra_link_unknown": "Not supported by PairFree"
+  }
+}

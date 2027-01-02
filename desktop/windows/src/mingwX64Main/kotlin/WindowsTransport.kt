@@ -62,13 +62,19 @@ class WindowsTransport : Transport {
     /** Connected USB headsets are available even if the Windows Bluetooth radio is off. */
     fun devices(): List<Paired> = BoseUsbHid.interfaces().map { path ->
         Paired(BoseUsbHid.key(path), "Bose QC Ultra 2 HP (USB)", Brand.BOSE, model = "4082", wired = true)
-    } + MoondropUsbHid.devices() + PairedDevices.earbuds()
+    } + MoondropUsbHid.devices() + Btd700Usb.devices() + JabraLinkUsb.devices() + PairedDevices.earbuds()
 
     override fun usb(address: String): ControlLink {
         if (address.startsWith("usb:35d8:")) {
             val moondrop = MoondropUsbHid.interfaces().firstOrNull { MoondropUsbHid.key(it) == address }
                 ?: throw IOException("the Moondrop USB product is no longer connected")
             return MoondropUsbLink(moondrop)
+        }
+        if (address.startsWith(Btd700Usb.KEY_PREFIX)) {
+            return MoondropUsbLink(Btd700Usb.path(address) ?: throw IOException("the BTD 700 is no longer connected"), "Sennheiser")
+        }
+        if (address.startsWith(JabraLinkUsb.KEY_PREFIX)) {
+            return MoondropUsbLink(JabraLinkUsb.path(address) ?: throw IOException("the Jabra Link 390 is no longer connected"), "Jabra")
         }
         val path = BoseUsbHid.interfaces().firstOrNull { BoseUsbHid.key(it) == address }
             ?: throw IOException("the Bose USB headset is no longer connected")

@@ -82,7 +82,7 @@ internal object MoondropUsbHid {
     /** Never put the device path itself into settings or a report. */
     fun key(path: String): String = "usb:35d8:" + path.lowercase().hashCode().toUInt().toString(16)
 
-    fun interfaces(): List<String> {
+    fun interfaces(prefix: String = INTERFACE_PREFIX): List<String> {
         val size = entry<(COpaquePointer?, COpaquePointer?, COpaquePointer?, UInt) -> UInt>(cfg, "CM_Get_Device_Interface_List_SizeW") ?: return emptyList()
         val list = entry<(COpaquePointer?, COpaquePointer?, COpaquePointer?, UInt, UInt) -> UInt>(cfg, "CM_Get_Device_Interface_ListW") ?: return emptyList()
         val guid = comGuid("4d1e55b2-f16f-11cf-88cb-001111000030")
@@ -100,7 +100,7 @@ internal object MoondropUsbHid {
                     var offset = 0
                     while (offset < length.value.toInt() && buffer[offset] != 0.toUShort()) {
                         val path = (buffer + offset)!!.toKString()
-                        if (path.startsWith(INTERFACE_PREFIX, ignoreCase = true)) paths += path
+                        if (path.startsWith(prefix, ignoreCase = true)) paths += path
                         offset += path.length + 1
                     }
                     paths
@@ -136,10 +136,10 @@ internal object MoondropUsbHid {
         val freeData = entry<(COpaquePointer?) -> UByte>(hid, "HidD_FreePreparsedData") ?: throw IOException("Windows' HID support is unavailable")
         val getCaps = entry<(COpaquePointer?, COpaquePointer?) -> Int>(hid, "HidP_GetCaps") ?: throw IOException("Windows' HID support is unavailable")
         val data = alloc<COpaquePointerVar>()
-        if (getData(handle, data.ptr) == 0.toUByte()) throw IOException("could not read the Moondrop USB HID descriptor")
+        if (getData(handle, data.ptr) == 0.toUByte()) throw IOException("could not read the USB HID descriptor")
         try {
             val caps = allocArray<UShortVar>(32)
-            if (getCaps(data.value, caps) != 0x00110000) throw IOException("unsupported Moondrop USB HID report layout")
+            if (getCaps(data.value, caps) != 0x00110000) throw IOException("unsupported USB HID report layout")
             Triple(caps[1].toInt(), caps[2].toInt(), caps[3].toInt())
         } finally {
             freeData(data.value)
@@ -154,7 +154,8 @@ internal object MoondropUsbHid {
     }
 }
 
-internal class MoondropUsbLink(private val path: String) : ControlLink {
+/** The HID channel of a Moondrop product, and of the other USB products whose frames are whole reports; [maker] names it in errors. */
+internal class MoondropUsbLink(private val path: String, private val maker: String = "Moondrop") : ControlLink {
     private class Device(val handle: COpaquePointer, val inputSize: Int, val outputSize: Int)
 
     private val state = Mutex()
@@ -164,12 +165,12 @@ internal class MoondropUsbLink(private val path: String) : ControlLink {
     override suspend fun connect(): Unit = withContext(Dispatchers.IO) {
         val handle = CreateFileW(path, GENERIC_READ.toUInt() or GENERIC_WRITE.toUInt(), FILE_SHARE_READ.toUInt() or FILE_SHARE_WRITE.toUInt(),
             null, OPEN_EXISTING.toUInt(), FILE_FLAG_OVERLAPPED.toUInt(), null)
-        if (handle == null || handle == INVALID_HANDLE_VALUE) throw IOException("could not open the Moondrop USB product (Windows error ${GetLastError()})")
+        if (handle == null || handle == INVALID_HANDLE_VALUE) throw IOException("could not open the $maker USB product (Windows error ${GetLastError()})")
         var installed = false
         try {
             val (_, inputSize, outputSize) = MoondropUsbHid.caps(handle)
             state.withLock {
-                if (closed || device != null) throw IOException("the Moondrop USB channel is already opened or closed")
+                if (closed || device != null) throw IOException("the $maker USB channel is already opened or closed")
                 device = Device(handle, inputSize, outputSize)
                 installed = true
             }
@@ -182,10 +183,10 @@ internal class MoondropUsbLink(private val path: String) : ControlLink {
     override suspend fun send(frame: ByteArray): Unit = withContext(Dispatchers.IO) {
         val opened = duplicate()
         try {
-            require(frame.size <= opened.outputSize) { "a Moondrop USB report of ${frame.size} bytes does not fit ${opened.outputSize}" }
+            require(frame.size <= opened.outputSize) { "a $maker USB report of ${frame.size} bytes does not fit ${opened.outputSize}" }
             val output = frame.copyOf(opened.outputSize)
             val sent = withTimeoutOrNull(2_000) { transfer(opened.handle, output, write = true) }
-            if (sent != output.size) throw IOException("could not send a complete Moondrop USB report")
+            if (sent != output.size) throw IOException("could not send a complete $maker USB report")
         } finally {
             CloseHandle(opened.handle)
         }
@@ -197,7 +198,7 @@ internal class MoondropUsbLink(private val path: String) : ControlLink {
             val input = ByteArray(opened.inputSize)
             while (true) {
                 val count = transfer(opened.handle, input, write = false)
-                if (count == 0) throw IOException("the Moondrop USB channel closed")
+                if (count == 0) throw IOException("the $maker USB channel closed")
                 emit(input.copyOf(count))
             }
         } finally {
@@ -215,12 +216,12 @@ internal class MoondropUsbLink(private val path: String) : ControlLink {
 
     /** Hold a handle for the duration of each reader or writer even if close() runs on another thread. */
     private suspend fun duplicate(): Device = state.withLock {
-        val opened = device ?: throw IOException("the Moondrop USB channel is closed")
+        val opened = device ?: throw IOException("the $maker USB channel is closed")
         memScoped {
             val out = alloc<COpaquePointerVar>()
             val process = GetCurrentProcess()
             if (DuplicateHandle(process, opened.handle, process, out.ptr, 0u, 0, DUPLICATE_SAME_ACCESS.toUInt()) == 0)
-                throw IOException("could not keep the Moondrop USB channel open (Windows error ${GetLastError()})")
+                throw IOException("could not keep the $maker USB channel open (Windows error ${GetLastError()})")
             Device(out.value!!, opened.inputSize, opened.outputSize)
         }
     }
@@ -238,19 +239,19 @@ internal class MoondropUsbLink(private val path: String) : ControlLink {
                     else ReadFile(handle, data, bytes.size.toUInt(), count.ptr, overlapped.ptr)
                 if (started != 0) return@memScoped count.value.toInt()
                 val error = GetLastError()
-                if (error != ERROR_IO_PENDING.toUInt()) throw IOException("Moondrop USB I/O failed (Windows error $error)")
+                if (error != ERROR_IO_PENDING.toUInt()) throw IOException("$maker USB I/O failed (Windows error $error)")
                 var pending = true
                 try {
                     var wait: UInt
                     do {
                         currentCoroutineContext().ensureActive()
-                        if (state.withLock { closed }) throw IOException("the Moondrop USB channel is closed")
+                        if (state.withLock { closed }) throw IOException("the $maker USB channel is closed")
                         wait = WaitForSingleObject(event, 100u)
                     } while (wait == WAIT_TIMEOUT.toUInt())
-                    if (wait != WAIT_OBJECT_0.toUInt()) throw IOException("could not wait for the Moondrop USB report (Windows error ${GetLastError()})")
+                    if (wait != WAIT_OBJECT_0.toUInt()) throw IOException("could not wait for the $maker USB report (Windows error ${GetLastError()})")
                     pending = false
                     if (GetOverlappedResult(handle, overlapped.ptr, count.ptr, 0) == 0)
-                        throw IOException("Moondrop USB I/O failed (Windows error ${GetLastError()})")
+                        throw IOException("$maker USB I/O failed (Windows error ${GetLastError()})")
                     count.value.toInt()
                 } finally {
                     if (pending) {

@@ -376,14 +376,6 @@ public class JabraSession(public val model: JabraModel) : SessionTalk<JabraPacke
         return false
     }
 
-    /** The ASCII string after a length byte (the version reply), else the whole payload as text. */
-    private fun text(body: ByteArray): String {
-        if (body.isEmpty()) return ""
-        val n = body[0].toInt() and 0xFF
-        val chars = if (n in 1 until body.size) body.copyOfRange(1, 1 + minOf(n, body.size - 1)) else body.copyOfRange(1, body.size)
-        return chars.takeWhile { it.toInt() != 0 }.toByteArray().decodeToString().trim()
-    }
-
     // ---- state ----------------------------------------------------------------------------------------------------------------------------------------
 
     private fun u8(key: String, at: Int): Int? = replies[key]?.getOrNull(at)?.toInt()?.and(0xFF)
@@ -666,6 +658,14 @@ public class JabraSession(public val model: JabraModel) : SessionTalk<JabraPacke
     }
 
     public companion object {
+        /** The ASCII string after a length byte (the version reply), else the whole payload as text. */
+        internal fun text(body: ByteArray): String {
+            if (body.isEmpty()) return ""
+            val n = body[0].toInt() and 0xFF
+            val chars = if (n in 1 until body.size) body.copyOfRange(1, 1 + minOf(n, body.size - 1)) else body.copyOfRange(1, body.size)
+            return chars.takeWhile { it.toInt() != 0 }.toByteArray().decodeToString().trim()
+        }
+
         private const val REPLY_MS = 1_000L
         private const val GAP_MS = 20L
         private const val NACK = 0xFE

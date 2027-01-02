@@ -41,7 +41,7 @@ internal class HomeScreen(
         } else {
             Column(left + right, 16f)
         }
-        return Column(listOf(header, body) + listOfNotNull(if (battery == null && noise == null) Label(s.text("reading"), color = theme.secondaryText) else null), 16f)
+        return Column(listOf(header, body) + listOfNotNull(if (battery == null && noise == null && extra.isEmpty()) Label(s.text("reading"), color = theme.secondaryText) else null), 16f)
     }
 
     private fun header(): Widget {

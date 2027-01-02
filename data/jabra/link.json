@@ -1,0 +1,7 @@
+{
+ "_about": "Jabra's Link 390 USB dongle (docs/jabra/PROTOCOL.md, \"The Link 390 USB dongle\"): GNP packets in the reports of a vendor-defined HID collection, each one packet behind the report id. Measured on a Link 390 with firmware 3.3.16 and an Evolve2 55 behind it: the dongle answers under its own address, hands packets for the headset's address on, and refuses a packet whose source is the phone's address. The report id and the addresses agree with the open-source projects jabra-battery and Jabridge (docs/UPSTREAM.md).",
+ "source": "https://github.com/etix/jabra-battery, https://github.com/Watchdog0x/jabridge",
+ "product": "Jabra Link 390",
+ "usb": {"vendor": "0B0E", "usage_page": "FF00", "report_id": "05"},
+ "addresses": {"dongle": "01", "computer": "00"}
+}

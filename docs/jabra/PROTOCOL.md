@@ -229,6 +229,21 @@ the research notes on `zi4`/`d3a`, which say the sender normally disables the ch
 on GNP?), FF ANC's gain and balance (`0A/02` and `0A/03`), MyControls' table (`0D`) and the voice language and assistant plugins; checked: the plugins' parsers, which give the bytes but no meaning for the values, and
 `GaiaDeviceAmbienceModeHandler`, whose body did not decompile. The Sound tab's presets are the six Sound+ percentages of each band's own maximum.
 
+## The Link 390 USB dongle
+
+Sources: the open-source projects [jabra-battery](https://github.com/etix/jabra-battery) and [Jabridge](https://github.com/Watchdog0x/jabridge), and reads from a real Link 390 (firmware 3.3.16) with an Evolve2 55
+(firmware 1.6.3) behind it, on Windows. Code: `JabraLinkSession`, numbers in `data/jabra/link.json`.
+
+The dongle (vendor id `0B0E`, product id `2E51` on the one tried) has a vendor-defined HID collection, usage page `FF00`, with 64-byte reports. A report is `05` and one GNP packet, padded with zeros.
+
+- **Addresses.** The dongle answers at `01` and hands packets for the headset, `04`, on. The source must be `00`: a packet from the phone's address `09` was refused (main `FE`, detail `F5`), and so was one for the address `08`.
+- **The headset.** Its product id (`02/11` at address `04`) picks the model, and the headset then gets the same `JabraSession` as over Bluetooth. The Evolve2 55 answered the product id, firmware, battery, all six ambience reads,
+  the loop and the equalizer with the layouts described above, within 15 to 150 ms.
+- **Coming and going.** PairFree reads the product id again at each poll and after an event it cannot place. Two unanswered reads in a row mean that no headset is there; a refusal means so at once.
+- **Other programs.** Every program that has the collection open sees all answers. PairFree takes an answer only when it has a request with that sequence number, address and command waiting. Its own reads use the sequence numbers 251 to 255.
+
+These were reads only. The dongle's owner has since tested switching settings in the built program; which ones was not noted.
+
 ## Checks for this research commit
 
 The repository Python suite passed: **141 tests** (`python -m unittest discover -s tools`). A separate read-only research validator checked all JSON, every profile/catalog/setting reference against the decoded forms, model coverage, command ranges, the 12 native framing fixtures and four native EQ cases, and documentation links. Its script is `E:\Builds\research\jabra-2026-11-09\validate_research.py`. These checks validate the documentation/data and encoder observations; they are not device acceptance tests. No Android production code changed, so no Android build is claimed.

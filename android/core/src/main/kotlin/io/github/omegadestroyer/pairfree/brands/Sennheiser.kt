@@ -14,6 +14,7 @@ import io.github.omegadestroyer.pairfree.eq.SennheiserBandEq
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
 import io.github.omegadestroyer.pairfree.protocol.Model
 import io.github.omegadestroyer.pairfree.protocol.SessionTalk
+import io.github.omegadestroyer.pairfree.protocol.sennheiser.Btd700Session
 import io.github.omegadestroyer.pairfree.protocol.sennheiser.Gaia2Models
 import io.github.omegadestroyer.pairfree.protocol.sennheiser.Gaia2Session
 import io.github.omegadestroyer.pairfree.protocol.sennheiser.Gaia2Wire
@@ -30,7 +31,7 @@ import io.github.omegadestroyer.pairfree.protocol.widget.NoiseChoice
 /**
  * Sennheiser's GAIA v3 products (docs/sennheiser/PROTOCOL.md): the Accentum family, CX 200/Plus/500, Momentum 4, Momentum Sport and Momentum True Wireless 3 and 4
  * from Smart Control 4.9.4, and the Momentum 5, Momentum True Wireless 5, HDB 630 and HDR 275 from Smart Control Plus 1.6.3; and the GAIA v2 headphones Smart Control opens
- * over the serial port (CX 350BT, HD 250BT to HD 458BT, IE 80S BT). Not tried on any of them.
+ * over the serial port (CX 350BT, HD 250BT to HD 458BT, IE 80S BT). Not tried on any of them. The BTD 700 dongle is a wired device that the desktop's transport lists.
  */
 object SennheiserSpec : BrandSpec(Brand.SENNHEISER) {
     override val officialApp = "Sennheiser Smart Control"
@@ -49,6 +50,10 @@ object SennheiserSpec : BrandSpec(Brand.SENNHEISER) {
      * (docs/sennheiser/PROTOCOL.md section 6). The link runs Sennheiser's own bonding steps when the earbuds are not bonded for LE.
      */
     override suspend fun open(env: OpenEnv, device: Paired, driver: BrandDriver): ControlLink {
+        if (device.wired) {
+            env.note("USB HID")
+            return env.hold(env.transport.usb(device.address)).apply { connect() }
+        }
         val ble = bleOf(device)
         val transport = env.transport
         if (ble == null || !transport.hasLe) return super.open(env, device, driver)
@@ -83,14 +88,14 @@ object SennheiserSpec : BrandSpec(Brand.SENNHEISER) {
             ?: NautilusModels.fromName(name)?.let { Paired(address, name, Brand.SENNHEISER, NautilusWire.SPP_UUID, it.name) }
             ?: uuids.firstOrNull { it.equals(SennheiserWire.CLASSIC_UUID, ignoreCase = true) }?.let { Paired(address, name, Brand.SENNHEISER, SennheiserWire.CLASSIC_UUID, null) }
 
-    override fun model(device: Paired, state: EarbudState): Model? = SennheiserModels.model(device.name) ?: SennheiserModels.ALL.firstOrNull { it.name == device.model }?.let { SennheiserModels.model(it.names.first()) }
+    override fun model(device: Paired, state: EarbudState): Model? = if (device.wired) Btd700Session.MODEL else SennheiserModels.model(device.name) ?: SennheiserModels.ALL.firstOrNull { it.name == device.model }?.let { SennheiserModels.model(it.names.first()) }
         ?: Gaia2Models.model(device.name) ?: Gaia2Models.ALL.firstOrNull { it.name == device.model }?.let { Gaia2Models.model(it.names.first()) }
         ?: NautilusModels.model(device.name) ?: NautilusModels.ALL.firstOrNull { it.name == device.model }?.let { NautilusModels.model(it.names.first()) }
 
     override fun driver(device: Paired, host: DriverHost): BrandDriver = SennheiserDriver(host, device)
 
     /** A model with a product file in Smart Control has noise control by what the file lists; one without (the Momentum 5...) only by what it answers. */
-    override fun noiseOffline(device: Paired): List<NoiseChoice>? = if (Gaia2Models.ALL.any { it.name == device.model } || NautilusModels.ALL.any { it.name == device.model }) emptyList() else SennheiserModels.ALL.firstOrNull { it.name == device.model }?.let { m ->
+    override fun noiseOffline(device: Paired): List<NoiseChoice>? = if (device.wired || Gaia2Models.ALL.any { it.name == device.model } || NautilusModels.ALL.any { it.name == device.model }) emptyList() else SennheiserModels.ALL.firstOrNull { it.name == device.model }?.let { m ->
         val properties = m.properties ?: return null
         if (SennheiserCommands.ANC_STATUS in properties && SennheiserCommands.TRANSPARENCY_STATUS in properties) three() else emptyList()
     }
@@ -110,6 +115,7 @@ class SennheiserDriver(host: DriverHost, private val device: Paired) : TalkDrive
     private val nautilus get() = NautilusModels.ALL.firstOrNull { it.name == device.model } ?: NautilusModels.fromName(device.name)
 
     override fun talk(opened: ControlLink): SessionTalk<ByteArray> {
+        if (device.wired) return Btd700Session()
         val v3 = SennheiserModels.ALL.firstOrNull { it.name == device.model } ?: SennheiserModels.fromName(device.name)
         if (v3 == null) legacy?.let { return Gaia2Session(it, ble = it.ble) }
         if (v3 == null) nautilus?.let { return NautilusSession(it) }
@@ -154,6 +160,18 @@ class SennheiserDriver(host: DriverHost, private val device: Paired) : TalkDrive
                 appendLine()
                 appendLine("The last answer to each property PairFree read (name: payload as hex):")
                 reportReplies(old.replies)
+            }
+        }
+        (talk as? Btd700Session)?.let { dongle ->
+            return buildString {
+                reportHead(info)
+                appendLine("Brand:           Sennheiser (USB dongle)")
+                appendLine("Model:           ${Btd700Session.NAME}")
+                appendLine("Firmware:        ${dongle.firmware ?: "unknown"}")
+                reportApp(info)
+                appendLine()
+                appendLine("The last answer to each command PairFree read (number: payload as hex):")
+                reportReplies(dongle.replies)
             }
         }
         val session = session ?: return null

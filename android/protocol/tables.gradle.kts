@@ -2248,6 +2248,10 @@ abstract class GenerateSennheiserTables : DefaultTask() {
     @get:PathSensitive(PathSensitivity.NONE)
     abstract val nautilusJson: RegularFileProperty
 
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val btd700Json: RegularFileProperty
+
     @get:Input
     abstract val packageName: Property<String>
 
@@ -2418,6 +2422,18 @@ abstract class GenerateSennheiserTables : DefaultTask() {
         out.appendLine(")")
         out.appendLine()
         @Suppress("UNCHECKED_CAST")
+        val btd = JsonSlurper().parse(btd700Json.get().asFile) as Map<String, Any?>
+        out.appendLine("/** The BTD 700 USB dongle's HID collection, report markers, commands and codec bits (data/sennheiser/btd700.json). */")
+        out.appendLine("public object Btd700Wire {")
+        for ((section, suffix) in listOf("usb" to "", "markers" to "_MARKER", "commands" to "")) {
+            @Suppress("UNCHECKED_CAST")
+            for ((k, v) in btd.getValue(section) as Map<String, Any?>) out.appendLine("    public const val ${k.uppercase()}$suffix: Int = ${hex(v)}")
+        }
+        out.appendLine("    /** The codecs by their bit, the lowest first. */")
+        out.appendLine("    public val CODECS: List<String> = ${strings(btd["codecs"])}")
+        out.appendLine("}")
+        out.appendLine()
+        @Suppress("UNCHECKED_CAST")
         val ntransport = nautilus.getValue("transport") as Map<String, Any?>
         out.appendLine("/** The Nautilus headphones (data/sennheiser/nautilus.json): their serial service. */")
         out.appendLine("public object NautilusWire {")
@@ -2503,6 +2519,7 @@ val generateSennheiserTables = tasks.register<GenerateSennheiserTables>("generat
     touchJson = rootProject.layout.projectDirectory.file("../data/sennheiser/touch.json")
     gaia2Json = rootProject.layout.projectDirectory.file("../data/sennheiser/gaia2.json")
     nautilusJson = rootProject.layout.projectDirectory.file("../data/sennheiser/nautilus.json")
+    btd700Json = rootProject.layout.projectDirectory.file("../data/sennheiser/btd700.json")
     packageName = "io.github.omegadestroyer.pairfree.protocol.sennheiser"
     outputDir = layout.buildDirectory.dir("generated/sennheiser")
 }

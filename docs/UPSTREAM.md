@@ -338,3 +338,8 @@ also has a counterpart in `protocol/airoha/AirohaPeq.kt`; see [the remaining AH 
 profile) and `017D` (connected device names), and reads a 32-byte profile name in `001A`. The ARM64 app provides the command layouts and
 model gates. On PerL Pro 450215 we verified a gain edit, switching profiles, changing Personalised mode
 and restoring the starting values over Windows SPP. No provisioning service or credentials are bundled.
+
+## btd700-tray and btd700ctl (Sennheiser's BTD 700 dongle)
+
+[btd700-tray](https://github.com/phatnguyen-v1/btd700-tray) (MIT) and [btd700ctl](https://github.com/sobalap/btd700ctl) (LGPL 2.1) name the dongle's report layout and command numbers. No code was taken from either; `data/sennheiser/btd700.json` holds the numbers and
+[`docs/sennheiser/PROTOCOL.md`](sennheiser/PROTOCOL.md) section 8 the meaning of each byte. The reads were checked on a real dongle with firmware 3.17.0. The factory reset (`13`) is left out on purpose.

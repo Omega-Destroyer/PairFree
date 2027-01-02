@@ -72,7 +72,7 @@ private class HuaweiDriver(host: DriverHost, private val product: HuaweiProduct)
         val packets = all.filter(current::isEqWrite)
         if (packets.isNotEmpty()) send(current, packets, current.eqReadBack(), EQ_WRITE)
         // The ear tip fit test's start comes through here too (BrandDriver.startFitTest).
-        else if (all.isNotEmpty() && all.all { it.service shl 8 or it.command == HuaweiCommand.FIT_SET }) send(current, all, emptyList())
+        else if (all.isNotEmpty() && all.all { (it.service shl 8 or it.command).let { op -> op == HuaweiCommand.FIT_SET || op == HuaweiCommand.FIT_VOLUME } }) send(current, all, emptyList())
     }
 
     override fun report(info: ReportInfo): String? {

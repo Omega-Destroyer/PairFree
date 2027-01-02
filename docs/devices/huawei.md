@@ -11,7 +11,7 @@ for it, so firmware decides what you see.
 What PairFree shows, where the model has it:
 - **Home:** the battery (each earbud and the case), noise control with its levels, wind noise reduction, and the switches such as head gestures,
   drop reminders, spatial audio and smart charging.
-- **Fit test:** the ear tip fit test, on the models Huawei gives it (the phone plays a sound; Android only).
+- **Fit test:** the ear tip fit test, on the models Huawei gives it (the phone or computer plays a sound while the earbuds measure; untried with PairFree's own sound).
 - **Sound:** the earbuds' equalizer sounds, your own ten-band curve and the saved ones (with deleting), low latency, sound quality or connection, HD calls
   and the recording pickup mode.
 - **Controls:** double and triple tap, press and hold, swipe and pinch, with the choices Huawei offers for each model.

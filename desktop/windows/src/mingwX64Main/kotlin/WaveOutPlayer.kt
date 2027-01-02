@@ -84,11 +84,32 @@ class WaveOutPlayer(
             buffer[4 * i + 2] = right.toByte()
             buffer[4 * i + 3] = (right shr 8).toByte()
         }
+        send(buffer, bytes, RATE, loop, mine, onEnd)
+    }
+
+    override fun playLoop(mono: FloatArray, rate: Int, volume: Double?) {
+        stop()
+        if (mono.isEmpty()) return
+        volume?.let { SystemVolume.begin(it.toFloat()) }
+        val bytes = mono.size * 4
+        val buffer = nativeHeap.allocArray<ByteVar>(bytes)
+        for (i in mono.indices) {
+            val v = (mono[i] * 32767.0f).toInt()
+            buffer[4 * i] = v.toByte()
+            buffer[4 * i + 1] = (v shr 8).toByte()
+            buffer[4 * i + 2] = v.toByte()
+            buffer[4 * i + 3] = (v shr 8).toByte()
+        }
+        send(buffer, bytes, rate, true, generation) {}
+    }
+
+    /** Hands a 16-bit stereo [buffer], which this then owns, to the default output. */
+    private fun send(buffer: CPointer<ByteVar>, bytes: Int, rate: Int, loop: Boolean, mine: Int, onEnd: () -> Unit) {
         val format = nativeHeap.alloc<WAVEFORMATEX>()
         format.wFormatTag = 1u
         format.nChannels = 2u
-        format.nSamplesPerSec = RATE.convert()
-        format.nAvgBytesPerSec = (RATE * 4).convert()
+        format.nSamplesPerSec = rate.convert()
+        format.nAvgBytesPerSec = (rate * 4).convert()
         format.nBlockAlign = 4u
         format.wBitsPerSample = 16u
         format.cbSize = 0u

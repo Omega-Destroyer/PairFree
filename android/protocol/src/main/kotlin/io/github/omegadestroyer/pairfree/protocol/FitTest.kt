@@ -1,5 +1,9 @@
 package io.github.omegadestroyer.pairfree.protocol
 
+import io.github.omegadestroyer.pairfree.protocol.huawei.HuaweiFitSound
+import io.github.omegadestroyer.pairfree.protocol.qcy.QcyFitSound
+import io.github.omegadestroyer.pairfree.protocol.tozo.TozoFitSound
+
 /**
  * A session whose earbuds have an ear tip fit test (docs/DESIGN.md, Device): the earbuds run the test themselves, and the result lands in
  * [EarbudState.fit]. The shared fit test screen and the connection need nothing else, so a brand offers the test by implementing this and setting
@@ -14,8 +18,25 @@ public interface FitTest {
     public fun startFitTest(): List<ByteArray>?
 }
 
-/** The sounds a phone plays for earbuds that measure a fit against one: QCY's and Huawei's clip, and TOZO's. */
-public enum class FitSoundKind { COMPACTNESS, TOZO }
+/**
+ * The sounds a phone plays for earbuds that measure a fit against one: QCY's, TOZO's and Huawei's (which its app plays at 8 of Android's 15 volume steps,
+ * or at the top where the earbuds ask for it). [volume] is the share of the top media volume the test needs, or null to leave the volume as it is.
+ */
+public enum class FitSoundKind(public val volume: Double?) {
+    COMPACTNESS(null), TOZO(null), HUAWEI(8.0 / 15), HUAWEI_LOUD(1.0);
+
+    /** The sound as mono samples at [RATE] Hz, to be played over and over until the test ends. */
+    public fun make(): FloatArray = when (this) {
+        COMPACTNESS -> QcyFitSound.make(RATE, 5)
+        TOZO -> TozoFitSound.make(RATE, TozoFitSound.SECONDS)
+        HUAWEI, HUAWEI_LOUD -> HuaweiFitSound.make(RATE, HuaweiFitSound.SECONDS)
+    }
+
+    public companion object {
+        /** The rate the sounds are made at: their spectra lie below half of it. */
+        public const val RATE: Int = 16_000
+    }
+}
 
 /**
  * The result of an ear tip fit test (docs/soundpeats/PROTOCOL.md section 11): one byte per earbud in a

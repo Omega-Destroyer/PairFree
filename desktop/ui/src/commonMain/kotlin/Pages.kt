@@ -5,6 +5,7 @@ import io.github.omegadestroyer.pairfree.brands.modelOf
 import io.github.omegadestroyer.pairfree.protocol.Command
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
 import io.github.omegadestroyer.pairfree.protocol.FitResult
+import io.github.omegadestroyer.pairfree.protocol.FitSoundKind
 import io.github.omegadestroyer.pairfree.eq.EqState
 import io.github.omegadestroyer.pairfree.protocol.hearing.HearingEq
 import io.github.omegadestroyer.pairfree.protocol.hearing.HearingTable
@@ -55,6 +56,8 @@ internal class FitTestPage(
 ) : Page(s, theme, onClose) {
     private var runStarted: kotlin.time.TimeMark? = null
     private var switchingAnc = false
+    /** The sound the earbuds measure against is playing (FitSoundKind). */
+    private var playing = false
 
     private val testing get() = runStarted?.let { it.elapsedNow().inWholeMilliseconds < NO_RESULT_MS } == true && !gotResult
     private var gotResult = false
@@ -71,12 +74,20 @@ internal class FitTestPage(
     }
 
     /** The page keeps drawing while a test runs, and before one starts to follow the sound on the computer. */
-    override val animating: Boolean get() = runStarted == null || testing
+    override val animating: Boolean get() = runStarted == null || testing || playing
 
     /** A running test moves every frame; before it starts, only the sound check every half second. */
     override val frameDelayMs: Int get() = if (testing) 50 else 500
 
+    /** Starts the sound when the earbuds want one and stops it with the test, putting back a volume it changed. */
+    private fun sound(wanted: Boolean, kind: FitSoundKind) {
+        if (wanted == playing) return
+        playing = wanted
+        if (wanted) tones.playLoop(kind.make(), FitSoundKind.RATE, kind.volume) else tones.end()
+    }
+
     override fun stop() {
+        sound(false, FitSoundKind.COMPACTNESS)
         runStarted = null
         gotResult = false
         switchingAnc = false
@@ -92,6 +103,7 @@ internal class FitTestPage(
         val elapsed = run?.elapsedNow()?.inWholeMilliseconds ?: 0L
         val timedOut = run != null && result == null && elapsed >= NO_RESULT_MS
         val busy = run != null && result == null && !timedOut
+        sound(busy && state.fitSound, state.fitSoundKind)
         val art = deviceArt(state.firmware?.code, device.name).bud
         fun bud(sideKey: String, mirrored: Boolean, fit: FitResult.Fit?): Widget {
             val (text, color) = when {

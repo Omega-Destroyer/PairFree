@@ -6,6 +6,7 @@ import io.github.omegadestroyer.pairfree.protocol.Command
 import io.github.omegadestroyer.pairfree.protocol.EarbudState
 import io.github.omegadestroyer.pairfree.protocol.Fed
 import io.github.omegadestroyer.pairfree.protocol.FitResult
+import io.github.omegadestroyer.pairfree.protocol.FitSoundKind
 import io.github.omegadestroyer.pairfree.protocol.FitTest
 import io.github.omegadestroyer.pairfree.protocol.Form
 import io.github.omegadestroyer.pairfree.protocol.Pacing
@@ -45,6 +46,9 @@ public class HuaweiTalk(private val product: HuaweiProduct, clock: () -> HuaweiC
     private var fitRight: FitResult.Fit? = null
     private var fitRunning = false
     private var fitDone = false
+    /** The earbuds accepted the start, so the phone plays its sound now; and whether they asked for it at full volume. */
+    private var fitAccepted = false
+    private var fitLoud = false
     private var lights: ByteArray? = null
     private var cycles: Pair<Int, Int>? = null
     private val scenes = if (product.has("smart_scenario") && !reportOnly) HuaweiScenes(clock) else null
@@ -92,19 +96,24 @@ public class HuaweiTalk(private val product: HuaweiProduct, clock: () -> HuaweiC
 
     override val pacing: Pacing = Pacing(replyMs = 650, gapMs = 35)
     override val state: EarbudState
-        get() = EarbudState(values.toMap(), noiseModeValues = product.noiseModes, fit = fit, fitTest = hasFit, fitSound = hasFit)
+        get() = EarbudState(values.toMap(), noiseModeValues = product.noiseModes, fit = fit, fitTest = hasFit, fitSound = hasFit && fitRunning && fitAccepted,
+            fitSoundKind = if (fitLoud) FitSoundKind.HUAWEI_LOUD else FitSoundKind.HUAWEI)
 
     private val hasFit: Boolean get() = product.has("fit") && !reportOnly
     override val fitTest: FitTest? get() = if (hasFit) this else null
 
-    /** The maker's app plays a sound, then starts the earbuds' own check; each earbud's answer comes on its own (`2B 27`). */
+    /**
+     * As the maker's app does: ask how loud the sound must be (`2B 37`), start the earbuds' own check, and play the sound once they answer that they started
+     * ([fitSound][EarbudState.fitSound]); each earbud's result comes on its own (`2B 27`).
+     */
     override fun startFitTest(): List<ByteArray>? {
         if (!hasFit) return null
         fit = null
         fitLeft = null
         fitRight = null
         fitRunning = true
-        return listOf(fitStart.bytes())
+        fitAccepted = false
+        return listOf(fitVolume.bytes(), fitStart.bytes())
     }
 
     private fun fitResult(value: Int) {
@@ -254,8 +263,8 @@ public class HuaweiTalk(private val product: HuaweiProduct, clock: () -> HuaweiC
             (isRead(message) || (!reportOnly && (isEqWrite(message) || isFitMessage(message) ||
                 scenes?.allows(message) == true || permittedSettingsWrite(message))))
 
-    private fun isFitMessage(message: HuaweiPacket): Boolean = hasFit && message.op == HuaweiCommand.FIT_SET &&
-        message.fields.size == 1 && message.fields[0].tag in setOf(1, 3) && message.fields[0].value.isEmpty()
+    private fun isFitMessage(message: HuaweiPacket): Boolean = hasFit && message.fields.size == 1 && message.fields[0].value.isEmpty() &&
+        (message.op == HuaweiCommand.FIT_SET && message.fields[0].tag in setOf(1, 3) || message.op == HuaweiCommand.FIT_VOLUME && message.fields[0].tag == 1)
 
     override fun feed(bytes: ByteArray): Fed {
         val packets = parser.feed(bytes)
@@ -305,6 +314,15 @@ public class HuaweiTalk(private val product: HuaweiProduct, clock: () -> HuaweiC
                 }
             } else if (op == HuaweiCommand.PEER_LIST && product.has("multipoint")) {
                 if (peers.receive(packet)) changed = true
+            } else if (op == HuaweiCommand.FIT_VOLUME && hasFit) {
+                fitLoud = packet.scalar(1) == 1
+                reports[op] = packet
+                changed = true
+            } else if (op == HuaweiCommand.FIT_SET && hasFit && fitRunning) {
+                // The app reads the status from tag 2, where nothing there counts as 0, and plays only for 0.
+                fitAccepted = (packet.scalar(2) ?: 0) == 0
+                reports[op] = packet
+                changed = true
             } else if (op == HuaweiCommand.FIT_RESULT && hasFit) {
                 packet.scalar(1)?.let { fitResult(it); changed = true }
             } else if (op == HuaweiCommand.PEER_EVENT && product.has("multipoint")) {
@@ -691,6 +709,7 @@ public class HuaweiTalk(private val product: HuaweiProduct, clock: () -> HuaweiC
         val pairNew = huaweiWrite(HuaweiCommand.PAIR_NEW, 1 to 1)
         fun lightWrite(call: Int, media: Int): HuaweiPacket =
             huaweiPacket(HuaweiCommand.LIGHT, listOf(HuaweiTlv(2, byteArrayOf(0, call.toByte(), 1, media.toByte()))))
+        val fitVolume = huaweiRead(HuaweiCommand.FIT_VOLUME, 1)
         val fitStart = huaweiRead(HuaweiCommand.FIT_SET, 1)
         val fitEnd = huaweiRead(HuaweiCommand.FIT_SET, 3)
         val HEAD_ACTIONS = mapOf("hw_nod" to 3, "hw_shake" to 4)

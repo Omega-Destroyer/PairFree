@@ -2,6 +2,7 @@ package io.github.omegadestroyer.pairfree.protocol.huawei
 
 import io.github.omegadestroyer.pairfree.protocol.Command
 import io.github.omegadestroyer.pairfree.protocol.FitResult
+import io.github.omegadestroyer.pairfree.protocol.FitSoundKind
 import io.github.omegadestroyer.pairfree.protocol.Identify
 import io.github.omegadestroyer.pairfree.protocol.Maker
 import io.github.omegadestroyer.pairfree.protocol.Setting
@@ -279,13 +280,25 @@ class HuaweiTest {
 
     @Test fun theFitTestStartsAndEndsAsTheAppDoes() {
         val pro = talk("FreeBuds Pro 4")
-        val start = pro.startFitTest()!!.single()
-        assertArrayEquals(huaweiRead(0x2b26, 1).bytes(), start)
+        val start = pro.startFitTest()!!
+        assertArrayEquals(huaweiRead(0x2b37, 1).bytes(), start[0])
+        assertArrayEquals(huaweiRead(0x2b26, 1).bytes(), start[1])
+        assertTrue(pro.allowed(huaweiRead(0x2b37, 1)))
         assertTrue(pro.allowed(huaweiRead(0x2b26, 1)))
+        // The sound waits for the earbuds to say they started, and is loud only where they ask.
+        assertFalse(pro.state.fitSound)
+        assertEquals(FitSoundKind.HUAWEI, pro.state.fitSoundKind)
+        pro.receive(huaweiWrite(0x2b37, 1 to 1))
+        assertEquals(FitSoundKind.HUAWEI_LOUD, pro.state.fitSoundKind)
+        pro.receive(huaweiWrite(0x2b26, 2 to 2))
+        assertFalse(pro.state.fitSound)
+        pro.receive(huaweiWrite(0x2b26, 2 to 0))
+        assertTrue(pro.state.fitSound)
         pro.receive(huaweiWrite(0x2b27, 1 to 0))
         assertNull(pro.state.fit)
         pro.receive(huaweiWrite(0x2b27, 1 to 3))
         assertEquals(FitResult(FitResult.Fit.GOOD, FitResult.Fit.NOT_FIT), pro.state.fit)
+        assertFalse(pro.state.fitSound)
         val end = pro.takeOutbox().first()
         assertArrayEquals(huaweiRead(0x2b26, 3).bytes(), end.bytes())
         assertTrue(pro.allowed(end))

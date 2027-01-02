@@ -69,8 +69,8 @@ internal object SystemVolume {
         return peak > 0.01f
     }
 
-    /** Turns the volume to the top (and sound on), remembering what it was. */
-    fun begin() {
+    /** Turns the volume to [share] of the top (and sound on), remembering what it was. */
+    fun begin(share: Float = 1.0f) {
         val volume = endpoint(IID_ENDPOINT_VOLUME) ?: return
         memScoped {
             if (saved == null) {
@@ -81,7 +81,7 @@ internal object SystemVolume {
                 saved = level.value to (muted.value != 0)
             }
             comSlot(volume, 14).reinterpret<CFunction<(Com?, Int, COpaquePointerVar?) -> Int>>()(volume, 0, null)
-            comSlot(volume, 7).reinterpret<CFunction<(Com?, Float, COpaquePointerVar?) -> Int>>()(volume, 1.0f, null)
+            comSlot(volume, 7).reinterpret<CFunction<(Com?, Float, COpaquePointerVar?) -> Int>>()(volume, share, null)
         }
         comRelease(volume)
     }

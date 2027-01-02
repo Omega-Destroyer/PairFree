@@ -329,7 +329,7 @@ cancelling, 7 drop detection, 27 conversation).
 
 | Setting | Read / write | Payload |
 |---|---|---|
-| Ear tip fit test | `2B 26` / result `2B 27` | the phone plays a sound, then sends an empty tag 1; each result is tag 1: 0 left good, 1 left not, 2 right good, 3 right not, 4 and 5 left or right too noisy to tell; an empty tag 3 ends the test |
+| Ear tip fit test | `2B 37`, `2B 26` / result `2B 27` | see The ear tip fit test below; each result is tag 1: 0 left good, 1 left not, 2 right good, 3 right not, 4 and 5 left or right too noisy to tell; an empty tag 3 ends the test |
 | Wind noise reduction (the models flagged for it) | `2B 95` / `2B 94` | tag 1, on or off; the read declares one byte it does not carry |
 | Voice wake-up | `2B 02` / `2B 01` | read tag 1 = 0; write tag 1 |
 | Left and right detection (FreeClip) | `2B 9A` / `2B 99` | tag 1 |
@@ -337,6 +337,18 @@ cancelling, 7 drop detection, 27 conversation).
 | Extended sounds (Symphony, Hi-Fi Live, Sport) | `2B 49` | a curve saved in slot 200, 201 or 202, named by the slot number |
 
 The quality read (`2B A3`) declares one byte it does not carry, like the HD call and pickup reads.
+
+**The ear tip fit test** (AI Life's `MermaidFitLevelPresenter`, read 2027-01-01; issue #591). The app asks the earbuds how loud its sound must be (`2B 37` with an empty
+tag 1, a read; tag 1 = 1 in the answer means the top volume), sets the media volume to 8 of Android's 15 steps or to the top, and sends `2B 26` with an empty tag 1. The
+earbuds answer on `2B 26` with a status in tag 2 (none there counts as 0): on 0 the app plays `detect_music.ogg`, on 2 it ends the test. Results arrive on `2B 27` while the
+sound plays. It sends `2B 26` with an empty tag 3 when the clip ends; PairFree sends it once both results are in.
+
+PairFree does the same, and plays its own noise shaped to the clip's spectrum and level (`HuaweiFitSound`) until the results are in, on Android, Windows and Linux. Until
+2027-01-01 it played QCY's shaped noise at once, which is the likeliest reason a FreeBuds 5i answered "not tested". The made sound is untried on earbuds.
+
+The clip is Huawei's and is neither committed nor shipped. The app does not bundle it: each model's picture package on Huawei's public content server holds it
+(`<the app's iotReleasePath>/<model id>/<model id>_<colour>.zip`, no sign-in), read once for the FreeBuds 5i by a script outside the repo. The address service the app
+asks first (`grs.dbankcloud.*`) is signed by Huawei's own certificate authority, which the app ships in its trust list.
 
 **Gestures.** The values each model's touch file writes are the choices PairFree offers: double tap (`01 1F`), triple tap (`01 25`), press and hold
 (`2B 16`: 0 assistant, 3 or 10 noise control, 18 and 19 volume, 22 game mode), the noise modes a hold goes through (`2B 18`), swipe (`2B 1E`, one

@@ -58,13 +58,15 @@ internal class LinuxTonePlayer(
         get() = pactl("list", "sink-inputs")?.let(::soundIsPlaying) == true
 
     override val canSetLevel: Boolean
-        get() = playerCommand() != null && readSink() != null
+        get() = playerCommand(RATE) != null && readSink() != null
 
-    override fun begin() {
+    override fun begin() = turnTo(1.0)
+
+    private fun turnTo(share: Double) {
         val now = saved ?: readSink() ?: return
         saved = now
         pactl("set-sink-mute", now.name, "0")
-        pactl("set-sink-volume", now.name, "100%")
+        pactl("set-sink-volume", now.name, "${(share * 100).toInt()}%")
     }
 
     override fun end() {
@@ -82,7 +84,7 @@ internal class LinuxTonePlayer(
     override fun play(hz: Float, levelDb: Float, seconds: Int, side: Int, loop: Boolean, onEnd: () -> Unit) {
         stop()
         val mine = generation.value
-        val command = playerCommand() ?: return
+        val command = playerCommand(RATE) ?: return
         scope.launch {
             val pcm = render(hz, levelDb, seconds, side)
             var played = true
@@ -92,6 +94,25 @@ internal class LinuxTonePlayer(
             }
             // A tone the player could not play is not reported as played out: the test would take it for unheard.
             if (!loop && played && generation.value == mine) runOnUi { if (generation.value == mine) onEnd() }
+        }
+    }
+
+    override fun playLoop(mono: FloatArray, rate: Int, volume: Double?) {
+        stop()
+        val mine = generation.value
+        val command = playerCommand(rate) ?: return
+        if (mono.isEmpty()) return
+        volume?.let(::turnTo)
+        scope.launch {
+            val pcm = ByteArray(mono.size * 4)
+            for (i in mono.indices) {
+                val v = (mono[i] * 32767.0f).toInt()
+                pcm[4 * i] = v.toByte()
+                pcm[4 * i + 1] = (v shr 8).toByte()
+                pcm[4 * i + 2] = v.toByte()
+                pcm[4 * i + 3] = (v shr 8).toByte()
+            }
+            while (generation.value == mine) if (!playPcm(command, pcm, mine)) break
         }
     }
 
@@ -114,10 +135,10 @@ internal class LinuxTonePlayer(
     }
 
     /** The first of the three players there is; paplay speaks PulseAudio and PipeWire. */
-    private fun playerCommand(): List<String>? = listOf(
-        listOf("paplay", "--raw", "--format=s16le", "--rate=$RATE", "--channels=2"),
-        listOf("pw-play", "--raw", "--format=s16", "--rate=$RATE", "--channels=2", "-"),
-        listOf("aplay", "-q", "-f", "S16_LE", "-r", "$RATE", "-c", "2", "-"),
+    private fun playerCommand(rate: Int): List<String>? = listOf(
+        listOf("paplay", "--raw", "--format=s16le", "--rate=$rate", "--channels=2"),
+        listOf("pw-play", "--raw", "--format=s16", "--rate=$rate", "--channels=2", "-"),
+        listOf("aplay", "-q", "-f", "S16_LE", "-r", "$rate", "-c", "2", "-"),
     ).firstOrNull { hasProgram(it.first()) }
 
     /**

@@ -11,6 +11,12 @@ interface TonePlayer {
      */
     fun play(hz: Float, levelDb: Float, seconds: Int, side: Int, loop: Boolean, onEnd: () -> Unit = {})
 
+    /**
+     * Plays [mono] (samples at [rate] Hz) in both ears over and over until [stop] or [end]: the sound a fit test measures against. With [volume] (a share
+     * of the top) the system's volume goes there first, where it can be set, until [end].
+     */
+    fun playLoop(mono: FloatArray, rate: Int, volume: Double?)
+
     /** Stops what is playing. */
     fun stop()
 

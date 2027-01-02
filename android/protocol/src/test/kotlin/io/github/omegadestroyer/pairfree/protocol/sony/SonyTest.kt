@@ -591,6 +591,18 @@ class SonySessionTest {
     }
 
     @Test
+    fun aHeadsetsSpeakToChatReplyWithSettingTypeZeroOffersTheSwitch() {
+        // The WH-1000XM4's own reply (data/sony/reports/WH-1000XM4_3.0.1.txt); a preview notification changes nothing.
+        val s = set1(SonyFunction.Set1.SMART_TALKING_MODE)
+        s.receive(message(0xF7, 0x05, 0x00, 0x01))
+        assertEquals(true, (setting(s, "speak_to_chat") as Setting.Toggle).on)
+        s.receive(message(0xF9, 0x05, 0x02, 0x00))
+        assertEquals(true, (setting(s, "speak_to_chat") as Setting.Toggle).on)
+        s.receive(message(0xF9, 0x05, 0x01, 0x00))
+        assertEquals(false, (setting(s, "speak_to_chat") as Setting.Toggle).on)
+    }
+
+    @Test
     fun automaticPowerOffBySet() {
         // Set 1: SYSTEM type 4. The earbuds list their choices, then hold the active one and a time (Gadgetbridge
         // writes off as 11 00 and 30 minutes as 01 01).

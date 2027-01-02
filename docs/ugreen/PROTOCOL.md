@@ -116,8 +116,8 @@ other JieLi sessions.
 
 ## 3. queryHeadphoneStatus (`0x01`) and queryFeatureConfiguration (`0xFE`)
 
-`0x01` is sent as a fixed one-byte `00` request (not TLV; the schema's own `queryValueHex`/`queryAllType` for this command are both `"00"`, the same pattern as
-`0x16` and `0xFE` below) and answers with every TLV field below; PairFree re-asks it every 30 seconds and after any notify. `0xFE` is sent once on connect, fixed
+`0x01` is a TLV query of everything: payload `00 01 00` (type `queryAllType` `00`, length 1, value `queryValueHex` `00`) with the control byte's TLV flag, as the
+app's `HeadCommandBuilder` builds a `tlv_query` with no named fields. PairFree sent a bare `00` until 2027-01-01, which the EchoBuds Plus answers with an empty success (issue #197). It and answers with every TLV field below; PairFree re-asks it every 30 seconds and after any notify. `0xFE` is sent once on connect, fixed
 `00`, and answers with a raw (non-TLV) struct: the product type, then 22 one-byte feature-support flags in this order (`featureSupportEnum`, 0 unsupported, 1
 supported; a short reply, which the schema marks every flag `optional`, means every flag past it is unsupported): ANC, wind noise reduction, spatial audio,
 preset EQ, custom EQ, dual connection, high-quality audio, audio sharing, game mode, touch sensitivity, touch key configuration, physical key configuration,

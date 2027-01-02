@@ -109,8 +109,8 @@
   },
   "action_start": {
     "hw_pair_new": "setting_hw_pair_new_start",
-    "hw_ring_left": "setting_find_start",
-    "hw_ring_right": "setting_find_start"
+    "hw_ring_left": "setting_hw_ring_left",
+    "hw_ring_right": "setting_hw_ring_right"
   },
   "action_stop": {
     "hw_ring_left": "setting_find_stop",

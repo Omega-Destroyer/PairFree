@@ -82,9 +82,13 @@ public class UgreenSession(public val model: UgreenModel?) : SessionTalk<ByteArr
         return listOf(tlvCmd(0x15, UgreenFrame.tlv(0x01, bands)))
     }
 
-    override fun start(): List<ByteArray> = listOf(fixed(0xFE, 0x00), fixed(0x01, 0x00))
+    override fun start(): List<ByteArray> = listOf(fixed(0xFE, 0x00), queryStatus())
 
-    override fun poll(): List<ByteArray> = listOf(fixed(0x01, 0x00))
+    override fun poll(): List<ByteArray> = listOf(queryStatus())
+
+    // queryHeadphoneStatus is a TLV query of everything: type 0, one byte, 0 (the app's HeadCommandBuilder). A bare byte is
+    // answered with an empty success by some models (EchoBuds Plus, issue #197).
+    private fun queryStatus(): ByteArray = tlvCmd(0x01, UgreenFrame.tlv(0x00, 0x00))
 
     override fun bytes(message: ByteArray): ByteArray {
         val cmdType = message[0].u8()
@@ -131,7 +135,7 @@ public class UgreenSession(public val model: UgreenModel?) : SessionTalk<ByteArr
 
     private fun notify(cmdType: Int, payload: ByteArray) {
         // Every notify the app reacts to repeats a field queryHeadphoneStatus already carries; re-read the whole state rather than duplicate each one's own offsets.
-        if (cmdType in 0x01..0x12) outbox.add(fixed(0x01, 0x00))
+        if (cmdType in 0x01..0x12) outbox.add(queryStatus())
     }
 
     private fun readStatus(payload: ByteArray) {

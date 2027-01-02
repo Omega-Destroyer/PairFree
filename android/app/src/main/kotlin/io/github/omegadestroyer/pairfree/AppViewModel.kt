@@ -313,7 +313,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app), EarbudsActions, Ca
         val attempt = (connection.status.value as? LinkStatus.Failed)?.attempt ?: return null
         val app = getApplication<Application>()
         val version = app.packageManager.getPackageInfo(app.packageName, 0).versionName
-        return ConnectionReport.text(ConnectionReport.Attempt(attempt.name, listOf("App" to "PairFree $version") + attempt.facts, attempt.steps), ISSUES)
+        return ConnectionReport.text(ConnectionReport.Attempt(attempt.name, listOf("App" to "PairFree $version") + attempt.facts, attempt.steps), ISSUES) + CrashRecord.section(app)
     }
 
     /**
@@ -327,7 +327,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app), EarbudsActions, Ca
         val date = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm 'UTC'").format(LocalDateTime.now(ZoneOffset.UTC))
         val info = ReportInfo(device, version, date, ISSUES, connection.platform)
         val report = connection.driver?.report(info) ?: SoundpeatsDriver.plainReport(info, connection.lastReplies, connection.state.value)
-        return report + connection.diagnosticsReport(detail)
+        return report + connection.diagnosticsReport(detail) + CrashRecord.section(app)
     }
 
     private val _capture = MutableStateFlow<Capture>(Capture.Closed)

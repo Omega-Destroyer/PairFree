@@ -1,5 +1,6 @@
 package io.github.omegadestroyer.pairfree.protocol
 
+import io.github.omegadestroyer.pairfree.protocol.earfun.EarfunAdvertRule
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblAdvert
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblAdvertRule
 import io.github.omegadestroyer.pairfree.protocol.jbl.JblModel
@@ -90,6 +91,16 @@ class AdvertPlacementTest {
         assertTrue(placer.result().isEmpty())
         assertEquals(0, placer.summary().adverts)
         assertTrue(placer.summary().text().contains("no advert"))
+    }
+
+    @Test
+    fun aWholeRecordIsCountedOnlyWhenItHoldsAPairedAddress() {
+        val placer = AdvertPlacer(listOf(EarfunAdvertRule), listOf(address))
+        placer.addRaw(ByteArray(31) { 1 }, "a stranger's speaker")
+        assertEquals(0, placer.summary().adverts)
+        placer.addRaw(ByteArray(2) + address.split(':').map { it.toInt(16).toByte() }.toByteArray() + ByteArray(3), "ours")
+        assertEquals(1, placer.summary().adverts)
+        assertEquals(mapOf(Maker.EARFUN to 1), placer.summary().perMaker)
     }
 
     @Test

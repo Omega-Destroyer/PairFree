@@ -437,6 +437,9 @@ covered: the Life NC (A3201), which the app asks for each setting with a message
 protocol than the one state reply PairFree reads, and the Life Q20+ (A3045), for which 2.9.9 has no
 code. Both stay report only, with the models newer than 2.9.9.
 
+The Life A1 (A3927) lists only the audio services (issue #583). The app opens it on the model's own serial UUID
+(`0cf12d31-fac3-4553-bd80-d6832e7b3927`, `A3927ProductModel.getSppUUID`), so PairFree does too.
+
 ## 11. Sleep A20 (A6611)
 
 OpenSCQ30's library does not support the Sleep A20. Its device faker holds one state reply (131 bytes)

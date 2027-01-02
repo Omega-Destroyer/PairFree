@@ -14347,8 +14347,8 @@
       "models": [
         "UGREEN EchoBuds Plus (WS222)"
       ],
-      "status": "open",
-      "what": "2026-12-30 Connects, but no setting works: 18 bytes sent, 9 received, one empty answer to command 01; the touch rows listed are not backed by replies. To do: check the frame PairFree sends against UGREEN Audio's schema path for this model.",
+      "status": "built",
+      "what": "2026-12-30 Connects, but no setting works: 18 bytes sent, 9 received, one empty answer to command 01; the touch rows listed are not backed by replies. To do: check the frame PairFree sends against UGREEN Audio's schema path for this model. 2027-01-01: the status query is now the app's TLV query; PairFree sent a bare byte. Untried: a report would confirm it.",
       "reported": "issue #197, comment of 2026-12-30"
     },
     {
@@ -14367,8 +14367,8 @@
       "models": [
         "WH-1000XM4"
       ],
-      "status": "open",
-      "what": "2026-12-30 No speak-to-chat switch, while the headset pauses on speech. Read: the XM4 answers GET 05 with 'f7 05 00 01' (data/sony/reports/WH-1000XM4_3.0.1.txt), and SonySession takes the value only when the third byte is 1, so the switch is never offered. To do: read Sony's set 1 SmartTalkingMode parameter layout for that byte.",
+      "status": "built",
+      "what": "2026-12-30 No speak-to-chat switch, while the headset pauses on speech. Read: the XM4 answers GET 05 with 'f7 05 00 01' (data/sony/reports/WH-1000XM4_3.0.1.txt), and SonySession takes the value only when the third byte is 1, so the switch is never offered. To do: read Sony's set 1 SmartTalkingMode parameter layout for that byte. 2027-01-01: the reply's setting type 0 is read, as Sony's app does; untried.",
       "reported": "issue #444, comment of 2026-12-26"
     },
     {
@@ -14397,8 +14397,8 @@
       "models": [
         "every model with find"
       ],
-      "status": "open",
-      "what": "2026-12-30 Both find buttons read 'Make the earbuds beep' (data/huawei/rows.json, action_start and action_stop), so left and right cannot be told apart. HONOR had the same and was fixed in 0.45.0.",
+      "status": "built",
+      "what": "2026-12-30 Both find buttons read 'Make the earbuds beep' (data/huawei/rows.json, action_start and action_stop), so left and right cannot be told apart. HONOR had the same and was fixed in 0.45.0. 2027-01-01: the buttons are now named for their side, as HONOR's are.",
       "reported": "issue #591"
     },
     {
@@ -14407,8 +14407,8 @@
       "models": [
         "Soundcore Life A1 (A3927)"
       ],
-      "status": "open",
-      "what": "2026-12-30 Could not open: PairFree tries 00001101 three times; the earbuds list only 110b, 110e and 111e. To do: read how the Soundcore app reaches this model (LE, or a channel it does not list).",
+      "status": "built",
+      "what": "2026-12-30 Could not open: PairFree tries 00001101 three times; the earbuds list only 110b, 110e and 111e. To do: read how the Soundcore app reaches this model (LE, or a channel it does not list). 2027-01-01: opened on the model's own serial UUID, as the app does; untried.",
       "reported": "issue #583"
     },
     {
@@ -14417,9 +14417,27 @@
       "models": [
         "boAt Airdopes 141 ANC"
       ],
-      "status": "open",
-      "what": "2026-12-30 Not listed (name 'Airdopes 141 ANC', services 00001101 and fe010000-1234-5678-abcd-00805f9b34fb). To do: look it up in boAt Hearables and the saved server list.",
-      "reported": "issue #592"
+      "status": "not-applicable",
+      "what": "2026-12-30 Not listed (name 'Airdopes 141 ANC', services 00001101 and fe010000-1234-5678-abcd-00805f9b34fb). To do: look it up in boAt Hearables and the saved server list. 2027-01-01: boAt Hearables' own catalogue marks it NON_SDK: the app shows a manual and phone-side features and has no control channel for it.",
+      "reported": "issue #592",
+      "read": [
+        {
+          "path": "../Builds/research/boat-2026-12-24/jadx/sources/com/boAt/hearables/ui/utils/Constants.java",
+          "what": "NON_SDK is its own SDK type (9), apart from every chip route."
+        },
+        {
+          "path": "../Builds/research/boat-2026-12-24/jadx/sources/com/boAt/hearables/ui/main/equalizer/EqRepository.java",
+          "what": "For NON_SDK the equalizer curves are the app's own, held on the phone."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "../Builds/research/boat-2026-12-24/jadx/sources/com/boAt/hearables/ui/utils",
+          "glob": "Constants\\.java$",
+          "pattern": "NON_SDK",
+          "expect": "some"
+        }
+      ]
     },
     {
       "id": "boat-airdopes-ace-gen-2-not-listed",
@@ -14427,9 +14445,27 @@
       "models": [
         "boAt Airdopes Ace Gen 2"
       ],
-      "status": "open",
-      "what": "2026-12-30 Asked for; not in data/boat/commands.json. To do: look it up in boAt Hearables and the saved server list.",
-      "reported": "discussion #425, comment 20806717"
+      "status": "not-applicable",
+      "what": "2026-12-30 Asked for; not in data/boat/commands.json. To do: look it up in boAt Hearables and the saved server list. 2027-01-01: boAt Hearables' own catalogue marks it NON_SDK: the app shows a manual and phone-side features and has no control channel for it.",
+      "reported": "discussion #425, comment 20806717",
+      "read": [
+        {
+          "path": "../Builds/research/boat-2026-12-24/jadx/sources/com/boAt/hearables/ui/utils/Constants.java",
+          "what": "NON_SDK is its own SDK type (9), apart from every chip route."
+        },
+        {
+          "path": "../Builds/research/boat-2026-12-24/jadx/sources/com/boAt/hearables/ui/main/equalizer/EqRepository.java",
+          "what": "For NON_SDK the equalizer curves are the app's own, held on the phone."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "../Builds/research/boat-2026-12-24/jadx/sources/com/boAt/hearables/ui/utils",
+          "glob": "Constants\\.java$",
+          "pattern": "NON_SDK",
+          "expect": "some"
+        }
+      ]
     },
     {
       "id": "1more-stylish-tws-not-listed",
@@ -14437,9 +14473,23 @@
       "models": [
         "1MORE Stylish TWS L-I"
       ],
-      "status": "open",
-      "what": "2026-12-30 Recognised as 1MORE but not in the model table (services 00001101 and 0000eb03-d102-...). To do: look it up in both 1MORE apps.",
-      "reported": "issue #579"
+      "status": "not-applicable",
+      "what": "2026-12-30 Recognised as 1MORE but not in the model table (services 00001101 and 0000eb03-d102-...). To do: look it up in both 1MORE apps. 2027-01-01: Neither 1MORE app nor its product list holds a Stylish model, so neither app controls it.",
+      "reported": "issue #579",
+      "read": [
+        {
+          "path": "../Builds/research/decompiled/1more-2.1.3/resources/res/values/strings.xml",
+          "what": "No Stylish product; the product list (data/1more/devices.json, the app's own) has none either, nor has 1MORE Life's LIFE list."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "data/1more",
+          "glob": "devices\\.json$",
+          "pattern": "Stylish",
+          "expect": "none"
+        }
+      ]
     },
     {
       "id": "realme-techlife-studio-h1-not-listed",
@@ -14447,9 +14497,23 @@
       "models": [
         "realme TechLife Studio H1"
       ],
-      "status": "open",
-      "what": "2026-12-30 Recognised as OnePlus's family but not in the model tables (data/oneplus/realme.json). To do: look it up in realme Link.",
-      "reported": "issue #545"
+      "status": "needs-report",
+      "what": "2026-12-30 Recognised as OnePlus's family but not in the model tables (data/oneplus/realme.json). To do: look it up in realme Link. 2027-01-01: realme Link's configuration list, as read, has no Studio H1. Ask for: whether realme Link shows settings for it, and if so a recording of the app changing them.",
+      "reported": "issue #545",
+      "read": [
+        {
+          "path": "../Builds/research/realme-2026-12-15/per_model.txt",
+          "what": "The app's per-model configurations: the TechLife models it holds do not include Studio H1."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "../Builds/research/realme-2026-12-15",
+          "glob": "per_model\\.txt$",
+          "pattern": "realme TechLife Buds",
+          "expect": "some"
+        }
+      ]
     },
     {
       "id": "lenovo-thinkplus-xt53-le302-not-listed",
@@ -14458,9 +14522,23 @@
         "thinkplus XT53",
         "Lenovo LE302"
       ],
-      "status": "open",
-      "what": "2026-12-30 Two Lenovo names PairFree does not list (XT53 has 00001101; LE302 only audio services). To do: look them up in the three Lenovo apps, as was done for the GM2 Pro (docs/lenovo/PROTOCOL.md; #563 asks for that one again).",
-      "reported": "issues #595, #572"
+      "status": "not-applicable",
+      "what": "2026-12-30 Two Lenovo names PairFree does not list (XT53 has 00001101; LE302 only audio services). To do: look them up in the three Lenovo apps, as was done for the GM2 Pro (docs/lenovo/PROTOCOL.md; #563 asks for that one again). 2027-01-01: In none of the three Lenovo apps, nor the Smart Wearable+ server list; their maker's app is not known.",
+      "reported": "issues #595, #572",
+      "read": [
+        {
+          "path": "../Builds/research/lenovo-2026-12-24/FINDINGS.md",
+          "what": "The three apps' product tables and the server list; neither XT53 nor LE302 appears in the decompiles or the saved list."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "data/lenovo",
+          "glob": "commands\\.json$",
+          "pattern": "XT53|LE302",
+          "expect": "none"
+        }
+      ]
     },
     {
       "id": "advert-scan-summary-counts-every-advert-as-earfun",
@@ -14468,8 +14546,8 @@
       "models": [
         "Android app, Find renamed earbuds"
       ],
-      "status": "open",
-      "what": "2026-12-30 The report line 'Scan: ... per brand earfun N' counts every Bluetooth LE advert heard, not EarFun ones: EarfunAdvertRule reads whole records (raw), so AdvertPlacer.take counts each advert under EarFun whether or not it holds a paired address. Unrelated devices (Sonos Ace, Surface Headphones, LG TONE) all show hundreds of 'earfun'. It misled triage into calling #509 and #520 rebranded EarFun. To do: count a raw rule only when it carries a paired address.",
+      "status": "built",
+      "what": "2026-12-30 The report line 'Scan: ... per brand earfun N' counts every Bluetooth LE advert heard, not EarFun ones: EarfunAdvertRule reads whole records (raw), so AdvertPlacer.take counts each advert under EarFun whether or not it holds a paired address. Unrelated devices (Sonos Ace, Surface Headphones, LG TONE) all show hundreds of 'earfun'. It misled triage into calling #509 and #520 rebranded EarFun. To do: count a raw rule only when it carries a paired address. 2027-01-01: a whole record counts only when it holds a paired address.",
       "reported": "issues #509, #520, #574, #575"
     },
     {
@@ -14498,9 +14576,23 @@
       "models": [
         "Android app 0.45.0; WH-CH520 on a Galaxy S23 FE"
       ],
-      "status": "open",
-      "what": "2026-12-30 Once notification permission is granted in the app, PairFree crashes a few seconds after opening, in a loop, until the permission is removed (WH-CH520 1.0.6, Android 16, One UI 8.5). Cause not looked for. StatusService changed in 0.45.0 (pull request #524 and the second-button change), which is a place to start, not a finding. A crash trace would settle it.",
-      "reported": "issue #598"
+      "status": "needs-report",
+      "what": "2026-12-30 Once notification permission is granted in the app, PairFree crashes a few seconds after opening, in a loop, until the permission is removed (WH-CH520 1.0.6, Android 16, One UI 8.5). Cause not looked for. StatusService changed in 0.45.0 (pull request #524 and the second-button change), which is a place to start, not a finding. A crash trace would settle it. 2027-01-01: No cause found by reading StatusService, the notification layouts and Status.kt. Release builds recorded no crash, so PairFree now keeps the last one and puts it in the reports. Ask for: on the next version, switch the notification permission off, open PairFree, connect, and paste the device report (it ends with Last crash).",
+      "reported": "issue #598",
+      "read": [
+        {
+          "path": "android/app/src/main/kotlin/io/github/omegadestroyer/pairfree/status/StatusService.kt",
+          "what": "Start, link watch, button actions and stop read through; nothing that throws for a single-battery headset was found."
+        }
+      ],
+      "evidence": [
+        {
+          "root": "android/app/src/main/kotlin/io/github/omegadestroyer/pairfree",
+          "glob": "CrashRecord\\.kt$",
+          "pattern": "setDefaultUncaughtExceptionHandler",
+          "expect": "some"
+        }
+      ]
     },
     {
       "id": "bose-qce-custom-eq",

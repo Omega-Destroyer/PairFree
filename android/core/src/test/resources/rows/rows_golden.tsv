@@ -5041,10 +5041,10 @@ T	hw_power_tap	setting_hw_power_tap
 T	hw_quality	setting_hw_quality
 T	hw_rest	setting_hw_rest
 T	hw_ring_left	setting_hw_ring_left
-AS	hw_ring_left	setting_find_start
+AS	hw_ring_left	setting_hw_ring_left
 AP	hw_ring_left	setting_find_stop
 T	hw_ring_right	setting_hw_ring_right
-AS	hw_ring_right	setting_find_start
+AS	hw_ring_right	setting_hw_ring_right
 AP	hw_ring_right	setting_find_stop
 G	hw_saved_sounds	setting_hw_saved_sounds
 T	hw_saving	setting_hw_saving

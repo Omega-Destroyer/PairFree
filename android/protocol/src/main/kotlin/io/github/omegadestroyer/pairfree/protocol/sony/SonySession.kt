@@ -428,7 +428,11 @@ public class SonySession(tableSet: Int, public val model: SonyModel? = null) : S
                 // Vibration and power saving: the setting type 0 (on or off), then 1 for on (Sony's app, set 1: VibratorSettingType, PowerSavingModeSettingType).
                 S1_VIBRATOR -> s1Switches["vibrator"] = p.u8(3) == 1
                 S1_POWER_SAVING -> s1Switches["power_saving"] = p.u8(3) == 1
-                S1_SMART_TALKING -> if (p.u8(2) == S1_MODE_ON_OFF) speakToChat = p.u8(3) == 1
+                // A reply's third byte is the setting type, 0 for on or off (a WH-1000XM4 answers so, issue #444); a notification's is the
+                // parameter that changed, 1 for the mode and 2 for its preview (Sony's app, SmartTalkingModeSettingType and ParameterType).
+                S1_SMART_TALKING -> if (p.u8(2) == S1_MODE_ON_OFF || (p.u8(0) == SYSTEM_RET_PARAM && p.u8(2) == S1_SETTING_ON_OFF)) {
+                    speakToChat = p.u8(3) == 1
+                }
             }
             else -> readEq(p)
         }
@@ -900,6 +904,7 @@ public class SonySession(tableSet: Int, public val model: SonyModel? = null) : S
         private const val S1_POWER_SAVING = 2
         private const val S1_SMART_TALKING = 5
         private const val S1_MODE_ON_OFF = 1
+        private const val S1_SETTING_ON_OFF = 0
         private const val VOICE_GUIDANCE_SETTING = 1
         private const val ON_OFF_DETAIL = 1
         private const val S1_CONNECTION_MODE = 1

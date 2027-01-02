@@ -63,6 +63,11 @@ class PairFreeApplication : Application() {
 
     val hub: Hub by lazy { Hub(this) }
 
+    override fun onCreate() {
+        super.onCreate()
+        CrashRecord.install(this)
+    }
+
     /** Dark mode or the wallpaper changed: a look that follows the phone's colours gets its widgets drawn again (widget/WidgetLook.kt). */
     override fun onConfigurationChanged(newConfig: android.content.res.Configuration) {
         super.onConfigurationChanged(newConfig)

@@ -108,8 +108,8 @@ object HuaweiRows {
         ),
         actionStart = mapOf(
             "hw_pair_new" to "setting_hw_pair_new_start",
-            "hw_ring_left" to "setting_find_start",
-            "hw_ring_right" to "setting_find_start",
+            "hw_ring_left" to "setting_hw_ring_left",
+            "hw_ring_right" to "setting_hw_ring_right",
         ),
         actionStop = mapOf(
             "hw_ring_left" to "setting_find_stop",

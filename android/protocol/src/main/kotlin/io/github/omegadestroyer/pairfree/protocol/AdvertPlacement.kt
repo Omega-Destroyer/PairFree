@@ -57,7 +57,8 @@ public class AdvertPlacer(private val rules: List<AdvertRule>, private val unpla
 
     /** Takes one advert's whole record [record], from the sender [sender] (only counted), for the rules that read it whole. */
     public fun addRaw(record: ByteArray, sender: String) {
-        take(rules.filter { it.raw }, record, sender)
+        // Every advert's whole record reaches these rules, so only one that holds a paired address says anything about the brand (#509, #520).
+        take(rules.filter { rule -> rule.raw && unplaced.any { rule.carries(record, it) } }, record, sender)
     }
 
     /** Takes one advert: its manufacturer data [data] under [company], from the sender [sender] (only counted). */

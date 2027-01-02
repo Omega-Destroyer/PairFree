@@ -14614,7 +14614,8 @@
           "pattern": "realme TechLife Buds",
           "expect": "some"
         }
-      ]
+      ],
+      "needs": "whether realme Link shows settings for it, and if so a recording of the app changing them."
     },
     {
       "id": "lenovo-thinkplus-xt53-le302-not-listed",
@@ -14708,7 +14709,8 @@
           "pattern": "setDefaultUncaughtExceptionHandler",
           "expect": "some"
         }
-      ]
+      ],
+      "needs": "on the next version, switch the notification permission off, open PairFree, connect, and paste the device report (it ends with Last crash)."
     },
     {
       "id": "bose-qce-custom-eq",

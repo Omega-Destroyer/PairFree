@@ -96,10 +96,10 @@ internal class LinuxTray(
                 G_BUS_TYPE_SESSION,
                 busName,
                 0u /* G_BUS_NAME_OWNER_FLAGS_NONE */,
+                null, // bus acquired: wait until the well-known name is owned before registering the tray item
                 staticCFunction<CPointer<GDBusConnection>?, CPointer<ByteVar>?, COpaquePointer?, Unit> { _, _, userData ->
                     userData?.asStableRef<LinuxTray>()?.get()?.registerHost()
                 },
-                null,
                 null,
                 ref.asCPointer(),
                 null,

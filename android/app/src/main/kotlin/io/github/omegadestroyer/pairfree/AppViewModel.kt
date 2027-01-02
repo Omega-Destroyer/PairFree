@@ -111,7 +111,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app), EarbudsActions, Ca
         viewModelScope.launch {
             combine(connection.state, connection.settings) { state, groups ->
                 Triple(state.firmware?.code, state.supports(Command.ANC_MODE), ToggleKeys.offered(state, groups) { true }.map { it.first })
-            }.distinctUntilChanged().collect { connectedDevice()?.let(::refreshStatus) }
+            }.distinctUntilChanged().collect { connectedDevice()?.takeIf { !it.wired }?.let(::refreshStatus) }
         }
     }
 
@@ -123,6 +123,11 @@ class AppViewModel(app: Application) : AndroidViewModel(app), EarbudsActions, Ca
      */
     @SuppressLint("MissingPermission") // checked first
     private fun earbudsConnected(device: Paired) {
+        // A USB dongle has no battery to notify of and no Bluetooth address.
+        if (device.wired) {
+            _statusUi.value = null
+            return
+        }
         val fastPair = statusSettings.fastPair(device, modelOf(device, connection.state.value))
         val remote = adapter?.takeIf { checkPermission() }?.getRemoteDevice(device.address)
         if (fastPair == null && remote != null && fastPairChecked.add(device.address)) {
@@ -211,7 +216,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app), EarbudsActions, Ca
 
     private val _paired = MutableStateFlow<List<Paired>>(emptyList())
 
-    /** Paired earbuds PairFree can control, of every brand, by name. */
+    /** The USB dongles plugged in, then the paired earbuds PairFree can control, of every brand, by name. */
     val paired: StateFlow<List<Paired>> = _paired.asStateFlow()
 
     private val _bluetoothOn = MutableStateFlow(true)
@@ -235,14 +240,37 @@ class AppViewModel(app: Application) : AndroidViewModel(app), EarbudsActions, Ca
         if (granted) onStart()
     }
 
+    /** Android's question about a USB dongle is on screen. */
+    private var asking = false
+
     @SuppressLint("MissingPermission") // only reachable once the permission is granted
     fun connect(device: Paired) {
         if (!checkPermission()) {
             _hasPermission.value = false
             return
         }
+        if (device.wired && !hub.dongles.mayOpen(device.address)) {
+            if (asking) return
+            asking = true
+            hub.dongles.ask(device.address) { allowed ->
+                asking = false
+                if (allowed) connect(device)
+            }
+            return
+        }
         prefs.edit { putString(KEY_LAST, device.address) }
         connection.connect(device)
+    }
+
+    /**
+     * Android opened PairFree because a USB dongle was plugged in, and has allowed it. Connects to the dongle unless a channel is open or being
+     * opened: one that dropped because the dongle restarted is opened again by [connection] itself.
+     */
+    fun donglePluggedIn() {
+        refreshPaired()
+        val status = connection.status.value
+        if (status !is LinkStatus.Idle && status !is LinkStatus.Failed) return
+        hub.dongles.devices().firstOrNull { hub.dongles.mayOpen(it.address) }?.let(::connect)
     }
 
     /** Back to the list of paired earbuds, and no automatic reconnect until one is chosen. */
@@ -515,10 +543,15 @@ class AppViewModel(app: Application) : AndroidViewModel(app), EarbudsActions, Ca
     fun refreshPaired() {
         if (!checkPermission()) return
         _bluetoothOn.value = adapter?.isEnabled == true
-        _paired.value = hub.pairedEarbuds()
+        _paired.value = hub.dongles.devices() + hub.pairedEarbuds()
     }
 
-    override fun onCleared() = hub.screens(visible = false)
+    private val stopWatchingUsb = hub.dongles.watch(::refreshPaired)
+
+    override fun onCleared() {
+        stopWatchingUsb()
+        hub.screens(visible = false)
+    }
 
     private fun checkPermission(): Boolean = hub.hasPermission()
 

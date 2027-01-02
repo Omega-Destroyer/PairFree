@@ -210,7 +210,7 @@ class EarbudsConnection(
         _state.value = EarbudState()
         _settings.value = emptyList()
         _extra.value = null
-        if (!transport.isOn) {
+        if (!device.wired && !transport.isOn) {
             _status.value = LinkStatus.Failed(device, LinkStatus.Reason.BLUETOOTH_OFF)
             return
         }

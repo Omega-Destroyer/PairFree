@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The USB dongles PairFree controls, in decimal: Sennheiser's BTD 700 (3542:3001, data/sennheiser/btd700.json; UsbDevicesTest compares them). -->
+<resources>
+    <usb-device
+        vendor-id="13634"
+        product-id="12289" />
+</resources>

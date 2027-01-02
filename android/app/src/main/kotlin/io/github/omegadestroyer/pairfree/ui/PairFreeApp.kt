@@ -168,9 +168,10 @@ private fun NotConnectedScreen(vm: AppViewModel, status: LinkStatus) {
                 }
             }
         }
+        // A USB dongle is listed with Bluetooth off too.
+        if (!bluetoothOn) Text(stringResource(R.string.bluetooth_off))
         when {
-            !bluetoothOn -> Text(stringResource(R.string.bluetooth_off))
-            paired.isEmpty() -> Text(stringResource(R.string.no_paired))
+            paired.isEmpty() -> if (bluetoothOn) Text(stringResource(R.string.no_paired))
             else -> Panel {
                 for (device in paired) {
                     PairedRow(device, connecting = (status as? LinkStatus.Connecting)?.device == device) {

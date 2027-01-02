@@ -34,6 +34,11 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
 
+    <!-- Sennheiser's BTD 700 dongle on the phone's USB port. Android asks the user before PairFree may open it. -->
+    <uses-feature
+        android:name="android.hardware.usb.host"
+        android:required="false" />
+
     <!-- Works with no network (docs/DESIGN.md). Strip it even if a library asks for it. -->
     <uses-permission
         android:name="android.permission.INTERNET"
@@ -69,6 +74,14 @@
                 <data android:mimeType="application/zip" />
                 <data android:mimeType="application/x-zip-compressed" />
             </intent-filter>
+            <!-- A USB dongle was plugged in. Android forgets its permission with every unplugging, also when the dongle
+                 restarts by itself; whoever lets it always open PairFree for the dongle is not asked again. -->
+            <intent-filter>
+                <action android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED"
+                android:resource="@xml/usb_devices" />
         </activity>
 
         <service

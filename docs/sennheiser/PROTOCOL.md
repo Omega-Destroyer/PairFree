@@ -263,4 +263,11 @@ padded with zeros to the collection's report size. After an `FC` PairFree reads 
 | `0D` / `0E` broadcast name | UTF-8 with a closing zero, 4 to 32 bytes |
 | `12` firmware | major, minor, patch (two bytes, low first) |
 
+**On Android** (`UsbHidLink`, `UsbDongles`). The dongle has two HID interfaces and its sound runs over others. The control collection shares HID interface 0 with the headphones' volume, play and call keys (read from Windows'
+list of the collections: `000C`, `FFA1`, `FFA2`, `FF99` and `000B` on interface 0, three `FF00` on interface 1). Android gives an app a whole interface, so those keys do not reach the phone while PairFree has the dongle open;
+closing it gives the interface back to the system's driver (`releaseInterface` in AOSP's `android_hardware_UsbDeviceConnection.cpp`). PairFree therefore holds no status notification for the dongle. It finds the interface and the
+report size in the report descriptor (`HidReports`) and writes with `SET_REPORT` where there is no output endpoint. Tried on one phone with Android 16: the dongle
+opened and its owner reports that it worked; after 16 seconds it left the USB port and came back within three, for a reason not known. Android forgets its permission then, so the manifest offers to open PairFree for the dongle
+(`USB_DEVICE_ATTACHED`), which carries the permission along.
+
 Gaming is offered only with headphones connected and aptX Adaptive or LC3 among the supported codecs. The dongle reports no bitrate and no headphone battery. Never sent: `13` (factory reset) and firmware updates.

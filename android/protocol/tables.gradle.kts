@@ -2538,6 +2538,10 @@ abstract class GenerateJabraTables : DefaultTask() {
     @get:PathSensitive(PathSensitivity.NONE)
     abstract val devicesJson: RegularFileProperty
 
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val linkJson: RegularFileProperty
+
     @get:Input
     abstract val packageName: Property<String>
 
@@ -2570,6 +2574,17 @@ abstract class GenerateJabraTables : DefaultTask() {
         @Suppress("UNCHECKED_CAST")
         val addresses = wire.getValue("addresses") as Map<String, Any?>
         out.appendLine("    public const val DSP: Int = ${int(addresses["dsp"])}")
+        out.appendLine("}")
+        out.appendLine()
+        @Suppress("UNCHECKED_CAST")
+        val link = JsonSlurper().parse(linkJson.get().asFile) as Map<String, Any?>
+        out.appendLine("/** The Link 390 USB dongle's HID collection and addresses (data/jabra/link.json). */")
+        out.appendLine("public object JabraLinkWire {")
+        out.appendLine("    public const val PRODUCT: String = ${str(link["product"])}")
+        for (section in listOf("usb", "addresses")) {
+            @Suppress("UNCHECKED_CAST")
+            for ((k, v) in link.getValue(section) as Map<String, Any?>) out.appendLine("    public const val ${k.uppercase()}: Int = 0x$v")
+        }
         out.appendLine("}")
         out.appendLine()
         out.appendLine("/** A command PairFree sends by name: the vendor's group and its main and subcommand bytes. */")
@@ -2684,6 +2699,7 @@ val generateJabraTables = tasks.register<GenerateJabraTables>("generateJabraTabl
     commandsJson = rootProject.layout.projectDirectory.file("../data/jabra/commands.json")
     settingsJson = rootProject.layout.projectDirectory.file("../data/jabra/settings.json")
     devicesJson = rootProject.layout.projectDirectory.file("../data/jabra/devices.json")
+    linkJson = rootProject.layout.projectDirectory.file("../data/jabra/link.json")
     packageName = "io.github.omegadestroyer.pairfree.protocol.jabra"
     outputDir = layout.buildDirectory.dir("generated/jabra")
 }

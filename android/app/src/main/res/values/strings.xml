@@ -3884,6 +3884,12 @@
     <string name="setting_hoco_sleep_playing">Play the stored sleep sound</string>
     <string name="setting_hoco_sleep_timer">Auto-off timer</string>
     <string name="setting_hoco_wear_detection">Wear detection</string>
+    <string name="setting_jabra_link_group">Dongle</string>
+    <string name="setting_jabra_link_headset">Headset</string>
+    <string name="setting_jabra_link_headset_firmware">Headset firmware</string>
+    <string name="setting_jabra_link_none">Not connected</string>
+    <string name="setting_jabra_link_note">The settings of the headset appear while it is connected to the dongle. PairFree notices a headset you switch on or off within half a minute.</string>
+    <string name="setting_jabra_link_unknown">Not supported by PairFree</string>
     <string name="setting_kz_charging_case">Charging case charging</string>
     <string name="setting_kz_charging_left">Left earbud charging</string>
     <string name="setting_kz_charging_right">Right earbud charging</string>

@@ -343,3 +343,8 @@ and restoring the starting values over Windows SPP. No provisioning service or c
 
 [btd700-tray](https://github.com/phatnguyen-v1/btd700-tray) (MIT) and [btd700ctl](https://github.com/sobalap/btd700ctl) (LGPL 2.1) name the dongle's report layout and command numbers. No code was taken from either; `data/sennheiser/btd700.json` holds the numbers and
 [`docs/sennheiser/PROTOCOL.md`](sennheiser/PROTOCOL.md) section 8 the meaning of each byte. The reads were checked on a real dongle with firmware 3.17.0. The factory reset (`13`) is left out on purpose.
+
+## jabra-battery and Jabridge (Jabra's Link dongles)
+
+[jabra-battery](https://github.com/etix/jabra-battery) (MIT) and [Jabridge](https://github.com/Watchdog0x/jabridge) (Apache 2.0) show that Jabra's USB dongles carry GNP packets in HID reports. No code was taken from either; `data/jabra/link.json` holds the
+report id and addresses, which were checked on a real Link 390, and [`docs/jabra/PROTOCOL.md`](jabra/PROTOCOL.md) says what the dongle answered.

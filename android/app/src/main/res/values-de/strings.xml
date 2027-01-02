@@ -2404,4 +2404,10 @@
     <string name="setting_sh_btd_broadcast_standard">Standard (24 kHz)</string>
     <string name="setting_sh_btd_broadcast_high">Hoch (48 kHz)</string>
     <string name="setting_sh_btd_broadcast_encrypted">Mit dem Code verschlüsseln</string>
+    <string name="setting_jabra_link_group">USB-Stick</string>
+    <string name="setting_jabra_link_headset">Headset</string>
+    <string name="setting_jabra_link_headset_firmware">Firmware des Headsets</string>
+    <string name="setting_jabra_link_none">Nicht verbunden</string>
+    <string name="setting_jabra_link_note">Die Einstellungen des Headsets erscheinen, solange es mit dem Stick verbunden ist. Ein- und Ausschalten bemerkt PairFree innerhalb einer halben Minute.</string>
+    <string name="setting_jabra_link_unknown">Von PairFree nicht unterstützt</string>
 </resources>

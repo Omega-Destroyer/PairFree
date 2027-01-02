@@ -1,0 +1,23 @@
+{
+ "_about": "Sennheiser's BTD 700 USB dongle: its own control protocol over a vendor-defined HID collection (docs/sennheiser/PROTOCOL.md section 8). A report is the report id, a marker (fe a command, ff its answer, fc a change the dongle reports), the command, the payload's length and the payload, padded with zeros. Sennheiser does not document it; the numbers come from the open-source projects btd700-tray and btd700ctl (docs/UPSTREAM.md). Left out on purpose: 13 (factory reset) and everything about firmware updates.",
+ "source": "https://github.com/phatnguyen-v1/btd700-tray, https://github.com/sobalap/btd700ctl",
+ "usb": {"vendor": "3542", "product": "3001", "usage_page": "FFA2", "report_id": "34"},
+ "markers": {"command": "FE", "response": "FF", "event": "FC"},
+ "commands": {
+  "get_mode": "01",
+  "set_mode": "02",
+  "get_supported_codecs": "03",
+  "set_codec": "04",
+  "get_codec": "05",
+  "get_link": "06",
+  "get_le_audio": "07",
+  "get_quality": "08",
+  "get_broadcast_info": "09",
+  "set_broadcast_info": "0A",
+  "set_broadcast_key": "0C",
+  "get_broadcast_name": "0D",
+  "set_broadcast_name": "0E",
+  "get_firmware": "12"
+ },
+ "codecs": ["SBC", "aptX", "aptX Adaptive", "aptX Lossless", "aptX Lite", "LC3"]
+}

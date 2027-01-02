@@ -241,3 +241,26 @@ esearch\sennheiser	ools	race.py` and `uses.py` summarise a function's strings, c
 - The fit test's music (section 4.6), the Nautilus and GAIA v2 headphones' replies, and the whole of this document: no product was available; each is a reading of the apps.
 
 **Power off (issue #356, read 2026-12-20).** `Control_SetPowerState` (`000A:0204`, one byte) is used by Smart Control only for its Power off tile (`Power_State.setValue(["POWER_OFF"])`, 0; POWER_ON is 1, never sent), which asks first. Only the CX 400BT True Wireless, the Momentum True Wireless (firmware 1.26.0 and later: `setPowerStateMinFwVersion`) and the Momentum True Wireless 2 have it in their product files; PairFree offers it there as the Power off action behind its confirmation. No Sennheiser product file has a command that switches the Bluetooth radio off for a while (checked: every `Power_*` property of the 4.9.4 catalogue, `catalog-sc-4.9.4.md`), so the Momentum 4 has nothing to build.
+
+## 8. The BTD 700 USB dongle
+
+Sources: the open-source projects [btd700-tray](https://github.com/phatnguyen-v1/btd700-tray) and [btd700ctl](https://github.com/sobalap/btd700ctl). Sennheiser documents none of it. PairFree's
+code (`Btd700Session`, numbers in `data/sennheiser/btd700.json`) read every value below from a real BTD 700 (firmware 3.17.0) on
+Windows. The dongle's owner then tried the program with headphones connected and reported that switching works; the broadcast's name, quality and code were not confirmed one by one. Linux: blocked: no Linux computer with a dongle to try it on; checked: `LinuxTransport.usb` opens only the hidraw nodes of Moondrop's products.
+
+The dongle (`3542:3001`) has a vendor-defined HID collection, usage page `FFA2`. A report is `34`, a marker (`FE` a command, `FF` its answer, `FC` a change the dongle reports), the command, the payload's length and the payload,
+padded with zeros to the collection's report size. After an `FC` PairFree reads everything again, once for several in a row.
+
+| Command | Payload |
+| --- | --- |
+| `01` / `02` mode | mode (0 Standard, 1 Gaming, 2 Broadcast), transports (bit 0 Classic, bit 1 LE Audio). Broadcast is always written with LE Audio alone; the other modes with the transports last read |
+| `03` supported codecs, `05` / `04` codec | bits, the lowest first: SBC, aptX, aptX Adaptive, aptX Lossless, aptX Lite, LC3. Written as the bit and a zero byte, in Standard mode with headphones connected |
+| `06` link | 0 changing, 1 not connected, 2 connected, 3 audio, 4 call |
+| `07` LE Audio | 4 broadcasting |
+| `08` audio quality | bit depth (1: 16, 2: 24), sample rate (1: 44.1, 2: 48, 3: 96 kHz) |
+| `09` / `0A` broadcast | public or private (kept as read), quality (0: 16, 1: 24, 2: 48 kHz), encrypted |
+| `0C` broadcast code | 4 to 16 bytes. Written only; the command that reads it back (`0B`) is not sent |
+| `0D` / `0E` broadcast name | UTF-8 with a closing zero, 4 to 32 bytes |
+| `12` firmware | major, minor, patch (two bytes, low first) |
+
+Gaming is offered only with headphones connected and aptX Adaptive or LC3 among the supported codecs. The dongle reports no bitrate and no headphone battery. Never sent: `13` (factory reset) and firmware updates.
